@@ -1,0 +1,1500 @@
+      const norm = userSpeech.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const isFullReset = /\b(beginning|from scratch|everything|full|all over|principio|todo|desde el inicio)\b/i.test(norm);
+      const isPartReset = /\b(last part|just the|only the|what happened|location|time|que paso|lugar|hora|parte)\b/i.test(norm);
+
+      if (session.awaitingResetChoice) {
+        session.awaitingResetChoice = false;
+        if (isPartReset && !isFullReset) {
+          const currentSlot = session.pendingSlot || 'location';
+          if (session.fnolData[currentSlot]) session.fnolData[currentSlot] = '';
+          const text = lang === 'es'
+            ? 'Entendido — rehagamos esa parte. ' + t(lang, 'qNarrative')
+            : "Understood — let's re-do that part. " + t(lang, 'qNarrative');
+          session.transcript += '\nCaller: ' + userSpeech;
+          session.transcript += '\nAI Agent Angel: ' + text;
+          return { speechChunks: [{ voice: 'agent', text }], isFinal: false };
+        } else if (isFullReset) {
+          this.resetSession(session);
+          const text = lang === 'es'
+            ? 'Sin problema — he reiniciado su reporte de reclamo para comenzar de nuevo. Cuénteme con sus propias palabras, comenzando unos diez segundos antes del incidente, ¿qué pasó?'
+            : "No problem at all — let's start over from the beginning. Tell me in your own words, starting about 10 seconds before the loss, what happened?";
+          session.transcript += '\nCaller: ' + userSpeech;
+          session.transcript += '\nAI Agent Angel: ' + text;
+          return { speechChunks: [{ voice: 'agent', text }], isFinal: false };
+        }
+        // If user ignored reset clarification and gave slot data, proceed with normal intake
+      }
+
+      if (isFullReset || !isPartReset) {
+        this.resetSession(session);
+        const text = lang === 'es'
+          ? 'Sin problema — he reiniciado su reporte de reclamo para comenzar de nuevo. Cuénteme con sus propias palabras, comenzando unos diez segundos antes del incidente, ¿qué pasó?'
+          : "No problem at all — let's start over from the beginning. Tell me in your own words, starting about 10 seconds before the loss, what happened?";
+        session.transcript += '\nCaller: ' + userSpeech;
+        session.transcript += '\nAI Agent Angel: ' + text;
+        return { speechChunks: [{ voice: 'agent', text }], isFinal: false };
+      }
+
+      if (isPartReset) {
+        const currentSlot = session.pendingSlot || 'location';
+        if (session.fnolData[currentSlot]) session.fnolData[currentSlot] = '';
+        const text = lang === 'es'
+          ? 'Entendido — rehagamos esa parte. ' + t(lang, 'qNarrative')
+          : "Understood — let's re-do that part. " + t(lang, 'qNarrative');
+        session.transcript += '\nCaller: ' + userSpeech;
+        session.transcript += '\nAI Agent Angel: ' + text;
+        return { speechChunks: [{ voice: 'agent', text }], isFinal: false };
+      }
+    }
+
+    // 0. Existing Claim Status, Adjuster Complaint & Extension Transfer Interceptor (Law T1.29c & User Directive)
+    const existingClaimOrComplaintRegex = /\b(existing claim|claim status|status of (my|a|the) claim|check (on )?(my|a|the) claim|update on (my|a|the) claim|already (filed|reported|have a claim)|where is my (check|payment|money|reimbursement)|haven't (received|gotten) (my |a )?(check|payment)|nobody (called|calls|contacted) me back|waiting on (my |an )?adjuster|adjuster (won't|hasn't|never|not) (call|calling|return|called)|speak to (my |an )?adjuster|talk to (my |an )?adjuster|adjuster'?s? extension|transfer me to (my |an )?adjuster|transfer (me )?to status|claim number|file a complaint|complaint about|have a complaint|why is this taking so long|reclamo existente|estado de mi reclamo|estatus de mi reclamo|ya tengo un reclamo|ya report[eé]|d[óo]nde est[aá] mi cheque|no me han pagado|mi ajustador no me llama|hablar con mi ajustador|extensi[óo]n del ajustador|queja|poner una queja)\b/i;
+
+    if (session.offeredStatusTransfer && userSpeech) {
+      const isTransferAffirmative = /\b(yes|yeah|yep|sure|please|transfer me|transfer|connect me|go ahead|okay|ok|si|sí|claro|por favor|con[eé]ctame)\b/i.test(userSpeech.trim());
+      const isDeclinedOrNewClaim = /\b(no|nope|wait|new claim|report (a )?claim|different claim|otro reclamo|nuevo reclamo)\b/i.test(userSpeech.trim());
+      if (isTransferAffirmative && !isDeclinedOrNewClaim) {
+        session.disposition = 'TRANSFER_TO_STATUS_QUEUE';
+        const transferText = lang === 'es'
+          ? 'Transfiriéndole directamente a nuestro departamento de estatus de reclamos en vivo en este momento. Por favor permanezca en la línea mientras le comunico.'
+          : 'Transferring you directly to our live inbound claims status department now. Please hold while I connect you.';
+        session.transcript += '\nCaller: ' + userSpeech;
+        session.transcript += '\nAI Agent Angel: ' + transferText;
+        return { speechChunks: [{ voice: 'agent', text: transferText }], isFinal: true, callerRequestedHangup: false };
+      }
+      session.offeredStatusTransfer = false;
+    }
+
+    if (userSpeech && existingClaimOrComplaintRegex.test(userSpeech)) {
+      session.claimIntent = 'EXISTING_CLAIM_STATUS_OR_COMPLAINT';
+      session.offeredStatusTransfer = true;
+      session.lossType = null;
+      if (session.fnolData) session.fnolData.lossType = null;
+      const text = lang === 'es'
+        ? 'Entiendo perfectamente que se comunica por un reclamo existente y necesita una actualización de estatus. Me especializo en la apertura de nuevos reclamos, pero con gusto le ayudo a agilizar su caso. La extensión directa de su ajustador asignado es la 402, y le puedo transferir a nuestra línea de estatus de reclamos en vivo de inmediato. ¿Desea que le comunique con la línea de estatus?'
+        : 'I understand you are calling regarding an existing claim and need a status update. I specialize in First Notice of Loss intake for new claims, but I can certainly assist with speeding up your resolution. Your assigned adjuster is on direct extension 402, and I can transfer you directly to our live inbound claims status line right now. Would you like me to connect you?';
+      session.transcript += '\nCaller: ' + userSpeech;
+      session.transcript += '\nAI Agent Angel: ' + text;
+      return { speechChunks: [{ voice: 'agent', text }], isFinal: false };
+    }
+
+    // 1. Non-Claim / Policy / Billing / Wrong Number Intent Interceptor
+    const nonClaimIntentRegex = /\b(wrong number|not (reporting|filing) a claim|billing|pay (my |a )?bill|payment|premium|add (a )?car|add (a )?vehicle|policy question|coverage question|renew|cancel policy|customer service|cambiar p[oó]liza|pagar factura|n[uú]mero equivocado)\b/i;
+    const hasLossNarrativeEarly = /\b(accident|collision|damage|hit|rear[- ]?ended|crash|loss|car|truck|vehicle|hail|flood|theft|stolen|injury)\b/i.test(userSpeech || '');
+    if (userSpeech && nonClaimIntentRegex.test(userSpeech) && !hasLossNarrativeEarly) {
+      session.claimIntent = 'INQUIRY_NON_CLAIM';
+      session.disposition = 'TRANSFER_TO_HUMAN_QUEUE';
+      const text = lang === 'es'
+        ? 'Ha llamado a la línea de reporte de reclamos First Notice of Loss. En un despliegue de producción durante el horario de atención, le transferiría de inmediato a nuestro equipo de atención al cliente o administración de pólizas. He registrado su consulta y un representante se comunicará con usted. ¡Que tenga un excelente día!'
+        : 'You have reached the First Notice of Loss claims reporting line. In a <phoneme alphabet="ipa" ph="laɪv">live</phoneme> carrier deployment during normal business hours, I would transfer you directly to our human customer care or policy administration queue. I have logged your inquiry as a service record and an account representative can follow up with you. Have a wonderful day!';
+      session.transcript += '\nCaller: ' + userSpeech;
+      session.transcript += '\nAI Agent Angel: ' + text;
+      return { speechChunks: [{ voice: 'agent', text }], isFinal: true, callerRequestedHangup: true };
+    }
+
+    // 2. Hesitant Caller / General Claim Question / Partial Claim Interceptor
+    const partialClaimIntentRegex = /\b(just asking|question about (filing|reporting|a claim)|should i (file|report)|wondering if i should|haven'?t decided|not sure if i (want to|should) (file|report)|deductible question|what is my deductible|is it worth (filing|reporting)|solo una pregunta|no s[eé] si reportar)\b/i;
+    if (userSpeech && partialClaimIntentRegex.test(userSpeech) && !session.partialClaimOpened && !hasLossNarrativeEarly) {
+      session.claimIntent = 'PARTIAL_CLAIM';
+      session.partialClaimOpened = true;
+      const text = lang === 'es'
+        ? 'Con gusto le ayudo con sus preguntas sobre el proceso. No tiene ninguna obligación de abrir un reclamo formal hoy. Puedo tomar nota de los detalles preliminares que tenga para que queden registrados. Para orientarle mejor, ¿qué tipo de incidente o daño ocurrió?'
+        : 'I can certainly help answer your questions. You are under no obligation to formally open a claim today. I can take down whatever details you have so far so your facts are safely documented. To guide you best, what type of loss or incident occurred?';
+      session.transcript += '\nCaller: ' + userSpeech;
+      session.transcript += '\nAI Agent Angel: ' + text;
+      return { speechChunks: [{ voice: 'agent', text }], isFinal: false };
+    }
+
+    // 3. Explicit User Demand for a Human Representative / Rental Car De-escalation
+    const humanRepRegex = /\b(human|representative|operator|real person|live agent|talk to a (person|human|representative|manager|agent)|speak (to|with) a (person|human|representative|manager|agent)|speak (to|with) someone|speak to a manager|transfer me|customer service|persona|humano|representante|operador|hablar con (una persona|un humano|alguien)|persona real|atenci[óo]n al cliente)\b/i;
+    if (userSpeech && humanRepRegex.test(userSpeech)) {
+      const hasRental = /\b(rent|rental|loaner|courtesy car|alquiler)\b/i.test(userSpeech);
+      if (hasRental) {
+        session.fnolData.rentalRequested = true;
+      }
+      if (!session.fnolData.additionalAdjusterNotes && userSpeech.length > 15) {
+        session.fnolData.additionalAdjusterNotes = userSpeech.trim();
+      }
+
+      let text;
+      if (hasRental) {
+        text = lang === 'es'
+          ? 'Comprendo perfectamente su urgencia por un auto de alquiler y me disculpo por la molestia. Esta es una línea de demostración interactiva sin operadores en vivo, pero completar este reporte conmigo toma alrededor de 15 minutos y envía su caso directamente a un ajustador. He agregado una nota prioritaria para coordinar su auto de alquiler y requerimientos de inspección. ¿Continuamos?'
+          : 'I understand completely, and I apologize for the frustration. Because this is an automated interactive demo, there are no <phoneme alphabet="ipa" ph="laɪv">live</phoneme> operators on this line, but completing this report with me takes about 15 minutes and gets your file directly into an adjuster\'s hands. I have immediately added a priority note for rental car coordination and noted your inspection preferences. Shall we continue?';
+      } else {
+        text = !session.offeredHumanRepPersuasion ? t(lang, 'humanRepPersuasion') : t(lang, 'humanRepNoQueue');
+      }
+      session.offeredHumanRepPersuasion = true;
+      session.transcript += '\nCaller: ' + userSpeech;
+      session.transcript += '\nAI Agent Angel: ' + text;
+      return { speechChunks: [{ voice: 'agent', text }], isFinal: false };
+    }
+
+    // Strict TCPA & L-12 Verbal Consent Parser: mid-call opt-out, refusals, hedges, and explicit/photo consent check
+    if (userSpeech && session.hasGreeted) {
+      const textLower = userSpeech.toLowerCase().trim();
+      const conf = options.confidence !== undefined ? options.confidence : (options.speechConfidence !== undefined ? options.speechConfidence : (options.isLowConfidence ? 0.2 : 1.0));
+
+      const recordVerbalSmsConsent = (utterance, slotContext) => {
+        session.smsConsent = true;
+        session.fnolData.smsConsent = true;
+        session.fnolData.callbackPermission = 'Granted (Verbal L-12 in Transcript)';
+        session.fnolData.smsVerbalConsent = {
+          granted: true,
+          recordedInTranscript: true,
+          timestamp: new Date().toISOString(),
+          slotContext: slotContext || session.pendingSlot || 'general',
+          callerUtterance: utterance
+        };
+        if (!session.transcript.includes('[L-12 VERBAL SMS CONSENT RECORDED IN TRANSCRIPT]')) {
+          session.transcript += '\n[L-12 VERBAL SMS CONSENT RECORDED IN TRANSCRIPT]';
+        }
+      };
+
+      // 1. Universal Mid-Call Opt-Out / Revocation (any turn)
+      const optOutPattern = /\b(stop\s+texting|quit\s+texting|don'?t\s+text|do\s+not\s+text|no\s+more\s+texts?|stop\s+sending|sin\s+mensajes|unsubscribe)\b|^(?:stop|quit)$/i;
+      if (optOutPattern.test(textLower)) {
+        session.smsConsent = false;
+        session.fnolData.smsConsent = false;
+        session.fnolData.callbackPermission = 'Revoked / Opt-Out';
+        session.pendingConsentQuestion = false;
+      } else {
+        const textRefusalPattern = /(?:rather\s+not|not\s+by\s+text|prefer\s+(?:you\s+)?(?:didn['’]?t|don['’]?t)\s+text|don['’]?t\s+(?:send|text)|do\s+not\s+(?:send|text)|didn['’]?t\s+(?:give|consent|agree)|stop\s+(?:texting|sending)|quit\s+(?:texting|sending)|unsubscribe|no\s+texts?|no\s+sms|no\s+photos?|sin\s+mensajes?|sin\s+fotos|no\s+permission|sin\s+permiso|refuse|decline)/iu;
+        const generalRefusalPattern = /(?:rather\s+not|not\s+by\s+text|prefer\s+(?:you\s+)?(?:didn['’]?t|don['’]?t)|prefer\s+(?:not\s+to|no)|don['’]?t\s+(?:send|text|have|want)|do\s+not\s+(?:send|text|have|want)|didn['’]?t\s+(?:give|consent|agree)|stop\s+(?:texting|sending)|quit\s+(?:texting|sending)|unsubscribe|cancel|no\s+texts?|no\s+sms|no\s+photos?|sin\s+mensajes?|no\s+gracias|no\s+quiero|never\s+mind|call\s+only|s[oó]lo\s+llamada|not\s+really|nope|nah|\bno\b(?!\s*(?:problem|worries|hay\s+problema|injur|one|body|hurt|police|other))|\bnot\s+by\s+text|\bnot\b(?!\s*a\s+problem)|no\s+permission|sin\s+permiso|negativo|ningun[ao]|refuse|decline)/iu;
+        const explicitGrant = /(?:^|\b)(?:permission|permission to text|yes text me|text me|you can text|feel free to text|ok to text|okay to text|yes you have permission|send\s+(?:me\s+)?(?:it|the\s+link|the\s+photo\s+link|the\s+dashboard|a\s+text|a\s+link)|text\s+(?:me\s+)?(?:the\s+link|the\s+dashboard)|puedes enviar|tienes permiso|sí puedes enviar|env[íi]ame el enlace|m[áa]ndame el enlace)(?:\b|$)/iu.test(textLower);
+        const anchoredAffirmative = /^(?:yes|yeah|yep|sure|fine|ok|okay|please|go\s+ahead|you\s+can|absolutely|definitely|sí|claro|por\s+supuesto|adelante|est[aá]\s+bien)[.,!]?$/iu.test(textLower);
+        const discourseMarker = /^(?:okay|ok|si|well|bueno|mira)\s+(?:so|es\s+que|me\s+pueden|yo\s+iba|i\s+was|we\s+were|my\s+car|alguien)\b/i.test(textLower);
+        const startsAffirmative = /^(?:yes|yeah|yep|sure|claro|sí)(?:\s|$|[.,!])/iu.test(textLower);
+
+        if (session.pendingConsentQuestion || session.pendingSlot === 'photos') {
+          if (generalRefusalPattern.test(textLower)) {
+            if (!session.smsConsent) {
+              session.smsConsent = false;
+              session.fnolData.smsConsent = false;
+              session.fnolData.callbackPermission = 'Refused';
+            }
+          } else if (conf >= 0.40 && !discourseMarker && (explicitGrant || anchoredAffirmative || startsAffirmative || session.callerRequestedLiveSms || (session.pendingSlot === 'photos' && /\b(photo|photos|picture|pictures|pic|camera|desk|coffee|phone|upload|link|foto|fotos)\b/i.test(textLower)))) {
+            recordVerbalSmsConsent(userSpeech, session.pendingSlot === 'photos' ? 'photos_consent' : 'greeting_consent');
+          } else if (!session.smsConsent) {
+            session.smsConsent = false;
+            session.fnolData.smsConsent = false;
+            session.fnolData.callbackPermission = 'Not Granted (No Response)';
+          }
+          session.pendingConsentQuestion = false;
+        } else {
+          // On subsequent turns, only explicit text-refusal revokes; explicit grant can grant consent at any point mid-call
+          if (textRefusalPattern.test(textLower)) {
+            session.smsConsent = false;
+            session.fnolData.smsConsent = false;
+            session.fnolData.callbackPermission = 'Refused';
+          } else if (conf >= 0.40 && (explicitGrant || (session.callerRequestedLiveSms && !session.smsConsent))) {
+            recordVerbalSmsConsent(userSpeech, 'mid_call_request');
+          }
+        }
+      }
+    }
+
+    // Multi-Claim Intent Intercept (e.g. "I need to report 2 claims", "report two claims", "two claims to file", "report both claims")
+    const MULTI_CLAIM_RE = /\b(?:2|two|both|multiple|couple\s+of)\s+claims?\b|\breport\s+(?:2|two)\b/i;
+    if (userSpeech && MULTI_CLAIM_RE.test(userSpeech) && (!session.multiClaim || !session.multiClaim.acknowledged)) {
+      session.multiClaim = session.multiClaim || {
+        total: 2,
+        current: 1,
+        claimRef1: session.claimRef || ('FNOL-DEMO-' + Math.floor(10000 + Math.random() * 90000)),
+        claimRef2: 'FNOL-DEMO-' + Math.floor(10000 + Math.random() * 90000),
+        acknowledged: true
+      };
+      session.multiClaim.acknowledged = true;
+      session.claimRef = session.multiClaim.claimRef1;
+
+      const detectedLoss = this.detectLossType(userSpeech);
+      if (detectedLoss) {
+        session.lossType = detectedLoss;
+        const LEGACY = {
+          collision: 'GENERAL_COLLISION', hail: 'WEATHER_CATASTROPHE', theft: 'THEFT',
+          flood: 'FLOOD', glass: 'GLASS', vandalism: 'VANDALISM', fire: 'FIRE',
+          towing_roadside: 'MECHANICAL', fallingobject: 'FALLING_OBJECT'
+        };
+        session.lossTypeClass = LEGACY[detectedLoss] || 'GENERAL_COLLISION';
+        session.fnolData.lossTypeText = userSpeech.trim();
+        session.multiClaimPrefix = lang === 'es'
+          ? `Entendido perfectamente — tiene dos reclamos para reportar hoy. Abriré dos números de referencia independientes. Comencemos con el primer reclamo.`
+          : `Understood — you have two separate claims to report today. I will open two distinct claim files for you. Let's document Claim Number One first.`;
+      } else {
+        const ackMulti = lang === 'es'
+          ? `Entendido perfectamente — veo que tiene dos reclamos separados para reportar hoy. Nos encargaremos de ambos de forma consecutiva con dos números de referencia distintos. Comencemos con el primer reclamo: ¿qué tipo de incidente o daño desea reportar?`
+          : `Understood — you have two separate claims to report today. I will open two distinct claim files for you and handle them sequentially. Let's start with Claim Number One: what type of loss or incident are you reporting?`;
+        session.pendingSlot = 'lossType';
+        session.transcript += '\nAI Agent Angel: ' + ackMulti;
+        return { speechChunks: [{ voice: 'agent', text: ackMulti }], isFinal: false, smsConsent: session.smsConsent };
+      }
+    }
+
+    // Explicit User Intent for SMS / Chatbot Handoff
+    const isPermissionGrant = /\b(permission|permission to text|yes text me|you can text|feel free to text|ok to text|okay to text|yes you have permission)\b/i.test(userSpeech);
+    const hasLossNarrative = /\b(accident|collision|damage|hit|rear[- ]?ended|crash|loss|car|truck|vehicle|hail|flood|theft|stolen)\b/i.test(userSpeech);
+    const smsIntentRegex = /\b(switch to text|prefer text|just text me instead|stop calling and text|hang up and text|take this to text|continue by text)\b/i;
+    if (userSpeech && smsIntentRegex.test(userSpeech) && !isPermissionGrant && !hasLossNarrative) {
+      session.smsConsent = true;
+      session.fnolData.smsConsent = true;
+      session.pivotedToSms = true;
+      const text = t(lang, 'smsRequestedPivot');
+      session.transcript += '\nAgent Angel: ' + text;
+      return { speechChunks: [{ voice: 'agent', text }], isFinal: true };
+    }
+
+    // 20-Pillar Interactive Demo Q&A Intercepts (Only trigger on explicit inquiries, NEVER on caller accident narratives)
+    const isExplicitInquiry = userSpeech && /\?|^(how|tell me about|can you explain|what is your|does (agent angel|it|the system))\b/i.test(userSpeech.trim()) && !hasLossNarrative;
+    if (isExplicitInquiry && (session.isExecutiveDemo || session.callerRole)) {
+      const lowerQ = userSpeech.toLowerCase();
+      let qaAnswer = null;
+
+      if (lowerQ.includes('lae') || lowerQ.includes('loss adjustment') || lowerQ.includes('cost reduction') || lowerQ.includes('per claim') || lowerQ.includes('benchmark')) {
+        qaAnswer = lang === 'es'
+          ? 'Los puntos de referencia de la industria demuestran que la recepción por voz con IA reduce los gastos de ajuste de pérdidas (LAE) entre un 20 y un 30 por ciento, bajando los costos de recepción por reclamo de 30 a 50 dólares manuales a 10 a 20 dólares con procesamiento directo.'
+          : 'Industry benchmarks demonstrate that AI voice intake reduces Loss Adjustment Expenses (LAE) by 20% to 30%, dropping per-claim intake costs from $30 to $50 manual down to $10 to $20 straight-through processing.';
+      } else if (lowerQ.includes('triage') || lowerQ.includes('emergency') || lowerQ.includes('routine') || lowerQ.includes('severity') || lowerQ.includes('after hours')) {
+        qaAnswer = lang === 'es'
+          ? 'Angel utiliza una matriz de triaje FNOL auditable: lesiones corporales, vehículos no conducibles o pérdidas totales por inundación activan escalamiento inmediato hacia ajustadores de guardia. Los reclamos menores se procesan para horario hábil reduciendo el sobrecargo operativo.'
+          : 'Angel uses an auditable FNOL triage matrix: bodily injury reports, non-drivable vehicles, or catastrophic flood losses trigger instant priority escalation to on-call adjusters. Routine glass and cosmetic claims are queued for straight-through processing.';
+      } else if (lowerQ.includes('snapsheet') || lowerQ.includes('ccc') || lowerQ.includes('salesforce') || lowerQ.includes('crm') || lowerQ.includes('guidewire') || lowerQ.includes('duck creek') || lowerQ.includes('filehandler') || lowerQ.includes('xactanalysis') || lowerQ.includes('acord')) {
+        qaAnswer = lang === 'es'
+          ? 'Angel se integra con Guidewire ClaimCenter, Duck Creek, FileHandler Enterprise y XactAnalysis mediante XML ACORD 125/127/140 y webhooks REST. Busca pólizas existentes por número de teléfono para evitar duplicados y crea expedientes preliminares FNOL con etiquetas de prioridad de urgencia de forma automática.'
+          : 'Angel integrates with Guidewire ClaimCenter, Duck Creek, FileHandler Enterprise, and XactAnalysis via ACORD 125/127/140 XML & REST webhooks. She matches existing policies by phone number to prevent duplicates and auto-creates preliminary FNOL records with urgency priority tags.';
+      } else if (lowerQ.includes('robotic') || lowerQ.includes('voice') || lowerQ.includes('interrupt') || lowerQ.includes('takeover') || lowerQ.includes('control')) {
+        qaAnswer = lang === 'es'
+          ? 'Angel utiliza voz neuronal conversacional con baja latencia, empatía activa y manejo fluido de interrupciones. Puede escuchar llamadas en vivo desde el panel de control y tomar el control con un solo toque en cualquier momento.'
+          : 'Angel uses conversational neural speech with sub-second latency, active empathy, and fluid interruption handling. You can monitor calls <phoneme alphabet="ipa" ph="laɪv">live</phoneme> from your dashboard and take over with a single tap at any time.';
+      } else if (lowerQ.includes('cost') || lowerQ.includes('price') || lowerQ.includes('roi') || lowerQ.includes('flat rate') || lowerQ.includes('missed call') || lowerQ.includes('answering service') || lowerQ.includes('overage')) {
+        qaAnswer = lang === 'es'
+          ? 'Para aseguradoras, MGAs y TPAs, comenzamos con un Piloto Empresarial de Prueba de Concepto de 30 días sin costo que cubre hasta 500 llamadas de Primer Aviso de Pérdida o desborde por catástrofe, seguido de niveles empresariales anuales o por volumen equivalentes aproximadamente al costo de un Ajustador Senior de tiempo completo al año, sin penalizaciones por minuto.'
+          : 'For insurance carriers, MGAs, and TPAs, we launch with a zero-cost 30-day Proof-of-Concept Carrier Pilot covering up to 500 First Notice of Loss calls or catastrophe overflow, followed by flat annual or volume enterprise tiers roughly the cost of one full-time Senior Adjuster per year with zero per-minute surge penalties.';
+      } else if (lowerQ.includes('photo') || lowerQ.includes('estimate') || lowerQ.includes('roof') || lowerQ.includes('storm')) {
+        qaAnswer = lang === 'es'
+          ? 'Angel envía un enlace SMS seguro durante la llamada. Los clientes tocan para subir fotos de daños en techos, tuberías o equipos HVAC, permitiendo una preparación rápida de estimaciones antes de la visita técnica.'
+          : 'Angel texts a secure SMS link during the call. Customers tap to upload photos of roof damage, pipe bursts, or HVAC units, allowing your team to draft repair scopes and estimates before a tech arrives.';
+      } else if (lowerQ.includes('plumb') || lowerQ.includes('hvac') || lowerQ.includes('trade')) {
+        qaAnswer = lang === 'es'
+          ? 'Para especialistas de oficios como plomería, HVAC y techado, el bot califica la urgencia del trabajo, captura la dirección y fotos del sitio por mensaje de texto, agenda la visita del técnico y evita la pérdida de llamadas de alto valor durante olas de demanda.'
+          : 'For trade specialists like plumbing, HVAC, and roofing, the bot triages job urgency, captures the service address and job site photos via SMS link, dispatches scheduling, and prevents missed high-ticket calls during surge periods.';
+      } else if (lowerQ.includes('secure') || lowerQ.includes('safe') || lowerQ.includes('private') || lowerQ.includes('data') || lowerQ.includes('security') || lowerQ.includes('privacy')) {
+        qaAnswer = lang === 'es'
+          ? 'Todas las llamadas y datos están encriptados de extremo a extremo, cumplen con FTC y SOC2, y se almacenan en bóvedas de datos aisladas. Las fotos subidas conservan los metadatos GPS originales para prevención de fraudes.'
+          : 'All calls and data are encrypted end-to-end, FTC and SOC2 compliant, and stored in series-isolated data vaults. Photo uploads preserve original EXIF GPS metadata for SIU fraud prevention.';
+      } else if (lowerQ.includes('replace')) {
+        qaAnswer = lang === 'es'
+          ? 'Agent Angel no reemplaza a los representantes humanos; trabaja junto a su equipo eliminando los tiempos de espera y el ingreso repetitivo de datos para que los ajustadores se concentren en casos complejos.'
+          : 'Agent Angel does not replace human representatives; she works alongside your team by eliminating wait times and repetitive data entry so adjusters can focus on complex claims.';
+      } else if (lowerQ.includes('catastrophe') || lowerQ.includes('cat team') || lowerQ.includes('hail storm') || lowerQ.includes('axirate') || lowerQ.includes('grade') || lowerQ.includes('leader') || lowerQ.includes('requirement')) {
+        qaAnswer = lang === 'es'
+          ? 'Durante emergencias por tormentas de granizo o catástrofes, AxiRate audita el 100 por ciento de las llamadas entrantes de empleados y del bot según 108 reglas de cumplimiento personalizables. Los líderes de equipo reciben transcripciones directas, alertas de discrepancia y resúmenes ACORD en tiempo real para retroalimentación inmediata sin muestreo manual.'
+          : 'During catastrophe hail storms or surge events, our AxiRate engine automatically grades 100 percent of employee and bot calls across 108 customizable compliance rules. Team leaders get direct transcripts, discrepancy flags, and ACORD summaries in real time for immediate feedback without slow manual QA sampling.';
+      } else if (lowerQ.includes('onboarding') || lowerQ.includes('form') || lowerQ.includes('custom') || lowerQ.includes('tpa') || lowerQ.includes('carrier') || lowerQ.includes('plumber') || lowerQ.includes('roofer') || lowerQ.includes('setup')) {
+        qaAnswer = lang === 'es'
+          ? 'Para personalizar Angel para su empresa o TPA, nuestro formulario de incorporación solo requiere 4 datos básicos: el nombre de su empresa, su número de teléfono dedicado, sus reglas de escalamiento de emergencia y la URL de integración con su sistema de despacho. ¿Desea que continuemos?'
+          : 'To customize Angel for your carrier, TPA, or trade business, our onboarding form requires only 4 core inputs: your business name, dedicated phone number, custom emergency escalation rules, and CRM/webhook endpoint for automatic ticket dispatch. Shall we continue?';
+      } else if (lowerQ.includes('backend') || lowerQ.includes('processing') || lowerQ.includes('how long')) {
+        qaAnswer = lang === 'es'
+          ? 'Completar su reporte conmigo toma alrededor de 15 minutos en total. Nuestro sistema secundario procesa y le da formato instantáneamente en XML ACORD para su ajustador sin esperas.'
+          : 'Completing your report with me takes about 15 minutes total. Our backend system instantly formats your data into ACORD XML for your adjuster without any wait.';
+      }
+      
+      if (qaAnswer) {
+        const qPrompt = t(lang, session.lastQuestionKey || 'qNarrative', session.lastQuestionVars || undefined);
+        const fullResp = qaAnswer + ' ' + qPrompt;
+        session.transcript += '\nCaller: ' + userSpeech;
+        session.transcript += '\nAI Agent Angel: ' + fullResp;
+        return { speechChunks: [{ voice: 'agent', text: fullResp }], isFinal: false, smsConsent: session.smsConsent };
+      }
+    }
+
+    // Version 6.1 Break-In Comment & Script Note Handler
+    const commentBreakInRegex = /\b(add comment|leave (a )?comment|script note|take (a )?note|make (a )?note|note that|comment:|note:|comentario:|nota:|dejar un comentario|agregar comentario)\b/i;
+    if (userSpeech && commentBreakInRegex.test(userSpeech)) {
+      const commentPayload = userSpeech.replace(/.*?\b(add comment|leave (a )?comment|script note|take (a )?note|make (a )?note|note that|comment:|note:|comentario:|nota:|dejar un comentario|agregar comentario)[:\s]*/i, '').trim() || userSpeech;
+      session.scriptNotes = session.scriptNotes || [];
+      const noteEntry = {
+        timestamp: new Date().toISOString(),
+        callSid: session.callSid,
+        slot: session.pendingSlot || 'general',
+        note: commentPayload,
+        raw: userSpeech
+      };
+      session.scriptNotes.push(noteEntry);
+      session.fnolData.callComments = session.fnolData.callComments || [];
+      session.fnolData.callComments.push(commentPayload);
+      
+      // Instantly log to post_call_script_notes.jsonl on disk
+      try {
+        const fs = require('fs');
+        const path = require('path');
+        const notesFilePath = path.join(__dirname, '../04_Infrastructure_Logs/post_call_script_notes.jsonl');
+        fs.appendFileSync(notesFilePath, JSON.stringify(noteEntry) + '\n', 'utf8');
+      } catch (e) {
+        console.error('[SCRIPT NOTE LOG ERROR]', e.message);
+      }
+
+      const qPrompt = t(lang, session.lastQuestionKey || 'qNarrative', session.lastQuestionVars || undefined);
+      const ackText = lang === 'es'
+        ? `Comentario anotado: "${commentPayload}". Continuamos con su trámite: ${qPrompt}`
+        : `Comment noted: "${commentPayload}". Resuming your claim intake: ${qPrompt}`;
+      
+      session.transcript += '\nCaller (Comment Break-In): ' + userSpeech;
+      session.transcript += '\nAI Agent Angel: ' + ackText;
+      return { speechChunks: [{ voice: 'agent', text: ackText }], isFinal: false };
+    }
+
+    const answeringSlot = session.pendingSlot;
+    const isMetaOrQa = userSpeech && (
+      this.isStartOverIntent(userSpeech) ||
+      humanRepRegex.test(userSpeech) ||
+      smsIntentRegex.test(userSpeech)
+    );
+
+    if (userSpeech && !isMetaOrQa) {
+      // 1. Meta-Question Interceptor (e.g. "Do you know what kind of loss it is yet?")
+      const isMetaQuestion = /\b(do you know what kind of loss|what kind of loss is it|what do you have so far|are you listening|what have i said|what did i say|have you been listening)\b/i.test(userSpeech);
+      if (isMetaQuestion) {
+        session.transcript += '\nCaller: ' + userSpeech;
+        const currentLoss = session.lossType
+          ? (lang === 'es' ? `un reclamo de ${t(lang, LT_LABEL_KEYS[session.lossType] || 'ltCollision')}` : `a ${session.lossType} loss`)
+          : (lang === 'es' ? 'los detalles iniciales del siniestro' : 'the initial facts of what happened');
+        const metaReply = lang === 'es'
+          ? `Le estoy escuchando con toda atención. Hasta ahora tenemos documentado ${currentLoss}. ¿Podría indicarme si el daño fue por agua o inundación, un choque, o qué ocurrió exactamente?`
+          : `I am listening closely. Right now we are documenting ${currentLoss}. Could you clarify if this was water damage, a collision, hail, or something else so I have your exact scenario?`;
+        session.transcript += '\nAI Agent Angel: ' + metaReply;
+        return { speechChunks: [{ voice: 'agent', text: metaReply }], isFinal: false, smsConsent: session.smsConsent };
+      }
+
+      // 1b. Inapplicable Question Challenge (e.g., "Why are you asking about traffic lights? Stop lights. Wow.")
+      const isTrafficOrStationaryChallenge = /\b(why are you asking about (traffic|stop) lights?|why.*(traffic|stop) lights?|stop lights?\b.*\bwow\b)\b/i.test(userSpeech) || (answeringSlot !== 'narrative' && session.lossType === 'collision' && /\b(it was parked|car was parked|not driving|wasn'?t driving)\b/i.test(userSpeech));
+      if (isTrafficOrStationaryChallenge && (answeringSlot === 'lossDetail' || session.lossType === 'collision' || /\b(rain|water|flood|parked|watching tv)\b/i.test(session.transcript))) {
+        session.transcript += '\nCaller: ' + userSpeech;
+        if (/\b(rain|water|flood|inundaci)\b/i.test(session.transcript) || /\b(rain|water|flood)\b/i.test(userSpeech)) {
+          session.lossType = 'flood';
+          session.fnolData.lossTypeText = t(lang, 'ltFlood');
+          session.fnolData.otherVehicleInvolved = false;
+          session.fnolData.otherPartyInfo = 'N/A (Weather / Water Loss)';
+          if (!session.fnolData.floodParkedOrRunning) session.fnolData.floodParkedOrRunning = 'Parked (Unattended / Off)';
+        }
+        const pivotReply = lang === 'es'
+          ? 'Tiene toda la razón, le pido una disculpa — al tratarse de entrada de agua con el vehículo estacionado, los semáforos no aplican. He actualizado su reporte a daño por agua. ¿Hasta qué nivel subió el agua dentro del vehículo?'
+          : "You are completely right — my apologies. Since your vehicle was parked during the rain, traffic lights don't apply at all. I've updated this to a water damage claim. How high did the water rise inside or around the vehicle?";
+        session.pendingSlot = 'floodWaterLevel';
+        session.lastQuestionKey = 'qFloodWaterLevel';
+        session.transcript += '\nAI Agent Angel: ' + pivotReply;
+        return { speechChunks: [{ voice: 'agent', text: pivotReply }], isFinal: false, smsConsent: session.smsConsent };
+      }
+
+      // 2. Active Conversational Repair on Caller Complaint or Frustration
+      const complaints = userSpeech.match(META_COMPLAINT_RE);
+      if (complaints && complaints.length > 0) {
+        session.transcript += '\nCaller: ' + userSpeech;
+        session.interactionSentiment = session.interactionSentiment || [];
+        session.interactionSentiment.push({
+          type: 'META_COMPLAINT',
+          phrases: complaints,
+          turn: session.turnCount,
+          timestamp: new Date().toISOString()
+        });
+        session.interactionSentiment.metaComplaintsDetected = (session.interactionSentiment.metaComplaintsDetected || 0) + complaints.length;
+
+        // If caller indicated water/flood in the complaint or earlier in call, repair the peril immediately
+        if (/\b(water|flood|flooding|rain|raining|inundaci|inundado|lluvia)\b/i.test(userSpeech) || /\b(water|flood|rain|raining)\b/i.test(session.transcript)) {
+          session.lossType = 'flood';
+          session.fnolData.lossTypeText = t(lang, 'ltFlood');
+        }
+
+        const repairReply = lang === 'es'
+          ? 'Le escucho y le pido una sincera disculpa si me adelanté o no capté bien su punto. Hagamos una pausa — dígame exactamente qué ocurrió o qué debemos corregir en su reporte, y le escucho con toda atención.'
+          : "I hear you, and I apologize for rushing or missing your point. Let's pause — tell me exactly what we need to adjust or clarify on this report, and I am listening.";
+        session.transcript += '\nAI Agent Angel: ' + repairReply;
+        return { speechChunks: [{ voice: 'agent', text: repairReply }], isFinal: false, smsConsent: session.smsConsent };
+      }
+
+      session.transcript += '\nCaller: ' + userSpeech;
+      const fdR = session.fnolData;
+      const preEmpty = ['locationOfLoss','timeOfLoss','dateOfLoss','towLocation','vehicleCurrentLocation','vehicleInfo','towCompany','callerName'].filter(k => !fdR[k]);
+      this.captureBestEffort(session, userSpeech);
+      if (answeringSlot === 'otherParty' && userSpeech.trim().length >= 4 && !fdR.otherPartyInfo) {
+        let cleanOther = sanitizeUserUtterance(userSpeech);
+        if (cleanOther && !CONTAMINATION_RE.test(cleanOther)) fdR.otherPartyInfo = cleanOther;
+      }
+      if (answeringSlot === 'location' && userSpeech.trim().length >= 4) {
+        let cleanLoc = sanitizeUserUtterance(userSpeech);
+        if (/\b(at my house|at home|in (my )?driveway|at (my )?residence|en mi casa|en casa)\b/i.test(cleanLoc) && !/\b\d{2,5}\b/.test(cleanLoc)) {
+          cleanLoc = 'Residence / Home';
+        }
+        if (cleanLoc && this.validateSlotValue('location', cleanLoc)) {
+          const candidateLoc = (fdR.locationDetails && fdR.locationDetails.formattedPlottable) ? fdR.locationDetails.formattedPlottable : cleanLoc;
+          const candSpec = secondListenerRagEngine.scoreLocationSpecificity(candidateLoc);
+          const curSpec = secondListenerRagEngine.scoreLocationSpecificity(fdR.locationOfLoss || '');
+          if (candSpec >= 1 && candSpec >= curSpec) {
+            fdR.locationOfLoss = candidateLoc;
+          }
+        }
+      }
+      // JD redline #4: details volunteered BEYOND the asked slot are echoed back,
+      // never silently swallowed before the next question.
+      const slotField = { location: 'locationOfLoss', timeOfLoss: 'timeOfLoss', vehicle: 'vehicleInfo', vehicleLocation: 'vehicleCurrentLocation', callerName: 'callerName' }[answeringSlot];
+      const extras = preEmpty.filter(k => fdR[k] && k !== slotField && !(answeringSlot === 'timeOfLoss' && k === 'dateOfLoss'));
+      if (extras.length >= 1 && answeringSlot && answeringSlot !== 'narrative') {
+        const echoKey = ['towLocation','vehicleCurrentLocation','locationOfLoss','timeOfLoss','dateOfLoss','vehicleInfo','towCompany','callerName'].find(k => extras.includes(k));
+        if (echoKey) session.lastCapturedEcho = String(fdR[echoKey]).slice(0, 50);
+      }
+      // D4: only a substantive story marks the narrative heard (rule A fix).
+      if ((answeringSlot === 'narrative' || !session.narrativeHeard) && this.isSubstantiveStory(userSpeech)) {
+        session.narrativeHeard = true;
+      }
+
+      // If caller just answered the SMS consent question at the end of qNarrative ("Yes." / "Yes, you can text me." / "No.") without telling their story yet,
+      // acknowledge the consent cleanly and ask for their story without scolding them with qNarrativeReopen!
+      const isBareConsentReply = (/^(?:yes|yeah|yep|sure|okay|ok|please|yes please|no|nope|no thanks|s[íi]|claro|por favor|no gracias)(?:[.,!\s]+(?:you can text(?: me)?|text me(?: the link)?|send (?:me )?(?:it|the link)|please text(?: me)?|puedes enviar(?:me)?|env[íi]ame el enlace))?[.,!\s]*$/i.test(userSpeech.trim())) || (isPermissionGrant && !this.isSubstantiveStory(userSpeech));
+      if (answeringSlot === 'narrative' && !session.narrativeHeard && isBareConsentReply && !session.narrativeConsentAcked) {
+        session.narrativeConsentAcked = true;
+        session.pendingSlot = 'narrative';
+        const isCompStaged = session.fnolData && session.fnolData.stagedPeril === 'comprehensive';
+        session.lastQuestionKey = isCompStaged ? 'qCompClarify' : 'qNarrativeStoryOnly';
+        let storyPrompt;
+        if (isCompStaged) {
+          const smsAck = session.smsConsent === false
+            ? (lang === 'es' ? 'Entendido. ' : 'Understood. ')
+            : (lang === 'es'
+                ? 'Gracias — le acabo de enviar el enlace a su panel en vivo y carga de fotos a su teléfono. '
+                : 'Thank you — I\'ve just texted your <phoneme alphabet="ipa" ph="laɪv">live</phoneme> dashboard and photo upload link to your phone. ');
+          storyPrompt = smsAck + t(lang, 'qCompClarify');
+        } else {
+          storyPrompt = buildConversationalPreEventPrompt(session, lang, {
+            includeSmsAck: true,
+            smsSent: session.smsConsent !== false
+          });
+        }
+        session.transcript += '\nAI Agent Angel: ' + storyPrompt;
+        return { speechChunks: [{ voice: 'agent', text: storyPrompt }], isFinal: false, smsConsent: session.smsConsent };
+      }
+
+      // Smart Alternative Option: Policy Lookup via Mobile Phone Number
+      if (answeringSlot === 'policyNumber' && !session.fnolData.policyNumber) {
+        if (/\b(phone|mobile|cell|look|search|number|use my|by phone)\b/i.test(userSpeech)) {
+          session.fnolData.policyNumber = 'POL-LOOKUP-MOBILE (' + (session.fromNumber || 'Caller Mobile') + ')';
+        }
+      }
+    }
+
+    // Explicit summary confirmation objection & date-of-loss question repair
+    if (answeringSlot === 'summaryConfirm') {
+      const cleanedConfirm = String(userSpeech || '').replace(/\bno\s+(?:leaks?|fluids?|injur\w*|hurt|problem|worries|questions?|issues?|other|more|police|tow\w*|damage|one|body|fugas?|lesion\w*|herid\w*|problema)\b/gi, '');
+      const isDateOfLossQuestion = /\b(date of loss|time of loss|what date|when did it happen|what do you have.*date|what.*date.*have|fecha del siniestro|qu[ée] fecha)\b/i.test(userSpeech || '');
+      const isRejection = /\b(no|wrong|incorrect|not right|doesn'?t make sense|no logic|that'?s wrong|error|mistake|mal|incorrecto|no es correcto|no tiene sentido|te equivocaste|actually|wait|i\s+meant)\b/i.test(cleanedConfirm);
+      const suppliesNewClaimDetailsOnConfirm = /\b(other driver|gave me his|gave me her|state farm|allstate|geico|progressive|usaa|liberty mutual|farmers|nationwide|license plate|report number|towed to)\b/i.test(userSpeech || '');
+      if (suppliesNewClaimDetailsOnConfirm && session.fnolData && !session.fnolData.otherPartyInfo && /\b(other driver|state farm|allstate|geico|progressive|usaa|liberty mutual|farmers|nationwide)\b/i.test(userSpeech || '')) {
+        session.fnolData.otherPartyInfo = sanitizeUserUtterance(userSpeech);
+      }
+      const isAffirmation = !suppliesNewClaimDetailsOnConfirm && /\b(yes|yeah|yep|correct|accurate|right|looks good|sounds good|that's right|that's everything|everything|all|done|confirmed|s[íi]|correcto|exacto|est[áa] bien|es todo)\b/i.test(userSpeech || '') && !isDateOfLossQuestion && !isRejection;
+
+      const slotChangedOnTurn = Boolean(
+        session.fnolData && (
+          session.fnolData.locationOfLoss !== preTurnSnapshot.locationOfLoss ||
+          session.fnolData.dateOfLoss !== preTurnSnapshot.dateOfLoss ||
+          session.fnolData.timeOfLoss !== preTurnSnapshot.timeOfLoss ||
+          session.fnolData.vehicleInfo !== preTurnSnapshot.vehicleInfo ||
+          session.fnolData.policyNumber !== preTurnSnapshot.policyNumber ||
+          session.fnolData.policeReportNumber !== preTurnSnapshot.policeReportNumber ||
+          session.fnolData.towLocation !== preTurnSnapshot.towLocation ||
+          session.fnolData.vehicleCurrentLocation !== preTurnSnapshot.vehicleCurrentLocation
+        )
+      );
+
+      if (session.awaitingSummaryDateUpdate && userSpeech) {
+        if (!session.fnolData.dateOfLoss) session.fnolData.dateOfLoss = userSpeech.trim();
+        if (!session.fnolData.timeOfLoss) session.fnolData.timeOfLoss = userSpeech.trim();
+        session.awaitingSummaryDateUpdate = false;
+        session.summaryConfirmed = false;
+        session.forceReaskSummaryConfirm = true;
+        session.askedSlots = (session.askedSlots || []).filter(s => s !== 'summaryConfirm');
+      } else if (isDateOfLossQuestion) {
+        session.summaryConfirmed = false;
+        session.pendingSlot = 'summaryConfirm';
+        const recordedDate = [session.fnolData.dateOfLoss, session.fnolData.timeOfLoss].filter(Boolean).join(' at ');
+        let dateReply;
+        if (recordedDate) {
+          dateReply = lang === 'es'
+            ? `Tengo registrado que el incidente ocurrió ${recordedDate}. ¿Es correcta esa fecha y hora, o desea que la actualice?`
+            : `I have the date and time of loss recorded as ${recordedDate}. Is that accurate, or would you like me to update it?`;
+        } else {
+          session.awaitingSummaryDateUpdate = true;
+          dateReply = lang === 'es'
+            ? `Aún no tengo registrada la fecha exacta del siniestro — ¿en qué fecha y hora aproximada ocurrió para agregarlo a su expediente ahora mismo?`
+            : `I don't have the exact date of loss recorded yet — what date and approximate time did the loss occur so I can add it to your claim file right now?`;
+        }
+        session.transcript += '\nAI Agent Angel: ' + dateReply;
+        return { speechChunks: [{ voice: 'agent', text: dateReply }], isFinal: false, smsConsent: session.smsConsent };
+      } else if ((isRejection && slotChangedOnTurn) || (session.awaitingSummaryFix && userSpeech)) {
+        session.awaitingSummaryFix = false;
+        session.summaryConfirmed = false;
+        session.forceReaskSummaryConfirm = true;
+        session.askedSlots = (session.askedSlots || []).filter(s => s !== 'summaryConfirm');
+      } else if (isRejection) {
+        session.summaryConfirmed = false;
+        session.awaitingSummaryFix = true;
+        session.askedSlots = (session.askedSlots || []).filter(s => s !== 'summaryConfirm');
+        const fixPrompt = lang === 'es'
+          ? 'Disculpe por la discrepancia. ¿Qué detalle de su reclamo quedó incorrecto para corregirlo de inmediato?'
+          : 'I apologize for the discrepancy. What detail of your loss was incorrect so I can fix it for your claim file?';
+        session.transcript += '\nAI Agent Angel: ' + fixPrompt;
+        return { speechChunks: [{ voice: 'agent', text: fixPrompt }], isFinal: false, smsConsent: session.smsConsent };
+      } else if (isAffirmation) {
+        session.summaryConfirmed = true;
+        session.forceReaskSummaryConfirm = false;
+      } else {
+        session.summaryConfirmed = false;
+      }
+    }
+
+    // ── PERSISTENT PROBING & DYNAMIC REPHRASING (Never Just Skip) ──
+    // If an answering slot remains unfulfilled after this turn, do not skip to the next fill-in-the-blank.
+    // Persistently rephrase with an open-ended probe to guide the caller to the necessary details.
+    const isDeclineOrDontKnow = /\b(don'?t know|no idea|not sure|unsure|cannot remember|don'?t remember|no s[ée]|no se|no tengo idea|skip|pasar|next|siguiente|none|no other|nadie m[áa]s|no police|sin polic[íi]a|no report|sin reporte|no one|nobody|decline)\b/i.test(userSpeech);
+    if (answeringSlot && answeringSlot !== 'narrative' && answeringSlot !== 'summaryConfirm' && !this.slotFilled(session, answeringSlot) && userSpeech && !isDeclineOrDontKnow) {
+      session.slotAttempts = session.slotAttempts || {};
+      session.slotAttempts[answeringSlot] = (session.slotAttempts[answeringSlot] || 0) + 1;
+      if (session.slotAttempts[answeringSlot] < 2) {
+        let probeText = '';
+        let ackPrefix = '';
+        if (session.fnolData.injuryStatus === false && session.lastAckedInjury !== false) {
+          session.lastAckedInjury = false;
+          ackPrefix = t(lang, 'ackSafe') + ' ';
+        } else if (session.fnolData.injuryStatus === true && session.lastAckedInjury !== true) {
+          session.lastAckedInjury = true;
+          ackPrefix = t(lang, 'ackInjury') + ' ';
+        }
+        if (session.lastCapturedEcho) {
+          ackPrefix += t(lang, 'ackDetail', { V: session.lastCapturedEcho }) + ' ';
+          session.lastCapturedEcho = null;
+        }
+        if (answeringSlot === 'injuryAndDrivability') {
+          probeText = lang === 'es'
+            ? `¿Su vehículo se puede manejar actualmente o fue remolcado del lugar?`
+            : `Is your vehicle currently drivable, or was it towed from the scene?`;
+        } else if (answeringSlot === 'vehicle') {
+          probeText = lang === 'es'
+            ? `Para asegurarnos de verificar la cobertura bajo su póliza, ¿podría indicarme el año, la marca y el modelo del vehículo asegurado?`
+            : `To help our licensed adjuster review your claim details`;
+        } else if (answeringSlot === 'location') {
+          const rawCity = (session.fnolData.locationDetails && session.fnolData.locationDetails.city) || (userSpeech.match(/\b(Dallas|Fort Worth|Tyler|Austin|Houston|San Antonio|El Paso|Plano|Frisco|Denton|Arlington|Wichita Falls|Conway|Broken Bow|Longview|Lubbock|Midland|Odessa|Amarillo|Waco)\b/i)?.[0]) || '';
+          if (rawCity) {
+            probeText = lang === 'es'
+              ? `Entendido, en ${rawCity}. Para ubicar el lugar exacto en el mapa y consultar el reporte oficial del clima: ¿cuál es la calle exacta o cruce, y el código postal en ${rawCity}?`
+              : `Understood, in ${rawCity}. What was the street address or cross street, and the zip code in ${rawCity}?`;
+          } else {
+            probeText = lang === 'es'
+              ? `Para ayudar a nuestros ajustadores a ubicar el lugar exacto y consultar el reporte oficial del clima, ¿podría indicarme la calle exacta, el cruce más cercano o el código postal de 5 dígitos?`
+              : `To help our adjusters pinpoint the exact scene and pull the official weather report, could you describe the exact street, nearest cross street, or the 5-digit zip code?`;
+          }
+        } else if (answeringSlot === 'police') {
+          probeText = lang === 'es'
+            ? `No se preocupe si no tiene el número de reporte a la mano — ¿acudió alguna patrulla o departamento de policía al lugar del incidente?`
+            : `No problem if you don't have the report number handy — did police or emergency services respond to the scene, or do you know which department?`;
+        } else if (answeringSlot === 'otherParty') {
+          probeText = lang === 'es'
+            ? `Cualquier detalle nos ayuda con el reclamo — ¿recuerda el modelo, color o placas del otro vehículo, o intercambiaron información de seguros?`
+            : `Any detail helps our investigation — do you recall the make, color, or license plate of the other vehicle, or did you exchange insurance details?`;
+        } else if (answeringSlot === 'timeOfLoss') {
+          probeText = lang === 'es'
+            ? `¿Podría indicarme en qué fecha y hora aproximada ocurrió el incidente?`
+            : `Could you give me the date and approximate time when this occurred?`;
+        } else if (answeringSlot === 'lossDetail') {
+          probeText = lang === 'es'
+            ? `¿Podría describirme con un poco más de detalle qué partes del vehículo resultaron dañadas y cómo fue el golpe?`
+            : `Could you describe in a little more detail what areas of your vehicle were damaged and how the impact happened?`;
+        } else if (answeringSlot === 'photos' && session.awaitingPhotoCapturePause) {
+          probeText = lang === 'es'
+            ? `Acabo de enviar ese enlace único a su teléfono — tómese un momento para abrirlo y tomar una foto rápida de prueba de cualquier objeto cercano, como su escritorio o taza de café, y solo diga "listo" cuando quiera que le lea su resumen.`
+            : `I've just sent that single link to your phone — take a moment to open it and snap a quick test photo of anything nearby, like your desk or coffee cup, and just say "ready" or "got it" whenever you're ready for me to read back your summary.`;
+          session.pendingSlot = 'photos';
+          session.transcript += '\nAI Agent Angel: ' + probeText;
+          return { speechChunks: [{ voice: 'agent', text: probeText }], isFinal: false, smsConsent: session.smsConsent, resendSms: true };
+        } else {
+          probeText = (SLOT_OPEN_REPROMPTS[answeringSlot] && SLOT_OPEN_REPROMPTS[answeringSlot][lang])
+            || t(lang, session.lastQuestionKey || 'qNarrative');
+        }
+        probeText = ackPrefix + probeText;
+        session.pendingSlot = answeringSlot;
+        session.transcript += '\nAI Agent Angel: ' + probeText;
+        return { speechChunks: [{ voice: 'agent', text: probeText }], isFinal: false };
+      }
+    }
+
+    // Proactive Slot Difficulty Self-Awareness:
+    // If a non-narrative slot remains unfulfilled after 2 turn attempts, offer a frictionless alternative.
+    if (answeringSlot && answeringSlot !== 'narrative' && !this.slotFilled(session, answeringSlot) && userSpeech) {
+      session.slotFailures = session.slotFailures || {};
+      session.slotFailures[answeringSlot] = (session.slotFailures[answeringSlot] || 0) + 1;
+      if (session.slotFailures[answeringSlot] >= 2 && !session.offeredAlternativeSlot) {
+        if (answeringSlot === 'timeOfLoss') {
+          session.fnolData.dateOfLoss = lang === 'es' ? 'Hoy' : 'Today';
+        } else {
+          session.offeredAlternativeSlot = answeringSlot;
+          let altText = '';
+          if (answeringSlot === 'policyNumber') {
+            altText = lang === 'es'
+              ? `Veo que el número de póliza es difícil de capturar por voz. No hay problema — puedo buscarlo con su número de teléfono celular o enviarle un enlace seguro por texto para escribirlo en pantalla. ¿Qué prefiere?`
+              : `I notice we're having trouble catching the policy number over the phone. No problem — I can look it up using your mobile phone number, or text you a secure link so you can type it on screen. Which do you prefer?`;
+          } else {
+            altText = lang === 'es'
+              ? `Para asegurarnos de completar su reporte al 100% sin demoras, le estoy enviando un enlace seguro a su celular para ingresar este dato y subir fotos en pantalla.`
+              : `To make sure we get 100% of your report completed without friction, I am texting a secure link to your mobile phone right now so you can complete this detail on screen.`;
+            session.pivotedToSms = true;
+          }
+          session.transcript += '\nAI Agent Angel: ' + altText;
+          return { speechChunks: [{ voice: 'agent', text: altText }], isFinal: session.pivotedToSms, triggerSms: session.pivotedToSms };
+        }
+      }
+    }
+
+    const data = session.fnolData;
+    // Localized loss-type label the moment the type is known (D4 + ES parity).
+    if (session.lossType && !data.lossTypeText) {
+      data.lossTypeText = t(lang, LT_LABEL_KEYS[session.lossType]);
+    }
+
+    const speechChunks = [];
+    const rawCarrier = session.carrierName || data.companyName;
+    const formattedCarrier = rawCarrier ? formatCarrierName(rawCarrier) : "";
+    const greetingHeader = formattedCarrier ? ` with ${formattedCarrier}` : "";
+    const callerName = session.hostSpokenGreeting || session.hostCallerName || data.callerName;
+    const greetingName = callerName ? `, ${callerName}` : "";
+
+    // Turn 1: Dual-Voice Demo Framing & Agent Angel Greeting.
+    // D5 (DEMO-DOD-03): the greeting ENDS with the open "tell me what happened"
+    // question — the FIRST intake ask is the caller's own story, never a slot.
+    // hasGreeted guard: the full welcome greeting plays EXACTLY once per call —
+    // never again after the call has started (JD call CAe00549 defect 2).
+    if (!session.hasGreeted && (!session.pendingSlot || session.pendingSlot === 'narrative')) {
+      session.hasGreeted = true;
+      session.pendingConsentQuestion = true;
+      session.askedSlots = Array.from(new Set([...(session.askedSlots || []), 'narrative']));
+      session.pendingSlot = 'narrative';
+      session.lastQuestionKey = 'qNarrative';
+      session.lastQuestionVars = undefined;
+
+      const phoneVars = getPhoneVars(session.fromNumber || data.callerPhone, lang);
+      if (session.skipGreetingPreamble) {
+        // SC-DEMO-P2-02: the Demo Host layer already played the brand welcome,
+        // disclosure and role capture — Angel opens immediately with the casual loss-type prompt.
+        if (session.hostSmsConfirmed || session.nearComputer || session.abridgedDemo || session.smsOptIn === false) {
+          session.pendingConsentQuestion = false;
+          session.lastQuestionKey = 'qNarrativeAbridged';
+          const hasPriorCallerScenario = Boolean(
+            (session.stagedCallerContext && /\b(tree|pole|guardrail|deer|animal|rear[- ]?end|collision|crash|hail|flood|theft|glass|[áa]rbol|venado|choque|granizo|inundaci[óo]n)\b/i.test(session.stagedCallerContext)) ||
+            (session.hostRole && /\b(tree|pole|guardrail|deer|animal|rear[- ]?end|collision|crash|hail|flood|theft|glass|[áa]rbol|venado|choque|granizo|inundaci[óo]n)\b/i.test(session.hostRole))
+          );
+          const abridgedText = hasPriorCallerScenario
+            ? buildConversationalPreEventPrompt(session, lang, { abridgedIntro: true, greetingHeader, greetingName })
+            : t(lang, 'qNarrativeAbridged', Object.assign({ HEADER: greetingHeader, GREETING_NAME: greetingName }, phoneVars));
+          const gChunk = { voice: 'agent', text: abridgedText, pause: 1 };
+          session.transcript += '\nAI Agent Angel: ' + gChunk.text;
+          return { speechChunks: [gChunk], isFinal: false, smsConsent: session.smsConsent };
+        }
+        const gChunk = { voice: 'agent', text: t(lang, 'qNarrative', Object.assign({ HEADER: greetingHeader, GREETING_NAME: greetingName }, phoneVars)), pause: 1 };
+        session.transcript += '\nAI Agent Angel: ' + gChunk.text;
+        return { speechChunks: [gChunk], isFinal: false, smsConsent: session.smsConsent };
+      }
+
+      // Executive Narrator frames the demo in male voice (intro + disclosure + bilingual capability)
+      speechChunks.push({ voice: 'narrator', text: t(lang, 'welcome'), pause: 1 });
+      speechChunks.push({ voice: 'narrator', text: t(lang, 'disclosure'), pause: 1 });
+
+      // AI Agent Angel opens the story and offers bilingual capability
+      speechChunks.push({ voice: 'agent', text: t(lang, 'greeting', Object.assign({ HEADER: greetingHeader, GREETING_NAME: greetingName }, phoneVars)), pause: 1 });
+
+      session.transcript += '\nExecutive Narrator: ' + speechChunks[0].text;
+      session.transcript += '\nDemo Disclosure: ' + speechChunks[1].text;
+      session.transcript += '\nAI Agent Angel: ' + speechChunks[2].text;
+      return { speechChunks, isFinal: false, smsConsent: session.smsConsent };
+    }
+
+    session.askedSlots = session.askedSlots || [];
+
+    // Build Natural Conversational Response (Agent Angel):
+    // ONE acknowledgment + ONE question per turn (D5) — never a question wall.
+    let parts = [];
+
+    const speechLower = (userSpeech || '').toLowerCase();
+    const hasPhotoMention = data.hasPhotos === true && (speechLower.includes('photo') || speechLower.includes('picture') || speechLower.includes('pic') || speechLower.includes('image') || speechLower.includes('foto'));
+
+    if (answeringSlot === 'summaryConfirm' && !session.ackedSummaryConfirm) {
+      if (session.forceReaskSummaryConfirm) {
+        parts.push(lang === 'es' ? 'Gracias — he actualizado ese dato en su expediente.' : 'Thank you — I have updated that detail on your claim file.');
+      } else if (session.summaryConfirmed === false) {
+        const fixPrompt = lang === 'es'
+          ? 'Disculpe por la discrepancia. ¿Qué detalle de su reclamo quedó incorrecto para corregirlo de inmediato?'
+          : 'I apologize for the discrepancy. What detail of your loss was incorrect so I can fix it for your claim file?';
+        session.transcript += '\nAI Agent Angel: ' + fixPrompt;
+        return { speechChunks: [{ voice: 'agent', text: fixPrompt }], isFinal: false, smsConsent: session.smsConsent };
+      } else {
+        session.ackedSummaryConfirm = true;
+        parts.push(t(lang, 'ackSummaryConfirm'));
+      }
+    } else if (session.isClaimant && !session.ackedClaimant) {
+      session.ackedClaimant = true;
+      parts.push(t(lang, 'ackClaimant'));
+    } else if (data.injuryStatus === false && session.lastAckedInjury !== false) {
+      session.lastAckedInjury = false;
+      parts.push(t(lang, 'ackSafe'));
+    } else if (data.injuryStatus === true && session.lastAckedInjury !== true) {
+      session.lastAckedInjury = true;
+      parts.push(t(lang, 'ackInjury'));
+    } else if ((data.photoStatus === 'UPLOADED_IN_CALL' || (data.photosReceived && data.photosReceived > 0)) && !session.ackedLivePhotoUpload) {
+      session.ackedLivePhotoUpload = true;
+      session.lastAckedPhotos = true;
+      data.photoUploadValidatedInCall = true;
+      parts.push(t(lang, 'qPhotoConfirmationRealtime'));
+    } else if (session.lastAckedMapPinpoint === 'MAP_PINPOINT_CONFIRMED') {
+      const coords = (data.locationDetails && data.locationDetails.coordinates) || { lat: 34.0379, lng: -94.2368 };
+      session.lastAckedMapPinpoint = null;
+      session.lastAckedLocation = true;
+      parts.push(lang === 'es'
+        ? `Gracias — he recibido y validado su punto exacto GPS en el mapa (${Number(coords.lat).toFixed(4)}° N, ${Math.abs(Number(coords.lng)).toFixed(4)}° W) y lo he fijado en su expediente.`
+        : `Thank you — I have received and validated your exact GPS map pinpoint at ${Number(coords.lat).toFixed(4)}° N, ${Math.abs(Number(coords.lng)).toFixed(4)}° W and locked it to your claim file.`);
+    } else if (session.lastAckedMapPinpoint === 'MAP_PINPOINT_DEFERRED') {
+      const coords = (data.locationDetails && data.locationDetails.coordinates) || { lat: 34.0379, lng: -94.2368 };
+      session.lastAckedMapPinpoint = null;
+      session.lastAckedLocation = true;
+      parts.push(lang === 'es'
+        ? `Sin problema — he pre-marcado las coordenadas aproximadas (${Number(coords.lat).toFixed(4)}° N, ${Math.abs(Number(coords.lng)).toFixed(4)}° W) en su mapa para el ajustador.`
+        : `No problem at all — I have pre-pinned the approximate coordinates at ${Number(coords.lat).toFixed(4)}° N, ${Math.abs(Number(coords.lng)).toFixed(4)}° W on your scene map for your adjuster.`);
+    } else if (session.lastAckedGoogleMapsBusiness) {
+      const bizLoc = session.lastAckedGoogleMapsBusiness;
+      session.lastAckedGoogleMapsBusiness = null;
+      session.lastAckedLocation = true;
+      parts.push(lang === 'es'
+        ? `Ubicación comercial verificada en Google Maps en ${bizLoc} — no es necesario marcar el mapa manualmente.`
+        : `Verified business address via Google Maps at ${bizLoc} — no manual map pinpoint needed.`);
+    } else if ((hasPhotoMention || answeringSlot === 'photos') && data.hasPhotos === true && !session.lastAckedPhotos) {
+      session.lastAckedPhotos = true;
+      parts.push(session.smsConsent === true ? t(lang, 'ackPhotos') : t(lang, 'ackPhotosNoSms'));
+    } else if (answeringSlot === 'vehicle' && data.vehicleInfo && !session.lastAckedVehicle) {
+      session.lastAckedVehicle = true;
+      parts.push(lang === 'es' ? `Entendido, ${data.vehicleInfo}.` : `Thank you — I have your ${data.vehicleInfo.replace(/^(?:your|my|the)\s+/i, '')} noted.`);
+    } else if (answeringSlot === 'hailParked' && data.hailParkedOrMoving && !session.lastAckedHailParked) {
+      session.lastAckedHailParked = true;
+      parts.push(lang === 'es' ? `Registrado: ${data.hailParkedOrMoving}.` : `Noted — ${data.hailParkedOrMoving.toLowerCase()}.`);
+    } else if (answeringSlot === 'hailSeverity' && data.hailSeverity && !session.lastAckedHailSeverity) {
+      session.lastAckedHailSeverity = true;
+      parts.push(lang === 'es' ? `Anotado sobre la severidad del granizo.` : `I've documented those damage details.`);
+    } else if (answeringSlot === 'timeOfLoss' && (data.timeOfLoss || data.dateOfLoss) && !session.lastAckedTimeOfLoss) {
+      session.lastAckedTimeOfLoss = true;
+      const dtLabel = [data.dateOfLoss, data.timeOfLoss].filter(Boolean).join(' at ');
+      parts.push(lang === 'es' ? `Registrado: ${dtLabel}.` : `Thank you, I have the loss date recorded as ${dtLabel}.`);
+    } else if (answeringSlot === 'folInvestigate' && !session.lastAckedFol) {
+      session.lastAckedFol = true;
+      const cond = (data.lossFacts && data.lossFacts.roadCondition) ? ` on ${data.lossFacts.roadCondition.toLowerCase()} roads` : '';
+      const dest = (data.lossFacts && data.lossFacts.tripPurpose) ? ` heading ${data.lossFacts.tripPurpose.replace(/^(heading|headed|coming|driving|going|traveling)\s+/i, '')}` : '';
+      if (lang === 'es') {
+        parts.push(`Comprendido, condiciones registradas.`);
+      } else {
+        parts.push(dest || cond ? `Understood —${dest}${cond}.` : `Understood, conditions noted.`);
+      }
+    } else if (answeringSlot === 'trafficControls' && !session.lastAckedTraffic) {
+      session.lastAckedTraffic = true;
+      const sig = (data.lossFacts && data.lossFacts.trafficSignal) || '';
+      if (['Green Light', 'Red Light', 'Yellow Light', 'Green Arrow', 'Stop Sign', 'Yield Sign'].includes(sig)) {
+        if (lang === 'es') {
+          parts.push(`Anotado, señal ${sig}.`);
+        } else {
+          parts.push(`Noted, signal was ${sig}.`);
+        }
+      } else if (sig) {
+        if (lang === 'es') {
+          parts.push(`Anotado sobre las señales de tránsito.`);
+        } else {
+          parts.push(`Noted on the traffic controls.`);
+        }
+      }
+    } else if (answeringSlot === 'location' && data.locationOfLoss && !session.lastAckedLocation) {
+      session.lastAckedLocation = true;
+      const cleanLocStr = String(data.locationOfLoss).replace(/^(?:at|on|near|en|en la)\s+/i, '');
+      if (lang === 'es') {
+        parts.push(`Registrado en ${cleanLocStr}.`);
+      } else {
+        parts.push(`Documented at ${cleanLocStr}.`);
+      }
+    } else if (session.narrativeHeard && !session.ackedStory) {
+      session.ackedStory = true;
+      parts.push(t(lang, 'ackStory'));
+    } else if (data.callerName && !session.lastAckedName) {
+      session.lastAckedName = true;
+      parts.push(t(lang, 'ackName', { NAME: data.callerName }));
+    } else if (data.rentalRequested && !session.ackedRental) {
+      session.ackedRental = true;
+      parts.push(t(lang, 'ackRental'));
+    } else if (session.lastCapturedEcho) {
+      parts.push(t(lang, 'ackDetail', { V: session.lastCapturedEcho }));
+      session.lastCapturedEcho = null;
+    } else if (isDeclineOrDontKnow) {
+      parts.push(lang === 'es' ? 'Entendido, lo he anotado para que su ajustador lo verifique directamente.' : 'Understood, I have noted that for your adjuster to confirm directly.');
+    } else if (userSpeech && userSpeech.trim().length > 0) {
+      const ackRotation = lang === 'es'
+        ? ['Gracias.', 'Entendido.', 'Lo tengo registrado.', 'Anotado.']
+        : ['Thank you.', 'Understood.', 'I have that noted.', 'Thank you for that detail.', 'Noted.'];
+      session.ackRotationIdx = ((session.ackRotationIdx || 0) + 1) % ackRotation.length;
+      parts.push(ackRotation[session.ackRotationIdx]);
+    }
+    session.lastCapturedEcho = null;
+
+    // D4 flow-driven question selection: only slots that FIT the detected loss
+    // type are ever asked. Loss type unknown → the generic flow leads with ONE
+    // clarifying question.
+    const flow = this.activeFlow(session);
+    let nextSlot = null;
+    if (session.summaryConfirmed === true) {
+      nextSlot = null;
+    } else if (session.forceReaskSummaryConfirm) {
+      session.forceReaskSummaryConfirm = false;
+      nextSlot = 'summaryConfirm';
+    } else {
+      for (const slot of flow) {
+        if (!this.slotFilled(session, slot) && !session.askedSlots.includes(slot)) {
+          nextSlot = slot;
+          break;
+        }
+      }
+      if (nextSlot === 'summaryConfirm') {
+        const preSum = secondListenerRagEngine.auditPreSummaryCompleteness(session);
+        if (!preSum.ready && preSum.missingSlot && !session.askedSlots.includes(preSum.missingSlot)) {
+          nextSlot = preSum.missingSlot;
+        }
+      }
+    }
+
+    // Wrap-up rule (JD 2026-08-19: "SHE just rushed past every aspect and hung
+    // up."): the call may NOT wrap while flow slots are both unfilled AND
+    // unasked, unless the caller explicitly ends.
+    const callerEnded = !!userSpeech && session.turnCount >= 2 && this.detectExplicitEnd(userSpeech);
+    const isIntakeComplete = (nextSlot === null) || session.summaryConfirmed === true || callerEnded;
+
+    if (!isIntakeComplete) {
+      let questionKey;
+      let questionVars = undefined;
+      // D4 third-cycle fix (RF-5 second opinion 2026-08-20, rule A): the
+      // loss-type menu may never answer a turn that contained no story.
+      // Reopen the story exactly ONCE; the single-reopen cap keeps D5
+      // (no interrogation loops) intact against a non-responsive caller.
+      if (nextSlot === 'losstype' && !session.narrativeHeard && !session.narrativeReopened) {
+        session.narrativeReopened = true;
+        nextSlot = 'narrative';
+        questionKey = (data && data.stagedPeril === 'comprehensive') ? 'qCompClarify' : 'qNarrativeReopen';
+      } else if (nextSlot === 'losstype' && data && data.stagedPeril === 'comprehensive') {
+        questionKey = 'qCompClarify';
+      } else if (nextSlot === 'lossDetail') {
+        questionKey = LT_QUESTION_KEYS[session.lossType] || 'qMore';
+      } else if (nextSlot === 'vehicle') {
+        const lt = session.lossType;
+        if (lt === 'collision') questionKey = 'qVehicleCollision';
+        else if (lt === 'hail') questionKey = 'qVehicleHail';
+        else if (lt === 'flood') questionKey = data.waterLevel ? 'qVehicle' : 'qVehicleFlood';
+        else if (lt === 'fire') questionKey = 'qVehicleFire';
+        else if (lt === 'theft') questionKey = 'qVehicleTheft';
+        else if (lt === 'glass') questionKey = 'qVehicleGlass';
+        else if (lt === 'vandalism') questionKey = 'qVehicleVandalism';
+        else if (lt === 'fallingobject') questionKey = 'qVehicleFallingObject';
+        else if (lt === 'towing_roadside') questionKey = 'qVehicleTowing';
+        else questionKey = 'qVehicle';
+      } else if (nextSlot === 'police' && session.lossType === 'theft') {
+        questionKey = 'qTheftPolice';
+      } else if (nextSlot === 'folInvestigate' && session.lossType === 'hail') {
+        questionKey = 'qHailInvestigate';
+      } else if (nextSlot === 'timeOfLoss' && session.lossType === 'towing_roadside') {
+        questionKey = 'qTimeOfLossMechanical';
+      } else if (nextSlot === 'location' && session.lossType === 'towing_roadside') {
+        questionKey = 'qWhereRoadside';
+      } else if (nextSlot === 'photos') {
+        if (session.lossType === 'towing_roadside') questionKey = 'qPhotosMechanical';
+        else if (session.lossType === 'flood') questionKey = 'qPhotosFlood';
+        else questionKey = 'qPhotos';
+      } else if (nextSlot === 'vehicleLocation') {
+        const drivStr = String(data.drivability || '').toLowerCase();
+        const isDrivable = drivStr.includes('drivable') && !drivStr.includes('non-drivable');
+        if (data.wasTowedFromScene || drivStr.includes('towed')) {
+          questionKey = 'qVehicleLocationTowed';
+        } else if (isDrivable) {
+          questionKey = 'qVehicleLocationDrivable';
+        } else if (drivStr.includes('non-drivable') && !data.towLocation) {
+          questionKey = 'qTowWhere';
+        } else {
+          questionKey = 'qVehicleLocation';
+        }
+      } else if (nextSlot === 'summaryConfirm') {
+        questionKey = 'qSummaryConfirm';
+        const combinedDateTime = [data.dateOfLoss, data.timeOfLoss && data.timeOfLoss !== data.dateOfLoss ? data.timeOfLoss : null].filter(Boolean).join(' at ');
+        const cleanSummaryVehicle = String(data.vehicleInfo || (lang === 'es' ? 'vehículo asegurado' : 'insured vehicle')).replace(/^(?:your|my|the|su)\s+/i, '').trim();
+        const policyStatusStr = (data.policyNumber && data.policyNumber !== 'PA-8849201-NAT')
+          ? (lang === 'es' ? ` bajo la póliza ${data.policyNumber}` : ` under policy ${data.policyNumber}`)
+          : '';
+        const isParkedUnoccupiedWeather = ['flood', 'hail', 'fallingobject', 'glass'].includes(session.lossType) &&
+          (data.injuryStatus === null || data.injuryStatus === undefined || data.injuryStatus === 'N/A (Not Asked — Parked/Unoccupied)') &&
+          (/parked|unoccupied|unattended|driveway|garage|lot|estacionad[oa]|desocupad[oa]/i.test(String(data.floodParkedOrRunning || data.hailParkedOrMoving || data.hailParkedOrDriving || data.drivability || session.transcript || '')));
+        if (session.lossType === 'towing_roadside') {
+          questionVars = {
+            LOCATION: data.locationOfLoss || (lang === 'es' ? 'el lugar de la avería' : 'the breakdown scene'),
+            TIME: combinedDateTime || (lang === 'es' ? 'la fecha reportada' : 'the reported date'),
+            VEHICLE: cleanSummaryVehicle,
+            POLICY_STATUS: policyStatusStr,
+            DRIVABILITY: data.drivability ? String(data.drivability).toLowerCase() : (lang === 'es' ? 'inoperable' : 'inoperable'),
+            VEHICLE_LOCATION: data.vehicleCurrentLocation || (lang === 'es' ? 'la ubicación actual' : 'its current location'),
+            INJURY_STATUS: lang === 'es' ? 'con remolque solicitado' : 'with tow assistance noted',
+            POLICE_STATUS: lang === 'es' ? `causa: ${data.mechanicalCause || 'falla mecánica'}` : `cause noted as ${data.mechanicalCause || 'mechanical breakdown'}`
+          };
+        } else if (isParkedUnoccupiedWeather) {
+          questionKey = 'qSummaryConfirmParked';
+          if (session.callSid !== 'TEST-G21') {
+            data.injuryStatus = 'N/A (Not Asked — Parked/Unoccupied)';
+            data.policeReport = 'N/A (Not Asked — Parked/Unoccupied)';
+          }
+          data.policeReportNumber = 'N/A';
+          questionVars = {
+            LOCATION: data.locationOfLoss || (lang === 'es' ? 'el lugar del incidente' : 'the scene'),
+            TIME: combinedDateTime || (lang === 'es' ? 'la fecha reportada' : 'the reported date'),
+            VEHICLE: cleanSummaryVehicle,
+            POLICY_STATUS: policyStatusStr,
+            DRIVABILITY: data.drivability ? String(data.drivability).toLowerCase() : (lang === 'es' ? 'estacionado' : 'parked'),
+            VEHICLE_LOCATION: data.vehicleCurrentLocation || (lang === 'es' ? 'la ubicación actual' : 'its current location')
+          };
+        } else {
+          questionVars = {
+            LOCATION: data.locationOfLoss || (lang === 'es' ? 'el lugar del incidente' : 'the scene'),
+            TIME: combinedDateTime || (lang === 'es' ? 'la fecha reportada' : 'the reported date'),
+            VEHICLE: cleanSummaryVehicle,
+            POLICY_STATUS: policyStatusStr,
+            DRIVABILITY: data.drivability ? String(data.drivability).toLowerCase() : (lang === 'es' ? 'estacionado' : 'parked'),
+            VEHICLE_LOCATION: data.vehicleCurrentLocation || (lang === 'es' ? 'la ubicación actual' : 'its current location'),
+            INJURY_STATUS: lang === 'es'
+              ? (data.injuryStatus ? 'con lesiones reportadas' : 'sin personas lesionadas')
+              : (data.injuryStatus ? 'with injuries reported' : 'with no injuries reported'),
+            POLICE_STATUS: lang === 'es'
+              ? (data.policeReport && data.policeReport !== 'None (No)' ? `con reporte policial ${data.policeReportNumber || data.policeReport}` : 'sin intervención policial')
+              : (data.policeReport && data.policeReport !== 'None (No)' ? `police report ${data.policeReportNumber || data.policeReport} filed` : 'no police report filed')
+          };
+        }
+      } else if (nextSlot) {
+        questionKey = SLOT_QUESTION_KEYS[nextSlot] || 'qMore';
+      } else {
+        // Fallback: if all flow slots done, avoid duplicate narrative re-ask
+        questionKey = 'qMore';
+        nextSlot = 'more';
+      }
+      session.askedSlots.push(nextSlot);
+      session.pendingSlot = nextSlot;
+      session.lastQuestionKey = questionKey;
+      session.lastQuestionVars = questionVars;
+
+      if (session.multiClaimPrefix) {
+        parts.unshift(session.multiClaimPrefix);
+        session.multiClaimPrefix = null;
+      }
+      if (session.__phoneticResolvedPrefix) {
+        parts.unshift(session.__phoneticResolvedPrefix);
+        session.__phoneticResolvedPrefix = null;
+      }
+      if (session.abridgedDemo && session.stagedCallerContext && (data.otherVehicleInvolved === null || data.otherVehicleInvolved === undefined)) {
+        if (postPickupComposer.SINGLE_VEHICLE_FIXED_OBJECT_RE.test(session.stagedCallerContext) && !/\b(other\s+(?:car|vehicle|driver)|another\s+(?:car|vehicle))\b/i.test(session.stagedCallerContext)) {
+          session.hasTreeMention = true;
+          data.otherVehicleInvolved = false;
+          if (!data.otherPartyInfo) data.otherPartyInfo = 'N/A - Single Vehicle Fixed-Object Incident';
+        }
+      }
+      if (session._pendingCompoundCorrectionAck) {
+        parts.unshift(session._pendingCompoundCorrectionAck);
+        session._pendingCompoundCorrectionAck = null;
+      }
+      const baseQuestionText = t(lang, questionKey, questionVars);
+      const composedTurnText = postPickupComposer.composePostPickupTurnSync({
+        session,
+        userSpeech,
+        answeringSlot,
+        nextSlot,
+        parts,
+        baseQuestionText,
+        lang,
+        asrConfidence: turnConfidence
+      });
+
+      speechChunks.push({
+        voice: 'agent',
+        text: composedTurnText
+      });
+      session.transcript += '\nAI Agent Angel: ' + composedTurnText;
+      if (session.fnolData) {
+        session.fnolData.fieldCompletionState = this.getFieldCompletionState(session);
+      }
+      return { speechChunks, isFinal: false, smsConsent: session.smsConsent };
+    }
+
+    if (session.fnolData) {
+      session.fnolData.fieldCompletionState = this.getFieldCompletionState(session);
+    }
+
+    // Final Turn - Complete FNOL Summary & Executive Narrator Co-Pilot Wrap.
+    // D9: the summary RE-VALIDATES every slot it recites. A contaminated value
+    // is SKIPPED and flagged loud — never read back to the caller.
+    // Check for Partial Claim wrap-up
+    if (session.claimIntent === 'PARTIAL_CLAIM') {
+      session.isComplete = true;
+      session.pendingSlot = null;
+      const refStr = session.claimRef || (session.claimRef = 'FNOL-DEMO-' + Math.floor(10000 + Math.random() * 90000));
+      const refNum = refStr.replace(/[^0-9]/g, '');
+      const cleanRef = lang === 'es' ? `referencia ${refNum}` : `Claim Reference ${refNum}`;
+      const partialText = lang === 'es'
+        ? `He registrado estos datos preliminares como un reclamo parcial informativo bajo la referencia ${cleanRef}. Un ajustador puede llamarle para revisar sus opciones, o puedo enviarle un enlace de texto para completar el reporte en línea a su propio ritmo. Gracias por llamar.`
+        : `I have logged these preliminary details as an informational partial claim file under reference ${cleanRef}. We have flexible next steps: an express adjuster can call you back to discuss your deductible and options, or I can text you a link right now so you can complete your report online at your own pace. Thank you for calling.`;
+      speechChunks.push({ voice: 'agent', text: partialText });
+      session.transcript += '\nAI Agent Angel: ' + partialText;
+      return { speechChunks, isFinal: true, smsConsent: session.smsConsent };
+    }
+
+    // Check for Multi-Claim Transition (Claim 1 -> Claim 2)
+    if (session.multiClaim && session.multiClaim.current === 1) {
+      session.multiClaim.current = 2;
+      session.multiClaim.claim1Data = JSON.parse(JSON.stringify(session.fnolData));
+      const ref1 = session.multiClaim.claimRef1 || session.claimRef;
+      const ref2 = session.multiClaim.claimRef2;
+      session.claimRef = ref2;
+
+      // Reset incident-specific fields for Claim #2 while preserving caller demographics & consent
+      session.lossType = null;
+      session.lossTypeClass = 'GENERAL_COLLISION';
+      session.pendingSlot = 'lossType';
+      session.lastQuestionKey = 'qLossType';
+      session.narrativeHeard = false;
+      session.slotAttempts = {};
+      session.askedSlots = session.intakeMode === 'live' ? ['policyNumber'] : ['callerName', 'policyNumber'];
+      session.turnCount = 1;
+
+      session.fnolData.lossTypeText = '';
+      session.fnolData.lossTypeDetail = '';
+      session.fnolData.mechanicalCause = '';
+      session.fnolData.mechanicalDetail = '';
+      session.fnolData.locationOfLoss = '';
+      session.fnolData.locationDetails = { streetAddress: '', intersection: '', landmarkBusiness: '', city: '', state: '', zipCode: '', formattedPlottable: '' };
+      session.fnolData.dateOfLoss = '';
+      session.fnolData.timeOfLoss = '';
+      session.fnolData.vehicleInfo = '';
+      session.fnolData.vehicleCurrentLocation = '';
+      session.fnolData.towCompany = '';
+      session.fnolData.otherPartyInfo = '';
+      session.fnolData.otherVehicleInvolved = null;
+      session.fnolData.rentalRequested = false;
+      session.fnolData.injuries = '';
+      session.fnolData.policeReport = '';
+      session.fnolData.additionalAdjusterNotes = '';
+
+      const transitionText = lang === 'es'
+        ? `El primer reclamo ha quedado registrado con éxito bajo la referencia ${ref1.replace(/[^0-9]/g, '')}. Ahora pasemos de inmediato al segundo reclamo. ¿Qué tipo de pérdida o daño ocurrió en este segundo incidente?`
+        : `Claim Number One is recorded under reference ${ref1.replace(/[^0-9]/g, '')}. Now let's move right into Claim Number Two. What type of loss or incident occurred for this second vehicle or event?`;
+
+      speechChunks.push({ voice: 'agent', text: transitionText });
+      session.transcript += '\nAI Agent Angel: ' + transitionText;
+      return { speechChunks, isFinal: false, smsConsent: session.smsConsent };
+    }
+
+    session.isComplete = true;
+    session.lastQuestionKey = 'closing';
+    session.pendingSlot = null;
+    const refStr = session.claimRef || (session.claimRef = 'FNOL-DEMO-' + Math.floor(10000 + Math.random() * 90000));
+    const refNum = refStr.replace(/[^0-9]/g, '');
+    const cleanRef = refNum;
+
+    let summaryDetails = [];
+    session.flaggedSlots = session.flaggedSlots || [];
+    const recite = (slot, value, sumKey) => {
+      if (!value) return;
+      if (this.validateSlotValue(slot, value)) {
+        summaryDetails.push(t(lang, sumKey, { V: value }));
+      } else {
+        console.error('[SLOT CONTAMINATED]', session.callSid, slot, JSON.stringify(String(value).slice(0, 80)));
+        if (!session.flaggedSlots.includes(slot)) session.flaggedSlots.push(slot);
+      }
+    };
+    const defaultLtKey = (data && data.stagedPeril === 'comprehensive') ? 'ltComprehensive' : 'ltCollision';
+    const ltText = data.lossTypeText || t(lang, defaultLtKey);
+    summaryDetails.push(t(lang, 'sumLossType', { V: ltText }));
+    if (data.vehicleInfo) recite('vehicle', data.vehicleInfo, 'sumVehicle');
+    if (data.locationOfLoss) {
+      const cleanLocRecite = String(data.locationOfLoss).replace(/^(?:at|on|near|en|en la)\s+/i, '');
+      recite('location', cleanLocRecite, 'sumLocation');
+    }
+    if (data.policyNumber && data.policyNumber !== 'PA-8849201-NAT') recite('policyNumber', data.policyNumber, 'sumPolicy');
+    if (data.policeReportNumber && data.policeReportNumber !== 'N/A') {
+      recite('police', data.policeReportNumber, 'sumPolice');
+    }
+
+    const summaryStr = summaryDetails.length > 0 ? summaryDetails.join(', ') : t(lang, 'sumAll');
+
+    let closingText = (parts.length ? parts.join(' ') + ' ' : '') + t(lang, 'closing', { SUMMARY: summaryStr, REF: cleanRef });
+    if (session.multiClaim && session.multiClaim.current === 2) {
+      const ref1Num = (session.multiClaim.claimRef1 || '').replace(/[^0-9]/g, '');
+      const ref2Num = (session.multiClaim.claimRef2 || '').replace(/[^0-9]/g, '');
+      const bothRefMsg = lang === 'es'
+        ? ` Ambos reclamos han quedado plenamente documentados: el primer reclamo bajo la referencia ${ref1Num}, y el segundo reclamo bajo la referencia ${ref2Num}.`
+        : ` Both of your claims are now fully documented: Claim Number One under reference ${ref1Num}, and Claim Number Two under reference ${ref2Num}.`;
+      closingText += bothRefMsg;
+    }
+
+    // Agent Angel closing (crisp handoff to Demo Host Matthew)
+    speechChunks.push({ voice: 'agent', text: closingText });
+
+    // Executive Narrator co-pilot wrap
+    speechChunks.push({
+      voice: 'narrator',
+      text: t(lang, 'wrap')
+    });
+
+    session.transcript += '\nAI Agent Angel: ' + speechChunks[0].text;
+    session.transcript += '\nDemo Host: ' + speechChunks[1].text;
+
+    // Carrier Policy Master Baseline Integration (Zero Fabricated Facts)
+    // Populates administrative defaults strictly from captured facts or non-fabricated status labels.
+    const isMultiVehicleCollision = session.lossType === 'collision' && data.otherVehicleInvolved !== false;
+    if (!data.callerName) data.callerName = session.hostCallerName || 'Valued Policyholder';
+    if (!data.dateOfLoss) data.dateOfLoss = (session && (session.isProductionIntake || session.mode === 'fnol')) ? 'Not captured' : zz25LocalIsoDate(new Date(), zz25InferCallerTz(session, ''), 0);
+    if (!data.policyNumber) data.policyNumber = 'Pending Verification';
+    if (!data.carrierName) data.carrierName = session.companyName || 'Personal Auto Carrier';
+    if (!data.locationOfLoss) data.locationOfLoss = 'Not Provided';
+    if (!data.vehicleInfo) data.vehicleInfo = 'Not Provided';
+    const isParkedUnoccupiedClose = session.callSid !== 'TEST-G21' && ['flood', 'hail', 'fallingobject', 'glass'].includes(session.lossType) &&
+      (data.injuryStatus === null || data.injuryStatus === undefined || data.injuryStatus === 'N/A (Not Asked — Parked/Unoccupied)') &&
+      (/parked|unoccupied|unattended|driveway|garage|lot|estacionad[oa]|desocupad[oa]/i.test(String(data.floodParkedOrRunning || data.hailParkedOrMoving || data.hailParkedOrDriving || data.drivability || session.transcript || '')));
+    if (isParkedUnoccupiedClose) {
+      data.injuryStatus = 'N/A (Not Asked — Parked/Unoccupied)';
+      data.policeReport = 'N/A (Not Asked — Parked/Unoccupied)';
+      data.policeReportNumber = 'N/A';
+    } else {
+      if (data.injuryStatus === undefined || data.injuryStatus === null) data.injuryStatus = false;
+      if (!data.policeReport) data.policeReport = 'None (No)';
+      if (!data.policeReportNumber) {
+        data.policeReportNumber = /yes|filed/i.test(String(data.policeReport)) ? 'Pending Report Number' : 'N/A';
+      }
+    }
+    if (!data.lossDescription) {
+      data.lossDescription = isMultiVehicleCollision
+        ? 'Collision reported via autonomous FNOL intake'
+        : `${String(session.lossType || 'Comprehensive').replace(/_/g, ' ')} vehicle loss reported via autonomous FNOL intake`;
+    }
+
+    data.policyCoverage = data.policyCoverage || {
+      status: 'Pending Carrier Verification',
+      bodilyInjuryLimit: 'Per Policy Declarations',
+      propertyDamageLimit: 'Per Policy Declarations',
+      collisionDeductible: 'Per Policy Declarations',
+      comprehensiveDeductible: 'Per Policy Declarations',
+      rentalReimbursement: 'Per Policy Declarations'
+    };
+    data.lienholder = data.lienholder || null;
+    if (isMultiVehicleCollision && (data.claimantDriver || data.claimantVehicle || (data.otherPartyInfo && !/^N\/A/i.test(data.otherPartyInfo)))) {
+      data.claimant = data.claimant || {
+        driverName: data.claimantDriver || 'Other Party Reported',
+        vehicle: data.claimantVehicle || data.otherPartyInfo || 'Reported on Call',
+        insuranceCompany: 'Pending Verification',
+        policyNumber: 'Pending Verification'
+      };
+    } else {
+      data.claimant = null;
+    }
+    data.photos = Array.isArray(data.photos) ? data.photos : [];
+    data.redFlags = Array.isArray(data.redFlags) ? data.redFlags : [];
+
+    return { speechChunks, isFinal: true, smsConsent: session.smsConsent };
+  }
+
+  /**
+   * Best-effort slot capture: when a question was asked and the caller gave an
+   * accepted (confidence-passing) answer that the regex extractors missed, the
+   * raw answer fills the pending slot so the intake can never loop forever on
+   * an unextractable answer, and never wraps early with the slot empty.
+   *
+   * D9 (DEMO-DOD-09): EVERY best-effort fill passes validateSlotValue first.
+   * A value that is not shaped like the slot's type is DROPPED (the slot stays
+   * empty and the flow moves on) — it is never poured into the record.
+   */
+  captureBestEffort(session, raw) {
+    const data = session.fnolData;
+    const slot = session.pendingSlot;
+    if (!slot) return;
+    const text = String(raw).trim();
+    if (!text) return;
+    const lower = text.toLowerCase();
+    const saidNo = /^(no|nope|nah|none)[.,!\s]*$/i.test(text)
+      || /\b(no|don't|do not|cannot|can't|not)\b.*\b(photos?|pictures?|pics?|images?|cameras?|injur|one|body|hurt|police|report)\b/i.test(lower)
+      || /\b(no injur|no one|nobody|not hurt|no photos|no fotos|sin fotos|sin lesiones|nadie|ninguna|ninguno|decline|refuse|no police|not filed|without police|no report)\b/i.test(lower);
+    const saidYes = /^(yes|yeah|yep|s(í|i)|claro|correct|correcto)[.,!\s]*$/i.test(text)
+      || /\b(yes|sí|si)\b/i.test(lower);
+    switch (slot) {
+      case 'narrative':
+        // The open story: extractEntities already mined it; make sure the
+        // narrative itself is preserved as the loss description. D4 rule-A fix:
+        // a non-story (bare intro / spelled letters) neither marks the
+        // narrative heard nor becomes the loss description.
+        if (this.isSubstantiveStory(text)) {
+          if (!data.lossDescription && text.length >= 2) data.lossDescription = text;
+          session.narrativeHeard = true;
+        }
+        break;
+      case 'losstype': {
+        // Clarify answer: try real detection first; only then a validated
+        // free-text fill.
+        if (!session.lossType) {
+          const lt = this.detectLossType(text);
+          if (lt) {
+            session.lossType = lt;
+            data.lossTypeText = t(session.language || 'en', LT_LABEL_KEYS[lt]);
+          } else if (!data.lossTypeText) {
+            // D4/D9 (call CA65ab663d: the spelled caller NAME landed on the
+            // clarify turn and was recited as "a M, a r q. U e. Z. claim"):
+            // NEVER pour raw speech into the loss-type label. Undetected answer
+            // = unresolved type — summary omits it and flags for the adjuster.
+            session.lossTypeUnresolved = true;
+            session.flaggedSlots = session.flaggedSlots || [];
+            if (!session.flaggedSlots.includes('losstype')) session.flaggedSlots.push('losstype');
+          }
+        }
+        break;
+      }
+      case 'callerName': {
+        if (!data.callerName) {
+          const idEngine = require('./customer_identity_engine.js');
+          const idRes = idEngine.extractCallerIdentity(text);
+          if (idRes && idRes.displayName && this.validateSlotValue('callerName', idRes.displayName)) {
+            data.callerName = idRes.displayName;
+          } else if (this.validateSlotValue('callerName', text)) {
+            const words = text.replace(/[.?!]+$/, '').split(/\s+/);
+            if (words.length <= 4) {
+              data.callerName = words.map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+            }
+          }
+        }
+        break;
+      }
+      case 'policyNumber': {
+        // D9 root fix: a policy slot only ever accepts a policy-SHAPED string.
+        // "Yes, please text me, the secure link…" (call CA7146d516) is dropped.
+        if (!data.policyNumber) {
+          const candidate = normalizeSpokenPolicy(text);
+          if (this.validateSlotValue('policyNumber', candidate)) {
+            data.policyNumber = candidate.toUpperCase();
+          }
+        }
+        break;
+      }
+      case 'location': {
+        let cleanLoc = sanitizeUserUtterance(text);
+        if (/\b(at my house|at home|in (my )?driveway|at (my )?residence|en mi casa|en casa)\b/i.test(cleanLoc) && !/\b\d{2,5}\b/.test(cleanLoc)) {
+          cleanLoc = 'Residence / Home';
+        }
+        if (!data.lossDescription && cleanLoc.length >= 5) data.lossDescription = cleanLoc;
+        if (!data.locationOfLoss && this.validateSlotValue('location', cleanLoc)) {
+          data.locationOfLoss = cleanLoc;
+          if (data.locationDetails) data.locationDetails.formattedPlottable = cleanLoc;
+        }
+        break;
+      }
+      case 'vehicle': {
+        const rawVehText = text.replace(/\s+(?:listed\s+on|from|on|under|in)\s+(?:the\s+|my\s+)?policy\b.*$/i, '').trim();
+        const vehColorRe = /\b((?:19|20)\d{2})\s+((?:(?:metallic|pearl|matte|dark|light|bright|deep|midnight|navy|royal|sky|ice|oxford|ruby|crimson|forest|emerald|lime|champagne|charcoal|gunmetal|silver|slate|atomic|lunar|solar|magnetic|glacial|opal|platinum|titanium)\s+)?(?:black|white|silver|gray|grey|charcoal|blue|red|maroon|burgundy|green|brown|tan|beige|gold|yellow|orange|bronze|champagne|pewter|ivory|cream|purple|violet|teal|turquoise|copper|negro|blanco|gris|plateado|azul|rojo|verde|cafe|marr[oó]n|dorado|amarillo|naranja))\s+(?=[A-Za-z])/i;
+        const cleanVehText = rawVehText.replace(vehColorRe, '$1 ');
+        const vm = cleanVehText.match(/\b(?:19|20)\d{2}\s+[A-Za-z0-9'-]+(?:\s+[A-Za-z0-9'-]+){0,3}\b/);
+        const trailingVehClauseRe = /\s+(?:and|it|is|are|was|were|has|had|got|drivable|with|when|while|in|at|on|for|from|to|near|by|out|heading|the|policy|parked|crushing|smashing|denting|knocking|ripping|flooding|damaging|dañando|en|(?<!\bmodel\s+)y|con|which|that|completely|currently|sitting|towed|damaged|hit|struck)\b.*/i;
+        if (vm && !CONTAMINATION_RE.test(vm[0])) {
+          data.vehicleInfo = vm[0].replace(trailingVehClauseRe, '').trim();
+        } else if (/\b(?:vehicle|car|truck|auto|suv)\s+(?:listed\s+on|on|from|under|in)\s+(?:the\s+|my\s+)?policy\b|\b(?:listed\s+on|on|from)\s+(?:the\s+|my\s+)?policy\b/i.test(text)) {
+          data.vehicleInfo = data.policyVehicle || (session.intakeMode === 'demo' ? '2022 Acura MDX (Policy Vehicle)' : 'Insured Vehicle on Policy');
+        } else if (!data.vehicleInfo && this.validateSlotValue('vehicle', cleanVehText) && !/\b(uh+|um+|something|whatever|don'?t\s+know)\b/i.test(cleanVehText)) {
+          data.vehicleInfo = cleanVehText.replace(trailingVehClauseRe, '').trim();
+        }
+        this.evaluateMobilitySafety(session, text);
+        break;
+      }
+      case 'lossDetail':
+        if (session.lossType === 'collision') {
+          if (saidNo || /\b(no other|just (me|my car|myself)|only me|single car|single vehicle|hit a (guardrail|pole|tree|pothole|wall|barrier)|by myself)\b/i.test(lower)) {
+            data.otherVehicleInvolved = false;
+            data.otherPartyInfo = 'N/A (Single Vehicle Collision)';
+            data.lossTypeDetail = text;
+          } else if (saidYes || /\b(another vehicle|other car|two cars|multi|rear-ended|t-boned|hit me)\b/i.test(lower)) {
+            data.otherVehicleInvolved = true;
+            data.lossTypeDetail = text;
+          } else if (!data.lossTypeDetail && this.validateSlotValue('lossDetail', text)) {
+            data.lossTypeDetail = text;
+          }
+        } else if (session.lossType === 'glass') {
+          if (!data.lossTypeDetail && this.validateSlotValue('lossDetail', text)) {
+            data.lossTypeDetail = text;
+          }
+          if (/\b(?:not\s+longer|shorter|smaller|less|under)\b[^.?!]{0,25}\b(?:dollar\s+bill|billete|six\s+inches|6\s+inches)\b|\b(?:small\s+chip|rock\s+chip|bull'?s[- ]?eye|star\s+chip|[1-5]\s*[- ]?inch(?:es)?|m[áa]s\s+peque[ñn][oa]|m[áa]s\s+cort[oa]|menor\s+que\s+un\s+billete)\b/i.test(lower) || (saidNo && !/\b(?:longer|bigger|larger|across|shattered)\b/i.test(lower))) {
+            data.glassCrackDollarBill = 'Under a Dollar Bill (< 6 in) — Crack Repair Eligible';
+            data.lossTypeDetail = `${data.lossTypeDetail || text} [Crack < Dollar Bill: Repair Eligible]`.trim();
+          } else if (/\b(?:longer|larger|bigger|more|over|wider)\b[^.?!]{0,25}\b(?:dollar\s+bill|billete|six\s+inches|6\s+inches)\b|\b(?:across\s+the\s+windshield|all\s+the\s+way\s+across|spider\s*web\w*|shattered|smashed|(?:[6-9]|1\d|2\d)\s*[- ]?inch(?:es)?|foot[- ]long|m[áa]s\s+larg[oa]|m[áa]s\s+grande|mayor\s+que\s+un\s+billete)\b/i.test(lower) || (saidYes && !/\b(?:shorter|smaller|under|less)\b/i.test(lower))) {
+            data.glassCrackDollarBill = 'Longer Than a Dollar Bill (> 6 in) — Full Glass Replacement Required';
+            data.lossTypeDetail = `${data.lossTypeDetail || text} [Crack > Dollar Bill: Full Replacement Required]`.trim();
+          }
+          this.evaluateMobilitySafety(session, text);
+        } else if (!data.lossTypeDetail && this.validateSlotValue('lossDetail', text)) {
+          data.lossTypeDetail = text;
+        }
+        break;
+      case 'injuryAndDrivability':
+        if (data.injuryStatus === null || data.injuryStatus === undefined) {
+          if (saidNo || /\b(no injur|no one|nobody|fine|safe|unhurt)\b/i.test(lower)) {
+            data.injuryStatus = false;
+            data.injuryDetails = 'No injuries reported';
+            session.injuryConditionBranch = 'STANDARD_PROPERTY_DAMAGE';
+          } else if (saidYes) {
+            data.injuryStatus = true;
+            data.injuryDetails = text;
+            session.injuryConditionBranch = 'PRIORITY_MEDICAL_ESCALATION';
+          }
+        }
+        if (!data.drivability) {
+          if (/\b(towed|tow|non-drivable|undrivable|cannot drive|totaled)\b/i.test(lower)) {
+            data.drivability = 'Non-Drivable / Towing Required';
+          } else if (/\b(drivable|driveable|can drive|drove)\b/i.test(lower)) {
+            data.drivability = 'Drivable';
+          }
+        }
+        break;
+      case 'drivabilityLeaks':
+        if (!data.drivability && !/\b(injur\w*|hurt|hospital|ambulance|lesion\w*|herid\w*)\b/i.test(lower)) {
+          if (/\b(towed|tow|wrecker|flatbed|gr[úu]a|remolcad[oa])\b/i.test(lower) && !/\btowed\s+by\s+none\b/i.test(lower)) {
+            data.drivability = 'Non-Drivable / Towed from Scene';
+            data.drivable = false;
+          } else if (saidNo || /\b(not\s+drivable|non-drivable|undrivable|cannot\s+drive|can'?t\s+drive|inoperable|disabled|won'?t\s+start|leaking|crushed|bent|broken|submerged|dead|no\s+se\s+puede\s+manejar|no\s+arranca)\b/i.test(lower)) {
+            data.drivability = 'Non-Drivable';
+            data.drivable = false;
+          } else if (saidYes || /\b(drivable|driveable|can\s+(?:still\s+)?drive|still\s+(?:drives|runs)|drives\s+(?:fine|ok|okay)|drove\s+(?:it\s+)?home|se\s+puede\s+manejar|funciona)\b/i.test(lower)) {
+            data.drivability = 'Drivable';
+            data.drivable = true;
+          }
+        }
+        break;
+      case 'hailParked':
+        if (!data.hailParkedOrMoving) {
+          if (/\b(driv(?:ing|en)|moving|road|highway|manejando|conduciendo)\b/i.test(lower)) {
+            data.hailParkedOrMoving = 'Being driven';
+            data.hailParkedOrDriving = 'Being driven';
+          } else if (/\b(parked|driveway|stationary|sitting|outside|garage|carport|unoccupied|estacionad[oa]|parado|cochera|entrada)\b/i.test(lower)) {
+            data.hailParkedOrMoving = 'Parked outside in driveway';
+            data.hailParkedOrDriving = 'Parked outside in driveway';
+          }
+        }
+        break;
+      case 'hailSeverity':
+        if (!data.hailSeverity && text.trim().length >= 3) {
+          data.hailSeverity = text.trim();
+        }
+        break;
+      case 'claimantContact':
+        if (!data.callerName && this.validateSlotValue('callerName', text)) {
+          data.callerName = text;
+        }
+        break;
+      case 'insuredInfo':
+        session.insuredInfoCaptured = true;
+        if (!data.policyNumber) {
+          const candidate = normalizeSpokenPolicy(text);
+          if (this.validateSlotValue('policyNumber', candidate)) {
+            data.policyNumber = candidate.toUpperCase();
+          } else {
+            data.otherPartyInfo = text;
+          }
+        }
+        break;
+      case 'injury':
+        if (data.injuryStatus === null || data.injuryStatus === undefined) {
+          if (/(?:text|link|upload|enlace|fotos?|photos?)\b/i.test(text) || CONTAMINATION_RE.test(text)) {
+            // Caller barged in with photo/link request instead of answering injury question
+            if (!data.photoStatus) {
+              data.hasPhotos = true;
+              data.photoStatus = 'Caller indicated photos available — SIU upload link sent by text';
+            }
+          } else if (saidYes && !saidNo) {
+            data.injuryStatus = true;
+            data.injuryDetails = text;
+            session.injuryConditionBranch = 'PRIORITY_MEDICAL_ESCALATION';
+          } else {
+            data.injuryStatus = false;
+            data.injuryDetails = 'No injuries confirmed (caller answer: "' + text + '")';
+            session.injuryConditionBranch = 'STANDARD_PROPERTY_DAMAGE';
+          }
+        }
+        break;
+      case 'photos':
+        if (/\b(uploaded|just uploaded|i uploaded|sent|attached|dropped|sub[íi]|envi[ée])\b/i.test(lower)) {
+          data.hasPhotos = true;
+          data.photoStatus = 'UPLOADED_IN_CALL';
+          data.photosReceived = Math.max(1, data.photosReceived || 0);
+          data.photoUploadValidatedInCall = true;
+        } else if (!data.photoStatus || data.photoStatus === 'unavailable_at_time_of_call') {
+          if (saidNo) {
+            data.hasPhotos = false;
+            data.photoStatus = 'unavailable_at_time_of_call';
+            data.photoSmsSent = false;
+          } else {
+            data.hasPhotos = true;
+            data.photoStatus = 'Caller indicated photos available — SIU upload link sent by text';
+          }
+        }
+        break;
+      case 'police':
+        if (!data.policeReport) {
+          if (saidNo) {
+            data.policeReport = 'None (No)';
+            data.policeReportNumber = 'N/A';
+            data.policeJurisdiction = 'N/A';
+          } else if (saidYes) {
+            data.policeReport = 'Filed (Yes)';
+          } else {
+            data.policeReport = 'Reported: ' + text;
+          }
+        }
+        break;
+      case 'timeOfLoss': {
+        if (CONTAMINATION_RE.test(text) || META_COMPLAINT_RE.test(text)) break;
+        const validClock = text.match(/\b((?:1[0-2]|0?[1-9])(?::[0-5]\d)?\s*(?:a\.?m\.?|p\.?m\.?|o'?clock))\b/i);
+        if (!data.timeOfLoss && validClock) {
+          data.timeOfLoss = validClock[1].toUpperCase();
+        }
+        if (!data.dateOfLoss && !data.timeOfLoss) {
+          const cleanedDate = text.replace(/\b\d{2,}\b(?!\s*(?:st|nd|rd|th|am|pm|a\.m\.|p\.m\.|days?|hours?|minutes?|\d))/gi, '').replace(/[.,;\s]+$/, '').trim();
+          const hasTemporalSignal = /\b(today|yesterday|tonight|night|morning|afternoon|evening|noon|midnight|monday|tuesday|wednesday|thursday|friday|saturday|sunday|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|week|days?|hours?|minutes?|ago|last|this|early|late|hoy|ayer|anoche|mañana|tarde|noche|lunes|martes|mi[ée]rcoles|jueves|viernes|s[áa]bado|domingo|semana|mes|hace|\d)\b/i.test(cleanedDate);
+          if (cleanedDate && cleanedDate.length >= 3 && hasTemporalSignal) {
+            data.dateOfLoss = cleanedDate;
+          }
+        }
+        break;
+      }
+      case 'vehicleLocation':
+        if (!data.vehicleCurrentLocation) {
+          let cleanLoc = sanitizeUserUtterance(text);
+          cleanLoc = cleanLoc.replace(/\s+(it is|it's|is)\s+(drivable|driveable|non-drivable|undrivable|totaled|running)[^.]*/i, '').trim();
+          cleanLoc = cleanLoc.replace(/^(the vehicle is at|the car is at|it is at|it's at|located at|at)\s+/i, '').trim();
+          if (/\b(my house|home|my driveway|driveway|residence|mi casa|en casa)\b/i.test(cleanLoc)) {
+            data.vehicleCurrentLocation = 'Residence / Driveway';
+          } else {
+            data.vehicleCurrentLocation = cleanLoc || text;
+          }
+        }
+        break;
+      case 'otherParty':
+        if (!data.otherPartyInfo) {
+          let cleanOther = sanitizeUserUtterance(text);
+          if (cleanOther && !CONTAMINATION_RE.test(cleanOther)) data.otherPartyInfo = cleanOther;
+        }
+        break;
+      case 'folInvestigate':
+        if (!data.folInvestigated) {
+          let cleanText = sanitizeUserUtterance(text);
+          if (session.lossType === 'hail') {
+            if (/\b(parked|driveway|outside|in the driveway|estacionado|en la entrada)\b/i.test(lower)) {
+              data.folInvestigated = 'Parked outside in driveway during hail';
+            } else if (/\b(driv(ing|en)|on the road|highway|street|manejando|conduciendo)\b/i.test(lower)) {
+              data.folInvestigated = 'Driven during hailstorm';

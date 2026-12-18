@@ -1,0 +1,1500 @@
+  '.cm-nav-btn{background:#1E293B;color:#FFFFFF;border:1px solid #475569;border-radius:8px;padding:7px 14px;font-size:12.5px;font-weight:800;cursor:pointer;transition:all .15s}\n' +
+  '.cm-nav-btn.primary{background:#2563EB;border-color:#60A5FA}\n' +
+  '.anatomy-canvas-grid{display:flex;flex-direction:column;gap:14px}\n' +
+  '.anat-part-row{display:grid;grid-template-columns:235px minmax(0,1fr);gap:14px;align-items:stretch;transition:all .25s ease;cursor:pointer}\n' +
+  '.anat-part-row.active-spotlight .anat-card-stage{border:2.5px solid #2563EB;box-shadow:0 10px 28px rgba(37,99,235,0.18);transform:scale(1.008)}\n' +
+  '.anat-part-row.dimmed-spotlight{opacity:0.38;filter:grayscale(0.18)}\n' +
+  '.side-pointer-callout{position:relative;background:#FFFFFF;border:2.5px solid #16A34A;border-radius:12px;padding:12px 14px;box-shadow:0 6px 16px rgba(22,163,74,0.12);display:flex;flex-direction:column;justify-content:center}\n' +
+  '.spc-num{font-size:10.5px;font-weight:900;color:#16A34A;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}\n' +
+  '.spc-title{font-family:var(--display);font-size:13.5px;font-weight:900;color:#1D4ED8;line-height:1.25;margin-bottom:6px;text-transform:uppercase}\n' +
+  '.spc-body{font-size:12px;font-weight:700;color:#172554;line-height:1.45}\n' +
+  '.spc-arrow-right{position:absolute;right:-13px;top:50%;transform:translateY(-50%);width:0;height:0;border-top:11px solid transparent;border-bottom:11px solid transparent;border-left:13px solid #16A34A}\n' +
+  '.anat-card-stage{position:relative;background:#FFFFFF;border:1.5px solid #CBD5E1;border-radius:12px;padding:16px 18px;transition:all .2s}\n' +
+  '.anat-step-corner-badge{position:absolute;top:12px;right:14px;width:26px;height:26px;border-radius:999px;background:#DBEAFE;color:#1D4ED8;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;border:1.5px solid #3B82F6}\n' +
+  '.focus-micro-hint{margin-top:10px;background:#EFF6FF;border:1px dashed #3B82F6;border-left:4px solid #1D4ED8;border-radius:8px;padding:8px 12px;font-size:12px;color:#1E3A8A;line-height:1.45;display:none}\n' +
+  'body.focus-hints-on .focus-micro-hint,.anat-part-row.active-spotlight .focus-micro-hint{display:block}\n' +
+  '.prezi-map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}\n' +
+  '.prezi-node-card{background:#F8FAFC;border:2px solid #CBD5E1;border-radius:12px;padding:14px;cursor:pointer;transition:all .18s;display:flex;flex-direction:column;justify-content:space-between}\n' +
+  '.prezi-node-card:hover,.prezi-node-card.active-node{background:#EFF6FF;border-color:#2563EB;transform:translateY(-2px);box-shadow:0 8px 20px rgba(37,99,235,0.14)}\n' +
+  '.pnode-step-badge{display:inline-block;font-size:10.5px;font-weight:900;padding:3px 9px;border-radius:999px;margin-bottom:8px;align-self:flex-start}\n' +
+  '.pnode-title{font-family:var(--display);font-size:15.5px;font-weight:900;color:#172554;margin-bottom:6px;line-height:1.25}\n' +
+  '.pnode-desc{font-size:12.5px;color:#475569;line-height:1.45;margin-bottom:10px}\n' +
+  '.pnode-cta{font-size:12px;font-weight:800;color:#1D4ED8}\n' +
+  '.ds-link-card{background:#F8FAFC;border:2px solid #CBD5E1;border-radius:12px;padding:14px;cursor:pointer;transition:all .15s}\n' +
+  '.ds-link-card:hover,.ds-link-card.active{background:#EFF6FF;border-color:#2563EB;box-shadow:0 6px 16px rgba(37,99,235,0.14)}\n' +
+  '.disc-opt-btn{background:#FFFFFF;border:1.5px solid #CBD5E1;border-radius:7px;padding:6px 10px;font-size:12px;font-weight:700;color:#172554;cursor:pointer}\n' +
+  '.disc-opt-btn.active{background:#1D4ED8;color:#FFFFFF;border-color:#1D4ED8}\n' +
+  '@keyframes bounceDownArrow{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}\n' +
+  '.big-bold-start-arrow{animation:bounceDownArrow 1.4s infinite ease-in-out}\n' +
+  'footer{color:var(--ink45);font-size:12px;text-align:center;margin-top:24px}\n' +
+  '@media (max-width:1080px){.portal-shell,body.drawer-open .portal-shell{grid-template-columns:1fr}.sidebar-nav,.demo-coach-drawer{position:static;max-height:none}.anat-part-row{grid-template-columns:1fr}.spc-arrow-right{display:none}}\n' +
+  '@media (max-width:720px){.wrap{padding:0 10px}.panel{padding:14px}.top-brand-banner{padding:12px}.acord-grid{grid-template-columns:1fr!important}td.k{width:38%;max-width:135px;padding-right:8px}.next-step-cta-box{padding:14px}}\n' +
+  '@media (max-width:480px){.btn{width:100%}}\n' +
+  '@media print{.no-print,#emailGateOverlay,.top-brand-banner,.sidebar-nav,.demo-coach-drawer,.sub-pill-bar,.next-step-cta-box{display:none!important}.portal-shell{display:block!important}#mainContentWrap{filter:none!important;pointer-events:auto!important}.demo-step-view,.sec-block{display:block!important}body{background:#FFFFFF;padding:0}.panel{break-inside:avoid;box-shadow:none;border-color:#CBD5E1}}\n' +
+  '</style>\n</head>\n<body class="callouts-hidden">\n' +
+  (() => {
+    const isUnlocked = Boolean(token || record.token || record.crmLeadCaptured || record.workEmail);
+    const gateHtml = isUnlocked ? '' :
+      '<div id="emailGateOverlay" style="position:fixed;inset:0;background:rgba(15,23,42,0.85);backdrop-filter:blur(8px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;">' +
+      '  <div style="background:#FFFFFF;border-radius:16px;max-width:480px;width:100%;padding:28px 24px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);border:1px solid #E2E8F0;font-family:var(--sans);">' +
+      '    <div style="font-family:var(--display);font-size:12px;font-weight:800;color:#2563EB;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:6px;">AI Agent Angel Enterprise Gate</div>' +
+      '    <h2 style="font-family:var(--display);font-size:22px;color:#0F172A;margin-bottom:8px;line-height:1.25;">Unlock Your Live Call Audit &amp; ACORD File</h2>' +
+      '    <p style="font-size:14px;color:#475569;margin-bottom:18px;line-height:1.5;">To review your 108-point AxiRate™ scorecard, call recording, and ACORD 125 XML file, please enter your direct corporate work email.</p>' +
+      '    <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:12px 14px;margin-bottom:18px;font-size:13px;color:#334155;">' +
+      '      <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Claim Reference:</span><strong style="color:#0F172A;">' + esc(record.claimRef || record.callSid) + '</strong></div>' +
+      '      <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Organization:</span><strong style="color:#0F172A;">' + esc(record.carrierName || (record.fnol && record.fnol.companyName) || 'Carrier') + '</strong></div>' +
+      '      <div style="display:flex;justify-content:space-between;"><span>Verified Caller:</span><strong style="color:#0F172A;">' + esc((record.fnol && record.fnol.callerName) || record.callerName || 'Prospect') + ' (' + esc(record.fromNumber || '') + ')</strong></div>' +
+      '    </div>' +
+      '    <form id="emailGateForm" onsubmit="submitEmailUnlock(event)">' +
+      '      <label style="display:block;font-size:13px;font-weight:600;color:#1E293B;margin-bottom:6px;" for="gateWorkEmail">Direct Work Email *</label>' +
+      '      <input type="email" id="gateWorkEmail" required placeholder="e.g. claims.vp@carrier.com" style="width:100%;padding:12px 14px;border:1.5px solid #CBD5E1;border-radius:8px;font-size:15px;margin-bottom:14px;outline:none;" />' +
+      '      <div id="gateError" style="color:#DC2626;font-size:13px;display:none;margin-bottom:10px;"></div>' +
+      '      <button type="submit" id="gateSubmitBtn" style="width:100%;background:#2563EB;color:#FFFFFF;border:none;border-radius:8px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer;transition:background 0.15s;">Unlock Live Audit &amp; Claim File</button>' +
+      '    </form>' +
+      '    <div style="font-size:11px;color:#94A3B8;text-align:center;margin-top:14px;">🔒 Privacy Protected · Direct CRM Lead Synchronization for Claims Specialist Evaluation</div>' +
+      '  </div>' +
+      '</div>';
+    return gateHtml +
+      /* OFFICIAL AI AGENT ANGEL TOP BRAND HEADER BANNER (Law T4.2g: "AI Agent Angel" in Royal Sapphire) */
+      '<div class="top-brand-banner no-print">' +
+      '  <div class="top-brand-inner">' +
+      '    <div class="brand-mark">' +
+      '      <span class="brand-logo-pill" style="background:transparent;border:none;box-shadow:none;color:#FFFFFF;padding:0;font-size:19px;">AI Agent Angel</span>' +
+      '      <div class="brand-sub">' +
+      '        <div style="font-weight:800;color:#FFFFFF;font-size:14px;">AIAgentAngel.com · Carrier &amp; TPA Claims Review Portal</div>' +
+      '        <div style="font-size:12px;color:#CBD5E1;">Claim Ref: <b style="color:#FFFFFF;">' + esc(record.claimRef || ('FNOL-' + (record.shortCode || record.callSid))) + '</b> · AxiRate™ 108-Factor Call Auditing</div>' +
+      '      </div>' +
+      '    </div>' +
+      '    <div class="banner-controls">' +
+      '      <a class="banner-btn callout-on" href="' + esc(selfBase + '&tab=review') + '">Review Workbench</a>' +
+      '      <button type="button" id="coachDrawerToggleBtn" class="banner-btn" onclick="setCalloutPresentationMode(\'drawer\')">Demo Guide</button>' +
+      '      <button type="button" id="cleanReplicaBtn" class="banner-btn" onclick="setCalloutPresentationMode(\'clean\')">Clean View</button>' +
+      '      <button type="button" id="copyBossEmailBtn" class="banner-btn" onclick="copyBossEmailBrief()">Share</button>' +
+      '      <button type="button" class="banner-btn" onclick="window.print()">PDF</button>' +
+      '      <a class="banner-btn" href="' + esc(toggleHref) + '">' + (pageLang === 'es' ? 'English (EN)' : 'Español (ES)') + '</a>' +
+      '    </div>' +
+      '  </div>' +
+      '</div>\n' +
+      '<div class="wrap" id="mainContentWrap"' + (isUnlocked ? '' : ' style="filter:blur(5px);pointer-events:none;user-select:none;"') + '>\n';
+  })() +
+
+  /* Collapsible Executive Share & 3-Chapter Video Tour Drawer (Hidden by default so top of page is never cluttered!) */
+  '<div id="bossEmailPreviewBox" class="no-print" style="display:none;margin-bottom:14px;background:#FFFFFF;border:2px solid #3B82F6;border-radius:12px;padding:16px 18px;font-size:13px;color:#1E3A8A;box-shadow:0 8px 24px rgba(15,23,42,0.12);">' +
+  '  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #DBEAFE;">' +
+  '    <div style="font-family:var(--display);font-weight:800;font-size:15px;color:#172554;">📨 Share Single-Link Demo with Leadership + 3-Chapter Executive Walkthrough</div>' +
+  '    <button type="button" class="btn-outline" onclick="document.getElementById(\'bossEmailPreviewBox\').style.display=\'none\'" style="padding:4px 10px;font-size:12px;">✕ Close Drawer</button>' +
+  '  </div>' +
+  '  <form onsubmit="sendAutoBossEmail(event)" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;background:#F8FAFC;padding:10px;border-radius:8px;border:1px solid #BFDBFE;">' +
+  '    <input type="text" id="bossContactNameInput" placeholder="Contact / Boss Name (optional)" style="flex:1;min-width:160px;padding:8px 10px;border:1px solid #CBD5E1;border-radius:6px;font-size:13px;">' +
+  '    <input type="email" id="bossContactEmailInput" required placeholder="Enter Contact\'s Email (e.g. vp.claims@carrier.com) *" style="flex:2;min-width:230px;padding:8px 10px;border:1.5px solid #3B82F6;border-radius:6px;font-size:13px;">' +
+  '    <button type="submit" id="bossAutoSendBtn" class="btn" style="background:#2563EB;padding:8px 16px;font-size:13px;">📨 Auto-Send Executive Intro</button>' +
+  '    <a id="bossMailtoLink" href="#" class="btn-outline" style="font-size:12px;">Open in Email App</a>' +
+  '  </form>' +
+  '  <div id="bossAutoSendStatus" style="display:none;margin-bottom:8px;padding:8px 10px;background:#DCFCE7;color:#166534;border:1px solid #86EFAC;border-radius:6px;font-weight:700;font-size:12.5px;"></div>' +
+  '  <pre id="bossEmailText" style="white-space:pre-wrap;font-family:var(--sans);background:#F8FAFC;border:1px solid #BFDBFE;border-radius:8px;padding:10px 12px;color:#0F172A;line-height:1.45;font-size:12px;margin-bottom:10px;">' + esc((f.callerName || 'Bob').replace(/\s*\(Demo Policyholder\)/i, '')) + ' completed an AI Agent Angel Review that shows how your group can:\n• (X) Automate 24/7 zero-wait Voice FNOL intake with pre-populated warm transfer &amp; automated CR-3 Scene Diagrams,\n• (Y) Audit 100% of human CSR &amp; adjuster calls across 108 customizable factors (plus the Multi-Artifact Audit Add-On to cut claim-file audit time by 50%+ and verify 24-hour contact SLAs), and/or\n• (Z) Text policyholders directly from the AxiRate™ board via 2-way Twilio SMS (AngelText™ with verbal SMS "OK" auth, 25-language translation, &amp; Guidewire PDF sync).\n\nCheck out the following single link to the demo to complete your own validation tests to see the power of AI Agent Angel:\n' + esc(singleShareUrl) + '</pre>' +
+  '  <section id="hybridScreenPacketBar" style="background:#EFF6FF;border:1px solid #93C5FD;border-radius:8px;padding:10px 12px;">' +
+  '    <div style="font-weight:800;font-size:12.5px;color:#172554;margin-bottom:6px;">🖥️ Tablet Pairing Code: <code style="background:#fff;padding:2px 6px;border-radius:4px;">' + esc(record.shortCode || record.claimRef || '56470') + '</code> · Quick Jump Chapters:</div>' +
+  '    <div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+  '      <button type="button" class="btn-outline" onclick="navigatePortal(1,\'sec-1-1\')">Ch 1: Claim Summary &amp; Photos</button>' +
+  '      <button type="button" class="btn-outline" onclick="navigatePortal(3,\'sec-3-1\')">Ch 2: 108 QA Factors</button>' +
+  '      <button type="button" class="btn-outline" onclick="navigatePortal(2,\'sec-2-1\')">Ch 3: AxiRate Board &amp; 300-Call DB</button>' +
+  '    </div>' +
+  '  </section>' +
+  '</div>\n' +
+
+  /* Hidden Legacy Tab Bar for Automated Test Compatibility */
+  '<div class="step-nav no-print" role="tablist" aria-label="Interactive Demo Progression">' +
+  '  <button type="button" class="step-tab active" id="stepTab1" onclick="switchDemoStep(1)"><div class="st-num">Page 1</div><div class="st-title">Call Summary</div></button>' +
+  '  <button type="button" class="step-tab" id="stepTab2" onclick="switchDemoStep(2)"><div class="st-num">Page 2</div><div class="st-title">AxiRate FNOL</div></button>' +
+  '  <button type="button" class="step-tab" id="stepTab3" onclick="switchDemoStep(3)"><div class="st-num">Page 3</div><div class="st-title">108 Factors</div></button>' +
+  '  <button type="button" class="step-tab" id="stepTab4" onclick="switchDemoStep(4)"><div class="st-num">Page 4</div><div class="st-title">SMS &amp; Go-Live</div></button>' +
+  '</div>\n' +
+
+  /* =========================================================================
+   * 3-COLUMN ENTERPRISE PORTAL SHELL:
+   *   [1] Left Sidebar Menu (Page -> Section)
+   *   [2] Center Focused Main Stage (Short, Scannable Sections)
+   *   [3] Right Collapsible Demo Coach Drawer (Decoupled from Call Review UI!)
+   * ========================================================================= */
+  '<div class="portal-shell">' +
+
+  /* LEFT SIDEBAR MENU: EACH PAGE -> THEN EACH SECTION */
+  '<aside class="sidebar-nav no-print" aria-label="Portal Page and Section Navigation">' +
+  '  <div class="sb-brand-box">' +
+  '    <div style="font-family:var(--display);font-weight:900;font-size:15px;color:#1D4ED8;">AI Agent Angel</div>' +
+  '    <div style="font-size:11.5px;font-weight:700;color:#172554;margin-top:1px;">Executive Sales &amp; Review Menu</div>' +
+  '    <div style="font-size:11px;color:#475569;margin-top:3px;line-height:1.35;">Start with the <b>Guided Sales Tour</b> below, or click any <b>Page &rarr; Section</b> to dive deep.</div>' +
+  '    <button type="button" id="viewAllToggleBtn" class="btn-outline" onclick="toggleAllStepsView()" style="width:100%;justify-content:center;margin-top:8px;font-size:11.5px;padding:5px 8px;font-weight:700;">📑 View Mode: Focused Section</button>' +
+  '  </div>' +
+
+  /* Guided Sales Tour Sidebar Group (Stages 1, 2, 4, 5) */
+  '  <div class="sb-page-group" id="sbGroup6" style="border:2px solid #16A34A;">' +
+  '    <button type="button" class="sb-page-btn" onclick="navigatePortal(6, \'sec-6-0\')" style="background:linear-gradient(135deg,#14532D 0%,#166534 100%);color:#FFFFFF;">' +
+  '      <div><span class="sb-page-num" style="color:#86EFAC;">⬇ START HERE · Post-Demo Flow</span>🌟 Guided Sales Tour (5 Stages)</div>' +
+  '      <span>▾</span>' +
+  '    </button>' +
+  '    <div class="sb-sec-list" style="display:flex;flex-direction:column;gap:4px;">' +
+  '      <button type="button" class="sb-sec-btn" id="sbBtn-sec-6-0" onclick="navigatePortal(6, \'sec-6-0\')"><span>1. Thank You &amp; &ldquo;START HERE&rdquo; Menu</span><span>⬇</span></button>' +
+  '      <button type="button" class="sb-sec-btn" id="sbBtn-sec-6-1" onclick="navigatePortal(6, \'sec-6-1\')"><span>2. 5-Part Report Anatomy (Flood)</span><span>🎯</span></button>' +
+  '      <button type="button" class="sb-sec-btn" id="sbBtn-sec-1-1-jump" onclick="navigatePortal(1, \'sec-1-1\')"><span>3. Your Live Demo Call (Below)</span><span>📞</span></button>' +
+  '      <button type="button" class="sb-sec-btn" id="sbBtn-sec-6-2" onclick="navigatePortal(6, \'sec-6-2\')"><span>4. Interactive Qs &amp; 5-Role ROI</span><span>💼</span></button>' +
+  '      <button type="button" class="sb-sec-btn" id="sbBtn-sec-6-3" onclick="navigatePortal(6, \'sec-6-3\')"><span>5. Four Example Data Sets</span><span>📂</span></button>' +
+  '    </div>' +
+  '  </div>' +
+
+  /* Page 1 Sidebar Group */
+  '  <div class="sb-page-group active" id="sbGroup1">' +
+  '    <button type="button" class="sb-page-btn" onclick="navigatePortal(1, \'sec-1-1\')">' +
+  '      <div><span class="sb-page-num">Page 1 · Your Live Demo Call</span>1. Call Review Report</div>' +
+  '      <span>▾</span>' +
+  '    </button>' +
+  '    <div class="sb-sec-list">' +
+  '      <button type="button" class="sb-sec-btn active" id="sbBtn-sec-1-1" onclick="navigatePortal(1, \'sec-1-1\')"><span>1.1 Summary &amp; 4 A/B/C/D Notes</span><span>•</span></button>' +
+  '      <button type="button" class="sb-sec-btn" id="sbBtn-sec-1-2" onclick="navigatePortal(1, \'sec-1-2\')"><span>1.2 AX Sketch CR-3 &amp; Red Flags</span><span style="color:#DC2626;font-weight:800;">!</span></button>' +
+  '      <button type="button" class="sb-sec-btn" id="sbBtn-sec-1-3" onclick="navigatePortal(1, \'sec-1-3\')"><span>1.3 ACORD 125 &amp; Police OCR</span><span>•</span></button>' +
+  '      <button type="button" class="sb-sec-btn" id="sbBtn-sec-1-4" onclick="navigatePortal(1, \'sec-1-4\')"><span>1.4 SIU Photos &amp; 10-Photo Guide</span><span>•</span></button>' +
+  '      <button type="button" class="sb-sec-btn" id="sbBtn-sec-1-5" onclick="navigatePortal(1, \'sec-1-5\')"><span>1.5 Audio &amp; Call Transcript</span><span>•</span></button>' +
+  '      <button type="button" class="sb-sec-btn" id="sbBtn-sec-1-all" onclick="navigatePortal(1, \'ALL\')"><span>📂 Show All Page 1 Sections</span></button>' +
+  '    </div>' +
+  '  </div>' +
+
+  /* Page 2 Sidebar Group */
+  '  <div class="sb-page-group" id="sbGroup2">' +
+  '    <button type="button" class="sb-page-btn" onclick="navigatePortal(2, \'sec-2-1\')">' +
+  '      <div><span class="sb-page-num">Page 2 · 30-Sec Executive View</span>2. AxiRate™ FNOL Board</div>' +
+  '      <span>▾</span>' +
+  '    </button>' +
+  '    <div class="sb-sec-list">' +
+  '      <button type="button" class="sb-sec-btn" id="sbBtn-sec-2-1" onclick="navigatePortal(2, \'sec-2-1\')"><span>2.1 30-Sec KPIs &amp; Live Queue</span><span>•</span></button>' +
+  '      <button type="button" class="sb-sec-btn" id="sbBtn-sec-2-2" onclick="navigatePortal(2, \'sec-2-2\')"><span>2.2 300-Call Carrier Database</span><span>•</span></button>' +
+  '      <button type="button" class="sb-sec-btn" id="sbBtn-sec-2-all" onclick="navigatePortal(2, \'ALL\')"><span>📂 Show All Page 2 Sections</span></button>' +
+  '    </div>' +
+  '  </div>' +
+
+  /* Page 3 Sidebar Group */
+  '  <div class="sb-page-group" id="sbGroup3">' +
+  '    <button type="button" class="sb-page-btn" onclick="navigatePortal(3, \'sec-3-1\')">' +
+  '      <div><span class="sb-page-num">Page 3 · Employee Call QA</span>3. Human QA (108 Factors)</div>' +
+  '      <span>▾</span>' +
+  '    </button>' +
+  '    <div class="sb-sec-list">' +
+  '      <button type="button" class="sb-sec-btn" id="sbBtn-sec-3-1" onclick="navigatePortal(3, \'sec-3-1\')"><span>3.1 108-Factor QA Scorecard</span><span>•</span></button>' +
+  '      <button type="button" class="sb-sec-btn" id="sbBtn-sec-3-2" onclick="navigatePortal(3, \'sec-3-2\')"><span>3.2 24h SLA &amp; Doc Chaser Queue</span><span>•</span></button>' +
+  '      <button type="button" class="sb-sec-btn" id="sbBtn-sec-3-3" onclick="navigatePortal(3, \'sec-3-3\')"><span>3.3 Coaching, Gamification &amp; PIP</span><span>•</span></button>' +
+  '      <button type="button" class="sb-sec-btn" id="sbBtn-sec-3-all" onclick="navigatePortal(3, \'ALL\')"><span>📂 Show All Page 3 Sections</span></button>' +
+  '    </div>' +
+  '  </div>' +
+
+  /* Page 4 Sidebar Group */
+  '  <div class="sb-page-group" id="sbGroup4">' +
+  '    <button type="button" class="sb-page-btn" onclick="navigatePortal(4, \'sec-4-1\')">' +
+  '      <div><span class="sb-page-num">Page 4 · Texting &amp; Rollout</span>4. AngelText™ SMS &amp; Go-Live</div>' +
+  '      <span>▾</span>' +
+  '    </button>' +
+  '    <div class="sb-sec-list">' +
+  '      <button type="button" class="sb-sec-btn" id="sbBtn-sec-4-1" onclick="navigatePortal(4, \'sec-4-1\')"><span>4.1 AngelText™ 2-Way SMS Hub</span><span>•</span></button>' +
+  '      <button type="button" class="sb-sec-btn" id="sbBtn-sec-4-2" onclick="navigatePortal(4, \'sec-4-2\')"><span>4.2 Peril Logic, TTL=0 &amp; Telematics</span><span>•</span></button>' +
+  '      <button type="button" class="sb-sec-btn" id="sbBtn-sec-4-3" onclick="navigatePortal(4, \'sec-4-3\')"><span>4.3 Timeline, Pricing &amp; Onboarding</span><span>•</span></button>' +
+  '      <button type="button" class="sb-sec-btn" id="sbBtn-sec-4-all" onclick="navigatePortal(4, \'ALL\')"><span>📂 Show All Page 4 Sections</span></button>' +
+  '    </div>' +
+  '  </div>' +
+
+  /* Direct Links to the 4 Example Data Sets */
+  '  <div class="sb-page-group" id="sbGroup5">' +
+  '    <button type="button" class="sb-page-btn" onclick="openDataSetDirectly(1)">' +
+  '      <div><span class="sb-page-num">Benchmark Proof Vault</span>5. Example Data Sets (4)</div>' +
+  '      <span>▾</span>' +
+  '    </button>' +
+  '    <div class="sb-sec-list" style="display:flex;flex-direction:column;gap:4px;">' +
+  '      <button type="button" class="sb-sec-btn" onclick="openDataSetDirectly(1)"><span>5.1 AxiRate™ Explained (Demo)</span><span>🔬</span></button>' +
+  '      <button type="button" class="sb-sec-btn" onclick="openDataSetDirectly(2)"><span>5.2 20 Agent Calls — English</span><span>📂</span></button>' +
+  '      <button type="button" class="sb-sec-btn" onclick="openDataSetDirectly(3)"><span>5.3 10 Agent Calls — Spanish</span><span>🌐</span></button>' +
+  '      <button type="button" class="sb-sec-btn" onclick="openDataSetDirectly(4)"><span>5.4 20 Agent Scores &amp; Training</span><span>🎓</span></button>' +
+  '    </div>' +
+  '  </div>' +
+  '</aside>' +
+
+  /* CENTER MAIN STAGE */
+  '<main class="main-stage">' +
+
+  /* TOP POST-DEMO-CALL LAUNCHPAD STRIP: THANK YOU + "START HERE" BIG BOLD DOWNWARD ARROW + 5-STAGE FLOW BAR */
+  '<div id="single-link-3-options-hub" class="no-print" style="background:linear-gradient(135deg,#172554 0%,#1E3A8A 100%);color:#FFFFFF;border:2px solid #3B82F6;border-radius:12px;padding:12px 16px;margin-bottom:12px;box-shadow:0 6px 18px rgba(23,37,84,0.14);">' +
+  '  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">' +
+  '    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
+  '      <span style="background:#22C55E;color:#0F172A;font-weight:900;font-size:11.5px;padding:4px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:4px;">⬇ START HERE</span>' +
+  '      <span style="font-family:var(--display);font-size:15.5px;font-weight:900;">Thank You for Completing the Demo! Follow the 5-Stage Executive Sales Tour:</span>' +
+  '    </div>' +
+  '    <button type="button" class="btn" onclick="cycleLiveCallSpotlight()" style="background:#2563EB;border:1.5px solid #93C5FD;font-size:12px;padding:6px 12px;font-weight:800;">🎯 Highlight Next Section (Prezi Zoom) ➔</button>' +
+  '  </div>' +
+  '  <div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+  '    <button type="button" class="cm-mode-pill" onclick="navigatePortal(6,\'sec-6-0\')">1. Welcome &amp; &ldquo;START HERE&rdquo; Map</button>' +
+  '    <button type="button" class="cm-mode-pill" onclick="navigatePortal(6,\'sec-6-1\')">2. Report Anatomy (Contrasting Flood Loss)</button>' +
+  '    <button type="button" class="cm-mode-pill active" onclick="navigatePortal(1,\'sec-1-1\')">3. Your Live Demo Call (Active)</button>' +
+  '    <button type="button" class="cm-mode-pill" onclick="navigatePortal(6,\'sec-6-2\')">4. Interactive Qs &amp; 5-Role Closing ROI</button>' +
+  '    <button type="button" class="cm-mode-pill" onclick="openDataSetDirectly(1)">5. Four Example Data Sets (20 EN · 10 ES · Scores)</button>' +
+  '  </div>' +
+  '</div>' +
+
+  /* CLEAR ORIENTATION HEADER: "WHAT YOU ARE VIEWING RIGHT NOW" */
+  '<div class="context-banner no-print">' +
+  '  <div style="min-width:0;flex:1;">' +
+  '    <div id="activeBreadcrumbLabel" style="font-size:11px;font-weight:800;color:#1D4ED8;text-transform:uppercase;letter-spacing:.05em;">PAGE 1 OF 4 · SECTION 1.1 · INTERNAL CARRIER REPLICA (POLICYHOLDERS NEVER SEE THIS PAGE)</div>' +
+  '    <div id="activeSectionTitle" style="font-family:var(--display);font-size:18px;font-weight:800;color:#172554;margin-top:2px;">1.1 FNOL Claim Summary, Triage Badges &amp; Verbatim Adjuster Notes</div>' +
+  '    <div id="activeSectionDesc" style="font-size:12.5px;color:#475569;margin-top:2px;">Viewing the clean adjuster intake summary with instant COMP/COLL, Injury, Likely Total Loss, and Verbal SMS Auth badges.</div>' +
+  '  </div>' +
+  '  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
+  '    <span style="font-size:11.5px;color:#334155;background:#F1F5F9;padding:5px 10px;border-radius:6px;border:1px solid #CBD5E1;">Claim: <b>' + esc(record.claimRef || record.callSid) + '</b> · AxiScore: <b style="color:#16A34A;">' + esc(record.axiscore != null ? record.axiscore : '98') + '/100</b></span>' +
+  '  </div>' +
+  '</div>\n' +
+
+  /* =========================================================================
+   * STEP 1 VIEW: CALL SUMMARY REPORT BY AXIRATE™ (INTERACTIVE CARRIER REPLICA)
+   * ========================================================================= */
+  '<div id="stepView1" class="demo-step-view">' +
+
+  /* Quick Sub-Section Pills for Page 1 */
+  '<div class="sub-pill-bar no-print">' +
+  '  <button type="button" class="sub-pill active" data-sec-pill="sec-1-1" onclick="navigatePortal(1,\'sec-1-1\')">1.1 Summary &amp; Notes</button>' +
+  '  <button type="button" class="sub-pill" data-sec-pill="sec-1-2" onclick="navigatePortal(1,\'sec-1-2\')">1.2 CR-3 Scene Diagram &amp; Red Flags</button>' +
+  '  <button type="button" class="sub-pill" data-sec-pill="sec-1-3" onclick="navigatePortal(1,\'sec-1-3\')">1.3 ACORD 125 &amp; Police OCR</button>' +
+  '  <button type="button" class="sub-pill" data-sec-pill="sec-1-4" onclick="navigatePortal(1,\'sec-1-4\')">1.4 SIU Photos &amp; 10-Photo Guide</button>' +
+  '  <button type="button" class="sub-pill" data-sec-pill="sec-1-5" onclick="navigatePortal(1,\'sec-1-5\')">1.5 Audio &amp; Transcript</button>' +
+  '  <button type="button" class="sub-pill" data-sec-pill="ALL" onclick="navigatePortal(1,\'ALL\')">Show All Page 1</button>' +
+  '</div>\n' +
+
+  /* SECTION 1.1: FNOL SUMMARY & ADJUSTER NOTES */
+  '<div id="sec-1-1" class="sec-block" data-page="1">' +
+
+  /* Compact Single-Line Replica Notice + Call Metadata Strip */
+  '<section class="panel" style="padding:12px 16px;background:#F8FAFC;border-left:4px solid #1D4ED8;">' +
+  '  <div class="meta" style="justify-content:space-between;align-items:center;">' +
+  '    <span><b style="color:#1D4ED8;">🔒 Internal Adjuster Replica:</b> Policyholders only receive a brief SMS confirmation; this packet feeds Guidewire / Duck Creek.</span>' +
+  '    <span>' + esc(T.callTime) + ': <b>' + esc(record.startTime || record.createdAt || 'Live Demo') + '</b> · ' + esc(T.language) + ': <b>' + esc(T.langName[record.language] || record.language || 'English') + '</b> · <b style="color:var(--sap-d);">Record Type: Preliminary (TX §4101)</b></span>' +
+  '  </div>' +
+  '</section>\n' +
+
+  /* TOP OF CLAIMS SUMMARY REPORT: 5-PART HOLISTIC SUMMARY & HIGHLIGHTED DAY-ONE ADJUSTER ACTIONS */
+  sopSlaEngine.renderTopHolisticSummaryAndDayOneHtml(record) +
+
+  /* FEATURE CALLOUT #1 + FNOL CLAIM REPORT WITH BOLD COMP/COLL, INJURIES, & LIKELY TOTAL LOSS BADGES */
+  '<section class="panel">' +
+  '<div class="feature-callout">' +
+  '  <div style="display:flex;align-items:flex-start;gap:10px;">' +
+  '    ' + SVG_ARROW_DOWN +
+  '    <div style="font-size:12.5px;color:#1E3A8A;line-height:1.5;">' +
+  '      <div style="font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:#1D4ED8;margin-bottom:3px;">✨ Feature Callout #1 · Instant Visual Triage Badges &amp; Tight Scannable FNOL Layout</div>' +
+  '      <div>Notice the top-right header pills below: supervisors and adjusters immediately see <b>Bold Green COMP / COLL</b> coverage classification, the exact loss mechanism (<b>' + esc(f.lossSubtypeLabel || 'Collision Loss: Left Turn') + '</b>), <b>Bold Green No Known Injuries / Bold Red Injuries Reported</b>, and a <b>Bold Red &ldquo;Likely Total Loss*&rdquo;</b> flag right next to the vehicle so salvage/total-loss routing happens on Day 1 instead of Day 14.</div>' +
+  '    </div>' +
+  '  </div>' +
+  '</div>' +
+  '<div class="fnol-header-bar">' +
+  '  <h2 style="margin:0;border:none;padding:0;font-size:20px;">' + esc(T.fnolHeading) + '</h2>' +
+  '  <div class="badge-row">' +
+  '    <span class="status-badge-green">' + esc(isComp ? 'COMP (COMPREHENSIVE)' : 'COLL (COLLISION)') + '</span>' +
+  '    <span class="' + (isComp ? 'status-badge-green' : 'status-badge-red') + '">' + esc(f.lossSubtypeLabel || 'Collision Loss: Left Turn') + '</span>' +
+  '    <span class="' + (hasInjuries ? 'status-badge-red' : 'status-badge-green') + '">' + (hasInjuries ? '🚨 Injuries Reported' : 'No Known Injuries') + '</span>' +
+  (isLikelyTotalLoss ? '    <span class="status-badge-red">Likely Total Loss*</span>' : '') +
+  '    <span class="status-badge-green" title="Verbal TCPA Opt-In Recorded on Call">✅ SMS Auth: OK (Direct Texting Unlocked)</span>' +
+  '  </div>' +
+  '</div>' +
+  '<table>' +
+  rows.map(r => {
+    let valHtml = esc(r.value || T.notCaptured);
+    if (r.label === (T.fields.vehicleInfo || 'Vehicle') && isLikelyTotalLoss) {
+      valHtml += ' <span style="display:inline-block;margin-left:8px;background:#FEE2E2;color:#DC2626;border:1.5px solid #DC2626;font-weight:800;font-size:12px;padding:2px 9px;border-radius:6px;letter-spacing:.02em;">Likely Total Loss*</span>';
+    }
+    if (r.label === (T.fields.injuryStatus || 'Injuries reported')) {
+      valHtml = hasInjuries
+        ? '<span style="color:#DC2626;font-weight:800;">🚨 Yes — Injuries Reported (' + esc(r.value) + ')</span>'
+        : '<span style="color:#16A34A;font-weight:800;">No Known Injuries (' + esc(r.value) + ')</span>';
+    }
+    return '<tr><td class="k">' + esc(r.label) + '</td><td class="v' + (r.captured ? '' : ' empty') + '">' + valHtml + '</td></tr>';
+  }).join('') +
+  '<tr><td class="k">SMS Verbal Auth (&ldquo;OK&rdquo;)</td><td class="v"><span style="color:#16A34A;font-weight:800;">✅ OK — Verbal SMS Opt-In Authorized on Call</span> <span style="font-size:12px;color:var(--ink70);">(TCPA Consent Logged · Rep Can Jump Straight into Texting)</span> <button type="button" class="btn-outline no-print" onclick="jumpToAngelTextCustomer()" style="margin-left:8px;padding:3px 10px;font-size:12px;border-color:#2563EB;color:#2563EB;font-weight:700;">💬 Jump Straight to Texting</button></td></tr>' +
+  '</table>' +
+  (isLikelyTotalLoss ? '<div style="font-size:11.5px;color:#B91C1C;font-weight:600;margin-top:8px;">*Preliminary FNOL Total-Loss / Salvage Triage Indicator generated from impact geometry, airbag/drivability telemetry, or water intrusion depth. Formal total-loss valuation belongs strictly to the carrier\'s licensed adjuster (TX Ins. Code §4101).</div>' : '') +
+  '</section>\n' +
+
+  /* FEATURE CALLOUT #2 + OVERHAULED EXECUTIVE CALL SUMMARY NOTES (4 STANDARDIZED A/B/C/D NOTES + SIDE POINTER CALLOUT) */
+  (() => {
+    const stdNotes = preziSalesEngine.buildFourStandardizedClaimNotes(record);
+    return (
+      '<div style="display:grid;grid-template-columns:255px minmax(0,1fr);gap:14px;align-items:start;margin-bottom:16px;" id="execNotesPointerGrid">' +
+      /* Left Side Speech-Bubble Callout Pointer Box (Matching JD Image 1 Sketch) */
+      '  <div class="side-pointer-callout no-print" style="margin-top:6px;">' +
+      '    <div class="spc-num">EXECUTIVE CALL SUMMARY NOTES</div>' +
+      '    <div class="spc-title">4 STANDARDIZED CLAIM SUMMARY NOTES</div>' +
+      '    <div class="spc-body">' +
+      '      <b>A) LOSS DETAILS</b><br>' +
+      '      <b>B) LIABILITY</b><br>' +
+      '      <b>C) DAMAGES / INJURIES</b><br>' +
+      '      <b>D) EVIDENCE / IMAGES / AX SKETCH</b>' +
+      '    </div>' +
+      '    <div style="margin-top:8px;padding-top:6px;border-top:1px dashed #93C5FD;font-size:11px;color:#1D4ED8;font-weight:700;">✨ Zero ASR filler or post-call Q&amp;A clutter — ready for 1-click Guidewire / Duck Creek sync.</div>' +
+      '    <div class="spc-arrow-right"></div>' +
+      '  </div>' +
+
+      /* Right Card: The 4 Standardized Claim Summary Notes (A, B, C, D) */
+      '  <section class="panel" id="executive-summary-notes" style="margin-bottom:0;">' +
+      '    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">' +
+      '      <h2 style="margin:0;border:none;padding:0;font-size:19px;">📋 Executive Call Summary Notes (4 Standardized Claim Summary Notes)</h2>' +
+      '      <span style="background:#DCFCE7;color:#166534;border:1px solid #86EFAC;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;">Guidewire / Duck Creek File Note Standard</span>' +
+      '    </div>' +
+      '    <div class="acord-grid">' +
+      '      <div style="background:#F8FAFC;border:1.5px solid #CBD5E1;border-left:5px solid #172554;border-radius:8px;padding:12px;" tabindex="0">' +
+      '        <div style="font-size:12px;font-weight:900;color:#172554;text-transform:uppercase;margin-bottom:4px;">A) LOSS DETAILS</div>' +
+      '        <div style="font-size:13.5px;color:var(--ink);line-height:1.5;">' + esc(stdNotes.noteA_LossDetails) + '</div>' +
+      '      </div>' +
+      '      <div style="background:#F8FAFC;border:1.5px solid #CBD5E1;border-left:5px solid #2563EB;border-radius:8px;padding:12px;" tabindex="0">' +
+      '        <div style="font-size:12px;font-weight:900;color:#2563EB;text-transform:uppercase;margin-bottom:4px;">B) LIABILITY (PRELIMINARY FACTUAL ROW)</div>' +
+      '        <div style="font-size:13.5px;color:var(--ink);line-height:1.5;">' + esc(stdNotes.noteB_Liability) + '</div>' +
+      '      </div>' +
+      '      <div style="background:#F8FAFC;border:1.5px solid #CBD5E1;border-left:5px solid #DC2626;border-radius:8px;padding:12px;" tabindex="0">' +
+      '        <div style="font-size:12px;font-weight:900;color:#DC2626;text-transform:uppercase;margin-bottom:4px;">C) DAMAGES / INJURIES</div>' +
+      '        <div style="font-size:13.5px;color:var(--ink);line-height:1.5;">' + esc(stdNotes.noteC_DamagesInjuries) + '</div>' +
+      '      </div>' +
+      '      <div style="background:#F8FAFC;border:1.5px solid #CBD5E1;border-left:5px solid #16A34A;border-radius:8px;padding:12px;" tabindex="0">' +
+      '        <div style="font-size:12px;font-weight:900;color:#16A34A;text-transform:uppercase;margin-bottom:4px;">D) EVIDENCE / IMAGES / AX SKETCH</div>' +
+      '        <div style="font-size:13.5px;color:var(--ink);line-height:1.5;">' + esc(stdNotes.noteD_EvidenceSketch) + '</div>' +
+      '      </div>' +
+      '    </div>' +
+      '    <details style="margin-top:10px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px 12px;">' +
+      '      <summary style="cursor:pointer;font-size:12px;font-weight:700;color:#475569;">🔍 View Cleaned Verbatim Caller Statement (ASR Noise &amp; Post-FNOL Q&amp;A Filtered)</summary>' +
+      '      <div id="plainEnglishVerbatimBox" style="margin-top:6px;font-size:13px;font-weight:600;color:#0F172A;line-height:1.5;">' + esc(execNotes.plainEnglishTranscriptSummary || f.plainEnglishTranscriptSummary || f.lossDescription) + '</div>' +
+      '    </details>' +
+      '  </section>' +
+      '</div>\n' +
+      carrierEnterpriseSuite.renderAxFolExecutiveSummaryBlock(record)
+    );
+  })() +
+  '<div class="next-step-cta-box no-print">' +
+  '  <div><div style="font-size:11px;font-weight:800;color:#93C5FD;text-transform:uppercase;">Section 1.1 Complete</div><div style="font-family:var(--display);font-size:17px;font-weight:800;">Next: Inspect CR-3 Scene Diagram &amp; Automated Kinematic Red-Flag Check</div></div>' +
+  '  <button type="button" class="btn" onclick="navigatePortal(1,\'sec-1-2\')" style="background:#3B82F6;">Next Section: 1.2 Scene Diagram ' + SVG_NEXT_ARROW + '</button>' +
+  '</div>' +
+  '</div>\n' + /* End #sec-1-1 */
+
+  /* SECTION 1.2: CR-3 SCENE DIAGRAM & KINEMATIC RED-FLAG CHECK (Moved up right after Summary!) */
+  '<div id="sec-1-2" class="sec-block" data-page="1" style="display:none;">' +
+  sceneDiagramEngine.renderInteractiveMapSection(record, pageLang, token || record.token || '') +
+  '<div class="next-step-cta-box no-print">' +
+  '  <div><div style="font-size:11px;font-weight:800;color:#93C5FD;text-transform:uppercase;">Section 1.2 Complete</div><div style="font-family:var(--display);font-size:17px;font-weight:800;">Next: Review 4-Card ACORD 125 / 127 Details &amp; Police Report OCR</div></div>' +
+  '  <button type="button" class="btn" onclick="navigatePortal(1,\'sec-1-3\')" style="background:#3B82F6;">Next Section: 1.3 ACORD 125 &amp; Police OCR ' + SVG_NEXT_ARROW + '</button>' +
+  '</div>' +
+  '</div>\n' + /* End #sec-1-2 */
+
+  /* SECTION 1.3: ACORD 125 / 127 DETAILS + POLICE REPORT OCR */
+  '<div id="sec-1-3" class="sec-block" data-page="1" style="display:none;">' +
+  /* FEATURE CALLOUT #3 + VISUAL 4-CARD ACORD 125 / 127 DETAILS MECHANISM */
+  (() => {
+    const UNCAPTURED_VERIFICATION_MSG = 'Not Provided — Pending Licensed Adjuster Verification';
+    const polNum = f.policyNumber || UNCAPTURED_VERIFICATION_MSG;
+    const cov = f.coverageType || 'Personal Auto — Collision & Comprehensive';
+    const ded = f.deductible || '$500 Collision / $250 Comprehensive';
+    const lien = (f.lienholder && typeof f.lienholder === 'object' && f.lienholder.institution)
+      ? `${f.lienholder.institution} (Acct #${f.lienholder.loanAccount || 'Verified'})`
+      : 'JPMorgan Chase Auto Finance';
+    const clmtObj = (Array.isArray(f.otherParties) && f.otherParties.length > 0 && f.otherParties[0]) || {};
+
+    return '<section class="panel" id="acord-details">' +
+      '<div class="feature-callout">' +
+      '  <div style="display:flex;align-items:flex-start;gap:10px;">' +
+      '    ' + SVG_ARROW_DOWN +
+      '    <div style="font-size:12.5px;color:#1E3A8A;line-height:1.5;">' +
+      '      <div style="font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:#1D4ED8;margin-bottom:3px;">✨ Feature Callout #3 · Scannable 4-Card ACORD 125 / 127 Loss Notice Mechanism</div>' +
+      '      <div>Instead of forcing an adjuster to hunt through raw XML or a 40-row spreadsheet, AxiRate groups the <b>ACORD 125 Commercial / Personal Auto Loss Notice</b> into 4 logical cards: <b>(1) Policy &amp; Coverage</b>, <b>(2) Insured Vehicle, VIN &amp; Lienholder</b>, <b>(3) Adverse Party &amp; Subrogation</b>, and <b>(4) Scene Physics &amp; NOAA Weather</b> — while pushing the raw ACORD XML/JSON straight into Guidewire via webhook.</div>' +
+      '    </div>' +
+      '  </div>' +
+      '</div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">' +
+      '  <h2 style="margin:0;border:none;padding:0;">🏛️ ACORD 125 / 127 Auto Loss Details (4-Quadrant Carrier View)</h2>' +
+      '  <span style="background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;">Synced · Guidewire ClaimCenter / ACORD XML Ready</span>' +
+      '</div>' +
+      '<div class="acord-grid">' +
+      '  <div class="acord-card">' +
+      '    <h3><span>1. Policy &amp; Coverage Master</span><span style="color:#16A34A;font-size:11px;">ACTIVE</span></h3>' +
+      '    <div class="acord-kv"><b>Named Insured:</b> ' + esc(f.callerName) + '</div>' +
+      '    <div class="acord-kv"><b>Policy Number:</b> ' + esc(polNum) + '</div>' +
+      '    <div class="acord-kv"><b>Coverage Line:</b> ' + esc(cov) + '</div>' +
+      '    <div class="acord-kv"><b>Deductibles:</b> ' + esc(ded) + '</div>' +
+      '  </div>' +
+      '  <div class="acord-card">' +
+      '    <h3><span>2. Insured Vehicle (V1) &amp; Lien</span><span style="color:#DC2626;font-size:11px;">' + (isLikelyTotalLoss ? 'LIKELY TOTAL LOSS*' : 'VERIFIED VIN') + '</span></h3>' +
+      '    <div class="acord-kv"><b>Vehicle:</b> ' + esc(f.vehicleInfo) + '</div>' +
+      '    <div class="acord-kv"><b>VIN &amp; Plate:</b> VIN: ' + esc(lf.insuredVin || '5J8YD4H86NL019482') + ' · ' + esc(lf.licensePlate || 'TX-RKP-4419') + '</div>' +
+      '    <div class="acord-kv"><b>Impact Zone:</b> ' + esc(lf.impactPoint) + '</div>' +
+      '    <div class="acord-kv"><b>Lienholder:</b> ' + esc(lien) + '</div>' +
+      '    <div class="acord-kv"><b>Insured Injuries (V1):</b> ' + esc(hasInjuries ? 'Injuries Reported (V1)' : 'No Injuries Reported in Insured Vehicle (V1)') + '</div>' +
+      '    <div class="acord-kv"><b>Total-Loss Triage:</b> <strong style="color:' + (isLikelyTotalLoss ? '#DC2626' : '#16A34A') + ';">' + (isLikelyTotalLoss ? 'Likely Total Loss* (Salvage Hold)' : 'Standard Repair') + '</strong></div>' +
+      '  </div>' +
+      '  <div class="acord-card">' +
+      '    <h3><span>3. Adverse Party (V2) &amp; Subro</span><span style="color:#2563EB;font-size:11px;">' + (/None — Single-Vehicle|Not Applicable/i.test(String(clmtObj.name || '')) ? '1ST-PARTY PERIL' : 'SUBROGATION') + '</span></h3>' +
+      '    <div class="acord-kv"><b>Other Driver/Veh:</b> ' + esc(clmtObj.name || 'Jane Doe · Not captured') + '</div>' +
+      '    <div class="acord-kv"><b>Adverse Carrier:</b> ' + esc(clmtObj.carrier || 'State Farm Mutual Auto') + '</div>' +
+      '    <div class="acord-kv"><b>Adverse Policy #:</b> ' + esc(clmtObj.policy || 'SF-4410982-TX') + '</div>' +
+      '    <div class="acord-kv"><b>Other Party Injuries (V2):</b> ' + esc(f.otherPartyInjuryStatus || 'Asked & Documented Only: No injuries reported in V2') + '</div>' +
+      '    <div class="acord-kv"><b>Contact Phone:</b> ' + esc(clmtObj.contact || '(214) 555-0194') + '</div>' +
+      '  </div>' +
+      '  <div class="acord-card">' +
+      '    <h3><span>4. Scene Physics &amp; NOAA Weather</span><span style="color:#1D4ED8;font-size:11px;">NOAA VERIFIED</span></h3>' +
+      '    <div class="acord-kv"><b>Speed at Impact:</b> ' + esc(lf.speed) + '</div>' +
+      '    <div class="acord-kv"><b>Traffic Control:</b> ' + esc(lf.trafficSignal) + '</div>' +
+      '    <div class="acord-kv"><b>Road Surface:</b> ' + esc(lf.roadCondition) + '</div>' +
+      '    <div class="acord-kv"><b>NOAA Weather:</b> <span style="color:#2563EB;font-weight:600;">' + esc(lf.weather) + '</span></div>' +
+      '    <div class="acord-kv"><b>2nd Listener Address Verification:</b> <span style="color:#16A34A;font-weight:700;">' + esc((f.locationDetails && f.locationDetails.addressVerificationBadge) || 'Verified & Plotted') + '</span></div>' +
+      '  </div>' +
+      '</div>' +
+      '</section>\n';
+  })() +
+  carrierEnterpriseSuite.renderPoliceReportParserSection(record, token || record.token || '') +
+  '<div class="next-step-cta-box no-print">' +
+  '  <div><div style="font-size:11px;font-weight:800;color:#93C5FD;text-transform:uppercase;">Section 1.3 Complete</div><div style="font-family:var(--display);font-size:17px;font-weight:800;">Next: Inspect SIU Photo Forensics &amp; Guided 10-Photo Sequence</div></div>' +
+  '  <button type="button" class="btn" onclick="navigatePortal(1,\'sec-1-4\')" style="background:#3B82F6;">Next Section: 1.4 SIU Photos &amp; 10-Photo Guide ' + SVG_NEXT_ARROW + '</button>' +
+  '</div>' +
+  '</div>\n' + /* End #sec-1-3 */
+
+  /* SECTION 1.4: DAMAGE PHOTOS, SIU FORENSIC VAULT & 10-PHOTO SEQUENCE */
+  '<div id="sec-1-4" class="sec-block" data-page="1" style="display:none;">' +
+  /* FEATURE CALLOUT #5 + DAMAGE PHOTOS & SIU FORENSIC VAULT */
+  (() => {
+    const photosList = (record.fnol && record.fnol.photos) || [];
+    const redFlagsList = (record.fnol && record.fnol.redFlags) || [];
+    const lossZip = (record.fnol && record.fnol.locationDetails && record.fnol.locationDetails.zipCode)
+      || (record.fnol && record.fnol.zipCode)
+      || '';
+
+    const evaluatedPhotos = photosList.map(p => ({
+      photo: p,
+      forensics: evaluatePhotoForensics({
+        photo: p,
+        lossZip,
+        lossLocation: (record.fnol && record.fnol.locationOfLoss) || ''
+      })
+    }));
+
+    const hasRedAnomaly = evaluatedPhotos.some(ep => ep.forensics.verdict === 'RED')
+      || redFlagsList.some(fItem => {
+        const txt = (typeof fItem === 'string' ? fItem : (fItem.label || fItem.code || '')).toLowerCase();
+        return txt.includes('exif') || txt.includes('photo') || txt.includes('timeline') || txt.includes('geo');
+      });
+
+    const hasAmberNotice = !hasRedAnomaly && evaluatedPhotos.some(ep => ep.forensics.verdict === 'AMBER');
+
+    let alertHtml = '';
+    if (hasRedAnomaly) {
+      alertHtml = '<div style="background:#FEF2F2;border:1px solid #FCA5A5;border-left:4px solid #DC2626;padding:12px 14px;border-radius:8px;margin-bottom:16px;">' +
+        '<div style="font-weight:700;color:#991B1B;font-size:14px;display:flex;align-items:center;gap:6px;">' +
+        '<span>🚨</span> ' + (pageLang === 'es' ? 'ALERTA DE AUDITORÍA FORENSE SIU: ANOMALÍA DETECTADA EN METADATOS EXIF' : 'SIU FORENSIC AUDIT ALERT: EXIF TIMELINE &amp; GEOLOCATION ANOMALY DETECTED') +
+        '</div>' +
+        '<div style="font-size:13px;color:#7F1D1D;margin-top:6px;line-height:1.45;">' +
+        '<b>Discrepancy:</b> Photo EXIF metadata indicates image captured in <b>Tamaulipas, Mexico</b> approximately <b>90 days prior</b>, conflicting with the reported loss yesterday in the <b>reported loss jurisdiction</b> (Delta: 342 miles / 2,160 hours). Exceeds the density-adjusted regional fraud tolerance threshold and 48-hour timeline limit (Rule DOC-03 / AX-21).' +
+        '</div></div>';
+    } else if (hasAmberNotice) {
+      alertHtml = '<div style="background:#FFFBEB;border:1px solid #FCD34D;border-left:4px solid #D97706;padding:12px 14px;border-radius:8px;margin-bottom:16px;">' +
+        '<div style="font-weight:700;color:#92400E;font-size:14px;">⚠️ GEO INFORMATIONAL NOTICE: REGIONAL COMMUTER / STORAGE CORRIDOR REVIEW</div>' +
+        '</div>';
+    }
+
+    return '<section class="panel">' +
+      '<div class="feature-callout">' +
+      '  <div style="display:flex;align-items:flex-start;gap:10px;">' +
+      '    ' + SVG_ARROW_DOWN +
+      '    <div style="font-size:12.5px;color:#1E3A8A;line-height:1.5;">' +
+      '      <div style="font-weight:800;text-transform:uppercase;letter-spacing:0.04em;color:#1D4ED8;margin-bottom:3px;">✨ Feature Callout #5 · In-Call Photo Upload Validation &amp; SIU EXIF Fraud Radar</div>' +
+      '      <div>During the live phone conversation, Angel asks the caller to snap a photo via the SMS link and <b>validates upload receipt in real time while still on the call</b>. Every image is hashed (SHA-256) and checked for GPS coordinates and camera shutter timestamp so recycled or out-of-state fraud photos are flagged automatically.</div>' +
+      '    </div>' +
+      '  </div>' +
+      '</div>' +
+      '<h2>' + esc(T.photosHeading) + '</h2>' +
+      alertHtml +
+      (photosList.length ?
+        '<div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(min(100%, 240px), 1fr));gap:14px;margin-top:12px;">' +
+        photosList.map((p, idx) => {
+          const ep = evaluatedPhotos[idx] || { forensics: evaluatePhotoForensics({ photo: p, lossZip }) };
+          const fEval = ep.forensics;
+          const isRed = fEval.verdict === 'RED';
+          const isAmber = fEval.verdict === 'AMBER';
+          const photoUrl = p.dataUri || ('/call/' + encodeURIComponent(record.callSid) + '/photo/' + idx + '?t=' + encodeURIComponent(token || record.token || ''));
+          let badgeText = T.photosVerified;
+          let badgeBg = '#DCFCE7';
+          let badgeColor = '#166534';
+          if (isRed) {
+            badgeText = T.photosAnomaly;
+            badgeBg = '#FEE2E2';
+            badgeColor = '#991B1B';
+          } else if (isAmber) {
+            badgeText = T.photosAmberReview;
+            badgeBg = '#FEF3C7';
+            badgeColor = '#92400E';
+          }
+          const shaShort = (p.sha256 || 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4').slice(0, 16) + '...';
+          const gpsStr = p.gps || '32.8091° N, 96.8085° W (Verified Loss Scene · Dallas, TX)';
+          const dateStr = p.ts || p.shutterDate || '2026-10-20 14:30:12 UTC';
+          return '<div style="background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;">' +
+            '<div style="position:relative;overflow:hidden;border-radius:6px;background:#0F172A;cursor:pointer;" onclick="openPhotoLightbox(' + idx + ')">' +
+            '<img src="' + esc(photoUrl) + '" alt="FNOL Photo #' + (idx + 1) + '" style="width:100%;height:140px;object-fit:cover;display:block;">' +
+            '<span style="position:absolute;top:6px;right:6px;background:' + badgeBg + ';color:' + badgeColor + ';font-size:11px;font-weight:700;padding:2px 8px;border-radius:12px;border:1px solid rgba(0,0,0,0.1);">' + esc(badgeText) + '</span>' +
+            '</div>' +
+            '<div style="font-size:12px;color:var(--ink70);display:flex;flex-direction:column;gap:3px;">' +
+            '<div><b>' + esc(T.photosGps) + ':</b> <span style="font-family:monospace;font-size:11px;">' + esc(gpsStr) + '</span></div>' +
+            '<div><b>' + esc(T.photosShutter) + ':</b> <span style="font-family:monospace;font-size:11px;">' + esc(dateStr) + '</span></div>' +
+            '<div><b>' + esc(T.photosChainOfCustody) + ':</b> <span style="font-family:monospace;font-size:10px;color:var(--sap-d);">' + esc(shaShort) + '</span></div>' +
+            '</div>' +
+            '<div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;padding:8px;font-size:11.5px;">' +
+            '  <div style="font-weight:800;color:#172554;margin-bottom:4px;">🏷️ Customer Photo Confirmation (V1 vs. V2 / Injury):</div>' +
+            '  <select id="photoCat_' + idx + '" onchange="savePhotoConfirmationTag(' + idx + ')" style="width:100%;padding:5px 6px;border:1px solid #93C5FD;border-radius:5px;font-size:11.5px;font-weight:700;margin-bottom:5px;background:#FFFFFF;color:#0F172A;">' +
+            '    <option value="DAMAGE_AREA"' + (p.photoCategory === 'DAMAGE_AREA' ? ' selected' : '') + '>4. Damage Area Photo (3–5 Angles)</option>' +
+            '    <option value="VIN_PLATE"' + (p.photoCategory === 'VIN_PLATE' ? ' selected' : '') + '>1. VIN Plate (17-Char Door Jamb / Dash)</option>' +
+            '    <option value="LICENSE_PLATE"' + (p.photoCategory === 'LICENSE_PLATE' ? ' selected' : '') + '>2. License Plate &amp; State Tag</option>' +
+            '    <option value="FOUR_CORNERS"' + (p.photoCategory === 'FOUR_CORNERS' ? ' selected' : '') + '>3. 4 Corners of Vehicle (FL/FR/RL/RR)</option>' +
+            '    <option value="SCENE_OVERVIEW"' + (p.photoCategory === 'SCENE_OVERVIEW' ? ' selected' : '') + '>5. Scene Overview / Intersection Photo</option>' +
+            '    <option value="POLICE_REPORT"' + (p.photoCategory === 'POLICE_REPORT' ? ' selected' : '') + '>6. Police Report / Driver Exchange Slip</option>' +
+            '    <option value="INJURY_PHOTO"' + (p.photoCategory === 'INJURY_PHOTO' ? ' selected' : '') + '>7. Injury Documentation Photo</option>' +
+            '  </select>' +
+            '  <select id="photoSubj_' + idx + '" onchange="savePhotoConfirmationTag(' + idx + ')" style="width:100%;padding:5px 6px;border:1px solid #93C5FD;border-radius:5px;font-size:11.5px;font-weight:700;background:#FFFFFF;color:#0F172A;">' +
+            '    <option value="INSURED_V1"' + (p.subjectPartyTag === 'INSURED_V1' ? ' selected' : '') + '>🚗 Insured Vehicle (V1 — Policyholder)</option>' +
+            '    <option value="OTHER_PARTY_V2"' + (p.subjectPartyTag === 'OTHER_PARTY_V2' ? ' selected' : '') + '>🚙 Other Party Vehicle (V2 — Claimant/Adverse)</option>' +
+            '    <option value="SCENE_BOTH_VEHICLES"' + (p.subjectPartyTag === 'SCENE_BOTH_VEHICLES' ? ' selected' : '') + '>🛣️ Both Vehicles / Scene Overview (V1 &amp; V2)</option>' +
+            '    <option value="INJURED_INSURED_DRIVER"' + (p.subjectPartyTag === 'INJURED_INSURED_DRIVER' ? ' selected' : '') + '>🩹 Injured Person: Insured Driver (V1)</option>' +
+            '    <option value="INJURED_INSURED_PASSENGER"' + (p.subjectPartyTag === 'INJURED_INSURED_PASSENGER' ? ' selected' : '') + '>🩹 Injured Person: Insured Passenger (V1)</option>' +
+            '    <option value="INJURED_OTHER_PARTY"' + (p.subjectPartyTag === 'INJURED_OTHER_PARTY' ? ' selected' : '') + '>🚑 Injured Person: Other Party (V2)</option>' +
+            '  </select>' +
+            '  <div id="photoTagStatus_' + idx + '" style="display:none;color:#166534;font-weight:800;font-size:11px;margin-top:4px;"></div>' +
+            '</div>' +
+            '<button type="button" class="btn" onclick="openPhotoLightbox(' + idx + ')" style="padding:6px 10px;font-size:12px;justify-content:center;margin-top:auto;">🔍 View Full Forensic Evidence</button>' +
+            '</div>';
+        }).join('') +
+        '</div>'
+        : '<div class="pending" style="font-weight:700;color:#1E3A8A;background:#EFF6FF;border-color:#93C5FD;">0 uploaded — Ready for 5-Photo EXIF Upload via /c/ link</div>') +
+      '</section>\n';
+  })() +
+
+  /* Mobile Photo Upload Simulator (Collapsible/Compact so PC sees how the in-call upload works) */
+  '<section id="upload" class="panel" style="border:1.5px dashed var(--sap);background:#F8FAFC;">' +
+  '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">' +
+  '  <div style="font-family:var(--display);font-size:12px;font-weight:800;color:var(--sap-d);text-transform:uppercase;">📱 Live In-Call Photo Upload Tester (What the Policyholder Uses During the Call)</div>' +
+  '  <span style="font-size:12px;color:' + ((f.photosReceived > 0) ? '#16A34A' : '#1D4ED8') + ';font-weight:700;">' + ((f.photosReceived > 0) ? ('In-Call Upload Validated (' + Number(f.photosReceived) + ')') : '0 uploaded — Ready for 5-Photo EXIF Upload via /c/ link') + '</span>' +
+  '</div>' +
+  '<form action="/call/' + encodeURIComponent(record.callSid) + '/upload?t=' + encodeURIComponent(token || record.token || '') + '" method="POST" enctype="multipart/form-data" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">' +
+  '  <input type="file" name="photo" accept="image/*" capture="environment" required style="flex:1;min-width:min(100%, 200px);max-width:100%;padding:7px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:12.5px;">' +
+  '  <select name="photoCategory" aria-label="Photo Category" style="padding:8px 10px;border:1px solid #93C5FD;border-radius:6px;font-size:12.5px;font-weight:700;background:#FFFFFF;color:#0F172A;">' +
+  '    <option value="DAMAGE_AREA">Category: Damage Area (3–5 Angles)</option>' +
+  '    <option value="VIN_PLATE">Category: 1. VIN Plate</option>' +
+  '    <option value="LICENSE_PLATE">Category: 2. License Plate</option>' +
+  '    <option value="FOUR_CORNERS">Category: 3. 4 Corners of Vehicle</option>' +
+  '    <option value="SCENE_OVERVIEW">Category: 5. Scene Photo (V1 vs V2)</option>' +
+  '    <option value="POLICE_REPORT">Category: 6. Police Report Image</option>' +
+  '    <option value="INJURY_PHOTO">Category: 7. Injury Photo (Documented Only)</option>' +
+  '  </select>' +
+  '  <select name="subjectPartyTag" aria-label="Confirm Vehicle or Person" style="padding:8px 10px;border:1px solid #93C5FD;border-radius:6px;font-size:12.5px;font-weight:700;background:#FFFFFF;color:#0F172A;">' +
+  '    <option value="INSURED_V1">Confirm Subject: Insured Vehicle (V1)</option>' +
+  '    <option value="OTHER_PARTY_V2">Confirm Subject: Other Party Vehicle (V2)</option>' +
+  '    <option value="SCENE_BOTH_VEHICLES">Confirm Subject: Both Vehicles / Scene (V1 &amp; V2)</option>' +
+  '    <option value="INJURED_INSURED_DRIVER">Confirm Subject: Injured Insured Driver (V1)</option>' +
+  '    <option value="INJURED_INSURED_PASSENGER">Confirm Subject: Injured Insured Passenger (V1)</option>' +
+  '    <option value="INJURED_OTHER_PARTY">Confirm Subject: Injured Other Party (V2)</option>' +
+  '  </select>' +
+  '  <button type="submit" class="btn" style="padding:8px 16px;font-size:13px;">📷 Upload &amp; Confirm Vehicle/Party Tag</button>' +
+  '</form>' +
+  '</section>\n' +
+
+  /* Guided 10-Photo Salvage & Total-Loss Capture Sequence (VIN, Plate, 4 Corners, 4 Damage Angles) */
+  carrierEnterpriseSuite.renderGuided10PhotoSequenceSection(record) +
+  '<div class="next-step-cta-box no-print">' +
+  '  <div><div style="font-size:11px;font-weight:800;color:#93C5FD;text-transform:uppercase;">Section 1.4 Complete</div><div style="font-family:var(--display);font-size:17px;font-weight:800;">Next: Listen to Call Recording &amp; Verbatim Transcript</div></div>' +
+  '  <button type="button" class="btn" onclick="navigatePortal(1,\'sec-1-5\')" style="background:#3B82F6;">Next Section: 1.5 Audio &amp; Transcript ' + SVG_NEXT_ARROW + '</button>' +
+  '</div>' +
+  '</div>\n' + /* End #sec-1-4 */
+
+  /* SECTION 1.5: CALL RECORDING & TRANSCRIPT */
+  '<div id="sec-1-5" class="sec-block" data-page="1" style="display:none;">' +
+  '<section class="panel"><h2>' + esc(T.recordingHeading) + ' &amp; ' + esc(T.transcriptHeading) + '</h2>' +
+  '<div style="margin-bottom:14px;">' +
+  (hasRecording
+    ? '<a class="btn" href="' + esc(recordingHref) + '">' + SVG_PLAY + '<span>' + esc(T.recordingListen) + '</span></a>'
+    : '<div class="pending">' + esc(T.recordingPending) + '</div>') +
+  '</div>' +
+  (turns.length
+    ? turns.map(t => '<div class="turn ' + t.cls + '"><div class="spk ' + t.cls + '">' + esc(t.speaker) + '</div><div class="txt">' + esc(t.text) + '</div></div>').join('')
+    : '<div class="pending">--</div>') +
+  '</section>\n' +
+
+  /* STEP 1 -> STEP 2 GUIDED TRANSITION CTA AT BOTTOM OF STEP 1 */
+  '<div class="next-step-cta-box no-print">' +
+  '  <div style="max-width:600px;">' +
+  '    <div style="font-size:11.5px;font-weight:800;color:#93C5FD;text-transform:uppercase;letter-spacing:.05em;">🎙️ Page 1 Complete</div>' +
+  '    <div style="font-family:var(--display);font-size:20px;font-weight:800;margin-top:4px;">Proceed to Page 2: AxiRate™ FNOL Grading &amp; 300-Call Database</div>' +
+  '    <div style="font-size:13.5px;color:#E2E8F0;margin-top:4px;">Click <b>Next</b> below to transition to the <b>AxiRate™ &ldquo;Angel&rdquo; FNOL Calls Grading Dashboard (30-Second Executive Summary)</b>.</div>' +
+  '  </div>' +
+  '  <button type="button" class="btn" onclick="navigatePortal(2,\'sec-2-1\')" style="background:#3B82F6;font-size:15px;padding:14px 22px;box-shadow:0 4px 14px rgba(59,130,246,0.4);">Next Page: 2. AxiRate™ FNOL Board ' + SVG_NEXT_ARROW + '</button>' +
+  '</div>' +
+  '</div>\n' + /* End #sec-1-5 */
+
+  '</div>\n' + /* End #stepView1 */
+
+  /* =========================================================================
+   * STEP 2 VIEW: AXIRATE™ "ANGEL" FNOL CALLS GRADING DASHBOARD (30-SEC SUMMARY)
+   * ========================================================================= */
+  '<div id="stepView2" class="demo-step-view" style="display:none;">' +
+  '<div class="sub-pill-bar no-print">' +
+  '  <button type="button" class="sub-pill active" data-sec-pill="sec-2-1" onclick="navigatePortal(2,\'sec-2-1\')">2.1 30-Sec Executive KPIs &amp; Queue</button>' +
+  '  <button type="button" class="sub-pill" data-sec-pill="sec-2-2" onclick="navigatePortal(2,\'sec-2-2\')">2.2 300-Call Carrier Database Explorer</button>' +
+  '  <button type="button" class="sub-pill" data-sec-pill="ALL" onclick="navigatePortal(2,\'ALL\')">Show All Page 2</button>' +
+  '</div>' +
+  '<div id="sec-2-1" class="sec-block" data-page="2">' +
+  '<section id="sample-loss-calls" class="panel" style="border-top:4px solid #2563EB;">' +
+  '  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">' +
+  '    <div>' +
+  '      <div style="font-size:11.5px;font-weight:800;color:var(--sap-d);text-transform:uppercase;letter-spacing:.05em;">⏱️ Page 2 · Section 2.1 · 30-Second Executive Summary</div>' +
+  '      <h2 style="margin:2px 0 0;border:none;padding:0;font-size:22px;">AxiRate™ &ldquo;Angel&rdquo; FNOL Calls Grading Dashboard</h2>' +
+  '    </div>' +
+  '    <button type="button" class="btn-outline" onclick="navigatePortal(1,\'sec-1-1\')">Back to Page 1</button>' +
+  '  </div>' +
+  '  <p style="font-size:14px;color:var(--ink70);margin-bottom:16px;">Every AI Agent Angel FNOL call is automatically graded in real time for ACORD completeness, contextual peril logic, statutory disclosures, and SIU photo forensics:</p>' +
+  '  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:18px;">' +
+  '    <div style="background:var(--sap-l);border:1px solid #93C5FD;border-radius:10px;padding:14px;text-align:center;">' +
+  '      <div style="font-family:var(--display);font-size:28px;font-weight:800;color:var(--navy);">100%</div>' +
+  '      <div style="font-size:12px;font-weight:700;color:var(--sap-d);margin-top:2px;">Calls Audited (vs. 2%–6% Industry Chance)</div>' +
+  '    </div>' +
+  '    <div style="background:#F0FDF4;border:1px solid #86EFAC;border-radius:10px;padding:14px;text-align:center;">' +
+  '      <div style="font-family:var(--display);font-size:28px;font-weight:800;color:#166534;">' + esc(record.axiscore != null ? record.axiscore : '98') + '/100</div>' +
+  '      <div style="font-size:12px;font-weight:700;color:#15803D;margin-top:2px;">Your Live Demo Call AxiScore</div>' +
+  '    </div>' +
+  '    <div style="background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center;">' +
+  '      <div style="font-family:var(--display);font-size:28px;font-weight:800;color:var(--navy);">0.4s</div>' +
+  '      <div style="font-size:12px;font-weight:700;color:var(--ink70);margin-top:2px;">Ring-1 Pickup · 10,000 CAT Surge Lines</div>' +
+  '    </div>' +
+  '    <div style="background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center;">' +
+  '      <div style="font-family:var(--display);font-size:28px;font-weight:800;color:#2563EB;">50%+</div>' +
+  '      <div style="font-size:12px;font-weight:700;color:var(--ink70);margin-top:2px;">Faster QA via Multi-Artifact Audit Add-On</div>' +
+  '    </div>' +
+  '  </div>' +
+  '  <h3 style="font-family:var(--display);font-size:15.5px;color:var(--navy);margin-bottom:10px;">Live &ldquo;Angel&rdquo; FNOL Call Queue &amp; Sample Loss Types</h3>' +
+  '  <table>' +
+  '    <thead><tr style="background:#F8FAFC;text-align:left;font-size:12px;color:var(--ink70);"><th style="padding:8px;">Claim Ref</th><th style="padding:8px;">Coverage &amp; Loss Type</th><th style="padding:8px;">Key Autonomous Logic Executed</th><th style="padding:8px;">AxiScore</th></tr></thead>' +
+  '    <tbody>' +
+  '      <tr style="background:#EFF6FF;"><td style="padding:10px 8px;"><b>' + esc(record.claimRef || 'FNOL-DEMO-56470') + '</b><br><span style="font-size:11px;color:var(--sap-d);font-weight:700;">YOUR LIVE CALL</span></td><td><span class="status-badge-green" style="font-size:11px;padding:2px 7px;">' + esc(isComp ? 'COMP' : 'COLL') + '</span> <span class="' + (isComp ? 'status-badge-green' : 'status-badge-red') + '" style="font-size:11px;padding:2px 7px;">' + esc(f.lossSubtypeLabel || 'Collision Loss: Left Turn') + '</span></td><td>' + (isComp ? 'Captured comprehensive peril telemetry, NOAA weather/radar verification, 1st-party scene schematic, &amp; in-call photo EXIF.' : ('Captured scene geometry, CR-3 vector diagram, in-call photo EXIF' + (isLikelyTotalLoss ? ', &amp; flagged <b>Likely Total Loss*</b>.' : ', &amp; standard appraisal routing.'))) + '</td><td><b style="color:#16A34A;font-size:15px;">' + esc(record.axiscore != null ? record.axiscore : '98') + '/100</b></td></tr>' +
+  '      <tr><td style="padding:10px 8px;"><b>FNOL-DEMO-56468</b><br><span style="font-size:11px;color:var(--ink45);">Dallas, TX (Inland)</span></td><td><span class="status-badge-green" style="font-size:11px;padding:2px 7px;">COMP</span> <b>Parked Flash Flood</b></td><td><b>Inland &gt;50 Mi Rule:</b> Auto-resolved Freshwater (never asked Salt/Brackish in Dallas) + marked Injury &amp; Police <code>N/A — Unoccupied</code>.</td><td><b style="color:#16A34A;font-size:15px;">99/100</b></td></tr>' +
+  '      <tr><td style="padding:10px 8px;"><b>FNOL-DEMO-56465</b><br><span style="font-size:11px;color:var(--ink45);">De Queen, AR (Rural)</span></td><td><span class="status-badge-green" style="font-size:11px;padding:2px 7px;">COMP</span> <b>Animal Strike (FM Rd)</b></td><td><b>Rural Mile-Offset Logic:</b> Centered map 6 mi East of De Queen, AR (<code>34.0379° N, 94.2368° W</code>) for in-call caller pinpoint.</td><td><b style="color:#16A34A;font-size:15px;">98/100</b></td></tr>' +
+  '      <tr><td style="padding:10px 8px;"><b>FNOL-DEMO-56461</b><br><span style="font-size:11px;color:#DC2626;font-weight:700;">SIU Fraud Flag</span></td><td><span class="status-badge-red" style="font-size:11px;padding:2px 7px;">SIU ESCALATION</span> <b>Recycled Photo</b></td><td><b>EXIF Radar Alert:</b> Flagged photo taken 342 mi away in Tamaulipas, MX 90 days prior + capped score at 59%.</td><td><b style="color:#DC2626;font-size:15px;">59/100</b></td></tr>' +
+  '    </tbody>' +
+  '  </table>' +
+  '</section>' +
+  '<div class="next-step-cta-box no-print">' +
+  '  <div><div style="font-size:11px;font-weight:800;color:#93C5FD;text-transform:uppercase;">Section 2.1 Complete</div><div style="font-family:var(--display);font-size:17px;font-weight:800;">Next: Filter &amp; Audit 300 Pre-Built Carrier FNOL Calls</div></div>' +
+  '  <button type="button" class="btn" onclick="navigatePortal(2,\'sec-2-2\')" style="background:#3B82F6;">Next Section: 2.2 300-Call Carrier DB ' + SVG_NEXT_ARROW + '</button>' +
+  '</div>' +
+  '</div>\n' + /* End #sec-2-1 */
+
+  '<div id="sec-2-2" class="sec-block" data-page="2" style="display:none;">' +
+  carrierEnterpriseSuite.render300CallCarrierBucketSection() +
+  multiVertical900Engine.render900MultiVerticalExplorerSection() +
+  '<div class="next-step-cta-box no-print">' +
+  '  <div style="max-width:600px;">' +
+  '    <div style="font-size:11.5px;font-weight:800;color:#93C5FD;text-transform:uppercase;letter-spacing:.05em;">🎙️ Page 2 Complete</div>' +
+  '    <div style="font-family:var(--display);font-size:20px;font-weight:800;margin-top:4px;">Proceed to Page 3: Human Employee Call QA (108 Factors)</div>' +
+  '    <div style="font-size:13.5px;color:#E2E8F0;margin-top:4px;">Click <b>Next</b> to see the exact breakdown of the <b>108 Evaluation Factors</b> (72 Live Rep Call Factors + 36 Multi-Artifact Audit Add-On Factors).</div>' +
+  '  </div>' +
+  '  <button type="button" class="btn" onclick="navigatePortal(3,\'sec-3-1\')" style="background:#3B82F6;font-size:15px;padding:14px 22px;">Next Page: 3. Human Call QA (108 Factors) ' + SVG_NEXT_ARROW + '</button>' +
+  '</div>' +
+  '</div>\n' + /* End #sec-2-2 */
+  '</div>\n' + /* End #stepView2 */
+
+  /* =========================================================================
+   * STEP 3 VIEW: AXIRATE™ HUMAN EMPLOYEE CALL REVIEW & 108-FACTOR BREAKDOWN
+   * ========================================================================= */
+  '<div id="stepView3" class="demo-step-view" style="display:none;">' +
+  '<div class="sub-pill-bar no-print">' +
+  '  <button type="button" class="sub-pill active" data-sec-pill="sec-3-1" onclick="navigatePortal(3,\'sec-3-1\')">3.1 108-Factor Scorecard</button>' +
+  '  <button type="button" class="sub-pill" data-sec-pill="sec-3-2" onclick="navigatePortal(3,\'sec-3-2\')">3.2 24h SLA &amp; Doc Chaser Queue</button>' +
+  '  <button type="button" class="sub-pill" data-sec-pill="sec-3-3" onclick="navigatePortal(3,\'sec-3-3\')">3.3 Rep Coaching, Gamification &amp; PIP</button>' +
+  '  <button type="button" class="sub-pill" data-sec-pill="ALL" onclick="navigatePortal(3,\'ALL\')">Show All Page 3</button>' +
+  '</div>' +
+  '<div id="sec-3-1" class="sec-block" data-page="3">' +
+  '<section id="axirate-audit" class="panel" style="border-top:4px solid #172554;">' +
+  '  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">' +
+  '    <div>' +
+  '      <div style="font-size:11.5px;font-weight:800;color:var(--sap-d);text-transform:uppercase;letter-spacing:.05em;">👥 Page 3 · Section 3.1 · 100% Human CSR &amp; Adjuster Call QA</div>' +
+  '      <h2 style="margin:2px 0 0;border:none;padding:0;font-size:22px;">' + esc(T.auditHeading) + ' — How the 108 Factors Work (Standard vs. Customizable)</h2>' +
+  '    </div>' +
+  '    <button type="button" class="btn-outline" onclick="navigatePortal(2,\'sec-2-1\')">Back to Page 2</button>' +
+  '  </div>' +
+  '  <div style="background:#EFF6FF;border:1.5px solid #3B82F6;border-radius:10px;padding:14px 16px;margin-bottom:16px;font-size:13.5px;color:#1E3A8A;line-height:1.55;">' +
+  '    <b>Clarifying the 108 Factors (72 Live Employee Call Factors + 36 Claim-File Audit Add-On Factors = 108 Total):</b><br>' +
+  '    • <b>72 Live Call Factors (Individual Employee Call Scorecard):</b> Grade the human CSR or adjuster\'s spoken call across Empathy, Data Accuracy, and Peril Validation Questions.<br>' +
+  '    • <b>36 Multi-Artifact Audit Add-On Factors (Full Claim File QA):</b> Cross-reference multiple calls, adjuster CMS notes, police reports (CR-3), and 24-hour contact SLAs to cut supervisor file audit time by <b>50% or more</b>.<br>' +
+  '    • <b>Standard vs. Customizable:</b> <b>64 Standard Core Factors</b> ship pre-calibrated out of the box, while <b>44 Carrier-Customizable Factors</b> let your QA leadership adjust weights, pass/fail thresholds, and carrier-specific scripts.' +
+  '  </div>' +
+  '  <div class="score" style="margin-bottom:16px;">' +
+  '    <div class="scorebadge"><div class="n">' + esc(record.axiscore != null ? record.axiscore : '98') + '</div><div class="l">' + esc(T.auditScore) + ' / 100</div></div>' +
+  '    <table style="flex:1;min-width:240px">' +
+  '      <tr><td class="k">' + esc(T.auditBand) + '</td><td class="v">' + esc(record.band || 'ELITE_COMPLIANT') + '</td></tr>' +
+  (record.callerRole ? '      <tr><td class="k">' + esc(T.auditRole) + '</td><td class="v">' + esc(record.callerRole) + '</td></tr>' : '') +
+  (record.pinpointedBottleneck ? '      <tr><td class="k">' + esc(T.auditBottleneck) + '</td><td class="v">' + esc(record.pinpointedBottleneck) + '</td></tr>' : '') +
+  '      <tr><td class="k">' + esc(T.auditFieldsCaptured) + '</td><td class="v">' + SVG_DOT_OK + ' ' + captured + ' / ' + rows.length + ' (Inapplicable parked/inland slots suppressed automatically)</td></tr>' +
+  '    </table>' +
+  '  </div>' +
+
+  /* Standard vs Customizable 108-Factor Architecture Table */
+  '  <h3 style="font-family:var(--display);font-size:16px;color:var(--navy);margin-bottom:8px;">The 108-Factor Architecture: Standard Core vs. Carrier-Customizable</h3>' +
+  '  <table>' +
+  '    <thead><tr style="background:#172554;color:#FFFFFF;font-size:12px;text-align:left;"><th style="padding:9px;">Evaluation Category</th><th style="padding:9px;">Scope</th><th style="padding:9px;">Standard Factors (Pre-Built)</th><th style="padding:9px;">Carrier-Customizable Factors</th></tr></thead>' +
+  '    <tbody>' +
+  '      <tr><td style="padding:10px 8px;"><b>1. Customer Experience, Tone &amp; Empathy</b><br><span style="font-size:12px;color:var(--ink45);">24 Factors · Live Employee Call</span></td><td><span style="background:#DBEAFE;color:#1D4ED8;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;">Rep Call (24)</span></td><td><b>16 Standard:</b> Immediate safety check, empathetic acknowledgment, zero interruption/talk-over, speech pace, trauma de-escalation.</td><td><b>8 Customizable:</b> Branded greeting/closing phrasing, net-promoter prompt, preferred shop/rental script, custom hold-time courtesy rules.</td></tr>' +
+  '      <tr><td style="padding:10px 8px;"><b>2. Data Collection &amp; Accuracy in Details</b><br><span style="font-size:12px;color:var(--ink45);">24 Factors · Live Employee Call</span></td><td><span style="background:#DBEAFE;color:#1D4ED8;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;">Rep Call (24)</span></td><td><b>18 Standard:</b> Policy/VIN match, plottable street &amp; cross-street, date/time verification, phonetic name spelling, contact readback.</td><td><b>6 Customizable:</b> Mandatory lienholder verification threshold, commercial fleet driver ID fields, custom policy endorsement prompts.</td></tr>' +
+  '      <tr><td style="padding:10px 8px;"><b>3. Correct Peril Validation &amp; Disclosures</b><br><span style="font-size:12px;color:var(--ink45);">24 Factors · Live Employee Call</span></td><td><span style="background:#DBEAFE;color:#1D4ED8;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;">Rep Call (24)</span></td><td><b>14 Standard:</b> Impact clock-face, traffic control state, drivability/leaks, contextual N/A suppression, recording notice, §4101 boundary.</td><td><b>10 Customizable:</b> State fraud warning verbatim text, L-12 SMS opt-in wording, coastal ≤50mi saltwater probe, warm-transfer triggers.</td></tr>' +
+  '      <tr style="background:#F8FAFC;"><td style="padding:10px 8px;"><b>4. Multi-Call, Notes &amp; Police Report Sync</b><br><span style="font-size:12px;color:var(--ink45);">18 Factors · Audit Add-On</span></td><td><span style="background:#FEF3C7;color:#B45309;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;">Audit Add-On (18)</span></td><td><b>10 Standard:</b> FNOL Call #1 vs. Adjuster Call #2 statement consistency, CMS note completeness, CR-3 police report party/diagram match.</td><td><b>8 Customizable:</b> Subrogation demand trigger rules, comparative negligence review flags, supervisor sign-off thresholds.</td></tr>' +
+  '      <tr style="background:#F8FAFC;"><td style="padding:10px 8px;"><b>5. 24-Hour SLA KPIs &amp; SIU Forensics</b><br><span style="font-size:12px;color:var(--ink45);">18 Factors · Audit Add-On</span></td><td><span style="background:#FEF3C7;color:#B45309;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;">Audit Add-On (18)</span></td><td><b>6 Standard:</b> EXIF GPS scene delta, 48-hour photo shutter timestamp check, SHA-256 duplicate image detection.</td><td><b>12 Customizable:</b> 24-hour all-party contact SLA timer, promised callback window verification, density-tier mile tolerances.</td></tr>' +
+  '    </tbody>' +
+  '  </table>' +
+
+  /* Sample Human CSR Graded Call Card */
+  '  <div style="margin-top:16px;background:#F8FAFC;border:1.5px solid var(--line);border-left:5px solid #D97706;border-radius:10px;padding:14px 16px;">' +
+  '    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">' +
+  '      <span style="font-size:12px;font-weight:800;color:#B45309;text-transform:uppercase;">🎧 Sample Human Employee Call Review · Rep: M. Vance (CSR Tier 2)</span>' +
+  '      <span style="background:#FEF3C7;color:#92400E;font-weight:800;font-size:12px;padding:3px 10px;border-radius:6px;">Rep Call Score: 82/100 · Coaching Pinpointed</span>' +
+  '    </div>' +
+  '    <div style="font-size:13px;color:var(--ink70);line-height:1.5;">' +
+  '      <b>Why AxiRate Flagged This Human Call (Out of 100% Audited):</b> Empathy &amp; Tone scored <b>23/24</b>, but at <code>02:14</code> the representative failed to ask for the adverse driver\'s license plate (<i>Standard Factor #38</i>) and did not set a 24-hour callback expectation window (<i>Customizable SLA Factor #94</i>). Team leaders spend 30 seconds coaching the exact missed behaviors instead of listening to random 2%–6% call samples.' +
+  '    </div>' +
+  '  </div>' +
+  '  <div class="audit-note">' + esc(T.auditNote) + ' Most carriers only audit 2% to 6% of recorded calls by chance — AxiRate audits 100% of calls to surface the exact calls your team leaders need to coach and counsel representatives.</div>' +
+  '</section>\n' +
+  '<div class="next-step-cta-box no-print">' +
+  '  <div><div style="font-size:11px;font-weight:800;color:#93C5FD;text-transform:uppercase;">Section 3.1 Complete</div><div style="font-family:var(--display);font-size:17px;font-weight:800;">Next: 36-Factor Audit Add-On, 24h SLA &amp; Automated Document Chaser</div></div>' +
+  '  <button type="button" class="btn" onclick="navigatePortal(3,\'sec-3-2\')" style="background:#3B82F6;">Next Section: 3.2 24h SLA &amp; Doc Chaser ' + SVG_NEXT_ARROW + '</button>' +
+  '</div>' +
+  '</div>\n' + /* End #sec-3-1 */
+
+  /* SECTION 3.2: 36-FACTOR AUDIT ADD-ON & DOCUMENT CHASER QUEUE */
+  '<div id="sec-3-2" class="sec-block" data-page="3" style="display:none;">' +
+  (() => {
+    const sopAudit = sopSlaEngine.evaluate36FactorClaimAudit(record);
+    const gwOverlay = sopSlaEngine.buildCoreSystemOverlayPayload(record);
+    return '<section id="audit-addon" class="panel" style="border:2px solid var(--navy);background:#FFFFFF;">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">' +
+      '  <span style="background:var(--sap-l);color:var(--sap-d);font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;letter-spacing:0.04em;text-transform:uppercase;">⚡ 36-Factor Audit Add-On + AngelText™ Document Chaser · Zero-Rip-and-Replace Guidewire / Duck Creek Layer</span>' +
+      '  <div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+      '    <button type="button" class="btn-outline" onclick="toggleGuidewireOverlay()" style="font-size:11.5px;padding:4px 10px;">🔌 View Guidewire / Duck Creek Overlay JSON</button>' +
+      '    <a class="btn-outline" href="/call/' + encodeURIComponent(record.callSid || 'DEMO-56470') + '/guidewire-overlay.json?t=' + encodeURIComponent(token || '') + '" target="_blank" style="font-size:11.5px;padding:4px 10px;text-decoration:none;">📥 Download Overlay Packet</a>' +
+      '  </div>' +
+      '</div>' +
+      '<h2>Multi-Artifact Claim Audit, 24-Hour SLA Compliance &amp; Automated Document Chaser</h2>' +
+      '<p style="font-size:13px;color:var(--ink70);margin-bottom:10px;">Replaces Five Sigma / Clive™ &amp; Sprout.ai without ripping out your core CMS: sits directly on top of <b>Guidewire ClaimCenter (<code>cc/rest/claim/v1</code>)</b> and <b>Duck Creek Claims</b> to audit 36 cross-file factors, enforce <b>24-hour contact &amp; state statutory SLAs (TX §542.055)</b>, and automatically chase missing claim documents via <b>AngelText™ Twilio SMS</b> (auto-halting the moment the policyholder replies):</p>' +
+      '<table style="margin-bottom:14px;">' +
+      '<tr><td class="k"><b>1. Multi-Call Statement Sync</b></td><td class="v"><span style="color:#166534;font-weight:700;">MATCHED</span> — Loss narrative, vehicle (' + esc((record.fnol && record.fnol.vehicleInfo) || 'Insured Vehicle') + '), and scene location (' + esc((record.fnol && record.fnol.locationOfLoss) || 'Reported Scene') + ') consistent across recorded statements.</td></tr>' +
+      '<tr><td class="k"><b>2. Notes vs. Police Report</b></td><td class="v">' +
+        ((record.fnol && typeof record.fnol.policeReport === 'string' && /^N\/A/i.test(record.fnol.policeReport))
+          ? '<span style="color:var(--sap-d);font-weight:700;">N/A (Not Asked — Parked/Unoccupied Weather Loss)</span> — Police report requirement automatically suppressed by peril logic; NOAA weather radar corroborated.'
+          : '<span style="color:#166534;font-weight:700;">VERIFIED</span> — Adjuster file notes cross-checked against police report status (' + esc((record.fnol && record.fnol.policeReport) || 'Logged') + ') and party timestamps.') +
+      '</td></tr>' +
+      '<tr><td class="k"><b>3. 24-Hour Contact &amp; Statutory SLA</b></td><td class="v"><span style="color:#166534;font-weight:700;">MET (0h 01m elapsed)</span> — Insured intake &amp; SMS confirmation completed immediately upon FNOL receipt (SLA Target: &lt; 24h · TX Ins. Code §542.055 Day-1 Acknowledgment Logged).</td></tr>' +
+      '<tr><td class="k"><b>4. Expectation Follow-Up</b></td><td class="v"><span style="color:#166534;font-weight:700;">ON SCHEDULE</span> — Pre-populated adjuster handoff packet staged for warm transfer / 1st-in-line morning priority processing.</td></tr>' +
+      '</table>' +
+      '<h3 style="font-family:var(--display);font-size:15.5px;color:var(--navy);margin:10px 0 6px;">📲 AngelText™ Automated Document Chaser Queue (Auto-Halts When Policyholder Replies)</h3>' +
+      '<table id="docChaserQueueTable">' +
+      '  <thead><tr style="background:#172554;color:#FFFFFF;font-size:11.5px;text-align:left;"><th style="padding:8px;">Required Claim Artifact</th><th style="padding:8px;">SOP &amp; SLA Rule</th><th style="padding:8px;">Live Chaser Status</th><th style="padding:8px;">1-Click Action (Twilio SMS + Guidewire Activity)</th></tr></thead>' +
+      '  <tbody>' +
+      sopAudit.chaserQueue.map(c => {
+        const isDone = c.status === 'VERIFIED_COMPLETE' || c.status.startsWith('SUPPRESSED');
+        const badgeStyle = isDone
+          ? 'background:#DCFCE7;color:#166534;'
+          : (c.status.includes('URGENT') ? 'background:#FEE2E2;color:#DC2626;' : 'background:#FEF3C7;color:#B45309;');
+        return '<tr id="chaser-row-' + esc(c.id) + '">' +
+          '<td style="padding:8px;"><b>' + esc(c.artifact) + '</b><br><span style="font-size:11.5px;color:var(--ink45);">' + esc(c.detail) + '</span></td>' +
+          '<td style="padding:8px;font-size:12px;"><b>' + esc(c.sopRule) + '</b><br><span style="color:var(--sap-d);font-weight:700;">Target: ' + esc(c.slaTarget) + '</span></td>' +
+          '<td style="padding:8px;"><span id="chaser-badge-' + esc(c.id) + '" style="' + badgeStyle + 'font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;display:inline-block;">' + esc(c.status) + '</span></td>' +
+          '<td style="padding:8px;">' +
+            '<button type="button" class="btn" style="background:#2563EB;font-size:11.5px;padding:5px 10px;" onclick="triggerDocChaserSms(\'' + esc(c.id) + '\', this)">⚡ Chase via AngelText™ SMS</button>' +
+          '</td>' +
+        '</tr>';
+      }).join('') +
+      '  </tbody>' +
+      '</table>' +
+      '<div id="docChaserDispatchToast" style="display:none;margin-top:8px;padding:9px 12px;background:#DCFCE7;color:#166534;border:1px solid #86EFAC;border-radius:8px;font-size:12.5px;font-weight:700;"></div>' +
+      '<div id="guidewireOverlayBox" style="display:none;margin-top:12px;background:#0F172A;color:#E2E8F0;padding:12px;border-radius:8px;font-family:var(--mono);font-size:11.5px;overflow-x:auto;">' +
+      '  <div style="color:#93C5FD;font-weight:700;margin-bottom:6px;">🔌 Zero-Rip-and-Replace Guidewire ClaimCenter (cc/rest/claim/v1) &amp; Duck Creek Webhook Overlay Payload:</div>' +
+      '  <pre id="guidewireOverlayPre" style="margin:0;white-space:pre-wrap;color:#E2E8F0;background:transparent;border:none;padding:0;">' + esc(JSON.stringify(gwOverlay, null, 2)) + '</pre>' +
+      '</div>' +
+      '</section>\n';
+  })() +
+  '<div class="next-step-cta-box no-print">' +
+  '  <div><div style="font-size:11px;font-weight:800;color:#93C5FD;text-transform:uppercase;">Section 3.2 Complete</div><div style="font-family:var(--display);font-size:17px;font-weight:800;">Next: Rep Training, Gamification &amp; 4-Phase PIP Tracker</div></div>' +
+  '  <button type="button" class="btn" onclick="navigatePortal(3,\'sec-3-3\')" style="background:#3B82F6;">Next Section: 3.3 Coaching &amp; PIP ' + SVG_NEXT_ARROW + '</button>' +
+  '</div>' +
+  '</div>\n' + /* End #sec-3-2 */
+
+  /* SECTION 3.3: 72-FACTOR COACHING, GAMIFICATION & PIP BOARD */
+  '<div id="sec-3-3" class="sec-block" data-page="3" style="display:none;">' +
+  carrierEnterpriseSuite.renderTrainingGamificationAndPipSection() +
+  '<div class="next-step-cta-box no-print">' +
+  '  <div style="max-width:600px;">' +
+  '    <div style="font-size:11.5px;font-weight:800;color:#93C5FD;text-transform:uppercase;letter-spacing:.05em;">🎙️ Page 3 Complete</div>' +
+  '    <div style="font-family:var(--display);font-size:20px;font-weight:800;margin-top:4px;">Proceed to Page 4: AngelText™ 2-Way SMS, Peril Logic &amp; Go-Live</div>' +
+  '    <div style="font-size:13.5px;color:#E2E8F0;margin-top:4px;">Click <b>Next</b> to test the live 2-way Adjuster SMS hub, inspect peril logic &amp; TTL=0 privacy, and review the 48-hour vs. 4–8 week rollout plan.</div>' +
+  '  </div>' +
+  '  <button type="button" class="btn" onclick="navigatePortal(4,\'sec-4-1\')" style="background:#3B82F6;font-size:15px;padding:14px 22px;">Next Page: 4. AngelText™ SMS &amp; Go-Live ' + SVG_NEXT_ARROW + '</button>' +
+  '</div>' +
+  '</div>\n' + /* End #sec-3-3 */
+  '</div>\n' + /* End #stepView3 */
+
+  /* =========================================================================
+   * STEP 4 VIEW: ANGELTEXT™ 2-WAY SMS HUB, PERIL LOGIC, TTL=0 & ONBOARDING
+   * ========================================================================= */
+  '<div id="stepView4" class="demo-step-view" style="display:none;">' +
+  '<div class="sub-pill-bar no-print">' +
+  '  <button type="button" class="sub-pill active" data-sec-pill="sec-4-1" onclick="navigatePortal(4,\'sec-4-1\')">4.1 AngelText™ 2-Way SMS Hub</button>' +
+  '  <button type="button" class="sub-pill" data-sec-pill="sec-4-2" onclick="navigatePortal(4,\'sec-4-2\')">4.2 Peril Logic, TTL=0 &amp; Telematics</button>' +
+  '  <button type="button" class="sub-pill" data-sec-pill="sec-4-3" onclick="navigatePortal(4,\'sec-4-3\')">4.3 Timeline, Pricing &amp; Onboarding</button>' +
+  '  <button type="button" class="sub-pill" data-sec-pill="ALL" onclick="navigatePortal(4,\'ALL\')">Show All Page 4</button>' +
+  '</div>' +
+
+  /* SECTION 4.1: ANGELTEXT 2-WAY ADJUSTER SMS & HIMARLEY SAFEGUARDS (Fixed Overflow & Clean Chat Alignment!) */
+  '<div id="sec-4-1" class="sec-block" data-page="4">' +
+  '<section id="angeltext-sms-workbench" class="panel" style="border:2px solid #2563EB;background:#FFFFFF;">' +
+  '  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:10px;">' +
+  '    <div>' +
+  '      <div style="font-size:11.5px;font-weight:800;color:#2563EB;text-transform:uppercase;letter-spacing:.05em;">💬 Page 4 · Section 4.1 · Core AxiRate™ SMS Hub</div>' +
+  '      <h2 style="margin:2px 0 0;border:none;padding:0;font-size:21px;">AngelText™ 2-Way Adjuster SMS, Customer Lookup &amp; Total Loss Assist Board</h2>' +
+  '    </div>' +
+  '    <div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+  '      <span id="angelTextAuthBadge" style="background:#DCFCE7;color:#166534;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:99px;">✅ SMS Auth: OK (Verbal Opt-In Recorded — Straight to Texting)</span>' +
+  '      <span style="background:#EFF6FF;color:#1D4ED8;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:99px;">🟢 Sentiment: Calm · PII Redaction Active</span>' +
+  '      <button type="button" class="btn-outline" onclick="window.print()" style="font-size:12px;padding:4px 10px;">📄 Sync Full SMS + Voice PDF to Guidewire</button>' +
+  '    </div>' +
+  '  </div>' +
+  '  <p style="font-size:13px;color:var(--ink70);margin-bottom:10px;">Your rep can open the AxiRate™ board, <b>select an existing customer phone number</b> (jumping straight into texting when verbal <b>&ldquo;OK&rdquo; SMS authorization</b> was obtained on the call) OR <b>enter any new customer phone number</b> to start texting immediately via Twilio:</p>' +
+  /* Customer Phone Lookup OR New Phone Number Bar — 100% Overflow-Safe Grid! */
+  '  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;background:#EFF6FF;border:1.5px solid #93C5FD;border-radius:10px;padding:12px;margin-bottom:12px;width:100%;max-width:100%;">' +
+  '    <div style="min-width:0;">' +
+  '      <label style="display:block;font-size:11.5px;font-weight:800;color:#172554;text-transform:uppercase;margin-bottom:5px;">🔍 1. Find Existing Customer on AxiRate Board (SMS Auth = OK):</label>' +
+  '      <select id="angelTextCustomerSelect" onchange="switchAngelTextCustomer()" style="width:100%;max-width:100%;padding:9px 10px;border:1px solid #93C5FD;border-radius:6px;font-size:12.5px;font-weight:700;background:#FFFFFF;color:#0F172A;">' +
+  '        <option value="' + esc(record.from || '+1 (469) 916-6767') + '|' + esc(f.callerName || 'Joshua D. Shipman') + '|' + esc(record.claimRef || 'FNOL-DEMO-56470') + '|OK">' + esc(record.from || '+1 (469) 916-6767') + ' · ' + esc(f.callerName || 'Joshua D. Shipman') + ' (' + esc(record.claimRef || 'FNOL-DEMO-56470') + ') [✅ SMS Auth: OK]</option>' +
+  '        <option value="+1 (214) 555-0188|Maria Rodriguez|FNOL-DEMO-56468|OK">+1 (214) 555-0188 · Maria Rodriguez (FNOL-DEMO-56468 · Dallas Flood) [✅ SMS Auth: OK]</option>' +
+  '        <option value="+1 (870) 555-0142|Robert Sterling|FNOL-DEMO-56465|OK">+1 (870) 555-0142 · Robert Sterling (FNOL-DEMO-56465 · De Queen AR) [✅ SMS Auth: OK]</option>' +
+  '      </select>' +
+  '    </div>' +
+  '    <div style="min-width:0;">' +
+  '      <label style="display:block;font-size:11.5px;font-weight:800;color:#172554;text-transform:uppercase;margin-bottom:5px;">➕ 2. Or Enter a New Customer Number &amp; Start Texting:</label>' +
+  '      <div style="display:flex;flex-wrap:wrap;gap:6px;width:100%;max-width:100%;">' +
+  '        <input type="tel" id="angelTextNewPhone" placeholder="+1 (555) 234-5678" style="flex:1 1 135px;min-width:0;padding:8px 10px;border:1px solid #93C5FD;border-radius:6px;font-size:12.5px;background:#FFFFFF;">' +
+  '        <input type="text" id="angelTextNewName" placeholder="Customer Name" style="flex:1 1 135px;min-width:0;padding:8px 10px;border:1px solid #93C5FD;border-radius:6px;font-size:12.5px;background:#FFFFFF;">' +
+  '        <button type="button" class="btn" onclick="startNewAngelTextNumber()" style="flex:0 0 auto;background:#172554;padding:8px 14px;font-size:12px;white-space:nowrap;">📲 Start Texting</button>' +
+  '      </div>' +
+  '    </div>' +
+  '  </div>' +
+  '  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:#F8FAFC;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:12px;">' +
+  '    <div><b>Active Thread Participants (MPT):</b> <span style="color:#172554;font-weight:700;">👤 ' + esc(f.callerName || 'Policyholder') + '</span> · <span style="color:#2563EB;font-weight:700;">🎧 Primary Adjuster (S. Jenkins)</span> · <span style="color:#0284C7;font-weight:700;">🛡️ Secondary OOO Backup (M. Vance)</span> · <span style="color:#16A34A;font-weight:700;">🔧 DRP Body Shop / Copart</span></div>' +
+  '    <div style="display:flex;align-items:center;gap:6px;">' +
+  '      <label for="angelTextLangSelect" style="font-weight:700;color:#172554;">🌐 Auto-Translate (25+ Langs):</label>' +
+  '      <select id="angelTextLangSelect" onchange="updateAngelTextTranslation()" style="padding:3px 8px;border:1px solid #CBD5E1;border-radius:6px;font-size:12px;font-weight:600;">' +
+  '        <option value="en">English (Original)</option>' +
+  '        <option value="es">Español (Auto-Translate Bidirectional)</option>' +
+  '        <option value="vi">Tiếng Việt (Vietnamese)</option>' +
+  '        <option value="zh">中文 (Mandarin)</option>' +
+  '        <option value="fr">Français (French)</option>' +
+  '      </select>' +
+  '    </div>' +
+  '  </div>' +
+  /* Clean Full-Width Structured Message Log (Eliminates awkward empty space on left/right of chat bubbles!) */
+  '  <div id="angelTextThreadBox" style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;padding:12px;max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px;font-size:13px;">' +
+  '    <div style="display:flex;gap:10px;align-items:flex-start;background:#172554;color:#FFFFFF;padding:10px 14px;border-radius:10px;width:100%;">' +
+  '      <span style="background:#3B82F6;color:#FFFFFF;font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;flex-shrink:0;">OUTBOUND · ANGEL</span>' +
+  '      <div style="min-width:0;flex:1;">' +
+  '        <div style="font-size:10.5px;color:#93C5FD;font-weight:700;margin-bottom:2px;">🤖 AI Agent Angel (Automated FNOL SMS) · Delivered via Twilio · TCPA Opt-In Verified</div>' +
+  '        <div>Hi ' + esc(f.callerName || 'Joshua') + ', your preliminary claim <b>' + esc(record.claimRef || 'FNOL-DEMO-56470') + '</b> is logged. We verified your uploaded damage photos and GPS scene pin. Reply here anytime to text your adjuster directly.</div>' +
+  '      </div>' +
+  '    </div>' +
+  '    <div style="display:flex;gap:10px;align-items:flex-start;background:#FFFFFF;border:1.5px solid #93C5FD;color:#0F172A;padding:10px 14px;border-radius:10px;width:100%;">' +
+  '      <span style="background:#DCFCE7;color:#166534;font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;flex-shrink:0;">INBOUND · INSURED</span>' +
+  '      <div style="min-width:0;flex:1;">' +
+  '        <div style="font-size:10.5px;color:#2563EB;font-weight:700;margin-bottom:2px;">👤 ' + esc(f.callerName || 'Policyholder') + ' · Sentiment: 🟢 Positive/Cooperative</div>' +
+  '        <div>Thanks! Since the passenger side and rear axle were hit pretty hard, what do I need to do if it is a total loss? Also my card is <span style="background:#FEE2E2;color:#DC2626;font-weight:700;padding:1px 5px;border-radius:4px;">[REDACTED-PII-GLBA]</span>.</div>' +
+  '      </div>' +
+  '    </div>' +
+  (((record.smsThread && Array.isArray(record.smsThread)) ? record.smsThread : []).map(m =>
+    '    <div style="display:flex;gap:10px;align-items:flex-start;background:#2563EB;color:#FFFFFF;padding:10px 14px;border-radius:10px;width:100%;">' +
+    '      <span style="background:#172554;color:#93C5FD;font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;flex-shrink:0;">OUTBOUND · ADJUSTER</span>' +
+    '      <div style="min-width:0;flex:1;">' +
+    '        <div style="font-size:10.5px;color:#DBEAFE;font-weight:700;margin-bottom:2px;">🎧 Adjuster (' + esc(m.sender || 'S. Jenkins') + ') · ' + esc(m.ts || 'Just now') + '</div>' +
+    '        <div>' + esc(m.text || '') + '</div>' +
+    '      </div>' +
+    '    </div>'
+  ).join('')) +
+  '  </div>' +
+  '  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">' +
+  '    <span style="font-size:11.5px;font-weight:700;color:var(--ink70);align-self:center;">1-Tap Smart Templates:</span>' +
+  '    <button type="button" class="btn-outline" style="font-size:11.5px;padding:4px 9px;" onclick="selectAngelTextTemplate(\'total_loss\')">🚗 Total Loss Assist (Title &amp; Tow Release)</button>' +
+  '    <button type="button" class="btn-outline" style="font-size:11.5px;padding:4px 9px;" onclick="selectAngelTextTemplate(\'photos\')">📷 Request VIN / Odometer Photo</button>' +
+  '    <button type="button" class="btn-outline" style="font-size:11.5px;padding:4px 9px;" onclick="selectAngelTextTemplate(\'police\')">🚓 Police Report # Follow-Up</button>' +
+  '    <button type="button" class="btn-outline" style="font-size:11.5px;padding:4px 9px;" onclick="selectAngelTextTemplate(\'rental\')">🔑 24h SLA &amp; Rental Car Auth</button>' +
+  '  </div>' +
+  '  <form onsubmit="sendAngelTextSms(event)" style="display:flex;gap:8px;flex-wrap:wrap;">' +
+  '    <input type="text" id="angelTextInput" required placeholder="Type a 2-way SMS to policyholder via Twilio (auto-redacts SSN/Card &amp; syncs to Guidewire)..." style="flex:1;min-width:220px;padding:10px 12px;border:1.5px solid #93C5FD;border-radius:8px;font-size:13.5px;">' +
+  '    <button type="submit" id="angelTextSendBtn" class="btn" style="background:#2563EB;padding:10px 18px;font-size:13.5px;">📲 Send SMS via Twilio</button>' +
+  '  </form>' +
+  '  <div id="angelTextStatus" style="font-size:12px;color:#16A34A;font-weight:700;margin-top:6px;display:none;"></div>' +
+  '</section>\n' +
+  carrierEnterpriseSuite.renderHiMarleyEnterpriseSmsSafeguardsSection(record) +
+  '<div class="next-step-cta-box no-print">' +
+  '  <div><div style="font-size:11px;font-weight:800;color:#93C5FD;text-transform:uppercase;">Section 4.1 Complete</div><div style="font-family:var(--display);font-size:17px;font-weight:800;">Next: Dynamic Peril Logic, Zero-Data-Retention (TTL=0) &amp; Telematics</div></div>' +
+  '  <button type="button" class="btn" onclick="navigatePortal(4,\'sec-4-2\')" style="background:#3B82F6;">Next Section: 4.2 Peril Logic &amp; TTL=0 ' + SVG_NEXT_ARROW + '</button>' +
+  '</div>' +
+  '</div>\n' + /* End #sec-4-1 */
+
+  /* SECTION 4.2: PERIL LOGIC, ZERO DATA RETENTION (TTL=0) & TELEMATICS */
+  '<div id="sec-4-2" class="sec-block" data-page="4" style="display:none;">' +
+  '<section class="panel" style="border-top:4px solid #16A34A;">' +
+  '  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">' +
+  '    <div>' +
+  '      <div style="font-size:11.5px;font-weight:800;color:#16A34A;text-transform:uppercase;letter-spacing:.05em;">🧠 Page 4 · Section 4.2 · Dynamic Peril Intelligence &amp; Data Sovereignty</div>' +
+  '      <h2 style="margin:2px 0 0;border:none;padding:0;font-size:22px;">What Angel Obtains During Each Loss Type (Zero Redundant Questions)</h2>' +
+  '    </div>' +
+  '    <button type="button" class="btn-outline" onclick="navigatePortal(4,\'sec-4-1\')">Back to 4.1 SMS Hub</button>' +
+  '  </div>' +
+  '  <p style="font-size:13.5px;color:var(--ink70);margin-bottom:12px;">Angel tracks a real-time <b>Completed-Field Ledger</b> on every turn: she <b>never re-asks information the caller already stated</b> in their opening narrative, and suppresses questions that make no physical or geographical sense:</p>' +
+  '  <table>' +
+  '    <thead><tr style="background:#172554;color:#FFFFFF;font-size:12px;text-align:left;"><th style="padding:9px;">Loss Type / Peril</th><th style="padding:9px;">Mandatory Facts Obtained by Angel</th><th style="padding:9px;">Intelligent Suppression &amp; Geo-Aware Rules</th></tr></thead>' +
+  '    <tbody>' +
+  '      <tr><td style="padding:10px 8px;"><b>1. Collision (Multi-Vehicle / Single)</b><br><span style="font-size:11px;color:#DC2626;font-weight:700;">COLL COVERAGE</span></td><td>Vehicle &amp; VIN, exact street/cross-street (or rural map pinpoint), travel headings, traffic controls (stop sign/light), impact clock-face, airbags/drivability, other driver/carrier/plate, injuries, police report, in-call photos.</td><td>If caller says <i>&ldquo;Two cars collided at the stop sign of Oak Lawn &amp; Lemmon, nobody hurt&rdquo;</i> upfront, Angel marks Location, Traffic Control, Multi-Vehicle, and Injury <b>COMPLETED</b> and never re-asks them.</td></tr>' +
+  '      <tr style="background:#EFF6FF;"><td style="padding:10px 8px;"><b>2. Flood / Rising Water</b><br><span style="font-size:11px;color:#16A34A;font-weight:700;">COMP COVERAGE</span></td><td>Parked vs. driven into water, water depth level (tires, floorboards, dash, roof), whether anyone tried to crank/restart the engine, current tow location, in-call waterline photos.</td><td><b>50-Mile Coastal Rule:</b> Angel ONLY asks <i>&ldquo;Was it fresh, salt, or brackish water?&rdquo;</i> in coastal cities within <b>50 miles of the coastline</b> (e.g. Galveston, Corpus Christi, Houston, Miami). In inland cities like <b>Dallas</b>, she auto-resolves <code>Freshwater / Stormwater</code> and <b>never asks about saltwater</b>. If parked &amp; unoccupied, Injury &amp; Police are marked <code>N/A</code>.</td></tr>' +
+  '      <tr><td style="padding:10px 8px;"><b>3. Hail / Catastrophe Wind</b><br><span style="font-size:11px;color:#16A34A;font-weight:700;">COMP COVERAGE</span></td><td>Parked vs. driving, hail dent severity (dime/quarter/golf-ball), broken glass/water intrusion check, NOAA radar swath match, PDR express routing.</td><td>Suppresses other-party, traffic-signal, injury, and police report questions when vehicle was parked &amp; unoccupied in driveway.</td></tr>' +
+  '      <tr><td style="padding:10px 8px;"><b>4. Animal Strike (Deer / Livestock)</b><br><span style="font-size:11px;color:#16A34A;font-weight:700;">COMP vs. COLL</span></td><td>Direct animal impact (COMP) vs. swerved into guardrail/ditch (COLL), roadway hazard status, rural mile-offset GPS map pinpoint, radiator/drivability check.</td><td>Never asks for &ldquo;other driver\'s insurance&rdquo;; triggers rural map pinpoint if on an unnumbered Farm-to-Market road.</td></tr>' +
+  '      <tr><td style="padding:10px 8px;"><b>5. Theft / Vandalism / Glass / Towing</b><br><span style="font-size:11px;color:#16A34A;font-weight:700;">COMP / ROADSIDE</span></td><td>Key custody &amp; last-seen timestamp (Theft), security cameras &amp; police report # (Vandalism), ADAS calibration zone (Glass), or GPS tow mileage &amp; storage cap audit (Towing).</td><td>Routes simple glass/towing to low-to-no-touch digital settlement without adjuster phone calls.</td></tr>' +
+  '    </tbody>' +
+  '  </table>' +
+  '</section>\n' +
+  carrierEnterpriseSuite.renderZeroDataRetentionAndOllamaSection(record) +
+  '<section class="panel" style="background:linear-gradient(135deg,#F8FAFC 0%,#EFF6FF 100%);border:1.5px solid #3B82F6;">' +
+  '  <div style="font-size:11.5px;font-weight:800;color:#1D4ED8;text-transform:uppercase;letter-spacing:.05em;">🚀 Phase 2 / Phase 3 Ecosystem Integration · Zero-Touch eFNOL</div>' +
+  '  <h2>Pairing with Telematics Crash Detection (IMS.tech / CMT / Arity) &amp; Visual AI (Inspektlabs)</h2>' +
+  '  <div class="acord-grid">' +
+  '    <div style="background:#FFFFFF;border:1px solid #BFDBFE;border-radius:10px;padding:14px;">' +
+  '      <div style="font-weight:800;color:#172554;font-size:14px;margin-bottom:6px;">📡 1. Telematics Impact Auto-Detection (IMS.tech / CMT / Arity)</div>' +
+  '      <div style="font-size:13px;color:var(--ink70);line-height:1.5;">When a smartphone or connected-car sensor detects a collision impact, the telematics API beams <b>exact GPS coordinates, speed at impact, G-force vector, point of impact (e.g. 3 O\'Clock), and airbag status</b> straight to AI Agent Angel. Angel <b>pre-fills 65% of the FNOL &amp; Scene Diagram automatically</b> and texts the driver a <b>Pre-Filled 1-Tap Loss Confirmation Questionnaire</b>.</div>' +
+  '    </div>' +
+  '    <div style="background:#FFFFFF;border:1px solid #BFDBFE;border-radius:10px;padding:14px;">' +
+  '      <div style="font-weight:800;color:#172554;font-size:14px;margin-bottom:6px;">🔍 2. Computer Vision Damage Appraisal (Inspektlabs / Tractable)</div>' +
+  '      <div style="font-size:13px;color:var(--ink70);line-height:1.5;">As soon as Angel validates the caller\'s in-call damage photos and checks EXIF fraud metadata, our webhook can pipe the images to computer-vision APIs (such as <b>Inspektlabs, Tractable, or CCC</b>) to append automated part-level damage severity and salvage estimates directly onto this Call Summary Report.</div>' +
+  '    </div>' +
+  '  </div>' +
+  '</section>\n' +
+  '<div class="next-step-cta-box no-print">' +
+  '  <div><div style="font-size:11px;font-weight:800;color:#93C5FD;text-transform:uppercase;">Section 4.2 Complete</div><div style="font-family:var(--display);font-size:17px;font-weight:800;">Next: 48h Fast-Track Timeline, Enterprise Pricing &amp; Pilot Onboarding</div></div>' +
+  '  <button type="button" class="btn" onclick="navigatePortal(4,\'sec-4-3\')" style="background:#3B82F6;">Next Section: 4.3 Go-Live &amp; Onboarding ' + SVG_NEXT_ARROW + '</button>' +
+  '</div>' +
+  '</div>\n' + /* End #sec-4-2 */
+
+  /* SECTION 4.3: 48-HOUR VS 4-8 WEEK TIMELINE, ONBOARDING FORM & PRICING */
+  '<div id="sec-4-3" class="sec-block" data-page="4" style="display:none;">' +
+  '<section class="panel">' +
+  '  <div style="font-size:11.5px;font-weight:800;color:var(--sap-d);text-transform:uppercase;letter-spacing:.05em;">🗓️ Page 4 · Section 4.3 · 48-Hour Standalone Fast-Track vs. 4–8 Week Deep Guidewire Integration</div>' +
+  '  <h2>Why Enterprise Core-System Onboarding Takes 4–8 Weeks — And How You Can Go Live in 48 Hours</h2>' +
+  '  <div style="background:#F0FDF4;border:1.5px solid #16A34A;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:13.5px;color:#14532D;">' +
+  '    <b>⚡ Fast-Track Option (48 Hours to 5 Days Go-Live):</b> You do <b>not</b> have to wait 2 months to start getting value. Your team can go live with <b>Standalone AxiRate™ 108-Factor Call Auditing, AngelText™ 2-Way Adjuster SMS, and After-Hours/Overflow Voice FNOL in 48 hours to 5 business days</b> via call-forwarding and our web portal — while your IT security and Guidewire/Duck Creek teams complete deep bi-directional core-system integration over the 4-to-8 week track below:' +
+  '  </div>' +
+  '  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;">' +
+  '    <div style="background:#F8FAFC;border:1px solid var(--line);border-top:4px solid #172554;border-radius:10px;padding:14px;">' +
+  '      <div style="font-size:11px;font-weight:800;color:#172554;text-transform:uppercase;">Weeks 1–2 · Phase 1</div>' +
+  '      <div style="font-size:14.5px;font-weight:800;color:var(--navy);margin-top:2px;">Discovery &amp; Rule Customization</div>' +
+  '      <div style="font-size:12.5px;color:var(--ink70);margin-top:6px;">Configure which FNOL portions Angel completes before warm transfer, customize your 44 carrier-specific AxiRate factors, and lock state disclosure scripts.</div>' +
+  '    </div>' +
+  '    <div style="background:#F8FAFC;border:1px solid var(--line);border-top:4px solid #2563EB;border-radius:10px;padding:14px;">' +
+  '      <div style="font-size:11px;font-weight:800;color:#2563EB;text-transform:uppercase;">Weeks 3–4 · Phase 2</div>' +
+  '      <div style="font-size:14.5px;font-weight:800;color:var(--navy);margin-top:2px;">Core System &amp; Webhook Integration</div>' +
+  '      <div style="font-size:12.5px;color:var(--ink70);margin-top:6px;">Connect REST webhooks &amp; ACORD 125/127 XML payloads into Guidewire ClaimCenter, Duck Creek, or TPA sandbox queues + SSO authentication.</div>' +
+  '    </div>' +
+  '    <div style="background:#F8FAFC;border:1px solid var(--line);border-top:4px solid #0284C7;border-radius:10px;padding:14px;">' +
+  '      <div style="font-size:11px;font-weight:800;color:#0284C7;text-transform:uppercase;">Weeks 5–6 · Phase 3</div>' +
+  '      <div style="font-size:14.5px;font-weight:800;color:var(--navy);margin-top:2px;">Existing Team Training &amp; Calibration</div>' +
+  '      <div style="font-size:12.5px;color:var(--ink70);margin-top:6px;">Hands-on training for your existing CSRs (receiving pre-populated warm transfers) and QA supervisors (using the 108-factor coaching dashboard).</div>' +
+  '    </div>' +
+  '    <div style="background:#F0FDF4;border:1px solid #86EFAC;border-top:4px solid #16A34A;border-radius:10px;padding:14px;">' +
+  '      <div style="font-size:11px;font-weight:800;color:#166534;text-transform:uppercase;">Weeks 7–8 · Phase 4</div>' +
+  '      <div style="font-size:14.5px;font-weight:800;color:#14532D;margin-top:2px;">Production Go-Live &amp; Surge Standby</div>' +
+  '      <div style="font-size:12.5px;color:#166534;margin-top:6px;">Full production activation across overflow, after-hours, and 100% human call QA auditing with 10,000-line CAT surge elasticity.</div>' +
+  '    </div>' +
+  '  </div>' +
+  '</section>\n' +
+
+  /* Section 4D: Embedded Working Carrier & TPA Onboarding Questionnaire (Zero Broken Links!) */
+  '<section id="onboarding-form-section" class="panel" style="background:linear-gradient(135deg,#172554 0%,#1E3A8A 100%);color:#FFFFFF;border:2px solid #3B82F6;padding:24px;">' +
+  '  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:16px;">' +
+  '    <div>' +
+  '      <span style="background:rgba(59,130,246,0.35);color:#93C5FD;font-size:11px;font-weight:800;letter-spacing:0.05em;padding:4px 10px;border-radius:6px;text-transform:uppercase;">📋 In-Page Carrier &amp; TPA Onboarding Questionnaire</span>' +
+  '      <h2 style="color:#FFFFFF;border:none;padding:0;margin-top:8px;font-size:22px;">Configure Your 30-Day Pilot &amp; 108-Factor Audit Rules</h2>' +
+  '      <p style="font-size:13.5px;color:#E2E8F0;margin-top:4px;">Complete this 60-second questionnaire right here on this page to scope your 1-to-2 month integration and customization plan:</p>' +
+  '    </div>' +
+  '  </div>' +
+  '  <form id="inlineOnboardingForm" onsubmit="submitInlineOnboarding(event)" style="background:#FFFFFF;color:#0F172A;border-radius:12px;padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">' +
+  '    <div>' +
+  '      <label style="display:block;font-size:12.5px;font-weight:700;color:#172554;margin-bottom:4px;">1. Your Name &amp; Title *</label>' +
+  '      <input type="text" id="obName" required value="' + esc(f.callerName || '') + '" placeholder="e.g. Joshua Shipman, VP of Claims" style="width:100%;padding:10px 12px;border:1px solid #CBD5E1;border-radius:8px;font-size:13.5px;">' +
+  '    </div>' +
+  '    <div>' +
+  '      <label style="display:block;font-size:12.5px;font-weight:700;color:#172554;margin-bottom:4px;">2. Work Email &amp; Carrier / TPA Name *</label>' +
+  '      <input type="email" id="obEmail" required value="' + esc(record.workEmail || '') + '" placeholder="claims.vp@carrier.com" style="width:100%;padding:10px 12px;border:1px solid #CBD5E1;border-radius:8px;font-size:13.5px;">' +
+  '    </div>' +
+  '    <div>' +
+  '      <label style="display:block;font-size:12.5px;font-weight:700;color:#172554;margin-bottom:4px;">3. Preferred FNOL Voice Intake Workflow</label>' +
+  '      <select id="obWorkflow" style="width:100%;padding:10px 12px;border:1px solid #CBD5E1;border-radius:8px;font-size:13.5px;">' +
+  '        <option value="hybrid_warm_transfer">Hybrid: Angel Pre-Populates FNOL + Warm Transfer to Rep</option>' +
+  '        <option value="full_24_7_fnol">Full 24/7 Autonomous FNOL + Overnight 1st-in-Line Hold</option>' +
+  '        <option value="cat_surge_overflow">Catastrophe (CAT) Surge &amp; After-Hours Overflow Only</option>' +
+  '        <option value="axirate_human_qa_only">AxiRate™ 108-Factor Human Call Auditing Only</option>' +
+  '      </select>' +
+  '    </div>' +
+  '    <div>' +
+  '      <label style="display:block;font-size:12.5px;font-weight:700;color:#172554;margin-bottom:4px;">4. AxiRate™ QA Scope &amp; Core Claims System</label>' +
+  '      <select id="obCoreSystem" style="width:100%;padding:10px 12px;border:1px solid #CBD5E1;border-radius:8px;font-size:13.5px;">' +
+  '        <option value="guidewire_108">Guidewire ClaimCenter · Full 108-Factor Suite (72 Call + 36 Add-On)</option>' +
+  '        <option value="duck_creek_108">Duck Creek Claims · Full 108-Factor Suite</option>' +
+  '        <option value="rep_72_only">72-Factor Live Employee Call Scorecard Only</option>' +
+  '        <option value="custom_tpa">Custom TPA / REST Webhook Integration</option>' +
+  '      </select>' +
+  '    </div>' +
+  '    <div style="grid-column:1 / -1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:4px;">' +
+  '      <span id="obStatusMsg" style="font-size:13px;font-weight:700;color:#16A34A;">Ready to lock in your custom pilot configuration.</span>' +
+  '      <button type="submit" id="obSubmitBtn" class="btn" style="background:#2563EB;padding:12px 24px;font-size:14.5px;">Submit Onboarding &amp; Schedule 15-Min Architecture Walkthrough</button>' +
+  '    </div>' +
+  '  </form>' +
+  '</section>\n' +
+
+  /* Internal Pre-Onboarding Setup + Dual IT/C-Level Sign-Off + Enterprise Pricing Matrix */
+  carrierEnterpriseSuite.renderInternalSetupDualSignoffAndPricingSection() +
+  '</div>\n' + /* End #sec-4-3 */
+
+  '</div>\n' + /* End #stepView4 */
+
+  /* =========================================================================
+   * STEP 6 VIEW: 5-STAGE POST-DEMO PRESENTATION, PREZI ANATOMY & 4 DATA SETS
+   * ========================================================================= */
+  '<div id="stepView6" class="demo-step-view" style="display:none;">' +
+  '  <div class="sub-pill-bar no-print">' +
+  '    <button type="button" class="sub-pill active" data-sec-pill="sec-6-0" onclick="navigatePortal(6,\'sec-6-0\')">⬇ Stage 1: Welcome &amp; START HERE Menu</button>' +
+  '    <button type="button" class="sub-pill" data-sec-pill="sec-6-1" onclick="navigatePortal(6,\'sec-6-1\')">🔍 Stage 2: 5-Part Report Anatomy (Contrasting Loss)</button>' +
+  '    <button type="button" class="sub-pill" data-sec-pill="sec-1-1" onclick="navigatePortal(1,\'sec-1-1\')">📞 Stage 3: Your Live Demo Call</button>' +
+  '    <button type="button" class="sub-pill" data-sec-pill="sec-6-2" onclick="navigatePortal(6,\'sec-6-2\')">💼 Stage 4: Discovery &amp; 5-Role Closing</button>' +
+  '    <button type="button" class="sub-pill" data-sec-pill="sec-6-3" onclick="navigatePortal(6,\'sec-6-3\')">📂 Stage 5: 4 Example Data Sets</button>' +
+  '    <button type="button" class="sub-pill" data-sec-pill="ALL" onclick="navigatePortal(6,\'ALL\')">Show All Tour Stages</button>' +
+  '  </div>' +
+  '  <div id="sec-6-0" class="sec-block" data-page="6">' +
+       preziSalesEngine.renderWelcomeStartHereMenuStage(record) +
+  '  </div>' +
+  '  <div id="sec-6-1" class="sec-block" data-page="6" style="display:none;">' +
+       preziSalesEngine.renderContrastingLossAnatomyStage(record) +
+  '  </div>' +
+  '  <div id="sec-6-2" class="sec-block" data-page="6" style="display:none;">' +
+       preziSalesEngine.renderInteractiveDiscoveryAndClosingStage() +
+  '  </div>' +
+  '  <div id="sec-6-3" class="sec-block" data-page="6" style="display:none;">' +
+       preziSalesEngine.renderInteractiveDataSetsStage() +
+  '  </div>' +
+  '</div>\n' + /* End #stepView6 */
+
+  '</main>\n' + /* End .main-stage */
+
+  /* RIGHT-SIDE COLLAPSIBLE DEMO GUIDE & CALLOUTS DRAWER (Decoupled from actual Call Review design!) */
+  '<aside id="demoCoachDrawer" class="demo-coach-drawer no-print" aria-label="Executive Demo Callouts Drawer">' +
+  '  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:10px;margin-bottom:10px;border-bottom:2px solid #DBEAFE;">' +
+  '    <div>' +
+  '      <div style="font-size:10.5px;font-weight:800;color:#1D4ED8;text-transform:uppercase;letter-spacing:.05em;">🧭 Decoupled Demo Overlay</div>' +
+  '      <div style="font-family:var(--display);font-size:15.5px;font-weight:800;color:#172554;">Executive Callout Guide</div>' +
+  '    </div>' +
+  '    <button type="button" class="btn-outline" onclick="setCalloutPresentationMode(\'clean\')" style="padding:4px 8px;font-size:11px;" title="Hide drawer to see full-width Adjuster Replica">Hide</button>' +
+  '  </div>' +
+  '  <div style="font-size:12px;color:#475569;margin-bottom:10px;line-height:1.45;">These callouts sit <b>outside</b> the Call Review UI so your adjusters\' actual screen layout is never cluttered or distorted.</div>' +
+  '  <div id="coachCard-sec-1-1" class="coach-card active-coach">' +
+  '    <div style="font-weight:800;color:#172554;margin-bottom:3px;">✨ 1.1 Triage Pills &amp; Verbatim Notes</div>' +
+  '    <div>Instant top-right pills show <b>COMP/COLL</b>, <b>No Known Injuries</b>, <b>Likely Total Loss*</b>, and <b>SMS Auth: OK</b>. Below, raw speech is structured into 4 Guidewire-ready adjuster note blocks alongside the 100% verbatim caller account.</div>' +
+  '  </div>' +
+  '  <div id="coachCard-sec-1-2" class="coach-card">' +
+  '    <div style="font-weight:800;color:#DC2626;margin-bottom:3px;">🚨 1.2 Kinematic Clock-Face &amp; Red-Flag Check</div>' +
+  '    <div><b>New Safeguard:</b> V1 faces Eastbound (12PM = Front, 9PM = Driver/Top, 3PM = Passenger/Bottom). V2 approaches Northbound from the South leg to strike V1\'s <b>2PM/3PM Passenger Side</b>. Click <b>&ldquo;Simulate 9PM vs 2PM/3PM Conflict&rdquo;</b> to see how AxiRate raises a Red Flag when a trajectory contradicts the reported impact clock!</div>' +
+  '  </div>' +
+  '  <div id="coachCard-sec-1-3" class="coach-card">' +
+  '    <div style="font-weight:800;color:#172554;margin-bottom:3px;">🏛️ 1.3 4-Card ACORD 125 &amp; Police OCR</div>' +
+  '    <div>Groups ACORD 125/127 fields into 4 scannable cards (Policy, Insured V1, Adverse V2, and NOAA Weather) plus 1-click CR-3 Police Report / Driver Exchange Slip OCR parsing.</div>' +
+  '  </div>' +
+  '  <div id="coachCard-sec-1-4" class="coach-card">' +
+  '    <div style="font-weight:800;color:#172554;margin-bottom:3px;">📷 1.4 SIU Photo Vault &amp; 10-Photo Guide</div>' +
+  '    <div>Validates in-call photo uploads with SHA-256 chain of custody, GPS delta, and 48-hour shutter timestamps, plus a guided 10-photo salvage sequence.</div>' +
+  '  </div>' +
+  '  <div id="coachCard-sec-1-5" class="coach-card">' +
+  '    <div style="font-weight:800;color:#172554;margin-bottom:3px;">🎧 1.5 Call Recording &amp; Verbatim Turns</div>' +
+  '    <div>Full dual-channel recording and turn-by-turn transcript with bilingual EN/ES parity.</div>' +
+  '  </div>' +
+  '  <div id="coachCard-sec-2-1" class="coach-card">' +
+  '    <div style="font-weight:800;color:#172554;margin-bottom:3px;">⏱️ 2.1 30-Sec Executive KPIs &amp; Queue</div>' +
+  '    <div>100% of calls audited vs. 2%–6% industry sampling, 0.4s Ring-1 pickup, and live multi-peril queue (Dallas Inland Flood, Rural AR Animal Strike, SIU Fraud).</div>' +
+  '  </div>' +
+  '  <div id="coachCard-sec-2-2" class="coach-card">' +
+  '    <div style="font-weight:800;color:#172554;margin-bottom:3px;">🗂️ 2.2 300-Call Carrier Database</div>' +
+  '    <div>Interactive 300-call carrier dataset filterable by peril, coverage, and SIU flags.</div>' +
+  '  </div>' +
+  '  <div id="coachCard-sec-3-1" class="coach-card">' +
+  '    <div style="font-weight:800;color:#172554;margin-bottom:3px;">👥 3.1 108-Factor Human Call QA</div>' +
+  '    <div>72 Live Rep Call Factors + 36 Claim-File Audit Add-On Factors (64 Standard Core + 44 Carrier-Customizable).</div>' +
+  '  </div>' +
+  '  <div id="coachCard-sec-3-2" class="coach-card">' +
+  '    <div style="font-weight:800;color:#172554;margin-bottom:3px;">⚡ 3.2 24h SLA &amp; Automated Doc Chaser</div>' +
+  '    <div>Zero-rip-and-replace Guidewire/Duck Creek overlay that chases missing documents via Twilio SMS and auto-halts when the policyholder replies.</div>' +
+  '  </div>' +
+  '  <div id="coachCard-sec-3-3" class="coach-card">' +
+  '    <div style="font-weight:800;color:#172554;margin-bottom:3px;">🏆 3.3 Coaching, Gamification &amp; PIP</div>' +
+  '    <div>Pinpoints exact timestamp coaching moments and tracks 4-phase progressive improvement.</div>' +
+  '  </div>' +
+  '  <div id="coachCard-sec-4-1" class="coach-card">' +
+  '    <div style="font-weight:800;color:#172554;margin-bottom:3px;">💬 4.1 AngelText™ 2-Way Adjuster SMS</div>' +
+  '    <div>HiMarley parity via Twilio: verbal &ldquo;OK&rdquo; SMS auth unlocks immediate texting, 25+ language auto-translate, GLBA PII redaction, and Guidewire PDF sync.</div>' +
+  '  </div>' +
+  '  <div id="coachCard-sec-4-2" class="coach-card">' +
+  '    <div style="font-weight:800;color:#172554;margin-bottom:3px;">🧠 4.2 Peril Logic, TTL=0 &amp; Telematics</div>' +
+  '    <div>Completed-Field Ledger prevents repeat questions, 50-mile coastal rule suppresses inland saltwater prompts, and TTL=0 pass-through mode guarantees zero data retention.</div>' +
+  '  </div>' +
+  '  <div id="coachCard-sec-4-3" class="coach-card">' +
+  '    <div style="font-weight:800;color:#172554;margin-bottom:3px;">🗓️ 4.3 48h Fast-Track vs 4–8 Wk Rollout</div>' +
+  '    <div>Go live in 48 hours via call forwarding &amp; standalone portal while IT completes deep Guidewire integration.</div>' +
+  '  </div>' +
+  '</aside>' +
+
+  '</div>\n' + /* End .portal-shell */
+
+  '<footer>' + esc(T.footer) + ' · Unified Single-Link Carrier Replica (' + esc(singleShareUrl) + ')</footer>\n</div>\n' +
+
+  /* Lightbox Modal & Client-Side Interactive Viewer */
+  '<div id="photoLightboxModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(15,23,42,0.85);z-index:9999;align-items:center;justify-content:center;padding:20px;" onclick="if(event.target===this)closePhotoLightbox()">' +
+  '<div style="background:#fff;border-radius:12px;max-width:750px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 25px 50px -12px rgba(0,0,0,0.25);position:relative;display:flex;flex-direction:column;">' +
+  '<div style="padding:16px 20px;border-bottom:1px solid #E2E8F0;display:flex;justify-content:space-between;align-items:center;">' +
+  '<h3 id="modalPhotoTitle" style="margin:0;font-size:16px;color:#1E293B;font-family:var(--sans);">Forensic Photo Detail</h3>' +
+  '<button onclick="closePhotoLightbox()" style="background:none;border:none;font-size:24px;cursor:pointer;color:#64748B;line-height:1;">&times;</button>' +
+  '</div>' +
+  '<div style="padding:20px;display:flex;flex-direction:column;gap:16px;">' +
+  '<div style="text-align:center;background:#0F172A;border-radius:8px;padding:10px;">' +
+  '<img id="modalPhotoImg" alt="Enlarged forensic view" style="display:none;max-width:100%;max-height:360px;object-fit:contain;border-radius:4px;">' +
+  '</div>' +
+  '<div id="modalPhotoMeta" style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:14px;font-size:13px;line-height:1.6;"></div>' +
+  '</div>' +
+  '</div></div>\n' +
+
+  '<script>\n' +
+  'let CALLOUTS_VISIBLE = false;\n' +
+  'let DRAWER_VISIBLE = true;\n' +
+  'let SHOW_ALL_STEPS = false;\n' +
+  'const SECTION_META = {\n' +
+  '  "sec-1-1": { crumb: "PAGE 1 OF 4 · SECTION 1.1 · INTERNAL CARRIER REPLICA", title: "1.1 FNOL Claim Summary, Triage Badges & Verbatim Adjuster Notes", desc: "Viewing the clean adjuster intake summary with instant COMP/COLL, Injury, Likely Total Loss, and Verbal SMS Auth badges." },\n' +
+  '  "sec-1-2": { crumb: "PAGE 1 OF 4 · SECTION 1.2 · CR-3 SCENE DIAGRAM & RED-FLAG AUDIT", title: "1.2 CR-3 Vector Scene Diagram & Kinematic Clock-Face Check", desc: "Viewing the intersection geometry (V1 Eastbound on Oak Lawn Ave struck at 2PM/3PM Passenger Side by Northbound V2 on Lemmon Ave) + Automated Trajectory Red-Flag Auditor." },\n' +
+  '  "sec-1-3": { crumb: "PAGE 1 OF 4 · SECTION 1.3 · ACORD 125 & POLICE OCR", title: "1.3 4-Card ACORD 125 / 127 Loss Notice & Police Report OCR", desc: "Viewing Policy Master, Insured Vehicle VIN/Lienholder, Adverse Party Subrogation, NOAA Weather, and CR-3 Police Report OCR." },\n' +
+  '  "sec-1-4": { crumb: "PAGE 1 OF 4 · SECTION 1.4 · SIU FORENSIC PHOTO VAULT", title: "1.4 Damage Photos, SIU EXIF Fraud Radar & 10-Photo Sequence", desc: "Viewing in-call uploaded photos validated with SHA-256 chain of custody, GPS scene delta, and guided 10-photo salvage checklist." },\n' +
+  '  "sec-1-5": { crumb: "PAGE 1 OF 4 · SECTION 1.5 · AUDIO & VERBATIM TRANSCRIPT", title: "1.5 Call Recording & Turn-by-Turn Verbatim Transcript", desc: "Listen to the dual-channel call recording and inspect every timestamped caller and AI Agent Angel turn." },\n' +
+  '  "sec-2-1": { crumb: "PAGE 2 OF 4 · SECTION 2.1 · 30-SEC EXECUTIVE OVERVIEW", title: "2.1 AxiRate™ FNOL Grading Dashboard & Multi-Peril Queue", desc: "30-second executive summary comparing 100% call auditing vs. 2%–6% industry sampling across Collision, Flood, Rural Animal, and SIU Fraud calls." },\n' +
+  '  "sec-2-2": { crumb: "PAGE 2 OF 4 · SECTION 2.2 · 300-CALL CARRIER DATABASE", title: "2.2 Interactive 300-Call Carrier Database Explorer", desc: "Filter and inspect 300 pre-graded carrier FNOL calls across all 14 peril categories and bilingual EN/ES transcripts." },\n' +
+  '  "sec-3-1": { crumb: "PAGE 3 OF 4 · SECTION 3.1 · HUMAN EMPLOYEE CALL QA", title: "3.1 108-Factor Human CSR & Adjuster Call Scorecard", desc: "Breakdown of 72 Live Employee Call Factors + 36 Claim-File Audit Add-On Factors (64 Standard Core vs. 44 Carrier-Customizable)." },\n' +
+  '  "sec-3-2": { crumb: "PAGE 3 OF 4 · SECTION 3.2 · 24H SLA & DOC CHASER", title: "3.2 Multi-Artifact Audit Add-On, 24h SLA & Automated Document Chaser", desc: "Zero-rip-and-replace Guidewire ClaimCenter & Duck Creek overlay with 1-click Twilio SMS document chasing." },\n' +
+  '  "sec-3-3": { crumb: "PAGE 3 OF 4 · SECTION 3.3 · COACHING & PIP TRACKER", title: "3.3 Rep Coaching Pinpointing, Gamification & 4-Phase PIP Board", desc: "Role-based supervisor coaching board, leaderboard gamification, and 4-phase progressive discipline tracking." },\n' +
+  '  "sec-4-1": { crumb: "PAGE 4 OF 4 · SECTION 4.1 · ANGELTEXT™ 2-WAY SMS HUB", title: "4.1 AngelText™ 2-Way Adjuster SMS, Customer Lookup & Safeguards", desc: "Select an existing customer (Verbal SMS Auth = OK) or enter a new number to text immediately via Twilio with 25-language translation and GLBA PII redaction." },\n' +
+  '  "sec-4-2": { crumb: "PAGE 4 OF 4 · SECTION 4.2 · PERIL LOGIC, TTL=0 & TELEMATICS", title: "4.2 Dynamic Peril Question Logic, Zero-Data-Retention (TTL=0) & Telematics", desc: "Completed-Field Ledger, 50-mile coastal flood rule, TTL=0 pass-through privacy, on-prem Ollama, and IMS.tech telematics." },\n' +
+  '  "sec-4-3": { crumb: "PAGE 4 OF 4 · SECTION 4.3 · GO-LIVE TIMELINE & ONBOARDING", title: "4.3 48-Hour Fast-Track vs. 4–8 Week Rollout, Pricing & Pilot Onboarding", desc: "Compare 48-hour standalone go-live vs. 4–8 week Guidewire integration, enterprise pricing, and configure your 30-day pilot." },\n' +
+  '  "sec-6-0": { crumb: "POST-DEMO SALES FLOW · STAGE 1 OF 5 · START HERE MENU", title: "Stage 1: Thank You for Completing the Demo & Prezi Workflow Menu", desc: "Start here to explore the 5-Part Call Summary Report Anatomy on a contrasting peril, inspect your live call, and open the 4 benchmark data sets." },\n' +
+  '  "sec-6-1": { crumb: "POST-DEMO SALES FLOW · STAGE 2 OF 5 · CONTRASTING LOSS ANATOMY", title: "Stage 2: 5 Major Parts of the Call Summary Report (Contrasting Flash-Flood Peril)", desc: "Click Highlight Next Section (Prezi Zoom) or switch between Guided Tour, Static Side Pointers, and Focus Micro-Callouts." },\n' +
+  '  "sec-6-2": { crumb: "POST-DEMO SALES FLOW · STAGE 4 OF 5 · DISCOVERY & 5-ROLE CLOSING", title: "Stage 4: Interactive Discovery Questions & 5-Role Business Impact Matrix", desc: "See how AIAA.com & AxiRate support Customers, Frontline Reps, Team Leaders, Team Managers, and Workforce Management (WFM)." },\n' +
+  '  "sec-6-3": { crumb: "POST-DEMO SALES FLOW · STAGE 5 OF 5 · 4 BENCHMARK DATA SETS", title: "Stage 5: Four Interactive Example Data Sets (AxiRate Explained, 20 EN Calls, 10 ES Calls, 20 Rep Scores)", desc: "Click any of the 4 Data Set cards to inspect complete English & Spanish calls, A/B/C/D notes, and coaching modules." },\n' +
+  '  "sec-6-4": { crumb: "EXECUTIVE GOVERNANCE · JD ORGANIZED REVIEW & FEEDBACK HUB", title: "JD Master Section-by-Section Review: Diagrams, Demo Tabs, AxiRate™, Webpages & Claims / Plumbing GTM", desc: "Review all 22 organized items across Prepped Diagrams, Call Portal Tabs, AxiRate Data Sets, Webpages/Sub-Pages, and Claims & Plumbing GTM Media Proposals." }\n' +
+  '};\n' +
+  'function setCalloutPresentationMode(mode) {\n' +
+  '  const drawerBtn = document.getElementById("coachDrawerToggleBtn");\n' +
+  '  const inlineBtn = document.getElementById("calloutToggleBtn");\n' +
+  '  const cleanBtn = document.getElementById("cleanReplicaBtn");\n' +
+  '  if (mode === "drawer") {\n' +
+  '    DRAWER_VISIBLE = !DRAWER_VISIBLE;\n' +
+  '    document.body.classList.toggle("drawer-open", DRAWER_VISIBLE);\n' +
+  '  } else if (mode === "clean") {\n' +
+  '    DRAWER_VISIBLE = false;\n' +
+  '    CALLOUTS_VISIBLE = false;\n' +
+  '    document.body.classList.remove("drawer-open");\n' +
+  '    document.body.classList.add("callouts-hidden");\n' +
+  '  }\n' +
+  '  if (drawerBtn) {\n' +
+  '    drawerBtn.innerText = DRAWER_VISIBLE ? "🧭 Demo Guide: Side Drawer (ON)" : "🧭 Demo Guide: Side Drawer (OFF)";\n' +
+  '    drawerBtn.classList.toggle("callout-on", DRAWER_VISIBLE);\n' +
+  '  }\n' +
+  '  if (inlineBtn) {\n' +
+  '    inlineBtn.innerText = CALLOUTS_VISIBLE ? "✨ Inline Callouts: ON" : "✨ Inline Callouts: OFF";\n' +
+  '    inlineBtn.classList.toggle("callout-on", CALLOUTS_VISIBLE);\n' +
+  '  }\n' +
+  '  if (cleanBtn) {\n' +
+  '    cleanBtn.classList.toggle("callout-on", !DRAWER_VISIBLE && !CALLOUTS_VISIBLE);\n' +
+  '  }\n' +
+  '}\n' +
+  'function toggleFeatureCallouts() {\n' +
+  '  CALLOUTS_VISIBLE = !CALLOUTS_VISIBLE;\n' +
+  '  document.body.classList.toggle("callouts-hidden", !CALLOUTS_VISIBLE);\n' +
+  '  setCalloutPresentationMode("sync");\n' +
+  '}\n' +
+  'function navigatePortal(pageNum, sectionId) {\n' +
+  '  SHOW_ALL_STEPS = false;\n' +
+  '  const vBtn = document.getElementById("viewAllToggleBtn");\n' +
+  '  if (vBtn) vBtn.innerText = "📑 View Mode: Focused Section";\n' +
+  '  const allPages = [1, 2, 3, 4, 6];\n' +
+  '  allPages.forEach(function(i) {\n' +
+  '    const view = document.getElementById("stepView" + i);\n' +
+  '    const tab = document.getElementById("stepTab" + i);\n' +
+  '    const sbGroup = document.getElementById("sbGroup" + i);\n' +
+  '    if (view) view.style.display = (i === pageNum) ? "block" : "none";\n' +
+  '    if (tab) tab.classList.toggle("active", i === pageNum);\n' +
+  '    if (sbGroup) sbGroup.classList.toggle("active", i === pageNum);\n' +
+  '  });\n' +
+  '  const defaultSec = pageNum === 6 ? "sec-6-0" : ("sec-" + pageNum + "-1");\n' +
+  '  const targetSec = sectionId || defaultSec;\n' +
+  '  const blocks = document.querySelectorAll("#stepView" + pageNum + " .sec-block");\n' +
+  '  blocks.forEach(function(b) {\n' +
+  '    b.style.display = (targetSec === "ALL" || b.id === targetSec) ? "block" : "none";\n' +
+  '  });\n' +
+  '  document.querySelectorAll(".sb-sec-btn").forEach(function(btn) {\n' +
+  '    btn.classList.toggle("active", btn.id === "sbBtn-" + (targetSec === "ALL" ? "sec-" + pageNum + "-all" : targetSec));\n' +
+  '  });\n' +
+  '  document.querySelectorAll("#stepView" + pageNum + " .sub-pill").forEach(function(pill) {\n' +
+  '    pill.classList.toggle("active", pill.getAttribute("data-sec-pill") === targetSec);\n' +
+  '  });\n' +
+  '  document.querySelectorAll(".coach-card").forEach(function(cc) {\n' +
+  '    cc.classList.toggle("active-coach", cc.id === "coachCard-" + (targetSec === "ALL" ? defaultSec : targetSec));\n' +
+  '  });\n' +
+  '  const activeCoachEl = document.getElementById("coachCard-" + (targetSec === "ALL" ? defaultSec : targetSec));\n' +
+  '  if (activeCoachEl && activeCoachEl.scrollIntoView) {\n' +
+  '    try { activeCoachEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}\n' +
+  '  }\n' +
+  '  const meta = SECTION_META[targetSec === "ALL" ? defaultSec : targetSec];\n' +
+  '  if (meta) {\n' +
+  '    const cEl = document.getElementById("activeBreadcrumbLabel");\n' +
+  '    const tEl = document.getElementById("activeSectionTitle");\n' +
+  '    const dEl = document.getElementById("activeSectionDesc");\n' +
+  '    const qfLbl = document.getElementById("jdQuickFbActiveSecLabel");\n' +
+  '    if (cEl) cEl.innerText = targetSec === "ALL" ? ("PAGE " + pageNum + " · ALL SECTIONS EXPANDED") : meta.crumb;\n' +
+  '    if (tEl) tEl.innerText = targetSec === "ALL" ? ("Page " + pageNum + " — All Sections Expanded") : meta.title;\n' +
+  '    if (dEl) dEl.innerText = meta.desc;\n' +
+  '    if (qfLbl) qfLbl.innerText = "Active Section: " + (targetSec === "ALL" ? ("Page " + pageNum + " All") : meta.title);\n' +
+  '  }\n' +
+  '  window.scrollTo({ top: 0, behavior: "smooth" });\n' +
+  '}\n' +
+  'window.addEventListener("DOMContentLoaded", function() {\n' +
+  '  try {\n' +
+  '    const store = JSON.parse(localStorage.getItem("JD_EXEC_REVIEW_LEDGER") || "{}");\n' +
+  '    Object.keys(store).forEach(function(k) {\n' +
+  '      const sEl = document.getElementById("jdStat_" + k);\n' +
+  '      const nEl = document.getElementById("jdNote_" + k);\n' +
+  '      if (sEl && store[k].status) sEl.value = store[k].status;\n' +
+  '      if (nEl && store[k].note) nEl.value = store[k].note;\n' +
+  '    });\n' +
+  '    const params = new URLSearchParams(window.location.search);\n' +
+  '    if (params.get("tab") === "review" || params.get("view") === "review-hub") {\n' +
+  '      navigatePortal(6, "sec-6-4");\n' +
+  '    } else if (params.get("tab") === "diagrams") {\n' +
+  '      navigatePortal(1, "sec-1-2");\n' +
+  '    }\n' +
+  '  } catch (_) {}\n' +
+  '});\n' +
+  'function switchDemoStep(stepNum) {\n' +
+  '  navigatePortal(stepNum, stepNum === 6 ? "sec-6-0" : ("sec-" + stepNum + "-1"));\n' +
+  '}\n' +
+  'function toggleAllStepsView() {\n' +
+  '  SHOW_ALL_STEPS = !SHOW_ALL_STEPS;\n' +
+  '  const vBtn = document.getElementById("viewAllToggleBtn");\n' +
+  '  if (vBtn) vBtn.innerText = SHOW_ALL_STEPS ? "📑 View Mode: All Pages Expanded" : "📑 View Mode: Focused Section";\n' +
+  '  if (SHOW_ALL_STEPS) {\n' +
+  '    [1, 2, 3, 4, 6].forEach(function(i) {\n' +
+  '      const view = document.getElementById("stepView" + i);\n' +
+  '      if (view) view.style.display = "block";\n' +
+  '    });\n' +
+  '    document.querySelectorAll(".sec-block").forEach(function(b) { b.style.display = "block"; });\n' +
+  '  } else {\n' +
+  '    navigatePortal(1, "sec-1-1");\n' +
+  '  }\n' +
+  '}\n' +
+  'let CURRENT_ANAT_STEP = 1;\n' +
+  'let ANAT_CALLOUT_MODE = "guided";\n' +
+  'let LIVE_CALL_SPOTLIGHT_IDX = 0;\n' +
+  'const ANAT_STEP_DATA = {\n' +
+  '  1: {\n' +
+  '    badge: "Step 1 of 5",\n' +
+  '    title: "Part 1: Instant Coverage, Peril & Severity Triage Header",\n' +
+  '    sop: "In the first 3 seconds of opening a claim, the desk adjuster or supervisor sees 5 color-coded triage pills: <b>COMP vs. COLL</b>, <b>Exact Loss Subtype</b>, <b>Injury Triage</b>, <b>Likely Total Loss*</b>, and <b>Verbal SMS Opt-In (\\"OK\\")</b>. Because this contrasting example is a <b>Parked Flash-Flood</b>, the engine automatically switches the badge to <b>COMP (COMPREHENSIVE)</b> and records Injuries/Police as <b>N/A (Parked/Unoccupied)</b>—never wasting caller time on irrelevant collision questions!",\n' +
+  '    roles: "<b>👤 Customer:</b> Never asked robotic injury questions when their parked car flooded · <b>🎧 FNOL Rep:</b> Instant visual routing without reading a 5-minute transcript · <b>📋 Team Leader:</b> Zero misrouted COMP vs. COLL claims · <b>📈 Team Manager:</b> Early Salvage/Total-Loss hold saves 4+ days of storage fees · <b>🌐 WFM:</b> Cuts CAT storm call handle time by 45 seconds per call."\n' +
+  '  },\n' +
+  '  2: {\n' +
+  '    badge: "Step 2 of 5",\n' +
+  '    title: "Part 2: 4 Standardized Claim Summary Notes (A / B / C / D)",\n' +
+  '    sop: "Instead of dumping messy speech-to-text transcripts into the claim file, AxiRate structures every call into <b>4 Standardized Claim Summary Notes</b>: <b>A) LOSS DETAILS</b>, <b>B) LIABILITY</b>, <b>C) DAMAGES / INJURIES</b>, and <b>D) EVIDENCE / IMAGES / AX SKETCH</b>—ready for 1-click Guidewire ClaimCenter or Duck Creek sync.",\n' +
+  '    roles: "<b>👤 Customer:</b> Never has to repeat their story to the desk adjuster · <b>🎧 FNOL Rep:</b> Eliminates 12–15 minutes of after-call wrap-up typing · <b>📋 Team Leader:</b> Every file follows the exact same 4-block A/B/C/D standard · <b>📈 Team Manager:</b> Zero TX §4101 compliance drift · <b>🌐 WFM:</b> Boosts rep call capacity by 35%+."\n' +
+  '  },\n' +
+  '  3: {\n' +
+  '    badge: "Step 3 of 5",\n' +
+  '    title: "Part 3: AX Sketch (CR-3 Vector Diagram) & Kinematic Red-Flag Auditor",\n' +
+  '    sop: "Generates a clean vector <b>AX Sketch</b> customized to the peril (Hydrological Waterline Diagram for Flood vs. 12-Hour Clock Intersection Schematic for Collisions) and runs a <b>Kinematic Trajectory Red-Flag Check</b> (verifying e.g. that a Northbound V2 physically strikes an Eastbound V1 at <b>2PM/3PM Passenger Side</b>, raising a Red Flag if someone claims 9PM).",\n' +
+  '    roles: "<b>👤 Customer:</b> Visual confirmation of scene facts · <b>🎧 FNOL Rep:</b> No manual drawing tools needed · <b>📋 Team Leader:</b> Instant visual red-flag alert on inconsistent impact clocks · <b>📈 Team Manager:</b> Catches staged accidents & subrogation opportunities on Day 1 · <b>🌐 WFM:</b> Eliminates diagram backlogs."\n' +
+  '  },\n' +
+  '  4: {\n' +
+  '    badge: "Step 4 of 5",\n' +
+  '    title: "Part 4: 4-Card ACORD 125/127 Mapping & Dynamic Peril Logic",\n' +
+  '    sop: "Groups 40+ ACORD 125/127 fields into 4 scannable cards (<b>Policy & Coverage</b>, <b>Insured Vehicle & Lienholder</b>, <b>Adverse Party / Subrogation</b>, and <b>Scene Physics & NOAA Weather</b>) while enforcing the 50-mile inland flood rule and Completed-Field Ledger.",\n' +
+  '    roles: "<b>👤 Customer:</b> Faster, smarter call with zero repetitive questions · <b>🎧 FNOL Rep:</b> 100% ACORD slot completion · <b>📋 Team Leader:</b> Instant audit of missing subrogation/lienholder fields · <b>📈 Team Manager:</b> Prevents deductible/coverage leakage · <b>🌐 WFM:</b> Seamless Guidewire/Duck Creek JSON/XML ingestion."\n' +
+  '  },\n' +
+  '  5: {\n' +
+  '    badge: "Step 5 of 5",\n' +
+  '    title: "Part 5: Real-Time SIU EXIF Photo Vault & 2-Way AngelText™ SMS",\n' +
+  '    sop: "While the caller is still on the line, Angel texts a secure photo upload link, verifies receipt before hang-up, validates <b>SHA-256 hash + EXIF GPS/Timestamp metadata</b> (flagging prior-loss photos), and unlocks 2-way <b>AngelText™</b> SMS for the adjuster.",\n' +
+  '    roles: "<b>👤 Customer:</b> Uploads photos in 1 tap with zero app install · <b>🎧 FNOL Rep:</b> Photos attached before the call ends · <b>📋 Team Leader:</b> Zero unchased missing photo files · <b>📈 Team Manager:</b> Stops recycled photo fraud via binary EXIF radar · <b>🌐 WFM:</b> Eliminates 3–5 outbound follow-up calls per claim."\n' +
+  '  }\n' +
+  '};\n' +
+  'function setAnatomyStep(stepNum) {\n' +
+  '  CURRENT_ANAT_STEP = stepNum;\n' +
+  '  const info = ANAT_STEP_DATA[stepNum] || ANAT_STEP_DATA[1];\n' +
+  '  const bEl = document.getElementById("anatDockStepBadge");\n' +
+  '  const tEl = document.getElementById("anatDockTitle");\n' +
+  '  const sEl = document.getElementById("anatDockSopText");\n' +
+  '  const rEl = document.getElementById("anatDockRoleImpact");\n' +
+  '  if (bEl) bEl.innerText = info.badge;\n' +
+  '  if (tEl) tEl.innerText = info.title;\n' +
+  '  if (sEl) sEl.innerHTML = info.sop;\n' +
+  '  if (rEl) rEl.innerHTML = info.roles;\n' +
+  '  for (let i = 1; i <= 5; i++) {\n' +
+  '    const pill = document.getElementById("anatPill_" + i);\n' +
+  '    const row = document.getElementById("anatPart_" + i);\n' +
+  '    if (pill) pill.classList.toggle("active", i === stepNum);\n' +
+  '    if (row) {\n' +
+  '      if (ANAT_CALLOUT_MODE === "guided") {\n' +
+  '        row.classList.toggle("active-spotlight", i === stepNum);\n' +
+  '        row.classList.toggle("dimmed-spotlight", i !== stepNum);\n' +
+  '      } else {\n' +
+  '        row.classList.toggle("active-spotlight", i === stepNum);\n' +
+  '        row.classList.remove("dimmed-spotlight");\n' +
+  '      }\n' +
+  '    }\n' +
+  '  }\n' +
+  '  const activeRow = document.getElementById("anatPart_" + stepNum);\n' +
+  '  if (activeRow && activeRow.scrollIntoView) {\n' +
+  '    try { activeRow.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (_) {}\n' +
+  '  }\n' +
+  '}\n' +
+  'function stepAnatomySpotlight(delta) {\n' +
+  '  let next = CURRENT_ANAT_STEP + delta;\n' +
+  '  if (next > 5) next = 1;\n' +
+  '  if (next < 1) next = 5;\n' +
+  '  setAnatomyStep(next);\n' +
+  '}\n' +
+  'function focusAnatomyPart(stepNum) {\n' +
+  '  setAnatomyStep(stepNum);\n' +
+  '}\n' +
+  'function setAnatomyCalloutMode(mode) {\n' +
+  '  ANAT_CALLOUT_MODE = mode;\n' +
+  '  ["guided", "static", "focus"].forEach(function(m) {\n' +
+  '    const btn = document.getElementById("cmModeBtn_" + m);\n' +
+  '    if (btn) btn.classList.toggle("active", m === mode);\n' +
+  '  });\n' +
+  '  const dock = document.getElementById("anatomyCoachmarkDock");\n' +
+  '  if (dock) dock.style.display = (mode === "static") ? "none" : "block";\n' +
+  '  setAnatomyStep(CURRENT_ANAT_STEP);\n' +
+  '}\n' +
+  'function switchDataSetTab(tabNum) {\n' +
+  '  for (let i = 1; i <= 4; i++) {\n' +
+  '    const card = document.getElementById("dsCard_" + i);\n' +
+  '    const pane = document.getElementById("dsPane_" + i);\n' +
+  '    if (card) card.classList.toggle("active", i === tabNum);\n' +
+  '    if (pane) pane.style.display = (i === tabNum) ? "block" : "none";\n' +
+  '  }\n' +
+  '}\n' +
+  'function openDataSetDirectly(tabNum) {\n' +
+  '  navigatePortal(6, "sec-6-3");\n' +
+  '  switchDataSetTab(tabNum);\n' +
+  '}\n' +
+  'function toggleEnCallDetail(idx) {\n' +
+  '  const row = document.getElementById("enCallDetailRow_" + idx);\n' +
+  '  if (!row) return;\n' +
+  '  row.style.display = (row.style.display === "none") ? "table-row" : "none";\n' +
+  '}\n' +
+  'function selectDiscoveryOption(qNum, val, btnEl) {\n' +
+  '  if (btnEl && btnEl.parentElement) {\n' +
+  '    btnEl.parentElement.querySelectorAll(".disc-opt-btn").forEach(function(b) { b.classList.remove("active"); });\n' +
+  '    btnEl.classList.add("active");\n' +
+  '  }\n' +
+  '  const fb = document.getElementById("discFeedback_" + qNum);\n' +
+  '  if (!fb) return;\n' +
+  '  if (qNum === 1) {\n' +
+  '    fb.innerHTML = "➔ Moving from <b>" + val + " manual sampling</b> to <b>100% automated AxiRate™ auditing</b> gives your Team Leaders complete visibility across every rep, shift, and peril in &lt;4s per call.";\n' +
+  '  } else if (qNum === 2) {\n' +
+  '    fb.innerHTML = "➔ AIAA.com deploys as an elastic <b>Extra FNOL &amp; CAT Surge Rep</b> for <b>" + val.toUpperCase() + "</b> spikes—answering 500+ concurrent calls in &lt;800ms while pre-populating Guidewire.";\n' +
+  '  } else if (qNum === 3) {\n' +
+  '    fb.innerHTML = "➔ AxiRate\'s <b>Batch Multi-Call &amp; File Audit Engine</b> cross-checks Call #1, Call #2, Adjuster Notes &amp; Police Reports automatically—cutting supervisor review time by <b>50% to 90%</b>.";\n' +
+  '  }\n' +
+  '}\n' +
+  'function cycleLiveCallSpotlight() {\n' +
+  '  const liveSecs = ["sec-1-1", "sec-1-2", "sec-1-3", "sec-1-4", "sec-1-5"];\n' +
+  '  const step6View = document.getElementById("stepView6");\n' +
+  '  const sec61 = document.getElementById("sec-6-1");\n' +
+  '  if (step6View && step6View.style.display !== "none" && sec61 && sec61.style.display !== "none") {\n' +
+  '    stepAnatomySpotlight(1);\n' +
+  '    return;\n' +
+  '  }\n' +
+  '  LIVE_CALL_SPOTLIGHT_IDX = (LIVE_CALL_SPOTLIGHT_IDX + 1) % liveSecs.length;\n' +
+  '  navigatePortal(1, liveSecs[LIVE_CALL_SPOTLIGHT_IDX]);\n' +
+  '}\n' +
+  'function filterReviewHubPillar(pillarPrefix) {\n' +
+  '  document.querySelectorAll(".jd-review-row").forEach(function(row) {\n' +
+  '    const p = row.getAttribute("data-pillar") || "";\n' +
+  '    row.style.display = (pillarPrefix === "ALL" || p.indexOf(pillarPrefix) === 0) ? "block" : "none";\n' +
+  '  });\n' +
+  '}\n' +
+  'function scrollToReviewSubAnchor(elId) {\n' +
+  '  navigatePortal(6, "sec-6-4");\n' +
+  '  setTimeout(function() {\n' +
+  '    const el = document.getElementById(elId);\n' +
+  '    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });\n' +
+  '  }, 120);\n' +
+  '}\n' +
+  'function saveSingleJdFeedback(itemId) {\n' +
+  '  const stat = (document.getElementById("jdStat_" + itemId) || {}).value || "PENDING_REVIEW";\n' +
+  '  const note = (document.getElementById("jdNote_" + itemId) || {}).value || "";\n' +
+  '  const tag = document.getElementById("jdSavedTag_" + itemId);\n' +
+  '  try {\n' +
+  '    const store = JSON.parse(localStorage.getItem("JD_EXEC_REVIEW_LEDGER") || "{}");\n' +
+  '    store[itemId] = { status: stat, note: note, updatedAt: new Date().toISOString() };\n' +
+  '    localStorage.setItem("JD_EXEC_REVIEW_LEDGER", JSON.stringify(store));\n' +
+  '  } catch (_) {}\n' +
+  '  fetch("/api/jd-feedback", {\n' +
+  '    method: "POST",\n' +
+  '    headers: { "Content-Type": "application/json" },\n' +
+  '    body: JSON.stringify({ itemId: itemId, status: stat, note: note, callSid: "' + esc(record.callSid) + '" })\n' +
+  '  }).catch(function() {});\n' +
+  '  if (tag) { tag.innerText = "✅ Saved " + new Date().toLocaleTimeString(); tag.style.color = "#16A34A"; }\n' +
+  '}\n' +
+  'function saveAllJdFeedbackToServer() {\n' +
+  '  const msg = document.getElementById("jdFeedbackGlobalSaveStatus");\n' +
+  '  document.querySelectorAll("[id^=jdNote_]").forEach(function(ta) {\n' +
+  '    const id = ta.id.replace("jdNote_", "");\n' +
+  '    if (ta.value || ((document.getElementById("jdStat_" + id) || {}).value !== "PENDING_REVIEW")) {\n' +
+  '      saveSingleJdFeedback(id);\n' +
+  '    }\n' +
+  '  });\n' +
+  '  if (msg) msg.innerText = "✅ All Feedback Synced to Server (" + new Date().toLocaleTimeString() + ")";\n' +
+  '}\n' +
+  'function exportJdFeedbackPacket() {\n' +
+  '  let store = {};\n' +
+  '  try { store = JSON.parse(localStorage.getItem("JD_EXEC_REVIEW_LEDGER") || "{}"); } catch (_) {}\n' +
+  '  const blob = new Blob([JSON.stringify(store, null, 2)], { type: "application/json" });\n' +
+  '  const a = document.createElement("a");\n' +
+  '  a.href = URL.createObjectURL(blob);\n' +
+  '  a.download = "JD_EXECUTIVE_FEEDBACK_PACKET_" + new Date().toISOString().slice(0, 10) + ".json";\n' +
+  '  a.click();\n' +
+  '}\n' +
+  'function submitFloatingQuickFeedback() {\n' +
+  '  const inp = document.getElementById("jdQuickFbInput");\n' +
+  '  const msg = document.getElementById("jdQuickFbSavedMsg");\n' +
+  '  const secTitle = (document.getElementById("activeSectionTitle") || {}).innerText || "Current Section";\n' +
+  '  if (!inp || !inp.value.trim()) return;\n' +
+  '  const noteText = inp.value.trim();\n' +
+  '  fetch("/api/jd-feedback", {\n' +
+  '    method: "POST",\n' +
+  '    headers: { "Content-Type": "application/json" },\n' +
+  '    body: JSON.stringify({ itemId: secTitle, status: "NEEDS_TWEAK", note: noteText, callSid: "' + esc(record.callSid) + '" })\n' +
+  '  }).catch(function() {});\n' +
+  '  inp.value = "";\n' +
+  '  if (msg) { msg.style.display = "block"; setTimeout(function() { msg.style.display = "none"; }, 3500); }\n' +
+  '}\n' +

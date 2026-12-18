@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.1.0-ZZ25-SPLIT-PROOF-03",
+  "gitSha": "5150636aa613a5d54a56261e342ee67a19d281d8",
+  "capturedAtUtc": "2026-12-18T14:01:08.785Z",
+  "executedOnRevision": "projects/gravityclaw-hub-2026/locations/us-central1/services/angel-voice-server/revisions/angel-voice-server-00201-ghl",
+  "b_ii_sms_compliance": {
+    "quietHours2200Chicago": {
+      "statusCode": 200,
+      "body": {
+        "ok": true,
+        "serviceRevision": "angel-voice-server-00201-ghl",
+        "smsNowOverrideIgnoredInProd": true,
+        "gate": {
+          "allowed": false,
+          "reason": "QUIET_HOURS_BLOCK_OUTSIDE_0800_2000"
+        },
+        "sendRes": null
+      }
+    },
+    "stopOptOutRecipient": {
+      "statusCode": 200,
+      "body": {
+        "ok": true,
+        "serviceRevision": "angel-voice-server-00201-ghl",
+        "smsNowOverrideIgnoredInProd": true,
+        "gate": {
+          "allowed": false,
+          "reason": "SUPPRESSED_OPT_OUT_STOP_LEDGER"
+        },
+        "sendRes": null
+      }
+    },
+    "missingConsentRecipient": {
+      "statusCode": 200,
+      "body": {
+        "ok": true,
+        "serviceRevision": "angel-voice-server-00201-ghl",
+        "smsNowOverrideIgnoredInProd": true,
+        "gate": {
+          "allowed": false,
+          "reason": "SUPPRESSED_NO_AFFIRMATIVE_CONSENT"
+        },
+        "sendRes": null
+      }
+    }
+  }
+}

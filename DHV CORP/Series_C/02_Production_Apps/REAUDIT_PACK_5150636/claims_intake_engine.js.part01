@@ -1,0 +1,1500 @@
+
+/* ZZ25_CALLER_TZ_DATE_OF_LOSS */
+function zz25InferCallerTz(session, extraText) {
+  if (session && session.callerTimezone && String(session.callerTimezone).includes('/')) return String(session.callerTimezone).trim();
+  const loc = String(((session && session.fnolData && session.fnolData.locationOfLoss) || '') + ' ' + (extraText || ''));
+  if (/\bEl\s+Paso\b/i.test(loc)) return 'America/Denver';
+  if (/\b(Dallas|Fort\s+Worth|Arlington|Plano|Irving|Frisco|Austin|Houston|San\s+Antonio|Waco|Tyler|Lubbock|Amarillo|Texas|\bTX\b|Chicago|\bIL\b)\b/i.test(loc)) return 'America/Chicago';
+  const digits = String((session && session.fromNumber) || '').replace(/[^0-9]/g, '');
+  const npa = digits.length === 11 && digits.startsWith('1') ? digits.slice(1, 4) : (digits.length === 10 ? digits.slice(0, 3) : '');
+  if (['305','754','954','561','407','813','727','904','786','212','646','917','404','678','470','703','571','202','617','215','313','614','704'].includes(npa)) return 'America/New_York';
+  if (['915','303','720','602','480','623','505','801','385','208','406','307'].includes(npa)) return 'America/Denver';
+  if (['213','310','323','415','510','650','408','858','619','949','714','818','206','425','503','702'].includes(npa)) return 'America/Los_Angeles';
+  return 'America/Chicago';
+}
+function zz25LocalIsoDate(refInput, timeZone, dayOffset) {
+  const ref = refInput instanceof Date ? refInput : new Date(refInput || Date.now());
+  const fmt = new Intl.DateTimeFormat('en-CA', { timeZone: timeZone || 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' });
+  const parts = {};
+  for (const p of fmt.formatToParts(ref)) { if (p.type !== 'literal') parts[p.type] = p.value; }
+  const anchor = new Date(Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day) + Number(dayOffset || 0), 12, 0, 0));
+  return anchor.toISOString().slice(0, 10);
+}
+
+function __reqVoiceMod(rel) { try { return require(rel); } catch (e) { if (e && e.code === 'MODULE_NOT_FOUND' && rel.startsWith('./')) { return require('./angel-voice-server/' + rel.slice(2)); } throw e; } }
+
+const multiSlotPatchMiddleware = __reqVoiceMod('./multi_slot_patch_middleware');
+// Supported Multi-State Statutory Minimum Insurance Limits (Texas Primary per Law T1.25g; explicit fallback for unmapped states)
+const stateStatutoryLimits = {
+    TX: { biPerson: 30000, biAccident: 60000, pd: 25000, name: 'Texas 30/60/25', effectiveDate: '2011-01-01', source: 'Tex. Transp. Code §601.072' },
+    CA: { biPerson: 30000, biAccident: 60000, pd: 15000, name: 'California 30/60/15 (SB 1107)', effectiveDate: '2025-01-01', source: 'CA SB 1107 / Veh. Code §16056' },
+    FL: { biPerson: 0, biAccident: 0, pd: 10000, pip: 10000, name: 'Florida No-Fault PIP', effectiveDate: '2008-01-01', source: 'Fla. Stat. §627.736' },
+    NY: { biPerson: 25000, biAccident: 50000, pd: 10000, pip: 50000, name: 'New York 25/50/10', effectiveDate: '1996-01-01', source: 'NY VTL §311' },
+    IL: { biPerson: 25000, biAccident: 50000, pd: 20000, name: 'Illinois 25/50/20', effectiveDate: '2015-01-01', source: '625 ILCS 5/7-203' }
+};
+
+function getStatutoryLimits(stateCode) {
+    const code = String(stateCode || '').trim().toUpperCase();
+    if (stateStatutoryLimits[code]) {
+        return Object.assign({ supported: true, stateCode: code }, stateStatutoryLimits[code]);
+    }
+    return {
+        supported: false,
+        stateCode: code || 'UNKNOWN',
+        requiresLicensedAdjusterReview: true,
+        notice: 'State statutory limits not loaded; licensed adjuster review required (TX Ins. Code §4101 Preliminary Record).'
+    };
+}
+
+function sanitizeSlotValue(val) {
+    if (val === null || val === undefined) return '';
+    return String(val).replace(/<[^>]*>/g, '').replace(/[\r\n\t]+/g, ' ').trim();
+}
+
+function isEmploymentRequired(claimType, isThirdPartyInjuryClaiming) {
+    if (claimType === 'PI_LEGAL_INTAKE') return true;
+    return isThirdPartyInjuryClaiming === true; // FNOL: optional unless 3rd party asserts injury/lost wages
+}
+
+
+// SpeedAI & ACORD 2-Page Loss Data Field Mapping
+const acordSpeedAiExtendedFields = {
+    accidentFacts: ['date', 'time', 'location', 'weather', 'roadConditions', 'impactPoint', 'speed', 'directionOfTravel'],
+    liabilityIndicators: ['citationIssued', 'officerBadge', 'trafficSignalState', 'faultAdmissions', 'witnessDetails'],
+    erTreatmentStatus: ['emsTransport', 'treatmentTimeline', 'injuryCategories', 'ongoingCare'],
+    hospitalDetails: ['hospitalName', 'erDepartment', 'attendingPhysician', 'dischargeStatus'],
+    lostWages: ['employmentStatus', 'employerName', 'hourlyRate', 'missedWorkDays'],
+    coverageLimits: ['bodilyInjuryLimits', 'propertyDamageLimit', 'pipMedPayLimits', 'collisionDeductible']
+};
+
+
+// Optional Police Crash Report Automation Module (LexisNexis / TxDOT CRIS)
+const policeReportModuleConfig = {
+    enabled: process.env.POLICE_REPORT_AUTO_ENABLED === 'true',
+    provider: process.env.POLICE_REPORT_PROVIDER || 'lexisnexis', // 'lexisnexis' | 'txdot_cris' | 'carrier_webhook'
+    apiKey: process.env.POLICE_REPORT_API_KEY || '',
+    autoFetchOnFNOL: true
+};
+
+/**
+ * LLM-Driven Dynamic Extraction Engine for Auto Claims FNOL & Sales Demo
+ * ======================================================================
+ * Replaces rigid step-counters with dynamic state-slot entity extraction and context-aware follow-ups.
+ * Features dual-voice narration co-pilot support (Agent Angel + Executive Narrator).
+ *
+ * DEMO-DOD-03 (D4+D5, 2026-08-20): open-ended "tell me what happened" FIRST,
+ * loss-type detection from the caller's own narrative, and per-loss-type
+ * question flows (collision / hail / theft / flood / glass / vandalism / fire).
+ * DEMO-DOD-09 (2026-08-20): slot-TYPE validation before any best-effort fill
+ * (call CA7146d516: "Yes, please text me, the secure link…" landed in the
+ * policy-number slot and the closing summary recited it). The wrap-up summary
+ * re-validates every slot it recites and SKIPS + flags contaminated values.
+ */
+
+const secondListenerRagEngine = __reqVoiceMod('./second_listener_rag_engine');
+const postPickupComposer = __reqVoiceMod('./post_pickup_conversational_composer');
+
+function formatCarrierName(rawName) {
+  if (!rawName || typeof rawName !== 'string' || !rawName.trim()) return "";
+  let clean = rawName.trim();
+  clean = clean.replace(/\s+Insurance\s+Company$/i, '');
+  clean = clean.replace(/\s+Insurance$/i, '');
+  clean = clean.replace(/\s+Company$/i, '');
+  if (/^Agent\s+Angel/i.test(clean)) return "";
+  return `${clean} Insurance`;
+}
+
+// ─── ES-PARITY (DEMO-BOT-REWRITE-02, 2026-08-18): every user-facing literal lives
+// in ONE structure with its Spanish counterpart. Neutral Latin-American register,
+// formal "usted" (Groq openai/gpt-oss-120b bulk pass + register review).
+// Fail-loud: a missing key/language logs [L10N MISSING] and falls back to EN —
+// never a silent blank.
+const L10N = {
+  en: {
+    // D1 (DEMO-DOD-01): ≤12s before the caller can speak — concise one-line welcome,
+    // short disclosure, language selector, then open question. Never a wall of text.
+    welcome: `Agent Angel Auto Claims interactive demo.`,
+    disclosure: `Synthetic demo data pre-loaded.`,
+    selector: `For English, press one or say English.`,
+    greeting: `Hi{GREETING_NAME}, I'm AI Agent Angel{HEADER}, your 24/7 AI Claims Specialist. This call is recorded for quality, compliance, and instant First Notice of Loss documentation. I will capture your claim details end-to-end and generate your instant claim file. Before we begin, {PHONE_VALIDATION} with your <phoneme alphabet="ipa" ph="laɪv">live</phoneme> dashboard and photo upload link?`,
+    qNarrative: `Hi{GREETING_NAME}, I'm AI Agent Angel{HEADER}. Before we begin, {PHONE_VALIDATION} with your <phoneme alphabet="ipa" ph="laɪv">live</phoneme> dashboard and photo upload link?`,
+    qNarrativeAbridged: `Hi{GREETING_NAME}, I'm AI Agent Angel{HEADER}. I've preloaded a sample policy and vehicle for this demo while we capture your loss details and Accident Scene Diagram from your description. Tell me in your own words, what happened to your vehicle?`,
+    qNarrativeStoryOnly: `Thank you — I've just texted your <phoneme alphabet="ipa" ph="laɪv">live</phoneme> dashboard and photo upload link to your phone. Now tell me in your own words, starting about 10 seconds before the incident, what happened?`,
+    qNarrativeStoryOnlyNoSms: `Understood. Now tell me in your own words, starting about 10 seconds before the incident, what happened?`,
+    qNarrativeReopen: `Take your time — in a sentence or two, tell me what happened to your vehicle so I can ask the right questions.`,
+    ackStory: `Thank you for walking me through that, and take your time — I'm so sorry you had to deal with this.`,
+    ackSafe: `I'm so sorry you experienced that, but I'm relieved no one is injured. Take your time, I will help document what happened.`,
+    ackInjury: `I'm so sorry to hear that, and I hope you're okay. If anyone needs immediate medical attention, please dial 911 right away; I have flagged your preliminary report so a bodily injury adjuster can review your file promptly.`,
+    ackPhotos: `I've just texted your single upload and <phoneme alphabet="ipa" ph="laɪv">live</phoneme> dashboard link to your cell phone so you can open it and snap or attach a photo whenever you're ready.`,
+    ackPhotosNoSms: `I've noted photo evidence is available for your claim file.`,
+    ackName: `Thank you, {NAME}.`,
+    ackGot: `Thank you.`,
+    qName: `May I have your first and last name?`,
+    qLossType: `What type of loss or incident are you reporting today?`,
+    qLossClarify: `Could you describe the cause of damage to your vehicle?`,
+    qCompClarify: `For your comprehensive claim, what caused the damage to your vehicle — such as hail, flood water, a falling tree branch, windshield glass, an animal strike, vandalism, or theft?`,
+    qWhere: `To pinpoint the loss scene on the map and pull the official weather report, what was the street address, nearest intersection, or business location, and what is the city or zip code?`,
+    qWhereRoadside: `Where is the vehicle located right now?`,
+    qWhereClarifyCity: `To help our adjusters locate the exact scene on a map — what city and state did this happen in?`,
+    qWhereClarifyStreet: `What street or location did this happen on?`,
+    qPhotos: `I've sent the single link to your phone — would you like to take a moment right now to open it and snap a quick test photo of anything nearby, like your desk or coffee cup, to see our real-time EXIF forensic verification on your ACORD file?`,
+    qPhotosAskConsent: `Do you have photos of the damage or scene, and may I text the link to your cell phone right now so you can upload a photo or open your <phoneme alphabet="ipa" ph="laɪv">live</phoneme> dashboard?`,
+    qPhotosMechanical: `Do you have photos of the dashboard warning lights, mechanical breakdown, or tow invoice that you can upload with the link on your phone?`,
+    qPhotosFlood: `Do you have photos of the water level or flood scene that you can upload with the link on your phone?`,
+    reask: `Whenever you're ready,`,
+    lowConf: `Could you repeat that for me?`,
+    gentleSilenceNudge: `Take your time, I'm listening.`,
+    qPolicy: `What is your policy number, or can I look it up using your phone number or driver's license?`,
+    qLocation: `Could you describe where the incident took place?`,
+    qVehicle: `What is the year, make, and model of the vehicle on your policy?`,
+    qVehicleCollision: `What is the year, make, and model of the vehicle on your policy?`,
+    qVehicleHail: `Which vehicle on your policy was damaged — what is the year, make, and model?`,
+    qVehicleFlood: `What is the year, make, and model of your vehicle?`,
+    qVehicleFire: `What is the year, make, and model of your vehicle?`,
+    qVehicleTheft: `What is the year, make, and model of the stolen vehicle?`,
+    qVehicleGlass: `What is the year, make, and model of your vehicle?`,
+    qVehicleVandalism: `What is the year, make, and model of your vehicle?`,
+    qVehicleFallingObject: `What is the year, make, and model of your vehicle?`,
+    qVehicleTowing: `What is the year, make, and model of your vehicle?`,
+    qInjury: `Was anyone injured or requiring medical attention at the scene?`,
+    qPolice: `Were police called to the scene, or was a police report filed?`,
+    qPoliceDeptProbe: `No problem at all if you don't have the report number handy — do you know which city, town, or police department responded, or the officer's name?`,
+    qTimeOfLoss: `When did this happen — what was the date and approximate time of the loss?`,
+    qTimeOfLossMechanical: `Approximately what date and time did the breakdown occur?`,
+    qOtherParty: `Do you have the other driver's vehicle information or insurance details?`,
+    qVehicleLocation: `Where is the vehicle located right now?`,
+    qVehicleLocationDrivable: `Where is the vehicle located right now?`,
+    qVehicleLocationTowed: `Where was the vehicle towed, or what is the name of the tow company or shop?`,
+    qTowWhere: `Where was the vehicle towed, or which tow company moved it? If you have the tow invoice or the driver's business card, you can add a photo of it with the upload link.`,
+    qAnimalProbe: `Did your vehicle make direct contact with the animal, or did you swerve to avoid it?`,
+    qTreeProbe: `Did the tree or nearby property sustain damage?`,
+    qFolInvestigate: `What were the road and weather conditions like when the incident occurred?`,
+    qTrafficControls: `Were there any traffic lights, control signals, or stop signs at the scene?`,
+    qHailInvestigate: `Was the vehicle parked outside in the driveway or being driven when the hail storm hit?`,
+    qSummaryConfirm: `To make sure I have all the facts accurate for your adjuster: you are reporting an incident that occurred in {LOCATION} on {TIME}{POLICY_STATUS}. Your {VEHICLE} is currently {DRIVABILITY} at {VEHICLE_LOCATION}, {INJURY_STATUS}, and {POLICE_STATUS}. Did I capture all of those details accurately for your claim file?`,
+    qSummaryConfirmParked: `To make sure I have all the facts accurate for your adjuster: you are reporting an unoccupied parked vehicle loss in {LOCATION} on {TIME}{POLICY_STATUS}. Your {VEHICLE} is currently {DRIVABILITY} at {VEHICLE_LOCATION}. Because the vehicle was parked and unoccupied, injuries and police report are marked Not Applicable on your Claim Call Summary Report. Did I capture all of those details accurately for your claim file?`,
+    ackSummaryConfirm: `Thank you for confirming.`,
+    qFolWrap: `Are there any other details or relevant information that I need to pass to the adjuster?`,
+    qDirectValidateDriver: `To validate this claim under policy guidelines, who was driving the vehicle at the time of the incident?`,
+    qDirectValidateLocation: `To establish jurisdiction and policy coverage, please state the exact street address, cross street, or highway marker where the incident occurred.`,
+    qDirectValidateSpeed: `For the Facts of Loss audit, what was your approximate speed immediately before the impact?`,
+    qDirectValidateTowCustody: `To process towing reimbursement and repair shop transfer, what tow company moved the vehicle and where is it parked now?`,
+    qPhotoConfirmationRealtime: `I have just confirmed real-time receipt of your photo upload on our SIU gateway. The EXIF metadata, original device timestamp, and GPS coordinates have been attached to your claim record.`,
+    qAxiRateWalkthrough: `Our AxiRate audit engine has graded this call <phoneme alphabet="ipa" ph="laɪv">live</phoneme>: 100% plain language (zero insurance jargon), empathetic communication, validated driver identity as YES, confirmed drivability, and logged all tow custody details into your ACORD file summary.`,
+    ackRental: `I've noted your rental car request — your adjuster will confirm rental coverage and get that set up for you.`,
+    ackDetail: `Noted — {V}.`,
+    qMore: `Is there any additional information or detail you'd like to add to your claim file?`,
+    qLtCollision: `Was another vehicle involved in the collision?`,
+    qLtHail: `Understood, hail damage. How severe is the denting across the vehicle — is it just a few dings on isolated panels like the tailgate or hood, or is there heavy denting all over the car?`,
+    qLtTheft: `Has the vehicle been recovered, or is it still missing?`,
+    qLtFlood: `Was your vehicle parked, or were you driving when you encountered the water?`,
+    qFloodParkedOrRunning: `Was your vehicle parked, or were you driving when you encountered the water?`,
+    qFloodWaterLevel: `How high did the water rise on your vehicle?`,
+    qFloodWaterType: `Was the flood water fresh water from rain or runoff, or salt water?`,
+    qImpactPoint: `Picture your car as a clock with the front at 12 o'clock — where was the point of impact?`,
+    qOtherPlate: `Did you get the other vehicle's license plate number?`,
+    qDrivabilityLeaks: `Is the vehicle still drivable?`,
+    qCarcassHazard: `For everyone's safety, please don't try to move it yourself — is the roadway clear, or has the hazard been reported to local police?`,
+    qHailParked: `Was the vehicle parked outside, or were you driving when the hail hit?`,
+    qHailSeverity: `How severe is the hail damage — a few isolated dings, or heavy dents across the hood, roof, and panels?`,
+    qEngineRestart: `After the water went down, did you or anyone else try to start the engine?`,
+    qPersonalProperty: `Personal belongings are usually covered by a homeowners or renters policy rather than auto — were any personal belongings taken from inside the car, like a bag or electronics?`,
+    qTheftLastSeen: `When and where did you last see the vehicle?`,
+    qKeyCustody: `Do you have all sets of keys to the vehicle in your possession right now?`,
+    qKeyAccess: `Does anyone else have access to the keys, like a family member, roommate, valet, or mechanic?`,
+    qTheftPolice: `Have you reported the vehicle stolen to the police?`,
+    qVandalParked: `Where was the vehicle parked when this happened — at home, at work, on the street, or in a public lot?`,
+    qSuspects: `Have you had any recent disputes or encounters with anyone, or is there anyone you think may be involved?`,
+    qFireDept: `Did the fire department respond to the scene?`,
+    qFireDrivingParked: `Was the vehicle parked and unattended, or were you driving when the fire started?`,
+    qRecoveryStatus: `Has the vehicle been recovered?`,
+    qTreeOwner: `Did the tree or limb come from private property, like a neighbor's yard, or city property?`,
+    qCameras: `Are there any security cameras nearby — a parking garage, business, or doorbell camera — that may have recorded it?`,
+    qLtGlass: `Which glass or window was damaged, and is the crack longer than a dollar bill so we know whether a crack repair is possible?`,
+    qLtVandalism: `What damage did the vandalism cause to the vehicle?`,
+    qLtFire: `Where did the fire start — in the engine bay, the dashboard, or the cabin?`,
+    qLtFallingObject: `What fell onto the vehicle, and where did it hit?`,
+    qLtTowingRoadside: `What caused the vehicle to need assistance?`,
+    qMechanicalProbe: `Can you describe what happened when the vehicle stopped operating?`,
+    // Claimant Collision Flow Prompts (Empathetic + natural phrasing)
+    ackClaimant: `I'm so sorry to hear that, and I hope you're okay. I understand you were hit by one of our insured policyholders. I'll get your claim report started right away so we can take care of this for you.`,
+    qClaimantInjuryDrivability: `Is your vehicle currently drivable, or was it towed from the scene?`,
+    qStartOverClarify: `No problem at all — would you like to start over from the very beginning, or just correct the last part about what happened?`,
+    qClaimantContact: `May I have your first and last name?`,
+    qInsuredInfo: `Do you have the name of our insured driver, their policy number, or their vehicle license plate?`,
+    // Localized loss-type labels (used in the summary and lossTypeText).
+    ltCollision: `collision`,
+    ltComprehensive: `comprehensive`,
+    ltHail: `hail`,
+    ltTheft: `theft`,
+    ltFlood: `flood`,
+    ltGlass: `glass damage`,
+    ltVandalism: `vandalism`,
+    ltFire: `fire`,
+    ltFallingObject: `falling object / tree damage`,
+    ltTowingRoadside: `towing and mechanical breakdown`,
+    closing: `Your preliminary First Notice of Loss for {SUMMARY} has been recorded under Claim Reference {REF} for review by a licensed claims adjuster. Please note this intake captures reported facts as a preliminary record and does not determine liability or coverage.`,
+    closingDemo: `Your preliminary First Notice of Loss for {SUMMARY} has been recorded under Claim Reference {REF}. Please note this intake captures reported facts for carrier review and does not determine liability or coverage. Transferring you back to our demo host, Matthew.`,
+    sumLossType: `a {V} claim`,
+    sumPolicy: `policy {V}`,
+    sumLocation: `location at {V}`,
+    sumVehicle: `vehicle {V}`,
+    sumPolice: `police report {V}`,
+    sumAll: `all reported loss details`,
+    sumFlagged: `Some details could not be verified and will be confirmed by your adjuster.`,
+    closePhotos: `I'm also texting you a link right now to send in photos of the damage — you can upload them any time.`,
+    closeDashboard: `We're also texting you a private link to review this exact call on your <phoneme alphabet="ipa" ph="laɪv">live</phoneme> dashboard — including the full claim record, exact transcript, and 108-point AxiRate audit report.`,
+    wrap: `Demo Host Matthew here! Your Claim Call Summary Report, Interactive Scene Map, and 108-point AxiRate Audit are now <phoneme alphabet="ipa" ph="laɪv">live</phoneme> on your link, alongside sample audited calls from other loss types. Remember, Angel can complete any portion of the <sub alias="First Notice of Loss">FNOL</sub> your carrier prefers and then execute a warm transfer to an associate to confirm the pre-populated data and issue the claim number — or overnight, hold the caller's place for first-in-line processing tomorrow morning. And beyond taking <sub alias="First Notice of Loss">FNOL</sub> calls, Angel also audits 100 percent of your existing human employees' calls across 108 customizable factors. As an estimate, what percentage of your <sub alias="First Notice of Loss">FNOL</sub> or Express Claim calls are currently audited?`,
+    smsPivotOffer: `I seem to be having trouble hearing that clearly over the line. No problem — I'm texting a secure link to your mobile phone right now so you can complete your report online, type details on screen, or upload photos directly. If it's easier, you can also continue in our webchat at ai agent angel dot com.`,
+    smsRequestedPivot: `I am texting a secure link to your mobile phone right now. You can tap the link to complete your claim, type details on screen, and upload photos or police reports.`,
+    humanRepPersuasion: `Of course — I am flagging your claim for immediate human adjuster escalation right now. While I connect your file to our live claims team, would you like me to note your callback details or continue capturing the preliminary facts so your adjuster has them on screen?`,
+    humanRepTransfer: `Of course — I am escalating your call to a human claims representative right now. If you are testing our interactive enterprise demonstration, I can also answer deployment questions or complete your preliminary First Notice of Loss file. How would you like to proceed?`,
+    humanRepNoQueue: `Of course — I am escalating your request to our human claims team right now and logging a priority callback. If you'd like, I can also capture any remaining preliminary facts so your adjuster has them ready.`
+  },
+  es: {
+    welcome: `Demostración de reclamos de autos Agent Angel.`,
+    disclosure: `Datos sintéticos de muestra precargados.`,
+    selector: `Para español, oprima dos o diga español.`,
+    greeting: `Hola{GREETING_NAME}, soy AI Agent Angel{HEADER}, su Especialista en Reclamos con IA disponible 24/7. Esta llamada se graba por calidad, cumplimiento y documentación instantánea del Primer Aviso de Pérdida. Recopilaré los detalles de su reclamo de principio a fin y generaré su archivo de reclamo al instante. Antes de comenzar, {PHONE_VALIDATION} con el enlace a su panel en vivo y carga de fotos?`,
+    qNarrative: `Hola{GREETING_NAME}, soy AI Agent Angel{HEADER}. Antes de comenzar, {PHONE_VALIDATION} con el enlace a su panel en vivo y carga de fotos?`,
+    qNarrativeAbridged: `Hola{GREETING_NAME}, soy AI Agent Angel{HEADER}. Tengo los datos de su póliza precargados para que esta demostración sea rápida. Cuénteme con sus propias palabras, ¿qué le ocurrió a su vehículo?`,
+    qNarrativeStoryOnly: `Gracias — le acabo de enviar el enlace a su panel en vivo y carga de fotos a su teléfono. Ahora cuénteme con sus propias palabras, ¿qué ocurrió o qué tipo de siniestro desea reportar hoy?`,
+    qNarrativeStoryOnlyNoSms: `Entendido. Ahora cuénteme con sus propias palabras, ¿qué ocurrió o qué tipo de siniestro desea reportar hoy?`,
+    qNarrativeReopen: `Tómese su tiempo — en una o dos frases, cuénteme qué le ocurrió a su vehículo para hacerle las preguntas adecuadas.`,
+    ackStory: `Gracias por contarme lo ocurrido, tómese su tiempo — lamento mucho que haya pasado por esto.`,
+    ackSafe: `Lamento mucho lo ocurrido, pero me da alivio saber que no hay lesionados y que todos están bien. Tómese su tiempo, le ayudaré a documentar lo sucedido.`,
+    ackInjury: `Lamento mucho escuchar eso, y espero que se encuentre bien. Si alguien requiere atención médica de emergencia, por favor llame al 911 de inmediato; he marcado su reporte preliminar para revisión prioritaria del ajustador.`,
+    ackPhotos: `He registrado que hay evidencia fotográfica disponible y le estoy enviando el enlace de carga de fotos y su panel en vivo a su celular en este momento.`,
+    ackPhotosNoSms: `He registrado que hay evidencia fotográfica disponible para su expediente.`,
+    ackName: `Gracias, {NAME}.`,
+    ackGot: `Gracias.`,
+    qName: `¿Me puede dar su nombre y apellido?`,
+    qLossType: `¿Qué tipo de siniestro o incidente desea reportar hoy?`,
+    qLossClarify: `¿Podría describirme la causa de los daños en su vehículo?`,
+    qCompClarify: `Para su reclamo de cobertura amplia, ¿qué causó los daños a su vehículo — como granizo, inundación, la caída de una rama, rotura de parabrisas, impacto con un animal, vandalismo o robo?`,
+    qWhere: `Para ubicar el lugar exacto en el mapa y consultar el reporte oficial del clima, ¿cuál fue la dirección exacta, la intersección más cercana o la ubicación del negocio, y cuál es la ciudad o código postal?`,
+    qWhereRoadside: `¿Dónde se encuentra el vehículo en este momento?`,
+    qWhereClarifyCity: `Para ayudar a nuestros ajustadores a ubicar el lugar exacto en el mapa, ¿en qué ciudad y estado ocurrió esto?`,
+    qWhereClarifyStreet: `¿En qué calle, cruce o ubicación ocurrió el incidente?`,
+    qPhotos: `¿Tiene fotos de los daños o del lugar que pueda subir usando el enlace en su teléfono? Para esta demostración, puede elegir cualquier foto de su teléfono o tomar una foto rápida de lo que tenga alrededor — como su escritorio o taza de café.`,
+    qPhotosAskConsent: `¿Tiene fotos de los daños o del lugar, y me da permiso de enviarle el enlace a su celular ahora mismo para subir una foto o abrir su panel en vivo?`,
+    qPhotosMechanical: `¿Tiene fotos de las luces de advertencia, falla mecánica o factura de grúa que pueda subir con el enlace en su teléfono?`,
+    qPhotosFlood: `¿Tiene fotos del nivel de agua o de la inundación que pueda subir con el enlace en su teléfono?`,
+    reask: `Cuando guste,`,
+    lowConf: `¿Podría repetirlo, por favor?`,
+    gentleSilenceNudge: `Tómese su tiempo, le escucho.`,
+    qPolicy: `¿Cuál es su número de póliza, o debo buscarlo usando su número de teléfono móvil?`,
+    qLocation: `¿Podría describir dónde tuvo lugar el incidente?`,
+    qVehicle: `¿Cuál es el año, marca y modelo del vehículo en su póliza?`,
+    qVehicleCollision: `¿Cuál es el año, marca y modelo de su vehículo?`,
+    qVehicleHail: `¿Qué vehículo en su póliza sufrió daños — cuál es el año, marca y modelo?`,
+    qVehicleFlood: `¿Cuál es el año, marca y modelo de su vehículo?`,
+    qVehicleFire: `¿Cuál es el año, marca y modelo de su vehículo?`,
+    qVehicleTheft: `¿Cuál es el año, marca y modelo del vehículo robado?`,
+    qVehicleGlass: `¿Cuál es el año, marca y modelo de su vehículo?`,
+    qVehicleVandalism: `¿Cuál es el año, marca y modelo de su vehículo?`,
+    qVehicleFallingObject: `¿Cuál es el año, marca y modelo de su vehículo?`,
+    qVehicleTowing: `¿Cuál es el año, marca y modelo de su vehículo?`,
+    qInjury: `¿Alguien resultó herido o requirió atención médica en el lugar?`,
+    qPolice: `¿Se llamó a la policía al lugar o se levantó un reporte policial?`,
+    qPoliceDeptProbe: `No hay problema si no tiene el número de reporte a la mano — ¿sabe qué ciudad, pueblo o departamento de policía acudió, o el nombre del oficial?`,
+    qTimeOfLoss: `¿Cuándo ocurrió esto — cuál fue la fecha y la hora aproximada del siniestro?`,
+    qTimeOfLossMechanical: `¿En qué fecha y hora aproximada ocurrió la avería o falla mecánica?`,
+    qOtherParty: `¿Tiene los datos del vehículo o del seguro del otro conductor?`,
+    qVehicleLocation: `¿Dónde se encuentra el vehículo en este momento?`,
+    qVehicleLocationDrivable: `¿Dónde se encuentra el vehículo en este momento?`,
+    qVehicleLocationTowed: `¿A dónde fue remolcado el vehículo o cuál es el nombre de la compañía de grúas?`,
+    qTowWhere: `¿A dónde fue remolcado el vehículo o qué compañía de grúas lo trasladó? Si tiene la factura del remolque, puede agregar una foto con el enlace de carga.`,
+    qAnimalProbe: `¿Su vehículo tuvo contacto directo con el animal, o se desvió para esquivarlo?`,
+    qTreeProbe: `¿El árbol o la propiedad cercana sufrieron daños visibles?`,
+    qFolInvestigate: `¿Cómo estaban las condiciones del camino y del clima cuando ocurrió el incidente?`,
+    qTrafficControls: `¿Había semáforos, luces de control o señales de alto en el lugar del incidente?`,
+    qHailInvestigate: `¿El vehículo estaba estacionado afuera en la entrada o se estaba conduciendo cuando cayó la granizada?`,
+    qSummaryConfirm: `Para asegurarme de tener todos los detalles correctos para su ajustador: está reportando un incidente ocurrido en {LOCATION} el {TIME}{POLICY_STATUS}. Su {VEHICLE} actualmente se encuentra {DRIVABILITY} en {VEHICLE_LOCATION}, {INJURY_STATUS}, y {POLICE_STATUS}. ¿Capturé todos los detalles correctamente para su archivo de reclamo?`,
+    qSummaryConfirmParked: `Para asegurarme de tener todos los detalles correctos para su ajustador: está reportando una pérdida con vehículo estacionado y desocupado en {LOCATION} el {TIME}{POLICY_STATUS}. Su {VEHICLE} actualmente se encuentra {DRIVABILITY} en {VEHICLE_LOCATION}. Como el vehículo estaba estacionado y sin ocupantes, lesiones y reporte policial quedan marcados como No Aplica en su Informe de Resumen. ¿Capturé todos los detalles correctamente para su archivo de reclamo?`,
+    ackSummaryConfirm: `Gracias por confirmar los detalles.`,
+    qFolWrap: `¿Hay algún otro detalle o información relevante que deba transmitir al ajustador?`,
+    qDirectValidateDriver: `Para validar este reclamo según las pautas de la póliza, ¿quién conducía el vehículo en el momento del incidente?`,
+    qDirectValidateLocation: `Para establecer la jurisdicción y la cobertura de la póliza, indique la dirección exacta, el cruce de calles o el marcador de carretera donde ocurrió el incidente.`,
+    qDirectValidateSpeed: `Para la auditoría de los hechos de la pérdida, ¿cuál era su velocidad aproximada inmediatamente antes del impacto?`,
+    qDirectValidateTowCustody: `Para procesar el reembolso del remolque y la transferencia al taller, ¿qué compañía de remolque movió el vehículo y dónde está estacionado ahora?`,
+    qPhotoConfirmationRealtime: `Acabo de confirmar la recepción en tiempo real de su carga de fotos en nuestra plataforma SIU. Los metadatos EXIF, la marca de tiempo original del dispositivo y las coordenadas GPS se han adjuntado a su registro de reclamo.`,
+    qAxiRateWalkthrough: `Nuestro motor de auditoría AxiRate ha calificado esta llamada en vivo: 100% lenguaje claro (cero jerga de seguros), comunicación empática, identidad del conductor validada como SÍ, maniobrabilidad confirmada y todos los detalles de custodia del remolque registrados en el resumen del archivo ACORD.`,
+    ackRental: `He anotado tu solicitud de coche de alquiler — tu ajustador confirmará la cobertura del alquiler y lo gestionará para ti.`,
+    ackDetail: `Registrado — {V}.`,
+    qMore: `¿Hay alguna información adicional o detalle que desee agregar a su archivo de reclamo?`,
+    qLtCollision: `¿Estuvo involucrado otro vehículo en la colisión?`,
+    qLtHail: `Entendido, daño por granizo. ¿Qué tan severas son las abolladuras en el vehículo — son solo unos golpes en paneles aislados como la cajuela o el capó, o hay abolladuras severas en todo el auto?`,
+    qLtTheft: `¿El vehículo ha sido recuperado, o sigue desaparecido?`,
+    qLtFlood: `¿Estaba su vehículo estacionado, o iba conduciendo cuando encontró el agua?`,
+    qFloodParkedOrRunning: `¿Estaba su vehículo estacionado, o iba conduciendo cuando encontró el agua?`,
+    qFloodWaterLevel: `¿Hasta qué nivel del vehículo llegó el agua?`,
+    qFloodWaterType: `¿El agua era dulce de lluvia o escorrentía, o agua salada?`,
+    qImpactPoint: `Imagine su carro como un reloj con el frente a las 12 — ¿cuál fue el punto de impacto?`,
+    qOtherPlate: `¿Consiguió el número de placa del otro vehículo?`,
+    qDrivabilityLeaks: `¿El vehículo se puede manejar todavía?`,
+    qCarcassHazard: `Por su seguridad, no intente moverlo usted — ¿la vía está despejada o ya se reportó el peligro a la policía local?`,
+    qHailParked: `¿El vehículo estaba estacionado afuera, o iba manejando cuando cayó el granizo?`,
+    qHailSeverity: `¿Qué tan graves son las abolladuras por el granizo — unas cuantas aisladas, o daño fuerte en el cofre, el techo y los paneles?`,
+    qEngineRestart: `Después de que bajó el agua, ¿usted u otra persona trató de encender el motor?`,
+    qPersonalProperty: `Las pertenencias personales normalmente las cubre un seguro de casa o de inquilino, no el de auto — ¿se llevaron pertenencias personales de adentro del carro, como una mochila o aparatos electrónicos?`,
+    qTheftLastSeen: `¿Cuándo y dónde vio el vehículo por última vez?`,
+    qKeyCustody: `¿Tiene en su poder todos los juegos de llaves del vehículo en este momento?`,
+    qKeyAccess: `¿Alguien más tiene acceso a las llaves, como un familiar, un compañero de casa, un valet o un mecánico?`,
+    qTheftPolice: `¿Ya reportó el robo del vehículo a la policía?`,
+    qVandalParked: `¿Dónde estaba estacionado el vehículo cuando pasó — en su casa, en el trabajo, en la calle o en un estacionamiento público?`,
+    qSuspects: `¿Ha tenido algún conflicto reciente con alguien, o sospecha de alguien que pueda estar involucrado?`,
+    qFireDept: `¿Acudieron los bomberos al lugar?`,
+    qFireDrivingParked: `¿El vehículo estaba estacionado y sin nadie, o usted iba manejando cuando comenzó el fuego?`,
+    qRecoveryStatus: `¿Ya recuperaron el vehículo?`,
+    qTreeOwner: `¿El árbol o la rama venía de propiedad privada, como el patio de un vecino, o de propiedad de la ciudad?`,
+    qCameras: `¿Hay cámaras de vigilancia cerca — un estacionamiento, un negocio o un timbre con cámara — que pudieran haberlo grabado?`,
+    qLtGlass: `¿Qué cristal o ventana resultó dañado, y la grieta es más larga que un billete de un dólar para saber si es posible repararla?`,
+    qLtVandalism: `¿Qué daños causó el vandalismo al vehículo?`,
+    qLtFire: `¿Dónde inició el fuego — en el motor, el tablero o la cabina?`,
+    qLtFallingObject: `¿Qué cayó sobre el vehículo y en qué parte impactó?`,
+    qLtTowingRoadside: `¿Cuál fue el motivo por el que el vehículo necesitó asistencia?`,
+    qMechanicalProbe: `¿Podría describirme qué ocurrió cuando el vehículo dejó de funcionar?`,
+    ackClaimant: `Lamento mucho escuchar eso y espero que se encuentre bien. Entiendo que fue impactado por uno de nuestros asegurados. Comenzaré su reporte de reclamo de inmediato para atender su caso.`,
+    qClaimantInjuryDrivability: `¿Su vehículo se puede manejar actualmente o fue remolcado del lugar?`,
+    qStartOverClarify: `Sin problema — ¿le gustaría comenzar desde el principio o solo corregir la última parte sobre lo que sucedió?`,
+    qClaimantContact: `¿Me puede dar su nombre y apellido?`,
+    qInsuredInfo: `¿Tiene el nombre de nuestro conductor asegurado, su número de póliza o la placa de su vehículo?`,
+    ltCollision: `colisión`,
+    ltComprehensive: `cobertura amplia`,
+    ltHail: `granizo`,
+    ltTheft: `robo`,
+    ltFlood: `inundación`,
+    ltGlass: `daños en los cristales`,
+    ltVandalism: `vandalismo`,
+    ltFire: `incendio`,
+    ltFallingObject: `objeto caído / daño por árbol`,
+    ltTowingRoadside: `remolque y falla mecánica`,
+    closing: `Su reporte preliminar de siniestro para {SUMMARY} ha sido registrado bajo la referencia {REF} para revisión de un ajustador licenciado. Tenga en cuenta que esta recepción registra los hechos reportados como expediente preliminar y no determina responsabilidad ni cobertura.`,
+    closingDemo: `Su reporte preliminar de siniestro para {SUMMARY} ha sido registrado bajo la referencia {REF}. Tenga en cuenta que esta recepción registra los hechos reportados para revisión de la aseguradora y no determina responsabilidad ni cobertura. Le comunico nuevamente con nuestro presentador de demostración, Matthew.`,
+    smsPivotOffer: `Parece que tengo dificultades para escucharle claramente por la línea. No hay problema — le estoy enviando un enlace seguro por mensaje de texto a su teléfono móvil para que pueda completar su reporte en línea o subir fotos directamente. Si te resulta más fácil, también puedes continuar en nuestro chat web en ai agent angel punto com.`,
+    smsRequestedPivot: `¡Entendido! Le estoy enviando un enlace seguro por mensaje de texto a su teléfono móvil en este momento. Puede presionar el enlace para completar su reclamo y subir fotos o el reporte policial.`,
+    humanRepPersuasion: `Por supuesto — estoy marcando su reclamo para escalamiento inmediato con un ajustador humano ahora mismo. Mientras conecto su expediente con nuestro equipo en vivo, ¿desea que tome los datos preliminares para que el ajustador los tenga en pantalla?`,
+    humanRepTransfer: `Por supuesto — estoy escalando su llamada con un representante humano de reclamos ahora mismo. Si está probando nuestra demostración empresarial, también puedo responder preguntas o registrar su reporte preliminar. ¿Cómo prefiere continuar?`,
+    humanRepNoQueue: `Por supuesto — estoy escalando su solicitud a nuestro equipo humano de reclamos ahora mismo para contacto prioritario.`,
+    sumLossType: `un reclamo de {V}`,
+    sumPolicy: `póliza {V}`,
+    sumLocation: `ubicación en {V}`,
+    sumVehicle: `vehículo {V}`,
+    sumPolice: `reporte policial {V}`,
+    sumAll: `todos los detalles de la pérdida reportados`,
+    sumFlagged: `Algunos detalles no pudieron verificarse y serán confirmados por su ajustador.`,
+    closePhotos: `También le estoy enviando ahora mismo un enlace para mandar fotos de los daños — puede subirlas en cualquier momento.`,
+    closeDashboard: `También le estamos enviando un enlace privado a su teléfono para revisar esta llamada en vivo en su panel — incluyendo el registro del reclamo, la transcripción completa y su auditoría de cumplimiento AxiRate de 108 puntos.`,
+    wrap: `¡Aquí Matthew, su presentador de demostración! Su Informe de Resumen de Llamada, Mapa Interactivo del Lugar y auditoría AxiRate de 108 factores ya están en vivo en su enlace, junto con llamadas auditadas de ejemplo de otros tipos de pérdidas. Recuerde que Angel puede completar cualquier parte del Primer Aviso de Pérdida que su aseguradora prefiera y realizar una transferencia cálida a un asociado para confirmar los datos y entregar el número de reclamo — o durante la noche, reservar su lugar para procesamiento prioritario a primera hora de la mañana. Además, Angel evalúa el 100 por ciento de las llamadas de sus empleados actuales en base a 108 factores personalizables. Como estimación, ¿qué porcentaje de sus llamadas de Primer Aviso de Pérdida o Reclamos Exprés se auditan actualmente?`
+  }
+};
+
+function getSpacedLast4(fromNumber) {
+  if (!fromNumber) return '';
+  const digits = String(fromNumber).replace(/\D/g, '');
+  if (digits.length < 4) return '';
+  return digits.slice(-4).split('').join(' ');
+}
+
+function getPhoneVars(fromNumber, lang = 'en') {
+  const spaced = getSpacedLast4(fromNumber);
+  if (spaced) {
+    return {
+      PHONE_VALIDATION: lang === 'es'
+        ? `¿está bien enviarle un mensaje de texto a este número que termina en ${spaced}`
+        : `is it okay to text you back on this number ending in ${spaced}`,
+      LAST4: spaced
+    };
+  }
+  return {
+    PHONE_VALIDATION: lang === 'es'
+      ? `¿tengo su permiso para enviarle un mensaje de texto a este número`
+      : `do I have permission to text you back at this number`,
+    LAST4: ''
+  };
+}
+
+function t(lang, key, vars) {
+  const table = L10N[lang] || null;
+  let s = table && table[key];
+  if (!s) {
+    console.error('[L10N MISSING]', lang, key); // fail loud, never a silent blank
+    s = (L10N.en[key] || '');
+  }
+  const mergedVars = Object.assign({
+    GREETING_NAME: '',
+    PHONE_VALIDATION: lang === 'es' ? '¿tengo su permiso para enviarle un mensaje de texto a este número' : 'do I have permission to text you back at this number',
+    LAST4: ''
+  }, vars);
+  for (const k of Object.keys(mergedVars)) s = s.split('{' + k + '}').join(mergedVars[k]);
+  s = s.replace(/\{[A-Z0-9_]+\}/g, '').replace(/\s{2,}/g, ' ').trim();
+  return s;
+}
+
+/**
+ * Context-adapted conversational pre-event prompt for Angel & Matt when chatting with a PC.
+ * Adapts to what the PC already disclosed (e.g., tree/fixed object vs. animal/deer vs. vehicle
+ * collision vs. weather/stationary) and rotates natural spoken phrasing — never repeating one
+ * verbatim quote and never asking "...or hit by an animal" after the caller stated hitting a tree.
+ */
+function buildConversationalPreEventPrompt(session = {}, lang = 'en', opts = {}) {
+  const ctxText = [
+    session.stagedCallerContext || '',
+    session.hostRole || '',
+    (session.fnolData && session.fnolData.lossDescription) || '',
+    session.transcript || ''
+  ].join(' ');
+  const seedStr = String(session.callSid || session.sessionId || ctxText.length || '0');
+  let seed = 0;
+  for (let i = 0; i < seedStr.length; i++) seed = (seed * 31 + seedStr.charCodeAt(i)) >>> 0;
+  const pick = (arr) => arr[(seed + (session.turnCount || 0)) % arr.length];
+
+  const hasTreeOrFixed = /\b(tree|oak|pine|branch|limb|pole|telephone pole|utility pole|light pole|guardrail|fence|wall|curb|ditch|mailbox|post|boulder|[áa]rbol|poste|barda|muro|cerca)\b/i.test(ctxText);
+  const treeNounMatch = ctxText.match(/\b(tree|pole|guardrail|fence|wall|curb|ditch|mailbox|[áa]rbol|poste|muro)\b/i);
+  const fixedNounEn = treeNounMatch ? treeNounMatch[1].toLowerCase() : 'object';
+
+  const hasAnimal = !hasTreeOrFixed && /\b(deer|animal|dog|hog|boar|coyote|cow|cattle|elk|moose|wildlife|venado|animal|perro|vaca)\b/i.test(ctxText);
+  const animalNounMatch = ctxText.match(/\b(deer|dog|hog|coyote|cow|elk|moose|venado|perro)\b/i);
+  const animalNounEn = animalNounMatch ? animalNounMatch[1].toLowerCase() : 'animal';
+
+  const hasOtherVehicle = !hasTreeOrFixed && !hasAnimal && /\b(rear[- ]?end\w*|another car|other car|other driver|other vehicle|truck hit|car hit|t[- ]?boned|sideswiped|backed into|pulled out|red light|stop sign|intersection|otro carro|otro auto|otro conductor|chocaron por atr[áa]s|sem[áa]foro)\b/i.test(ctxText);
+  const isWeatherOrStationary = !hasTreeOrFixed && !hasAnimal && !hasOtherVehicle && (
+    ['hail', 'flood', 'theft', 'vandalism', 'glass', 'fire', 'towing_roadside'].includes(session.lossType) ||
+    /\b(hail|hailstorm|flood\w*|parked|stolen|theft|vandal\w*|windshield|granizo|inundaci[óo]n|robado|estacionado)\b/i.test(ctxText)
+  );
+
+  let coreAsk;
+  if (lang === 'es') {
+    if (hasTreeOrFixed) {
+      coreAsk = pick([
+        `Cuénteme con sus propias palabras qué recuerda empezando unos 10 segundos justo antes del impacto contra ese objeto o árbol.`,
+        `Platíqueme paso a paso lo que ocurrió, comenzando aproximadamente 10 segundos —o lo que recuerde— antes de chocar contra el árbol.`,
+        `Con calma y en sus propias palabras, ¿qué pasó en los 10 segundos previos al impacto?`
+      ]);
+    } else if (hasAnimal) {
+      coreAsk = pick([
+        `Cuénteme con sus propias palabras qué recuerda empezando unos 10 segundos antes de ver o impactar al animal.`,
+        `Platíqueme qué ocurrió, comenzando unos 10 segundos —o lo que recuerde— justo antes del encuentro con el animal en el camino.`
+      ]);
+    } else if (hasOtherVehicle) {
+      coreAsk = pick([
+        `Cuénteme con sus propias palabras qué recuerda empezando unos 10 segundos justo antes de que ocurriera el choque.`,
+        `Platíqueme cómo sucedió todo, comenzando aproximadamente 10 segundos —o lo que alcance a recordar— antes del impacto.`
+      ]);
+    } else if (isWeatherOrStationary) {
+      coreAsk = pick([
+        `Cuénteme con sus propias palabras qué ocurrió y cómo notó los daños en su vehículo.`,
+        `Platíqueme con calma qué le pasó a su vehículo para hacerle solo las preguntas que aplican a su caso.`
+      ]);
+    } else {
+      coreAsk = pick([
+        `Ahora cuénteme con sus propias palabras qué pasó, empezando unos 10 segundos —o lo que recuerde— justo antes de que ocurriera el incidente.`,
+        `Platíqueme con naturalidad qué le ocurrió a su vehículo, comenzando unos 10 segundos antes del suceso si estaba manejando.`
+      ]);
+    }
+  } else {
+    if (hasTreeOrFixed) {
+      coreAsk = pick([
+        `Walk me through what happened in your own words, starting about 10 seconds—or what you can remember—right before hitting the ${fixedNounEn}.`,
+        `Tell me in your own words what you remember leading up to it, starting roughly 10 seconds right before the impact with the ${fixedNounEn}.`,
+        `Take your time and walk me through those 10 seconds—or whatever you remember—leading right up to hitting the ${fixedNounEn}.`
+      ]);
+    } else if (hasAnimal) {
+      coreAsk = pick([
+        `Walk me through what happened in your own words, starting about 10 seconds—or what you can remember—right before the impact with the ${animalNounEn}.`,
+        `Tell me in your own words what you remember starting roughly 10 seconds right before you saw or hit the ${animalNounEn}.`
+      ]);
+    } else if (hasOtherVehicle) {
+      coreAsk = pick([
+        `Walk me through what happened in your own words, starting about 10 seconds—or what you can remember—right before the collision.`,
+        `Tell me in your own words what you remember starting roughly 10 seconds leading right up to the impact.`
+      ]);
+    } else if (isWeatherOrStationary) {
+      coreAsk = pick([
+        `Tell me in your own words what happened and what you noticed first with your vehicle.`,
+        `Walk me through what happened to your vehicle in your own words so I only ask the questions that fit.`
+      ]);
+    } else {
+      coreAsk = pick([
+        `Now walk me through what happened in your own words, starting about 10 seconds—or what you can remember—right before it happened.`,
+        `Now tell me in your own words, starting about 10 seconds—or what you remember—right before the incident, what happened?`,
+        `Take your time and walk me through what happened in your own words, starting roughly 10 seconds before the incident if you were on the road.`
+      ]);
+    }
+  }
+
+  if (opts.abridgedIntro) {
+    const gName = opts.greetingName || '';
+    const gHead = opts.greetingHeader || '';
+    if (lang === 'es') {
+      return `Hola${gName}, soy AI Agent Angel${gHead}. Tengo los datos de muestra precargados para que esta demostración sea ágil. ${coreAsk}`;
+    }
+    return `Hi${gName}, I'm AI Agent Angel${gHead}. I've preloaded a sample policy and vehicle for this demo while we capture your loss details and Accident Scene Diagram from your description. ${coreAsk}`;
+  }
+
+  if (opts.includeSmsAck) {
+    if (opts.smsSent === false) {
+      return (lang === 'es' ? 'Entendido. ' : 'Understood. ') + coreAsk;
+    }
+    return (lang === 'es'
+      ? 'Gracias — le acabo de enviar el enlace a su panel en vivo y carga de fotos a su teléfono. '
+      : 'Thank you — I\'ve just texted your <phoneme alphabet="ipa" ph="laɪv">live</phoneme> dashboard and photo upload link to your phone. ') + coreAsk;
+  }
+
+  return coreAsk;
+}
+
+// ─── D4 (DEMO-DOD-03): the canonical loss types, each with its own question
+// flow. A slot appears in a flow ONLY if it fits that loss type — collision
+// questions on a hail claim are an automatic Mirofish FAIL (DEMO_CALL_DOD.md).
+const LOSS_TYPES = ['collision', 'hail', 'theft', 'flood', 'glass', 'vandalism', 'fire', 'fallingobject', 'towing_roadside'];
+
+const LT_LABEL_KEYS = {
+  collision: 'ltCollision', hail: 'ltHail', theft: 'ltTheft', flood: 'ltFlood',
+  glass: 'ltGlass', vandalism: 'ltVandalism', fire: 'ltFire', fallingobject: 'ltFallingObject',
+  towing_roadside: 'ltTowingRoadside'
+};
+
+const LT_QUESTION_KEYS = {
+  collision: 'qLtCollision', hail: 'qLtHail', theft: 'qLtTheft', flood: 'qLtFlood',
+  glass: 'qLtGlass', vandalism: 'qLtVandalism', fire: 'qLtFire', fallingobject: 'qLtFallingObject',
+  towing_roadside: 'qLtTowingRoadside'
+};
+
+const LOSS_TYPE_FLOWS = {
+  collision: ['vehicle', 'folInvestigate', 'impactPoint', 'trafficControls', 'otherParty', 'otherPlate', 'location', 'timeOfLoss', 'injury', 'police', 'drivabilityLeaks', 'photos', 'summaryConfirm'],
+  hail:      ['vehicle', 'hailParked', 'hailSeverity', 'location', 'timeOfLoss', 'drivabilityLeaks', 'photos', 'summaryConfirm'],
+  theft:     ['vehicle', 'keyCustody', 'keyAccess', 'theftLastSeen', 'location', 'timeOfLoss', 'police', 'recoveryStatus', 'photos', 'summaryConfirm'],
+  flood:     ['floodParkedOrRunning', 'floodWaterLevel', 'location', 'floodWaterType', 'vehicle', 'engineRestart', 'timeOfLoss', 'drivabilityLeaks', 'towWhere', 'photos', 'summaryConfirm'],
+  glass:     ['vehicle', 'lossDetail', 'location', 'timeOfLoss', 'drivabilityLeaks', 'photos', 'summaryConfirm'],
+  vandalism: ['vehicle', 'vandalParked', 'location', 'timeOfLoss', 'cameras', 'suspects', 'police', 'personalProperty', 'drivabilityLeaks', 'photos', 'summaryConfirm'],
+  fire:      ['vehicle', 'fireDept', 'fireOrigin', 'fireDrivingParked', 'location', 'timeOfLoss', 'drivabilityLeaks', 'photos', 'summaryConfirm'],
+  fallingobject: ['vehicle', 'treeOwner', 'location', 'timeOfLoss', 'drivabilityLeaks', 'photos', 'summaryConfirm'],
+  towing_roadside: ['vehicle', 'mechanicalProbe', 'location', 'timeOfLoss', 'drivabilityLeaks', 'photos', 'summaryConfirm']
+};
+// Animal strike (AA.io peril rubric): single-vehicle — never other-driver probes; direct hit vs. swerve decides collision vs. comp.
+const ANIMAL_STRIKE_FLOW = ['vehicle', 'animalProbe', 'carcassHazard', 'location', 'timeOfLoss', 'injury', 'police', 'drivabilityLeaks', 'photos', 'summaryConfirm'];
+const ANIMAL_STRIKE_RE = /\b(deer|hog|hogs|pig|boar|cow|cows|cattle|livestock|horse|dog|coyote|elk|moose|armadillo|animal|venado|jabali|cerdo|puerco|vaca|ganado|caballo|perro|animal)\b/i;
+// Peril probe slots answered free-form: filled by whatever the caller says while the slot is pending.
+const PERIL_PROBE_SLOTS = ['impactPoint', 'otherPlate', 'drivabilityLeaks', 'carcassHazard', 'hailParked', 'hailSeverity', 'engineRestart', 'personalProperty', 'cameras', 'theftLastSeen', 'recoveryStatus', 'treeOwner', 'keyCustody', 'fireDept', 'fireOrigin', 'fireDrivingParked', 'keyAccess', 'vandalParked', 'suspects'];
+// Loss type unknown after the narrative → ONE clarifying question first (D4).
+const GENERIC_FLOW = ['losstype', 'vehicle', 'folInvestigate', 'trafficControls', 'location', 'timeOfLoss', 'photos', 'summaryConfirm'];
+
+const SLOT_QUESTION_KEYS = {
+  losstype: 'qLossClarify',
+  callerName: 'qName',
+  policyNumber: 'qPolicy',
+  vehicle: 'qVehicle',
+  vehicleCollision: 'qVehicleCollision',
+  vehicleHail: 'qVehicleHail',
+  vehicleFlood: 'qVehicleFlood',
+  vehicleFire: 'qVehicleFire',
+  vehicleTheft: 'qVehicleTheft',
+  vehicleGlass: 'qVehicleGlass',
+  vehicleVandalism: 'qVehicleVandalism',
+  vehicleFallingObject: 'qVehicleFallingObject',
+  vehicleTowing: 'qVehicleTowing',
+  location: 'qWhere',
+  injury: 'qInjury',
+  photos: 'qPhotos',
+  timeOfLoss: 'qTimeOfLoss',
+  otherParty: 'qOtherParty',
+  vehicleLocation: 'qVehicleLocation',
+  animalProbe: 'qAnimalProbe',
+  treeProbe: 'qTreeProbe',
+  folInvestigate: 'qFolInvestigate',
+  trafficControls: 'qTrafficControls',
+  folWrap: 'qFolWrap',
+  police: 'qPolice',
+  floodParkedOrRunning: 'qFloodParkedOrRunning',
+  floodWaterLevel: 'qFloodWaterLevel',
+  floodWaterType: 'qFloodWaterType',
+  injuryAndDrivability: 'qClaimantInjuryDrivability',
+  claimantContact: 'qClaimantContact',
+  insuredInfo: 'qInsuredInfo',
+  towWhere: 'qTowWhere',
+  impactPoint: 'qImpactPoint',
+  otherPlate: 'qOtherPlate',
+  drivabilityLeaks: 'qDrivabilityLeaks',
+  carcassHazard: 'qCarcassHazard',
+  hailParked: 'qHailParked',
+  hailSeverity: 'qHailSeverity',
+  engineRestart: 'qEngineRestart',
+  personalProperty: 'qPersonalProperty',
+  cameras: 'qCameras',
+  theftLastSeen: 'qTheftLastSeen',
+  recoveryStatus: 'qRecoveryStatus',
+  treeOwner: 'qTreeOwner',
+  keyCustody: 'qKeyCustody',
+  fireDept: 'qFireDept',
+  fireOrigin: 'qLtFire',
+  fireDrivingParked: 'qFireDrivingParked',
+  keyAccess: 'qKeyAccess',
+  vandalParked: 'qVandalParked',
+  suspects: 'qSuspects',
+  mechanicalProbe: 'qMechanicalProbe',
+  summaryConfirm: 'qSummaryConfirm'
+};
+
+// D9: phrases that are NEVER a slot value — they are conversation about the
+// call itself (SMS links, language selection, repeat requests, caller complaints/meta comments). Call CA7146d516's contaminated
+// policy slot held exactly this class of utterance.
+const CONTAMINATION_RE = /\b(text me|text it|secure link|upload link|send (me )?the link|press one|press two|say english|diga espa|env(í|i)eme el enlace|enlace seguro|mand(e|a)me el enlace|por mensaje de texto|repeat (the|that|a)? (question|prompt)|could you repeat|can you repeat|what did you say|puedes repetir|podr[íi]a repetir|qu[ée] dijiste|double questioning|double repeating|repeating each question|why do you keep repeating|not supposed to be listing|taking the score|why are you asking again|already told you|stop repeating|stop asking me that|repetitive|not a valid question|you already have all the facts|where is your logic|keep repeating the same thing|you keep repeating|failed call|pull the transcript|go through it line by line|not near where it needs to be|not using the logic|didn't find out the actual cause|cause of loss before|redirected herself|broken logic|she didn't find out|this is a failed call|not supposed to be asking|terrible logic|not listening|next question|skip that|skip this|move on to the next|pass on that|siguiente pregunta)\b/i;
+
+const META_COMPLAINT_RE = /\b(you are double questioning|double questioning|double repeating|repeating each question|why do you keep repeating|not supposed to be listing|taking the score|why are you asking again|already told you|stop repeating|stop asking me that|repetitive|not a valid question|you already have all the facts|where is your logic|keep repeating the same thing|you keep repeating|failed call|pull the transcript|go through it line by line|not near where it needs to be|not using the logic|didn't find out the actual cause|cause of loss before|redirected herself|broken logic|she didn't find out|this is a failed call|not supposed to be asking|terrible logic|not listening)\b/gi;
+
+function sanitizeUserUtterance(text) {
+  if (!text || typeof text !== 'string') return '';
+  let clean = text.replace(META_COMPLAINT_RE, '').trim();
+  clean = clean.replace(/\s{2,}/g, ' ');
+  return clean;
+}
+
+/**
+ * Universal Structural Address Boundary Trimmer (Zero 2% Slop):
+ * Instead of matching a narrow 6-word list ("cracking|leaving|breaking..."),
+ * mechanically bounds any extracted location string at the end of the geographic entity
+ * and strips any trailing gerund/participle clause (\b[a-z]{4,}ing\b outside place names),
+ * relative/temporal clause (when, while, after, before, right before/after, where, as, because, since),
+ * or conversational/status clause.
+ */
+function stripTrailingNarrativeFromAddress(locStr) {
+  if (!locStr || typeof locStr !== 'string') return '';
+  let s = locStr.trim();
+  if (!s) return '';
+  // 1. Strip any subordinate, relative, temporal, or conversational clause boundary
+  const clauseRegex = /\s*[,.]?\s*\b(?:when|while|after|before|right\s+before|right\s+after|where|as|because|since|if|so\s+that|which|my\s+(?:car|vehicle|truck|suv|van|hood|roof|windshield|bumper|fender|door|fence)|and\s+(?:my|the|a|an|it|i|we|someone|nobody|everyone|there|then|cracked|chipped|shattered|dented|hit|struck|smashed|broke|damaged|scratched|flooded|submerged|totaled|stalled|ran|backed|rear-ended|t-boned|sideswiped|clipped)|i\s+(?:was|think|thought|had|got|went|saw)|we\s+were|it\s+(?:was|got|hit|started)|was\s+towed|got\s+towed|no\s+injur\w*|nobody|everyone|se\s+lo\s+llevaron|sin\s+lesiones|with\s+(?:quarter|golf|baseball|hail|dents|damage|water|heavy|broken|shattered))\b.*/i;
+  s = s.replace(clauseRegex, '').trim();
+  // 2. Strip any trailing participial/gerund clause (any "-ing" verb phrase following a comma or geographic token, excluding place names like Spring, Irving, Crossing, Landing, Parking, Shopping, Sterling, Browning, Manning, Reading, Wheeling)
+  const gerundClauseRegex = /\s*(?:,\s*|\s+and\s+|\s+)\b(?!(?:Spring|Irving|Crossing|Landing|Parking|Shopping|Browning|Manning|Sterling|Harding|Corning|Reading|Wheeling|Bowling|Downing|Flushing|Sebring|Lansing|Kettering|Goldsboro|harlingen)\b)([a-z]{3,}ing)\b\s+(?:the|my|our|a|an|all|both|its|up|down|off|out|into|over|through|across|around|in|on|with|from|to|quarter|golf|baseball|heavy|severe|deep|water|glass|paint|metal|hood|roof|windshield|bumper|window|doors?|panels?|fence|trees?|branches?)\b.*/i;
+  s = s.replace(gerundClauseRegex, '').trim();
+  // 3. Also strip bare leading/trailing punctuation
+  s = s.replace(/^[,.:\s-]+|[,.:\s-]+$/g, '').trim();
+  return s;
+}
+
+/**
+ * Normalize structural ASR punctuation & brand formatting ONLY (Zero 2% Slop):
+ * - Never silently guesses or replaces unrecognized claim perils ("hair claim") or caller street names ("way of the stuff").
+ *   Ambiguous perils and garbled street names are validated and clarified conversationally by SecondListenerRagEngine.
+ * - De-splits 5-digit US zip codes ("75. 204", "75, 204") -> "75204"
+ * - Normalizes brand token "action rate" / "axi rate" -> "AxiRate"
+ */
+function normalizeClaimsAsrSpeech(rawText) {
+  if (!rawText || typeof rawText !== 'string') return '';
+  let s = rawText;
+  s = s.replace(/\b(action\s+rate|axi\s*rate|axee\s*rate|access\s+rate|actual\s+rate|taxi\s+rate|oxy\s*rate|acme\s+rate)\b/gi, 'AxiRate');
+  s = s.replace(/\b(asian\s+angel|ancient\s+angel)\b/gi, 'Agent Angel');
+  s = s.replace(/\b(acura)\s*[.,]?\s*(?:nvx|mbx|ndx|m\s*d\s*x)\b/gi, 'Acura MDX');
+  s = s.replace(/\b(\d{4})\.\s+(Acura|Honda|Ford|Toyota|Chevy|Chevrolet|Nissan|BMW|Mercedes|Audi|Hyundai|Kia|Subaru|Dodge|Ram|Lexus|Tesla|GMC|Mazda|Jeep)\b/gi, '$1 $2');
+  s = s.replace(/\b(okon\s+and\s+lemons?|oaklan\s+and\s+lemons?|oak\s*lawn\s+and\s+lemons?|oak\s*lawn\s+and\s+lemmon)\b/gi, 'Oak Lawn Ave and Lemmon Ave');
+  s = s.replace(/\bs[.,\s]+h[.,\s]+i[.,\s]+[pt][.,\s]+m[.,\s]+a[.,\s]+n\b/gi, 'Shipman');
+  s = s.replace(/\b(?:here|year)[,\s]+making\s+motto\b/gi, 'year, make, and model');
+  s = s.replace(/\bmaking\s+motto\b/gi, 'make and model');
+  s = s.replace(/\b(7\d)\s*[.,]\s*(\d{3})\b/g, '$1$2');
+  s = s.replace(/\b(\d{2})\s*[.,]\s*(\d{3})\b(?=\s*$|\s*(?:in|tx|texas)\b)/gi, '$1$2');
+  // Normalize ASR comma-grouped 4-digit street numbers ("3,955, 1 of Vista Street" -> "3955 Buena Vista Street")
+  s = s.replace(/\b([1-9]),(\d{3})\s*,?\s*(?=[A-Za-z]|1\s+of)/g, '$1$2 ');
+  s = s.replace(/\b(?:1\s+of\s+Vista|one\s+of\s+Vista|buena\s+vista)\s+(Street|St|Ave|Avenue|Dr|Drive|Blvd|Boulevard|Rd|Road)\b/gi, 'Buena Vista $1');
+  // Normalize ASR clock-time street numbers ("4:12 Oak Valley Drive" -> "412 Oak Valley Drive")
+  s = s.replace(/(?<!\b(?:at|around|about|near|by|before|after)\s+)\b(\d{1,2}):(\d{2})\b(?=\s+(?!(?:am|pm|a\.m\.|p\.m\.|in\s+the|o'?clock|on|at|in|near|by|around|about)\b)[A-Za-z])/gi, '$1$2');
+  // Normalize ASR comma splits inside street names ("4410 Oak, Lawn Avenue" -> "4410 Oak Lawn Avenue")
+  s = s.replace(/\b(\d{2,5}\s+[A-Za-z]+),\s+([A-Za-z]+\s+(?:st|street|ave|avenue|blvd|boulevard|rd|road|dr|drive|ln|lane|way|ct|court|pl|place|cir|circle|pkwy|parkway|hwy|highway|trail|loop)\b)/gi, '$1 $2');
+  return s;
+}
+
+function normalizeSpokenPolicy(text) {
+  if (!text || typeof text !== 'string') return text;
+  const raw = text.trim();
+  if (/\b(?:from|on|under|in)\s+(?:the|my|our)\s+policy\b/i.test(raw)) return raw;
+  // Never extract a police report number as a policy number when no policy cue is present
+  if (/\b(?:police|sheriff|trooper|report\s+(?:number|no|#)|gave\s+me\s+report|PR-[A-Z]{2,4}-\d+)\b/i.test(raw) && !/\b(?:policy|p[oó]liza)\b/i.test(raw)) {
+    return raw;
+  }
+
+  // Normalize spoken "dash" / "hyphen" / "guion" between policy prefix and digits ("policy FL dash 717207" -> "policy FL-717207")
+  const dashNorm = raw.replace(/\b([A-Za-z]{2,4})\s+(?:dash|hyphen|guion|gui[oó]n)\s+(\d{4,10})\b/gi, '$1-$2');
+
+  // 1. If utterance contains a mid-sentence policy cue ("...and my policy number is PA-5501923" / "...y mi póliza es PA-4918273"),
+  // isolate only the segment after the cue FIRST so preceding police report numbers (PPD-88412, APD-33910, EPP-6612) are never mistaken for the policy number!
+  let scoped = dashNorm;
+  const cueMatch = dashNorm.match(/\b(?:my\s+policy\s*(?:number|num|no|#)?|mi\s+n[uú]mero\s+de\s+p[oó]liza|n[uú]mero\s+de\s+p[oó]liza|policy\s*(?:number|num|no|#)?|my\s+policy|mi\s+p[oó]liza|p[oó]liza)\s*(?:is|es|:)?\s*([A-Za-z0-9-\s,]{4,60})/i);
+  if (cueMatch && cueMatch[1]) {
+    // Mid-sentence self-correction (interrupted speech / digit correction): "POL 883- actually, sorry, POL 88392"
+    // must resolve to the LAST value the caller stated, not the interrupted first attempt.
+    const correctionParts = cueMatch[1].split(/[,]?\s*(?:actually|i\s+mean|sorry|no\s+wait|correction|scratch\s+that|let\s+me\s+correct\s+that)[,]?\s*/i);
+    const corrected = correctionParts.length > 1 ? correctionParts[correctionParts.length - 1] : cueMatch[1];
+    scoped = corrected.split(/\b(?:and\s+the|and\s+it|and\s+my|and\s+no|reporting|y\s+el|y\s+mi|in\s+my|at\s+\d|on\s+\d)\b|[.!?,;]/i)[0].trim();
+  }
+
+  // 2. Direct hyphenated policy match in scoped segment (e.g., "PA-5501923", "AU-7731904", "FL-717207"), excluding police report prefixes
+  const explicitHyphenMatch = scoped.match(/\b([A-Z]{2,4}-\d{4,10}(?:-[A-Z0-9]+)?)\b/i);
+  if (explicitHyphenMatch && !/^(?:fr|pr|cr|inc|case|rep|fm|sh|us|ih|[a-z]{1,3}pd|epp)-/i.test(explicitHyphenMatch[1])) {
+    return explicitHyphenMatch[1].toUpperCase();
+  }
+
+  const numMap = {
+    'zero':'0','one':'1','two':'2','three':'3','four':'4','five':'5','six':'6','seven':'7','eight':'8','nine':'9',
+    'cero':'0','uno':'1','dos':'2','tres':'3','cuatro':'4','cinco':'5','seis':'6','siete':'7','ocho':'8','nueve':'9'
+  };
+  const wordMap = {
+    'alpha':'A','alfa':'A','bravo':'B','charlie':'C','delta':'D','echo':'E','foxtrot':'F','golf':'G','hotel':'H',
+    'india':'I','juliet':'J','kilo':'K','lima':'L','mike':'M','november':'N','oscar':'O','papa':'P','quebec':'Q',
+    'romeo':'R','sierra':'S','tango':'T','uniform':'U','victor':'V','whiskey':'W','x-ray':'X','xray':'X','equis':'X',
+    'yankee':'Y','zulu':'Z'
+  };
+  const stopWords = new Set([
+    'i', 'a', 'y', 'o', 'e', 'u', 'am', 'pm', 'dash', 'hyphen', 'guion',
+    'from', 'the', 'and', 'for', 'with', 'that', 'this', 'have', 'your', 'mine', 'auto', 'car', 'cars',
+    'truck', 'suv', 'van', 'year', 'make', 'same', 'just', 'like', 'what', 'when', 'where', 'were', 'was',
+    'into', 'onto', 'over', 'under', 'on', 'in', 'at', 'to', 'of', 'by', 'is', 'it', 'my', 'me', 'we', 'no', 'yes',
+    'ford', 'chevy', 'jeep', 'audi', 'kia', 'ram', 'gmc', 'bmw', 'vw', 'acura', 'honda', 'toyota', 'nissan', 'tesla', 'lexus',
+    'del', 'con', 'por', 'para', 'una', 'uno', 'las', 'los', 'que', 'como', 'este', 'esta', 'auto', 'carro', 'casa', 'lot', 'parked'
+  ]);
+  const clean = scoped.replace(/^(?:(?:and|yes|yeah|ok|okay|um|uh|so|well)[,.\s]+)*(?:my\s+policy\s+number\s+is|mi\s+n[uú]mero\s+de\s+p[oó]liza\s+es|policy\s+number\s+is|p[oó]liza\s+es|my\s+policy\s+is|policy\s+number|policy|p[oó]liza)\s*/i, '').replace(/[.!?,;]+$/, '').trim();
+  if (/^[A-Z]{1,4}-?\d{4,10}(?:-[A-Z0-9]+)?$/i.test(clean)) {
+    return clean.toUpperCase();
+  }
+  const tokens = clean.split(/[\s-]+/).filter(Boolean);
+  let converted = '';
+  let tokensMatched = 0;
+  let hasDigitToken = false;
+  for (const t of tokens) {
+    const lower = t.toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (!lower || stopWords.has(lower)) continue;
+    if (/^\d+$/.test(lower)) {
+      converted += lower;
+      tokensMatched++;
+      hasDigitToken = true;
+    } else if (numMap[lower]) {
+      converted += numMap[lower];
+      tokensMatched++;
+      hasDigitToken = true;
+    } else if (wordMap[lower]) {
+      converted += wordMap[lower];
+      tokensMatched++;
+    } else if (lower.length === 1 && /[a-z]/i.test(lower)) {
+      converted += lower.toUpperCase();
+      tokensMatched++;
+    } else if (lower.length <= 4 && /^(?:[a-z]+\d+|\d+[a-z]+|[A-Z]{2,4})$/.test(t) && !stopWords.has(lower)) {
+      converted += lower.toUpperCase();
+      tokensMatched++;
+      if (/\d/.test(lower)) hasDigitToken = true;
+    }
+  }
+  if (tokensMatched >= 3 && converted.length >= 5 && hasDigitToken) {
+    return converted;
+  }
+  return clean || raw;
+}
+
+// ── CUSTOMER INQUIRY RESPONSE DICTIONARY & SLOT PROMPTS ──
+const CALLER_INQUIRY_ANSWERS = {
+  deductible: {
+    en: "Your deductible is only paid to the repair shop once repairs are completed, not upfront during intake.",
+    es: "Su deducible únicamente se paga directamente al taller de reparación una vez finalizados los arreglos, no en este momento durante el reporte."
+  },
+  police: {
+    en: "A police report is helpful if officers were called, but it is not strictly required to open your claim today, especially if there were no injuries.",
+    es: "El reporte policial es de gran ayuda si acudió una patrulla, pero no es obligatorio para abrir su expediente hoy, especialmente si no hubo lesionados."
+  },
+  towing: {
+    en: "Towing and roadside storage are covered under your policy up to your plan limits. Our automated system can validate the tow bill and authorize payment directly.",
+    es: "El servicio de grúa y resguardo están cubiertos según los límites de su póliza. Nuestro sistema automatizado puede validar la factura de la grúa y autorizar el pago directamente."
+  },
+  rental: {
+    en: "If you have rental reimbursement coverage, we can set up direct reservation and billing with our preferred rental partners right after this intake.",
+    es: "Si su póliza incluye cobertura de auto de alquiler, podemos gestionar la reservación y facturación directa con nuestras empresas asociadas de inmediato."
+  },
+  rate_increase: {
+    en: "Any rate impact depends on final liability determination by your claims adjuster after all evidence and statements are reviewed.",
+    es: "Cualquier impacto en tarifas dependerá de la determinación de responsabilidad que realice su ajustador tras analizar todas las evidencias."
+  },
+  process_timeline: {
+    en: "Once we complete this brief intake, your claim is immediately assigned to an adjuster who will review your photos and repair estimates within 24 to 48 hours.",
+    es: "Al completar esta breve llamada, su expediente se asigna de inmediato a un ajustador que revisará sus fotos y presupuestos en 24 a 48 horas."
+  },
+  repair_shop: {
+    en: "You always have the legal right to choose any licensed repair shop of your preference, or use our certified direct repair network for lifetime guarantees.",
+    es: "Usted tiene el derecho legal de elegir cualquier taller certificado de su preferencia, o usar nuestra red directa con garantía de por vida en reparaciones."
+  },
+  ai_identity: {
+    en: "I am AI Agent Angel, an automated claims specialist handling your first notice of loss in real time with zero hold time.",
+    es: "Soy AI Agent Angel, especialista automatizada de siniestros para registrar su primer aviso de pérdida en tiempo real sin esperas."
+  },
+  photos_info: {
+    en: "For this demo, you can choose any photo from your phone or snap a quick picture of anything around you right now — like your desk or coffee cup — to test our live EXIF forensic audit. You can also upload them later at your convenience.",
+    es: "Para esta demostración, puede elegir cualquier foto de su teléfono o tomar una foto rápida de lo que tenga alrededor — como su escritorio o taza de café — para probar nuestra auditoría forense en vivo. También puede subirlas más tarde cuando guste."
+  },
+  adjuster_contact: {
+    en: "An express adjuster will review your file and reach out within one business day, or immediately if your vehicle is non-drivable or in a tow lot.",
+    es: "Un ajustador revisará su caso y se comunicará en un día hábil, o de inmediato si el vehículo requiere remolque urgente."
+  },
+  compliance_audit_100: {
+    en: "During catastrophe surge events or daily operations, our AxiRate audit engine automatically grades 100 percent of employee and bot calls across 108 customizable compliance rules. Team leaders get direct transcripts, discrepancy flags, and ACORD summaries in real time for immediate feedback without slow manual QA sampling. Would you like me to send you the live dashboard link to see this call audited in real time?",
+    es: "Durante emergencias por catástrofes o en operaciones diarias, nuestro motor AxiRate audita el 100 por ciento de las llamadas de empleados y del bot según 108 reglas de cumplimiento personalizables. Los líderes de equipo reciben transcripciones directas, alertas de discrepancia y resúmenes ACORD en tiempo real para retroalimentación inmediata sin muestreo manual. ¿Desea que le envíe el enlace del panel en vivo para ver esta llamada auditada en tiempo real?"
+  },
+  pricing_roi: {
+    en: "For insurance carriers, MGAs, and TPAs, we start with a zero-cost 30-day Proof-of-Concept Carrier Pilot covering up to 500 First Notice of Loss calls or catastrophe overflow. Production deployment uses flat annual or volume enterprise tiers roughly equivalent to the cost of one full-time Senior Adjuster per year, with zero per-minute surge penalties and 20 to 30 percent lower Loss Adjustment Expense. What is your carrier or TPA's average monthly claims volume?",
+    es: "Para aseguradoras, MGAs y TPAs, comenzamos con un Piloto Empresarial de Prueba de Concepto de 30 días sin costo que cubre hasta 500 llamadas de Primer Aviso de Pérdida o desborde por catástrofe. El despliegue en producción utiliza niveles empresariales anuales o por volumen equivalentes aproximadamente al costo de un Ajustador Senior de tiempo completo al año, con cero penalizaciones por minuto. ¿Cuál es el volumen mensual promedio de reclamos de su organización?"
+  },
+  crm_integrations: {
+    en: "Angel integrates with Guidewire ClaimCenter, Duck Creek, FileHandler Enterprise, and XactAnalysis via ACORD 125/127/140 XML & REST webhooks. She matches existing policies instantly to prevent duplicates and auto-generates preliminary First Notice of Loss records for your licensed adjusters.",
+    es: "Angel se integra con Guidewire ClaimCenter, Duck Creek, FileHandler Enterprise y XactAnalysis mediante XML ACORD 125/127/140 y webhooks REST. Busca pólizas existentes al instante para evitar duplicados y genera expedientes preliminares de Primer Aviso de Pérdida para sus ajustadores."
+  },
+  live_takeover: {
+    en: "You can monitor live calls directly from your secure web dashboard with sub-second latency, review live audio streams and real-time transcripts, and take over or whisper to the call with a single tap at any time.",
+    es: "Puede monitorear llamadas en vivo directamente desde su panel web seguro con latencia inferior a un segundo, revisar transmisiones de audio y transcripciones en tiempo real, y tomar el control de la llamada con un solo toque en cualquier momento."
+  },
+  catastrophe_surge: {
+    en: "During catastrophe hail storms, hurricanes, or deep freeze surges, our scalable cloud infrastructure answers every incoming call on the first ring with zero hold times and zero queue drops, instantly triaging emergency property and auto losses directly to on-call adjusters.",
+    es: "Durante tormentas de granizo, huracanes o heladas extremas, nuestra infraestructura en la nube contesta cada llamada al primer timbre con cero tiempos de espera, clasificando de inmediato pérdidas de propiedad y vehículos hacia ajustadores de guardia."
+  },
+  data_security: {
+    en: "All calls, transcripts, and customer records are encrypted end-to-end with TLS 1.3 and AES-256, complying strictly with FTC, SOC2, and state privacy standards. Photo uploads preserve verified EXIF GPS metadata for SIU fraud prevention.",
+    es: "Todas las llamadas, transcripciones y registros están encriptados de extremo a extremo con TLS 1.3 y AES-256, cumpliendo estrictamente con normas de la FTC, SOC2 y privacidad estatal. Las fotos subidas conservan metadatos GPS EXIF originales para prevención de fraudes."
+  },
+  onboarding_setup: {
+    en: "To customize Agent Angel for your carrier, TPA, or adjusting team, our onboarding form requires only 4 core inputs: your organization name, dedicated phone number, emergency escalation rules, and CRM webhook endpoint. We can have your line live within 24 hours.",
+    es: "Para personalizar Agent Angel para su aseguradora, TPA o equipo de ajuste, nuestro formulario requiere solo 4 datos básicos: nombre de su organización, número de teléfono dedicado, reglas de escalamiento de emergencia y endpoint de webhook o CRM. Podemos tener su línea activa en 24 horas."
+  },
+  general_help: {
+    en: "I'm here to ensure all details of your incident are documented accurately so your adjuster can proceed with your claim without delays.",
+    es: "Estoy aquí para documentar todos los detalles de su incidente de manera precisa para que su ajustador pueda gestionar su reclamo sin demoras."
+  }
+};
+
+const SLOT_OPEN_REPROMPTS = {
+  vehicle: {
+    en: "To make sure we have your vehicle correctly documented under your policy, could you tell me the year, make, and model of the vehicle?",
+    es: "Para asegurar que su vehículo esté correctamente documentado en su póliza, ¿podría decirme el año, marca y modelo del vehículo?"
+  },
+  location: {
+    en: "To ensure our adjusters can pinpoint the exact loss location on a map, could you tell me the street, intersection, or city where this happened?",
+    es: "Para que nuestros ajustadores ubiquen el lugar exacto en el mapa, ¿podría indicarme la calle, cruce o ciudad donde ocurrió?"
+  },
+  losstype: {
+    en: "Could you describe what happened during the incident and the cause of damage to your vehicle?",
+    es: "¿Podría describirme qué ocurrió durante el incidente y la causa de los daños en su vehículo?"
+  },
+  narrative: {
+    en: "Could you tell me in your own words what happened during the incident?",
+    es: "¿Podría contarme con sus propias palabras qué ocurrió durante el incidente?"
+  },
+  police: {
+    en: "Were the police or emergency services called out to the scene?",
+    es: "¿Se llamó a la policía o servicios de emergencia al lugar?"
+  },
+  injuryAndDrivability: {
+    en: "Is your vehicle currently drivable, or did it need a tow from the scene?",
+    es: "¿Su vehículo se puede manejar actualmente o necesitó grúa desde el lugar?"
+  },
+  photos: {
+    en: "Do you have any photos available of the damage or the scene? For the demo you can even take a picture of your desk or coffee cup.",
+    es: "¿Tiene fotos de los daños o del lugar? Para la prueba puede tomar una foto de su escritorio o taza de café."
+  },
+  otherParty: {
+    en: "Could you tell me what you recall about the other vehicle or driver involved?",
+    es: "¿Podría decirme qué recuerda sobre el otro vehículo o conductor involucrado?"
+  },
+  timeOfLoss: {
+    en: "When did this happen — what was the date and approximate time of the incident?",
+    es: "¿Cuándo ocurrió esto — cuál fue la fecha y la hora aproximada del incidente?"
+  },
+  vehicleLocation: {
+    en: "Where is the vehicle located or parked right now?",
+    es: "¿Dónde se encuentra estacionado o ubicado el vehículo en este momento?"
+  }
+};
+
+class ClaimsIntakeEngine {
+  constructor() {
+    this.requiredFields = [
+      'callerName',
+      'policyNumber',
+      'dateOfLoss',
+      'locationOfLoss',
+      'lossDescription',
+      'vehicleInfo',
+      'injuryStatus',
+      'policeReport'
+    ];
+  }
+
+  /**
+   * Classify mid-intake customer questions (coverage, deductibles, police, towing, process, etc.)
+   * to provide accurate, reassuring answers and prevent question text from contaminating claim fields.
+   */
+  classifyCustomerInquiry(speech) {
+    if (!speech || typeof speech !== 'string') return null;
+    const s = speech.trim().toLowerCase();
+
+    // Exclude simple affirmative/negative acknowledgments or single-word confirmations
+    if (/^(yes|yeah|yep|no|nope|nah|sure|ok|okay|si|sí|claro|correcto|none|fine|good)\b/i.test(s) && s.split(/\s+/).length <= 2) {
+      return null;
+    }
+
+    const hasQuestionMark = speech.includes('?');
+    const hasQuestionLead = /^(what|why|how|when|where|who|which|will|do i|does|can i|could i|is there|are you|should i|could you|would you|can you|tell me)\b/i.test(s) ||
+      /^(qu[ée]|por qu[ée]|c[óo]mo|cu[áa]ndo|d[óo]nde|qui[ée]n|cu[áa]l|se puede|puedo|tengo que|debo|es necesario|hay|eres|dime)\b/i.test(s);
+    const isQuestionForm = hasQuestionMark || hasQuestionLead;
+
+    // Exclude first-person loss narratives and direct slot answers (e.g. "a hail storm hit my parked 2022 Acura", "safe location", "lost control")
+    if (!hasQuestionLead && /\b(hit my|my (?:car|vehicle|truck|suv|sedan|driveway|house|home|garage)|20\d{2}\s+[a-z]+|parked in|was driving|was parked|cracked|dents|flooded|water was|stole|stolen|safe location|in a safe|no injuries|no leaks|no fluid|lost control|traffic control|from the policy)\b/i.test(s)) {
+      return null;
+    }
+
+    // Deductible
+    if (/\b(deductible|deducible|out of pocket|how much do i pay|cu[áa]nto tengo que pagar)\b/i.test(s)) {
+      return 'deductible';
+    }
+    // Police report inquiry
+    if (/\b(do i need (a )?police|is (a )?police report (required|needed|necessary)|what if (the )?police|necesito reporte policial|es obligatori[ao] (el reporte|la polic[íi]a)|what if i don't have a police report)\b/i.test(s) || (isQuestionForm && /\b(police report|police department|polic[íi]a)\b/i.test(s))) {
+      return 'police';
+    }
+    // Towing / Tow bill / storage
+    if (/\b(who pays (for )?(the )?tow|is towing covered|how does towing work|qui[ée]n paga la gr[úu]a|cubre la gr[úu]a|factura de gr[úu]a|tow bill|storage fees?)\b/i.test(s) || (isQuestionForm && /\b(tow|towing|gr[úu]a|storage)\b/i.test(s))) {
+      return 'towing';
+    }
+    // Rental car
+    if (/\b(rental car|rental|auto sustituto|carro de alquiler|enterprise|hertz)\b/i.test(s) && (isQuestionForm || /\b(how|can|get|covered|cubre|consigo)\b/i.test(s))) {
+      return 'rental';
+    }
+    // Rate increase
+    if (/\b(rates? go up|insurance go up|premiums? go up|va a subir mi seguro|sube la p[óo]liza|rate increase)\b/i.test(s)) {
+      return 'rate_increase';
+    }
+    // Process / Next steps / Timeline
+    if (/\b(what happens next|how long does (this|the claim) take|what is the next step|cu[áa]l es el siguiente paso|cu[áa]nto tarda|what are the next steps)\b/i.test(s)) {
+      return 'process_timeline';
+    }
+    // Repair shop
+    if (/\b(choose|pick|use)\b.*\b(shop|mechanic|body shop|taller)\b/i.test(s) || /\b(puedo elegir mi taller|own repair shop)\b/i.test(s)) {
+      return 'repair_shop';
+    }
+    // AI Identity
+    if (/\b(are you (an? )?(ai|robot|real person|human)|eres una? (ia|robot|persona real|humano))\b/i.test(s)) {
+      return 'ai_identity';
+    }
+    // Photos guidance
+    if (/\b(do i have to (take|upload) photos|what if i don't have (any )?photos|how do (the )?photos work|tengo que tomar fotos|qu[ée] pasa si no tengo fotos)\b/i.test(s)) {
+      return 'photos_info';
+    }
+    // Adjuster contact
+    if (/\b(when will (an|the|my) adjuster call|who is my adjuster|cu[áa]ndo me llama el ajustador|when do i hear from an adjuster)\b/i.test(s)) {
+      return 'adjuster_contact';
+    }
+    // 100% Compliance Audit & AxiRate
+    if (/\b(audit|compliance|axirate|100 percent|100%|grade|grading|scorecard|texas insurance code|4101)\b/i.test(s)) {
+      return 'compliance_audit_100';
+    }
+    // Pricing, ROI, and Cost Structure
+    if (/\b(how much (does this|do you|is this)|cost|price|pricing|roi|lae|loss adjustment expense|rates?|flat rate|overage|benchmark|charge per|fee)\b/i.test(s) && !/\b(deductible|tow)\b/i.test(s)) {
+      return 'pricing_roi';
+    }
+    // Carrier Core Platform & CRM Integrations
+    if (/\b(guidewire|duck creek|snapsheet|salesforce|crm|filehandler|xactanalysis|ccc|webhook|acord|xml|integration|integrate|system)\b/i.test(s)) {
+      return 'crm_integrations';
+    }
+    // Live Monitoring & Supervisor Takeover
+    if (/\b(take over|takeover|live dashboard|listen in|whisper|barge in|supervisor control)\b/i.test(s)) {
+      return 'live_takeover';
+    }
+    // Catastrophe Surges & Peak Volume
+    if ((isQuestionForm && /\b(catastrophe|cat team|surge|hail storm|hurricane|freeze|volume surge|capacity|unlimited calls)\b/i.test(s)) || /\b(catastrophe surge|cat team|volume surge|surge capacity|unlimited calls)\b/i.test(s)) {
+      return 'catastrophe_surge';
+    }
+    // Security & Data Privacy
+    if (/\b(secure|security|privacy|soc2|ftc|encrypt|vault|confidential|hipaa)\b/i.test(s)) {
+      return 'data_security';
+    }
+    // Onboarding & Setup
+    if (/\b(onboard|onboarding|setup|set up|how do i get started|how long to implement|pilot)\b/i.test(s)) {
+      return 'onboarding_setup';
+    }
+    // General question form
+    if (isQuestionForm && /\b(explain|understand|how does this work|what do you mean|what does that mean|c[óo]mo funciona|qu[ée] significa)\b/i.test(s)) {
+      return 'general_help';
+    }
+
+    return null;
+  }
+
+  /**
+   * Reset a session back to initial intake state upon caller request.
+   */
+  resetSession(session) {
+    const lang = session.language || 'en';
+    const callSid = session.callSid;
+    const fromNumber = session.fromNumber;
+    const carrierName = session.carrierName;
+    const savedHostName = session.hostCallerName || (session.fnolData && session.fnolData.callerName) || '';
+    const savedHostGreeting = session.hostSpokenGreeting || '';
+    const savedCompany = session.companyName || (session.fnolData && session.fnolData.companyName) || '';
+    const savedSmsConsent = session.smsConsent;
+    const savedCallbackPerm = session.fnolData && session.fnolData.callbackPermission;
+    const savedPostCallToken = session.postCallToken;
+    const savedInCallSms = session.inCallSmsDispatched;
+
+    const fresh = this.createSession(callSid, fromNumber, carrierName, lang);
+    fresh.hasGreeted = true; // mid-call reset skips preamble greeting
+    fresh.hostCallerName = savedHostName;
+    fresh.hostSpokenGreeting = savedHostGreeting;
+    fresh.companyName = savedCompany;
+    fresh.fnolData.callerName = savedHostName;
+    fresh.fnolData.companyName = savedCompany;
+    if (savedSmsConsent !== undefined) {
+      fresh.smsConsent = savedSmsConsent;
+      fresh.fnolData.smsConsent = savedSmsConsent;
+      fresh.pendingConsentQuestion = false;
+    }
+    if (savedCallbackPerm) fresh.fnolData.callbackPermission = savedCallbackPerm;
+    if (savedPostCallToken) fresh.postCallToken = savedPostCallToken;
+    if (savedInCallSms) fresh.inCallSmsDispatched = savedInCallSms;
+    fresh.askedSlots = savedHostName ? ['callerName', 'narrative'] : ['narrative'];
+    fresh.pendingSlot = 'narrative';
+    fresh.lastQuestionKey = 'qNarrativeStoryOnly';
+    fresh.turnCount = 1;
+    fresh.transcript = session.transcript + '\n[SESSION RESET REQUESTED BY CALLER]';
+
+    Object.assign(session, fresh);
+    return session;
+  }
+
+  /**
+   * Detect explicit reset or start-over request from the caller.
+   */
+  isStartOverIntent(text) {
+    if (!text || typeof text !== 'string') return false;
+    const norm = text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    return /\b(start over|start from (the )?beginning|restart|reset|start (it )?again|start from scratch|empieza de nuevo|empezar de nuevo|comenzar de nuevo|reiniciar|volver a empezar|otra vez|comenzar desde el principio)\b/i.test(norm);
+  }
+
+  /**
+   * Initialize a fresh intake session.
+   * ES-PARITY: language is a FIRST-CLASS field on both the session and the
+   * FNOL record from birth — a record that cannot name its own language
+   * cannot be audited.
+   */
+  createSession(callSid, fromNumber, carrierName, language, options = {}) {
+    return {
+      // 'demo' (AA sales demo line: name/policy pre-loaded, never asked) | 'live' (real FNOL intake: caller name is asked and captured)
+      intakeMode: options.mode === 'live' ? 'live' : 'demo',
+      callSid: callSid || 'CALL-' + Date.now(),
+      fromNumber: fromNumber || '+14699166767',
+      carrierName: carrierName || '',
+      language: language || 'en',
+      startTimestamp: Date.now(),
+      startTime: new Date().toISOString(),
+      call_start_utc: new Date().toISOString(), // REDTEAM-LEGAL-CH542-TIMESTAMP-INTEGRITY-01: Ingress UTC notice anchor
+      recordType: 'Preliminary', // REDTEAM-LEGAL-CLAIMS-INTAKE-BOUNDARY-01: Texas Adjuster Shield
+      isPreliminaryIntake: true,
+      statutoryDisclaimer: 'Preliminary Intake Assistance Only; not a coverage, liability, fraud, or settlement determination.',
+      piLegalDisclaimer: 'AgentAngel is not a law firm and does not provide legal advice.', // REDTEAM-LEGAL-PI-BARRATRY-RINGFENCE-01
+      transcript: '',
+      turnCount: 0,
+      isComplete: false,
+      isClaimant: false,
+      callerRole: 'VP_CLAIMS',
+      pinpointedBottleneck: '',
+      lossType: null,               // D4 canonical: one of LOSS_TYPES, or null until detected
+      lossTypeClass: 'GENERAL_COLLISION',
+      injuryConditionBranch: 'STANDARD_PROPERTY_DAMAGE',
+      pendingConsentQuestion: true,
+      smsConsent: false,
+      flaggedSlots: [],             // D9: slots whose value failed validation and was skipped
+      interactionSentiment: [],
+      mobilitySafetyAssessment: {
+        assessedCondition: 'UNKNOWN',
+        airbagsDeployed: null,
+        fluidsLeaking: null,
+        steeringCompromised: null,
+        glassShattered: null,
+        lightsInoperable: null,
+        waterCabinLevel: null,
+        engineWaterIntake: null,
+        fireExtinguished: null,
+        keysInCustody: null,
+      },
+      fnolData: {
+        language: language || 'en',
+        callerName: '',
+        companyName: '',
+        policyNumber: '',
+        dateOfLoss: '',
+        timeOfLoss: '',
+        vehicleCurrentLocation: '',
+        towCompany: '',
+        otherPartyInfo: '',
+        otherVehicleInvolved: null,
+        rentalRequested: false,
+        lossTypeText: '',
+        lossTypeDetail: '',         // D4: answer to the per-loss-type question
+        mechanicalCause: '',        // Towing/Roadside mechanical failure classification
+        mechanicalDetail: '',       // Specific details to rule out foul play
+        locationOfLoss: '',
+        locationDetails: {
+          streetAddress: '',
+          intersection: '',
+          landmarkBusiness: '',
+          city: '',
+          state: '',
+          zipCode: '',
+          formattedPlottable: '',
+          mapUrl: '',
+        },
+        lossFacts: {
+          speed: '',
+          impactPoint: '',
+          weather: '',
+          roadCondition: '',
+          trafficSignal: '',
+          perilDetails: '',
+          factsSummary: '',
+        },
+        lossDescription: '',
+        vehicleInfo: '',
+        injuryStatus: null,
+        injuryAlert: false,
+        injuryDetails: '',
+        narrative_abstract_cause: '',
+        delusional_psychotic_indicator: false,
+        policeReport: '',
+        policeReportNumber: '',
+        policeJurisdiction: '',
+        waterLevel: '',
+        drivability: '',
+        mobilitySafetyAssessment: {
+          assessedCondition: 'UNKNOWN',
+          airbagsDeployed: null,
+          fluidsLeaking: null,
+          steeringCompromised: null,
+          glassShattered: null,
+          lightsInoperable: null,
+          waterCabinLevel: null,
+          engineWaterIntake: null,
+          fireExtinguished: null,
+          keysInCustody: null,
+        },
+        towLocation: '',
+        photoStatus: '',
+        hasPhotos: false,
+        callbackPermission: 'Pending',
+        smsConsent: false,
+        emailAddress: '',
+        painPoints: [],
+        followUpAuthorized: false,
+        followUpDate: '',
+        buyerDecision: '',
+        videoShortsDispatched: []
+      },
+      claimRef: 'FNOL-DEMO-' + Math.floor(10000 + Math.random() * 90000)
+    };
+  }
+
+  /**
+   * D4 (DEMO-DOD-03): detect the loss type from the caller's OWN story.
+   * EN + ES cues (diacritics normalized away before matching). Returns one of
+   * LOSS_TYPES or null — null means "ask ONE clarifying question", never guess.
+   * Precedence: theft > fire > flood > vandalism > hail > glass > collision
+   * (specific perils before the catch-all collision cues).
+   */
+  detectLossType(text) {
+    if (!text || typeof text !== 'string') return null;
+    const norm = normalizeClaimsAsrSpeech(text).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const RULES = [
+      ['theft', /\b(stolen|theft|stole|carjack\w*|break.?in\w*|broke in\w*|breakin|robo|robaron|robado|robada|hurto|se llevaron|metieron a)\b/],
+      ['fire', /\b(fire|burn(ed|t|ing)?|flames?|incendio|incendiado|fuego|quemo|quemado|quemada|llamas)\b/],
+      ['flood', /\b(flood(ed|ing)?|submerged|under\s*water|water\s+damage|high\s+water|standing\s+water|rising\s+water|drove\s+(?:into|through)\s+(?:high\s+|deep\s+|standing\s+)?water|water\s+(?:(?:was|is)\s+)?(?:coming|getting|leaking|pouring|seeping|got|came|rose|entered|went)\s+(?:into|inside|up)|rain(?:ing|ed)?\b[^.?!]{0,40}?\b(?:inside|up\s+into|into\s+(?:my|the|our)\s+(?:car|vehicle|truck|suv|cabin|interior|floor|seat|trunk|window)|flooded)\b|up\s+into\s+(?:my\s+|the\s+|our\s+)?(?:car|vehicle|truck|suv|cabin|floor|seat|door|window)|inundacion|inundado|inundada|inundo|sumergido|sumergida|lloviendo\s+dentro|entro\s+agua|se\s+metio\s+el\s+agua)\b/],
+      ['vandalism', /\b(vandal(s|ism|ized|izing)?|keyed|slashed|graffiti|spray.?paint(ed)?|break.?in\w*|broke in\w*|vandalismo|vandalizado|rayaron|rajaron|grafiti|pintarrajearon|rompieron el cristal)\b/],
+      ['hail', /\b(hail(storm|stones)?|granizo|granizada)\b/],
+      ['fallingobject', /\b((?:tree|branch|limb|light pole|utility pole|debris|sign|beam|object)[^.?!]{0,45}\b(?:fell|landed|blew\s+down|dropped|crashed\s+down|onto)\b|(?:something|it)\s+(?:fell|landed)\s+on\b|fell\s+on(?:to)?\s+(?:my|the|parked)\b|landed\s+on\s+(?:my|the|parked)\b|arbol\s+cayo|rama\s+cayo|cayo\s+(?:un|el|una|sobre))\b/],
+      ['glass', /\b(windshield|wind shield|rock chip|(glass|window) (was |is |got )?(cracked|shattered|broken|chipped)|cracked (glass|window|windscreen)|shattered (glass|window)|parabrisas|el vidrio|el cristal|la ventanilla)\b/],
+      ['collision', /\b(collision|crash(ed)?|accident|rear.?end(ed)?|t.?bon(ed|e)?|fender.?bender|ran into|slid\s+into|skidded\s+into|rolled\s+into|bumped\s+into|clipped|into\s+the\s+(?:back|rear|side|front)\s+of|hit (me|us|him|her|my|another|a |an |the |from|by)|got hit|was hit|colision|choque|choco|chocaron|chocamos|me pegaron|accidente|impacto|swerve|swerved|swerving|ran off|hit a|hit the|animal|deer|tree|post|pole|guardrail|ditch|fence|wall|barrier|curb|hydrant|embankment|into a\b|pushed\s+(?:my\s+)?(?:steering\s+wheel|car|vehicle)\s+into|pushed\s+into|drove\s+into|slammed\s+into|crashed\s+into|swerved\s+into|struck\s+(?:a|the|my|me)\b|single.?vehicle\s+incident|two.?vehicle\s+collision|multi.?vehicle|frontal\s+impact|side\s+impact|rear\s+impact|impact\s+damage|when\s+struck|was\s+struck|got\s+struck|ran\s+over|sideswip\w*|head.?on|broadsid\w*|hydroplan\w*|lost\s+traction|lost\s+control|spun\s+out|rollover|rolled\s+over|backed\s+into|front\s+axle\s+(?:is\s+)?bent|airbags?\s+deployed|reporting\s+an\s+auto\s+claim\s+at|active\s+roadside\s+shoulder)\b/],
+      ['towing_roadside', /\b(towing|tow|tow.?only|roadside\s+(?:assistance|service|help|breakdown|dispatch)|breakdown|mechanical(\s+failure)?|engine (died|stopped|failed|overheated|stalled|broke|shut off)|transmission|overheat(ing)?|alternator|radiator|coolant leak|water pump|won'?t (start|drive|run)|car stopped|vehicle stopped|flat tire|dead battery|stuck|winch|grua|grúa|remolque|averia|avería|falla mecanica|falla mecánica|se apago|se apagó|llanta ponchada)\b/i]
+    ];
+    for (const [type, re] of RULES) {
+      if (re.test(norm)) return type;
+    }
+    return null;
+  }
+
+  /**
+   * D9 (DEMO-DOD-09): slot-TYPE validation. A value may enter (or be recited
+   * from) a slot ONLY if it is shaped like that slot's type. Root defect, call
+   * CA7146d516: policy slot held "Yes, please text me, the secure link…" and
+   * the closing summary read it back verbatim.
+   */
+  validateSlotValue(slot, value) {
+    if (value === null || value === undefined) return false;
+    const text = String(value).trim();
+    if (!text) return false;
+    if (CONTAMINATION_RE.test(text) || META_COMPLAINT_RE.test(text)) return false;          // never a slot value, any slot
+    if (/…|\.\.\./.test(text)) return false;           // truncated ASR fragment
+    const words = text.split(/\s+/);
+    const startsYesNo = /^(yes|yeah|yep|no|nope|nah|si|sí|claro)(?=[,.!?\s]|$)/i.test(text);
+    switch (slot) {
+      case 'policyNumber':
+        // Policy ids are short alphanumeric tokens with digits — never sentences or vehicle years + 'FROMTHE'.
+        if (/(?:FROMTHE|ONTHE|INTHE|FORTHE|WITHTHE|POLICY)/i.test(text)) return false;
+        if (/^(?:19|20)\d{2}[A-Z]{4,}$/i.test(text)) return false;
+        if (/\b(acura|honda|ford|toyota|chevy|chevrolet|nissan|bmw|mercedes|audi|hyundai|kia|subaru|dodge|ram|lexus|tesla|gmc|mazda|jeep)\b/i.test(text)) return false;
+        return words.length <= 4 && text.length >= 4 && text.length <= 24 && /\d/.test(text)
+          && /^[A-Za-z0-9][A-Za-z0-9\s-]*$/.test(text) && !startsYesNo;
+      case 'callerName': {
+        const BANNED_NAME_WORDS = /\b(um|uh|uhm|umm|er|ah|oh|hmm|hm|huh|comp|comprehensive|flood|hail|theft|vandalism|glass|fire|towing|really|very|shaken|sorry|upset|scared|nervous|nerviosa|nervioso|worried|stressed|freaking|confused|okay|ok|fine|good|great|correct|right|accurate|true|done|finished|ready|testing|test|demo|lemon|lemmon|sides|change|safe|calling|driving|trying|going|looking|stuck|hurt|still|here|home|outside|parked|what|how|where|when|why|who|which|whose|whom|a|an|the|this|that|these|those|my|your|our|their|his|her|its|it|is|was|are|were|be|been|being|have|has|had|do|does|did|will|would|shall|should|may|might|must|can|could|to|of|in|for|on|with|at|by|from|up|about|into|over|after|report|lawsuit|claim|insurance|accident|car|vehicle|now|so|just|not|no|yes|first|second|third|part|yang|host|intro|repetitive|spanish|english|loss|damage|collision|director|vp|vice|president|manager|executive|adjuster|examiner|company|companies|business|product|platform|system|next|skip|pass|move|whatever|joke|question|questions|letters|letter|last|spelled|spelling)\b/i;
+        return words.length >= 1 && words.length <= 4 && !/\d/.test(text) && !startsYesNo
+          && !BANNED_NAME_WORDS.test(text)
+          && /^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’.\s-]*$/.test(text);
+      }
+      case 'losstype':
+        return words.length <= 8 && !startsYesNo;
+      case 'location': {
+        // Reject leading truncated-sentence fragments ("claim. I was in a car accid…")
+        if (text.length < 3 || text.length > 120 || startsYesNo) return false;
+        if (CONTAMINATION_RE.test(text) || META_COMPLAINT_RE.test(text)) return false;
+        if (/^[a-z][a-z]{0,11}\.\s/i.test(text)) return false;
+        // Reject bare state names ("TEXAS", "Texas", "in Texas")
+        if (/^(?:in\s+|at\s+)?(?:Texas|TX|California|CA|Florida|FL|New York|NY|Illinois|IL|Ohio|OH|Georgia|GA|North Carolina|NC|Michigan|MI)[.!?]*$/i.test(text.trim())) {
+          return false;
+        }
+        // Reject vague/approximate location descriptors lacking specific street, intersection, or landmark
+        if (/\b(somewhere|around here|nearby|somewhere near|somewhere around|not sure where|cerca de ah[íi]|por ah[íi])\b/i.test(text) && !/\b(street|st|road|rd|avenue|ave|blvd|boulevard|highway|hwy|interstate|freeway|calle|avenida)\b/i.test(text)) {
+          return false;
+        }
+        // Reject city-only responses without street or zip (e.g. "Dallas", "in Dallas")
+        if (/^(?:in\s+|at\s+)?(Dallas|Fort Worth|Tyler|Austin|Houston|San Antonio|El Paso|Plano|Frisco|Denton|Arlington|Wichita Falls|Conway|Broken Bow|Longview|Lubbock|Midland|Odessa|Amarillo|Waco)(?:,?\s*(?:TX|Texas))?[.!?]?$/i.test(text.trim())) {
+          return false;
+        }
+        // Reject generic landmark without street/city e.g. "Walmart in Dallas"
+        if (/^(?:at\s+|the\s+)?walmart\s+(?:in\s+)?(?:dallas|houston|austin|fort worth)[.!?]?$/i.test(text.trim())) {
+          return false;
+        }
+        // Reject trip dynamics / movement phrases (e.g. "on my way home", "my way home", "heading home", "driving home")
+        if (/\b(?:(?:on\s+)?(?:my|the)\s+way(?:\s+home|\s+to\s+\w+)?|heading\s+home|driving\s+home|coming\s+home|going\s+home|heading\s+to\s+work|driving\s+to\s+work)\b/i.test(text.trim())) {
+          return false;
+        }
+        // Reject vehicle body damage / impact-clock phrases ("Front bumper right in the center, 12 o'clock")
+        if (postPickupComposer.VEHICLE_DAMAGE_ANATOMY_RE.test(text) && !/\b(street|st|road|rd|avenue|ave|blvd|boulevard|highway|hwy|interstate|freeway|parkway|pkwy|lane|ln|drive|dr)\b/i.test(text)) {
+          return false;
+        }
+        // Residential references
+        if (/\b(at my house|at home|in (my )?driveway|at (my )?residence|en mi casa|en casa|residence \/ home|residence)\b/i.test(text)) {
+          return true;
+        }
+        // Must contain location indicators, road types, business, interstate/route numbers, or digits+street/intersections
+        const hasLocMarker = /\b(street|st|road|rd|avenue|ave|blvd|boulevard|highway|hwy|interstate|freeway|exit|lane|ln|drive|dr|court|ct|way|parkway|pkwy|circle|cir|trail|route|rt|crossing|intersection|parking|lot|garage|driveway|at my house|my house|residence|taller|calle|avenida|carretera|autopista|intersecci[óo]n|estacionamiento|plaza|mall|center|shop|store)\b/i.test(text) || /\b(?:i|us|hwy|rt|route|fm|loop|tx)\s*[- ]?\d+\b/i.test(text) || (/\b\d{2,5}\s+[A-Za-z]{2,}/.test(text) && !/\bo'?clock\b|\bmph\b|\bmiles\b/i.test(text)) || /\b\d{5}\b/.test(text) || /\b[A-Za-z]{2,}\s+&\s+[A-Za-z]{2,}\b/.test(text);
+        return hasLocMarker;
+      }
+      case 'vehicle': {
+        if (startsYesNo || CONTAMINATION_RE.test(text) || META_COMPLAINT_RE.test(text)) return false;
+        if (/\b(got it|understood|thank you|approximately|it should not be|should be asking|the vehicle listed|vehicle listed|listed on|making motto|make and model)\b/i.test(text)) return false;
+        // Reject bare ordinal, discourse, or non-vehicle single words ("First.", "Company.", "Start.", "Wait.")
+        if (/^(first|second|third|one|two|three|start|over|stop|wait|hold|company|policy|none|nothing|unknown|okay|ok|hello|hi|hey|thank|thanks|sure|right|correct)[.,!?]*$/i.test(text.trim())) {
+          return false;
+        }
+        // Reject bare/vague vehicle descriptors that lack make, model, or year
+        if (/^(it'?s\s+(a\s+|my\s+)?|my\s+|a\s+|an\s+|the\s+)?(truck|car|vehicle|suv|sedan|van|pickup|pickup truck|coupe|auto|automobile|camioneta|carro|coche|troca|mi carro|mi troca|mi camioneta)[.,!]?$/i.test(text.trim())) {
+          return false;
+        }
+        const hasYear = /\b(?:19|20)\d{2}\b/.test(text);
+        const hasMake = /\b(toyota|honda|ford|chevrolet|chevy|nissan|jeep|bmw|mercedes|audi|hyundai|kia|subaru|dodge|ram|lexus|volkswagen|vw|tesla|gmc|mazda|acura|cadillac|chrysler|buick|lincoln|infiniti|volvo|camry|civic|corolla|accord|f-?150|silverado|rav4|cr-?v|altima|mdx)\b/i.test(text);
+        if (hasYear || hasMake) return true;
+        return words.length >= 2 && words.length <= 8 && text.length <= 60
+          && !/\b(swerv|miss|animal|tree|ran off|rear ended|when a|hit a|hit the|my car|drove|accident|collision|stolen|robbed|police|report|insurance|first|second|third|start|over|traffic|light|lights)\b/i.test(text);
+      }
+      case 'police':
+        return text.length >= 2 && text.length <= 80 && !CONTAMINATION_RE.test(text) && !META_COMPLAINT_RE.test(text);
+      case 'lossDetail':
+        return text.length >= 2 && text.length <= 200;
+      default:
+        return true;
+    }
+  }
+
+  /**
+   * Dynamic Entity Extraction from user speech (multi-fact in 1 breath)
+   */
+  extractEntities(speechText, session) {
+    if (!speechText || typeof speechText !== 'string') return session.fnolData;
+    const text = normalizeClaimsAsrSpeech(speechText.trim());
+    const lower = text.toLowerCase();
+    const data = session.fnolData;
+    const preSnapshot = {
+      locationOfLoss: data.locationOfLoss,
+      locationDetails: data.locationDetails ? Object.assign({}, data.locationDetails) : null,
+      vehicleInfo: data.vehicleInfo
+    };
+
+    // 1. Photo Mention Extraction with Contamination & Negative Safeguard
+    const isNegativePhotoSpeech = /\b(no|don't|do not|cannot|can't|not|sin|ningun|ninguna)\b.*\b(photos?|pictures?|pics?|images?|cameras?|fotos?)\b/i.test(lower) || /\b(photos?|pictures?|pics?|images?|cameras?|fotos?)\b.*\b(not available|none|no|unavailable|sin)\b/i.test(lower);
+    if (isNegativePhotoSpeech) {
+      data.hasPhotos = false;
+      data.photoStatus = 'unavailable_at_time_of_call';
+      data.photoSmsSent = false;
+    } else if (/\b(photos?|pictures?|pics?|images?|cameras?|fotos?)\b/i.test(lower)) {
+      data.hasPhotos = true;
+      if (/\b(uploaded|just uploaded|i uploaded|sent (?:the |a )?(?:photo|picture|pic|image)|attached (?:the |a )?(?:photo|picture|pic|image)|dropped (?:the |a )?photo|sub[íi] la foto|ya (?:la )?sub[íi]|envi[ée] la foto)\b/i.test(lower)) {
+        data.photoStatus = 'UPLOADED_IN_CALL';
+        data.photosReceived = Math.max(1, data.photosReceived || 0);
+        data.photoUploadValidatedInCall = true;
+      } else if (!data.photoStatus || data.photoStatus !== 'UPLOADED_IN_CALL') {
+        data.photoStatus = 'Caller indicated photos available — SIU upload link active';
+      }
+    }
+
+    // 2. Role & Claimant Classification
+    if (lower.includes('vp') || lower.includes('vice president') || lower.includes('chief') || lower.includes('executive')) {
+      session.callerRole = 'VP_CLAIMS';
+    } else if (lower.includes('tpa') || lower.includes('third party') || lower.includes('carrier')) {
+      session.callerRole = 'TPA_DIRECTOR';
+    } else if (lower.includes('manager') || lower.includes('supervisor') || lower.includes('operations')) {
+      session.callerRole = 'OPERATIONS_MANAGER';
+    } else if (lower.includes('adjuster') || lower.includes('examiner')) {
+      session.callerRole = 'CLAIMS_ADJUSTER';
+    } else if (((lower.includes('third-party claimant') || lower.includes('third party claimant') || lower.includes('i am a claimant') || lower.includes('i\'m a claimant')) && !/\bmy\s+policy\b/i.test(lower)) || lower.includes('hit by one of your') || lower.includes('your customer') || lower.includes('your insured') || lower.includes('your policyholder') || lower.includes('your driver') || lower.includes('your client') || lower.includes('not my policy') || lower.includes('one of your policyholders') || lower.includes('one of your drivers') || lower.includes('one of your clients') || lower.includes('your insured hit me') || lower.includes('your customer hit me') || lower.includes('me pego uno de sus asegurados') || lower.includes('su asegurado me choco') || lower.includes('su cliente me pego')) {
+      session.isClaimant = true;
+      session.callerRole = 'THIRD_PARTY_CLAIMANT';
+      if (!session.lossType) session.lossType = 'collision';
+      // JD redline #5: 'your customer hit me' pre-answers party + fault + other-vehicle.
+      if (!data.assumedFault) data.assumedFault = 'Insured (per third-party claimant)';
+      if (data.otherVehicleInvolved === null || data.otherVehicleInvolved === undefined) data.otherVehicleInvolved = true;
+    } else if (lower.includes('insured') || lower.includes('driver') || lower.includes('policyholder')) {
+      session.callerRole = 'INSURED_DEMO';
+    }
+
+    // 3. Company Name / Carrier Extraction (B2B caller employer only — never adverse vehicle/insurer phrases)
+    const adverseCarrierMatch = text.match(/\b(?:collision[^.]*?\bwith|hit\s+by|rear[- ]?ended\s+by|struck\s+by|sideswiped\s+by|t-?boned\s+by|other\s+(?:driver|party|car|vehicle)\s+(?:in|driving|had|was(?:\s+driving)?))\s+((?:a\s+|an\s+)?(?:(?:19|20)\d{2}\s+)?[A-Za-z0-9\s-]+?\s+(?:insured\s+(?:by|with)|with)\s+[A-Z][A-Za-z0-9\s&']+?)(?:\s+(?:at|on|near|in|and\s+nobody|and\s+no\s+one)\b|[.,;]|$)/i)
+      || text.match(/\b((?:(?:19|20)\d{2}\s+)?(?:Honda|Toyota|Ford|Chevy|Chevrolet|Nissan|Jeep|BMW|Mercedes|Hyundai|Kia|Subaru|Dodge|Ram|Lexus|Tesla|GMC|Mazda|Acura)\s+[A-Za-z0-9-]+\s+insured\s+(?:by|with)\s+[A-Z][A-Za-z0-9\s&']+?)(?:\s+(?:at|on|near|in)\b|[.,;]|$)/i);
+    if (adverseCarrierMatch && (!data.otherPartyInfo || /Pending/i.test(String(data.otherPartyInfo)))) {
+      data.otherPartyInfo = adverseCarrierMatch[1].trim();
+      data.otherVehicleInvolved = true;
+    }
+    if (!data.companyName) {
+      const compMatch = text.match(/\b(?:calling\s+from|representing|my\s+company\s+is|company\s+is|work\s+(?:at|for|with)|from)\s+([A-Z][A-Za-z0-9&']*(?:\s+[A-Z][A-Za-z0-9&']*){0,4}\s+(?:Insurance|Underwriters|Mutual|Assurance|Group|Co|Inc|LLC|Corp))\b/);
+      if (compMatch && compMatch[1].length > 3) {
+        const cleanComp = compMatch[1].trim();
+        if (!/^(?:me|us|you|him|her|them|my|your|a|an|the)\b/i.test(cleanComp) && !/\b(?:insured\s+by|driven\s+by|honda|toyota|ford|chevrolet|chevy|nissan|jeep|hyundai|kia|subaru|dodge|ram|lexus|tesla|gmc|mazda|acura|bmw|mercedes)\b/i.test(cleanComp)) {
+          data.companyName = cleanComp;
+        }
+      }
+    }
+
+    // L-03 Mid-Turn Self-Correction Detector ("Tuesday — wait no, sorry, Wednesday afternoon", "hail — wait no, collision")
+    const midTurnCorrectionParts = text.split(/\b(?:wait\s*,?\s*no|no\s*,?\s*wait|scratch\s+that|correction|actually\s*,?\s*no|sorry\s*,?\s*(?:not\s+[a-z0-9-]+\s*,?\s*)?(?:it\s+was|i\s+meant)|i\s+meant\s+to\s+say|perd[oó]n\s*,?\s*no|mejor\s+dicho)\b[,:\s-]*/i);
+    const hasMidTurnSelfCorrection = midTurnCorrectionParts.length > 1;
+    const effectiveCorrectionSegment = hasMidTurnSelfCorrection ? midTurnCorrectionParts[midTurnCorrectionParts.length - 1].trim() : text;
+
+    // 4. Loss Type Classification — D4 canonical detection (EN+ES, 7 types + L-03 mid-turn correction)
+    if (!session.lossType || hasMidTurnSelfCorrection) {
+      let lt = null;
+      if (hasMidTurnSelfCorrection) {
+        for (let i = midTurnCorrectionParts.length - 1; i >= 1 && !lt; i--) {
+          lt = this.detectLossType(midTurnCorrectionParts[i]);
+        }
+      }
+      if (!lt && !session.lossType) {
+        lt = this.detectLossType(text);
+      }
+      if (lt) {
+        session.lossType = lt;
+        const LEGACY = {
+          collision: 'GENERAL_COLLISION', hail: 'WEATHER_CATASTROPHE', theft: 'THEFT',
+          flood: 'FLOOD', glass: 'GLASS', vandalism: 'VANDALISM', fire: 'FIRE',
+          towing_roadside: 'MECHANICAL', fallingobject: 'FALLING_OBJECT'
+        };
+        session.lossTypeClass = LEGACY[lt] || session.lossTypeClass;
+      }
+    }
+    // Legacy sub-classification kept for the audit payload (only for collisions)
+    if (session.lossType === 'collision' || !session.lossType) {
+      if (lower.includes('rear') || lower.includes('stopped at red light') || lower.includes('hit from behind') || lower.includes('rear ended') || lower.includes('rear-ended')) {
+        session.lossTypeClass = 'REAR_END';
+      } else if (lower.includes('left turn') || lower.includes('intersect') || lower.includes('yield')) {
+        session.lossTypeClass = 'LEFT_TURN';
+      }
+    }
+
+    // 4.5. Executive Email Extraction
+    if (!data.emailAddress) {
+      const emailMatch = text.match(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/i);
+      if (emailMatch) {
+        data.emailAddress = emailMatch[1].toLowerCase();
+      } else if (lower.includes(' at ') && (lower.includes(' dot com') || lower.includes(' dot org') || lower.includes(' dot io'))) {
+        const spokenEmail = text.toLowerCase()
+          .replace(/\s+at\s+/g, '@')
+          .replace(/\s+dot\s+/g, '.')
+          .replace(/\s+/g, '');
+        const cleanSpokenMatch = spokenEmail.match(/([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/i);
+        if (cleanSpokenMatch) data.emailAddress = cleanSpokenMatch[1];
+      }
+    }
+
+    // 4.6. Pain-Point & Operational Focus Classification
+    data.painPoints = data.painPoints || [];
+    if (lower.includes('surge') || lower.includes('backlog') || lower.includes('catastrophe') || lower.includes('storm')) {
+      if (!data.painPoints.includes('CATASTROPHE_SURGE_BACKLOG')) data.painPoints.push('CATASTROPHE_SURGE_BACKLOG');
+    }
+    if (lower.includes('cost') || lower.includes('lae') || lower.includes('expense') || lower.includes('overhead')) {
+      if (!data.painPoints.includes('HIGH_LAE_COSTS')) data.painPoints.push('HIGH_LAE_COSTS');
+    }
+    if (lower.includes('qa') || lower.includes('audit') || lower.includes('compliance') || lower.includes('rule')) {
+      if (!data.painPoints.includes('100_PERCENT_QA_AUDITING')) data.painPoints.push('100_PERCENT_QA_AUDITING');
+    }
+
+    // 5. Caller Name Extraction
+    if (!data.callerName) {
+      const allowLooseIntro = !session.pendingSlot || session.pendingSlot === 'narrative' || session.pendingSlot === 'callerName';
+      const namePattern = allowLooseIntro
+        ? /(?:my name is|i am|i'm|this is|call me|name is|me llamo|mi nombre es)\s+([A-ZÀ-Ýa-zà-ÿ]+(?:\s+(?!(?:and|y|calling|from|with|my|mi|at|on|in|to|report|file)\b)[A-ZÀ-Ýa-zà-ÿ]+)?)/i
+        : /(?:my name is|call me|name is|me llamo|mi nombre es)\s+([A-ZÀ-Ýa-zà-ÿ]+(?:\s+(?!(?:and|y|calling|from|with|my|mi|at|on|in|to|report|file)\b)[A-ZÀ-Ýa-zà-ÿ]+)?)/i;
+      const nameMatch = text.match(namePattern);
+      if (nameMatch) {
+        const cleanName = nameMatch[1].replace(/[,.;!?]+$/, '').trim();
+        if (cleanName.length >= 2 && this.validateSlotValue('callerName', cleanName) && !['VP', 'DIRECTOR', 'MANAGER', 'ADJUSTER', 'INSURED', 'CHIEF', 'PRESIDENT'].includes(cleanName.toUpperCase())) {
+          data.callerName = cleanName;
+        }
+      } else if (session.pendingSlot === 'callerName') {
+        const idEngine = require('./customer_identity_engine.js');
+        const idRes = idEngine.extractCallerIdentity(text);
+        if (idRes && idRes.displayName && this.validateSlotValue('callerName', idRes.displayName)) {
+          data.callerName = idRes.displayName;
+        }
+      }
+    }
+
+    // 6. Policy Number Extraction (D9: extracted candidates are validated too)
+    // The other driver's policy number is never the caller's own policy, and "2022 Acura from the policy" is a vehicle reference, not a policy number.
+    const isFromPolicyPhrase = /\b(?:from|on|under|in)\s+(?:the|my|our)\s+policy\b/i.test(text);
+    const isPoliceReportTurn = /\b(?:police|sheriff|trooper|report\s+(?:number|no|#)|gave\s+me\s+report|PR-[A-Z]{2,4}-\d+)\b/i.test(text) && !/\b(?:policy|p[oó]liza)\b/i.test(text);
+    const isPolicyTurn = session.pendingSlot !== 'otherParty' && session.pendingSlot !== 'otherPlate' && !isFromPolicyPhrase && !isPoliceReportTurn
+      && (session.pendingSlot === 'policyNumber' || session.pendingSlot === 'insuredInfo' || /\b(?:policy|account|p(?:ó|o)liza)\s*(?:number|is|#|[A-Z0-9])/i.test(text));
+    if (!data.policyNumber && isPolicyTurn) {
+      const normPol = normalizeSpokenPolicy(text);
+      if (normPol !== text && this.validateSlotValue('policyNumber', normPol)) {
+        data.policyNumber = normPol.toUpperCase();
+      } else {
+        const dashText = text.replace(/\b([A-Za-z]{2,4})\s+(?:dash|hyphen|guion|gui[oó]n)\s+(\d{4,10})\b/gi, '$1-$2');
+        const polMatch = dashText.match(/(?:policy|pol|account|p(?:ó|o)liza)\s*(?:number|is|#)?\s*([A-Z0-9-]{4,14})/i);
+        if (polMatch && !dashText.toLowerCase().includes('fr-') && !dashText.toLowerCase().includes('report')) {
+          if (this.validateSlotValue('policyNumber', polMatch[1])) data.policyNumber = polMatch[1].toUpperCase();
+        } else if (!dashText.toLowerCase().includes('fr-') && !dashText.toLowerCase().includes('police') && !dashText.toLowerCase().includes('report')) {
+          const rawPolMatch = dashText.match(/\b([A-Z]{2,4}-?\d{4,10})\b/);
+          if (rawPolMatch && this.validateSlotValue('policyNumber', rawPolMatch[1])) data.policyNumber = rawPolMatch[1].toUpperCase();
+        }
+      }
+    }
+
+    // 7. Date/Time of Loss (with L-03 mid-turn self-correction preference)
+    const dateSourceText = hasMidTurnSelfCorrection ? effectiveCorrectionSegment : text;
+    const dateSourceLower = dateSourceText.toLowerCase();
+    const isExplicitDateCorrection = hasMidTurnSelfCorrection && /\b(today|this morning|yesterday|ayer|hoy|monday|tuesday|wednesday|thursday|friday|saturday|sunday|lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo|january|february|march|april|may|june|july|august|september|october|november|december|\d{1,2}\/\d{1,2})\b/i.test(dateSourceText);
+    if (!data.dateOfLoss || isExplicitDateCorrection) {
+      if (dateSourceLower.includes('today') || dateSourceLower.includes('this morning') || dateSourceLower.includes('just now') || dateSourceLower.includes('an hour ago') || dateSourceLower.includes('a few hours ago') || dateSourceLower.includes('esta mañana') || dateSourceLower.includes('hoy')) {
+        const _tz = zz25InferCallerTz(session, dateSourceText);
+        const _rawM = dateSourceText.match(/\b(this\s+morning|just\s+now|an?\s+hour\s+ago|a\s+few\s+hours\s+ago|earlier\s+today|today|esta\s+mañana|hoy)\b/i);
+        const _rawPhrase = _rawM ? _rawM[1] : 'today';
+        const _localDay = zz25LocalIsoDate((session && session.callTimestampOverrideIso) || new Date(), _tz, 0);
+        data.dateOfLoss = _localDay + ' (Today — "' + _rawPhrase + '", ' + _tz + ')';
+        data.dateOfLossRawPhrase = _rawPhrase;

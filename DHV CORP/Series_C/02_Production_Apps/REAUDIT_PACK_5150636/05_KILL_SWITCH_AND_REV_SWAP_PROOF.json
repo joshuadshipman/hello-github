@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1.1.0-ZZ25-SPLIT-PROOF-05",
+  "gitSha": "5150636aa613a5d54a56261e342ee67a19d281d8",
+  "capturedAtUtc": "2026-12-18T14:01:08.785Z",
+  "revisionBeforeSwap": "projects/gravityclaw-hub-2026/locations/us-central1/services/angel-voice-server/revisions/angel-voice-server-00201-ghl",
+  "revisionAfterSwap": "projects/gravityclaw-hub-2026/locations/us-central1/services/angel-voice-server/revisions/angel-voice-server-00202-hjc",
+  "b_iii_kill_switch_auth": {
+    "noToken": {
+      "statusCode": 401,
+      "body": {
+        "ok": false,
+        "error": "Unauthorized: Bearer admin token required to toggle pilot kill switch"
+      }
+    },
+    "wrongToken": {
+      "statusCode": 401,
+      "body": {
+        "ok": false,
+        "error": "Unauthorized: Bearer admin token required to toggle pilot kill switch"
+      }
+    },
+    "validTokenActivatedOnRevA": {
+      "statusCode": 200,
+      "body": {
+        "ok": true,
+        "serviceRevision": "angel-voice-server-00201-ghl",
+        "killSwitchActive": true,
+        "reason": "reaudit_revision_swap_survival_proof",
+        "updatedBy": "pilot_admin_api",
+        "updatedAt": "2026-12-18T14:02:09.019Z",
+        "persisted": true,
+        "storageBackend": "gcp_firestore",
+        "documentPath": "projects/gravityclaw-hub-2026/databases/(default)/documents/pilot_controls/kill_switch",
+        "receiptId": "kill_switch",
+        "persistedAtUtc": "2026-12-18T14:02:09.094080Z"
+      }
+    }
+  },
+  "b_vi_instance_replaced_mid_flow": {
+    "previousRevision": "projects/gravityclaw-hub-2026/locations/us-central1/services/angel-voice-server/revisions/angel-voice-server-00201-ghl",
+    "replacedWithNewRevision": "projects/gravityclaw-hub-2026/locations/us-central1/services/angel-voice-server/revisions/angel-voice-server-00202-hjc",
+    "killSwitchReadOnNewRevision": {
+      "statusCode": 200,
+      "body": {
+        "ok": true,
+        "serviceRevision": "angel-voice-server-00202-hjc",
+        "fallbackHumanNumber": "+19723099156",
+        "killSwitchActive": true,
+        "reason": "reaudit_revision_swap_survival_proof",
+        "updatedAt": "2026-12-18T14:02:09.019Z",
+        "storageBackend": "gcp_firestore",
+        "documentPath": "projects/gravityclaw-hub-2026/databases/(default)/documents/pilot_controls/kill_switch"
+      }
+    },
+    "callbackReadOnNewRevision": {
+      "statusCode": 200,
+      "body": {
+        "ok": true,
+        "serviceRevision": "angel-voice-server-00202-hjc",
+        "callback": {
+          "callSid": "CA_LIVE_XFER_BUSY_1797602448987",
+          "id": "CB-1797602528608-fb9648",
+          "language": "en",
+          "status": "PENDING_IMMEDIATE_HUMAN_CALLBACK",
+          "createdAt": "2026-12-18T14:02:08.609Z",
+          "isEmergency": false,
+          "serviceRevision": "angel-voice-server-00201-ghl",
+          "to": "+14699166767",
+          "persistedAtUtc": "2026-12-18T14:02:08.609Z",
+          "failureCondition": "busy",
+          "from": "+1 (***) ***-0170",
+          "_firestoreName": "projects/gravityclaw-hub-2026/databases/(default)/documents/priority_human_callbacks/CB-1797602528608-fb9648",
+          "_firestoreUpdateTime": "2026-12-18T14:02:08.671964Z",
+          "_storageBackend": "gcp_firestore"
+        }
+      }
+    },
+    "killSwitchRestoredToFalseAfterProof": {
+      "statusCode": 200,
+      "body": {
+        "ok": true,
+        "serviceRevision": "angel-voice-server-00202-hjc",
+        "killSwitchActive": false,
+        "reason": "reaudit_proof_complete_restore_normal_469_operation",
+        "updatedBy": "pilot_admin_api",
+        "updatedAt": "2026-12-18T14:02:23.275Z",
+        "persisted": true,
+        "storageBackend": "gcp_firestore",
+        "documentPath": "projects/gravityclaw-hub-2026/databases/(default)/documents/pilot_controls/kill_switch",
+        "receiptId": "kill_switch",
+        "persistedAtUtc": "2026-12-18T14:02:23.326666Z"
+      }
+    }
+  }
+}

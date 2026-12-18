@@ -1,0 +1,176 @@
+{
+  "schemaVersion": "1.1.0-ZZ25-SPLIT-PROOF-06",
+  "gitSha": "5150636aa613a5d54a56261e342ee67a19d281d8",
+  "capturedAtUtc": "2026-12-18T14:01:08.785Z",
+  "executedOnRevision": "projects/gravityclaw-hub-2026/locations/us-central1/services/angel-voice-server/revisions/angel-voice-server-00202-hjc",
+  "b_vii_hmac_replay_and_cross_route": {
+    "initialValidRequest": {
+      "statusCode": 200,
+      "body": "{\"ok\":true,\"tenantId\":\"carrier_tx_live\",\"token\":\"COACH-690D03FD2F70\",\"url\":\"/coaching/COACH-690D03FD2F70\",\"expiresAtMs\":1798207343463}"
+    },
+    "nonceReplayAttempt": {
+      "statusCode": 403,
+      "body": "{\"ok\":false,\"error\":\"ERR_TENANT_HMAC_NONCE_REPLAYED\"}"
+    },
+    "crossRouteSignatureReuseAttempt": {
+      "statusCode": 403,
+      "body": "{\"ok\":false,\"error\":\"ERR_TENANT_HMAC_SIGNATURE_MISMATCH\"}"
+    },
+    "staleTimestampAttempt": {
+      "statusCode": 401,
+      "body": "{\"ok\":false,\"error\":\"ERR_TENANT_HMAC_TIMESTAMP_OUT_OF_WINDOW\"}"
+    },
+    "executedOnRevision": "projects/gravityclaw-hub-2026/locations/us-central1/services/angel-voice-server/revisions/angel-voice-server-00202-hjc",
+    "clockSkewSynchronizedValidRequest": {
+      "statusCode": 200,
+      "serverDateHeader": "Fri, 18 Dec 2026 14:02:26 GMT",
+      "clientTimestampSentMs": 1797602546634,
+      "body": "{\"ok\":true,\"tenantId\":\"carrier_tx_live\",\"token\":\"COACH-389646513ECF\",\"url\":\"/coaching/COACH-389646513ECF\",\"expiresAtMs\":1798207346832}"
+    },
+    "clockSkewSynchronizedDurableFirestoreReplay": {
+      "statusCode": 403,
+      "serverDateHeader": "Fri, 18 Dec 2026 14:02:26 GMT",
+      "clientTimestampSentMs": 1797602546634,
+      "body": "{\"ok\":false,\"error\":\"ERR_TENANT_HMAC_NONCE_REPLAYED\"}"
+    },
+    "durableNonceBackend": "gcp_firestore:tenant_hmac_nonces (shared across all Cloud Run instances and revisions)"
+  },
+  "b_viii_mms_and_recording": {
+    "ambiguousClaimMatchQuarantine": {
+      "sentAtUtc": "2026-12-18T14:01:04.018Z",
+      "receivedAtUtc": "2026-12-18T14:01:04.148Z",
+      "request": {
+        "method": "POST",
+        "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/sms",
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "Content-Length": 212,
+          "X-Forwarded-Proto": "https",
+          "Host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+          "X-Twilio-Signature": "[REDACTED_SIGNATURE_OR_TOKEN]"
+        },
+        "form": {
+          "MessageSid": "MM_LIVE_AMBIG_1797602464018",
+          "From": "+1214555XXXX",
+          "To": "+14699166767",
+          "Body": "Here is the bumper photo",
+          "NumMedia": "1",
+          "MediaUrl0": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/nonexistent-404-media.jpg"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "text/xml",
+          "date": "Fri, 18 Dec 2026 14:02:23 GMT",
+          "server": "Google Frontend",
+          "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+          "transfer-encoding": "chunked"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Response><Message>Your photo message has been placed in quarantine because we could not uniquely match a claim reference on this line. Please reply with your claim reference code and resend the photo.</Message></Response>"
+      }
+    },
+    "allMediaFetchesFailedReply": {
+      "sentAtUtc": "2026-12-18T14:01:04.148Z",
+      "receivedAtUtc": "2026-12-18T14:01:04.308Z",
+      "request": {
+        "method": "POST",
+        "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/sms",
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "Content-Length": 224,
+          "X-Forwarded-Proto": "https",
+          "Host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+          "X-Twilio-Signature": "[REDACTED_SIGNATURE_OR_TOKEN]"
+        },
+        "form": {
+          "MessageSid": "MM_LIVE_FAILFETCH_1797602464148",
+          "From": "+1214555XXXX",
+          "To": "+14699166767",
+          "Body": "Claim FNOL-LIVE-404 bumper photo",
+          "NumMedia": "1",
+          "MediaUrl0": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/nonexistent-404-media.jpg"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "text/xml",
+          "date": "Fri, 18 Dec 2026 14:02:23 GMT",
+          "server": "Google Frontend",
+          "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+          "transfer-encoding": "chunked"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Response><Message>We could not save your photo attachment due to a media download failure. Please resend the photo or try again momentarily.</Message></Response>"
+      }
+    },
+    "recordingCallback90DayRetention": {
+      "sentAtUtc": "2026-12-18T14:01:04.309Z",
+      "receivedAtUtc": "2026-12-18T14:01:04.436Z",
+      "request": {
+        "method": "POST",
+        "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/voice/recording-status",
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "Content-Length": 116,
+          "X-Forwarded-Proto": "https",
+          "Host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+          "X-Twilio-Signature": "[REDACTED_SIGNATURE_OR_TOKEN]"
+        },
+        "form": {
+          "RecordingSid": "RE_LIVE_1797602464308",
+          "CallSid": "CA_LIVE_FACT_1797602447344",
+          "RecordingStatus": "completed",
+          "RecordingDuration": "42"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-recording-persisted": "true",
+          "x-recording-storage-backend": "gcp_firestore",
+          "date": "Fri, 18 Dec 2026 14:02:24 GMT",
+          "server": "Google Frontend",
+          "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+          "transfer-encoding": "chunked"
+        },
+        "body": "{\"ok\":true,\"recordingSid\":\"RE_LIVE_1797602464308\",\"retentionDays\":90,\"storageBackend\":\"gcp_firestore\"}"
+      }
+    },
+    "executedOnRevision": "projects/gravityclaw-hub-2026/locations/us-central1/services/angel-voice-server/revisions/angel-voice-server-00202-hjc",
+    "positiveClaimMatchedPhotoPersistedBeforeAck": null,
+    "positiveClaimMatchedFirestoreReadback": null,
+    "unverifiedCallerSuppliedClaimTokenQuarantine": {
+      "request": {
+        "method": "POST",
+        "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/sms",
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "Content-Length": 283,
+          "X-Twilio-Signature": "[REDACTED]"
+        },
+        "form": {
+          "MessageSid": "MM_LIVE_BOGUSTOK_1797602546463",
+          "From": "+12145550188",
+          "To": "+14699166767",
+          "Body": "Claim FNOL-NONEXISTENT-999999 bumper photo",
+          "NumMedia": "1",
+          "MediaUrl0": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/api/pilot/test-fixture/damage-photo.png",
+          "MediaContentType0": "image/png"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "text/xml",
+          "date": "Fri, 18 Dec 2026 14:02:26 GMT",
+          "server": "Google Frontend",
+          "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+          "transfer-encoding": "chunked"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Response><Message>Your photo message has been placed in quarantine because the claim reference token provided could not be matched to an active claim record. Please verify your claim reference code.</Message></Response>"
+      }
+    }
+  }
+}

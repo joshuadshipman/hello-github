@@ -1,0 +1,1500 @@
+
+  // 3b. Claims Capabilities / Loss Types Questions
+  if (/\b(what kind of claims|what claims|types of claims|loss types|what can (she|you|angel) handle|what scenarios)\b/i.test(text) ||
+      (/\b(can (she|you|angel) handle|do you handle)\b/i.test(text) && /\b(commercial|fleet|collision|flood|hail|theft|towing|breakdown|comp|comprehensive)\b/i.test(text))) {
+    return 'Q_CAPABILITIES';
+  }
+
+  // 4. Duration / Time
+  if (/\b(how long|how many minutes|duration|time does it take|length of (the )?demo)\b/i.test(text)) {
+    return 'Q_DURATION';
+  }
+
+  // 5. Photos & Forensic SIU
+  if (/\b(photo|photos|picture|pictures|camera|siu|exif|image|upload link)\b/i.test(text) && !/\b(i have photos|here are photos)\b/i.test(text)) {
+    return 'Q_PHOTOS';
+  }
+
+  // 6. Roleplay / What to say
+  if (/\b(what should i say|what role|who should i be|what do you want me to do|roleplay|pretend|how should i test)\b/i.test(text) && !/\b(burst|pipe|leak|flood|collision|accident|hail|comp|comprehensive|water heater|slab|clog)\b/i.test(text)) {
+    return 'Q_ROLE_GUIDANCE';
+  }
+
+  // 7. Spanish / Bilingual
+  if (/\b(spanish|español|espanol|bilingual|idioma|language|dialect)\b/i.test(text)) {
+    return 'Q_SPANISH';
+  }
+
+  // 8. Identity / AI disclosure
+  if (/\b(are you (an? )?ai|are you (a )?real person|are you human|who are you|is this an ai)\b/i.test(text)) {
+    return 'Q_IDENTITY';
+  }
+
+  // 9. How it works
+  if (/\b(how does (it|this|she|angel|the demo|the system|intake) work|how do you work|how it works)\b/i.test(text)) {
+    return 'Q_HOW_IT_WORKS';
+  }
+
+  // 10. Overview / What is this demo / About the demo
+  if (/\b(what is this|what does this|tell me about|tell me what (?:you|it|she|angel|this) (?:can )?do|what can (?:you|it|she|angel) do|what do you do|explain the|about the demo|about agent angel|what are we doing|what am i doing|overview)\b/i.test(text)) {
+    return 'Q_OVERVIEW';
+  }
+
+  // 11. General questions / Interruption / Hold on / Wait
+  if (/\b(can i ask (a )?question|i have a question|have questions|wait|wait a second|hold on|before we start|before starting|one question|quick question|first)\b/i.test(text) || text.endsWith('?') || /^(what|how|why|can|could|will|does|do|is|are)\b/i.test(text)) {
+    return 'Q_GENERAL';
+  }
+
+  // 12. Explicit readiness to start
+  if (/\b(ready|let's start|lets start|let's go|lets go|go ahead|start the demo|start demo|connect me|jump in|begin|proceed|start intake|start now|let's do it|lets do it)\b/i.test(text)) {
+    return 'START_DEMO';
+  }
+
+  return 'NAME_COMPANY';
+}
+
+function getHostQuestionAnswer(intent, lang, { name, company, specialist } = {}) {
+  const pack = HOST_QNA_COPY[lang] || HOST_QNA_COPY.en;
+  let text = (specialist === 'plumbing' && pack[intent + '_PLUMBING']) ? pack[intent + '_PLUMBING'] : (pack[intent] || pack.Q_GENERAL);
+  if (name && text) {
+    const greeting = lang === 'es' ? `Estimado ${name}, ` : `${name}, `;
+    const startsWithProperNoun = /^(?:Agent\s*Angel|AI\b|AxiRate|ACORD\b|Guidewire|Duck\s+Creek|Texas|SOC\b|GLBA\b|ServiceTitan|Housecall|Jobber|Matthew\b|Angel\b|AngelText\b|I\b|I['’])/.test(text);
+    const adjustedText = (!startsWithProperNoun && /^[A-ZÁÉÍÓÚ][a-záéíóú]/.test(text))
+      ? text.charAt(0).toLowerCase() + text.slice(1)
+      : text;
+    text = greeting + adjustedText;
+  }
+  return text;
+}
+
+// ── PLUMBING-VOICE-DEFECTS-2026-12-03 ─────────────────────────────────────────────────────────────
+// JD real call CA712d52: Matthew asked "What is your name and company?" again after the caller had said
+// "JD.  Shipman's Plumbing." and answered "I gave you my name and company already" with a handoff.
+// Rule: a captured slot is never re-asked. This wrapper (a) captures the company from ANY clause,
+// (b) acknowledges a "I already told you" complaint with what was captured, (c) strips any name/company ask
+// from the host reply once those slots are held.
+const HOST_ALREADY_GAVE_RX = /\b(?:i|we)\s+(?:already\s+|just\s+)?(?:gave|told|said)\s+(?:you\s+)?(?:my|our|the)?\s*(?:uh[,\s]+|um[,\s]+)?(?:name|company|business)\b|\balready\s+(?:gave|told|said)\b|\bya\s+(?:le\s+)?(?:di|dije|dimos)\s+(?:mi|el|la)?\s*(?:nombre|empresa)\b/i;
+function hostCapturedSlots(session) {
+  const name = (session && (session.hostCallerName || (session.fnolData && session.fnolData.callerName))) || '';
+  let company = (session && (session.companyName || (session.fnolData && session.fnolData.companyName))) || '';
+  if (/^(?:ai\s+)?agent\s+angel$/i.test(company)) company = '';
+  return { name, company };
+}
+function stripHostSlotAsks(session, result, lang) {
+  if (!tradeParityGuards || !result || !Array.isArray(result.speechChunks)) return result;
+  const slots = hostCapturedSlots(session);
+  if (!slots.name && !slots.company) return result;
+  let changedAny = false;
+  const out = [];
+  for (const ch of result.speechChunks) {
+    if (!ch || typeof ch.text !== 'string') { out.push(ch); continue; }
+    const r = tradeParityGuards.stripCapturedSlotAsks(ch.text, { name: slots.name, company: slots.company, lang });
+    if (!r.changed) { out.push(ch); continue; }
+    changedAny = true;
+    if (typeof session.transcript === 'string') {
+      const k = session.transcript.lastIndexOf(ch.text);
+      if (k >= 0) session.transcript = session.transcript.slice(0, k) + r.text + session.transcript.slice(k + ch.text.length);
+    }
+    if (r.text) out.push(Object.assign({}, ch, { text: r.text }));
+  }
+  if (!changedAny) return result;
+  if (!out.length) {
+    const fallback = lang === 'es'
+      ? '¿Qué escenario le gustaría probar, o qué preguntas tiene antes de comenzar?'
+      : 'What scenario would you like to test, or what questions do you have before we begin?';
+    out.push({ voice: 'narrator', text: fallback });
+    session.transcript = (session.transcript || '') + '\nDemo Host: ' + fallback;
+  }
+  return Object.assign({}, result, { speechChunks: out });
+}
+function evaluateHostTurn(session, userSpeech, opts = {}) {
+  /* ZZ15_HOST_EMERGENCY_GUARD */
+  if ((opts && opts.digits === '9') || redteamSafetyGuards.detectEmergency(userSpeech || '')) {
+    const eLang = redteamSafetyGuards.detectSpanishEmergency(userSpeech || '') ? 'es' : ((opts && opts.language) || (session && session.language) || 'en');
+    if (session) {
+      session.isEmergency = true;
+      session.hostPhase = null;
+      session.fnolData = session.fnolData || {};
+      session.fnolData.emergency = true;
+      session.fnolData.emergency_disclosure_spoken = true;
+    }
+    return {
+      speechChunks: [{ voice: 'agent', text: redteamSafetyGuards.COPY[eLang === 'es' ? 'es' : 'en'].emergency, lang: eLang }],
+      isFinal: false,
+      transferToHuman: true,
+      immediateTransfer: true,
+      smsConsent: false
+    };
+  }
+  const lang = (opts && opts.language) || (session && session.language) || 'en';
+  if (session && session.hostOpened && userSpeech && tradeParityGuards) {
+    if (!session.companyName) {
+      const comp = tradeParityGuards.extractTradeCompany(userSpeech);
+      if (comp) {
+        session.companyName = comp;
+        if (session.fnolData) session.fnolData.companyName = comp;
+      }
+    }
+    if (HOST_ALREADY_GAVE_RX.test(userSpeech)) {
+      const slots = hostCapturedSlots(session);
+      session.hostNameLocked = true;
+      session.hostPhase = 'discovery';
+      session.discoveryShown = true;
+      const have = slots.name
+        ? (lang === 'es' ? ` Lo tengo como ${session.hostSpokenGreeting || slots.name}${slots.company ? ' de ' + slots.company : ''}.` : ` I have you as ${session.hostSpokenGreeting || slots.name}${slots.company ? ' with ' + slots.company : ''}.`)
+        : '';
+      const ask = session.specialist === 'plumbing'
+        ? (lang === 'es' ? '¿Qué escenario le gustaría probar — por ejemplo una tubería rota o un calentador con fuga — o qué preguntas tiene?' : 'What scenario would you like to test — like a burst pipe or water heater leak — or what questions do you have?')
+        : (lang === 'es' ? '¿Qué tipo de reclamo le gustaría probar, o qué preguntas tiene?' : 'What type of claim would you like to test, or what questions do you have?');
+      const text = (lang === 'es' ? 'Tiene razón, disculpe.' : "You're right, I'm sorry about that.") + have + ' ' + ask;
+      session.transcript += '\nCaller: ' + userSpeech;
+      session.transcript += '\nDemo Host: ' + text;
+      return { speechChunks: [{ voice: 'narrator', text }], isFinal: false };
+    }
+  }
+  const res = evaluateHostTurnCore(session, userSpeech, opts);
+  return stripHostSlotAsks(session, res, lang);
+}
+function evaluateHostTurnCore(session, userSpeech, { language, digits, isSilenceTimeout, isLowConfidence } = {}) {
+  const detectedLang = detectCallerLanguage({
+    digits,
+    speech: isLowConfidence ? '' : userSpeech,
+    current: language || session.language || 'en'
+  });
+  const lang = detectedLang || language || session.language || 'en';
+  if (session.hostOpened || language || digits === '2' || digits === '1' || (userSpeech && ES_SPEECH.test(userSpeech))) {
+    session.language = lang;
+    if (session.fnolData) session.fnolData.language = lang;
+  }
+  const H = hostCopy(lang);
+  const S = speechPack(lang);
+  if (!session.hostOpened) {
+    session.hostOpened = true;
+    const openGreeting = session.specialist === 'plumbing' ? H.openPlumbing : H.open;
+    session.transcript += '\nDemo Host: ' + openGreeting;
+    return { speechChunks: [
+      { voice: 'narrator', text: openGreeting }
+    ], isFinal: false };
+  }
+
+  // VOICE DND / DO-NOT-CALL OPT-OUT INTERCEPTOR
+  const dndHostRegex = /\b(?:put\s+me\s+on\s+(?:your\s+|the\s+)?do\s+not\s+call|do\s+not\s+call\s+(?:me|this\s+number)|take\s+me\s+off\s+(?:your\s+|the\s+)?(?:call\s+)?list|remove\s+(?:me|my\s+number)\s+from\s+(?:your\s+|the\s+)?list|never\s+call\s+(?:me|this\s+number)\s+again|stop\s+calling\s+(?:me|this\s+number)|no\s+me\s+vuelvan\s+a\s+llamar|no\s+me\s+(?:llamen|llames)\s+m[aá]s|qu[ií]tame\s+de\s+(?:la|su)\s+lista|ponme\s+en\s+(?:la|su)\s+lista\s+de\s+no\s+llamar)\b/i;
+  if (userSpeech && dndHostRegex.test(userSpeech)) {
+    const dndText = lang === 'es'
+      ? 'Entendido. He registrado este número en nuestra lista permanente de no llamar ni enviar mensajes en todos los canales. Gracias y hasta luego.'
+      : 'Understood. I have added this number to our permanent Do Not Call and SMS opt-out list across all channels, and you will not receive further outreach. Thank you and goodbye.';
+    session.transcript += '\nCaller: ' + userSpeech;
+    session.transcript += '\nDemo Host: ' + dndText;
+    session.smsConsent = false;
+    session.smsOptIn = false;
+    if (session.fnolData) session.fnolData.smsConsent = false;
+    session.abortedByCaller = true;
+    session.callerRequestedHangup = true;
+    if (session.fromNumber && smsInbound && typeof smsInbound.recordOptOut === 'function') {
+      try { smsInbound.recordOptOut(TRANSCRIPT_DIR, session.fromNumber, 'STOP', lang); } catch (_) {}
+    }
+    try { crossChannelDndEnforcer.evaluateInteractionForStop({ channel: 'voice', phone: session.fromNumber || '', fullTranscript: session.transcript }); } catch (_) {}
+    return {
+      speechChunks: [{ voice: 'narrator', text: dndText }],
+      isFinal: true,
+      callerRequestedHangup: true,
+      dndOptOutRecorded: true
+    };
+  }
+
+  // EXIT-INTENT / TERMINATION INTERCEPTOR (Law T0.5 / T1.36 / P0-DEFECT-02)
+  const exitIntentRegex = /\b(done with (this|the) call|i am done|i'm done|hang up|hanging up|hangup|good day|goodbye|bye bye|bye\b|end (this|the) call|stop (this|the) call|cancel the call|not interested|who would buy this|i want to cancel|quit|terminate the call|wrap (it )?up|never ?mind)\b/i;
+  if (userSpeech && exitIntentRegex.test(userSpeech)) {
+    const brandSpoken = session.specialist === 'plumbing'
+      ? (lang === 'es' ? 'AgentAngel punto io' : 'AgentAngel dot io')
+      : (lang === 'es' ? 'AI Agent Angel punto com' : 'AI Agent Angel dot com');
+    const text = lang === 'es'
+      ? `Entendido. Gracias por comunicarse con ${brandSpoken}. Que tenga un excelente día. Hasta luego.`
+      : `Understood. Thank you for calling ${brandSpoken}. Have a great day. Goodbye.`;
+    session.transcript += '\nCaller: ' + userSpeech;
+    session.transcript += '\nDemo Host: ' + text;
+    session.abortedByCaller = true;
+    return {
+      speechChunks: [{ voice: 'narrator', text }],
+      isFinal: true,
+      callerRequestedHangup: true
+    };
+  }
+
+  const humanRepRegex = /\b(human|representative|operator|real person|live agent|talk to a (person|human|representative|manager|agent)|speak (to|with) a (person|human|representative|manager|agent)|speak (to|with) someone|speak to a manager|transfer me|customer service|persona|humano|representante|operador|hablar con (una persona|un humano|alguien)|persona real|atenci[óo]n al cliente)\b/i;
+  if (userSpeech && humanRepRegex.test(userSpeech)) {
+    const text = session.specialist === 'plumbing'
+      ? (lang === 'es'
+        ? 'Agent Angel es una especialista autónoma en despacho de plomería 24/7. En esta línea de demostración no hay recepcionistas humanos; Angel filtra la llamada, da instrucciones de emergencia y agenda al técnico al instante. ¿Desea continuar?'
+        : 'Agent Angel is an autonomous 24/7 plumbing dispatch specialist. On this demo line, there are no <phoneme alphabet="ipa" ph="laɪv">live</phoneme> human operators; Angel triages emergency leaks, gives shut-off guidance, and books the technician instantly. Shall we continue?')
+      : (lang === 'es'
+        ? 'Agent Angel es una especialista en reclamos con IA diseñada para procesar la recepción completa de Primer Aviso de Pérdida 24/7 sin tiempos de espera y con cumplimiento ACORD. En esta línea de demostración no hay agentes humanos en espera; Angel completa la recepción, valida la cobertura, audita el cumplimiento en tiempo real y genera su expediente al instante. ¿Desea continuar?'
+        : 'Agent Angel is an autonomous AI specialist engineered to handle complete First Notice of Loss intake 24/7 with zero hold times and full ACORD compliance. On this demo line, there are no <phoneme alphabet="ipa" ph="laɪv">live</phoneme> operators — Angel completes the full intake, captures facts of loss, audits compliance in real time, and generates your ACORD file instantly. Shall we continue?');
+    session.transcript += '\nCaller: ' + userSpeech;
+    session.transcript += '\nDemo Host: ' + text;
+    return { speechChunks: [{ voice: 'narrator', text }], isFinal: false };
+  }
+  const isLangSwitch = digits === '1' || digits === '2' || /\b(español|espanol|english|ingl[eé]s)\b/i.test(userSpeech || '');
+  // VOICE-LANGSWITCH-CONSUME-01: A language switch must NEVER consume/swallow substantive caller speech.
+  // Check if speech contains substantive content beyond bare language selection cues.
+  const speechWithoutLangCues = (userSpeech || '')
+    .replace(/\b(por favor|please|en|in|hablo|hablar|speak|speaking|quiero|prefer|i prefer|prefiero|switch to|change to|cambiar a|oprimo|press|option|opci[óo]n)\b/gi, '')
+    .replace(/\b(español|espanol|spanish|english|ingl[eé]s|1|2|uno|dos)\b/gi, '')
+    .replace(/[.,!?¡¿]/g, '')
+    .trim();
+  const isSubstantiveSpeech = speechWithoutLangCues.length >= 3;
+  const isBareLangSwitch = isLangSwitch && !isSubstantiveSpeech;
+
+  if (isSilenceTimeout || isLowConfidence || isBareLangSwitch || !userSpeech) {
+    let text;
+    if (isBareLangSwitch && (digits === '2' || /\b(español|espanol)\b/i.test(userSpeech || ''))) {
+      text = session.specialist === 'plumbing'
+        ? 'Entendido. Angel le atenderá en español tan pronto nos conectemos. Para personalizar esta demostración de plomería en vivo, ¿cuál es su nombre y el nombre de su empresa?'
+        : 'Entendido. Angel le atenderá en español tan pronto nos conectemos. Para personalizar esta demostración de recepción de reclamos en vivo, ¿cuál es su nombre y el nombre de su empresa?';
+    } else if (isBareLangSwitch && (digits === '1' || /\b(english|ingl[eé]s)\b/i.test(userSpeech || ''))) {
+      text = session.specialist === 'plumbing'
+        ? 'Understood. Angel will assist you in English as soon as we connect. To personalize this <phoneme alphabet="ipa" ph="laɪv">live</phoneme> plumbing demonstration, what is your name and company name?'
+        : 'Understood. Angel will assist you in English as soon as we connect. To personalize this <phoneme alphabet="ipa" ph="laɪv">live</phoneme> claims intake demonstration, what is your name and company name?';
+    } else if (isLowConfidence) {
+      text = lang === 'es'
+        ? "No pude escucharle bien — ¿tiene alguna pregunta sobre la demostración, o cuál es su nombre y empresa para comenzar?"
+        : "I didn't quite hear that — feel free to ask any questions about the demo, or share your name and company to get started.";
+    } else if (isSilenceTimeout || !userSpeech) {
+      text = lang === 'es'
+        ? "Tómese su tiempo. Cuando guste, ¿cuál es su nombre y el nombre de su empresa, o tiene alguna pregunta antes de iniciar?"
+        : "Take your time. Whenever you're ready, what is your name and company, or let me know if you have any questions before we begin.";
+    } else {
+      text = session.specialist === 'plumbing' ? H.openPlumbing : H.open;
+    }
+    session.transcript += '\nDemo Host: ' + text;
+    return { speechChunks: [{ voice: 'narrator', text }], isFinal: false };
+  }
+
+  if (userSpeech && claimsIntakeEngine && typeof claimsIntakeEngine.normalizeClaimsAsrSpeech === 'function') {
+    userSpeech = claimsIntakeEngine.normalizeClaimsAsrSpeech(userSpeech);
+  }
+  if (userSpeech) {
+    userSpeech = userSpeech.replace(/\bthings\s+manager\b/gi, 'Claims Manager');
+    const hostPct = userSpeech.match(/^\s*(\d{1,3}(?:\.\d+)?)\s*(?:%|percent|por ciento)\s*[.?!]*$/i);
+    if (hostPct) session.fnolData.callerEstimatedAuditPct = hostPct[1] + '%';
+  }
+  const hostIntent = classifyHostIntent(userSpeech);
+  const explicitDesktopCue = /\b(at my desk|on a desktop|on my computer|landline|office line|desk phone|don'?t text|do not text|no text|escritorio|computadora|no env[ií]e mensajes)\b/i.test(userSpeech || '');
+  const explicitMobileSmsCue = /\b(yes.*text|text me|send.*(?:text|link)|on my (?:mobile|cell)|calling from (?:a |my )?(?:mobile|cell)|m[óo]vil|celular|env[ií](?:a|e)(?:me)? el enlace)\b/i.test(userSpeech || '') && !/\b(no|don't|do not|never)\b/i.test(userSpeech || '');
+  if (explicitDesktopCue) {
+    session.nearComputer = true;
+    session.callerDeviceType = 'desktop_landline';
+    session.hostSmsConfirmed = false;
+    session.smsConsent = false;
+    session.smsOptIn = false;
+    if (session.fnolData) session.fnolData.smsConsent = false;
+  } else if (explicitMobileSmsCue) {
+    session.callerRequestedLiveSms = true;
+    session.callerDeviceType = 'mobile';
+    session.hostSmsConfirmed = true;
+    session.smsConsent = true;
+    session.smsOptIn = true;
+    if (session.fnolData) session.fnolData.smsConsent = true;
+  }
+
+  // Extract company and caller identity ONLY if not already captured AND not a pure scenario/start command
+  let idResult = null;
+  if (!session.hostCallerName && hostIntent !== 'START_DEMO') {
+    idResult = customerIdentity.extractCallerIdentity(userSpeech);
+    if (idResult) {
+      session.fnolData.callerName = idResult.displayName;
+      session.hostCallerName = idResult.displayName;
+      session.hostSpokenGreeting = idResult.spokenGreeting;
+      if (idResult.detectedCompany && !session.companyName) {
+        session.fnolData.companyName = idResult.detectedCompany;
+        session.companyName = idResult.detectedCompany;
+        session.carrierName = idResult.detectedCompany;
+      }
+      if (session.ticket) session.ticket.callerName = idResult.displayName;
+      session.askedSlots = session.askedSlots || [];
+      if (!session.askedSlots.includes('callerName')) session.askedSlots.push('callerName');
+    }
+  }
+  // 2nd Listener Identity, Role/Position & Company Confirmation across open-ended questions
+  if (userSpeech && typeof secondListenerRagEngine.auditCallerIdentityAndRole === 'function') {
+    secondListenerRagEngine.auditCallerIdentityAndRole(userSpeech, session);
+  }
+  if (!session.companyName && hostIntent !== 'START_DEMO') {
+    const compExt = extractCompany(userSpeech);
+    if (compExt) {
+      session.fnolData.companyName = compExt;
+      session.companyName = compExt;
+      session.carrierName = compExt;
+    }
+  }
+  const cleanName = session.hostCallerName || (idResult ? idResult.displayName : null);
+
+  // ── STRICT 2-ATTEMPT HARD CAP + SPELL-BACK CONFIRMATION ON NAME CAPTURE (Zero 6-Time Loops!) ──
+  session.hostNameAttempts = (session.hostNameAttempts || 0) + 1;
+  if (session.awaitingHostSpellConfirm) {
+    session.awaitingHostSpellConfirm = false;
+    session.hostNameLocked = true;
+    const semConfirm = customerIdentity.evaluateAnswerSemantics(userSpeech, 'YES_NO_CONSENT');
+    if (semConfirm.polarity !== 'AFFIRMATIVE') {
+      const spelledId = customerIdentity.extractCallerIdentity(userSpeech);
+      if (spelledId && spelledId.displayName) {
+        session.fnolData.callerName = spelledId.displayName;
+        session.hostCallerName = spelledId.displayName;
+        session.hostSpokenGreeting = spelledId.spokenGreeting;
+      }
+    }
+  } else if (
+    !session.hostNameLocked &&
+    !session.discoveryShown &&
+    session.hostNameAttempts === 1 &&
+    idResult &&
+    idResult.displayName &&
+    idResult.plausibilityScore < 0.62 &&
+    !idResult.isKnownFirstName &&
+    idResult.displayName.trim().split(/\s+/).length >= 2 &&
+    !hostIntent.startsWith('Q_') &&
+    hostIntent !== 'START_DEMO' &&
+    !/\b(flood|hail|collision|crash|accident|theft|glass|tow|ready|start|go ahead)\b/i.test(userSpeech || '')
+  ) {
+    // Low-confidence phonetic capture on Attempt 1: spell back once for confirmation, then hard-lock on Attempt 2!
+    session.awaitingHostSpellConfirm = true;
+    session.hostSpellBackAsked = true;
+    const spellStr = idResult.spellBackLetters || customerIdentity.formatSpellBackLetters(idResult.displayName);
+    const spellMsg = (H.spellBackConfirm || "Just to make sure I have your name accurate — I heard {NAME}, spelled {SPELL_BACK}. Is that right, or could you spell your first and last name?")
+      .replace('{NAME}', idResult.displayName)
+      .replace('{SPELL_BACK}', spellStr);
+    session.transcript += '\nCaller: ' + userSpeech;
+    session.transcript += '\nDemo Host: ' + spellMsg;
+    return {
+      speechChunks: [{ voice: 'narrator', text: spellMsg }],
+      isFinal: false
+    };
+  } else if (session.hostNameAttempts >= 2) {
+    // Strict 2-attempt cap: never ask for the caller's name a 3rd, 4th, 5th, or 6th time!
+    session.hostNameLocked = true;
+  }
+
+  // ── 2ND LISTENER: HOST PERIL & PHONETIC AMBIGUITY VALIDATOR ──
+  // If caller says "hair claim", "bear claim", etc. to Demo Host Matthew, Matthew must NOT guess or blindly hand off.
+  // He asks: "Sorry, I didn't catch that — I heard 'hair claim' or something like that. Did you mean a hail claim..."
+  if (session.specialist !== 'plumbing' && userSpeech) {
+    const hostPerilCheck = secondListenerRagEngine.validateHostAndPerilTurn(userSpeech, session, { language: lang, stage: 'host_discovery' });
+    if (hostPerilCheck && hostPerilCheck.action === 'CLARIFY_AMBIGUOUS_PERIL') {
+      session.hostPhase = 'discovery';
+      session.discoveryShown = true;
+      session.transcript += '\nCaller: ' + userSpeech;
+      session.transcript += '\nDemo Host: ' + hostPerilCheck.text;
+      return {
+        speechChunks: [{ voice: 'narrator', text: hostPerilCheck.text }],
+        isFinal: false
+      };
+    }
+    if (hostPerilCheck && hostPerilCheck.action === 'CLARIFICATION_RESOLVED') {
+      session.lossType = hostPerilCheck.resolvedPeril;
+      session.fnolData.stagedPeril = hostPerilCheck.resolvedPeril;
+      session.hostPhase = 'discovery';
+      session.discoveryShown = true;
+    }
+  }
+
+  // Stage any scenario/peril named by the caller (e.g. "comp loss", "flood", "hail", "collision", "burst pipe")
+  const isCompPeril = /\b(comp|comp loss|comprehensive|comprehensive loss|comprehensive claim|cobertura amplia)\b/i.test(userSpeech);
+  const isClaimsPeril = isCompPeril || /\b(flood|water|occupied|collision|crash|accident|rear[- ]?end|hit|hail|storm|theft|stolen|glass|windshield|towing|breakdown|fire|vandalism|falling object|choque|inundaci[óo]n|granizo|robo)\b/i.test(userSpeech);
+  const isPlumbingPeril = /\b(burst pipe|pipe burst|water heater|leak|leaking|flooding|toilet|clog|drain|sewer|gas leak|crawlspace|slab leak|calentador|fuga|tuber[íi]a)\b/i.test(userSpeech);
+
+  if (session.specialist === 'plumbing' && isPlumbingPeril) {
+    session.stagedScenario = userSpeech.trim();
+  } else if (session.specialist !== 'plumbing' && isClaimsPeril) {
+    const specificDetected = claimsIntakeEngine.detectLossType(userSpeech);
+    if (/\b(flood|water|occupied|inundaci[óo]n|agua)\b/i.test(userSpeech)) {
+      session.fnolData.stagedPeril = 'flood';
+      session.lossType = 'flood';
+    } else if (specificDetected) {
+      session.fnolData.stagedPeril = specificDetected;
+      session.lossType = specificDetected;
+    } else if (isCompPeril) {
+      session.fnolData.coverageType = 'Comprehensive';
+      session.fnolData.stagedPeril = 'comprehensive';
+      session.fnolData.lossTypeText = lang === 'es' ? 'cobertura amplia' : 'comprehensive';
+    }
+  }
+
+  const hasSelfIntroIdentity = Boolean((idResult && idResult.displayName) || session.hostCallerName);
+  const isSelfIntroTurn = !session.discoveryShown && session.hostPhase !== 'discovery' && hasSelfIntroIdentity && !/\b(yesterday|last night|this morning|today|hour ago|driving|parked|rear-ended|flooded|hailstorm|hit my|ayer|anoche|estacionado|choc[óo])\b/i.test(userSpeech);
+  const hasStagedPeril = Boolean(session.lossType || (session.fnolData && session.fnolData.stagedPeril) || session.stagedScenario);
+  const isReady = hostIntent === 'START_DEMO' || (hasStagedPeril && (session.discoveryShown || session.hostPhase === 'discovery')) || /\b(ready|let's start|lets start|let's go|lets go|go ahead|start the demo|start demo|connect me|jump in|begin|proceed|start intake|start now|let's do it|lets do it|listo|comenzar|adelante|dale|conectar)\b/i.test(userSpeech);
+  const isNarrative = session.specialist === 'plumbing'
+    ? (/\b(leaking|broken|burst|emergency|need|faucet|sink|pipe|toilet|water|fuga|tuber[íi]a|inundaci[óo]n)\b/i.test(userSpeech) && userSpeech.split(/\s+/).length >= 4)
+    : (!isSelfIntroTurn && claimsIntakeEngine.isSubstantiveStory(userSpeech) && !/\b(?:i(?:'d| would) like to (?:do|test|try)|i want to (?:do|test|try)|let's (?:do|test|try))\b/i.test(userSpeech));
+
+  // 2nd Listener Phonetic / Out-of-Context Phrase Verification for Demo Host Matthew
+  if (userSpeech && (!isNarrative || session.pendingNarrativeVerification) && typeof secondListenerRagEngine.validateNarrativePhraseTurn === 'function') {
+    const hostNavCheck = secondListenerRagEngine.validateNarrativePhraseTurn(userSpeech, session, { language: lang, stage: 'host_discovery', specialist: session.specialist || 'claims' });
+    if (hostNavCheck && hostNavCheck.action === 'CLARIFY_NARRATIVE_PHRASE') {
+      session.hostPhase = 'discovery';
+      session.discoveryShown = true;
+      session.transcript += '\nCaller: ' + userSpeech;
+      session.transcript += '\nDemo Host: ' + hostNavCheck.text;
+      return {
+        speechChunks: [{ voice: 'narrator', text: hostNavCheck.text }],
+        isFinal: false
+      };
+    }
+  }
+
+  // If caller is asking questions, chatting, or checking existing claim status right upfront:
+  // Answer immediately instead of ignoring the question or repeating canned prompts!
+  const isSmsConsentReply = Boolean(
+    session.awaitingHostSmsConfirm &&
+    /^(?:yes|yeah|yep|sure|okay|ok|please|no|nope|s[íi]|claro)\b/i.test((userSpeech || '').trim()) &&
+    !/\b(how|what|why|who|where|when|cost|price|pricing|audit|warm transfer|guidewire|security)\b/i.test(userSpeech || '')
+  );
+  const isDeclarativeQuestion = !isSmsConsentReply && /\b(i want to know|i'd like to know|i would like to know|wondering if|curious if|will i be able|am i going to be able|is the sms|will the sms|does the sms)\b/i.test(userSpeech || '');
+  const isQuestionUtterance = !isSmsConsentReply && (hostIntent.startsWith('Q_') || isDeclarativeQuestion || (/\?|^(how|what|can you|does (it|the)|tell me|is it|who|why|where)\b/i.test((userSpeech || '').trim()) && !/\b(accident|collision|damage|hit|rear|crash|loss|car|truck|vehicle|hail|flood|theft|stolen|burst|pipe|leak|faucet)\b/i.test(userSpeech)));
+  if (isQuestionUtterance) {
+    session.hostPhase = 'discovery';
+    session.discoveryShown = true;
+    if (session.specialist !== 'plumbing' && session.hostSmsConfirmed === undefined) {
+      session.awaitingHostSmsConfirm = true;
+    }
+    const ragMatch = (hostIntent === 'Q_LIVE_DEMO_VISIBILITY' || hostIntent === 'Q_AUDIT_ADDON' || hostIntent === 'Q_WARM_TRANSFER' || hostIntent === 'Q_MAP_PINPOINT' || hostIntent === 'Q_PRICING' || hostIntent === 'Q_AUDIT')
+      ? null
+      : secondListenerRagEngine.query(userSpeech, { specialist: session.specialist, language: lang, stage: 'start' });
+    if (ragMatch && ragMatch.id !== 'Q-CUSTOM-DEFERRED' && ragMatch.speechChunks && ragMatch.speechChunks.length > 0) {
+      session.transcript += '\nCaller: ' + userSpeech;
+      session.transcript += '\nDemo Host: ' + ragMatch.speechChunks.map(c => c.text).join(' ');
+      return {
+        speechChunks: ragMatch.speechChunks,
+        isFinal: false
+      };
+    }
+    session.transcript += '\nCaller: ' + userSpeech;
+    const answer = getHostQuestionAnswer(hostIntent.startsWith('Q_') ? hostIntent : 'Q_GENERAL', lang, {
+      name: session.hostSpokenGreeting || cleanName || session.hostCallerName,
+      company: session.fnolData?.companyName || session.companyName,
+      specialist: session.specialist
+    });
+    const endsWithQuestion = /[?¿]\s*$/.test(answer.trim());
+    const hostTopicEcho = (() => {
+      if (lang === 'es' || !userSpeech) return '';
+      const topicM = String(userSpeech).match(/\b(warm transfer|guidewire|duck creek|pricing|cost|pilot|108|axirate|audit|spanish|bilingual|security|soc\s*2|texas\s*4101|hi\s*marley|photos?|map\s*pinpoint)\b/i);
+      return topicM ? `Glad you asked about ${topicM[1].toLowerCase()} — ` : '';
+    })();
+    const followPrompt = endsWithQuestion ? '' : (lang === 'es'
+      ? (session.specialist === 'plumbing' ? ' ¿Tiene alguna otra duda, o está listo para probar la llamada con Angel?' : ' ¿Qué otra pregunta tiene, o qué tipo de siniestro le gustaría probar hoy con Angel?')
+      : (session.specialist === 'plumbing' ? ' What other questions do you have, or are you ready to jump into the demo with Angel?' : ' What other questions do you have, or what specific type of claim would you like to test today with Angel?'));
+    const personalizedAnswer = hostTopicEcho && !/^(?:That is|Yes\s*—|Oh,|You)/i.test(answer)
+      ? (hostTopicEcho + answer.charAt(0).toLowerCase() + answer.slice(1))
+      : answer;
+    const fullText = (personalizedAnswer + (followPrompt ? ' ' + followPrompt : '')).trim();
+    session.transcript += '\nDemo Host: ' + fullText;
+    return {
+      speechChunks: [{ voice: 'narrator', text: fullText }],
+      isFinal: false
+    };
+  }
+
+  // ── MATTHEW SMS CONFIRMATION GATE & DESKTOP FALLBACK (Never Skip Unconfirmed SMS!) ──
+  const isDrivingNow = /\b(driving|on the road|in my car|behind the wheel|manejando|conduciendo)\b/i.test(userSpeech || '');
+  if (session.specialist !== 'plumbing' && (session.awaitingDesktopFallbackConfirm || (session.awaitingHostSmsConfirm && affirmative(userSpeech, digits) === false && isDrivingNow))) {
+    session.hostSmsConfirmed = false;
+    session.smsConsent = false;
+    session.fnolData.smsConsent = false;
+    session.awaitingHostSmsConfirm = false;
+    session.awaitingDesktopFallbackConfirm = false;
+    const deskYes = affirmative(userSpeech, digits);
+    session.nearComputer = deskYes === true && !isDrivingNow;
+    if (!isReady && !isNarrative && !session.lossType && !session.fnolData?.stagedPeril) {
+      const askText = (deskYes === false || isDrivingNow)
+        ? (H.drivingFallbackAskScenario || H.desktopFallbackAskScenario)
+        : H.desktopFallbackAskScenario;
+      session.transcript += '\nCaller: ' + userSpeech;
+      session.transcript += '\nDemo Host: ' + askText;
+      return {
+        speechChunks: [{ voice: 'narrator', text: askText }],
+        isFinal: false,
+        smsConsent: false
+      };
+    }
+  } else if (false && session.specialist !== 'plumbing' && session.awaitingDesktopFallbackConfirm) {
+    const deskYes = affirmative(userSpeech, digits);
+    session.nearComputer = deskYes === true;
+    session.awaitingDesktopFallbackConfirm = false;
+    if (!isReady && !isNarrative && !session.lossType && !session.fnolData?.stagedPeril) {
+      session.transcript += '\nCaller: ' + userSpeech;
+      session.transcript += '\nDemo Host: ' + H.desktopFallbackAskScenario;
+      return {
+        speechChunks: [{ voice: 'narrator', text: H.desktopFallbackAskScenario }],
+        isFinal: false
+      };
+    }
+  } else if (session.specialist !== 'plumbing' && session.awaitingHostSmsConfirm) {
+    const smsDecision = explicitDesktopCue ? false : (explicitMobileSmsCue ? true : affirmative(userSpeech, digits));
+    if (smsDecision === true) {
+      session.hostSmsConfirmed = true;
+      session.smsConsent = true;
+      session.smsOptIn = true;
+      session.fnolData.smsConsent = true;
+      session.awaitingHostSmsConfirm = false;
+      if (!isReady && !isNarrative && !session.lossType && !session.fnolData?.stagedPeril) {
+        session.transcript += '\nCaller: ' + userSpeech;
+        session.transcript += '\nDemo Host: ' + H.smsConfirmedAskScenario;
+        return {
+          speechChunks: [{ voice: 'narrator', text: H.smsConfirmedAskScenario }],
+          isFinal: false,
+          smsConsent: true
+        };
+      }
+    } else if (smsDecision === false) {
+      session.hostSmsConfirmed = false;
+      session.smsConsent = false;
+      session.smsOptIn = false;
+      session.fnolData.smsConsent = false;
+      session.awaitingHostSmsConfirm = false;
+      if (explicitDesktopCue) {
+        session.nearComputer = true;
+        if (!isReady && !isNarrative && !session.lossType && !session.fnolData?.stagedPeril) {
+          session.transcript += '\nCaller: ' + userSpeech;
+          session.transcript += '\nDemo Host: ' + H.desktopFallbackAskScenario;
+          return {
+            speechChunks: [{ voice: 'narrator', text: H.desktopFallbackAskScenario }],
+            isFinal: false,
+            smsConsent: false
+          };
+        }
+      } else {
+        session.awaitingDesktopFallbackConfirm = true;
+        session.transcript += '\nCaller: ' + userSpeech;
+        session.transcript += '\nDemo Host: ' + H.desktopFallbackPrompt;
+        return {
+          speechChunks: [{ voice: 'narrator', text: H.desktopFallbackPrompt }],
+          isFinal: false,
+          smsConsent: false
+        };
+      }
+    } else if (!session.hostSmsFollowUpAsked) {
+      // Caller did NOT confirm either way (yes or no) — Matthew MUST ask a follow-up question and never skip it!
+      session.hostSmsFollowUpAsked = true;
+      session.transcript += '\nCaller: ' + userSpeech;
+      session.transcript += '\nDemo Host: ' + H.smsConfirmFollowUp;
+      return {
+        speechChunks: [{ voice: 'narrator', text: H.smsConfirmFollowUp }],
+        isFinal: false
+      };
+    } else {
+      // After follow-up was already asked once, if caller still jumps straight to scenario without yes/no, default safely and proceed
+      session.awaitingHostSmsConfirm = false;
+    }
+  }
+
+  // Upfront Demo Discovery Gate: When caller introduces themselves (even if they asked a question first!),
+  // explain the 3-part demo roadmap & ask if they can receive the short live SMS link before starting with Angel.
+  if (userSpeech && /\b(vp|vice president|chief|director|manager|supervisor|operations|head of|adjuster|examiner|investigat|lead|trainer|owner|president|ceo|founder|analyst|counsel)\b/i.test(userSpeech)) {
+    session.explicitRoleCaptured = userSpeech.trim().slice(0, 120);
+    session.callerRole = classifyCallerRole(userSpeech);
+    session.fnolData.callerRole = session.explicitRoleCaptured;
+    session.awaitingRoleAtCarrierQuestion = false;
+  } else if (session.awaitingRoleAtCarrierQuestion && userSpeech) {
+    session.explicitRoleCaptured = userSpeech.trim().slice(0, 120);
+    session.callerRole = classifyCallerRole(userSpeech);
+    session.fnolData.callerRole = session.explicitRoleCaptured;
+    session.awaitingRoleAtCarrierQuestion = false;
+  }
+  if (session.awaitingCarrierQuestion && userSpeech) {
+    session.awaitingCarrierQuestion = false;
+    if (!session.companyName) {
+      const cleanedCarrier = userSpeech.replace(/^(?:i(?:'m|\s+am)\s+(?:with|at|for)\s+|currently\s+(?:with|at)\s+|we(?:'re|\s+are)\s+(?:with|at)\s+|uh\s+|um\s+)/i, '').split(/\b(?:and\s+(?:used\s+to|in\s+the\s+past|previously|before)|used\s+to\s+be|previously)\b/i)[0].replace(/[.?!]+$/, '').trim();
+      if (cleanedCarrier && cleanedCarrier.length >= 2 && !/^(?:no|none|nothing|n\/a)$/i.test(cleanedCarrier)) {
+        session.companyName = cleanedCarrier.slice(0, 80);
+        session.fnolData.companyName = session.companyName;
+        session.carrierName = session.companyName;
+      }
+    }
+  }
+  if (!session.discoveryShown && !isReady && !isNarrative) {
+    session.transcript += '\nCaller: ' + userSpeech;
+    session.hostPhase = 'discovery';
+    session.discoveryShown = true;
+    const effectiveName = cleanName || session.hostCallerName || session.fnolData?.callerName || '';
+    const spokenGreeting = session.hostSpokenGreeting || (effectiveName ? (effectiveName.startsWith('Mr.') || effectiveName.startsWith('Dr.') || effectiveName.startsWith('Mrs.') || effectiveName.startsWith('Ms.') ? effectiveName : effectiveName.split(' ')[0]) : '');
+    const compStr = session.fnolData?.companyName || session.companyName || '';
+    const nameWithCompany = spokenGreeting
+      ? (compStr && !/^(?:ai\s+)?agent\s+angel$/i.test(compStr) ? `${spokenGreeting} from ${compStr}` : spokenGreeting)
+      : '';
+    const switchAck = isLangSwitch
+      ? (lang === 'es' ? 'Entendido, con gusto en español. ' : 'Understood, switching to English. ')
+      : '';
+
+    if (session.specialist !== 'plumbing' && session.hostSmsConfirmed === true) {
+      session.awaitingHostSmsConfirm = false;
+      const fastMobileAsk = lang === 'es'
+        ? `${switchAck}${nameWithCompany ? `Mucho gusto, ${nameWithCompany}. ` : ''}Precargué una póliza y vehículo de muestra y le estoy enviando el enlace corto en vivo a su teléfono móvil ahora mismo. ¿Tiene alguna pregunta antes de comenzar, o qué escenario de reclamo desea probar con Angel?`
+        : `${switchAck}${nameWithCompany ? `Great to meet you, ${nameWithCompany}! ` : ''}I've preloaded a sample policy and vehicle, and I'm texting that single short <phoneme alphabet="ipa" ph="laɪv">live</phoneme> demo link to your mobile phone right now. Do you have any questions before we start, or what claim scenario would you like to test with Angel?`;
+      session.transcript += '\nDemo Host: ' + fastMobileAsk;
+      return {
+        speechChunks: [{ voice: 'narrator', text: fastMobileAsk }],
+        isFinal: false,
+        smsConsent: true
+      };
+    }
+    if (session.specialist !== 'plumbing' && session.nearComputer === true && session.hostSmsConfirmed === false) {
+      session.awaitingHostSmsConfirm = false;
+      const fastDeskAsk = lang === 'es'
+        ? `${switchAck}${nameWithCompany ? `Mucho gusto, ${nameWithCompany}. ` : ''}Perfecto — no enviaré mensajes de texto y puede seguir su Informe de Resumen en vivo desde su computadora en ai agent angel punto com diagonal uat. ¿Tiene alguna pregunta antes de comenzar, o qué escenario desea probar con Angel?`
+        : `${switchAck}${nameWithCompany ? `Great to meet you, ${nameWithCompany}! ` : ''}Perfect — I won't send any texts, and you can follow your <phoneme alphabet="ipa" ph="laɪv">live</phoneme> Claim Call Summary Report right at your desk at ai agent angel dot com slash uat. Do you have any questions first, or what claim scenario would you like to test with Angel?`;
+      session.transcript += '\nDemo Host: ' + fastDeskAsk;
+      return {
+        speechChunks: [{ voice: 'narrator', text: fastDeskAsk }],
+        isFinal: false,
+        smsConsent: false
+      };
+    }
+
+    if (session.specialist !== 'plumbing' && session.hostSmsConfirmed === undefined) {
+      session.awaitingHostSmsConfirm = true;
+    }
+    let discoveryText;
+    if (session.specialist === 'plumbing') {
+      discoveryText = switchAck + (nameWithCompany
+        ? H.discoveryPromptPlumbing.replace('{NAME}', nameWithCompany)
+        : H.discoveryPromptPlumbingNoName);
+    } else {
+      discoveryText = switchAck + (nameWithCompany
+        ? H.discoveryPrompt.replace('{NAME}', nameWithCompany)
+        : H.discoveryPromptNoName);
+    }
+
+    session.transcript += '\nDemo Host: ' + discoveryText;
+    return {
+      speechChunks: [{ voice: 'narrator', text: discoveryText }],
+      isFinal: false
+    };
+  }
+
+  if (session.hostPhase === 'discovery' || session.hostPhase === 'chat' || !session.hostPhase || session.hostPhase === 'role') {
+    const passSpeech = isNarrative ? userSpeech : '';
+    if (!passSpeech) {
+      session.transcript += '\nCaller: ' + userSpeech;
+    }
+    session.stagedCallerContext = [session.stagedCallerContext, userSpeech].filter(Boolean).join(' | ').slice(-320);
+    session.hostRole = userSpeech.slice(0, 160);
+    session.callerRole = session.callerRole || classifyCallerRole(userSpeech);
+    session.fnolData.demoProspect = session.hostRole; // threads into archive + dashboard
+
+    // Pre-populate Demo Policy Details for Abridged FNOL so the highlight is the Claim Call Summary Report
+    if (session.specialist !== 'plumbing') {
+      session.abridgedDemo = true;
+      if (!session.fnolData.policyNumber) session.fnolData.policyNumber = 'PA-8849201-NAT';
+      if (!session.fnolData.vehicleInfo) {
+        session.fnolData.vehicleInfo = 'Not captured';
+        session.fnolData._vehiclePreloaded = true;
+      }
+      const preservedSmsConsent = Boolean(session.smsConsent || session.smsOptIn || session.fnolData.smsConsent);
+      session.smsConsent = preservedSmsConsent;
+      session.smsOptIn = preservedSmsConsent;
+      session.fnolData.smsConsent = preservedSmsConsent;
+      session.askedSlots = Array.from(new Set([...(session.askedSlots || []), 'callerName', 'policyNumber']));
+    }
+
+    // Transition from Demo Host Matthew to Agent Angel (with DemoHandoffEnvelope prompt isolation)
+    session.hostPhase = null;
+    session.skipGreetingPreamble = true;
+    if (typeof postPickupComposer.buildDemoHandoffEnvelope === 'function') {
+      session.demoHandoffState = postPickupComposer.buildDemoHandoffEnvelope(session, 'ANGEL_FNOL');
+    }
+
+    const compStr = session.fnolData?.companyName || session.companyName || '';
+    const effectiveName = cleanName || session.hostCallerName || session.fnolData?.callerName || '';
+    const spokenGreeting = session.hostSpokenGreeting || (effectiveName ? (effectiveName.startsWith('Mr.') || effectiveName.startsWith('Dr.') || effectiveName.startsWith('Mrs.') || effectiveName.startsWith('Ms.') ? effectiveName : effectiveName.split(' ')[0]) : '');
+    const nameGreeting = spokenGreeting ? (lang === 'es' ? `Excelente, ${spokenGreeting}. ` : `Excellent, ${spokenGreeting}. `) : '';
+
+    let handoffText;
+    const prePopNoteEn = !session.discoveryShown
+      ? ` I've preloaded a sample policy and vehicle so you can reach your Claim Summary Report right away.`
+      : '';
+    if (session.specialist === 'plumbing') {
+      handoffText = lang === 'es'
+        ? `${nameGreeting}${H.handoffPlumbing}`
+        : `${nameGreeting}${H.handoffPlumbing}`;
+    } else if (lang === 'es') {
+      handoffText = compStr
+        ? `${nameGreeting}Conectándole ahora con AI Agent Angel para su recepción en vivo con ${compStr}.`
+        : `${nameGreeting}Conectándole ahora con AI Agent Angel para su recepción en vivo.`;
+    } else {
+      handoffText = compStr
+        ? `${nameGreeting}Connecting you now to AI Agent Angel for your First Notice of Loss demo with ${compStr}.${prePopNoteEn}`
+        : `${nameGreeting}Connecting you now to AI Agent Angel for your <phoneme alphabet="ipa" ph="laɪv">live</phoneme> express First Notice of Loss intake.${prePopNoteEn}`;
+    }
+
+    session.transcript += '\nDemo Host: ' + handoffText;
+
+    const first = session.specialist === 'plumbing'
+      ? specialistEngines.evaluateTurn(session, passSpeech, { language: lang, isSilenceTimeout: false, isLowConfidence: false })
+      : claimsIntakeEngine.evaluateTurn(session, passSpeech, { language: lang, isSilenceTimeout: false, isLowConfidence: false });
+    return {
+      speechChunks: [{ voice: 'narrator', text: handoffText, pause: 1 }].concat(first.speechChunks),
+      isFinal: first.isFinal,
+      smsConsent: session.smsConsent !== undefined ? session.smsConsent : first.smsConsent
+    };
+  }
+  return { speechChunks: [{ voice: 'narrator', text: H.handoff, pause: 1 }], isFinal: false };
+}
+
+function classifySalesPain(speechText) {
+  if (!speechText) return 'GENERAL';
+  const lower = speechText.toLowerCase();
+  if (lower.includes('tow') || lower.includes('towing') || lower.includes('storage') || lower.includes('remolque') || lower.includes('grúa') || lower.includes('grua') || lower.includes('low to no touch')) {
+    return 'TOWING';
+  }
+  if (lower.includes('document') || lower.includes('missing document') || lower.includes('follow up') || lower.includes('police report') || lower.includes('documento') || lower.includes('seguimiento')) {
+    return 'DOCUMENTS';
+  }
+  if (lower.includes('surge') || lower.includes('catastrophe') || lower.includes('cat ') || lower.includes('volume') || lower.includes('backlog') || lower.includes('catástrofe') || lower.includes('volumen')) {
+    return 'SURGE';
+  }
+  if (lower.includes('complian') || lower.includes('audit') || lower.includes('qa') || lower.includes('quality') || lower.includes('cumplimiento') || lower.includes('auditor') || lower.includes('axirate') || lower.includes('summary sheet')) {
+    return 'COMPLIANCE';
+  }
+  if (lower.includes('photo') || lower.includes('picture') || lower.includes('siu') || lower.includes('exif') || lower.includes('fraud') || lower.includes('metadata') || lower.includes('foto') || lower.includes('fraude')) {
+    return 'SIU_PHOTO';
+  }
+  if (lower.includes('cost') || lower.includes('expense') || lower.includes('lae') || lower.includes('budget') || lower.includes('costo') || lower.includes('gasto')) {
+    return 'COST';
+  }
+  return 'GENERAL';
+}
+
+function affirmative(speechText, digits) {
+  if (digits === '1') return true;
+  if (digits === '2') return false;
+  if (!speechText) return null;
+  const lower = speechText.toLowerCase();
+  // Veto negative expressions first (e.g. "claro que no", "para nada", "I couldn't do not")
+  if (/\b(no|not now|nope|para nada|claro que no|ahora no|no gracias|do not|don't|cannot|can't|couldn't)\b/i.test(lower)) return false;
+  // Require accented 'sí' to avoid matching Spanish conditional 'si' (if)
+  if (/\b(yes|yeah|sure|please|claro|dale|por favor|enlace)\b/i.test(lower) || /(?:^|\s|[.,!])sí(?:\s|$|[.,!])/iu.test(lower)) return true;
+  // Compositional Semantic Fallback (handles contrast clauses "I was going to say no, but yes go ahead" & double negatives "no problem / why not")
+  if (customerIdentity && typeof customerIdentity.evaluateAnswerSemantics === 'function') {
+    const sem = customerIdentity.evaluateAnswerSemantics(speechText, 'YES_NO_CONSENT');
+    if (sem && sem.satisfied && (sem.value === true || sem.value === false)) return sem.value;
+  }
+  return null;
+}
+
+function extractNextStepStakeholderAndMeeting(speechText, session) {
+  if (!speechText || typeof speechText !== 'string') return { matched: false };
+  const text = speechText.trim();
+  const lower = text.toLowerCase();
+  session.fnolData = session.fnolData || {};
+
+  // Detect stakeholder roles or names mentioned for the next conversation (ordered most-specific first)
+  const rolePatterns = [
+    /\b((?:Vicepresidente|Director|Directora|Gerente|Jefe|L[íi]der)\s+de\s+(?:Siniestros|Reclamos|Operaciones|Calidad|TI|Tecnolog[íi]a)(?:\s*,\s*[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)?)?)/i,
+    /\b((?:Guidewire|Duck Creek|IT|Claims|QA|Compliance|SIU)\s+(?:IT\s+)?(?:Director|Lead|Architect|VP|Manager|Head)(?:\s*,\s*[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)?)/i,
+    /\b((?:VP|Vice President|Chief Claims Officer|Chief Compliance Officer|Chief Information Security Officer|CISO|CCO|CIO|CTO|Director|Head|Manager|SVP|EVP|General Counsel)(?:\s+of\s+(?:Claims(?:\s+Operations)?|Operations|QA|Quality(?:\s+Assurance)?|IT|Technology|SIU|Underwriting|Subrogation|Casualty(?:\s+Claims)?|Client\s+Services|Express\s+Claims))?(?:\s*,\s*[A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)?)/,
+    /\b([A-Z][a-z]+\s+[A-Z][a-z]+\s*,\s*(?:our\s+|the\s+)?(?:VP|Vice President|Chief Claims Officer|CCO|CIO|CTO|Director|Head|Manager|Lead)(?:\s+of\s+[A-Za-z\s&]+)?)/
+  ];
+
+  let detectedStakeholder = null;
+  for (const rx of rolePatterns) {
+    const m = text.match(rx);
+    if (m && m[0]) {
+      detectedStakeholder = (m[1] || m[0]).replace(/^(?:talk to|speak with|bring in|loop in|include|invite|connect with|meet with|contact|our|my|the)\s+/i, '').trim();
+      break;
+    }
+  }
+
+  // Detect meeting day / time window preference
+  const timeMatch = text.match(/\b((?:this\s+|next\s+)?(?:monday|tuesday|wednesday|thursday|friday|tomorrow|lunes|martes|mi[ée]rcoles|jueves|viernes|ma[ñn]ana)(?:\s+(?:morning|afternoon|por la ma[ñn]ana|por la tarde))?(?:\s+(?:at\s+\d{1,2}(?::\d{2})?\s*(?:am|pm|a\.m\.|p\.m\.)?(?:\s+(?:cst|est|pst|central|eastern))?|a las \d{1,2}(?::\d{2})?(?:\s+de la (?:ma[ñn]ana|tarde))?))?|\d{1,2}(?::\d{2})?\s*(?:am|pm|a\.m\.|p\.m\.)(?:\s+(?:cst|est|pst|central|eastern))?)\b/i);
+  const detectedMeetingWindow = timeMatch ? timeMatch[1].trim() : null;
+
+  const isMeetingOrNextStepIntent = Boolean(
+    detectedStakeholder ||
+    detectedMeetingWindow ||
+    /\b(who (?:can we|should we|do we) talk to next|how do we (?:get|book|schedule|set up) a meeting|next step|schedule a (?:meeting|call|walkthrough|pilot)|book a (?:meeting|call|walkthrough|slot)|calendar (?:invite|link)|bring in|loop in|agendar una (?:reuni[óo]n|cita|sesi[óo]n|llamada)|siguiente paso|con qui[ée]n hablamos)\b/i.test(lower)
+  );
+
+  if (detectedStakeholder) {
+    session.fnolData.nextStepStakeholder = detectedStakeholder;
+    session.nextStepStakeholder = detectedStakeholder;
+  }
+  if (detectedMeetingWindow) {
+    session.fnolData.meetingPreference = detectedMeetingWindow;
+    session.meetingPreference = detectedMeetingWindow;
+  }
+  if (isMeetingOrNextStepIntent) {
+    session.fnolData.meetingRequested = true;
+    session.fnolData.calendarInviteDispatched = true;
+  }
+
+  return {
+    matched: isMeetingOrNextStepIntent,
+    stakeholder: session.fnolData.nextStepStakeholder || null,
+    meetingWindow: session.fnolData.meetingPreference || null
+  };
+}
+
+function evaluateSalesTurn(session, userSpeech, { language, digits, isSilenceTimeout, isLowConfidence } = {}) {
+  const C = salesCopy(language);
+  session.salesStep = session.salesStep || 0;
+
+  // Silence or rejected low-confidence speech: re-ask the CURRENT step's
+  // question — never advance the script (JD call CAe00549 defect class).
+  if ((isSilenceTimeout || isLowConfidence) && session.salesStep > 0) {
+    const q = session.salesStep === 1 ? C.askRole : session.salesStep === 2 ? C.askPain : session.salesStep === 3 ? C.closeQuestion : '';
+    let text;
+    if (session.salesStep >= 4) {
+      text = language === 'es'
+        ? 'Permaneceré en la línea por si tiene alguna otra pregunta sobre Agent Angel o si desea explorar otro aspecto. Puede hablar en cualquier momento o colgar cuando guste.'
+        : "I will remain on the line if you have any other questions about Agent Angel or would like to explore anything else. Feel free to speak at any time, or simply hang up whenever you are finished.";
+    } else if (isSilenceTimeout) {
+      text = (language === 'es' ? 'Tómese su tiempo. ' : 'Take your time. ') + q;
+    } else {
+      text = (language === 'es' ? '¿Podría repetirlo, por favor? ' : 'Could you repeat that for me? ') + q;
+    }
+    session.transcript += '\nDemo Host: ' + text;
+    return { speechChunks: [{ voice: 'narrator', text }], isFinal: false };
+  }
+
+  if (session.salesStep === 0) {
+    session.salesStep = 1;
+    session.transcript += '\nDemo Host: ' + C.welcome + ' ' + C.askRole;
+    return { speechChunks: [{ voice: 'narrator', text: C.welcome }, { voice: 'narrator', text: C.askRole, pause: 1 }], isFinal: false };
+  }
+
+  if (session.salesStep === 1) {
+    if (userSpeech) session.transcript += '\nCaller: ' + userSpeech;
+    session.callerRole = classifyCallerRole(userSpeech);
+    session.fnolData.callerName = session.fnolData.callerName || (userSpeech ? userSpeech.split(/[.,]/)[0].slice(0, 60) : '');
+    session.salesStep = 2;
+    const ack = C.ackRole.replace('{NAME}', session.fnolData.callerName || (language === 'es' ? 'estimado cliente' : 'thanks'));
+    session.transcript += '\nDemo Host: ' + ack + ' ' + C.askPain;
+    return { speechChunks: [{ voice: 'narrator', text: ack }, { voice: 'narrator', text: C.askPain, pause: 1 }], isFinal: false };
+  }
+
+  // ── CONVERSATIONAL COACHING, CRITIQUE & DIRECT FEEDBACK INTERCEPTOR (JD Call CA1ef4ef & CA60e6af) ──
+  // Never recite canned monologues or repeat closing prompts when caller gives direct feedback, explains carrier/TPA operating models, or says "I'm done with this call".
+  if (userSpeech && session.salesStep >= 2) {
+    const fbLower = userSpeech.toLowerCase();
+    const isDoneOrHangup = /\b(i'?m\s+done(?:\s+with\s+this\s+call)?|done\s+with\s+(?:this|the)\s+call|ending\s+the\s+call|end\s+(?:the|this)\s+call|looks?\s+good[,.]?\s*i'?m\s+done|no,?\s*thanks|no,?\s*gracias|not\s+right\s+now|that'?s\s+all(?:\s+for\s+today|\s+for\s+now)?|hang\s+up|goodbye|good\s+bye|bye\b)\b/i.test(fbLower) && !/\?/.test(fbLower);
+    if (isDoneOrHangup) {
+      session.transcript += '\nCaller: ' + userSpeech;
+      const goodbye = language === 'es'
+        ? 'Muchas gracias por su tiempo y por probar Agent Angel. Su Informe de Resumen de Llamada y enlace único quedan en su teléfono. Que tenga un excelente día.'
+        : 'Thank you for testing Agent Angel today! Your Claim Call Summary Report and single demo link remain on your phone whenever you want to review them. Have a wonderful day!';
+      session.transcript += '\nDemo Host: ' + goodbye;
+      session.callerRequestedHangup = true;
+      return { speechChunks: [{ voice: 'narrator', text: goodbye }], isFinal: true, callerRequestedHangup: true };
+    }
+
+    const isOperatingModelInsight = /\b(many\s+insurance\s+companies\s+have\s+a\s+tpa|use\s+a\s+tpa|have\s+a\s+tpa|ask\s+(?:their|our)\s+tpa|tpa\s+to\s+require|don'?t\s+even\s+have\s+any\s+staff\s+in[- ]?house|express\s+(?:team|claims|adjusters?)|inbound\s*(?:\/|and|or)\s*outbound|handle\s+the\s+call\s+from\s+an?\s+end[- ]?to[- ]?end|testing\s+glass|glass\s+or\s+comp|comp\s+or\s+cat|certain\s+fnol\s+calls)\b/i.test(fbLower);
+    if (isOperatingModelInsight) {
+      session.transcript += '\nCaller: ' + userSpeech;
+      session.salesStep = 4;
+      const modelReply = language === 'es'
+        ? 'Exactamente — por eso configuramos a Angel según esos tres modelos operativos: si utilizan un TPA, esto es algo que pueden pedirle a su TPA que exija en su cartera con secciones de auditoría especiales por aseguradora bajo Admin, O BIEN pueden seguir usando a Angel directamente para ciertas llamadas de Primer Aviso de Pérdida — probando Cristales, Cobertura Amplia o eventos CAT — Y ADEMÁS seguir usando AxiRate para el 100 por ciento de todas las llamadas entrantes y salientes de sus propios ajustadores de reclamos Exprés. Cada llamada se evalúa en nuestras 72 Reglas de Llamada en Vivo en menos de 5 segundos (47 factores de Coaching de Servicio al Cliente y 25 Banderas Rojas en vivo en los Pilares 1 al 4), más 36 Reglas Holísticas de Auditoría de Expediente (18 de Coaching y 18 Banderas Rojas en los Pilares 5 y 6), sumando 65 Factores de Coaching y 43 Banderas Rojas Críticas en total. En su operación actual, ¿dónde vería el mayor impacto inmediato: pedirle a su TPA que exija AxiRate, probar a Angel en llamadas de Cristales, Cobertura Amplia o CAT, o usar AxiRate en todas las llamadas entrantes y salientes de sus ajustadores Exprés?'
+        : 'Spot on — that is why we configure Angel around all three carrier operating models: if you use a TPA, this is something you can ask your TPA to require on your book — complete with dedicated per-carrier Special Audit Sections under Admin — OR you can still use Angel directly for certain <sub alias="First Notice of Loss">FNOL</sub> calls like testing Glass, Comprehensive, or CAT storm surge, AND still use AxiRate for 100 percent of all inbound and outbound calls on your own Express claims adjusters. Every call and file is graded across 108 rules in 6 pillars: 72 Live Incoming Call Rules in under 5 seconds across Pillars 1 through 4 (47 Live CS Coaching Factors and 25 Live Red Flags), plus 36 Holistic Claim-File and Multi-Call Audit Rules across Pillars 5 and 6 (18 File Coaching Factors and 18 File Red Flags) — totaling 65 CS Coaching Factors and 43 Critical Red Flags, with 64 Standard Core and 44 Carrier-Customizable rules. In your operation today, would the biggest immediate win be asking your TPA to require AxiRate, testing Angel on certain <sub alias="First Notice of Loss">FNOL</sub> calls like Glass, Comp, or CAT, or running AxiRate across all inbound and outbound calls on your Express claims adjusters?';
+      session.transcript += '\nDemo Host: ' + modelReply;
+      return { speechChunks: [{ voice: 'narrator', text: modelReply }], isFinal: false };
+    }
+
+    const isLinkOr100FeaturesAsk = /\b(what am i (?:looking at|seeing)|what(?:'s| is) on (?:the|this) (?:link|page|screen|report)|how (?:is|was) the (?:call )?summary built|how does (?:it|she|angel) build the summary|concepts of what she (?:has )?completed|walk me through (?:the|this) (?:link|report|summary)|explain what i'm seeing|100\s*(?:plus|\+)|hundred(?:\s+plus)?\s+features|all\s+(?:the\s+)?features|full\s+features|features\s+of\s+axirate|axirate\s+features|how\s+to\s+onboard|how\s+do\s+we\s+onboard|onboarding\s+process|talk\s+about\s+different\s+aspects)\b/i.test(fbLower);
+    if (isLinkOr100FeaturesAsk && secondListenerRagEngine && typeof secondListenerRagEngine.query === 'function') {
+      const ragHit = secondListenerRagEngine.query(userSpeech, { specialist: 'claims', language, stage: 'sales_qa' });
+      if (ragHit && ragHit.id !== 'Q-CUSTOM-DEFERRED' && ragHit.speechChunks && ragHit.speechChunks.length > 0) {
+        session.transcript += '\nCaller: ' + userSpeech;
+        session.salesStep = 4;
+        const ragText = ragHit.speechChunks.map(c => c.text).join(' ');
+        session.transcript += '\nDemo Host: ' + ragText;
+        return { speechChunks: ragHit.speechChunks, isFinal: false };
+      }
+    }
+
+    const isAlreadyToldAuditPct = /\b(already\s+told\s+you|told\s+you\s+\d+\s*%|not\s+having\s+a\s+conversation|just\s+(?:going\s+on|reading|reciting)|reciting|second\s+listening\s+is\s+not\s+listening)\b/i.test(fbLower);
+    const isStopOrFailed = /\b(stop\s+stop|you\s+failed|stop\s+talking|quit\s+reading)\b/i.test(fbLower);
+    const isDislikeEnding = /\b(don'?t\s+like\s+that\s+ending|hate\s+that\s+ending|bad\s+ending|change\s+that\s+ending)\b/i.test(fbLower);
+    const isThreeLinksCritique = /\b(3\s+links|three\s+links|don'?t\s+need\s+3|should\s+be\s+1|should\s+be\s+one\s+link)\b/i.test(fbLower);
+    const isNot108AddOnCritique = /\b(not\s+a\s+108\s+audit\s+add[- ]?on|70\s*,?\s*something|72\s+.*for\s+the\s+call\s+itself|oldest\s+of\s+all\s+of\s+you|audit\s+of\s+the\s+file)\b/i.test(fbLower);
+    const isCalendarLinkSuggestion = /\b(calendar\s+link\s+or\s+something\s+like\s+that)\b/i.test(fbLower);
+
+    if (isAlreadyToldAuditPct || isStopOrFailed || isDislikeEnding || isThreeLinksCritique || isNot108AddOnCritique || isCalendarLinkSuggestion) {
+      session.transcript += '\nCaller: ' + userSpeech;
+      session.callerSpokenFeedback = session.callerSpokenFeedback || [];
+      session.callerSpokenFeedback.push({ turn: 'sales_step_' + session.salesStep, text: userSpeech });
+      const pctInText = userSpeech.match(/(\d{1,3}(?:\.\d+)?)\s*(?:%|percent|por ciento)/i);
+      if (pctInText) session.fnolData.callerEstimatedAuditPct = pctInText[1] + '%';
+      session.salesStep = 4;
+
+      let reply;
+      if (isNot108AddOnCritique) {
+        reply = language === 'es'
+          ? 'Tiene toda la razón: 72 Reglas de Llamada en Vivo califican la llamada en sí misma en menos de 5 segundos en los Pilares 1 al 4 (47 factores de Coaching de Servicio al Cliente y 25 Banderas Rojas en vivo), y las otras 36 Reglas son el Complemento de Auditoría Holística del Expediente en los Pilares 5 y 6 (18 factores de Coaching de Expediente y 18 Banderas Rojas de Expediente), sumando 65 Factores de Coaching y 43 Banderas Rojas Críticas para 108 en total (64 Estándar y 44 Personalizables). ¿Qué otro punto desea revisar?'
+          : 'You are 100 percent right — 72 Live Incoming Call Rules score the call itself in under 5 seconds across Pillars 1 through 4 (47 Live CS Coaching Factors and 25 Live Red Flags), and the other 36 rules are the Holistic Claim-File Audit Add-On across Pillars 5 and 6 (18 File Coaching Factors and 18 File Red Flags), totaling 65 CS Coaching Factors and 43 Critical Red Flags for 108 total (64 Standard Core and 44 Carrier-Customizable, plus per-carrier Special Audit Sections under Admin). What else would you like to review?';
+      } else if (isThreeLinksCritique) {
+        reply = language === 'es'
+          ? 'Totalmente de acuerdo — no necesita 3 enlaces. Lo hemos consolidado en un solo enlace corto con 3 opciones adentro: subir fotos, ver su Informe de Resumen y Auditoría AxiRate, y abrir el calendario. ¿Qué más le gustaría ajustar o revisar?'
+          : 'You are completely right — you do not need 3 links. It is consolidated into 1 single short link with 3 options inside: Policyholder Photo Upload, your live Claim Call Summary Report and AxiRate Audit, and the calendar link. What else would you like to adjust or check?';
+      } else if (isDislikeEnding || isCalendarLinkSuggestion) {
+        reply = language === 'es'
+          ? 'Entendido — he tomado nota para eliminar ese cierre repetitivo y dejar simplemente el enlace directo de calendario dentro de su enlace único para agendar cuando guste. ¿Qué otro cambio o pregunta tiene?'
+          : 'Thank you — I have noted that feedback so we drop that repetitive closing pitch and simply include the self-serve calendar option inside your single short link. What other feedback or questions do you have?';
+      } else if (isStopOrFailed) {
+        reply = language === 'es'
+          ? 'Me detengo de inmediato — disculpe por hablar demasiado largo. He registrado su retroalimentación. ¿Qué punto específico quiere que corrijamos o revisemos?'
+          : 'Stopping right there — my apologies for talking too long instead of keeping it conversational. I have logged that failure for immediate correction. What specific point would you like to address next?';
+      } else {
+        reply = language === 'es'
+          ? `Disculpe por repetir esa pregunta — ya me había dicho ${session.fnolData.callerEstimatedAuditPct || '4%'}. Mantengamos esto como una conversación breve. ¿Qué pregunta tiene sobre su Informe de Resumen de Llamada?`
+          : `My apologies for repeating that question — you already told me ${session.fnolData.callerEstimatedAuditPct || '4%'}. Let's keep this a real, short conversation. What question can I answer about your Claim Call Summary Report?`;
+      }
+      session.transcript += '\nDemo Host: ' + reply;
+      return { speechChunks: [{ voice: 'narrator', text: reply }], isFinal: false };
+    }
+  }
+  if (session.salesStep === 2) {
+    if (userSpeech) session.transcript += '\nCaller: ' + userSpeech;
+    const lower2 = (userSpeech || '').toLowerCase();
+    // Check if the caller recorded an estimated audit percentage
+    const pctMatch = (userSpeech || '').match(/(\d{1,3}(?:\.\d+)?)\s*(?:%|percent|por ciento)/i);
+    if (pctMatch) {
+      session.fnolData.callerEstimatedAuditPct = pctMatch[1] + '%';
+    }
+    const pain = classifySalesPain(userSpeech);
+    session.fnolData.painPoints = [
+      pain === 'SURGE' ? 'CATASTROPHE_SURGE_BACKLOG' :
+      pain === 'COMPLIANCE' ? '100_PERCENT_QA_AUDITING' :
+      pain === 'SIU_PHOTO' ? 'SIU_FORENSIC_PHOTO_EXIF' :
+      pain === 'COST' ? 'HIGH_LAE_COSTS' :
+      pain === 'TOWING' ? 'LOW_TO_NO_TOUCH_TOWING' :
+      pain === 'DOCUMENTS' ? 'AUTONOMOUS_DOCUMENT_FOLLOWUP' : '100_PERCENT_QA_AND_WARM_TRANSFER'
+    ];
+    session.pinpointedBottleneck = session.fnolData.painPoints[0];
+    const pitch = pain === 'SURGE' ? C.pitchSurge :
+                  pain === 'COMPLIANCE' ? C.pitchCompliance :
+                  pain === 'SIU_PHOTO' ? C.pitchSIUPhoto :
+                  pain === 'COST' ? C.pitchCost :
+                  pain === 'TOWING' ? C.pitchTowing :
+                  pain === 'DOCUMENTS' ? C.pitchDocuments : C.pitchGeneral;
+    session.salesStep = 3;
+    const step2Text = C.ackAuditBenchmark + (pain !== 'GENERAL' && pain !== 'COMPLIANCE' ? ' ' + pitch : '') + ' ' + C.summaryAndAuditAddOnWalkthrough;
+    session.transcript += '\nDemo Host: ' + step2Text;
+    return {
+      speechChunks: [
+        { voice: 'narrator', text: C.ackAuditBenchmark + (pain !== 'GENERAL' && pain !== 'COMPLIANCE' ? ' ' + pitch : '') },
+        // walkthrough spoken once above
+        { voice: 'narrator', text: C.summaryAndAuditAddOnWalkthrough, pause: 1 }
+      ],
+      isFinal: false
+    };
+  }
+  if (false) {
+    return {
+      speechChunks: [
+        { voice: 'narrator', text: C.closeQuestion, pause: 1 }
+      ],
+      isFinal: false
+    };
+  }
+
+  let step3CallerAppended = false;
+  if (session.salesStep === 3) {
+    if (userSpeech) {
+      session.transcript += '\nCaller: ' + userSpeech;
+      step3CallerAppended = true;
+      extractNextStepStakeholderAndMeeting(userSpeech, session);
+    }
+    const lower = (userSpeech || '').toLowerCase();
+
+    // If caller explicitly asked for the link to be texted or opted into close: keep conversation going and transition to Next-Step Stakeholder & Meeting Discovery!
+    if (/\b(text me|send me|envíeme|mandame|mándeme|send the link|text the link|enlace por mensaje|enlace por texto|enlace del panel|questionnaire link)\b/i.test(lower)) {
+      session.fnolData.followUpAuthorized = true;
+      session.smsConsent = true;
+      dashboardTourEngine.triggerTour(session, { transcriptDir: TRANSCRIPT_DIR });
+      session.salesStep = 4;
+      const closingBridge = language === 'es'
+        ? "Excelente — le he enviado el enlace corto de su Informe de Resumen de Llamada de Reclamo, su Panel AxiRate con llamadas de ejemplo de otros tipos de siniestros y el enlace de calendario a su teléfono móvil. Para ser muy claros: nuestro sistema está diseñado exclusivamente para asistir y potenciar a su equipo actual, nunca para reemplazarlo. Todas las decisiones de cobertura, determinaciones de responsabilidad y pagos corresponden al cien por ciento a sus ajustadores licenciados conforme a las normativas de seguros aplicables. " + C.askNextStepStakeholder
+        : "Excellent — we have texted the short link to your Claim Call Summary Report, your AxiRate Dashboard with example calls from other types of losses, and our 15-minute pilot scheduling link to your mobile number. To be clear: our platform is built strictly to assist and empower your existing staff — not replace them. Every coverage determination, liability decision, and payout remains one hundred percent with your licensed adjusters under applicable state insurance regulations. " + C.askNextStepStakeholder;
+      session.transcript += '\nDemo Host: ' + closingBridge;
+      return { speechChunks: [{ voice: 'narrator', text: closingBridge }], isFinal: false, smsConsent: true };
+    }
+
+    // If caller asked a specific question right after walkthrough (Bot Objection / Warm Transfer / Overnight / Audit Add-On / 50% / 24h KPI / 108 Factors / Rep Call vs Complete Audit / PDF Export / Send to My Boss Email / Don't Know Schedules / Complete Onboarding Questionnaire / 2%-6% / Map Pinpoint / Parked N/A / Guidewire / Pricing / Regulatory / Spanish / Injury / Portal / AxiRate / Towing / Summary Sheet / Docs / Next Step Meeting)
+    // If caller asks for conversational questions instead of a long monologue or answers the Step 2 bottleneck question
+    if (/\b(dissertation|too long|not a conversation|form of questions|ask me questions|being asked questions)\b/i.test(lower)) {
+      const qTurn = language === 'es'
+        ? "Tiene toda la razón — hagámoslo una conversación interactiva paso a paso. Pensando en su operación hoy, ¿qué le quita más tiempo a su equipo: capturar los datos iniciales del reclamo y hacer transferencias cálidas, o auditar expedientes entre múltiples llamadas, notas y reportes policiales?"
+        : "You are completely right — let's keep this a short, question-driven conversation. Looking at your team's workflow today, where do you see the biggest bottleneck: capturing front-end <sub alias=\"First Notice of Loss\">FNOL</sub> calls with warm transfer, or auditing claim files across multiple calls, notes, and police reports?";
+      session.transcript += '\nDemo Host: ' + qTurn;
+      return { speechChunks: [{ voice: 'narrator', text: qTurn }], isFinal: false };
+    }
+    if (/\b(front[- ]?end|back[- ]?end|gathering|fnol|warm transfer|auditing|both|multiple calls|notes)\b/i.test(lower) && !/\?/.test(lower) && !/\b(what'?s different|video|pricing|cost|guidewire|texas|4101|pdf|boss)\b/i.test(lower)) {
+      session.salesStep = 4;
+      const followUpQ = language === 'es'
+        ? "Ahí es donde más ayudamos: Angel puede completar la parte del Primer Aviso que usted elija antes de transferir cálidamente a su representante, y nuestro Complemento de Auditoría cruza llamadas, notas y reportes policiales para reducir el tiempo de auditoría en un 50 por ciento o más y verificar el contacto en 24 horas. ¿Le gustaría que le envíe por mensaje de texto o correo el enlace único con el video interactivo y el calendario para una sesión de 15 minutos?"
+        : "That is right where we make the biggest impact: Angel can complete whichever portion of the <sub alias=\"First Notice of Loss\">FNOL</sub> your carrier prefers and execute an instant warm transfer so your associate has all verified data upfront — or hold first-in-line overnight processing during surges, cutting intake LAE by up to 85 percent. And when you click Next at the bottom of your report, Step 2 shows our 30-second Angel 300-Call <sub alias=\"First Notice of Loss\">FNOL</sub> Database, Step 3 breaks down all 108 employee evaluation factors — 72 scoring the rep's live call and 36 powering the complete claim-file Audit Add-On across recorded statements, notes, and parsed police reports — and Step 4 covers our AngelText two-way Twilio SMS workbench and 1-to-2 month onboarding timeline. Would you like me to text or email you the single demo link with our interactive video and 15-minute walkthrough calendar?";
+      session.transcript += '\nDemo Host: ' + followUpQ;
+      return { speechChunks: [{ voice: 'narrator', text: followUpQ }], isFinal: false };
+    }
+    const isDirectQ = /\b(data retention|ttl|ollama|on[- ]?prem|keep.*their server|hold their data|100% code|deterministic|police report image|parse.*police|what'?s different|what is different|different about the walkthrough|haven'?t shown me|couldn'?t show me|video|videos|watch a video|demo video|explainer video|just me|only me|send me the email|email me|i'?ll schedule it|i will schedule it|schedule it with them)\b/i.test(lower) ||
+      /\b(guidewire|duck creek|integration|api|push|xml|acord|integrate|conectar|integraci[óo]n)\b/i.test(lower) ||
+      /\b(pricing|price|cost|how much|fee|fees|rates?|lae|expense|expensive|afford|pilot|proof of concept|precio|costo|cuanto|cuánto|tarifa)\b/i.test(lower) ||
+      /\b(texas|4101|insurance code|legal|regulation|regulatory|license|licensing|adjudicat|liability|coverage decision|conduit)\b/i.test(lower) ||
+      /\b(spanish|español|espanol|bilingual|idioma)\b/i.test(lower) ||
+      /\b(severe|injury|injuries|bodily injury|hospital|ambulance|ems|fatality|fatalities|escalat|warm transfer|human transfer|lesion|lesiones|ambulancia)\b/i.test(lower) ||
+      /\b(photo|photos|picture|pictures|siu|exif|metadata|fraud|foto|fraude)\b/i.test(lower) ||
+      /\b(onboard|onboarding|questionnaire|portal|presentation|slides|deck|password|passcode|code|access|security|osint|login|soc ?2|hipaa|glba|encryption)\b/i.test(lower) ||
+      /\b(axirate|audit|compliance|score|scoring|rules|108|factors?|categories|customize|customizable|empathy|customer experience|data collection|accuracy in details|qa|quality|cumplimiento|auditor|only the score|rep'?s call|reps call|not the complete audit|how many of those)\b/i.test(lower) ||
+      /\b(audit add[- ]?on|50%|fifty percent|speed up|multiple calls|claim notes|24\s*hours?|24\s*hrs?|within 24|followed[- ]?up|expectation|compare statements|dates and times|kpi)\b/i.test(lower) ||
+      /\b(pdf|export|download|printable|print|formato pdf|descargar)\b/i.test(lower) ||
+      /\b(write an email|email that i can send|send to my boss|forward to my|my boss|check this out|email template|forwardable)\b/i.test(lower) ||
+      /\b(get back with you|get back to you|don'?t know their schedules?|check their schedules?|check with them)\b/i.test(lower) ||
+      /\b(bot|robot|don't want a bot|hate bots|talk to a person|human associate|prepare the rep|upfront|overnight|hold your place|first processing|1st processing|morning queue|confirm the data|provide the claim number)\b/i.test(lower) ||
+      /\b(what %|what percent|percentage|2%|6%|two percent|six percent|coach|counsel|chance|random sample)\b/i.test(lower) ||
+      /\b(map|pinpoint|diagram|scene diagram|intersection|aerial|collision graphic|croquis|mapa)\b/i.test(lower) ||
+      /\b(n\/a|not asked|unoccupied|parked|flood loss|why didn't she ask|logic in her questions)\b/i.test(lower) ||
+      /\b(tow|towing|tow bill|storage|remolque|gr[úu]a|factura de gr[úu]a|low to no touch|touchless)\b/i.test(lower) ||
+      /\b(summary sheet|call sheet|call types|demo page|uat|red flags?|banderas? rojas?|hoja de resumen)\b/i.test(lower) ||
+      /\b(missing document|follow ?up|documents?|police report follow|text or call|documentos?|seguimiento)\b/i.test(lower) ||
+      /\b(who (?:can we|should we|do we) talk to|how do we (?:get|book|schedule) a meeting|schedule a (?:meeting|walkthrough)|next step|human on the meeting|is the meeting with a bot|bot in the meeting|in[- ]?person meeting|turn off.*carrier|who hosts the walkthrough|real person on the zoom|will matthew run the meeting|deer strike|moose strike|swerv(?:e|ed) to avoid a deer|ice dam claim)\b/i.test(lower);
+
+    if (isDirectQ) {
+      session.salesStep = 4;
+      // Fall through directly into Step 4 handlers below
+    } else {
+      const yes = affirmative(userSpeech, digits);
+      session.fnolData.followUpAuthorized = yes === true;
+      if (yes === true) {
+        session.smsConsent = true;
+        dashboardTourEngine.triggerTour(session, { transcriptDir: TRANSCRIPT_DIR });
+      }
+      const closing = yes === true ? C.closingYes : yes === false ? C.closingNo : C.closingDefault;
+      session.salesStep = 4;
+      const inviteQ = ' ' + C.askNextStepStakeholder;
+      session.transcript += '\nDemo Host: ' + closing + inviteQ;
+      return {
+        speechChunks: [{ voice: 'narrator', text: closing + inviteQ }],
+        isFinal: false,
+        smsConsent: yes === true
+      };
+    }
+  }
+
+  if (session.salesStep === 4) {
+    if (userSpeech && !step3CallerAppended) session.transcript += '\nCaller: ' + userSpeech;
+    const lower = (userSpeech || '').toLowerCase();
+    session.salesStep4Turns = (session.salesStep4Turns || 0) + 1;
+    const nextStepInfo = extractNextStepStakeholderAndMeeting(userSpeech, session);
+
+    // 1. Unambiguous Goodbye / Hangup Guard
+    const hasQuestion = /\?|^(what|how|why|can|could|will|tell|does|do|is|are|who|when)\b/i.test(lower.trim()) ||
+      /\b(pricing|price|cost|how much|pilot|fee|rates?|guidewire|duck creek|api|xml|acord|texas|4101|legal|regulation|spanish|español|injury|human|operator|representative|photo|siu|axirate|audit|108|factors?|bot|warm transfer|overnight|map|pinpoint|diagram|unoccupied|parked|tow|towing|storage|document|follow up|meeting|schedule|calendar|stakeholder|next step|pdf|email|boss|questionnaire|onboarding)\b/i.test(lower);
+    const isUnambiguousBye = /^(?:(?:good[- ]?)?bye|adios|adiós|hang up now|end call|cuelgo ahora)[.!]?$/i.test(lower.trim()) ||
+      (/\b(bye|goodbye|adios|adiós|hang up|ending the call|end the call)\b/i.test(lower) && !hasQuestion && !nextStepInfo.matched);
+
+    if (isUnambiguousBye) {
+      const goodbye = language === 'es'
+        ? 'Muchas gracias por su tiempo y por probar Agent Angel. Que tenga un excelente día.'
+        : 'Thank you for your time and for testing Agent Angel. Have a wonderful day!';
+      session.transcript += '\nDemo Host: ' + goodbye;
+      session.callerRequestedHangup = true;
+      return { speechChunks: [{ voice: 'narrator', text: goodbye }], isFinal: true, callerRequestedHangup: true };
+    }
+
+    // 1a-0. Walkthrough Difference ("What's different about the walkthrough that you haven't shown me today?"), Demo Video ("Do you have a video of how it works?"), & Self-Scheduling ("Just me, send me the email and I'll schedule it with them")
+    if (/\b(human on the meeting|is the meeting with a bot|bot in the meeting|in[- ]?person meeting|turn off.*carrier|who hosts the walkthrough|real person on the zoom|will matthew run the meeting|deer strike|moose strike|swerv(?:e|ed) to avoid a deer|ice dam claim)\b/i.test(lower)) {
+      const turnEval = multiTradeAndClaimsEngine.evaluateCarrierMeetingExpectationTurn({
+        speech: userSpeech,
+        state: session.fnolData && session.fnolData.lossState ? session.fnolData.lossState : 'TX',
+        areaCode: session.fromNumber ? String(session.fromNumber).replace(/^\+?1?/, '').slice(0, 3) : '469',
+        language
+      });
+      if (turnEval && turnEval.spokenResponse) {
+        session.transcript += '\nDemo Host: ' + turnEval.spokenResponse;
+        return { speechChunks: [{ voice: 'narrator', text: turnEval.spokenResponse }], isFinal: false };
+      }
+    }
+
+    if (/\b(what'?s different|what is different|different about the walkthrough|haven'?t shown me|couldn'?t show me)\b/i.test(lower)) {
+      const answer = language === 'es'
+        ? "Excelente pregunta — en la llamada de hoy probó nuestro flujo de demostración prellenado, mientras que en la sesión en vivo de 15 minutos conectamos los procedimientos reales de su aseguradora, personalizamos los 44 factores configurables de AxiRate según su rúbrica de calidad, y mostramos en vivo la ingesta por webhook a Guidewire o Duck Creek y la consola de supervisión e intervención en llamadas. Además, definimos el alcance de su piloto gratuito de 30 días. ¿Le interesaría ver primero la personalización de los factores de auditoría o la integración técnica con su sistema central?"
+        : "Great question — today's call showed our pre-populated demo flow, whereas in the 15-minute live walkthrough we map your carrier's actual SOPs, customize the 44 carrier-configurable AxiRate scoring factors to your QA rubric, and demonstrate live Guidewire or Duck Creek webhook ingestion and supervisor call whisper and takeover in action. We also scope your zero-cost 30-day pilot around your specific claim workflows. Which of those — customizing the 44 QA scoring factors or seeing the live core-system integration — would be most valuable for your team to see first?";
+      session.transcript += '\nDemo Host: ' + answer;
+      return { speechChunks: [{ voice: 'narrator', text: answer }], isFinal: false };
+    }
+
+    if (/\b(video|videos|watch a video|demo video|explainer video|recording of how it works)\b/i.test(lower)) {
+      const answer = language === 'es'
+        ? "Sí, por supuesto — dentro de su mismo enlace único de demostración en ai agent angel punto com diagonal uat incluimos un video interactivo de resumen de 30 segundos y de 2 minutos, además del recorrido visual guiado en 4 pasos con llamadas explicativas azules que puede activar o desactivar. Así puede ver el video y explorar el panel sin necesidad de múltiples enlaces. ¿Le gustaría que le envíe ese enlace único por correo electrónico o mensaje de texto ahora mismo?"
+        : "Yes, absolutely — right inside your single demo link at ai agent angel dot com slash uat, we have embedded both a 30-second executive overview video and a 2-minute interactive walkthrough video, alongside our 4-step guided visual tour with toggleable blue Feature Callouts. That way you can watch how it works and click through the live dashboard all from one single link. Would you like me to email or text that link to you right now?";
+      session.transcript += '\nDemo Host: ' + answer;
+      return { speechChunks: [{ voice: 'narrator', text: answer }], isFinal: false };
+    }
+
+    if (/\b(just me|only me|send me the email|email me|i'?ll schedule it|i will schedule it|schedule it with them)\b/i.test(lower)) {
+      const spokenEmail = customerIdentity ? customerIdentity.extractSpokenEmailAddress(userSpeech) : null;
+      if (spokenEmail) {
+        session.fnolData.bossContactEmail = spokenEmail;
+        session.fnolData.bossIntroEmailSent = true;
+        const sentSelf = language === 'es'
+          ? `Perfecto — acabo de enviar el correo con el enlace único de demostración, el video interactivo y el enlace de calendario a ${spokenEmail} para que pueda revisarlo y agendar con su equipo cuando guste. ¿Hay alguna otra pregunta que pueda responderle hoy?`
+          : `Perfect — I have emailed your single demo link, the interactive overview video, and our self-serve calendar link directly to ${spokenEmail} so you can coordinate and schedule with your team at your convenience. What other questions can I answer for you today?`;
+        session.transcript += '\nDemo Host: ' + sentSelf;
+        return { speechChunks: [{ voice: 'narrator', text: sentSelf }], isFinal: false };
+      }
+      const askEmail = language === 'es'
+        ? "Perfecto — anotado que usted será el contacto principal y lo agendará con su equipo directamente. ¿A qué dirección de correo electrónico le envío ahora mismo el resumen con el enlace único de demostración, el video y el calendario, o prefiere usar el cuadro de envío automático en la parte superior de su enlace?"
+        : "Sounds great — I've noted that you'll be the point person and will schedule it with your team directly. What is the best email address for me to send your single demo link, video walkthrough, and self-serve calendar invite to right now — or you can also type it into the 1-click Auto-Email box at the top of your demo page?";
+      session.transcript += '\nDemo Host: ' + askEmail;
+      return { speechChunks: [{ voice: 'narrator', text: askEmail }], isFinal: false };
+    }
+
+    // 1a-1. Rep's Live Call Score (72 Factors) vs. Complete Claim-File Audit Add-On (36 Factors) & Standard vs. Customizable Breakdown + 1-2 Month Timeline / Telematics / HiMarley AngelText Parity
+    if (/\b(data retention|ttl|ollama|on[- ]?prem|keep.*their server|hold their data|100% code|deterministic|police report image|parse.*police)\b/i.test(lower)) { const answer = language === 'es' ? 'Para las aseguradoras que no desean que almacenemos datos personales ni fotos de lesiones en nuestros servidores, ofrecemos el Modo de Cero Retención de Datos con TTL igual a cero — transmitiendo audio, transcripciones, reportes policiales escaneados y fotos etiquetadas de Vehículo 1 y Vehículo 2 directamente a su propio servidor AWS S3, Azure o Guidewire — además de nuestro Complemento Local Ollama en sus propias instalaciones. El 92 por ciento del Informe de Resumen es código 100 por ciento determinista, y nuestro Segundo Oyente solo consulta Google Maps y el radar meteorológico NOAA. ¿Qué otra pregunta puedo responderle?' : "For carriers that do not want us holding any policyholder PII, injury photos, or claim data on our servers, we offer Zero-Data-Retention Pass-Through Mode with TTL equal to zero — streaming audio, plain-English verbatim transcripts, parsed police report images, and customer-confirmed V1 Insured versus V2 Other Party photos straight into your own AWS S3, Azure, or Guidewire vault — plus an optional Local On-Premise Ollama Appliance Add-On that runs 100 percent air-gapped inside your firewall. Ninety-two percent of the Claim Call Summary Report is built by 100 percent deterministic code, and our 2nd Listener is locked strictly to Google Maps and NOAA weather radar. What other questions can I answer for you?"; session.transcript += '\nDemo Host: ' + answer; return { speechChunks: [{ voice: 'narrator', text: answer }], isFinal: false }; } if (/\b(himarley|hi marley|angeltext|two[- ]way text|2[- ]way text|multi[- ]party text|total loss assist|texting from the app)\b/i.test(lower)) {
+      const answer = language === 'es'
+        ? 'Sí, al cien por ciento. En lugar de pagar por una herramienta separada como HiMarley, incluimos nuestra consola AngelText de mensajería bidireccional vía Twilio directamente en el Paso 4 de su enlace único. Sus ajustadores pueden enviar mensajes de texto al asegurado, taller o grúa en un mismo hilo, con traducción automática en más de veinticinco idiomas, operador secundario de respaldo por ausencia, plantillas de Asistencia en Pérdida Total, redacción automática de datos sensibles y exportación del historial completo en PDF a Guidewire. ¿Desea probar el envío de un mensaje en vivo en el Paso 4?'
+        : "Yes, one hundred percent. Instead of paying six figures for a separate texting tool like HiMarley, we built our AngelText two-way Twilio SMS and MMS workbench directly into Step 4 of your single demo link. Your adjusters can text policyholders, body shops, and tow vendors in one multi-party thread — complete with 25-language auto-translation, Secondary Backup Operator out-of-office cover, 1-click Total Loss Assist templates, automatic PII redaction, and 1-click PDF transcript sync into Guidewire ClaimCenter. What other questions can I answer for you?";
+      session.transcript += '\nDemo Host: ' + answer;
+      return { speechChunks: [{ voice: 'narrator', text: answer }], isFinal: false };
+    }
+
+    if (/\b(1 to 2 months?|one to two months?|timeline|how long.*(?:live|implement|onboard|integrat|deploy)|training for|train.*team|telematics|ims\.tech|auto[- ]?detection|crash detection)\b/i.test(lower)) {
+      const answer = language === 'es'
+        ? 'En el Paso 4 de su enlace único verá nuestro cronograma de implementación de uno a dos meses: las semanas uno y dos cubren el cuestionario de incorporación y mapeo ACORD; las semanas tres a cinco cubren la personalización de los 44 factores de AxiRate y webhooks de Guidewire o Duck Creek; y las semanas seis a ocho cubren las pruebas UAT y la capacitación de su equipo actual de reclamos y supervisores de calidad. También detallamos nuestra integración de Fase 2 y 3 con telemática de detección de impacto como IMS para prellenar el 65 por ciento del reporte automáticamente. ¿Tiene alguna otra pregunta antes de pasar al siguiente paso en su pantalla?'
+        : "On Step 4 of your single demo link, we lay out our 1-to-2 month timeline to go live: Weeks 1 and 2 cover the Onboarding Questionnaire and ACORD field mapping; Weeks 3 through 5 cover customizing your 44 carrier-configurable AxiRate factors and Guidewire or Duck Creek webhook integration; and Weeks 6 through 8 cover parallel shadow auditing and hands-on training for your existing claims and QA team. Step 4 also shows our Phase 2 and 3 telematics crash-detection pairing — where impact sensors auto-fill 65 percent of the <sub alias=\"First Notice of Loss\">FNOL</sub> and text a pre-filled 1-tap questionnaire to the driver. What other questions can I answer for you?";
+      session.transcript += '\nDemo Host: ' + answer;
+      return { speechChunks: [{ voice: 'narrator', text: answer }], isFinal: false };
+    }
+
+    if (/\b(only the score|score of the rep|rep'?s call|reps call|not the complete audit|how many of those.*(?:rep|call|audit)|standard vs|customizable vs|what is standard)\b/i.test(lower)) {
+      const answer = language === 'es'
+        ? 'Excelente pregunta. De las 108 reglas en 6 pilares (18 reglas por pilar), 72 Reglas de Llamada en Vivo califican la llamada del representante en menos de 5 segundos en los Pilares 1 al 4 — divididas en 47 factores de Coaching de Servicio al Cliente en vivo y 25 Banderas Rojas en vivo (Cumplimiento Estatutario, Experiencia del Cliente y Resolución en Primera Llamada, Triaje ACORD, y Daños/Pérdida Total/Subrogación). Las 36 reglas restantes en los Pilares 5 y 6 impulsan el Complemento de Auditoría Holística del Expediente (18 de Coaching de Expediente y 18 Banderas Rojas de Expediente), sumando 65 Factores de Coaching y 43 Banderas Rojas Críticas en total, con 64 reglas Estándar y 44 Personalizables más secciones especiales por aseguradora bajo Admin. ¿Le gustaría revisar el Paso 3 en su pantalla?'
+        : "Great question. Out of the 108 total rules across 6 pillars (18 rules per pillar), 72 Live Incoming Call Rules score the individual representative's live call in under 5 seconds across Pillars 1 through 4 (Statutory Compliance, CX and True First Call Resolution, FNOL Triage and ACORD, and Damages, Total Loss, and Subrogation) — split into 47 Live CS Coaching Factors and 25 Live Red Flags. The remaining 36 Holistic Claim-File Audit Rules across Pillars 5 and 6 power the complete file and SIU audit across multiple calls, claim notes, police reports, and 24-hour SLAs — split into 18 File Coaching Factors and 18 File Red Flags. Across all 108 rules, that totals 65 CS Coaching Factors and 43 Critical Red Flags, with 64 Standard Core rules, 44 Carrier-Customizable rules, and per-carrier Special Audit Sections under Admin. What other questions can I answer about the scoring breakdown?";
+      session.transcript += '\nDemo Host: ' + answer;
+      return { speechChunks: [{ voice: 'narrator', text: answer }], isFinal: false };
+    }
+
+    // 1a-2. PDF Export & Printable Report Availability
+    if (/\b(pdf|export|download|printable|print|into a pdf|formato pdf|descargar)\b/i.test(lower)) {
+      const answer = language === 'es'
+        ? 'Sí, por supuesto — cada Informe de Resumen de Llamada de Reclamo, el Croquis de la Escena, la Evaluación de 72 Factores del Representante y el Complemento de Auditoría se pueden exportar y descargar en un archivo PDF limpio con un solo clic directamente desde su enlace corto de demostración, además de formatos XML y JSON de ACORD. ¿Desea que le muestre algo más sobre el reporte?'
+        : 'Yes, absolutely — every Claim Call Summary Report, Scene Diagram map, 72-factor Rep Call Scorecard, and Audit Add-On exports directly into a clean, presentation-ready PDF with one click right at the top of your short demo link, alongside structured ACORD 125 and 140 XML and JSON. You can tap the Export PDF button on your dashboard page at any time. What other questions do you have?';
+      session.transcript += '\nDemo Host: ' + answer;
+      return { speechChunks: [{ voice: 'narrator', text: answer }], isFinal: false };
+    }
+
+    // 1a-3. Forwardable "Send to My Boss" Email & SMS Template ("Hey, I think we should check this out")
+    if (/\b(write an email|email that i can send|send to my boss|forward to my|my boss|check this out|email template|forwardable|auto[- ]?email|send an intro)\b/i.test(lower) || (customerIdentity && customerIdentity.extractSpokenEmailAddress(userSpeech))) {
+      const bossEmail = customerIdentity ? customerIdentity.extractSpokenEmailAddress(userSpeech) : null;
+      const callerDisplay = (session.fnolData && session.fnolData.callerName) || session.hostCallerName || 'Bob';
+      if (bossEmail) {
+        session.fnolData.bossContactEmail = bossEmail;
+        session.fnolData.bossIntroEmailSent = true;
+        const sentAnswer = language === 'es'
+          ? `Perfecto — he enviado automáticamente el correo electrónico de presentación a ${bossEmail}. El mensaje indica que ${callerDisplay} completó una revisión de AI Agent Angel que muestra cómo su equipo puede automatizar el Primer Aviso de Pérdida 24/7 con transferencia cálida y diagramas de escena, auditar el 100 por ciento de las llamadas de sus empleados en 108 factores para acelerar las auditorías en un 50 por ciento o más, y enviar mensajes de texto bidireccionales desde el tablero AxiRate — junto con el enlace directo para que realicen sus propias pruebas de validación. ¿Qué otra pregunta puedo responderle hoy?`
+          : `Perfect — I have automatically emailed that executive intro directly to ${bossEmail}. It lets them know that ${callerDisplay} completed an AI Agent Angel Review showing how your group can automate 24/7 zero-wait Voice First Notice of Loss and Scene Diagrams, audit 100 percent of human CSR calls across 108 factors to speed up file audits by 50 percent or more, and text policyholders directly from the AxiRate board via two-way Twilio SMS — complete with your single demo link so they can run their own validation tests to see the power of AI Agent Angel. What else can I help you with today?`;
+        session.transcript += '\nDemo Host: ' + sentAnswer;
+        return { speechChunks: [{ voice: 'narrator', text: sentAnswer }], isFinal: false };
+      }
+      const answer = language === 'es'
+        ? 'Por supuesto — hemos preparado un correo electrónico y mensaje listo para reenviar a su jefe directamente en su enlace de demostración y por SMS. Dice: "Hola, acabo de probar AI Agent Angel y creo que deberíamos revisar esto", e incluye los enlaces directos a este Informe de Resumen de Llamada de Reclamo, la tarjeta de puntuación de 108 factores y el Complemento de Auditoría. Solo toque el botón "Copiar Correo para Mi Jefe" en su enlace. ¿Tiene alguna otra pregunta?'
+        : `Absolutely — you can simply give me your boss or colleague's email address right now (or enter it in the 1-click Auto-Email box at the top of your demo link), and we will automatically email them an intro stating that ${callerDisplay} completed an AI Agent Angel Review showing how your group can automate 24/7 Voice First Notice of Loss, audit 100 percent of human calls across 108 factors to cut file audit time by 50 percent, and text customers from the AxiRate board — complete with your single demo link so they can run their own validation tests. Or you can tap 'Share This 1 Link' to copy our ready-to-send note saying "Hey, I think we should check this out". What is their email address, or what else can I help you with today?`;
+      session.transcript += '\nDemo Host: ' + answer;
+      return { speechChunks: [{ voice: 'narrator', text: answer }], isFinal: false };
+    }
+
+    // 1a-4. Caller Doesn't Know Colleagues' Schedules / Needs to Get Back to Us
+    if (/\b(get back with you|get back to you|don'?t know their schedules?|check their schedules?|check with them|talk to them first|let you know)\b/i.test(lower)) {
+      const answer = language === 'es'
+        ? 'Lo entiendo perfectamente, no hay ninguna prisa. Le dejé el enlace de calendario directo en su mensaje de texto para que cuando revise las agendas de su equipo pueda elegir el horario que mejor les funcione. También incluí una nota breve con los enlaces por si desea reenviarla a su director. ¿Hay alguna otra pregunta sobre el producto que pueda responderle ahora?'
+        : "That makes complete sense — no rush at all. Your text message includes a self-serve calendar booking link so whenever you check their schedules, you can grab a time at your convenience. We also included a ready-to-forward summary note with all the links on your dashboard page so you can share it with your boss or team first. Are there any other product questions I can answer for you right now?";
+      session.transcript += '\nDemo Host: ' + answer;
+      return { speechChunks: [{ voice: 'narrator', text: answer }], isFinal: false };
+    }
+
+    // 1a-5. Complete Carrier & TPA Onboarding Questionnaire
+    if (/\b(onboarding questionnaire|complete onboarding|questionnaire|onboarding form|setup questionnaire|cuestionario de incorporaci[óo]n)\b/i.test(lower)) {
+      const answer = language === 'es'
+        ? 'Nuestro Cuestionario Completo de Incorporación está incluido directamente en su enlace de demostración. Le permite a su equipo configurar en cuatro pasos rápidos: primero, qué preguntas del primer aviso completa Angel antes de la transferencia cálida a un asociado; segundo, sus reglas de fila prioritaria nocturna; tercero, cuáles de los 72 factores de llamada y 36 factores de auditoría desea ponderar; y cuarto, su conexión webhook con Guidewire o Duck Creek. ¿Desea que revisemos alguno de esos puntos del cuestionario?'
+        : "Our Complete Carrier and TPA Onboarding Questionnaire is linked right on your demo summary dashboard. It walks your team through four simple configuration choices: first, which <sub alias=\"First Notice of Loss\">FNOL</sub> steps Angel completes before warm-transferring to a human associate; second, your overnight first-in-line queue routing; third, how you want to weight the 72 Rep Call Factors and 36 Audit Add-On Factors; and fourth, your Guidewire, Duck Creek, or REST webhook endpoint. You can open the Onboarding Questionnaire directly from your summary link. What else can I clarify on onboarding?";
+      session.transcript += '\nDemo Host: ' + answer;
+      return { speechChunks: [{ voice: 'narrator', text: answer }], isFinal: false };
+    }
+
+    // 1b. Next-Step Stakeholder Mapping & Executive Meeting Scheduling Close
+    const isPureTechTopic = /\b(pricing|price|cost|how much|lae|4101|insurance code|adjudicat|spanish|español|bilingual|ambulance|ems|exif|spoof|tow bill|storage|soc ?2|hipaa|guidewire|duck creek|audit add[- ]?on|50%|24\s*hours?|108|factors?|don't want a bot|hate bots|overnight|first processing|1st processing|map|pinpoint|scene diagram|unoccupied|parked|pdf|write an email|send to my boss|questionnaire)\b/i.test(lower);
+    if (nextStepInfo.matched && !isPureTechTopic) {
+      session.fnolData.followUpAuthorized = true;
+      session.smsConsent = true;
+      const stakeholderLabel = nextStepInfo.stakeholder || (language === 'es' ? 'su equipo directivo de reclamos y TI' : 'your claims leadership and IT team');
+      const windowLabel = nextStepInfo.meetingWindow || (language === 'es' ? 'el horario seleccionado en su invitación' : 'your preferred 15-minute window');
+      const answer = C.confirmNextStepMeeting
+        .replace('{STAKEHOLDER}', stakeholderLabel)
+        .replace('{MEETING_WINDOW}', windowLabel);
+      session.transcript += '\nDemo Host: ' + answer;
+      return { speechChunks: [{ voice: 'narrator', text: answer }], isFinal: false, smsConsent: true };
+    }
+
+    // 1c. Audit Add-On (Multi-Call, Claim Notes, Police Report, 50%+ Faster, 24hr Contact KPIs)
+    if (/\b(audit add[- ]?on|50%|fifty percent|speed up|multiple calls|claim notes|24\s*hours?|24\s*hrs?|within 24|followed[- ]?up|expectation|compare statements|dates and times|kpi)\b/i.test(lower)) {
+      const answer = language === 'es'
+        ? 'Nuestro Complemento de Auditoría reúne múltiples llamadas grabadas, notas de ajuste, reportes policiales, indicadores clave y métricas en un resumen ejecutivo para acelerar su proceso de auditoría en un cincuenta por ciento o más. Compara automáticamente declaraciones grabadas, notas documentadas y el reporte policial junto con fechas y horas exactas para mostrar si se cumplió cada KPI — como dar seguimiento al asegurado según la expectativa prometida o intentar y completar el contacto con todas las partes dentro de las veinticuatro horas posteriores a la recepción. ¿Qué KPI de servicio o cumplimiento le gustaría que rastreemos primero para su equipo?'
+        : 'Our Audit Add-On aggregates multiple recorded calls, adjuster claim notes, police reports, KPIs, and metrics into one quick summary to speed up your audit process by 50 percent or more. The engine automatically compares recorded statements, documented claim notes, and police reports alongside exact dates and timestamps to verify whether every KPI was met — such as whether the representative followed up with the customer based on the provided expectation, or whether contact was attempted and completed with all parties within 24 hours of receipt. Which claim KPIs or SLA windows are most critical for your leadership team to track?';
+      session.transcript += '\nDemo Host: ' + answer;
+      return { speechChunks: [{ voice: 'narrator', text: answer }], isFinal: false };
+    }
+
+    // 1d. Customers Don't Want a Bot / Warm Transfer to Associate / Overnight 1st-in-Line Processing
+    if (/\b(bot|robot|don't want a bot|hate bots|talk to a person|human associate|prepare the rep|upfront|overnight|hold your place|first processing|1st processing|morning queue|confirm the data|provide the claim number)\b/i.test(lower)) {
+      const answer = language === 'es'
+        ? 'Entendemos perfectamente que muchos asegurados no quieren sentir que reportan un siniestro a un robot. Por eso Angel puede completar únicamente los aspectos del primer aviso que su aseguradora prefiera y luego realizar una transferencia cálida a un asociado humano para que revise y confirme los datos y entregue el número de reclamo. No reemplazamos el trato humano — preparamos al representante con toda la información por adelantado para que la llamada sea lo más rápida posible. Y durante la noche o picos de tormenta, aseguramos el primer lugar en la fila para procesamiento a primera hora de la mañana siguiente sin esperas en línea. ¿Cómo manejan actualmente las llamadas nocturnas y los desbordes de siniestros?'
+        : "We hear that objection all the time — customers don't want to feel stuck talking to a bot when reporting a claim. That is why Angel can complete whichever aspects of the First Notice of Loss you as the carrier prefer, and then execute a warm transfer to a human associate to review and confirm the data on screen and provide the claim number. We aren't removing the human touch — we are preparing your representative with all the information upfront to keep the call as fast and effortless as possible. And overnight or during storm surges, instead of forcing a customer to wait on hold for 40 minutes, we capture the facts and hold their place for first-in-line processing tomorrow morning. How does your team currently handle after-hours overflow and warm transfers?";
+      session.transcript += '\nDemo Host: ' + answer;
+      return { speechChunks: [{ voice: 'narrator', text: answer }], isFinal: false };
+    }
+
+    // 1e. Interactive Map Pinpoint & Automated Scene Diagram Generation
+    if (/\b(map|pinpoint|diagram|scene diagram|intersection|aerial|collision graphic|croquis|mapa)\b/i.test(lower)) {
+      const answer = language === 'es'
+        ? 'La opción de Mapa Interactivo y Generación Automática de Croquis ya está integrada directamente en nuestro motor de reclamos y en su Informe de Resumen de Llamada de Reclamo. Mientras el asegurado describe el lugar o selecciona el punto exacto en el mapa móvil, generamos automáticamente el diagrama vectorial de la escena — mostrando carriles, trayectorias de impacto o la ubicación exacta estacionada en pérdidas por inundación — listo para revisión en su resumen y exportación ACORD. ¿Desea probar el selector de mapa interactivo en su enlace de demostración?'
+        : 'Our interactive Map Pinpoint and automated Scene Diagram generator is built directly into the Claims Voice Bot and your Claim Call Summary Report. As the caller describes the loss location or taps the exact pinpoint on their mobile map link, Angel automatically generates a high-resolution vector scene diagram — mapping intersection lanes, vehicle trajectories, and points of impact for collisions, or the exact parked residence footprint for flood and weather losses — embedded right inside your Claim Call Summary Report. Have you had a chance to view the generated scene map on your summary link?';
+      session.transcript += '\nDemo Host: ' + answer;
+      return { speechChunks: [{ voice: 'narrator', text: answer }], isFinal: false };
+    }
+
+    // 1f. Contextual Peril Logic / Parked & Unoccupied Flood N/A (Not Asked)
+    if (/\b(n\/a|not asked|unoccupied|parked|flood loss|why didn't she ask|logic in her questions)\b/i.test(lower)) {
+      const answer = language === 'es'
+        ? 'Angel utiliza lógica contextual de riesgo en tiempo real en lugar de un cuestionario rígido. Por ejemplo, en una pérdida por inundación o granizo donde el vehículo estaba estacionado y desocupado, no tiene ningún sentido preguntar por lesiones ni por un reporte policial de lesiones — por lo que Angel los omite inteligentemente durante la llamada y los registra como N/A (No Preguntado) en el Informe de Resumen de Llamada de Reclamo. ¿Qué otros flujos específicos por tipo de pérdida le gustaría personalizar?'
+        : 'Angel uses contextual peril logic in real time rather than reading a rigid checklist. For example, on a flood or weather loss where the vehicle was parked and unoccupied, there is zero reason to ask about or mention injuries or a police report — so Angel intelligently skips those questions on the call and lists them as N/A (Not Asked) directly on the Claim Call Summary Report. What other peril-specific question flows would you like customized for your intake team?';
+      session.transcript += '\nDemo Host: ' + answer;
+      return { speechChunks: [{ voice: 'narrator', text: answer }], isFinal: false };
+    }
+
+    // 2. Pricing & Carrier Pilot
+    if (/\b(pricing|price|cost|how much|fee|fees|rates?|lae|expense|expensive|afford|pilot|proof of concept|precio|costo|cuanto|cuánto|tarifa)\b/i.test(lower)) {
+      const answer = language === 'es'
+        ? 'Nuestro Piloto de Prueba de Concepto de treinta días para aseguradoras y TPAs tiene costo cero — cubriendo hasta 500 llamadas de Primer Aviso de Pérdida o desborde por tormentas catastróficas sin compromiso de software. Después del piloto, el nivel empresarial anual o por volumen equivale aproximadamente al costo anual de un ajustador sénior de tiempo completo, personalizado tras nuestro formulario ejecutivo de incorporación. ¿A quién más de su equipo de reclamos o TI deberíamos invitar a una sesión de quince minutos para configurar su piloto?'
+        : 'Our 30-day zero-cost Proof-of-Concept Carrier Pilot covers up to 500 First Notice of Loss calls or catastrophe storm overflow with zero software commitment. After the pilot, enterprise production tiers run on a flat annual or volume schedule roughly equivalent to the cost of one FTE Senior Adjuster per year, scoped once you complete our executive onboarding assessment. Who else on your claims leadership or IT team should we bring into a 15-minute walkthrough to scope your pilot?';
+      session.transcript += '\nDemo Host: ' + answer;
+      return { speechChunks: [{ voice: 'narrator', text: answer }], isFinal: false };
+    }
+
+    // 3. Regulatory Authority & Non-Adjudicative FNOL Conduit Boundary (50-State-Neutral)
+    if (/\b(texas|4101|insurance code|legal|regulation|regulatory|license|licensing|legal authority|adjudicat|liability determination|coverage decision|conduit)\b/i.test(lower)) {
+      const answer = language === 'es'
+        ? 'Agent Angel está clasificada legalmente estrictamente como un conducto de comunicación y recepción administrativa de primer aviso de siniestro en todas las jurisdicciones participantes y estados con reciprocidad. Captura y transcribe los hechos reportados por el usuario sin adjudicación de cobertura ni responsabilidad. Todos los registros y exportaciones ACORD se sellan permanentemente con Tipo de Registro: Preliminar para sus ajustadores licenciados. ¿Desea que le enviemos nuestro informe de cumplimiento regulatorio?'
+        : 'Agent Angel is legally classified strictly as an administrative First Notice of Loss communications and intake conduit across all participating and reciprocal states. She captures and transcribes facts reported by the caller with zero adjudication of coverage, liability, or fault apportionment. All intake summaries and ACORD exports are permanently stamped with Record Type: Preliminary for your licensed adjusters. Would you like our regulatory compliance brief?';
+      session.transcript += '\nDemo Host: ' + answer;
+      return { speechChunks: [{ voice: 'narrator', text: answer }], isFinal: false };
+    }
+
+    // 4. Spanish / Native Bilingual Parity
+    if (/\b(spanish|español|espanol|bilingual|idioma|language|dialect)\b/i.test(lower)) {
+      const answer = language === 'es'
+        ? 'Agent Angel cuenta con fluidez bilingüe nativa en inglés y español latinoamericano. Los asegurados pueden alternar de idioma en cualquier momento durante la llamada sin reiniciar la recepción, y todos los datos estructurados se integran de forma idéntica a sus archivos ACORD. ¿Desea continuar en español o en inglés?'
+        : 'Agent Angel features native bilingual fluency in English and Latin American Spanish. Claimants can switch languages at any point mid-call without restarting the intake, and all extracted data maps identically into your core ACORD files. Would you like to continue in English or Spanish?';
+      session.transcript += '\nDemo Host: ' + answer;
+      return { speechChunks: [{ voice: 'narrator', text: answer }], isFinal: false };
+    }
+
+    // 5. Severe Loss / Bodily Injury / EMS Warm Transfer
+    if (/\b(severe|injury|injuries|bodily injury|hospital|ambulance|ems|fatality|fatalities|escalat|warm transfer|human transfer|lesion|lesiones|hospital|ambulancia)\b/i.test(lower)) {
+      const answer = language === 'es'
+        ? 'Para siniestros de alta gravedad con lesiones corporales, traslado en ambulancia o fatalidades, Angel marca el reclamo para triaje médico prioritario y realiza una transferencia cálida inmediata o alerta de alta prioridad a su mesa de ajuste de emergencia. Además, en cualquier reclamo estándar, Angel puede completar la captura inicial y transferir cálidamente al asegurado con un representante humano con todos los datos ya verificados en pantalla. ¿Desea revisar nuestros criterios de triaje médico y transferencia cálida?'
+        : 'For high-severity claims involving active bodily injury, EMS hospitalization, or fatalities, Angel immediately flags the claim for priority medical triage and executes an automated warm transfer or high-priority notification to your emergency claims desk. Plus, on any standard claim, Angel can complete the initial fact-gathering and warm-transfer the caller to a human associate with every detail pre-populated on screen so they can confirm the data and issue the claim number immediately. Would you like to review our medical triage and warm-transfer routing criteria?';
+      session.transcript += '\nDemo Host: ' + answer;
+      return { speechChunks: [{ voice: 'narrator', text: answer }], isFinal: false };
+    }
+
+    // 6. SIU Forensic Photo Gateway & EXIF Radar
+    if (/\b(photo|photos|picture|pictures|camera|siu|exif|image|upload link|spoof|fraud|foto|fraude)\b/i.test(lower)) {
+      const answer = language === 'es'
+        ? 'Nuestra pasarela forense de fotos extrae metadatos EXIF, coordenadas GPS y marcas de tiempo de la cámara en tiempo real. Cruza la ubicación de captura con el radio del siniestro y el radar meteorológico oficial para alertar sobre fotos manipuladas o recicladas antes del pago. ¿Desea ver un informe forense de muestra?'
+        : 'Our SIU forensic photo gateway extracts EXIF metadata, GPS latitude and longitude, and camera timestamps in real time. It cross-references the photo capture location against the loss scene radius and official weather radar to flag manipulated or recycled photos before claims payout. Would you like a sample forensic report?';
+      session.transcript += '\nDemo Host: ' + answer;
+      return { speechChunks: [{ voice: 'narrator', text: answer }], isFinal: false };
+    }
+
+    // 7. AxiRate / 108 Customizable Factors (72 Rep Call + 36 Audit Add-On) / 2%-6% Audit Benchmark / Coaching & Counseling
+    if (/\b(axirate|audit|compliance|score|scoring|rules|108|factors?|categories|customize|customizable|empathy|customer experience|data collection|accuracy in details|2%|6%|two percent|six percent|coach|counsel|qa|quality|cumplimiento|auditor)/i.test(lower)) {
+      const answer = language === 'es'
+        ? 'La mayoría de las aseguradoras solo auditan entre el dos y el seis por ciento de las declaraciones grabadas al azar. Nuestro motor AxiRate audita el cien por ciento de las llamadas de sus representantes en tiempo real frente a 108 reglas en 6 pilares: 72 Reglas de Llamada en Vivo en menos de 5 segundos en los Pilares 1 al 4 (47 factores de Coaching de Servicio al Cliente y 25 Banderas Rojas en vivo), más 36 Reglas Holísticas de Auditoría de Expediente en los Pilares 5 y 6 (18 factores de Coaching de Expediente y 18 Banderas Rojas de Expediente), sumando 65 Factores de Coaching y 43 Banderas Rojas Críticas (64 Estándar y 44 Personalizables, además de secciones de auditoría especiales por aseguradora bajo Admin). ¿Qué pilares o categorías de evaluación son más importantes para sus supervisores de calidad?'
+        : 'Most carriers only audit between 2 percent and 6 percent of recorded statements by random chance. Our AxiRate engine audits 100 percent of your employees\' First Notice of Loss and Express claims calls against 108 rules across 6 pillars: 72 Live Incoming Call Rules in under 5 seconds across Pillars 1 through 4 (47 Live CS Coaching Factors and 25 Live Red Flags), plus 36 Holistic Claim-File and Multi-Call Audit Rules across Pillars 5 and 6 (18 File Coaching Factors and 18 File Red Flags) — totaling 65 CS Coaching Factors and 43 Critical Red Flags, with 64 Standard Core and 44 Carrier-Customizable rules plus per-carrier Special Audit Sections under Admin. Which of those 6 pillars would you want customized first for your QA team?';
+      session.transcript += '\nDemo Host: ' + answer;
+      return { speechChunks: [{ voice: 'narrator', text: answer }], isFinal: false };
+    }
+
+    // 8. Towing / Tow Bill / Low to No Touch Claims
+    if (/\b(tow|towing|tow bill|storage|remolque|gr[úu]a|factura de gr[úu]a|low to no touch|touchless)\b/i.test(lower)) {
+      const answer = language === 'es'
+        ? 'Nuestro flujo de remolque de bajo contacto valida automáticamente la factura de la grúa — verificando millaje frente a coordenadas GPS, topes de resguardo y cargos de enganche. Al aprobarse, envía confirmación de pago digital por mensaje de texto sin que el ajustador haga llamadas telefónicas. ¿Desea revisar la configuración de reglas de remolque?'
+        : 'Our low-to-no-touch towing workflow automatically validates the tow bill — verifying loaded mileage against GPS loss coordinates, cross-referencing municipal storage caps, and auditing hookup fees. When approved, it dispatches an instant digital payment confirmation or pay instructions via SMS, with zero adjuster phone calls. Would you like to review our automated tow rule settings?';
+      session.transcript += '\nDemo Host: ' + answer;
+      return { speechChunks: [{ voice: 'narrator', text: answer }], isFinal: false };
+    }
+
+    // 9. AxiRate Demo Page / Call Summary Sheet / Call Types / Red Flags
+    if (/\b(summary sheet|call sheet|call types|demo page|uat|red flags?|banderas? rojas?|hoja de resumen)\b/i.test(lower)) {
+      const answer = language === 'es'
+        ? 'En su enlace corto de demostración y en ai agent angel punto com diagonal u-a-t, puede ver el Informe de Resumen de Llamada de Reclamo de esta llamada en vivo junto con llamadas de ejemplo de otros tipos de siniestros, su puntuación de 108 factores, el mapa de escena interactivo, exportación a PDF y el Complemento de Auditoría multi-llamada. ¿Le gustaría que le reenvíe el enlace directo?'
+        : 'On your short demo link and at ai agent angel dot com slash u-a-t, you can inspect the Claim Call Summary Report from this live call alongside example calls from other types of losses, complete with the 108-factor scorecard, interactive scene diagram map, 1-click PDF export, and the multi-call Audit Add-On comparison. Would you like us to re-send the link to your mobile phone?';
+      session.transcript += '\nDemo Host: ' + answer;
+      return { speechChunks: [{ voice: 'narrator', text: answer }], isFinal: false };
+    }
+
+    // 10. Document Follow-Up / Missing Documents / Text or Call
+    if (/\b(missing document|follow ?up|documents?|police report follow|text or call|documentos?|seguimiento)\b/i.test(lower)) {
+      const answer = language === 'es'
+        ? 'Angel da seguimiento proactivo con el cliente por mensaje de texto o llamada telefónica automatizada para recolectar documentos pendientes como reportes policiales o facturas, cargándolos directamente en su sistema central sin intervención humana. ¿Desea probar el flujo de seguimiento?'
+        : 'Angel proactively follows up with the customer via two-way SMS or automated voice calls to collect missing documents like police reports or repair bills, logging them directly into your core claims system without adjuster intervention. Would you like to see how our document follow-up works?';
+      session.transcript += '\nDemo Host: ' + answer;
+      return { speechChunks: [{ voice: 'narrator', text: answer }], isFinal: false };
+    }
+
+    // 11. Onboarding / Executive Portal / Passkey / Security / SOC 2
+    if (/\b(onboard|portal|presentation|slides|deck|password|passcode|code|access|security|osint|login|soc ?2|hipaa|glba|encryption)\b/i.test(lower)) {
+      const answer = language === 'es'
+        ? 'Proporcionamos a cada aseguradora nuestro Cuestionario Completo de Incorporación y acceso a nuestro portal ejecutivo protegido por contraseña con un análisis de ROI de sus gastos de ajuste e infraestructura auditada bajo SOC 2 Tipo II. ¿Desea revisar el cuestionario de incorporación o el informe de seguridad?'
+        : 'We provide carriers our Complete Onboarding Questionnaire and access to our private executive portal, password-protected with an ROI analysis of your loss adjustment expense and SOC 2 Type II audit report. Would you like to review the onboarding questionnaire or our security brief?';
+      session.transcript += '\nDemo Host: ' + answer;
+      return { speechChunks: [{ voice: 'narrator', text: answer }], isFinal: false };
+    }
+
+    // 12. Hybrid Deployment / Human Queue / Business Hours / Surge
+    if (/\b(human|operator|representative|queue|hours|after hours|transfer|staff|overflow|hybrid)\b/i.test(lower)) {
+      const answer = language === 'es'
+        ? 'Agent Angel es totalmente híbrida: puede completar cualquier parte del primer aviso que su aseguradora prefiera y realizar una transferencia cálida a un asociado humano con todos los datos verificados en pantalla para confirmar y dar el número de reclamo, o asegurar el primer lugar en la fila durante la noche para procesamiento a primera hora de la mañana. ¿Le gustaría conocer más sobre nuestras políticas de transferencia cálida?'
+        : 'Agent Angel is fully hybrid-ready: she can complete whichever parts of the FNOL you prefer and execute a warm transfer to a human associate with all data pre-populated on screen to confirm and issue the claim number, or hold the caller\'s place overnight for first-in-line processing tomorrow morning. Would you like to review our <phoneme alphabet="ipa" ph="laɪv">live</phoneme> warm-transfer routing rules?';
+      session.transcript += '\nDemo Host: ' + answer;
+      return { speechChunks: [{ voice: 'narrator', text: answer }], isFinal: false };
+    }
+
+    // 13. Guidewire / Duck Creek / Core Systems / REST API / XML
+    if (/\b(guidewire|duck creek|api|integration|core system|rest|webhook|xml|acord)\b/i.test(lower)) {
+      const answer = language === 'es'
+        ? 'Agent Angel exporta paquetes estructurados XML y JSON bajo el estándar ACORD 125 y 140 mediante webhooks REST listos para ingesta en Guidewire ClaimCenter, Duck Creek o su cola de siniestros de TPA. ¿A quién de su equipo de arquitectura o TI deberíamos incluir en una llamada técnica de quince minutos?'
+        : 'Agent Angel exports structured ACORD 125 and 140 XML and JSON packets via REST webhooks ready for ingestion into Guidewire ClaimCenter, Duck Creek, or your TPA claims queue. Who on your Guidewire or IT team should we bring into a 15-minute technical walkthrough?';
+      session.transcript += '\nDemo Host: ' + answer;
+      return { speechChunks: [{ voice: 'narrator', text: answer }], isFinal: false };
+    }
+
+    // 14. Dynamic 2nd Listener RAG + Claims Sales Closer Discovery/Rebuttal Wiring + 6-Pillar Feature Rotation
+    if (userSpeech && claimsSalesDemoEngine && typeof claimsSalesDemoEngine.evaluateClaimsSalesTurn === 'function') {
+      // Passive onboarding discovery slot extraction (bossEmail, phoneSystem, claimsSystem, operatingHours, catSurgeCoverage, workforceLocation)
+      if (!session._claimsSalesSess) {
+        session._claimsSalesSess = claimsSalesDemoEngine.createClaimsSession(session.callSid || 'LIVE', session.fromNumber || '', { language });
+        session._claimsSalesSess.salesPhase = 'act5_onboarding_capture';
+      }
+      if (/@|\bfive9\b|\bgenesys\b|\bguidewire\b|\bduck\s*creek\b|\bavaya\b|\bmitchell\b|\borigami\b|\bccc\b/i.test(userSpeech)) {
+        try {
+          const capRes = claimsSalesDemoEngine.evaluateClaimsSalesTurn(session._claimsSalesSess, userSpeech);
+          session.prospectData = Object.assign(session.prospectData || {}, session._claimsSalesSess.prospectData);
+          if (capRes && capRes.slotsUpdated && capRes.slotsUpdated.length > 0) {
+            session.transcript += '\nDemo Host: ' + capRes.speech;
+            return { speechChunks: [{ voice: 'narrator', text: capRes.speech }], isFinal: Boolean(capRes.isFinal) };
+          }
+        } catch (_) {}
+      }
+    }
+    if (userSpeech && secondListenerRagEngine && typeof secondListenerRagEngine.query === 'function') {
+      const ragFallback = secondListenerRagEngine.query(userSpeech, { specialist: 'claims', language, stage: 'sales_qa' });
+      if (ragFallback && ragFallback.id !== 'Q-CUSTOM-DEFERRED' && ragFallback.speechChunks && ragFallback.speechChunks.length > 0) {
+        const ragText = ragFallback.speechChunks.map(c => c.text).join(' ');
+        session.transcript += '\nDemo Host: ' + ragText;
+        if (ragFallback.isFinal) session.callerRequestedHangup = true;
+        return { speechChunks: ragFallback.speechChunks, isFinal: Boolean(ragFallback.isFinal) };
+      }
+    }
+
+    const pillarIdx = ((session.salesStep4Turns || 1) - 1) % 6;
+    const pillarsEn = [
+      "If you pull up your link right now, you'll see the four sections Angel just built: the ACORD 125 and 140 summary at the top, the automated vector Accident Scene Diagram and pinpoint map from your description, the photo evidence strip with EXIF and NOAA weather checks, and the 108-factor AxiRate scorecard. " + C.askNextStepStakeholder,
+      "If your carrier uses a TPA, this is something you can ask your TPA to require on your book — or you can still use Angel directly for certain First Notice of Loss calls like testing Glass, Comprehensive, or CAT storm surge, AND still use AxiRate for 100% of all inbound and outbound calls on your own Express claims adjusters. Which of those fits your workflow best?",
+      "Inside the 108-rule AxiRate engine on Step 3 of your link across 6 pillars, 72 Live Call Rules score the rep's call in under 5 seconds (47 Live CS Coaching Factors + 25 Live Red Flags), while 36 Holistic File Audit Rules score the claim file across calls, notes, and police reports (18 File Coaching Factors + 18 File Red Flags) — totaling 65 CS Coaching Factors and 43 Critical Red Flags (64 Standard + 44 Customizable). Which pillar matters most to your QA leaders?",
+      "On Step 4 of your link, our 4-Step Onboarding Questionnaire lets your team choose full FNOL or partial triage with warm transfer, customize 44 of the 108 scoring factors, set overnight first-in-line rules, and connect Guidewire or Duck Creek webhooks in 1 to 2 months. Who on your operations or IT team should we include in a 15-minute walkthrough?",
+      "Step 4 on your link also includes our AngelText two-way Twilio SMS workbench — giving adjusters 25-language auto-translation, automated missing-document and police-report follow-up, and low-to-no-touch tow bill validation without paying for a separate texting tool. Would that help your Express adjusters close claims faster?",
+      "You can also export any Claim Call Summary Report, Scene Diagram, and 108-factor scorecard to PDF with one click at the top of your link, or run in Zero-Data-Retention pass-through mode straight into your own Guidewire or AWS vault. What other aspect of the link or our 100-plus features would you like to explore?"
+    ];
+    const pillarsEs = [
+      "Si abre su enlace ahora mismo, verá las cuatro secciones que Angel acaba de construir: el resumen ACORD 125 y 140 arriba, el Croquis Vectorial de la Escena generado desde su descripción, la tira de fotos con validación EXIF y clima NOAA, y la tarjeta AxiRate de 108 factores. " + C.askNextStepStakeholder,
+      "Si utilizan un TPA, esto es algo que pueden pedirle a su TPA que exija, o pueden seguir usando a Angel para ciertas llamadas de Primer Aviso — probando Cristales, Cobertura Amplia o eventos CAT — y además seguir usando AxiRate para todas las llamadas entrantes y salientes de sus propios ajustadores de reclamos Exprés. ¿Cuál de esos esquemas se adapta mejor a su operación?",
+      "Dentro de las 108 reglas de AxiRate en 6 pilares en el Paso 3 de su enlace, 72 Reglas de Llamada en Vivo califican la llamada en menos de 5 segundos (47 de Coaching y 25 Banderas Rojas) y 36 Reglas Holísticas auditan el expediente completo (18 de Coaching y 18 Banderas Rojas), sumando 65 Factores de Coaching y 43 Banderas Rojas Críticas (64 Estándar y 44 Personalizables). ¿Qué pilar es más prioritaria para su equipo de calidad?",
+      "En el Paso 4 de su enlace, nuestro Cuestionario de Incorporación en 4 pasos permite elegir recepción completa o transferencia cálida, personalizar 44 de los 108 factores y conectar webhooks con Guidewire o Duck Creek en 1 a 2 meses. ¿Con quién más en su compañía podemos agendar una revisión de 15 minutos?",
+      "El Paso 4 también incluye nuestra consola bidireccional AngelText vía Twilio con traducción en 25 idiomas, seguimiento automático de documentos pendientes y validación de facturas de grúa. ¿Le ayudaría eso a su equipo Exprés a cerrar reclamos más rápido?",
+      "También puede exportar cualquier Informe de Resumen, Croquis de Escena y evaluación de 108 factores a PDF con un clic, u operar en modo de Cero Retención de Datos hacia su propio servidor. ¿Qué otro aspecto del enlace o de nuestras más de 100 funciones desea revisar?"
+    ];
+    const answer = language === 'es' ? pillarsEs[pillarIdx] : pillarsEn[pillarIdx];
+    session.transcript += '\nDemo Host: ' + answer;
+    return { speechChunks: [{ voice: 'narrator', text: answer }], isFinal: false };
+  }
+}
+
+// =============================================================================
+// ROADSIDE ACOUSTIC HARDENING & TWILIO MEDIA STREAMS ENGINE (REDTEAM-VOICE-MEDIA-STREAMS-ROADSIDE-01)
+// =============================================================================
+
+const MULAW_TO_LINEAR = new Int16Array(256);
+for (let i = 0; i < 256; i++) {
+  let u = ~i & 0xff;
+  let t = ((u & 0x0f) << 3) + 0x84;
+  t <<= (u & 0x70) >> 4;
+  let sample = (u & 0x80) ? (0x84 - t) : (t - 0x84);
+  MULAW_TO_LINEAR[i] = sample;
+}
+
+const LINEAR_TO_MULAW = new Uint8Array(65536);
+for (let val = -32768; val <= 32767; val++) {
+  let sign = (val >> 8) & 0x80;
+  let sample = val < 0 ? -val : val;
+  if (sample > 32635) sample = 32635;
+  sample += 0x84;
+  let exponent = 7;
+  for (let expMask = 0x4000; (sample & expMask) === 0 && exponent > 0; expMask >>= 1) {
+    exponent--;
+  }
+  let mantissa = (sample >> (exponent + 3)) & 0x0f;
+  let uval = ~(sign | (exponent << 4) | mantissa) & 0xff;
+  LINEAR_TO_MULAW[val + 32768] = uval;
+}
+
+function decodeMulaw(buffer) {
+  const pcm = new Int16Array(buffer.length);
+  for (let i = 0; i < buffer.length; i++) {
+    pcm[i] = MULAW_TO_LINEAR[buffer[i]];
+  }
+  return pcm;
+}
+
+function encodeMulaw(pcm) {
+  const out = Buffer.alloc(pcm.length);
+  for (let i = 0; i < pcm.length; i++) {
+    out[i] = LINEAR_TO_MULAW[pcm[i] + 32768];
+  }
+  return out;
+}
+
+const REGULATORY_DISCLOSURES = {
+  en: {
+    callRecording: 'This call is recorded for quality assurance and compliance under statutory insurance guidelines.',
+    coverageDisclaimer: 'AI Agent Angel collects and validates loss information but does not make coverage or liability determinations.',
+    fraudWarning: 'Knowingly presenting a false or fraudulent claim is a crime punishable under insurance fraud statutes.'
+  },
+  es: {
+    callRecording: 'Esta llamada está siendo grabada para control de calidad y cumplimiento normativo.',
+    coverageDisclaimer: 'AI Agent Angel recopila y valida información del reclamo pero no toma determinaciones de cobertura.',
+    fraudWarning: 'Presentar a sabiendas un reclamo falso o fraudulento constituye un delito punible por ley.'
+  }
+};
+
+const EMERGENCY_SAFETY_INSTRUCTIONS = {
+  en: {
+    highwayHazard: 'Safety instruction: If your vehicle is disabled in an active roadway, remain safely inside with hazard lights on and call 911 immediately.',
+    medicalEmergency: 'If anyone involved requires urgent medical attention, please hang up and call 911 immediately.'
+  },
+  es: {
+    highwayHazard: 'Instrucción de seguridad: Si su vehículo está varado en la vía, permanezca dentro con el cinturón y llame al 911 de inmediato.',
+    medicalEmergency: 'Si alguien requiere atención médica urgente, por favor cuelgue y llame al 911 de inmediato.'
+  }
+};
+
+function isBargeInLockedChunk(chunk) {

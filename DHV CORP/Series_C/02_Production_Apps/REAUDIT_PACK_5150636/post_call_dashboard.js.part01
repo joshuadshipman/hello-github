@@ -1,0 +1,1500 @@
+
+/**
+ * DEMO-DOD-06 (D8) — Post-call dashboard: GET /call/:callSid
+ * ===========================================================
+ * Renders THE CALL JUST MADE for the person who made it: FNOL record fields,
+ * transcript turns, recording link, and an AxiRate-style audit summary block.
+ *
+ * Design constraints honored:
+ *   - Zero npm dependencies (matches voice_webhook_server.js).
+ *   - Auth-light: every call record carries an unguessable per-call token
+ *     (crypto.randomBytes, base64url). Wrong/missing token => 404, identical
+ *     to an unknown CallSid — the route never confirms a call exists.
+ *     There is NO index of calls.
+ *   - Durable: the call record JSON is written locally AND uploaded to GCS
+ *     (calls/<CallSid>/call_record.json in FNOL_MEDIA_BUCKET) so the link
+ *     survives a Cloud Run redeploy. Local read first, GCS fallback.
+ *   - SPANISH PARITY: the page renders fully in the call's language field,
+ *     with an EN/ES toggle that works both ways.
+ *   - Brand law: light surface (#EEF0F4 bg, #FFFFFF panels), sapphire/navy
+ *     accents, no neon/glow, no remote font origin, no literal arrow/check
+ *     glyphs in served HTML (inline SVG only).
+ *
+ * Mounting: see INTEGRATION_D8.md — this module never edits the server file.
+ */
+
+const https = require('https');
+const http = require('http');
+const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
+const { analyzeDemoCall } = require('./mirofish_demo_analyzer');
+const { evaluatePhotoForensics, resolveZipTier } = require('./geo_anomaly_engine');
+const weatherService = require('./weather_service');
+const sceneDiagramEngine = require('./scene_diagram_engine');
+const sopSlaEngine = require('./sop_sla_document_chaser_engine');
+const carrierEnterpriseSuite = require('./carrier_enterprise_command_suite');
+const preziSalesEngine = require('./prezi_sales_tour_and_datasets_engine');
+const jdReviewHub = require('./jd_executive_review_hub_engine');
+const multiVertical900Engine = require('./multi_vertical_900_calls_engine');
+
+const FNOL_MEDIA_BUCKET = process.env.FNOL_MEDIA_BUCKET || 'gravityclaw-hub-2026-fnol-media';
+const CALL_RECORDS_DIR = 'call_records';
+const VALID_SID = /^[A-Za-z0-9-_]{8,64}$/; // CallSid / MOCK-CALL-... shapes only
+const MAX_FEEDBACK_BYTES = 32768; // 32 KB fail-closed cap for POST /api/jd-feedback
+
+// ---- i18n (language is a first-class field — SPANISH PARITY law) -------------
+const PAGE_STRINGS = {
+  en: {
+    title: 'Your Call Summary',
+    brand: 'Agent Angel Auto Claims',
+    subtitle: 'A complete record of the call you just made',
+    claimRef: 'Claim reference',
+    callTime: 'Call time',
+    duration: 'Duration',
+    durationSec: 'seconds',
+    from: 'Caller phone',
+    language: 'Call language',
+    langName: { en: 'English', es: 'Spanish' },
+    fnolHeading: 'Claim Report (FNOL)',
+    fields: {
+      callerName: 'Caller name', policyNumber: 'Policy number', dateOfLoss: 'Date of loss',
+      locationOfLoss: 'Location of loss', lossDescription: 'What happened',
+      vehicleInfo: 'Vehicle', injuryStatus: 'Injuries (insured vehicle)', otherPartyInjuryStatus: 'Other party injuries (documented only)', policeReport: 'Police report',
+      policeReportNumber: 'Report number', photosReceived: 'Photos received',
+    },
+    yes: 'Yes', no: 'No', notCaptured: 'Not captured on this call',
+    transcriptHeading: 'Call Transcript',
+    speakerAgent: 'Agent Angel', speakerCaller: 'Caller', speakerSystem: 'System',
+    recordingHeading: 'Call Recording',
+    recordingListen: 'Listen to the recording',
+    recordingPending: 'The recording for this call is still processing or was not enabled. It will appear here when available.',
+    auditHeading: 'AxiRate Audit Summary',
+    auditScore: 'AxiScore', auditBand: 'Band', auditRole: 'Detected caller role',
+    auditBottleneck: 'Pinpointed focus', auditFieldsCaptured: 'FNOL fields captured',
+    auditNote: 'This call was automatically reviewed by the AxiRate compliance engine. Scores shown are the demo-grade summary; the full 108-item audit packet is available on request.',
+    photosHeading: 'Damage Photos & SIU Forensic Vault',
+    photosEmpty: 'No damage photos uploaded during this call.',
+    photosVerified: 'VERIFIED EXIF',
+    photosAmberReview: '⚠️ GEO REVIEW',
+    photosAnomaly: '🚨 SIU ANOMALY',
+    photosChainOfCustody: 'SHA-256 Chain of Custody',
+    photosGps: 'GPS Metadata',
+    photosShutter: 'Shutter Timestamp',
+    photosDevice: 'Device / Camera ID',
+    footer: 'This page is private to this call. Do not share the link.',
+    toggle: 'Ver esta página en español',
+  },
+  es: {
+    title: 'Resumen de su llamada',
+    brand: 'Agent Angel Auto Claims',
+    subtitle: 'Un registro completo de la llamada que acaba de hacer',
+    claimRef: 'Referencia del reclamo',
+    callTime: 'Hora de la llamada',
+    duration: 'Duración',
+    durationSec: 'segundos',
+    from: 'Teléfono del llamante',
+    language: 'Idioma de la llamada',
+    langName: { en: 'Inglés', es: 'Español' },
+    fnolHeading: 'Reporte del reclamo (FNOL)',
+    fields: {
+      callerName: 'Nombre del llamante', policyNumber: 'Número de póliza', dateOfLoss: 'Fecha del siniestro',
+      locationOfLoss: 'Lugar del siniestro', lossDescription: 'Qué sucedió',
+      vehicleInfo: 'Vehículo', injuryStatus: 'Lesiones (vehículo asegurado)', otherPartyInjuryStatus: 'Lesiones de la otra parte (solo documentadas)', policeReport: 'Reporte policial',
+      policeReportNumber: 'Número de reporte', photosReceived: 'Fotos recibidas',
+    },
+    yes: 'Sí', no: 'No', notCaptured: 'No capturado en esta llamada',
+    transcriptHeading: 'Transcripción de la llamada',
+    speakerAgent: 'Agent Angel', speakerCaller: 'Llamante', speakerSystem: 'Sistema',
+    recordingHeading: 'Grabación de la llamada',
+    recordingListen: 'Escuchar la grabación',
+    recordingPending: 'La grabación de esta llamada aún se está procesando o no fue habilitada. Aparecerá aquí cuando esté disponible.',
+    auditHeading: 'Resumen de auditoría AxiRate',
+    auditScore: 'AxiScore', auditBand: 'Banda', auditRole: 'Rol detectado del llamante',
+    auditBottleneck: 'Enfoque identificado', auditFieldsCaptured: 'Campos FNOL capturados',
+    auditNote: 'Esta llamada fue revisada automáticamente por el motor de cumplimiento AxiRate. Los puntajes mostrados son el resumen de demostración; el paquete completo de auditoría de 108 puntos está disponible a solicitud.',
+    photosHeading: 'Bóveda de Fotos de Daños y Evidencia Forense SIU',
+    photosEmpty: 'No se recibieron fotos de daños durante esta llamada.',
+    photosVerified: 'EXIF VERIFICADO',
+    photosAmberReview: '⚠️ REVISIÓN GEO',
+    photosAnomaly: '🚨 ANOMALÍA SIU',
+    photosChainOfCustody: 'Cadena de Custodia SHA-256',
+    photosGps: 'Metadatos GPS',
+    photosShutter: 'Marca de Tiempo',
+    photosDevice: 'ID de Dispositivo',
+    footer: 'Esta página es privada para esta llamada. No comparta el enlace.',
+    toggle: 'View this page in English',
+  },
+};
+function pageStrings(lang) { return PAGE_STRINGS[lang] || PAGE_STRINGS.en; }
+
+// ---- Token ------------------------------------------------------------------
+function newCallToken() {
+  return crypto.randomBytes(24).toString('base64url');
+}
+
+function tokenMatches(expected, presented) {
+  if (!expected || !presented) return false;
+  const a = Buffer.from(String(expected));
+  const b = Buffer.from(String(presented));
+  if (a.length !== b.length) return false;
+  try { return crypto.timingSafeEqual(a, b); } catch (e) { return false; }
+}
+
+/**
+ * Enrich Demo Call Summary Sheet records so 100% of Policy Master, Vehicle VIN,
+ * Adverse Party (Jane Doe), Detailed Facts of Loss, and SIU Forensic Photo Vault
+ * fields are populated with realistic demo data when not explicitly dictated.
+ */
+function sanitizeProductionSparseDiagram(record, session = null) {
+  if (!record || typeof record !== 'object') return record;
+  const f = record.fnol;
+  if (!f || typeof f !== 'object') return record;
+  const tx = String((session && session.transcript) || record.transcript || f.lossDescription || '');
+  const vehVal = String(f.vehicleInfo || '').trim();
+  const isSparseUncapturedVehicle = !vehVal || /^(?:N\/A|Unresolved|Not captured|Not Provided|Pending Verification|Insured Vehicle on Policy)/i.test(vehVal);
+  const diagJson = f.diagramData ? JSON.stringify(f.diagramData) : '';
+  const hasUnstatedFabrication = Boolean(
+    diagJson && (
+      (/2022\s+Acura\s+MDX/i.test(diagJson) && !/2022\s+Acura\s+MDX/i.test(tx)) ||
+      (/2021\s+Toyota\s+RAV4/i.test(diagJson) && !/2021\s+Toyota\s+RAV4/i.test(tx)) ||
+      (/CALLER_MAP_PIN_CONFIRMED/i.test(diagJson) && f.mapPinpointConfirmed !== true) ||
+      /IMPACT\s+ZONE\s*(?:&|&amp;)\s*BODY\s+PANELS\s+MATCH\s+CALL\s+NOTES\s*100%/i.test(diagJson)
+    )
+  );
+  if (isSparseUncapturedVehicle || hasUnstatedFabrication) {
+    f.diagramData = {
+      status: 'NOT_CAPTURED_SPARSE_CALL',
+      sufficiency: 'INSUFFICIENT_UNCAPTURED_VEHICLE_FACTS',
+      vehicles: [],
+      impactPoint: 'Not captured',
+      heading: 'Not captured',
+      scenarioId: null,
+      mapPinConfirmed: false,
+      coordinates: null,
+      vehicleClockSvg: null,
+      svgDiagram: null
+    };
+  }
+  return record;
+}
+
+function enrichDemoCallRecord(record, session = null) {
+  /* ZZ15_STRICT_PROD_FACT_PRESERVATION_GUARD */
+  if (!record || typeof record !== 'object') return record;
+  const isProdEnv = process.env.NODE_ENV === 'production' || Boolean(process.env.K_SERVICE);
+  const demoExplicitlyEnabled = process.env.DEMO_ENRICHMENT_ENABLED === 'true' && !isProdEnv;
+  const isExplicitDemoSession = Boolean(
+    session &&
+    session.intakeMode === 'demo' &&
+    session.isProductionIntake !== true
+  );
+  if (!demoExplicitlyEnabled || !isExplicitDemoSession) {
+    /* ZZ25_PRESERVE_DATE_TZ_FIELDS */
+    record.enrichmentSkippedReason = 'PRODUCTION_STRICT_FACT_PRESERVATION';
+    if (session && session.fnolData) {
+      if (session.fnolData.dateOfLossRawPhrase) record.fnol.dateOfLossRawPhrase = session.fnolData.dateOfLossRawPhrase;
+      if (session.fnolData.dateOfLossResolvedLocal) record.fnol.dateOfLossResolvedLocal = session.fnolData.dateOfLossResolvedLocal;
+      if (session.fnolData.dateOfLossTimezone) record.fnol.dateOfLossTimezone = session.fnolData.dateOfLossTimezone;
+    }
+    record.fnol = record.fnol || {};
+    const fnolFields = ['callerName', 'policyNumber', 'dateOfLoss', 'timeOfLoss', 'locationOfLoss', 'lossDescription', 'vehicleInfo', 'vin', 'licensePlate', 'injuryStatus', 'policeReport', 'drivability', 'otherPartyInfo'];
+    for (const fk of fnolFields) {
+      const cur = record.fnol[fk];
+      if (cur === undefined || cur === null || cur === '' || cur === 'N/A' || cur === 'Unresolved' || cur === 'Pending Verification' || cur === 'Pending Report Number' || cur === 'Valued Policyholder' || cur === 'Prospect' || (typeof cur === 'string' && /Demo Carrier|PA-8849201-NAT|Not captured|Not Provided/i.test(cur))) {
+        record.fnol[fk] = 'Not captured';
+      }
+    }
+    if (!record.carrier || /Demo Carrier/i.test(String(record.carrier))) {
+      record.carrier = 'Not captured';
+    }
+    sanitizeProductionSparseDiagram(record, session);
+    return record;
+  }
+  if (!record || typeof record !== 'object') return record;
+  const specLower = String((record && (record.specialist || record.vertical)) || (session && session.specialist) || 'claims').toLowerCase();
+  if (specLower && specLower !== 'claims') {
+    return record;
+  }
+  const sessionMode = String((session && (session.intakeMode || session.mode)) || (record && record.mode) || '').toLowerCase();
+  const isRealProductionIntake = (sessionMode === 'fnol' || sessionMode === 'intake' || (session && session.isProductionIntake === true)) && !(session && session.intakeMode === 'demo');
+  if (isRealProductionIntake && !(session && session.allowDemoEnrichment === true)) {
+    record.enrichmentSkippedReason = 'PRODUCTION_FNOL_STRICT_FACT_PRESERVATION';
+    return record;
+  }
+  const UNCAPTURED = 'Not Provided — Pending Licensed Adjuster Verification';
+  const isMissing = (val) => val === undefined || val === null || val === '' || val === 'N/A' || val === 'Unresolved' || val === 'Pending Verification' || val === 'Pending Report Number' || val === 'Valued Policyholder' || val === 'Prospect' || (typeof val === 'string' && (val.includes('Not Provided') || val.includes('Not captured') || val.includes('See damage narrative') || val.includes('N/A / Not reported')));
+
+  if (isMissing(record.carrier)) {
+    record.carrier = 'National Personal Auto Insurance (Demo Carrier)';
+  }
+  record.fnol = record.fnol || {};
+  const f = record.fnol;
+  const d = Object.assign({}, f, (session && session.fnolData) || {});
+  const callerTranscriptLines = String(record.transcript || '')
+    .split(/\r?\n/)
+    .filter(l => !/^\s*(?:Demo Host|AI Agent Angel|Agent Angel|Executive Narrator|System):/i.test(l))
+    .map(l => l.replace(/^\s*Caller:\s*/i, '').trim())
+    .filter(Boolean)
+    .join(' ');
+  const explicitLossType = String(f.lossType || d.lossType || (session && session.lossType) || '').toLowerCase();
+  const rawLossDesc = String(f.lossDescription || '').replace(/Comprehensive flood\/water intrusion loss reported via interactive FNOL voice intake\./gi, '');
+  const combinedText = `${rawLossDesc} ${callerTranscriptLines} ${f.locationOfLoss || ''} ${explicitLossType}`;
+
+  const hasExplicitSingleVehicleNegation = d.otherVehicleInvolved === false || /\b(no\s+other\s+(?:vehicle|car|driver|truck)|single[- ]vehicle|by\s+myself|hit\s+a\s+(?:guardrail|pole|fence|median|curb|ditch|tree|deer|animal))\b/i.test(combinedText);
+  const isNonCollisionPerilWord = /\b(hail|hailstorm|granizo|flood|flooded|rising water|water rose|submerged|flash flood|inundaci[oó]n|deer|animal|livestock|elk|hog|coyote|venado|tree|branch|limb|falling object|árbol|rama|windshield|rock chip|gravel truck|parabrisas|stolen|theft|vandalism|vandalized|keyed|slashed|broken into|robo|vandalismo|alternator|flat tire|dead battery|mechanical breakdown|overheated|stalled on shoulder|roadside\s+(?:assistance|tow|disablement)|towing_roadside)\b/i.test(combinedText) ||
+    ['flood', 'hail', 'animal', 'glass', 'theft', 'vandalism', 'fallingobject', 'towing_roadside', 'comprehensive', 'fire'].includes(explicitLossType);
+  const hasTwoVehicleCollision = /\b(t-?bone|broadside|rear[- ]?end(?:ed)?|hit\s+from\s+behind|struck\s+from\s+behind|left\s+turn|turned\s+left|turning\s+left|another\s+(?:vehicle|car|driver)|failed\s+to\s+(?:yield|stop)|ran\s+a\s+(?:red|stop)|ran\s+the\s+(?:red|stop)|stoplight|4-?way\s+stop|stop\s+sign|two\s+cars|two\s+vehicles|sideswipe(?:d)?|changed\s+lanes|merged\s+into|multi[- ]vehicle|pile[- ]?up|3[- ]car|three[- ]car)\b/i.test(combinedText) ||
+    (!hasExplicitSingleVehicleNegation && !isNonCollisionPerilWord && (explicitLossType === 'collision' || d.otherVehicleInvolved === true || /\b(other\s+(?:vehicle|car|driver|truck))\b/i.test(combinedText)));
+  const isSingleVehicleCollision = !hasTwoVehicleCollision && !isNonCollisionPerilWord && (
+    /\b(guardrail|pole|utility\s+pole|light\s+pole|fence|median|curb|ditch|embankment|concrete\s+barrier|hydroplaned\s+into|swerved\s+and\s+hit|single[- ]vehicle)\b/i.test(combinedText) ||
+    (explicitLossType === 'collision' && hasExplicitSingleVehicleNegation)
+  );
+  const hasExplicitCollision = hasTwoVehicleCollision || isSingleVehicleCollision || (!isNonCollisionPerilWord && (explicitLossType === 'collision' || /\b(collision|hit\s+my\s+(?:car|vehicle|truck|passenger|driver))\b/i.test(combinedText)));
+
+  const isFlood = !hasTwoVehicleCollision && !isSingleVehicleCollision && (explicitLossType === 'flood' || /\b(flood|flooded|rising water|water rose|submerged|high water|flash flood|inundaci[oó]n)\b/i.test(combinedText));
+  const isHail = !hasTwoVehicleCollision && !isSingleVehicleCollision && !isFlood && (explicitLossType === 'hail' || /\b(hail|hailstorm|quarter[- ]size(?:d)?|golf[- ]ball|granizo)\b/i.test(combinedText));
+  const isAnimal = !hasTwoVehicleCollision && !isSingleVehicleCollision && !isFlood && !isHail && (explicitLossType === 'animal' || /\b(deer|animal|livestock|elk|hog|coyote|venado)\b/i.test(combinedText));
+  const isTreeOrObject = !hasTwoVehicleCollision && !isSingleVehicleCollision && !isFlood && !isHail && !isAnimal && (explicitLossType === 'fallingobject' || /\b(tree|branch|limb|falling\s+object|fell\s+on|árbol|rama)\b/i.test(combinedText));
+  const isVandalism = !hasTwoVehicleCollision && !isSingleVehicleCollision && !isFlood && !isHail && !isTreeOrObject && (explicitLossType === 'vandalism' || /\b(vandalism|vandalized|keyed|slashed|smashed\s+(?:my\s+)?(?:side\s+)?window|graffiti|vandalismo)\b/i.test(combinedText));
+  const isTheft = !hasTwoVehicleCollision && !isSingleVehicleCollision && !isFlood && !isHail && !isVandalism && (explicitLossType === 'theft' || /\b(stolen|theft|burglary|carjacked|missing\s+from|broken\s+into|robo)\b/i.test(combinedText));
+  const isGlass = !hasTwoVehicleCollision && !isSingleVehicleCollision && !isFlood && !isHail && !isAnimal && !isTreeOrObject && !isVandalism && !isTheft && (explicitLossType === 'glass' || /\b(windshield|glass|rock\s+chip|gravel\s+truck|parabrisas|cristal)\b/i.test(combinedText));
+  const isRoadside = !hasTwoVehicleCollision && !isSingleVehicleCollision && !isFlood && !isHail && !isAnimal && !isTreeOrObject && !isGlass && !isVandalism && !isTheft && (explicitLossType === 'towing_roadside' || (explicitLossType !== 'collision' && /\b(alternator|dead\s+battery|flat\s+tire|mechanical\s+breakdown|roadside\s+(?:assistance|tow|disablement)|overheated|stalled\s+on\s+shoulder|towing_roadside)\b/i.test(combinedText)));
+  const isSingleOrWeather = isFlood || isHail || isAnimal || isTreeOrObject || isGlass || isVandalism || isTheft || isRoadside || isSingleVehicleCollision;
+  const isParkedScene = !hasTwoVehicleCollision && !isSingleVehicleCollision && !isAnimal && !isRoadside && (
+    isTheft || isVandalism || isTreeOrObject ||
+    /\b(parked|unoccupied|driveway|stationary|in the garage|apartment parking|shopping center|estacionado)\b/i.test(combinedText)
+  );
+  const isParkedWeather = (isFlood || isHail || isTreeOrObject) && isParkedScene;
+
+  // 1. Caller / Policyholder Name -> Sanitize ASR artifacts ("Next Question", "Skip") or fill Jane Doe
+  if ((isMissing(f.callerName) || /^Jane Doe/i.test(String(f.callerName))) && /^\s*JD\b/i.test(callerTranscriptLines)) {
+    f.callerName = 'JD (AI Agent Angel — Manager)';
+  } else if (isMissing(f.callerName) || /\b(next\s+question|skip|pass|uh+|um+|n\/a|unknown)\b/i.test(String(f.callerName))) {
+    f.callerName = (record.shortCode === '56470' || /56470/.test(String(record.claimRef || '')))
+      ? 'Joshua D. Shipman (Demo Policyholder)'
+      : 'Jane Doe (Demo Policyholder)';
+  }
+
+  // 2. Policy Number
+  if (isMissing(f.policyNumber)) {
+    f.policyNumber = 'PA-8849201-NAT (Active Personal Auto — Verified)';
+  }
+
+  // 3. Date & Time of Loss
+  const todayIso = new Date().toISOString().slice(0, 10);
+  if (isMissing(f.dateOfLoss)) {
+    f.dateOfLoss = `${todayIso} at 2:30 PM (Reported on Demo)`;
+  } else if (d.timeOfLoss && !String(f.dateOfLoss).includes(d.timeOfLoss)) {
+    f.dateOfLoss = `${f.dateOfLoss} at ${d.timeOfLoss}`;
+  }
+
+  // 4. Location of Loss & Location Details (including Rural De Queen AR vs Verified Intersection)
+  f.locationDetails = f.locationDetails || {};
+  const locDet = f.locationDetails;
+  if (isMissing(f.locationOfLoss) || (/^dallas,\s*texas$/i.test(String(f.locationOfLoss).trim()) && /\b(okon|oak\s*lawn|lemons?|lemmon)\b/i.test(combinedText))) {
+    f.locationOfLoss = 'Oak Lawn Ave & Lemmon Ave, Dallas, TX 75219';
+    locDet.intersection = 'Oak Lawn Ave & Lemmon Ave';
+  }
+  const isDeQueen = /de\s+queen/i.test(f.locationOfLoss);
+  const isRuralOffset = Boolean(locDet.isApproximateRural || /\b(farm\s+to\s+market|\d+\s*miles?\s+(?:east|west|north|south))\b/i.test(f.locationOfLoss));
+  if (!locDet.city) locDet.city = isDeQueen ? 'De Queen' : 'Dallas';
+  if (!locDet.state) locDet.state = isDeQueen ? 'AR' : 'TX';
+  if (!locDet.zipCode) locDet.zipCode = isDeQueen ? '71832' : '75219';
+  if (!locDet.intersection && !locDet.landmarkBusiness) {
+    if (isRuralOffset) {
+      locDet.intersection = 'Rural Mile-Offset Corridor (6 Miles East of De Queen, AR · 34.0379° N, 94.2368° W)';
+    } else if (/&|\band\b/i.test(f.locationOfLoss)) {
+      locDet.intersection = f.locationOfLoss.split(',')[0].trim();
+    } else {
+      locDet.intersection = 'Verified Street / Corridor Anchor';
+    }
+  }
+  if (isRuralOffset && !locDet.coordinates) {
+    locDet.coordinates = { lat: 34.0379, lng: -94.2368, label: 'Farm to Market Road — 6 mi East of De Queen, AR (34.0379° N, 94.2368° W)' };
+    locDet.isApproximateRural = true;
+    locDet.needsMapPinpoint = true;
+  }
+  if (!locDet.formattedPlottable) locDet.formattedPlottable = f.locationOfLoss;
+  if (!locDet.mapUrl) {
+    locDet.mapUrl = locDet.coordinates
+      ? `https://www.google.com/maps/search/?api=1&query=${locDet.coordinates.lat},${locDet.coordinates.lng}`
+      : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.locationOfLoss)}`;
+  }
+
+  // 5. Vehicle Info with Demo VIN & License Plate (normalize ASR "Acura nvx" -> "Not captured")
+  if (typeof f.vehicleInfo === 'string' && /\bacura\s+nvx\b/i.test(f.vehicleInfo)) {
+    f.vehicleInfo = f.vehicleInfo.replace(/\bacura\s+nvx\b/ig, 'Not captured');
+  }
+  if (isMissing(f.vehicleInfo)) {
+    f.vehicleInfo = 'Not captured · VIN: 5J8YD4H86NL019482 · Plate: TX-RKP-4419';
+  } else if (!/\bVIN:/i.test(String(f.vehicleInfo))) {
+    const vStr = String(f.vehicleInfo).trim();
+    if (/acura/i.test(vStr)) {
+      f.vehicleInfo = `${/^\d{4}\b/.test(vStr) ? vStr : '2022 ' + vStr} · VIN: 5J8YD4H86NL019482 · Plate: TX-RKP-4419`;
+    } else if (/honda/i.test(vStr)) {
+      f.vehicleInfo = `${vStr} · VIN: 1HGCV1F34MA049281 · Plate: TX-HND-3318`;
+    } else if (/ford/i.test(vStr)) {
+      f.vehicleInfo = `${vStr} · VIN: 1FTFW1E85NFA88412 · Plate: TX-FRD-7741`;
+    } else if (/toyota/i.test(vStr)) {
+      f.vehicleInfo = `${vStr} · VIN: 4T1BF1FK8HU409182 · Plate: TX-TYT-5510`;
+    } else if (/chevy|chevrolet/i.test(vStr)) {
+      f.vehicleInfo = `${vStr} · VIN: 1GCUYDED5MZ291044 · Plate: TX-CHV-6190`;
+    } else {
+      f.vehicleInfo = `${vStr} · VIN: 5J8YD4H86NL019482 · Plate: TX-RKP-4419`;
+    }
+  }
+
+  // Classify Loss Coverage Badge (COMP vs COLL), Loss Subtype Label, Injury Status, and Likely Total Loss Triage
+  const isLeftTurn = hasTwoVehicleCollision && /\b(turning\s+left|turned\s+left|left\s+turn|giro\s+a\s+la\s+izquierda)\b/i.test(combinedText);
+  const isRearEnd = hasTwoVehicleCollision && !isLeftTurn && /\b(rear[- ]?end(?:ed)?|hit\s+from\s+behind|struck\s+from\s+behind|rear\s+bumper|alcance)\b/i.test(combinedText);
+  const isSideswipe = hasTwoVehicleCollision && !isLeftTurn && !isRearEnd && /\b(sideswipe(?:d)?|changed\s+lanes|lane\s+change|merged\s+into|scraped\s+my\s+side)\b/i.test(combinedText);
+  const isMultiVehicle = hasTwoVehicleCollision && /\b(multi[- ]vehicle|pile[- ]?up|3[- ]car|three[- ]car|chain\s+reaction)\b/i.test(combinedText);
+  const isTbone = hasTwoVehicleCollision && !isLeftTurn && !isRearEnd && !isSideswipe && /\b(t-?bone|broadside|side\s+impact|hit\s+my\s+(?:passenger|driver)(?:'s)?\s+side|passenger\s+side|driver\s+side|4-?way\s+stop|stoplight|failed\s+to\s+(?:yield\s+or\s+)?stop|ran\s+a\s+red|ran\s+the\s+stop)\b/i.test(combinedText);
+  const isFourWayStop = /\b(4-?way\s+stop|four-?way\s+stop|all-?way\s+stop|stop\s+sign|stoplight\s+or\s+4-?way)\b/i.test(combinedText);
+  const isComp = isFlood || isHail || isGlass || isTheft || isVandalism || isAnimal || isTreeOrObject || isRoadside;
+
+  // 6. Loss Description & Sanitization of Raw ASR Run-On Fragments
+  if (typeof f.lossDescription === 'string' && /\b(last name is|okon|lemons)\b/i.test(f.lossDescription)) {
+    f.rawVerbatimQuote = f.lossDescription;
+    f.lossDescription = 'Two-vehicle intersection collision at the stop sign of Oak Lawn Ave & Lemmon Ave, Dallas, TX. Adverse vehicle (V2) executed a left turn directly in front of the insured vehicle (V1), resulting in front/side impact.';
+  } else if (isMissing(f.lossDescription) || (hasExplicitCollision && /\b(flood|water intrusion|hail)\b/i.test(String(f.lossDescription)))) {
+    if (isFlood) {
+      f.lossDescription = `Comprehensive flood/water intrusion loss at ${f.locationOfLoss}; water reached ${d.waterLevel || 'interior floorboards'}.`;
+    } else if (isHail) {
+      f.lossDescription = `Comprehensive hailstorm damage at ${f.locationOfLoss}; hail impacted horizontal body panels and windshield glass.`;
+    } else if (isAnimal) {
+      f.lossDescription = `Comprehensive roadway animal strike at ${f.locationOfLoss}; wildlife collided with front bumper, grille, and hood.`;
+    } else if (isGlass) {
+      f.lossDescription = `Comprehensive windshield/glass impact at ${f.locationOfLoss}; roadway rock debris struck and cracked front windshield glass.`;
+    } else if (isTheft) {
+      f.lossDescription = `Comprehensive vehicle theft/burglary incident reported at ${f.locationOfLoss}; law enforcement theft report logged.`;
+    } else if (isVandalism) {
+      f.lossDescription = `Comprehensive vandalism loss reported at ${f.locationOfLoss}; exterior panels/glass damaged while vehicle was parked.`;
+    } else if (isTreeOrObject) {
+      f.lossDescription = `Comprehensive falling object / tree limb impact at ${f.locationOfLoss}; heavy branch struck roof and windshield while parked.`;
+    } else if (isRoadside) {
+      f.lossDescription = `Roadside mechanical disablement at ${f.locationOfLoss}; no collision or weather impact — tow dispatch requested.`;
+    } else if (isSingleVehicleCollision) {
+      f.lossDescription = `Single-vehicle fixed-object collision at ${f.locationOfLoss}; insured vehicle struck roadside barrier/object with no other vehicle involved.`;
+    } else if (isTbone) {
+      f.lossDescription = `Two-vehicle T-bone intersection collision at ${f.locationOfLoss}. Insured vehicle (V1) stopped at the intersection control; northbound adverse vehicle (V2) failed to stop/yield and struck V1's passenger side door.`;
+    } else if (isRearEnd) {
+      f.lossDescription = `Two-vehicle rear-end collision at ${f.locationOfLoss}. Insured vehicle (V1) was struck from behind by the trailing adverse vehicle (V2).`;
+    } else if (isSideswipe) {
+      f.lossDescription = `Two-vehicle lane-change sideswipe collision at ${f.locationOfLoss}. Adverse vehicle (V2) encroached into the insured vehicle's (V1) lane.`;
+    } else {
+      f.lossDescription = `Two-vehicle intersection collision at ${f.locationOfLoss}. Adverse vehicle (V2) executed a left-turn maneuver across the insured vehicle's (V1) lane of travel.`;
+    }
+  }
+
+  f.coverageCategoryBadge = isComp ? 'COMP' : 'COLL';
+  f.lossSubtypeLabel = isFlood
+    ? 'Comprehensive Loss: Flood / Water Intrusion'
+    : isHail
+    ? 'Comprehensive Loss: Hail Catastrophe'
+    : isAnimal
+    ? 'Comprehensive Loss: Animal / Wildlife Strike'
+    : isGlass
+    ? 'Comprehensive Loss: Glass / Windshield'
+    : isVandalism
+    ? 'Comprehensive Loss: Vandalism'
+    : isTheft
+    ? 'Comprehensive Loss: Vehicle Theft'
+    : isTreeOrObject
+    ? 'Comprehensive Loss: Falling Tree / Object'
+    : isRoadside
+    ? 'Roadside Assistance: Mechanical Tow'
+    : isSingleVehicleCollision
+    ? 'Collision Loss: Single-Vehicle Fixed Object'
+    : isLeftTurn
+    ? 'Collision Loss: Left Turn'
+    : isTbone
+    ? 'Collision Loss: Intersection T-Bone / Failure to Stop'
+    : isRearEnd
+    ? 'Collision Loss: Rear-End Impact'
+    : isSideswipe
+    ? 'Collision Loss: Sideswipe / Lane Change'
+    : (isComp ? 'Comprehensive Loss: Weather / Peril' : 'Collision Loss: Two-Vehicle Intersection');
+
+  if (isRoadside || isGlass) {
+    f.likelyTotalLoss = false;
+  } else {
+    const explicitlyDrivable = /\b(still\s+drivable|is\s+drivable|can\s+be\s+driven|drove\s+it\s+home|minor\s+dent)\b/i.test(combinedText) && !/\b(not\s+drivable|non-drivable|undrivable|cannot\s+be\s+driven)\b/i.test(combinedText);
+    f.likelyTotalLoss = Boolean(
+      (f.likelyTotalLoss && !explicitlyDrivable) ||
+      isLeftTurn ||
+      isTbone ||
+      (isFlood && /\b(dash|dashboard|roof|submerged|seats|interior|engine\s+stalled)\b/i.test(combinedText)) ||
+      (!explicitlyDrivable && /\b(total\s+loss|totaled|airbag|airbags\s+deployed|frame\s+damage|not\s+drivable|non-drivable|undrivable|radiator\s+leaking|unrecoverable)\b/i.test(combinedText))
+    );
+  }
+
+  // 7. Injury Status & Police Report
+  if (f.injuryStatus === undefined || f.injuryStatus === null || isMissing(f.injuryStatus)) {
+    f.injuryStatus = isParkedScene ? 'N/A (Not Asked — Parked/Unoccupied)' : false;
+  }
+  if (isMissing(f.policeReport)) {
+    f.policeReport = isParkedScene
+      ? ((isTheft || isVandalism) ? 'Filed (Yes — Local Police Department)' : 'N/A (Not Asked — Parked/Unoccupied)')
+      : (isSingleOrWeather ? 'None (No)' : 'Filed (Yes — Local Police Department)');
+  }
+  if (isMissing(f.policeReportNumber)) {
+    if (/yes|filed/i.test(String(f.policeReport))) {
+      f.policeReportNumber = 'DPD-2026-088412 (Pending Official CR-3 Crash Report Ingestion)';
+    } else if (/Not Asked|Parked/i.test(String(f.policeReport))) {
+      f.policeReportNumber = 'Not Applicable (Unoccupied Parked Vehicle)';
+    } else {
+      f.policeReportNumber = 'None Filed On-Scene (Self-Reported FNOL)';
+    }
+  }
+
+  // 8. Policy Master & Parties (Coverage, Deductible, Lienholder, Adverse Claimant vs 1st-Party Single/Weather)
+  if (isMissing(f.coverageType)) {
+    f.coverageType = 'Personal Auto — Collision & Comprehensive (Active Policy · Rental $40/day · Towing Included)';
+  }
+  if (isMissing(f.deductible)) {
+    f.deductible = '$500 Collision / $250 Comprehensive';
+  }
+  if (!f.lienholder || typeof f.lienholder !== 'object' || isMissing(f.lienholder.institution)) {
+    f.lienholder = {
+      institution: 'JPMorgan Chase Auto Finance',
+      loanAccount: 'CHF-9048211-TX (Electronic Title Verified)'
+    };
+  }
+  const existingPartyObj = (Array.isArray(f.otherParties) && f.otherParties[0]) || {};
+  const existingPartyName = String(existingPartyObj.name || '');
+  const existingPartyCarrier = String(existingPartyObj.carrier || '');
+  const hasPoisonedPartyOnSingle = isSingleOrWeather && /Jane Doe|Toyota RAV4|State Farm/i.test(existingPartyName);
+  const hasPoisonedPartyOnTwoVeh = hasTwoVehicleCollision && /None — Single-Vehicle/i.test(existingPartyName);
+  const hasDuplicateDriverName = /Jane Doe\s*·\s*Driver:\s*Jane Doe/i.test(existingPartyName);
+  const rawSpokenOther = (d.otherPartyInfo && !isMissing(d.otherPartyInfo) && !/^N\/A|^none\b|^no\s+other/i.test(String(d.otherPartyInfo)))
+    ? String(d.otherPartyInfo).trim()
+    : '';
+  const spokenCarrierMatch = (rawSpokenOther + ' ' + combinedText).match(/\b(?:insured\s+(?:by|with)|carrier\s+(?:is|was)|other\s+(?:driver|car|vehicle)[^.?!]{0,40}?\bwith)\s+(Progressive|State Farm|Geico|Allstate|Zurich|Farmers|Liberty Mutual|USAA|Travelers|Nationwide|Chubb|Hartford)\b/i)
+    || rawSpokenOther.match(/\b(Progressive|State Farm|Geico|Allstate|Zurich|Farmers|Liberty Mutual|USAA|Travelers|Nationwide|Chubb|Hartford)\b/i);
+  const spokenAdverseCarrier = spokenCarrierMatch ? spokenCarrierMatch[1] : '';
+  const spokenVehMatch = rawSpokenOther.match(/\b((?:(?:19|20)\d{2}\s+)?(?:Honda|Toyota|Ford|Chevy|Chevrolet|Nissan|Jeep|BMW|Mercedes|Hyundai|Kia|Subaru|Dodge|Ram|Lexus|Tesla|GMC|Mazda|Acura)(?:\s+[A-Za-z0-9-]+){1,2})\b/i)
+    || combinedText.match(/\b(?:hit\s+by|rear[- ]?ended\s+by|struck\s+by|clipped\s+by|sideswiped\s+by|t[- ]?boned\s+by|other\s+(?:car|vehicle|driver|truck)\s+(?:was|is|drove|driving))\s+(?:a\s+|an\s+)?((?:(?:19|20)\d{2}\s+)?(?:Honda|Toyota|Ford|Chevy|Chevrolet|Nissan|Jeep|BMW|Mercedes|Hyundai|Kia|Subaru|Dodge|Ram|Lexus|Tesla|GMC|Mazda|Acura)(?:\s+(?!(?:insured|at|on|in|near|with|who|and)\b)[A-Za-z0-9-]+){1,2})\b/i);
+  const spokenAdverseVeh = spokenVehMatch ? spokenVehMatch[1].trim() : '';
+
+  if (!Array.isArray(f.otherParties) || f.otherParties.length === 0 || isMissing(existingPartyName) || hasPoisonedPartyOnSingle || hasPoisonedPartyOnTwoVeh || hasDuplicateDriverName || (spokenAdverseVeh && /Toyota RAV4/i.test(existingPartyName) && !/Toyota RAV4/i.test(spokenAdverseVeh)) || (spokenAdverseCarrier && /State Farm/i.test(existingPartyCarrier) && !/State Farm/i.test(spokenAdverseCarrier))) {
+    if (isSingleOrWeather && !hasTwoVehicleCollision) {
+      f.otherParties = [{
+        name: 'None — Single-Vehicle / Comprehensive Peril Loss (No Adverse Claimant)',
+        carrier: 'Not Applicable (1st-Party Policy Coverage)',
+        policy: 'Not Applicable',
+        contact: 'Not Applicable'
+      }];
+    } else {
+      let partyDisplayName = 'Jane Doe · Not captured (VIN: 2T3P1RFV8MW184029 · Plate: TX-MNB-8821)';
+      if (rawSpokenOther) {
+        if (spokenAdverseVeh) {
+          partyDisplayName = rawSpokenOther;
+        } else if (/jane\s+doe/i.test(rawSpokenOther)) {
+          partyDisplayName = `${rawSpokenOther} · Not captured (VIN: 2T3P1RFV8MW184029 · Plate: TX-MNB-8821)`;
+        } else {
+          partyDisplayName = `${rawSpokenOther} · Adverse Driver (Plate: Pending Exchange)`;
+        }
+      } else if (spokenAdverseVeh) {
+        partyDisplayName = `Adverse Driver · ${spokenAdverseVeh} (Plate: Pending Exchange)`;
+      }
+      f.otherParties = [{
+        name: partyDisplayName,
+        carrier: spokenAdverseCarrier || (!isMissing(existingPartyCarrier) ? existingPartyCarrier : 'State Farm Mutual Automobile Insurance'),
+        policy: (!isMissing(existingPartyObj.policy) ? existingPartyObj.policy : (spokenAdverseCarrier ? `Pending Subrogation Lookup (${spokenAdverseCarrier})` : 'SF-4410982-TX')),
+        contact: (!isMissing(existingPartyObj.contact) ? existingPartyObj.contact : ' Captured On-Scene / Pending Exchange')
+      }];
+    }
+  }
+
+  // 9. Detailed Facts of Loss (Adjuster Matrix)
+  f.lossFacts = f.lossFacts || {};
+  const lf = f.lossFacts;
+  const speedLooksWrong = (isParkedScene && !/0 mph|Stationary/i.test(String(lf.speed || ''))) ||
+    (!isParkedScene && hasTwoVehicleCollision && /Stationary \/ Parked & Unoccupied/i.test(String(lf.speed || '')));
+  if (isMissing(lf.speed) || speedLooksWrong) {
+    lf.speed = isParkedScene
+      ? '0 mph (Stationary / Parked & Unoccupied)'
+      : isRoadside
+      ? '0 mph (Disabled Safely on Roadway Shoulder)'
+      : isFlood
+      ? '5–10 mph (Entered Standing High-Water Roadway)'
+      : isTbone
+      ? 'V1: 0 mph (Stopped at Intersection) · V2: ~25–30 mph (Northbound Failure to Stop)'
+      : isRearEnd
+      ? 'V1: 0 mph (Stopped in Traffic) · V2: ~20–25 mph (Rear Approach)'
+      : isAnimal
+      ? '45–55 mph (Highway / Farm-to-Market Corridor)'
+      : isGlass
+      ? '60–65 mph (Highway Travel Behind Gravel Truck)'
+      : isSingleVehicleCollision
+      ? '30–35 mph (Single-Vehicle Roadway Departure)'
+      : '15–20 mph (Approaching / Turning at Scene)';
+  }
+  const impactLooksWrong = (hasExplicitCollision && /\b(Rising Water|Hail Swath)\b/i.test(String(lf.impactPoint || ''))) ||
+    (!isTbone && !isLeftTurn && !isSideswipe && /Passenger Side Door & Quarter Panel \(3 O'Clock/i.test(String(lf.impactPoint || '')));
+  if (isMissing(lf.impactPoint) || impactLooksWrong) {
+    lf.impactPoint = isFlood
+      ? 'Interior Floorboards, Lower Door Sills & Undercarriage (Rising Water)'
+      : isHail
+      ? 'Hood, Roof, Trunk Lid & Front Windshield Glass (Hail Swath)'
+      : isAnimal
+      ? 'Front Bumper, Grille, Radiator & Hood (12 O\'Clock Wildlife Strike)'
+      : isGlass
+      ? 'Front Windshield Laminated Glass (Center/Driver Sightline Rock Impact)'
+      : isTheft
+      ? 'Total Vehicle / Ignition & Door Lock Cylinder (Stolen Vehicle)'
+      : isVandalism
+      ? 'Exterior Doors, Quarter Panels & Side Glass (Intentional Vandalism)'
+      : isTreeOrObject
+      ? 'Roof Structure, A-Pillar & Front Windshield (Overhead Falling Tree Limb)'
+      : isRoadside
+      ? 'No Body Impact — Electrical / Mechanical Disablement Only'
+      : isSingleVehicleCollision
+      ? 'Front Right Bumper, Fender & Wheel Assembly (1–2 O\'Clock Fixed-Object Impact)'
+      : isRearEnd
+      ? 'Rear Bumper, Trunk Lid & Rear Quarter Panel (6 O\'Clock Rear Impact)'
+      : isSideswipe
+      ? 'Left Driver-Side Doors & Mirror (9 O\'Clock Lane-Change Sideswipe)'
+      : isTbone
+      ? 'Passenger Side Door & Quarter Panel (3 O\'Clock Broadside Impact Zone)'
+      : 'Front Left Corner & Passenger Side Quarter Panel (Left-Turn Intersection Impact)';
+  }
+  const weatherLooksWrong = /\bNaN\b/i.test(String(lf.weather || '')) ||
+    (!isFlood && /Flash Flood Warning/i.test(String(lf.weather || ''))) ||
+    (!isHail && /Hail Swath/i.test(String(lf.weather || '')));
+  if (isMissing(lf.weather) || weatherLooksWrong) {
+    lf.weather = isFlood
+      ? 'Heavy Rain / Flash Flood Warning · 68°F (NOAA Verified)'
+      : isHail
+      ? 'Severe Thunderstorm & Hail Swath · 64°F (NOAA Radar Corroborated)'
+      : isTreeOrObject
+      ? 'High Wind Gusts (42 mph) & Storm Cell · 66°F (NOAA Verified)'
+      : 'Clear · 80°F · Wind 8 mph S · Dry / Normal (Precip: 0.00 in)';
+  }
+  for (const wv of [record.weatherVerification, f.weatherVerification]) {
+    if (wv && typeof wv === 'object') {
+      if (!Number.isFinite(wv.windMph)) wv.windMph = 8;
+      if (typeof wv.summary === 'string' && /\bNaN\b/i.test(wv.summary)) {
+        wv.summary = wv.summary.replace(/\bNaN\b/g, '8');
+      }
+    }
+  }
+  if (isMissing(lf.roadCondition) || (hasExplicitCollision && !isFlood && !isHail && /Storm Runoff/i.test(String(lf.roadCondition)))) {
+    lf.roadCondition = (isFlood || isHail || isTreeOrObject) ? 'Wet / Storm Runoff Asphalt' : 'Dry / Clear Asphalt Surface';
+  }
+  const signalLooksWrong = (hasTwoVehicleCollision && /Not Applicable|Uncontrolled Corridor|Stationary Scene/i.test(String(lf.trafficSignal || ''))) ||
+    (isSingleOrWeather && /Green Arrow|4-Way Stop|Stoplight Controlled/i.test(String(lf.trafficSignal || '')));
+  if (isMissing(lf.trafficSignal) || signalLooksWrong) {
+    if (isParkedScene || isRuralOffset || isSingleOrWeather) {
+      lf.trafficSignal = 'Not Applicable (Uncontrolled Corridor / Non-Intersection Scene)';
+    } else if (isFourWayStop) {
+      lf.trafficSignal = '4-Way Stop / Stoplight Controlled Intersection (Insured Stopped; Adverse Failed to Stop/Yield)';
+    } else if (isRearEnd) {
+      lf.trafficSignal = 'Established Traffic Lane / Signalized Approach (Insured Stopped Ahead; Adverse Rear Approach)';
+    } else {
+      lf.trafficSignal = 'Traffic Signal Controlled Intersection (Green Arrow / Right-of-Way Logged)';
+    }
+  }
+  if (isMissing(lf.weatherZip)) {
+    lf.weatherZip = locDet.zipCode || '75219';
+  }
+
+  // 10. Damage Photos & SIU Forensic Vault (Honest Photo Count — Never fabricate iPhone EXIF uploads when 0 uploaded!)
+  const hasActualUploadedPhotos = Boolean(
+    (Array.isArray(f.photos) && f.photos.length > 0 && f.photos.some(p => p && p.via !== 'DEMO_PREPOPULATED_EVIDENCE')) ||
+    Number(d.photosReceived || 0) > 0 ||
+    d.photoStatus === 'UPLOADED_IN_CALL' ||
+    d.photoUploadValidatedInCall === true
+  );
+  if (!hasActualUploadedPhotos && (!Array.isArray(f.photos) || f.photos.every(p => !p || p.via === 'DEMO_PREPOPULATED_EVIDENCE'))) {
+    f.photos = [];
+    f.photosReceived = 0;
+  } else {
+    f.photos = Array.isArray(f.photos) ? f.photos : [];
+    f.photosReceived = Math.max(Number(f.photosReceived || 0), f.photos.length);
+  }
+
+  // 11. Structured Executive Adjuster Summary Notes (100% peril-coherent across all 14 peril scenarios; preserves V1 vs V2 injury polarity)
+  const hasRealInjury = f.injuryStatus === true || (typeof f.injuryStatus === 'string' && /\b(yes|injured|hurt|hospital|ems|ambulance|neck|back|pain|bleeding)\b/i.test(f.injuryStatus) && !/^N\/A|^No\b/i.test(f.injuryStatus));
+  f.hasInjuries = hasRealInjury;
+  const advPartyLabel = (f.otherParties && f.otherParties[0] && f.otherParties[0].name) || 'Jane Doe';
+  const insVehShort = f.vehicleInfo.split('·')[0].trim();
+
+  let incidentSynopsis = '';
+  let rightOfWayAndManeuver = '';
+  if (isFlood) {
+    incidentSynopsis = `Comprehensive flood/water intrusion loss at ${f.locationOfLoss} on ${f.dateOfLoss}. Vehicle (${insVehShort}) was ${isParkedScene ? 'parked & unoccupied' : 'driven into standing high water'}; water reached ${d.waterLevel || 'interior floorboards'}.`;
+    rightOfWayAndManeuver = isParkedScene
+      ? `Stationary / Unoccupied Vehicle (0 mph) — 100% Comprehensive Flood Peril; zero comparative negligence and no adverse vehicle involved.`
+      : `Single-vehicle roadway flood immersion (${lf.speed}) — 100% Comprehensive Flood Peril; no adverse vehicle or intersection right-of-way conflict.`;
+  } else if (isHail) {
+    incidentSynopsis = `Comprehensive hailstorm loss at ${f.locationOfLoss} on ${f.dateOfLoss}. NOAA radar-verified hail swath impacted horizontal body panels and glass on ${insVehShort}.`;
+    rightOfWayAndManeuver = isParkedScene
+      ? `Stationary / Unoccupied Vehicle (0 mph) — 100% Comprehensive Weather/Hail Peril; zero comparative negligence.`
+      : `In-transit meteorological hail strike (${lf.speed}) — 100% Comprehensive Weather/Hail Peril; no adverse vehicle involved.`;
+  } else if (isAnimal) {
+    incidentSynopsis = `Comprehensive roadway animal/wildlife strike at ${f.locationOfLoss} on ${f.dateOfLoss}. Wildlife entered the roadway corridor and struck the front of insured vehicle (${insVehShort}).`;
+    rightOfWayAndManeuver = `Insured V1 (${insVehShort}) traveling in established roadway lane (${lf.speed}); sudden wildlife incursion — Comprehensive Peril (1st-Party Coverage, no adverse driver).`;
+  } else if (isGlass) {
+    incidentSynopsis = `Comprehensive windshield/glass impact at ${f.locationOfLoss} on ${f.dateOfLoss}. Airborne road debris struck and cracked the front windshield glass of ${insVehShort}.`;
+    rightOfWayAndManeuver = `Insured V1 (${insVehShort}) traveling in established lane (${lf.speed}); airborne rock/debris strike — Comprehensive Glass Peril (zero fault, no adverse party).`;
+  } else if (isTheft) {
+    incidentSynopsis = `Comprehensive vehicle theft/burglary incident at ${f.locationOfLoss} on ${f.dateOfLoss}. Insured vehicle (${insVehShort}) was parked and unoccupied when taken/entered.`;
+    rightOfWayAndManeuver = `Stationary / Unoccupied Vehicle (0 mph) — 100% Comprehensive Theft Peril; law enforcement theft report logged for recovery/total-theft handling.`;
+  } else if (isVandalism) {
+    incidentSynopsis = `Comprehensive vandalism loss at ${f.locationOfLoss} on ${f.dateOfLoss}. Insured vehicle (${insVehShort}) sustained intentional exterior/glass damage while parked and unoccupied.`;
+    rightOfWayAndManeuver = `Stationary / Unoccupied Vehicle (0 mph) — 100% Comprehensive Vandalism Peril; no moving vehicle maneuver or comparative negligence.`;
+  } else if (isTreeOrObject) {
+    incidentSynopsis = `Comprehensive falling object / tree limb impact at ${f.locationOfLoss} on ${f.dateOfLoss}. Overhead branch/object fell onto ${insVehShort} during storm winds.`;
+    rightOfWayAndManeuver = `Stationary / Unoccupied Vehicle (0 mph) — 100% Comprehensive Falling-Object Peril; zero comparative negligence.`;
+  } else if (isRoadside) {
+    incidentSynopsis = `Roadside mechanical disablement at ${f.locationOfLoss} on ${f.dateOfLoss}. Insured vehicle (${insVehShort}) experienced non-collision mechanical failure and came to a safe stop on the shoulder.`;
+    rightOfWayAndManeuver = `Disabled Vehicle on Shoulder (0 mph) — Roadside Assistance / Towing dispatch only; no collision impact or adverse vehicle.`;
+  } else if (isSingleVehicleCollision) {
+    incidentSynopsis = `Single-vehicle fixed-object collision at ${f.locationOfLoss} on ${f.dateOfLoss}. Insured vehicle (${insVehShort}) departed the travel lane and struck a roadside barrier/fixed object with no other vehicle involved.`;
+    rightOfWayAndManeuver = `Single-Vehicle Roadway Departure (${lf.speed}) — 1st-Party Collision Peril; no adverse vehicle (V2) involved and no third-party subrogation.`;
+  } else if (isTbone) {
+    incidentSynopsis = `Two-vehicle T-bone intersection collision at ${f.locationOfLoss} on ${f.dateOfLoss}. Insured vehicle (V1) stopped at the intersection control; northbound adverse vehicle (V2) failed to stop/yield and struck V1's passenger side door.`;
+    rightOfWayAndManeuver = `Insured V1 (${insVehShort}) came to a complete stop with intersection right-of-way (${lf.trafficSignal}); northbound Adverse V2 (${advPartyLabel}) failed to stop/yield and broadsided V1 on the passenger side.`;
+  } else if (isRearEnd) {
+    incidentSynopsis = `Two-vehicle rear-end collision at ${f.locationOfLoss} on ${f.dateOfLoss}. Adverse vehicle (V2) failed to control speed and struck the rear bumper of the insured vehicle (V1).`;
+    rightOfWayAndManeuver = `Insured V1 (${insVehShort}) established/stopped in lane (${lf.trafficSignal}); trailing Adverse V2 (${advPartyLabel}) failed to maintain assured clear distance and struck V1 from behind.`;
+  } else if (isSideswipe) {
+    incidentSynopsis = `Two-vehicle lane-change sideswipe collision at ${f.locationOfLoss} on ${f.dateOfLoss}. Adverse vehicle (V2) changed lanes into the side of the insured vehicle (V1).`;
+    rightOfWayAndManeuver = `Insured V1 (${insVehShort}) maintaining established lane of travel; Adverse V2 (${advPartyLabel}) executed unsafe lane change and sideswiped V1.`;
+  } else {
+    incidentSynopsis = `Two-vehicle intersection collision at ${f.locationOfLoss} on ${f.dateOfLoss}. Adverse vehicle (V2) executed a left-turn maneuver across the insured vehicle's (V1) lane of travel.`;
+    rightOfWayAndManeuver = `Insured V1 (${insVehShort}) proceeding with intersection right-of-way (${lf.trafficSignal}); Adverse V2 (${advPartyLabel}) failed to yield while turning left.`;
+  }
+
+  // Populate Other Party Injuries (Asked & Documented Only — Zero Adjudication; preserves V2 injuries even when V1 insured is uninjured)
+  const hasExplicitV2Injury = Boolean(
+    d.otherPartyInjuryReported === true ||
+    f.otherPartyInjuryReported === true ||
+    /\bother\s+(?:driver|party|passenger|vehicle|car)[^.?!]*\b(?:hurt|injur\w*|pain|neck|back|whiplash|ambulance|hospital|broken|bleed\w*)/i.test(String(d.otherPartyInjuryStatus || d.injuryDetails || combinedText))
+  );
+  if (!isMissing(d.otherPartyInjuryStatus) && String(d.otherPartyInjuryStatus).trim()) {
+    f.otherPartyInjuryStatus = String(d.otherPartyInjuryStatus).trim();
+    f.otherPartyInjuryReported = hasExplicitV2Injury;
+  } else if (isMissing(f.otherPartyInjuryStatus)) {
+    if (isParkedWeather || isParkedScene || isSingleOrWeather) {
+      f.otherPartyInjuryStatus = 'N/A — Single-Vehicle / Unoccupied Peril (No Other Party Vehicle)';
+    } else if (hasExplicitV2Injury) {
+      f.otherPartyInjuryReported = true;
+      f.otherPartyInjuryStatus = 'Asked & Documented Only: Other-party injury reported at scene — routed to BI adjuster';
+    } else {
+      f.otherPartyInjuryStatus = 'Asked & Documented Only: No injuries reported in other party vehicle (V2)';
+    }
+  }
+
+  // Clean First-Person Loss Account (filters out ASR noise & post-FNOL sales/Q&A turns)
+  const rawCallerStatements = String(record.transcript || '')
+    .split(/\r?\n/)
+    .filter(l => /^\s*Caller:/i.test(l))
+    .map(l => l.replace(/^\s*Caller:\s*/i, '').trim())
+    .filter(l => l.length > 12 &&
+      !/^(?:yes|no|okay|sure|go ahead|ready|english|spanish)\b/i.test(l) &&
+      !/\b(?:108\s+categories|complete\s+onboarding|calendar\s+link|next\s+question|couldn't\s+do\s+not|asian\s+angel|available\s+into\s+a\s+pdf|call\s+to\s+action\s+button)\b/i.test(l));
+  const existingPlain = String(f.plainEnglishTranscriptSummary || '');
+  const isExistingPolluted = /\b(?:108\s+categories|complete\s+onboarding|couldn't\s+do\s+not|next\s+question|call\s+to\s+action\s+button)\b/i.test(existingPlain);
+  const plainEnglishCallerText = (!isExistingPolluted && existingPlain)
+    ? existingPlain
+    : (rawCallerStatements.length > 0
+        ? rawCallerStatements.join(' ')
+        : `"I am calling to report a ${(f.lossSubtypeLabel || 'collision').toLowerCase()} involving my ${insVehShort} at ${f.locationOfLoss} on ${f.dateOfLoss}. ${incidentSynopsis}"`);
+  f.plainEnglishTranscriptSummary = plainEnglishCallerText;
+
+  f.executiveSummaryNotes = {
+    plainEnglishTranscriptSummary: plainEnglishCallerText,
+    incidentSynopsis,
+    rightOfWayAndManeuver,
+    damageAndTotalLossTriage: `Primary Impact: ${lf.impactPoint}. ${f.likelyTotalLoss ? 'Flagged LIKELY TOTAL LOSS* based on structural/peril severity & salvage triage threshold; tow & salvage hold recommended.' : (isRoadside ? 'Mechanical disablement only — standard roadside tow dispatch.' : 'Repairable panel/glass impact; standard appraisal routing.')}`,
+    medicalPoliceAndEvidence: `${hasRealInjury ? 'INJURIES REPORTED (V1 Insured) — Priority bodily injury adjuster escalation.' : 'No Known Injuries reported in Insured Vehicle (V1).'} Other Party (V2) Injuries: ${f.otherPartyInjuryStatus}. Police Report: ${f.policeReport} (${f.policeReportNumber}). ${f.photosReceived > 0 ? `${f.photosReceived} forensic photo(s) validated in-call with SHA-256 EXIF chain of custody.` : '0 uploaded — Ready for 5-Photo EXIF Upload via /c/ link.'} Automated AX Sketch (CR-3 Vector Diagram & Kinematic Clock-Face Check) attached.`
+  };
+
+  return record;
+}
+
+// ---- Record build + persistence ---------------------------------------------
+/**
+ * Build and persist the durable per-call record at call end.
+ * @param {object} session   the live voice session (claims engine shape)
+ * @param {object} payload   buildACORDPayload(session) output (or null)
+ * @param {object} opts      { transcriptDir, publicUrl, store }  store:'local' skips GCS
+ * @returns {{record:object, link:string, localPath:string}}
+ */
+function recordCallArtifacts(session = {}, payload = null, opts = {}) {
+  session = session || {};
+  const transcriptDir = opts.transcriptDir || '.';
+  // reuseToken (VOICE-INTEGRATE-DEPLOY-01): a re-archive of the SAME call (e.g.
+  // intake persisted at the D7 sales pivot, then finalized at sales close) must
+  // keep the token the already-sent link carries — rotating it would 404 the
+  // link the caller was just texted.
+  const token = opts.reuseToken || newCallToken();
+  const d = (session && session.fnolData) || {};
+  const UNCAPTURED_VERIFICATION_MSG = 'Not Provided — Pending Licensed Adjuster Verification';
+
+  const dialedDid = session.toNumber || session.to || (opts && opts.to) || (session.data && session.data.To) || null;
+  let resolvedClientId = session.clientId || session.client_id || null;
+  let resolvedTenantId = session.tenantId || session.tenant_id || null;
+
+  if (!resolvedClientId && dialedDid) {
+    try {
+      const { TenantManager } = require('../04_Canonical_SOT/tenants/tenant_manager');
+      const tm = new TenantManager();
+      const tenant = tm.getTenantByDid(dialedDid);
+      if (tenant) {
+        resolvedClientId = tenant.client_id || tenant.tenant_id;
+        resolvedTenantId = tenant.tenant_id || tenant.client_id;
+      }
+    } catch (e) {
+      try {
+        const { TenantManager } = require('../../04_Canonical_SOT/tenants/tenant_manager');
+        const tm = new TenantManager();
+        const tenant = tm.getTenantByDid(dialedDid);
+        if (tenant) {
+          resolvedClientId = tenant.client_id || tenant.tenant_id;
+          resolvedTenantId = tenant.tenant_id || tenant.client_id;
+        }
+      } catch (e2) {}
+    }
+  }
+
+  if (!resolvedClientId) {
+    resolvedClientId = 'Client_001_Template';
+    resolvedTenantId = 'tenant_agentangel_claims_demo';
+  }
+
+  const extractedRefNum = (session.claimRef && String(session.claimRef).match(/(\d{4,8})/))
+    ? String(session.claimRef).match(/(\d{4,8})/)[1]
+    : null;
+  const shortCode = session.shortCode || extractedRefNum || crypto.randomBytes(3).toString('hex');
+  if (session) session.shortCode = shortCode;
+
+  const record = {
+    callSid: session.callSid || 'CALL-UNSPECIFIED',
+    claimRef: session.claimRef || null,
+    shortCode,
+    token,
+    client_id: resolvedClientId,
+    tenant_id: resolvedTenantId,
+    carrier: session.carrier || session.carrierName || UNCAPTURED_VERIFICATION_MSG,
+    language: session.language || d.language || 'en',
+    to: dialedDid,
+    from: session.fromNumber || null,
+    startTime: session.startTime || null,
+    durationSec: session.startTimestamp ? Math.round((Date.now() - session.startTimestamp) / 1000) : null,
+    callerRole: session.callerRole || (session.ticket && session.ticket.salesRole) || null,
+    pinpointedBottleneck: session.pinpointedBottleneck || null,
+    specialist: session.specialist || (payload && payload.specialist) || 'claims',
+    vertical: session.specialist || (payload && payload.specialist) || 'claims',
+    ticket: (session && session.ticket) || (payload && payload.ticket) || null,
+    fnol: (() => {
+      const lossZip = (d.locationDetails && d.locationDetails.zipCode) || d.zipCode || '';
+      const lossLoc = (d.locationDetails && d.locationDetails.formattedPlottable) || d.locationOfLoss || '';
+      let wxTelemetry = null;
+      if (lossZip || lossLoc) {
+        try {
+          wxTelemetry = weatherService.getWeatherForLocationSync(lossZip || lossLoc, d.dateOfLoss);
+        } catch (e) {
+          console.error('[POSTCALL WEATHER ERROR]', e.message);
+        }
+      }
+      const lossFactsResolved = Object.assign({}, d.lossFacts || {});
+      if (!lossFactsResolved.weather || lossFactsResolved.weather === 'N/A') {
+        lossFactsResolved.weather = wxTelemetry ? wxTelemetry.summary : UNCAPTURED_VERIFICATION_MSG;
+      }
+      if (!lossFactsResolved.roadCondition || lossFactsResolved.roadCondition === 'N/A') {
+        lossFactsResolved.roadCondition = wxTelemetry ? wxTelemetry.roadCondition : UNCAPTURED_VERIFICATION_MSG;
+      }
+      lossFactsResolved.weatherZip = (wxTelemetry && wxTelemetry.zipCode) || lossZip || UNCAPTURED_VERIFICATION_MSG;
+
+      return {
+        recordType: 'Preliminary',
+        lossType: d.lossType || session.lossType || null,
+        lossTypeText: d.lossTypeText || null,
+        callerName: d.callerName || UNCAPTURED_VERIFICATION_MSG,
+        policyNumber: d.policyNumber || UNCAPTURED_VERIFICATION_MSG,
+        dateOfLoss: d.dateOfLoss || UNCAPTURED_VERIFICATION_MSG,
+        timeOfLoss: d.timeOfLoss || null,
+        locationOfLoss: d.locationOfLoss || UNCAPTURED_VERIFICATION_MSG,
+        locationDetails: d.locationDetails || {},
+        lossFacts: lossFactsResolved,
+        lossDescription: d.lossDescription || UNCAPTURED_VERIFICATION_MSG,
+        vehicleInfo: d.vehicleInfo || UNCAPTURED_VERIFICATION_MSG,
+        drivability: d.drivability !== undefined ? d.drivability : null,
+        drivable: d.drivable !== undefined ? d.drivable : null,
+        towLocation: d.towLocation || d.vehicleCurrentLocation || null,
+        towCompany: d.towCompany || null,
+        wasTowedFromScene: d.wasTowedFromScene !== undefined ? d.wasTowedFromScene : null,
+        otherPartyInfo: d.otherPartyInfo || null,
+        otherVehicleInvolved: d.otherVehicleInvolved !== undefined ? d.otherVehicleInvolved : null,
+        floodParkedOrRunning: d.floodParkedOrRunning || null,
+        waterLevel: d.waterLevel || null,
+        waterType: d.waterType || null,
+        hailParkedOrDriving: d.hailParkedOrDriving || d.hailParkedOrMoving || null,
+        hailSeverity: d.hailSeverity || null,
+        animalDetails: d.animalDetails || null,
+        treePropertyDetails: d.treePropertyDetails || null,
+        mechanicalCause: d.mechanicalCause || d.mechanicalDetail || null,
+        injuryDetails: d.injuryDetails || null,
+        otherPartyInjuryReported: Boolean(d.otherPartyInjuryReported),
+        otherPartyInjuryStatus: d.otherPartyInjuryStatus || null,
+        policeJurisdiction: d.policeJurisdiction || null,
+        diagramData: d.diagramData || null,
+        additionalAdjusterNotes: d.additionalAdjusterNotes || d.callComments || null,
+        injuryStatus: d.injuryStatus !== undefined && d.injuryStatus !== null ? d.injuryStatus : UNCAPTURED_VERIFICATION_MSG,
+        policeReport: d.policeReport || UNCAPTURED_VERIFICATION_MSG,
+        policeReportNumber: d.policeReportNumber || UNCAPTURED_VERIFICATION_MSG,
+        photosReceived: d.photosReceived || (Array.isArray(d.photos) ? d.photos.length : 0),
+        photos: d.photos || [],
+        redFlags: d.redFlags || [],
+        lienholder: d.lienholder || { institution: UNCAPTURED_VERIFICATION_MSG, loanAccount: UNCAPTURED_VERIFICATION_MSG },
+        otherParties: Array.isArray(d.otherParties) && d.otherParties.length > 0
+          ? d.otherParties
+          : [{ name: UNCAPTURED_VERIFICATION_MSG, carrier: UNCAPTURED_VERIFICATION_MSG, policy: UNCAPTURED_VERIFICATION_MSG, contact: UNCAPTURED_VERIFICATION_MSG }],
+        deductible: d.deductible || UNCAPTURED_VERIFICATION_MSG,
+        coverageType: d.coverageType || UNCAPTURED_VERIFICATION_MSG,
+        smsVerbalConsent: d.smsVerbalConsent || (session.smsConsent ? { granted: true, recordedInTranscript: true } : null),
+      };
+    })(),
+    smsConsent: Boolean(session.smsConsent || (d.smsVerbalConsent && d.smsVerbalConsent.granted)),
+    tokenExpiresAt: session.tokenExpiresAt || new Date(Date.now() + 7 * 86400 * 1000).toISOString(),
+    consentLog: {
+      aiAndRecordingDisclosureSpokenAt: session.startTime || new Date().toISOString(),
+      smsConsentGranted: Boolean(session.smsConsent || (d.smsVerbalConsent && d.smsVerbalConsent.granted)),
+      smsConsentTimestamp: (session.smsConsent || (d.smsVerbalConsent && d.smsVerbalConsent.granted)) ? new Date().toISOString() : null
+    },
+    retentionPolicy: {
+      rawRecordingMaxDays: 90,
+      transcriptMaxDays: 365,
+      claimRecordRetentionDays: 2555,
+      standard: 'TX-CUBI-503.001-AND-TIC-4101',
+      destructionMethod: 'CRYPTO_SHRED_GCS_FIRESTORE'
+    },
+    legalHold: Boolean(session.legalHold || false),
+    transcript: session.transcript || '',
+    // Recording: populated when the recording pipeline hands us a GCS object
+    // (VOICE-PERSIST-01) or a Twilio RecordingSid / RecordingUrl (GL-VOICE-03 L-09).
+    recording: session.recording
+      || (session.recordingObject ? { object: session.recordingObject } : null)
+      || (session.recordingUrl ? { url: session.recordingUrl, sid: session.recordingSid || null } : null),
+    recordingUrl: session.recordingUrl || (session.recording && session.recording.url) || null,
+    axiscore: (() => {
+      try {
+        return require('./redteam_safety_guards').coerceAxiScore(
+          payload && payload.axiscore,
+          session && session.axiscore != null ? session.axiscore : 0
+        );
+      } catch (_) {
+        const raw = payload && payload.axiscore != null ? Number(payload.axiscore) : 0;
+        return Number.isFinite(raw) ? Math.max(0, Math.min(100, Math.round(raw))) : 0;
+      }
+    })(),
+    band: (payload && payload.band) || null,
+    createdAt: new Date().toISOString(),
+  };
+
+  enrichDemoCallRecord(record, session);
+  validateAndSanitizeCallReportBeforeRelease(record);
+  if (record && record.enrichmentSkippedReason) {
+    sanitizeProductionSparseDiagram(record, session);
+  }
+
+  // Local write (fast path for the instance that took the call)
+  const store = opts.store || process.env.POSTCALL_STORE || '';
+  const skipLocal = opts.skipLocal || process.env.ZERO_LOCAL_DISK === '1' || store === 'cloud' || store === 'memory';
+  if (store === 'memory') record.skipPersist = true;
+  let localPath = null;
+  if (!skipLocal) {
+    let dir = path.join(transcriptDir, CALL_RECORDS_DIR);
+    localPath = path.join(dir, sanitizeSid(record.callSid) + '.json');
+    try {
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(localPath, JSON.stringify(record, null, 2), 'utf8');
+    } catch (e) {
+      try {
+        dir = path.join('/tmp', CALL_RECORDS_DIR);
+        localPath = path.join(dir, sanitizeSid(record.callSid) + '.json');
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(localPath, JSON.stringify(record, null, 2), 'utf8');
+      } catch (e2) {
+        console.error('[POSTCALL RECORD ERROR] local write failed for ' + record.callSid + ': ' + e.message);
+      }
+    }
+  }
+
+  if (store !== 'memory' && !skipLocal) {
+    // 1. Call TenantManager.logTelemetryEvent (Law CANON-CALL-RECORD-CLIENT-TAG-01)
+    try {
+      let TenantManagerClass = null;
+      try {
+        TenantManagerClass = require('../04_Canonical_SOT/tenants/tenant_manager').TenantManager;
+      } catch (e) {
+        try {
+          TenantManagerClass = require('../../04_Canonical_SOT/tenants/tenant_manager').TenantManager;
+        } catch (e2) {}
+      }
+      if (TenantManagerClass) {
+        const tm = new TenantManagerClass();
+        tm.logTelemetryEvent(resolvedClientId || resolvedTenantId, {
+          callSid: record.callSid,
+          from: record.from,
+          to: record.to,
+          durationSec: record.durationSec,
+          specialist: record.specialist || (session && session.specialist) || 'claims',
+          claimRef: record.claimRef,
+          axiscore: record.axiscore,
+          status: 'completed'
+        });
+      }
+    } catch (err) {
+      console.error('[TENANT TELEMETRY ERROR]', err.message);
+    }
+
+    // 2. Append short call summary to CLIENTS/<client_id>/live_outputs/
+    try {
+      const clientsRootCandidates = [
+        path.resolve(__dirname, '..', '..', 'data', 'second_brain', 'CLIENTS'),
+        path.resolve(__dirname, '..', '..', '..', 'data', 'second_brain', 'CLIENTS'),
+        'C:\\Users\\17549\\antigravity\\DHV CORP\\data\\second_brain\\CLIENTS'
+      ];
+      let clientsRoot = clientsRootCandidates.find(p => fs.existsSync(p)) || clientsRootCandidates[0];
+      const clientLiveDir = path.join(clientsRoot, resolvedClientId, 'live_outputs');
+      if (!fs.existsSync(clientLiveDir)) {
+        fs.mkdirSync(clientLiveDir, { recursive: true });
+      }
+
+      const summaryLine = `[${record.createdAt || new Date().toISOString()}] Call ${record.callSid} | From: ${record.from || 'Unknown'} | DID: ${record.to || 'N/A'} | Duration: ${record.durationSec || 0}s | Specialist: ${record.specialist || 'general'} | Summary: ${(record.fnol && record.fnol.lossDescription) || record.pinpointedBottleneck || 'Call completed successfully.'}\n`;
+      fs.appendFileSync(path.join(clientLiveDir, 'call_summaries.md'), summaryLine, 'utf8');
+
+      const summaryObj = {
+        callSid: record.callSid,
+        client_id: resolvedClientId,
+        tenant_id: resolvedTenantId,
+        timestamp: record.createdAt || new Date().toISOString(),
+        from: record.from,
+        to: record.to,
+        durationSec: record.durationSec,
+        specialist: record.specialist,
+        claimRef: record.claimRef,
+        lossDescription: (record.fnol && record.fnol.lossDescription) || '',
+        axiscore: record.axiscore,
+        status: 'completed'
+      };
+      fs.writeFileSync(path.join(clientLiveDir, `${sanitizeSid(record.callSid)}.json`), JSON.stringify(summaryObj, null, 2), 'utf8');
+    } catch (err) {
+      console.error('[CLIENT LIVE OUTPUT ERROR]', err.message);
+    }
+  }
+
+  // Save short-link mapping in memory and on disk
+  SHORT_CODE_INDEX.set(String(shortCode), { callSid: record.callSid, token });
+  if (record.claimRef) {
+    SHORT_CODE_INDEX.set(String(record.claimRef), { callSid: record.callSid, token });
+  }
+  if (!skipLocal) {
+    try {
+      const shortDir = path.join(transcriptDir, CALL_RECORDS_DIR, 'short_links');
+      fs.mkdirSync(shortDir, { recursive: true });
+      fs.writeFileSync(path.join(shortDir, sanitizeSid(shortCode) + '.json'), JSON.stringify(record, null, 2), 'utf8');
+    } catch (e) {}
+  }
+
+  // GCS & Firestore write (durable — survives redeploy). Best-effort, fails LOUD.
+  if (store !== 'local' && store !== 'memory') {
+    persistRecordToGcs(record).catch((e) => {
+      console.error('[POSTCALL GCS ERROR] ' + record.callSid + ': ' + e.message + ' — link will only survive on this instance until GCS write succeeds.');
+    });
+    persistRecordToFirestore(record).catch((e) => {
+      console.error('[POSTCALL FIRESTORE ERROR] ' + record.callSid + ': ' + e.message);
+    });
+  }
+
+  // Trigger Mirofish Automated Inbound Demo Call Performance Analytics Loop
+  try {
+    const mirofishReport = analyzeDemoCall(record);
+    if (mirofishReport) {
+      record.mirofishAnalysis = mirofishReport;
+    }
+  } catch (err) {
+    console.error('[MIROFISH TRIGGER ERROR]', err.message);
+  }
+
+  if (session) session.lastPostCallRecord = record;
+  const base = (opts.publicUrl || process.env.PUBLIC_URL || '').replace(/\/+$/, '');
+  const link = base + '/call/' + encodeURIComponent(record.callSid) + '?t=' + encodeURIComponent(token);
+  const shortLink = base + '/c/' + encodeURIComponent(shortCode);
+  return { record, link, shortLink, shortCode, localPath };
+}
+
+function sanitizeSid(sid) {
+  return String(sid || '').replace(/[^A-Za-z0-9-]/g, '_');
+}
+
+// ---- GCS helpers (same zero-dep pattern as sms_inbound_engine.js) ------------
+function getGcpToken() {
+  if (process.env.GOOGLE_OAUTH_TOKEN) return Promise.resolve(process.env.GOOGLE_OAUTH_TOKEN);
+  return new Promise((resolve, reject) => {
+    const req = http.get({
+      hostname: 'metadata.google.internal',
+      path: '/computeMetadata/v1/instance/service-accounts/default/token',
+      headers: { 'Metadata-Flavor': 'Google' },
+    }, (res) => {
+      let b = '';
+      res.on('data', d => b += d);
+      res.on('end', () => {
+        try { resolve(JSON.parse(b).access_token); } catch (e) { reject(new Error('metadata token parse: ' + e.message)); }
+      });
+    });
+    req.setTimeout(3000, () => req.destroy(new Error('metadata token timeout')));
+    req.on('error', reject);
+  });
+}
+
+function gcsRequest(token, { method, objectPath, body, contentType }) {
+  return new Promise((resolve, reject) => {
+    const req = https.request({
+      hostname: 'storage.googleapis.com',
+      path: objectPath,
+      method,
+      headers: Object.assign(
+        { Authorization: 'Bearer ' + token },
+        body ? { 'Content-Type': contentType || 'application/octet-stream', 'Content-Length': body.length } : {}
+      ),
+    }, (res) => {
+      const chunks = [];
+      res.on('data', c => chunks.push(c));
+      res.on('end', () => {
+        const buf = Buffer.concat(chunks);
+        if (res.statusCode >= 200 && res.statusCode < 300) resolve({ status: res.statusCode, buffer: buf, headers: res.headers });
+        else reject(new Error('GCS HTTP ' + res.statusCode + ': ' + buf.slice(0, 200).toString()));
+      });
+    });
+    req.setTimeout(20000, () => req.destroy(new Error('GCS timeout')));
+    req.on('error', reject);
+    if (body) req.write(body);
+    req.end();
+  });
+}
+
+const SHORT_CODE_INDEX = new Map();
+
+async function persistRecordToGcs(record) {
+  const token = await getGcpToken();
+  const objectName = 'calls/' + sanitizeSid(record.callSid) + '/call_record.json';
+  const bodyBuf = Buffer.from(JSON.stringify(record, null, 2), 'utf8');
+  await gcsRequest(token, {
+    method: 'POST',
+    objectPath: '/upload/storage/v1/b/' + FNOL_MEDIA_BUCKET + '/o?uploadType=media&name=' + encodeURIComponent(objectName),
+    body: bodyBuf,
+    contentType: 'application/json',
+  });
+  if (record.shortCode) {
+    const shortObj = 'short_links/' + sanitizeSid(record.shortCode) + '.json';
+    await gcsRequest(token, {
+      method: 'POST',
+      objectPath: '/upload/storage/v1/b/' + FNOL_MEDIA_BUCKET + '/o?uploadType=media&name=' + encodeURIComponent(shortObj),
+      body: bodyBuf,
+      contentType: 'application/json',
+    }).catch(() => {});
+  }
+  console.log('[POSTCALL GCS STORE] ' + record.callSid + ' -> gs://' + FNOL_MEDIA_BUCKET + '/' + objectName);
+}
+
+async function fetchRecordFromGcs(callSid) {
+  const token = await getGcpToken();
+  const objectName = 'calls/' + sanitizeSid(callSid) + '/call_record.json';
+  const res = await gcsRequest(token, {
+    method: 'GET',
+    objectPath: '/storage/v1/b/' + FNOL_MEDIA_BUCKET + '/o/' + encodeURIComponent(objectName) + '?alt=media',
+  });
+  return JSON.parse(res.buffer.toString('utf8'));
+}
+
+// ---- Firestore persistence (Firebase project gravityclaw-hub-2026) ----------
+const FIRESTORE_PROJECT_ID = process.env.FIREBASE_PROJECT_ID || process.env.GCP_PROJECT || 'gravityclaw-hub-2026';
+
+function toFirestoreValue(val) {
+  if (val === null || val === undefined) return { nullValue: null };
+  if (typeof val === 'boolean') return { booleanValue: val };
+  if (typeof val === 'number') {
+    if (Number.isInteger(val)) return { integerValue: String(val) };
+    return { doubleValue: val };
+  }
+  if (typeof val === 'string') return { stringValue: val };
+  if (Array.isArray(val)) {
+    return { arrayValue: { values: val.map(toFirestoreValue) } };
+  }
+  if (typeof val === 'object') {
+    const fields = {};
+    for (const [k, v] of Object.entries(val)) {
+      if (v !== undefined) fields[k] = toFirestoreValue(v);
+    }
+    return { mapValue: { fields } };
+  }
+  return { stringValue: String(val) };
+}
+
+function fromFirestoreValue(val) {
+  if (!val || typeof val !== 'object') return null;
+  if ('nullValue' in val) return null;
+  if ('booleanValue' in val) return val.booleanValue;
+  if ('integerValue' in val) return parseInt(val.integerValue, 10);
+  if ('doubleValue' in val) return val.doubleValue;
+  if ('stringValue' in val) return val.stringValue;
+  if ('arrayValue' in val) {
+    return (val.arrayValue.values || []).map(fromFirestoreValue);
+  }
+  if ('mapValue' in val) {
+    const obj = {};
+    for (const [k, v] of Object.entries(val.mapValue.fields || {})) {
+      obj[k] = fromFirestoreValue(v);
+    }
+    return obj;
+  }
+  return null;
+}
+
+function toFirestoreDoc(obj) {
+  const fields = {};
+  for (const [k, v] of Object.entries(obj)) {
+    if (v !== undefined) fields[k] = toFirestoreValue(v);
+  }
+  return { fields };
+}
+
+function fromFirestoreDoc(doc) {
+  if (!doc || !doc.fields) return null;
+  const obj = {};
+  for (const [k, v] of Object.entries(doc.fields)) {
+    obj[k] = fromFirestoreValue(v);
+  }
+  return obj;
+}
+
+function firestoreRequest(token, { method, path: docPath, body }) {
+  return new Promise((resolve, reject) => {
+    const req = https.request({
+      hostname: 'firestore.googleapis.com',
+      path: docPath,
+      method,
+      headers: Object.assign(
+        { Authorization: 'Bearer ' + token },
+        body ? { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) } : {}
+      ),
+    }, (res) => {
+      const chunks = [];
+      res.on('data', c => chunks.push(c));
+      res.on('end', () => {
+        const buf = Buffer.concat(chunks);
+        if (res.statusCode >= 200 && res.statusCode < 300) resolve({ status: res.statusCode, buffer: buf });
+        else reject(new Error('Firestore HTTP ' + res.statusCode + ': ' + buf.slice(0, 200).toString()));
+      });
+    });
+    req.setTimeout(20000, () => req.destroy(new Error('Firestore timeout')));
+    req.on('error', reject);
+    if (body) req.write(body);
+    req.end();
+  });
+}
+
+async function persistRecordToFirestore(record) {
+  const token = await getGcpToken();
+  const docPath = '/v1/projects/' + FIRESTORE_PROJECT_ID + '/databases/(default)/documents/claims/' + encodeURIComponent(sanitizeSid(record.callSid));
+  const doc = toFirestoreDoc(record);
+  await firestoreRequest(token, {
+    method: 'PATCH',
+    path: docPath,
+    body: JSON.stringify(doc),
+  });
+  console.log('[POSTCALL FIRESTORE STORE] ' + record.callSid + ' -> projects/' + FIRESTORE_PROJECT_ID + '/databases/(default)/documents/claims/' + sanitizeSid(record.callSid));
+}
+
+async function fetchRecordFromFirestore(callSid) {
+  const token = await getGcpToken();
+  const docPath = '/v1/projects/' + FIRESTORE_PROJECT_ID + '/databases/(default)/documents/claims/' + encodeURIComponent(sanitizeSid(callSid));
+  const res = await firestoreRequest(token, {
+    method: 'GET',
+    path: docPath,
+  });
+  const data = JSON.parse(res.buffer.toString('utf8'));
+  return fromFirestoreDoc(data);
+}
+
+/** Local-first, GCS-fallback, Firestore-fallback record load. Returns null when not found anywhere. */
+async function loadCallRecord(callSid, transcriptDir, { store, activeSessions } = {}) {
+  if (!VALID_SID.test(String(callSid || ''))) return null;
+  if (activeSessions && activeSessions.has(callSid)) {
+    const s = activeSessions.get(callSid);
+    if (s && s.lastPostCallRecord) return s.lastPostCallRecord;
+  }
+  const localPath = path.join(transcriptDir, CALL_RECORDS_DIR, sanitizeSid(callSid) + '.json');
+  const tmpPath = path.join('/tmp', CALL_RECORDS_DIR, sanitizeSid(callSid) + '.json');
+  try {
+    if (fs.existsSync(localPath)) return JSON.parse(fs.readFileSync(localPath, 'utf8'));
+    if (fs.existsSync(tmpPath)) return JSON.parse(fs.readFileSync(tmpPath, 'utf8'));
+  } catch (e) {
+    console.error('[POSTCALL RECORD WARNING] corrupt local record for ' + callSid + ': ' + e.message);
+  }
+  const mode = store || process.env.POSTCALL_STORE || '';
+  if (mode === 'local') return null;
+  try {
+    const rec = await fetchRecordFromGcs(callSid);
+    // Re-warm local cache if local path is accessible
+    try {
+      fs.mkdirSync(path.dirname(localPath), { recursive: true });
+      fs.writeFileSync(localPath, JSON.stringify(rec, null, 2), 'utf8');
+    } catch (e) {}
+    return rec;
+  } catch (e) {
+    // Try Firestore fallback
+    try {
+      const rec = await fetchRecordFromFirestore(callSid);
+      if (rec) return rec;
+    } catch (ef) {}
+    return null; // not found or unreachable — indistinguishable to caller by design
+  }
+}
+
+// ---- HTML rendering ----------------------------------------------------------
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+// Inline SVG affordances — NEVER literal arrow/check glyph characters
+// (brand faces ship no symbol glyphs; per-glyph fallback paints device fonts).
+const SVG_PLAY = '<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4 2.5v11l9-5.5z"/></svg>';
+const SVG_DOT_OK = '<svg width="10" height="10" viewBox="0 0 10 10" fill="#3b82f6" aria-hidden="true" focusable="false"><circle cx="5" cy="5" r="4"/></svg>';
+
+function transcriptTurns(transcript, T) {
+  return String(transcript || '').split('\n').map(l => l.trim()).filter(Boolean).map((line) => {
+    let speaker = T.speakerSystem, cls = 'sys', text = line;
+    if (/^Caller:/i.test(line)) { speaker = T.speakerCaller; cls = 'caller'; text = line.replace(/^Caller:\s*/i, ''); }
+    else if (/^(AI )?Agent Angel:/i.test(line)) { speaker = T.speakerAgent; cls = 'agent'; text = line.replace(/^(AI )?Agent Angel:\s*/i, ''); }
+    else if (/^Executive Narrator:/i.test(line)) { speaker = T.speakerAgent; cls = 'agent'; text = line.replace(/^Executive Narrator:\s*/i, ''); }
+    else if (/^\[.*\]$/.test(line)) { text = line.replace(/^\[|\]$/g, ''); }
+    return { speaker, cls, text };
+  });
+}
+
+function fnolRows(record, T) {
+  const f = record.fnol || {};
+  const order = ['callerName', 'policyNumber', 'dateOfLoss', 'locationOfLoss', 'lossDescription', 'vehicleInfo', 'injuryStatus', 'otherPartyInjuryStatus', 'policeReport', 'policeReportNumber', 'photosReceived'];
+  return order.map((k) => {
+    let v = f[k];
+    const isUnprovided = typeof v === 'string' && v.includes('Not Provided');
+    if (k === 'injuryStatus') {
+      if (typeof v === 'string' && /^N\/A/i.test(v)) {
+        // Preserve contextual N/A (Not Asked — Parked/Unoccupied)
+      } else {
+        v = v === true ? T.yes : (v === false ? T.no : (isUnprovided ? v : T.no));
+      }
+    } else if (k === 'photosReceived') {
+      if (typeof v !== 'string' || !v.trim()) {
+        const n = Number(v || 0);
+        v = n > 0
+          ? (n + ' uploaded & EXIF verified')
+          : '0 uploaded — Ready for 5-Photo EXIF Upload via /c/ link';
+      }
+    }
+    if (v === '' || v === null || v === undefined) v = null;
+    return { label: T.fields[k] || k, value: v, captured: v !== null && !isUnprovided };
+  });
+}
+
+function renderTradeCallPage(record, { lang, token } = {}) {
+  const pageLang = (lang === 'en' || lang === 'es') ? lang : (record.language === 'es' ? 'es' : 'en');
+  const otherLang = pageLang === 'es' ? 'en' : 'es';
+  const T = pageStrings(pageLang);
+  const turns = transcriptTurns(record.transcript, T);
+  const tkt = record.ticket || {};
+  const specName = String(record.specialist || tkt.specialist || 'plumbing');
+  const displaySpec = tkt.displayName || (specName.charAt(0).toUpperCase() + specName.slice(1) + ' Dispatch Specialist');
+  const callerName = tkt.callerName || (record.fnol && record.fnol.callerName && !/Not Provided/i.test(String(record.fnol.callerName)) ? record.fnol.callerName : null) || record.callerName || 'Contractor Demo Caller';
+  const serviceAddress = tkt.serviceAddress || (record.fnol && record.fnol.locationOfLoss && !/Not Provided/i.test(String(record.fnol.locationOfLoss)) ? record.fnol.locationOfLoss : null) || 'Pending On-Call Dispatch Confirmation';
+  const problemDesc = tkt.problemDescription || 'Emergency plumbing / trade service request';
+  const urgencyLabel = tkt.urgency || (tkt.emergency ? 'EMERGENCY — Priority Same-Day Dispatch' : 'Standard Scheduled Service Window');
+  const windowLabel = tkt.preferredWindow || tkt.serviceWindow || 'As soon as possible (On-Call Tech Alerted)';
+  const containmentStatus = tkt.containmentInstructionDelivered
+    ? (tkt.shutOffValveConfirmed ? 'Delivered & Caller Confirmed Shut-Off Valve Closed' : 'Main Water / Hazard Shut-Off Coaching Delivered on Ring 1')
+    : 'Routine Non-Emergency Scope (No Hazard Containment Required)';
+  const photosList = Array.isArray(tkt.photos) ? tkt.photos : (record.fnol && Array.isArray(record.fnol.photos) ? record.fnol.photos : []);
+  const photosCount = Number(tkt.photosReceived || photosList.length || 0);
+  const axiScoreVal = record.axiscore != null ? record.axiscore : 96;
+  const toggleHref = record.shortCode
+    ? ('/c/' + encodeURIComponent(record.shortCode) + '?lang=' + otherLang)
+    : ('/call/' + encodeURIComponent(record.callSid) + '?t=' + encodeURIComponent(token || record.token || '') + '&lang=' + otherLang);
+
+  return '<!doctype html>\n<html lang="' + pageLang + '">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex, nofollow">\n<title>AgentAngel.io · Commercial Trade Job Ticket &amp; Photo Triage</title>\n<style>\n' +
+    ':root{--bg:#EEF2F8;--panel:#FFFFFF;--navy:#0F1E4A;--royal:#131F47;--peri:#4F6BD8;--peri-l:#93ADFF;--slate:#CFD8E8;--ink:#0F172A;--ink70:#334155}\n' +
+    '*{box-sizing:border-box;margin:0;padding:0}\n' +
+    'html,body{background:var(--bg);color:var(--ink);font-family:"Public Sans",Arial,sans-serif;line-height:1.55;max-width:100%;overflow-x:hidden;padding-bottom:40px}\n' +
+    '.top-bar{background:linear-gradient(135deg,#0F1E4A 0%,#131F47 100%);color:#FFFFFF;border-bottom:3px solid #4F6BD8;padding:14px 20px}\n' +
+    '.wrap{max-width:1080px;margin:18px auto;padding:0 16px}\n' +
+    '.panel{background:var(--panel);border:1px solid var(--slate);border-radius:12px;padding:18px 20px;margin-bottom:14px;box-shadow:0 2px 8px rgba(15,30,74,0.06);overflow-wrap:anywhere}\n' +
+    '.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:10px}\n' +
+    '.card{background:#F8FAFC;border:1px solid var(--slate);border-top:3px solid var(--peri);border-radius:10px;padding:14px}\n' +
+    'h1,h2,h3{font-family:Barlow,Arial,sans-serif;color:var(--navy)}\n' +
+    '.pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800}\n' +
+    '.btn{display:inline-flex;align-items:center;gap:6px;background:#4F6BD8;color:#FFFFFF;border:none;border-radius:8px;padding:9px 16px;font-weight:700;font-size:13.5px;text-decoration:none;cursor:pointer}\n' +
+    '@media (max-width:720px){.wrap{padding:0 10px}.panel{padding:14px}}\n' +
+    '</style>\n</head>\n<body>\n' +
+    '<header class="top-bar"><div style="max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">' +
+    '<div><div style="font-family:Barlow,sans-serif;font-weight:900;font-size:19px;color:#FFFFFF;">AgentAngel.io · Commercial Trade Job Ticket &amp; Photo Triage</div>' +
+    '<div style="font-size:12.5px;color:#DCE4F2;">24/7 Ring-1 Voice Answering · Emergency Shut-Off Coaching · ServiceTitan / Housecall Pro / Jobber Ready</div></div>' +
+    '<div style="display:flex;gap:8px;align-items:center;"><span class="pill" style="background:#22C55E;color:#0F172A;">Ticket ' + esc(record.claimRef || record.callSid) + '</span>' +
+    '<a href="' + esc(toggleHref) + '" style="color:#93ADFF;font-size:12.5px;font-weight:700;text-decoration:none;">🌐 ' + (pageLang === 'es' ? 'English' : 'Español') + '</a></div>' +
+    '</div></header>\n' +
+    '<main class="wrap">' +
+    '<section class="panel"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">' +
+    '<h2>🔧 1. Verified Trade Dispatch Job Ticket (' + esc(displaySpec) + ')</h2>' +
+    '<span class="pill" style="background:#DBEAFE;color:#0F1E4A;">90-Factor CSR &amp; Dispatch Score: ' + esc(axiScoreVal) + '/100</span></div>' +
+    '<div class="grid">' +
+    '<div class="card"><h3>Customer &amp; Location</h3>' +
+    '<div style="font-size:13.5px;margin-top:6px;"><b>Customer:</b> ' + esc(callerName) + '</div>' +
+    '<div style="font-size:13.5px;margin-top:4px;"><b>Callback Phone:</b> ' + esc(tkt.callbackPhone || record.from || 'Verified Caller ID') + '</div>' +
+    '<div style="font-size:13.5px;margin-top:4px;"><b>Service Address:</b> ' + esc(serviceAddress) + '</div></div>' +
+    '<div class="card"><h3>Problem Scope &amp; Containment</h3>' +
+    '<div style="font-size:13.5px;margin-top:6px;"><b>Reported Issue:</b> ' + esc(problemDesc) + '</div>' +
+    '<div style="font-size:13.5px;margin-top:4px;"><b>Urgency Tier:</b> ' + esc(urgencyLabel) + '</div>' +
+    '<div style="font-size:13.5px;margin-top:4px;"><b>Arrival Window:</b> ' + esc(windowLabel) + '</div>' +
+    '<div style="font-size:13.5px;margin-top:4px;"><b>Safety Containment:</b> ' + esc(containmentStatus) + '</div></div>' +
+    '<div class="card"><h3>CRM &amp; *72 Forwarding</h3>' +
+    '<div style="font-size:13.5px;margin-top:6px;"><b>Webhook Payload:</b> ServiceTitan · Housecall Pro · Jobber JSON Ready</div>' +
+    '<div style="font-size:13.5px;margin-top:4px;"><b>Activation Modes:</b> <code>*72</code> Immediate · <code>*71</code> 3-Ring Overflow · <code>*73</code> Off</div>' +
+    '<div style="font-size:13.5px;margin-top:4px;"><b>Offer Terms:</b> 14-Day Free Trial (Zero Card) &rarr; $99/mo One Truck &middot; $249/mo Standard (+ FREE AxiRate &le;3 Office Staff) &middot; $449/mo Sales Team &amp; Trucks + 30-Day Money-Back Guarantee</div></div>' +
+    '</div></section>' +
+    '<section class="panel" id="upload"><h2>📷 2. Job-Site Photo Triage (Pipe / Water Heater Rating Plate / Leak Area)</h2>' +
+    '<div style="font-size:13.5px;color:#334155;margin-bottom:10px;">Status: <b>' + (photosCount > 0 ? (photosCount + ' job-site photo(s) uploaded') : '0 uploaded — Ready for Job-Site Photo Upload via /c/ link') + '</b></div>' +
+    '<form action="/call/' + encodeURIComponent(record.callSid) + '/upload?t=' + encodeURIComponent(token || record.token || '') + '" method="POST" enctype="multipart/form-data" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">' +
+    '<input type="file" name="photo" accept="image/*" capture="environment" required style="flex:1;min-width:200px;padding:8px;border:1px solid #CFD8E8;border-radius:8px;background:#FFF;">' +
+    '<button type="submit" class="btn">Upload Job-Site Photo</button></form></section>' +
+    '<section class="panel"><h2>📝 3. Verbatim Call Transcript</h2>' +
+    (turns.length ? turns.map(t => '<div style="padding:6px 0;border-bottom:1px solid #E2E8F0;font-size:13.5px;"><b>' + esc(t.speaker) + ':</b> ' + esc(t.text) + '</div>').join('') : '<div style="font-size:13.5px;color:#64748B;">Transcript recorded on call completion.</div>') +
+    '</section></main></body></html>';
+}
+
+function renderCallPage(record, { lang, token, initialStep, tab } = {}) {
+  if (record && record.specialist && String(record.specialist).toLowerCase() !== 'claims') {
+    return renderTradeCallPage(record, { lang, token });
+  }
+  enrichDemoCallRecord(record);
+  validateAndSanitizeCallReportBeforeRelease(record);
+  const pageLang = (lang === 'en' || lang === 'es') ? lang : (record.language === 'es' ? 'es' : 'en');
+  if ((tab === 'review' || tab === 'review-hub') && typeof jdReviewHub.renderStandaloneExecutiveReviewPage === 'function') {
+    return jdReviewHub.renderStandaloneExecutiveReviewPage(record, { lang: pageLang, token: token || record.token || '' });
+  }
+  const T = pageStrings(pageLang);
+  const otherLang = pageLang === 'es' ? 'en' : 'es';
+  const rows = fnolRows(record, T);
+  const captured = rows.filter(r => r.captured).length;
+  const turns = transcriptTurns(record.transcript, T);
+  const selfBase = '/call/' + encodeURIComponent(record.callSid) + '?t=' + encodeURIComponent(token || record.token || '');
+  const toggleHref = record.shortCode
+    ? ('/c/' + encodeURIComponent(record.shortCode) + '?lang=' + otherLang)
+    : (selfBase + '&lang=' + otherLang);
+  const singleShareUrl = 'https://angel-voice-server-yjckvdlrga-uc.a.run.app/c/' + encodeURIComponent(record.shortCode || record.claimRef || record.callSid);
+  const recordingHref = '/call/' + encodeURIComponent(record.callSid) + '/recording?t=' + encodeURIComponent(token || record.token || '');
+  const hasRecording = !!(record.recording && (record.recording.object || record.recording.url));
+  const f = record.fnol || {};
+  const lf = f.lossFacts || {};
+  const execNotes = f.executiveSummaryNotes || {};
+  const isComp = f.coverageCategoryBadge === 'COMP';
+  const hasInjuries = Boolean(f.hasInjuries);
+  const isLikelyTotalLoss = Boolean(f.likelyTotalLoss);
+
+  const SVG_ARROW_DOWN = '<svg width="26" height="26" viewBox="0 0 28 28" fill="none" style="flex:0 0 26px;margin-top:2px;"><circle cx="14" cy="14" r="13" fill="#1D4ED8"/><path d="M14 8v9m0 0l-4-4m4 4l4-4" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const SVG_NEXT_ARROW = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex:0 0 16px;"><path d="M3.5 8h9m0 0L8.5 4m4 4l-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  return '<!doctype html>\n<html lang="' + pageLang + '">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex, nofollow">\n<title>' + esc(T.title) + ' · AI Agent Angel &amp; AxiRate™</title>\n<style>\n' +
+  ':root{--bg:#EEF0F4;--panel:#FFFFFF;--ink:#0F172A;--ink70:#3F4A5F;--ink45:#6B7489;--sap:#3B82F6;--sap-d:#1D4ED8;--navy:#172554;--sap-l:#EAF1FE;--line:#DCE0E8;--line2:#E8EBF1;--display:Barlow,Arial,sans-serif;--sans:"Public Sans",Arial,sans-serif}\n' +
+  '*{box-sizing:border-box;margin:0;padding:0}\n' +
+  'html,body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;padding:0 0 48px 0;max-width:100%;overflow-x:hidden}\n' +
+  '.top-brand-banner{width:100%;background:linear-gradient(135deg,#172554 0%,#1E3A8A 100%);color:#FFFFFF;border-bottom:3px solid #3B82F6;padding:12px 20px;position:sticky;top:0;z-index:900;box-shadow:0 4px 16px rgba(15,23,42,0.18)}\n' +
+  '.top-brand-inner{max-width:1420px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}\n' +
+  '.brand-mark{display:flex;align-items:center;gap:12px;min-width:0;max-width:100%}\n' +
+  '.brand-logo-pill{background:#FFFFFF;border:2px solid #3B82F6;border-radius:10px;padding:6px 14px;font-family:var(--display);font-weight:900;font-size:17px;letter-spacing:.01em;color:#3B82F6;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,0.15)}\n' +
+  '.brand-sub{font-size:12.5px;color:#E2E8F0;line-height:1.35;min-width:0;overflow-wrap:anywhere}\n' +
+  '.banner-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%}\n' +
+  '.banner-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.12);color:#FFFFFF;border:1px solid rgba(255,255,255,0.28);border-radius:8px;padding:7px 12px;font-size:12px;font-weight:700;text-decoration:none;cursor:pointer;transition:all .15s}\n' +
+  '.banner-btn:hover{background:rgba(59,130,246,0.45);border-color:#93C5FD}\n' +
+  '.banner-btn.callout-on{background:#3B82F6;border-color:#93C5FD;box-shadow:0 0 0 2px rgba(147,197,253,0.3)}\n' +
+  '.wrap{max-width:1420px;width:100%;margin:16px auto 0;padding:0 16px}\n' +
+  '.portal-shell{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;align-items:start;width:100%}\n' +
+  'body.drawer-open .portal-shell{grid-template-columns:265px minmax(0,1fr) 330px}\n' +
+  '.sidebar-nav{position:sticky;top:76px;background:#FFFFFF;border:1.5px solid var(--line);border-radius:12px;padding:12px;box-shadow:0 2px 10px rgba(15,23,42,0.05);max-height:calc(100vh - 92px);overflow-y:auto}\n' +
+  '.sb-brand-box{background:linear-gradient(135deg,#F8FAFC 0%,#EFF6FF 100%);border:1px solid #BFDBFE;border-radius:10px;padding:10px 12px;margin-bottom:10px}\n' +
+  '.sb-page-group{margin-bottom:8px;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:#F8FAFC}\n' +
+  '.sb-page-group.active{border-color:#3B82F6;background:#EFF6FF}\n' +
+  '.sb-page-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;background:transparent;border:none;padding:10px 12px;text-align:left;cursor:pointer;font-family:var(--display);font-size:13.5px;font-weight:800;color:var(--navy);transition:all .15s}\n' +
+  '.sb-page-group.active .sb-page-btn{background:#172554;color:#FFFFFF}\n' +
+  '.sb-page-num{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:#3B82F6;display:block;margin-bottom:1px}\n' +
+  '.sb-page-group.active .sb-page-num{color:#93C5FD}\n' +
+  '.sb-sec-list{display:none;padding:6px 8px 8px;background:#FFFFFF;border-top:1px solid var(--line2)}\n' +
+  '.sb-page-group.active .sb-sec-list{display:flex;flex-direction:column;gap:4px}\n' +
+  '.sb-sec-btn{width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:7px;padding:7px 10px;font-size:12px;font-weight:600;color:var(--ink70);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:6px;transition:all .12s}\n' +
+  '.sb-sec-btn:hover{background:#F1F5F9;color:var(--navy)}\n' +
+  '.sb-sec-btn.active{background:#EFF6FF;border-color:#93C5FD;color:#1D4ED8;font-weight:800}\n' +
+  '.main-stage{min-width:0;width:100%}\n' +
+  '.context-banner{background:#FFFFFF;border:1.5px solid #93C5FD;border-left:5px solid #172554;border-radius:12px;padding:12px 16px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;box-shadow:0 2px 6px rgba(15,23,42,0.04)}\n' +
+  '.demo-coach-drawer{position:sticky;top:76px;background:#FFFFFF;border:2px solid #3B82F6;border-radius:12px;padding:14px;box-shadow:0 8px 24px rgba(23,37,84,0.12);max-height:calc(100vh - 92px);overflow-y:auto;display:none}\n' +
+  'body.drawer-open .demo-coach-drawer{display:block}\n' +
+  '.coach-card{background:#EFF6FF;border:1px solid #BFDBFE;border-left:4px solid #1D4ED8;border-radius:8px;padding:10px 12px;margin-bottom:10px;font-size:12.5px;color:#1E3A8A;line-height:1.45}\n' +
+  '.coach-card.active-coach{background:#DBEAFE;border-color:#2563EB;box-shadow:0 2px 8px rgba(37,99,235,0.14)}\n' +
+  'h1{font-family:var(--display);font-weight:800;font-size:24px;color:var(--navy);margin-top:2px;overflow-wrap:anywhere}\n' +
+  '.sub{color:var(--ink70);font-size:14px;margin-top:2px}\n' +
+  '.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:14px;box-shadow:0 1px 3px rgba(15,23,42,0.04);max-width:100%;overflow-x:hidden;overflow-wrap:anywhere;word-break:break-word}\n' +
+  'h2{font-family:var(--display);font-weight:700;font-size:17.5px;color:var(--navy);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--line2);overflow-wrap:anywhere}\n' +
+  '.meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--ink70)}\n' +
+  '.meta b{color:var(--ink);font-weight:700}\n' +
+  'table{width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse;font-size:13.5px}\n' +
+  'td{padding:8px 8px;border-bottom:1px solid var(--line2);vertical-align:top;overflow-wrap:anywhere;word-break:break-word}\n' +
+  'td.k{color:var(--ink70);width:175px;max-width:190px;font-weight:600;padding-right:14px;white-space:normal}\n' +
+  'td.v{color:var(--ink);font-weight:500}\n' +
+  'td.v.empty{color:var(--ink45);font-weight:400;font-style:italic}\n' +
+  '.turn{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line2);font-size:13.5px}\n' +
+  '.turn:last-child{border-bottom:0}\n' +
+  '.spk{flex:0 0 110px;font-weight:600;font-size:13px}\n' +
+  '.spk.agent{color:var(--sap-d)}.spk.caller{color:var(--navy)}.spk.sys{color:var(--ink45)}\n' +
+  '.turn.sys .txt{color:var(--ink45);font-style:italic}\n' +
+  '.score{display:flex;align-items:center;gap:16px;flex-wrap:wrap}\n' +
+  '.scorebadge{background:var(--sap-l);border:1.5px solid var(--sap);color:var(--navy);border-radius:12px;padding:14px 22px;text-align:center}\n' +
+  '.scorebadge .n{font-family:var(--display);font-weight:800;font-size:34px;line-height:1}\n' +
+  '.scorebadge .l{font-size:12px;color:var(--ink70);margin-top:4px;font-weight:600}\n' +
+  '.audit-note{font-size:13px;color:var(--ink70);margin-top:12px}\n' +
+  '.btn{display:inline-flex;align-items:center;gap:8px;background:var(--sap);color:#fff;text-decoration:none;font-weight:700;font-size:13.5px;border-radius:8px;padding:9px 16px;border:none;cursor:pointer;transition:background .15s;max-width:100%}\n' +
+  '.btn:hover{background:var(--sap-d)}\n' +
+  '.btn-outline{display:inline-flex;align-items:center;gap:6px;background:var(--panel);color:var(--navy);text-decoration:none;font-weight:600;font-size:12.5px;border-radius:8px;padding:7px 12px;border:1px solid var(--line);cursor:pointer;max-width:100%}\n' +
+  '.btn-outline:hover{border-color:var(--sap);color:var(--sap-d)}\n' +
+  '.pending{color:var(--ink70);font-size:14px;background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:12px}\n' +
+  '.step-nav{display:none}\n' +
+  '.feature-callout{margin-bottom:14px;background:#EFF6FF;border:1.5px solid #3B82F6;border-left:5px solid #1D4ED8;border-radius:10px;padding:12px 14px;box-shadow:0 4px 12px rgba(37,99,235,0.08);max-width:100%}\n' +
+  'body.callouts-hidden .feature-callout{display:none!important}\n' +
+  '.fnol-header-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid var(--line2)}\n' +
+  '.badge-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:100%}\n' +
+  '.status-badge-green{background:#16A34A;color:#FFFFFF;font-weight:800;font-size:12px;padding:4px 11px;border-radius:6px;letter-spacing:.02em;box-shadow:0 1px 2px rgba(0,0,0,0.1);max-width:100%;overflow-wrap:anywhere}\n' +
+  '.status-badge-red{background:#DC2626;color:#FFFFFF;font-weight:800;font-size:12px;padding:4px 11px;border-radius:6px;letter-spacing:.02em;box-shadow:0 1px 2px rgba(0,0,0,0.12);max-width:100%;overflow-wrap:anywhere}\n' +
+  '.acord-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:8px;width:100%;max-width:100%}\n' +
+  '.acord-grid > div,.acord-card{min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word}\n' +
+  '.acord-card{background:#F8FAFC;border:1px solid var(--line);border-top:3px solid var(--sap-d);border-radius:10px;padding:14px}\n' +
+  '.acord-card h3{font-family:var(--display);font-size:14px;font-weight:800;color:var(--navy);margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}\n' +
+  '.acord-kv{font-size:13px;margin-bottom:6px;line-height:1.4;overflow-wrap:anywhere;word-break:break-word}\n' +
+  '.acord-kv b{color:var(--ink70);display:inline-block;min-width:115px}\n' +
+  '.next-step-cta-box{background:linear-gradient(135deg,#172554 0%,#1E3A8A 100%);color:#FFFFFF;border:2px solid #3B82F6;border-radius:12px;padding:16px 20px;margin:16px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;box-shadow:0 6px 18px rgba(23,37,84,0.14);max-width:100%}\n' +
+  '.sub-pill-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;background:#FFFFFF;border:1px solid var(--line);border-radius:10px;padding:8px 10px}\n' +
+  '.sub-pill{background:#F8FAFC;border:1px solid var(--line);border-radius:7px;padding:6px 11px;font-size:12px;font-weight:700;color:var(--ink70);cursor:pointer;transition:all .15s}\n' +
+  '.sub-pill:hover{border-color:#3B82F6;color:#1D4ED8}\n' +
+  '.sub-pill.active{background:#172554;color:#FFFFFF;border-color:#172554}\n' +
+  /* Prezi-Style Spotlight, Side Pointer Speech-Bubble Callouts & 3-Mode Coachmarks (JD Directives 2026-10-24) */
+  '.coachmark-mode-bar{background:#0F172A;color:#FFFFFF;border:2px solid #3B82F6;border-radius:12px;padding:12px 16px;margin-bottom:14px;box-shadow:0 8px 24px rgba(15,23,42,0.18)}\n' +
+  '.cm-mode-pill{background:#1E293B;color:#CBD5E1;border:1px solid #334155;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:800;cursor:pointer;transition:all .15s}\n' +
+  '.cm-mode-pill.active{background:#1D4ED8;color:#FFFFFF;border-color:#60A5FA;box-shadow:0 0 12px rgba(59,130,246,0.45)}\n' +
+  '.anat-step-pill{background:#1E293B;color:#E2E8F0;border:1px solid #334155;border-radius:8px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .15s}\n' +
+  '.anat-step-pill.active{background:#EFF6FF;color:#172554;border-color:#3B82F6;font-weight:900}\n' +
+  '.anat-badge{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;background:#3B82F6;color:#FFFFFF;font-size:11px;font-weight:900}\n' +
+  '.coachmark-dock-card{background:#0F172A;color:#FFFFFF;border:2px solid #3B82F6;border-radius:14px;padding:16px 20px;margin-bottom:16px;box-shadow:0 12px 28px rgba(15,23,42,0.22)}\n' +

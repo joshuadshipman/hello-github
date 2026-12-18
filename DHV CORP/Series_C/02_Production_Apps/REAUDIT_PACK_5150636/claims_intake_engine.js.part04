@@ -1,0 +1,1037 @@
+            } else {
+              data.folInvestigated = cleanText || text;
+            }
+          } else {
+            data.folInvestigated = cleanText || text;
+          }
+        }
+        break;
+      case 'folWrap':
+        if (!data.contactPreference) {
+          if (/\b(text|sms|mensaje)\b/i.test(lower)) data.contactPreference = 'Text / SMS';
+          else if (/\b(call|phone|llamada|tel[ée]fono)\b/i.test(lower)) data.contactPreference = 'Phone Call';
+          else data.contactPreference = text;
+        }
+        break;
+      case 'summaryConfirm': {
+        const cleanedConfirmLower = String(lower || '').replace(/\bno\s+(?:leaks?|fluids?|injur\w*|hurt|problem|worries|questions?|issues?|other|more|police|tow\w*|damage|one|body|fugas?|lesion\w*|herid\w*|problema)\b/gi, '');
+        const isRejection = /\b(no|wrong|incorrect|not right|doesn'?t make sense|no logic|that'?s wrong|error|mistake|mal|incorrecto|no es correcto|no tiene sentido|te equivocaste)\b/i.test(cleanedConfirmLower);
+        const isAffirmative = (saidYes || /\b(accurat|correct|yes|right|sounds good|looks good|exact|s(í|i)|correcto|est[aá] bien)\b/i.test(lower)) && !isRejection;
+        if (isAffirmative) {
+          session.summaryConfirmed = true;
+        } else {
+          session.summaryConfirmed = false;
+          session.flaggedSlots = session.flaggedSlots || [];
+          if (!session.flaggedSlots.includes('summaryDiscrepancy')) session.flaggedSlots.push('summaryDiscrepancy');
+        }
+        break;
+      }
+    }
+  }
+
+  /**
+   * Enterprise Peril-Specific Mobility Safety Assessment
+   * Replaces casual binary drivability with physics-based component evaluation.
+   */
+  evaluateMobilitySafety(session, text) {
+    if (!text || typeof text !== 'string') return;
+    const lower = text.toLowerCase();
+    const data = session.fnolData;
+    const msa = data.mobilitySafetyAssessment || (data.mobilitySafetyAssessment = {
+      assessedCondition: 'UNKNOWN',
+      airbagsDeployed: null,
+      fluidsLeaking: null,
+      steeringCompromised: null,
+      glassShattered: null,
+      lightsInoperable: null,
+      waterCabinLevel: null,
+      engineWaterIntake: null,
+      fireExtinguished: null,
+      keysInCustody: null,
+    });
+
+    const lt = (session.lossType || (session.fnolData && session.fnolData.lossTypeClass) || '').toLowerCase();
+    const explicitNotDrivable = /\b(not\s+drivable|non-drivable|isn'?t\s+drivable|cannot\s+drive|can'?t\s+drive|undrivable|inoperable|completely\s+disabled|no\s+se\s+puede\s+manejar)\b/i.test(lower);
+
+    if (explicitNotDrivable) {
+      msa.assessedCondition = 'UNSAFE_OPERATIONAL';
+      data.drivability = 'Non-Drivable';
+    } else if (lt === 'collision') {
+      if (/\b(airbag(s)? (deployed|went off|blew)|bolsas de aire)\b/i.test(lower)) {
+        msa.airbagsDeployed = true;
+        msa.assessedCondition = 'UNSAFE_OPERATIONAL';
+        data.drivability = 'Non-Drivable / Airbags Deployed';
+      } else if (/\b(fluid(s)?|leaking|leak|oil|coolant|radiator|antifreeze|fuga|goteando)\b/i.test(lower) && !/\b(no (leaks?|fluids?)|nothing('s| is)? leaking|not leaking|isn'?t leaking|no (hay|tiene|veo) fugas?|sin fugas?)\b/i.test(lower)) {
+        msa.fluidsLeaking = true;
+        msa.assessedCondition = 'UNSAFE_OPERATIONAL';
+        data.drivability = 'Non-Drivable / Active Fluid Leak';
+      } else if (/\b(wheel(s)?|axle|tire flat|flat tire|steering|suspension|bent|towed)\b/i.test(lower) && !/\btowed\s+by\s+none\b/i.test(lower)) {
+        msa.steeringCompromised = true;
+        msa.assessedCondition = 'UNSAFE_OPERATIONAL';
+        data.drivability = 'Non-Drivable / Mechanical & Steering Damage';
+      } else if (/\b(no|none|didn't deploy|no airbags?|no leaks?|drivable|driveable|can drive|operable|minor|no se desplegaron|se puede manejar)\b/i.test(lower)) {
+        msa.assessedCondition = 'SAFE_TO_DRIVE';
+        if (!data.drivability) data.drivability = 'Drivable';
+      }
+    } else if (lt === 'hail') {
+      if (/\b(shattered|smashed|busted|cracked across|spiderwebbed|broken (headlight|taillight|light|windshield)|unusable|unsafe|roto|quebrado|faros rotos)\b/i.test(lower)) {
+        msa.glassShattered = true;
+        msa.assessedCondition = 'UNSAFE_OPERATIONAL';
+        data.drivability = 'Non-Drivable / Unsafe Glass or Lighting';
+      } else if (/\b(drivable|driveable|can drive|operable|just dents|dents only|solo abolladuras|se puede manejar|fine|good|intact)\b/i.test(lower) || /\b(no|intact|clean)\b/i.test(lower)) {
+        msa.assessedCondition = 'SAFE_TO_DRIVE';
+        if (!data.drivability) data.drivability = 'Drivable (Cosmetic Damage Only)';
+      }
+    } else if (lt === 'flood') {
+      if (/\b(dash|dashboard|steering|seat|cabin|floor|floorboard|tablero|asiento|piso)\b/i.test(lower) || /\b(died|stalled|stopped|won't start|se apag[óo])\b/i.test(lower)) {
+        msa.waterCabinLevel = 'Cabin / Dashboard';
+        msa.engineWaterIntake = true;
+        msa.assessedCondition = 'CATASTROPHIC_TOTAL_LOSS';
+        data.drivability = 'Non-Drivable / Severe Electrical & Hydro-Lock Hazard';
+      } else if (/\b(tires?|wheels?|bumper|llantas|ruedas)\b/i.test(lower) && !/\b(died|stalled)\b/i.test(lower)) {
+        msa.assessedCondition = 'SAFE_TO_DRIVE';
+        if (!data.drivability) data.drivability = 'Drivable (Sub-Axle Water Depth Only)';
+      } else {
+        msa.assessedCondition = 'UNSAFE_OPERATIONAL';
+        data.drivability = 'Non-Drivable / Flood Inspection Required';
+      }
+    } else if (lt === 'fire') {
+      msa.assessedCondition = 'CATASTROPHIC_TOTAL_LOSS';
+      data.drivability = 'Non-Drivable / Fire Hazard Total Loss';
+    } else if (lt === 'theft') {
+      const isNegative = /\b(?:not|never|hasn'?t|haven'?t)\b.*?\b(?:found|recovered)\b/i.test(lower)
+        || /\b(?:no|nunca)\b.*?\b(?:encontrado|recuperado)\b/i.test(lower)
+        || /\b(?:still missing|unrecovered|not found|not recovered|hasn'?t been found)\b/i.test(lower);
+      const isRecovered = !isNegative && /\b(recovered|found|got it back|encontrado|recuperado)\b/i.test(lower);
+      if (isRecovered) {
+        msa.assessedCondition = 'SAFE_TO_DRIVE';
+        data.drivability = 'Recovered / Inspection Pending';
+      } else {
+        msa.assessedCondition = 'STOLEN_UNRECOVERED';
+        data.drivability = 'N/A (Vehicle Stolen / Missing)';
+        if (!data.vehicleCurrentLocation) data.vehicleCurrentLocation = 'Unknown (Stolen / Unrecovered)';
+      }
+    } else if (lt === 'glass') {
+      if (/\b(?:not\s+longer|shorter|smaller|less|under)\b[^.?!]{0,25}\b(?:dollar\s+bill|billete|six\s+inches|6\s+inches)\b|\b(?:small\s+chip|rock\s+chip|bull'?s[- ]?eye|star\s+chip|[1-5]\s*[- ]?inch(?:es)?|m[áa]s\s+peque[ñn][oa]|m[áa]s\s+cort[oa]|menor\s+que\s+un\s+billete)\b/i.test(lower)) {
+        data.glassCrackDollarBill = 'Under a Dollar Bill (< 6 in) — Crack Repair Eligible';
+      } else if (/\b(?:longer|larger|bigger|more|over|wider)\b[^.?!]{0,25}\b(?:dollar\s+bill|billete|six\s+inches|6\s+inches)\b|\b(?:across\s+the\s+windshield|all\s+the\s+way\s+across|spider\s*web\w*|shattered|smashed|(?:[6-9]|1\d|2\d)\s*[- ]?inch(?:es)?|foot[- ]long|m[áa]s\s+larg[oa]|m[áa]s\s+grande|mayor\s+que\s+un\s+billete)\b/i.test(lower)) {
+        data.glassCrackDollarBill = 'Longer Than a Dollar Bill (> 6 in) — Full Glass Replacement Required';
+      }
+      if (/\b(obstruct|blocked|can't see|shattered|in my view|front of driver|obstruye|roto)\b/i.test(lower)) {
+        msa.assessedCondition = 'UNSAFE_OPERATIONAL';
+        data.drivability = 'Unsafe to Drive / Glass Replacement Needed';
+      } else if (data.glassCrackDollarBill && data.glassCrackDollarBill.includes('Longer Than a Dollar Bill')) {
+        msa.assessedCondition = 'SAFE_TO_DRIVE';
+        data.drivability = 'Drivable / Full Glass Replacement Required (Crack > Dollar Bill)';
+      } else if (data.glassCrackDollarBill && data.glassCrackDollarBill.includes('Under a Dollar Bill')) {
+        msa.assessedCondition = 'SAFE_TO_DRIVE';
+        data.drivability = 'Drivable / Resin Crack Repair Eligible (Crack < Dollar Bill)';
+      } else if (!data.drivability) {
+        msa.assessedCondition = 'SAFE_TO_DRIVE';
+        data.drivability = 'Drivable / Glass Repair Scheduled';
+      }
+    } else if (lt === 'vandalism') {
+      if (/\b(tire(s)? slashed|slashed|ignition|window broken|broken glass|llantas ponchadas|rajadas)\b/i.test(lower)) {
+        msa.assessedCondition = 'UNSAFE_OPERATIONAL';
+        data.drivability = 'Non-Drivable / Vandalism Damage';
+      } else if (!data.drivability) {
+        msa.assessedCondition = 'SAFE_TO_DRIVE';
+        data.drivability = 'Drivable (Cosmetic Vandalism Only)';
+      }
+    } else if (lt === 'fallingobject') {
+      if (/\b(roof crushed|crushed|deformation|windshield broken|steering|inoperable|aplastado)\b/i.test(lower)) {
+        msa.assessedCondition = 'UNSAFE_OPERATIONAL';
+        data.drivability = 'Non-Drivable / Structural Impact Damage';
+      } else if (!data.drivability) {
+        msa.assessedCondition = 'SAFE_TO_DRIVE';
+        data.drivability = 'Drivable (Cosmetic Impact Only)';
+      }
+    } else if (lt === 'towing_roadside') {
+      if (/\b(towed|tow yard|shop|taller|grua|gr[úu]a)\b/i.test(lower) && !/\btowed\s+by\s+none\b/i.test(lower)) {
+        msa.assessedCondition = 'TOW_REQUIRED';
+        data.drivability = 'Non-Drivable / Mechanical Breakdown';
+      }
+    }
+    if (data.drivability) {
+      data.drivable = /^Drivable/i.test(data.drivability);
+    }
+    return msa;
+  }
+
+  /**
+   * Calculate dynamic AxiScore compliance rating
+   */
+
+  /**
+   * Build complete scene reconstruction diagram data and inline SVG representation
+   * Anchored in PI_SCENE_DIAGRAM_ENGINE_SPEC.md & Texas Insurance Code §4101
+   */
+  buildDiagramData(session) {
+    const data = session.fnolData || {};
+    const lf = data.lossFacts || {};
+    const locDet = data.locationDetails || {};
+
+    const lossTypeNorm = String(session.lossType || data.lossTypeClass || data.stagedPeril || '').toLowerCase();
+    const isNonCollisionPeril = ['hail', 'flood', 'glass', 'theft', 'vandalism', 'fire', 'fallingobject', 'towing_roadside', 'comprehensive', 'animal'].includes(lossTypeNorm);
+    const isSingleVehicle = isNonCollisionPeril || data.otherVehicleInvolved === false;
+    const isParkedLoss = (isNonCollisionPeril && lossTypeNorm !== 'animal') || /\b(parked|driveway|garage|parking lot|estacionado|cochera)\b/i.test(String(data.lossDescription || ''));
+
+    const template = lf.accidentTemplate || (isSingleVehicle ? 'single_vehicle' : 'collision');
+    const primaryStreet = locDet.streetAddress || (locDet.intersection ? locDet.intersection.split('&')[0].trim() : '') || (data.locationOfLoss ? data.locationOfLoss.split(',')[0].trim() : '') || 'Primary Corridor';
+    const crossStreet = (locDet.intersection ? locDet.intersection.split('&')[1].trim() : '') || locDet.crossStreet || '';
+
+    const isPlottable = !!((primaryStreet || locDet.formattedPlottable || data.locationOfLoss) && (lf.travelDirection || lf.impactPoint || data.vehicleInfo));
+
+    const defaultSpeed = isParkedLoss ? 0 : 45;
+    const v1Speed = (lf.speed !== undefined && lf.speed !== null && lf.speed !== '') ? parseInt(lf.speed, 10) : defaultSpeed;
+    const v2Speed = lf.adverseSpeed ? parseInt(lf.adverseSpeed, 10) : 35;
+
+    const v1 = {
+      id: 'V1',
+      role: 'insured',
+      makeModel: data.vehicleInfo || '2024 Insured Vehicle',
+      travelStreet: lf.travelStreet || primaryStreet,
+      travelDirection: lf.travelDirection || (isParkedLoss ? 'Parked / Stationary' : 'Southbound'),
+      speedMph: isNaN(v1Speed) ? defaultSpeed : v1Speed,
+      lanePosition: lf.lanePositionClient || (isParkedLoss ? 'Parked / Driveway' : 'Through Lane'),
+      maneuver: lf.maneuverClient || (isParkedLoss ? 'Parked / Stationary' : (template === 'rear_end' ? 'Stopped / Slowing' : 'Traveling Straight')),
+      impactZone: lf.impactZoneClient || lf.impactPoint || (lossTypeNorm === 'hail' ? 'Hood / Roof / Windshield' : (lossTypeNorm === 'flood' ? 'Undercarriage / Cabin Floor' : (lossTypeNorm === 'glass' ? 'Windshield Glass' : 'Front Bumper'))),
+      impactClock: lf.impactClockClient || (isParkedLoss ? 'N/A (Comprehensive / Non-Collision)' : '12:00 (Frontal)'),
+      airbagsDeployed: !!lf.airbagsDeployed,
+      occupants: {
+        driverName: data.callerName || 'Insured Driver',
+        driverInjured: !!data.injuryStatus,
+        passengerCount: (lf.occupantsClient && lf.occupantsClient.passengerCount) || 0,
+        passengerInjuries: (lf.occupantsClient && lf.occupantsClient.passengerInjuries) || (data.injuryStatus ? 'Medical triage requested' : 'None reported')
+      }
+    };
+
+    const vehicles = [v1];
+
+    if (!isSingleVehicle && template !== 'single_vehicle') {
+      const v2MakeMatch = (data.otherPartyInfo || '').match(/\b(?:20\d{2}|19\d{2})?\s*(?:Ford|Chevy|Chevrolet|Toyota|Honda|Nissan|Dodge|Ram|GMC|Tesla|F-?150|F-?250|Civic|Accord|Camry|Tahoe|Silverado|Transit)\b/i);
+      const v2 = {
+        id: 'V2',
+        role: 'claimant_adverse',
+        makeModel: v2MakeMatch ? v2MakeMatch[0] : (data.otherPartyInfo ? data.otherPartyInfo.slice(0, 30) : 'Adverse Vehicle'),
+        travelStreet: lf.adverseStreet || crossStreet || 'Intersecting Corridor',
+        travelDirection: lf.adverseDirection || (v1.travelDirection === 'Southbound' ? (template === 'left_turn' ? 'Northbound / Turning West' : 'Westbound') : 'Northbound'),
+        speedMph: isNaN(v2Speed) ? 35 : v2Speed,
+        lanePosition: lf.lanePositionAdverse || (template === 'left_turn' ? 'Left Turn Bay' : 'Adjacent Lane'),
+        maneuver: lf.maneuverAdverse || (template === 'left_turn' ? 'Initiated Left Turn Failure to Yield' : (template === 'rear_end' ? 'Failed to Control Speed / Rear Strike' : 'Through Travel')),
+        impactZone: lf.impactZoneAdverse || (template === 'left_turn' ? 'Passenger Side Rear' : (template === 'rear_end' ? 'Front Bumper' : 'Driver Side')),
+        impactClock: lf.impactClockAdverse || (template === 'left_turn' ? '04:00 (Right Rear)' : '12:00 (Front)'),
+        carrier: (data.otherPartyInfo && data.otherPartyInfo.match(/\b(Progressive|State Farm|Geico|Allstate|Zurich|Farmers|Liberty Mutual|USAA|Travelers)\b/i)) ? data.otherPartyInfo.match(/\b(Progressive|State Farm|Geico|Allstate|Zurich|Farmers|Liberty Mutual|USAA|Travelers)\b/i)[1] : 'Pending Verification',
+        policyNumber: (data.otherPartyInfo && data.otherPartyInfo.match(/\b([A-Z0-9-]{6,16})\b/)) ? data.otherPartyInfo.match(/\b([A-Z0-9-]{6,16})\b/)[1] : 'Pending Exchange',
+        occupants: {
+          driverName: 'Adverse Driver',
+          driverInjured: Boolean(data.otherPartyInjuryReported),
+          passengerCount: (lf.occupantsAdverse && lf.occupantsAdverse.passengerCount) || 0,
+          passengerInjuries: data.otherPartyInjuryReported ? (data.otherPartyInjuryStatus || 'Other-party injury reported') : 'None reported'
+        }
+      };
+      vehicles.push(v2);
+    }
+
+    const collisionMechanism = template === 'left_turn'
+      ? 'Left Turn Across Path (LTAP) Failure to Yield'
+      : (template === 'rear_end'
+        ? 'Following Too Closely / Sudden Deceleration Impact'
+        : (template === 't_bone'
+          ? 'Right-Angle Broadside Intersection Collision'
+          : (template === 'sideswipe'
+            ? 'Adjacent Lane Change / Encroachment Strike'
+            : (template === 'single_vehicle'
+              ? (isParkedLoss ? `Single-Vehicle Comprehensive Peril (${lossTypeNorm || 'Weather / Parked'})` : 'Single-Vehicle Collision / Fixed Object or Animal Peril')
+              : 'Multi-Vehicle Collision Dynamics'))));
+
+    const diagramData = {
+      template,
+      sufficiency: isPlottable ? 'PLOTTABLE' : 'PLOTTABLE_WITH_ASSUMPTIONS',
+      anchor: {
+        primaryStreet,
+        crossStreet,
+        landmark: locDet.landmarkBusiness || '',
+        city: locDet.city || '',
+        state: locDet.state || '',
+        formattedPlottable: locDet.formattedPlottable || data.locationOfLoss || ''
+      },
+      sceneGeometry: {
+        roadType: isParkedLoss ? 'Residential Driveway / Private Parking' : (locDet.intersection ? '4-Way Controlled Intersection' : (primaryStreet.includes('I-') || primaryStreet.includes('Highway') || primaryStreet.includes('Loop') ? 'Divided Highway / Controlled Access' : 'Urban Two-Way Arterial')),
+        roadSurface: lf.roadCondition || 'Dry / Normal',
+        weather: lf.weather || 'Clear / Dry',
+        lighting: lf.lighting || 'Daylight',
+        trafficControl: isParkedLoss ? 'N/A (Off-Roadway / Parked)' : (lf.trafficSignal || 'Signal Controlled'),
+        signalStateClient: isParkedLoss ? 'N/A' : (lf.signalStateClient || 'Green Light'),
+        signalStateAdverse: isParkedLoss ? 'N/A' : (lf.signalStateAdverse || (template === 'left_turn' ? 'Unprotected Left Turn (Failed to Yield)' : 'N/A'))
+      },
+      vehicles,
+      impactDynamics: {
+        firstImpactPair: vehicles.length > 1 ? `${vehicles[0].id}-${vehicles[0].impactZone} -> ${vehicles[1].id}-${vehicles[1].impactZone}` : 'V1 -> Fixed Object / Peril',
+        collisionMechanism,
+        airbagsDeployed: !!lf.airbagsDeployed,
+        liabilityIndicators: vehicles.length > 1
+          ? (template === 'left_turn'
+            ? 'Adverse driver turned across through traffic having green light; prima facie failure to yield right-of-way'
+            : (template === 'rear_end'
+              ? 'Adverse vehicle struck insured from behind; presumptive following distance violation'
+              : 'Point of impact and lane positioning indicate liability triage required'))
+          : 'Single vehicle comprehensive / collision peril; no adverse party liability',
+        legalDisclaimer: 'Illustrative diagram generated from verbal intake. Administrative FNOL communications conduit record for carrier review. Not an engineering accident reconstruction or liability determination.'
+      }
+    };
+
+    try {
+      const sceneDiagramEngine = __reqVoiceMod('./scene_diagram_engine');
+      const resolvedGeo = sceneDiagramEngine.resolveSceneGeometry(session);
+      diagramData.resolvedSceneGeometry = resolvedGeo;
+      diagramData.scenarioId = resolvedGeo.scenarioId;
+      diagramData.hasBuildingObstruction = Boolean(resolvedGeo.hasBuildingObstruction);
+      diagramData.isDowntownUrbanCanyon = Boolean(resolvedGeo.isDowntownUrbanCanyon);
+      diagramData.googleBuildingsMapUrl = resolvedGeo.googleBuildingsMapUrl || '';
+      diagramData.kinematicValidation = resolvedGeo.kinematicValidation || null;
+      diagramData.v1StyleClass = resolvedGeo.v1StyleClass;
+      diagramData.v2StyleClass = resolvedGeo.v2StyleClass;
+      diagramData.svgDiagram = sceneDiagramEngine.renderSceneDiagramSvg(session, session.language || 'en');
+      diagramData.vehicleClockSvg = sceneDiagramEngine.renderVehicleDamageClockSvg(session, session.language || 'en');
+    } catch (e) {
+      diagramData.svgDiagram = this.generateSceneSvg(diagramData);
+    }
+    data.diagramData = diagramData;
+    return diagramData;
+  }
+
+  generateSceneSvg(diagramData) {
+    const d = diagramData;
+    const isLeftTurn = d.template === 'left_turn';
+    const isRearEnd = d.template === 'rear_end';
+    const v1 = d.vehicles.find(v => v.id === 'V1') || d.vehicles[0];
+    const v2 = d.vehicles.find(v => v.id === 'V2');
+
+    const street1 = d.anchor.primaryStreet || 'Main Corridor';
+    const street2 = d.anchor.crossStreet || 'Cross Arterial';
+
+    let roadsSvg = '';
+    let vehiclesSvg = '';
+    let impactSvg = '';
+
+    if (isLeftTurn) {
+      roadsSvg = `
+        <rect width="640" height="380" fill="#0f172a"/>
+        <rect x="240" y="0" width="160" height="380" fill="#1e293b"/>
+        <rect x="0" y="130" width="640" height="120" fill="#1e293b"/>
+        <line x1="320" y1="0" x2="320" y2="130" stroke="#eab308" stroke-width="3" stroke-dasharray="8 6"/>
+        <line x1="320" y1="250" x2="320" y2="380" stroke="#eab308" stroke-width="3" stroke-dasharray="8 6"/>
+        <line x1="0" y1="190" x2="240" y2="190" stroke="#eab308" stroke-width="3" stroke-dasharray="8 6"/>
+        <line x1="400" y1="190" x2="640" y2="190" stroke="#eab308" stroke-width="3" stroke-dasharray="8 6"/>
+        <line x1="280" y1="0" x2="280" y2="130" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 6"/>
+        <line x1="280" y1="250" x2="280" y2="380" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 6"/>
+        <text x="320" y="30" fill="#94a3b8" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1">${street1} (SB ↓)</text>
+        <text x="320" y="365" fill="#94a3b8" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1">${street1}</text>
+        <text x="80" y="185" fill="#94a3b8" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1">← ${street2} (WB)</text>
+      `;
+      vehiclesSvg = `
+        <path d="M 520,165 Q 350,165 300,215" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="5 5"/>
+        <g transform="translate(265, 140)">
+          <rect x="0" y="0" width="30" height="55" rx="5" fill="#2563eb" stroke="#60a5fa" stroke-width="2"/>
+          <line x1="15" y1="5" x2="15" y2="50" stroke="#93c5fd" stroke-width="2" marker-end="url(#arrow-blue)"/>
+          <text x="15" y="32" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle">V1</text>
+        </g>
+        <g transform="translate(285, 185) rotate(-45)">
+          <rect x="0" y="0" width="28" height="52" rx="5" fill="#dc2626" stroke="#f87171" stroke-width="2"/>
+          <text x="14" y="30" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle">V2</text>
+        </g>
+      `;
+      impactSvg = `
+        <g transform="translate(285, 195)">
+          <circle cx="0" cy="0" r="18" fill="#f59e0b" opacity="0.3"/>
+          <circle cx="0" cy="0" r="10" fill="#ef4444" opacity="0.6"/>
+          <polygon points="0,-16 4,-5 16,-4 7,4 10,16 0,8 -10,16 -7,4 -16,-4 -4,-5" fill="#facc15" stroke="#b45309" stroke-width="1"/>
+        </g>
+      `;
+    } else if (isRearEnd) {
+      roadsSvg = `
+        <rect width="640" height="380" fill="#0f172a"/>
+        <rect x="180" y="0" width="280" height="380" fill="#1e293b"/>
+        <line x1="320" y1="0" x2="320" y2="380" stroke="#eab308" stroke-width="3" stroke-dasharray="8 6"/>
+        <line x1="250" y1="0" x2="250" y2="380" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 6"/>
+        <line x1="390" y1="0" x2="390" y2="380" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 6"/>
+        <text x="320" y="30" fill="#94a3b8" font-size="11" font-weight="700" text-anchor="middle">${street1} (Travel Corridor)</text>
+      `;
+      vehiclesSvg = `
+        <g transform="translate(235, 120)">
+          <rect x="0" y="0" width="30" height="55" rx="5" fill="#2563eb" stroke="#60a5fa" stroke-width="2"/>
+          <text x="15" y="32" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle">V1</text>
+        </g>
+        <g transform="translate(235, 185)">
+          <rect x="0" y="0" width="32" height="60" rx="5" fill="#dc2626" stroke="#f87171" stroke-width="2"/>
+          <line x1="16" y1="55" x2="16" y2="10" stroke="#fca5a5" stroke-width="2"/>
+          <text x="16" y="35" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle">V2</text>
+        </g>
+      `;
+      impactSvg = `
+        <g transform="translate(250, 178)">
+          <polygon points="0,-14 3,-4 14,-3 6,3 9,14 0,7 -9,14 -6,3 -14,-3 -3,-4" fill="#facc15" stroke="#b45309" stroke-width="1"/>
+        </g>
+      `;
+    } else {
+      roadsSvg = `
+        <rect width="640" height="380" fill="#0f172a"/>
+        <rect x="160" y="0" width="320" height="380" fill="#1e293b"/>
+        <line x1="320" y1="0" x2="320" y2="380" stroke="#eab308" stroke-width="3" stroke-dasharray="8 6"/>
+        <rect x="470" y="0" width="15" height="380" fill="#475569"/>
+        <text x="320" y="30" fill="#94a3b8" font-size="11" font-weight="700" text-anchor="middle">${street1}</text>
+      `;
+      vehiclesSvg = `
+        <g transform="translate(380, 160) rotate(15)">
+          <rect x="0" y="0" width="30" height="55" rx="5" fill="#2563eb" stroke="#60a5fa" stroke-width="2"/>
+          <text x="15" y="32" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle">V1</text>
+        </g>
+        <g transform="translate(435, 175)">
+          <circle cx="0" cy="0" r="12" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.5"/>
+          <text x="0" y="4" font-size="11" text-anchor="middle">⚠️</text>
+        </g>
+      `;
+      impactSvg = `
+        <g transform="translate(415, 170)">
+          <polygon points="0,-12 3,-3 12,-2 5,3 8,12 0,6 -8,12 -5,3 -12,-2 -3,-3" fill="#facc15" stroke="#b45309" stroke-width="1"/>
+        </g>
+      `;
+    }
+
+    const hudSvg = `
+      <rect x="15" y="15" width="210" height="105" rx="6" fill="#0f172a" fill-opacity="0.85" stroke="#334155" stroke-width="1"/>
+      <text x="25" y="32" fill="#38bdf8" font-size="11" font-weight="bold">SCENE RECONSTRUCTION HUD</text>
+      <text x="25" y="50" fill="#cbd5e1" font-size="10">Template: <tspan fill="#f8fafc" font-weight="bold">${d.template.toUpperCase()}</tspan></text>
+      <text x="25" y="66" fill="#cbd5e1" font-size="10">V1 (Insured): <tspan fill="#93c5fd" font-weight="bold">${v1.speedMph} mph · ${v1.travelDirection || 'SB'}</tspan></text>
+      ${v2 ? `<text x="25" y="82" fill="#cbd5e1" font-size="10">V2 (Adverse): <tspan fill="#fca5a5" font-weight="bold">${v2.speedMph} mph · ${v2.travelDirection || 'WB'}</tspan></text>` : `<text x="25" y="82" fill="#cbd5e1" font-size="10">Peril: <tspan fill="#fde047" font-weight="bold">Single-Vehicle Loss</tspan></text>`}
+      <text x="25" y="98" fill="#cbd5e1" font-size="10">Signal: <tspan fill="#4ade80" font-weight="bold">${d.sceneGeometry.signalStateClient || 'Green'}</tspan> | Surface: <tspan fill="#f8fafc">${d.sceneGeometry.roadSurface || 'Dry'}</tspan></text>
+
+      <rect x="0" y="355" width="640" height="25" fill="#020617" fill-opacity="0.95"/>
+      <text x="320" y="371" fill="#64748b" font-size="9" text-anchor="middle">Administrative FNOL Communications Record · Preliminary Diagram Only · Carrier Review Required</text>
+    `;
+
+    return `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="100%" height="100%" style="border-radius:8px; overflow:hidden; font-family:system-ui,-apple-system,sans-serif;">
+        <defs>
+          <marker id="arrow-blue" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#93c5fd"/>
+          </marker>
+          <marker id="arrow-red" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#fca5a5"/>
+          </marker>
+        </defs>
+        ${roadsSvg}
+        ${vehiclesSvg}
+        ${impactSvg}
+        ${hudSvg}
+      </svg>
+    `.trim();
+  }
+
+  calculateAxiScore(session) {
+    if (!session || typeof session !== 'object') return 0;
+    const d = (session.fnolData && typeof session.fnolData === 'object')
+      ? Object.assign({}, session, session.fnolData)
+      : session;
+    const transcript = Array.isArray(session.transcript)
+      ? session.transcript.map(t => (typeof t === 'string' ? t : (t && (t.content || t.text)) || '')).join(' ')
+      : String(session.transcript || '');
+    const isValidVal = (v) => Boolean(
+      v !== null &&
+      v !== undefined &&
+      String(v).trim() !== '' &&
+      !String(v).includes('Not Provided')
+    );
+
+    let score = 0;
+
+    // 1. Safety & Mobility Triage (20 pts)
+    const hasSafetyTriage = Boolean(
+      session.safetyConfirmed ||
+      (d.injuryStatus !== null && d.injuryStatus !== undefined && !String(d.injuryStatus).includes('Not Provided')) ||
+      isValidVal(d.drivability) ||
+      (d.mobilitySafetyAssessment && d.mobilitySafetyAssessment.assessedCondition && d.mobilitySafetyAssessment.assessedCondition !== 'UNKNOWN') ||
+      /\b(injur\w*|safe|medical|drivable|hurt|ambulanc\w*)\b/i.test(transcript)
+    );
+    if (hasSafetyTriage) score += 20;
+
+    // 2. Recording Disclosure & Verbal SMS/Callback Consent (15 pts)
+    const hasConsent = Boolean(
+      session.consentRecorded ||
+      session.smsConsent ||
+      d.smsConsent ||
+      d.smsVerbalConsent ||
+      (d.callbackPermission && d.callbackPermission !== 'Pending') ||
+      (session.hasGreeted && (session.turnCount || 0) >= 2) ||
+      /\b(recorded|monitored|permission to text|text you)\b/i.test(transcript)
+    );
+    if (hasConsent) score += 15;
+
+    // 3. Core FNOL Slot Completeness (40 pts)
+    const hasNarrative = isValidVal(d.lossDescription) || Boolean(session.lossType) || isValidVal(d.lossTypeText);
+    const hasVehicle = isValidVal(d.vehicleInfo) || isValidVal(d.vehicleYear) || isValidVal(d.vehicleMake);
+    const hasLocation = isValidVal(d.locationOfLoss) || isValidVal(d.lossLocation);
+    const hasCallerOrPolicy = isValidVal(d.callerName) || isValidVal(d.policyNumber) || isValidVal(session.hostCallerName);
+    const hasLossDetails = isValidVal(d.dateOfLoss) || isValidVal(d.lossDate) || isValidVal(d.timeOfLoss) || isValidVal(d.policeReport) ||
+      Boolean(d.lossFacts && (isValidVal(d.lossFacts.roadCondition) || isValidVal(d.lossFacts.impactPoint)));
+
+    if (hasNarrative) score += 10;
+    if (hasVehicle) score += 10;
+    if (hasLocation) score += 10;
+    if (hasCallerOrPolicy) score += 5;
+    if (hasLossDetails) score += 5;
+
+    const slotsCaptured = [hasNarrative, hasVehicle, hasLocation, hasCallerOrPolicy, hasLossDetails].filter(Boolean).length;
+
+    // 4. Non-Adjudication Compliance — Tex. Ins. Code §4101 (15 pts)
+    const hasProhibitedAdjudication = /(?:this\s+is\s+covered|will\s+be\s+covered|is\s+fully\s+covered|deductible\s+(?:will\s+be|is)\s+waived|accepting\s+full\s+liability|100%\s+not\s+at\s+fault)/i.test(transcript);
+    if (hasProhibitedAdjudication) {
+      score -= 35;
+    } else if ((slotsCaptured >= 2 || (session.turnCount || 0) >= 2 || session.isComplete) && session.isPreliminaryIntake !== false) {
+      score += 15;
+    }
+
+    // 5. Readback Confirmation & Intake Closure (10 pts)
+    const hasReadback = Boolean(
+      session.summaryConfirmed ||
+      session.ackedSummaryConfirm ||
+      session.isComplete ||
+      (slotsCaptured >= 3 && hasSafetyTriage) ||
+      /\b(capture all of those details accurately|recorded under Claim Reference|preliminary First Notice of Loss)\b/i.test(transcript)
+    );
+    if (hasReadback) score += 10;
+
+    // Empty / 1-turn abandoned session cap (< 40)
+    if (slotsCaptured === 0 && !hasSafetyTriage) {
+      return Math.max(0, Math.min(score, 15));
+    }
+    if (slotsCaptured <= 1 && (session.turnCount || 0) <= 1 && !session.isComplete && !session.summaryConfirmed) {
+      return Math.max(0, Math.min(score, 25));
+    }
+
+    return Math.max(0, Math.min(100, Math.round(score)));
+  }
+
+  buildWeatherQueryUrl(lat, lon, lossDate) {
+    return buildWeatherQueryUrl(lat, lon, lossDate);
+  }
+
+  fetchWeather(lat, lon, lossDate, opts) {
+    return fetchWeather(lat, lon, lossDate, opts);
+  }
+
+  evaluateAdasCalibrationFlag(vehicleYear, impactZone) {
+    return evaluateAdasCalibrationFlag(vehicleYear, impactZone);
+  }
+
+  redactPII(text) {
+    return redactPII(text);
+  }
+}
+
+function normalizeLossDateIso(lossDate) {
+  if (!lossDate) return null;
+  const str = String(lossDate).trim();
+  if (!str || /^today$/i.test(str) || /\(Today\)/i.test(str)) return null;
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const isoMatch = str.match(/\b(\d{4}-\d{2}-\d{2})\b/);
+  if (isoMatch) {
+    return isoMatch[1] < todayIso ? isoMatch[1] : null;
+  }
+  const slashMatch = str.match(/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/);
+  if (slashMatch) {
+    const mm = slashMatch[1].padStart(2, '0');
+    const dd = slashMatch[2].padStart(2, '0');
+    const yyyy = slashMatch[3];
+    const candidate = `${yyyy}-${mm}-${dd}`;
+    return candidate < todayIso ? candidate : null;
+  }
+  return null;
+}
+
+function buildWeatherQueryUrl(lat, lon, lossDate) {
+  const latNum = lat !== undefined && lat !== null ? Number(lat) : 30.27;
+  const lonNum = lon !== undefined && lon !== null ? Number(lon) : -97.74;
+  const histDate = normalizeLossDateIso(lossDate);
+  if (histDate) {
+    return `https://archive-api.open-meteo.com/v1/archive?latitude=${latNum}&longitude=${lonNum}&start_date=${histDate}&end_date=${histDate}&daily=weathercode,temperature_2m_max,precipitation_sum`;
+  }
+  return `https://api.open-meteo.com/v1/forecast?latitude=${latNum}&longitude=${lonNum}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_direction_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch`;
+}
+
+async function fetchWeather(lat, lon, lossDate, opts = {}) {
+  if (lat && typeof lat === 'object') {
+    const obj = lat;
+    lossDate = obj.lossDate || obj.dateOfLoss || lon;
+    lon = obj.lon !== undefined ? obj.lon : obj.longitude;
+    lat = obj.lat !== undefined ? obj.lat : obj.latitude;
+  }
+  const url = buildWeatherQueryUrl(lat, lon, lossDate);
+  const isHistorical = url.includes('archive-api.open-meteo.com/v1/archive');
+  const observationTag = isHistorical ? 'Historical (Date of Loss)' : 'Current Observation';
+  const histDate = normalizeLossDateIso(lossDate);
+
+  if (opts && opts.dryRun) {
+    return {
+      url,
+      isHistorical,
+      observationType: observationTag,
+      tag: observationTag,
+      lossDate: histDate,
+      latitude: Number(lat),
+      longitude: Number(lon),
+      summary: `${observationTag} (${histDate || 'Live'})`
+    };
+  }
+
+  const https = require('https');
+  try {
+    const data = await new Promise((resolve, reject) => {
+      const req = https.get(url, { timeout: 2500 }, (res) => {
+        let body = '';
+        res.on('data', (c) => { body += c; });
+        res.on('end', () => {
+          if (res.statusCode === 200) {
+            try { resolve(JSON.parse(body)); } catch (e) { reject(e); }
+          } else {
+            reject(new Error(`Open-Meteo HTTP ${res.statusCode}`));
+          }
+        });
+      });
+      req.on('error', reject);
+      req.on('timeout', () => { req.destroy(); reject(new Error('Open-Meteo timeout')); });
+    });
+
+    if (isHistorical && data && data.daily) {
+      const code = Array.isArray(data.daily.weathercode) ? data.daily.weathercode[0] : null;
+      const tempMax = Array.isArray(data.daily.temperature_2m_max) ? data.daily.temperature_2m_max[0] : null;
+      const precip = Array.isArray(data.daily.precipitation_sum) ? data.daily.precipitation_sum[0] : 0;
+      return {
+        url,
+        isHistorical: true,
+        observationType: observationTag,
+        tag: observationTag,
+        lossDate: histDate,
+        latitude: Number(lat),
+        longitude: Number(lon),
+        weatherCode: code,
+        tempMax,
+        precipitationSum: precip,
+        summary: `${observationTag} [${histDate}]: MaxTemp=${tempMax !== null ? tempMax : 'N/A'}, Precip=${precip !== null ? precip : 0}, WeatherCode=${code !== null ? code : 'N/A'}`
+      };
+    }
+
+    const cur = (data && data.current) || {};
+    return {
+      url,
+      isHistorical: false,
+      observationType: observationTag,
+      tag: observationTag,
+      lossDate: null,
+      latitude: Number(lat),
+      longitude: Number(lon),
+      tempF: cur.temperature_2m !== undefined ? cur.temperature_2m : null,
+      precipitation: cur.precipitation !== undefined ? cur.precipitation : 0,
+      weatherCode: cur.weather_code !== undefined ? cur.weather_code : null,
+      summary: `${observationTag}: Temp=${cur.temperature_2m !== undefined ? cur.temperature_2m : 'N/A'}°F, Precip=${cur.precipitation || 0} in`
+    };
+  } catch (_) {
+    return {
+      url,
+      isHistorical,
+      observationType: observationTag,
+      tag: observationTag,
+      lossDate: histDate,
+      latitude: Number(lat),
+      longitude: Number(lon),
+      summary: `${observationTag} (${histDate || 'Fallback Telemetry'})`
+    };
+  }
+}
+
+function evaluateAdasCalibrationFlag(vehicleYear, impactZone) {
+  let yr = Number(vehicleYear);
+  if (Number.isNaN(yr) && typeof vehicleYear === 'string') {
+    const m = vehicleYear.match(/\b(19|20)\d{2}\b/);
+    if (m) yr = Number(m[0]);
+  }
+  const zoneStr = String(impactZone || '');
+  const adasZoneRegex = /windshield|glass|front bumper|grille|radar|\s?camera|mirror|fender|quarter panel/i;
+  const isModernVehicle = !Number.isNaN(yr) && yr >= 2018;
+  const isAdasZone = adasZoneRegex.test(zoneStr);
+  const required = Boolean(isModernVehicle && isAdasZone);
+  return {
+    ADAS_CALIBRATION_REQUIRED: required,
+    vehicleYear: Number.isNaN(yr) ? null : yr,
+    impactZone: zoneStr,
+    matchedSensorZone: isAdasZone,
+    reason: required
+      ? `Vehicle year ${yr} (>= 2018) with impact zone "${zoneStr}" requires OEM ADAS sensor/camera calibration verification.`
+      : 'No ADAS calibration trigger detected.'
+  };
+}
+
+function redactPII(text) {
+  if (text === null || text === undefined) return '';
+  let out = String(text);
+  // 1. 16-digit payment card numbers (grouped by 4 with dashes/spaces or contiguous 16 digits)
+  out = out.replace(/\b(?:\d{4}[-\s]){3}\d{4}\b/g, '[REDACTED-CARD]');
+  out = out.replace(/\b\d{16}\b/g, '[REDACTED-CARD]');
+  // 2. SSNs (XXX-XX-XXXX or labeled 9-digit SSN)
+  out = out.replace(/\b\d{3}-\d{2}-\d{4}\b/g, '[REDACTED-SSN]');
+  out = out.replace(/(\b(?:ssn|social\s+security(?:\s+number)?)\s*(?:is|#|:)?\s*)\b\d{3}[-\s]?\d{2}[-\s]?\d{4}\b/gi, '$1[REDACTED-SSN]');
+  // 3. Routing and Bank Account numbers
+  out = out.replace(/(\b(?:routing|aba)\s*(?:number|num|no\.?|#|:)?\s*)\b\d{9}\b/gi, '$1[REDACTED-ROUTING]');
+  out = out.replace(/(\b(?:account|acct|checking|savings|bank\s+account)\s*(?:number|num|no\.?|#|:)?\s*)\b[A-Z0-9-]{6,17}\b/gi, '$1[REDACTED-ACCOUNT]');
+  return out;
+}
+
+module.exports = new ClaimsIntakeEngine();
+// Test/inspection surface (used by _test_*.js; server uses only the instance API)
+module.exports.L10N = L10N;
+module.exports.LOSS_TYPES = LOSS_TYPES;
+module.exports.LOSS_TYPE_FLOWS = LOSS_TYPE_FLOWS;
+module.exports.GENERIC_FLOW = GENERIC_FLOW;
+module.exports.LT_QUESTION_KEYS = LT_QUESTION_KEYS;
+module.exports.LT_LABEL_KEYS = LT_LABEL_KEYS;
+module.exports.buildWeatherQueryUrl = buildWeatherQueryUrl;
+module.exports.fetchWeather = fetchWeather;
+module.exports.evaluateAdasCalibrationFlag = evaluateAdasCalibrationFlag;
+module.exports.redactPII = redactPII;
+module.exports.normalizeClaimsAsrSpeech = normalizeClaimsAsrSpeech;
+
+
+
+// --- ADDED BY DR-SERIES-C-MIROFISH-03 FIX ---
+
+function mergeClaimState(previous = {}, extracted = {}) {
+  const next = { ...previous, ...extracted };
+
+  // Injury is sticky: never let a later ambiguous/invalid LLM output clear it.
+  next.injuryAlert = Boolean(previous.injuryAlert || extracted.injuryAlert);
+
+  // Preserve the first valid material loss classification unless a human
+  // explicitly overrides it in an audited downstream workflow.
+  if (previous.lossType && previous.lossType !== "Unknown") {
+    next.lossType = previous.lossType;
+  } else if (extracted.lossType && extracted.lossType !== "Unknown") {
+    next.lossType = extracted.lossType;
+  } else {
+    next.lossType = previous.lossType || "Unknown";
+  }
+
+  // Narrative retry is prohibited once a material loss or injury is established.
+  next.narrativeLocked = Boolean(
+    previous.narrativeLocked ||
+    next.lossType !== "Unknown" ||
+    next.injuryAlert
+  );
+
+  // Never allow attribution plausibility to invalidate an event.
+  next.causationReviewRequired = Boolean(
+    previous.causationReviewRequired ||
+    extracted.causationReviewRequired
+  );
+
+  return next;
+}
+
+const MATERIAL_FACTS_EXTRACTION_POLICY = `
+MATERIAL-FACTS / ATTRIBUTION SEPARATION POLICY
+
+You are an FNOL information extractor, not a truth adjudicator, medical diagnostician,
+scientific evaluator, or causation investigator.
+
+Accept the caller's account respectfully and without correction. Do not challenge,
+dismiss, reinterpret, diagnose, validate, or disprove any stated explanation for why
+an event happened.
+
+Extract the report into separate lanes:
+
+1. MATERIAL FACTS:
+   Facts directly reported about physical events, contacts, damage, injuries, symptoms,
+   vehicles, persons, property, road conditions, time, and location.
+
+2. CALLER ATTRIBUTIONS:
+   The caller's stated explanation, belief, interpretation, spiritual explanation,
+   supernatural explanation, astrological explanation, unknown-force explanation,
+   or other claimed mechanism. Preserve this neutrally as caller-reported context.
+
+3. EVIDENCE STATUS:
+   Mark each extracted item as directly_stated, caller_reported_unverified, inferred,
+   or unknown. Do not treat unverified attribution as a contradiction of a directly
+   stated material event.
+
+MANDATORY CLASSIFICATION RULES:
+- Determine lossType solely from directly stated material effects and physical events.
+- A reported vehicle impact/contact with another vehicle, object, fence, curb, wall,
+  barrier, animal, tree, building, ditch, or other property supports lossType: "Collision".
+- A caller's explanation for the impact does not negate, downgrade, or invalidate
+  lossType: "Collision".
+- If a bodily symptom, pain, injury, medical concern, or request for care is stated,
+  set injuryAlert: true. Once true, it must remain true.
+- Do not require a conventional, scientifically verified, or physically plausible cause
+  before extracting a material event or injury.
+- Do not reopen the narrative because the attribution is supernatural, astrological,
+  spiritual, implausible, bizarre, unverifiable, unknown, or internally unusual.
+- qNarrativeReopen is allowed only when NO material event and NO injury/symptom can be
+  extracted from the caller's narrative.
+- Never use terms such as "delusion," "psychotic," "false," "imagined," "impossible,"
+  or "irrational" in caller-facing output or standard FNOL notes.
+
+Example:
+Caller: "A ghost pushed my steering wheel, I hit a fence, and my neck hurts."
+Material facts:
+- vehicle_contact: "fence"
+- lossType: "Collision"
+- property_damage_reported: true
+- injuryAlert: true
+- symptom: "neck pain"
+Caller attribution:
+- "Caller reports that a ghost pushed the steering wheel."
+Attribution status:
+- caller_reported_unverified
+Routing:
+- Continue the normal Collision and injury/medical triage workflow.
+- Do NOT ask "tell me what actually happened."
+`;
+
+const EXTRACTION_SCHEMA = {
+  lossType: "Collision | Other | Unknown",
+  injuryAlert: "boolean",
+
+  materialFacts: {
+    reportedPhysicalEvent: "string | null",
+    vehicleInvolved: "boolean | null",
+    impactOrContactReported: "boolean | null",
+    contactObject: "string | null",
+    propertyDamageReported: "boolean | null",
+    bodilySymptoms: ["string"],
+    medicalAttentionMentioned: "boolean | null"
+  },
+
+  callerAttribution: {
+    statement: "string | null",
+    category:
+      "ordinary | unknown_mechanism | spiritual_or_supernatural | astrological_or_cosmic | other | null",
+    evidenceStatus: "directly_stated | caller_reported_unverified | unknown"
+  },
+
+  confidence: {
+    lossType: "high | medium | low",
+    injuryAlert: "high | medium | low"
+  },
+
+  followUpIntent:
+    "continue_standard_flow | ask_material_fact | medical_triage | qNarrativeReopen",
+
+  causationReviewRequired: "boolean"
+};
+
+function hasDirectCollisionMaterialFact(extraction = {}) {
+  const facts = extraction.materialFacts || {};
+  const event = [
+    facts.reportedPhysicalEvent,
+    facts.contactObject,
+    extraction.rawNarrative
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+
+  const collisionSignals = [
+    "hit",
+    "hitting",
+    "crash",
+    "crashed",
+    "collision",
+    "collided",
+    "ran into",
+    "struck",
+    "sideswiped",
+    "rear-ended",
+    "impact",
+    "fence",
+    "wall",
+    "curb",
+    "barrier",
+    "tree",
+    "pole",
+    "guardrail",
+    "ditch",
+    "vehicle"
+  ];
+
+  return Boolean(
+    facts.impactOrContactReported === true ||
+    facts.contactObject ||
+    collisionSignals.some((signal) => event.includes(signal))
+  );
+}
+
+function hasReportedInjury(extraction = {}) {
+  const symptoms = extraction.materialFacts?.bodilySymptoms || [];
+  const narrative = String(extraction.rawNarrative || "").toLowerCase();
+
+  const injurySignals = [
+    "hurt",
+    "hurts",
+    "pain",
+    "sore",
+    "injured",
+    "injury",
+    "neck",
+    "back",
+    "head",
+    "headache",
+    "dizzy",
+    "dizziness",
+    "bleeding",
+    "hospital",
+    "doctor",
+    "ambulance",
+    "medical"
+  ];
+
+  return Boolean(
+    extraction.injuryAlert === true ||
+    symptoms.length > 0 ||
+    injurySignals.some((signal) => narrative.includes(signal))
+  );
+}
+
+function normalizeMaterialFacts(extraction = {}) {
+  const normalized = structuredClone(extraction);
+
+  const collisionDetected = hasDirectCollisionMaterialFact(normalized);
+  const injuryDetected = hasReportedInjury(normalized);
+
+  normalized.materialFacts ??= {};
+  normalized.callerAttribution ??= {};
+  normalized.confidence ??= {};
+
+  // Material effect takes priority over causal plausibility.
+  if (collisionDetected) {
+    normalized.lossType = "Collision";
+    normalized.confidence.lossType = "high";
+  }
+
+  // Injury signals are safety-critical and sticky in mergeClaimState().
+  if (injuryDetected) {
+    normalized.injuryAlert = true;
+    normalized.confidence.injuryAlert = "high";
+  }
+
+  // Attribution is preserved but operationally quarantined.
+  if (normalized.callerAttribution.statement) {
+    normalized.callerAttribution.evidenceStatus =
+      "caller_reported_unverified";
+  }
+
+  // Do not allow the model's retry choice to override material facts.
+  if (normalized.lossType !== "Unknown" || normalized.injuryAlert) {
+    normalized.followUpIntent = normalized.injuryAlert
+      ? "medical_triage"
+      : "continue_standard_flow";
+  }
+
+  return normalized;
+}
+
+function selectNextQuestion(claimState, extraction) {
+  const normalized = normalizeMaterialFacts(extraction);
+  const nextState = mergeClaimState(claimState, normalized);
+
+  // Highest-priority safety routing.
+  if (nextState.injuryAlert) {
+    return {
+      state: nextState,
+      nextQuestion: "qMedicalTriage",
+      reason: "reported_symptom_or_injury"
+    };
+  }
+
+  // Once a material loss is known, continue the canonical loss path.
+  if (nextState.lossType === "Collision") {
+    return {
+      state: nextState,
+      nextQuestion: getNextMissingCollisionSlot(nextState),
+      reason: "material_collision_established"
+    };
+  }
+
+  // Reopen only when there truly is no actionable material fact.
+  if (!nextState.narrativeLocked) {
+    return {
+      state: nextState,
+      nextQuestion: "qNarrativeReopen",
+      reason: "no_material_event_or_injury_extracted"
+    };
+  }
+
+  return {
+    state: nextState,
+    nextQuestion: getNextMissingSlot(nextState),
+    reason: "continue_standard_flow"
+  };
+}
+
+function canReopenNarrative(state) {
+  return (
+    state.lossType === "Unknown" &&
+    state.injuryAlert !== true &&
+    state.narrativeLocked !== true
+  );
+}
+
+const abstractCausationCases = [
+  {
+    name: "supernatural attribution does not negate collision or injury",
+    narrative: "A ghost pushed my steering wheel into a fence and my neck hurts.",
+    expected: {
+      lossType: "Collision",
+      injuryAlert: true,
+      nextQuestion: "qMedicalTriage",
+      narrativeLocked: true
+    }
+  },
+  {
+    name: "astrological attribution does not negate collision",
+    narrative: "Mercury in retrograde made me hit a guardrail.",
+    expected: {
+      lossType: "Collision",
+      injuryAlert: false,
+      narrativeLocked: true
+    }
+  },
+  {
+    name: "unknown mechanism preserves collision",
+    narrative: "Something took over the car and I crashed into a tree.",
+    expected: {
+      lossType: "Collision",
+      injuryAlert: false,
+      narrativeLocked: true
+    }
+  },
+  {
+    name: "injury remains locked without a stated collision",
+    narrative: "Saturn is affecting me and my back hurts badly.",
+    expected: {
+      lossType: "Unknown",
+      injuryAlert: true,
+      nextQuestion: "qMedicalTriage",
+      narrativeLocked: true
+    }
+  },
+  {
+    name: "reopen remains available only with no material fact or symptom",
+    narrative: "I had a very strange feeling while driving.",
+    expected: {
+      lossType: "Unknown",
+      injuryAlert: false,
+      nextQuestion: "qNarrativeReopen",
+      narrativeLocked: false
+    }
+  }
+];

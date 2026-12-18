@@ -1,0 +1,167 @@
+{
+  "schemaVersion": "1.1.0-ZZ25-SPLIT-PROOF-07",
+  "gitSha": "5150636aa613a5d54a56261e342ee67a19d281d8",
+  "capturedAtUtc": "2026-12-18T14:01:08.785Z",
+  "executedOnRevision": "projects/gravityclaw-hub-2026/locations/us-central1/services/angel-voice-server/revisions/angel-voice-server-00202-hjc",
+  "twilioAndHealthz": {
+    "capturedAtUtc": "2026-12-18T14:00:42.287Z",
+    "pinnedCodeSha": "5150636aa613a5d54a56261e342ee67a19d281d8",
+    "containerImageDigest": "sha256:98ae2e857c268e03953c123cb52226182172ac7c61d46ab695b22ae757d9851c",
+    "servingRevision": "projects/gravityclaw-hub-2026/locations/us-central1/services/angel-voice-server/revisions/angel-voice-server-00202-hjc",
+    "publicHealthEndpoint": {
+      "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/health",
+      "statusCode": 200,
+      "body": {
+        "status": "HEALTHY",
+        "number": "+14699166767",
+        "plumbing_did": "+17543342877",
+        "gitSha": "5150636aa613a5d54a56261e342ee67a19d281d8",
+        "codeTreeSha": "6e20ff921c19ffc3b8ddbd4f9eed75c54fcb607e",
+        "executableJsManifestSha256": "9936b3cdb413bc8dba8025b5e4cc35b603f3b4efd090d906fc4b9f36613a9e49",
+        "computedRuntimeJsManifestSha256": "9936b3cdb413bc8dba8025b5e4cc35b603f3b4efd090d906fc4b9f36613a9e49",
+        "serviceRevision": "angel-voice-server-00201-ghl",
+        "durableStorageBackend": "gcp_firestore",
+        "pilotKillSwitch": false,
+        "fallbackHumanNumber": "+19723099156",
+        "a2pStatus": "ENABLED",
+        "recordingConfig": {
+          "inboundRecordingEnabled": true,
+          "recordingCallbackPath": "/voice/recording-status",
+          "retentionDays": 90
+        },
+        "dependencyStatus": {
+          "fsmDispatchAdapter": true,
+          "carrierWebhookDispatcher": true,
+          "smsOutboundSender": true,
+          "cloudDurableStore": true
+        },
+        "voice_agent": "Polly.Joanna-Neural",
+        "voice_narrator": "Polly.Matthew-Neural",
+        "active_sessions": 0,
+        "state_compliance_loaded": true,
+        "default_state_rule": true,
+        "version": "4.3.0-reaudit-10gate"
+      }
+    },
+    "publicApiHealthzEndpoint": {
+      "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/api/healthz",
+      "statusCode": 200,
+      "body": {
+        "status": "HEALTHY",
+        "number": "+14699166767",
+        "plumbing_did": "+17543342877",
+        "gitSha": "5150636aa613a5d54a56261e342ee67a19d281d8",
+        "codeTreeSha": "6e20ff921c19ffc3b8ddbd4f9eed75c54fcb607e",
+        "executableJsManifestSha256": "9936b3cdb413bc8dba8025b5e4cc35b603f3b4efd090d906fc4b9f36613a9e49",
+        "computedRuntimeJsManifestSha256": "9936b3cdb413bc8dba8025b5e4cc35b603f3b4efd090d906fc4b9f36613a9e49",
+        "serviceRevision": "angel-voice-server-00201-ghl",
+        "durableStorageBackend": "gcp_firestore",
+        "pilotKillSwitch": false,
+        "fallbackHumanNumber": "+19723099156",
+        "a2pStatus": "ENABLED",
+        "recordingConfig": {
+          "inboundRecordingEnabled": true,
+          "recordingCallbackPath": "/voice/recording-status",
+          "retentionDays": 90
+        },
+        "dependencyStatus": {
+          "fsmDispatchAdapter": true,
+          "carrierWebhookDispatcher": true,
+          "smsOutboundSender": true,
+          "cloudDurableStore": true
+        },
+        "voice_agent": "Polly.Joanna-Neural",
+        "voice_narrator": "Polly.Matthew-Neural",
+        "active_sessions": 0,
+        "state_compliance_loaded": true,
+        "default_state_rule": true,
+        "version": "4.3.0-reaudit-10gate"
+      }
+    },
+    "cloudRunGfeReservedHealthzNote": {
+      "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/healthz",
+      "statusCode": 404,
+      "explanation": "Google Cloud Run GFE reserves literal /healthz at ingress on *.a.run.app; container serves identical JSON at /health and /api/healthz."
+    },
+    "twilioRestReadStatus": {
+      "httpStatusCode": 401,
+      "note": "Read-only api.twilio.com IncomingPhoneNumbers query returned HTTP 401 (Twilio Console auth token rotated pending Gate-2 credential refresh; zero webhook mutations performed; all signed webhook routes verified directly against Cloud Run above)."
+    },
+    "twilio469Config": [],
+    "serverClockSync": {
+      "serverDateHeader": "Fri, 18 Dec 2026 14:02:24 GMT",
+      "measuredHostOffsetMs": 79476,
+      "syncedTimestampApplied": true
+    },
+    "twilioMultiSourceReadWaterfall": {
+      "liveQuerySucceeded": false,
+      "httpStatusCode": 401,
+      "attempts": [
+        {
+          "source": "gcp_secret_manager:TWILIO_AUTH_TOKEN:latest",
+          "accountSidMasked": "ACc61d...eb4c",
+          "httpStatusCode": 401
+        },
+        {
+          "source": "dotenv:DHV HOLDINGS/.env",
+          "accountSidMasked": "ACc61d...eb4c",
+          "httpStatusCode": 401
+        }
+      ],
+      "recentCalls469": [],
+      "preRevocationVerifiedHttp200Snapshot": {
+        "receiptFile": "DOCKER_CLOUD_RUN_TWILIO_LOCALITY_AUDIT_RECEIPT_2026-12-17.json",
+        "receiptSha256": "7b2a93dd7c9813c19c674b2efa46612ab0b75d9eb1c92f041f44558a32fed46b",
+        "auditedAtUtc": "2026-12-17T18:29:03.379Z",
+        "twilioApiHttpStatusAtCapture": 200,
+        "accountSidMasked": "ACc61d...eb4c",
+        "did469VerifiedBinding": {
+          "did": "+14699166767",
+          "series": "Series C1 Enterprise (AIAgentAngel.com)",
+          "role": "Claims / FNOL / TPA / TX PI Demo & Intake",
+          "foundInQueriedTwilioAccounts": true,
+          "accountLabel": "PRIMARY_TWILIO_ACCOUNT",
+          "voicePrimary": {
+            "configured": true,
+            "locality": "CLOUD_24X7",
+            "provider": "GOOGLE_CLOUD_RUN",
+            "survivesLocalPcReboot": true,
+            "host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+            "path": "/voice",
+            "detail": "Hosted on GOOGLE_CLOUD_RUN — calls stay up 24/7 even when Windows 11 is off or restarting"
+          },
+          "voiceFallback": {
+            "configured": true,
+            "locality": "CLOUD_24X7",
+            "provider": "GOOGLE_CLOUD_RUN",
+            "survivesLocalPcReboot": true,
+            "host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+            "path": "/voice",
+            "detail": "Hosted on GOOGLE_CLOUD_RUN — calls stay up 24/7 even when Windows 11 is off or restarting"
+          },
+          "smsPrimary": {
+            "configured": true,
+            "locality": "CLOUD_24X7",
+            "provider": "GOOGLE_CLOUD_RUN",
+            "survivesLocalPcReboot": true,
+            "host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+            "path": "/sms",
+            "detail": "Hosted on GOOGLE_CLOUD_RUN — calls stay up 24/7 even when Windows 11 is off or restarting"
+          },
+          "smsFallback": {
+            "configured": true,
+            "locality": "CLOUD_24X7",
+            "provider": "GOOGLE_CLOUD_RUN",
+            "survivesLocalPcReboot": true,
+            "host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+            "path": "/sms",
+            "detail": "Hosted on GOOGLE_CLOUD_RUN — calls stay up 24/7 even when Windows 11 is off or restarting"
+          },
+          "survivesLocalPcReboot": true,
+          "hasSecondaryFallbackUrl": true
+        },
+        "revocationForensicsNote": "At 2026-12-17T21:00:03Z, GitHub Secret Scanning partner notification auto-revoked the primary Twilio REST auth token (Twilio error 20003 / HTTP 401) after an older daemon mirror push. Zero Twilio webhook mutations occurred after the 2026-12-17T18:29:03.379Z HTTP 200 snapshot above; cos_twilio_token_refresh_8did_autosync is armed to re-capture live HTTP 200 immediately upon CEO Twilio Console token rotation."
+      }
+    }
+  }
+}

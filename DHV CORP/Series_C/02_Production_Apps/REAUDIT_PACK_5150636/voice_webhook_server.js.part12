@@ -1,0 +1,189 @@
+
+          session = new MediaStreamSession(streamSid, callSid, ws, {
+            specialist,
+            language
+          });
+          mediaStreamSessions.set(streamSid, session);
+          console.log('[MEDIA STREAM START] streamSid=' + streamSid + ' callSid=' + callSid);
+        } else if (event === 'media' && session) {
+          const payload = msg.media && msg.media.payload;
+          if (payload) {
+            session.handleInboundMedia(payload, {
+              chunk: msg.media.chunk,
+              track: msg.media.track,
+              timestamp: msg.media.timestamp
+            });
+          }
+        } else if (event === 'mark' && session) {
+          const markName = msg.mark && msg.mark.name;
+          session.handleMark(markName);
+        } else if (event === 'dtmf' && session) {
+          const digit = (msg.dtmf && msg.dtmf.digit) || '';
+          session.handleDtmf(digit);
+        } else if (event === 'stop') {
+          console.log('[MEDIA STREAM STOP] streamSid=' + streamSid);
+          if (session && session.audioHardener) session.audioHardener.flush();
+          if (streamSid) mediaStreamSessions.delete(streamSid);
+        }
+      } catch (err) {
+        console.error('[MEDIA STREAM ERROR]', err.message);
+      }
+    });
+
+    ws.on('close', () => {
+      if (streamSid) {
+        mediaStreamSessions.delete(streamSid);
+        console.log('[MEDIA STREAM CLOSED] streamSid=' + streamSid);
+      }
+    });
+
+    ws.on('error', (err) => {
+      console.error('[MEDIA STREAM WS ERROR]', err.message);
+    });
+  });
+}
+
+server.on('upgrade', (req, socket, head) => {
+  const parsed = url.parse(req.url, true);
+  if (parsed.pathname === '/media-stream' || parsed.pathname === '/voice/stream') {
+    if (wss) {
+      wss.handleUpgrade(req, socket, head, (wsClient) => {
+        wss.emit('connection', wsClient, req);
+      });
+    } else {
+      socket.destroy();
+    }
+  } else {
+    socket.destroy();
+  }
+});
+
+if (require.main === module) {
+  server.listen(PORT, () => {
+    console.log('[VOICE SERVER v4.0] Multi-Voice Interactive Sales Demo Engine Listening on Port ' + PORT);
+  });
+}
+
+let RESOLVED_RUNTIME_GIT_SHA = process.env.GIT_SHA || process.env.COMMIT_SHA || 'unknown';
+if (RESOLVED_RUNTIME_GIT_SHA === 'unknown') {
+  try {
+    RESOLVED_RUNTIME_GIT_SHA = require('child_process').execSync('git rev-parse HEAD', { cwd: __dirname, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  } catch (_) {}
+}
+let COMPUTED_RUNTIME_JS_MANIFEST_SHA256 = 'unknown';
+try {
+  const jsFiles = fs.readdirSync(__dirname).filter(f => f.endsWith('.js')).sort();
+  const h = crypto.createHash('sha256');
+  for (const jf of jsFiles) {
+    h.update(jf + ':' + crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, jf))).digest('hex') + '\n');
+  }
+  COMPUTED_RUNTIME_JS_MANIFEST_SHA256 = h.digest('hex');
+} catch (_) {}
+
+function isPilotKillSwitchActive() {
+  if (process.env.PILOT_KILL_SWITCH_ACTIVE === 'true') return true;
+  if (typeof global.__PILOT_KILL_SWITCH_ACTIVE === 'boolean') return global.__PILOT_KILL_SWITCH_ACTIVE;
+  try {
+    const ksFile = path.join(TRANSCRIPT_DIR, 'pilot_kill_switch.json');
+    if (fs.existsSync(ksFile)) {
+      const parsed = JSON.parse(fs.readFileSync(ksFile, 'utf8'));
+      return Boolean(parsed && parsed.killSwitchActive);
+    }
+  } catch (_) {}
+  return false;
+}
+
+function handleTransferFailureMatrix(condition = 'no-answer', context = {}) {
+  const normCond = String(condition || 'no-answer').toLowerCase().trim();
+  const validConditions = new Set(['busy', 'no-answer', 'after-hours', 'bad_audio', 'tool_timeout', 'crm_webhook_failure', 'failed', 'canceled', 'self_forwarding_loop_prevented']);
+  const failureCondition = validConditions.has(normCond) ? normCond : 'no-answer';
+  let callbackPersisted = false;
+  let callbackId = null;
+  try {
+    const cbPath = path.join(TRANSCRIPT_DIR, 'priority_human_callbacks.jsonl');
+    fs.mkdirSync(path.dirname(cbPath), { recursive: true });
+    callbackId = 'CB-' + Date.now();
+    const cbEntry = {
+      id: callbackId,
+      callSid: context.callSid || null,
+      from: context.from || null,
+      to: context.to || null,
+      specialist: context.specialist || 'claims',
+      failureCondition,
+      status: 'PENDING_IMMEDIATE_HUMAN_CALLBACK',
+      createdAt: new Date().toISOString()
+    };
+    fs.appendFileSync(cbPath, JSON.stringify(cbEntry) + '\n', 'utf8');
+    callbackPersisted = true;
+  } catch (_) {}
+  return {
+    ok: true,
+    failureCondition,
+    callbackPersisted,
+    callbackId,
+    humanEscalationAction: callbackPersisted ? 'DURABLE_PRIORITY_CALLBACK_LOGGED' : 'DIRECT_911_OR_MANUAL_RETRY_ADVISED'
+  };
+}
+
+module.exports = {
+  verifyTenantHmacRequest,
+  verifyTenantHmacRequestDurable,
+  cloudDurableStore,
+  isPilotKillSwitchActive,
+  handleTransferFailureMatrix,
+  server,
+  wss,
+  activeSessions,
+  buildACORDPayload,
+  resolveSpecialist,
+  DID_MAP,
+  ROUTED_NUMBER,
+  evaluateSalesTurn,
+  extractNextStepStakeholderAndMeeting,
+  evaluateHostTurn,
+  classifyHostIntent,
+  archiveCall,
+  attachRecordingUrlToArchivedCall,
+  affirmative,
+  postToDashboard,
+  mediaStreamSessions,
+  MediaStreamSession,
+  MediaStreamWsGuard,
+  RoadsideAcousticProcessor,
+  AudioTokenLatencyHardener,
+  OutboundAudioFrameHardener,
+  AudioIngressGuard,
+  VoiceVisualStateTokens,
+  decodeMulaw,
+  encodeMulaw,
+  buildMultiVoiceTXML,
+  escapeXml,
+  sanitizeSpokenText,
+  calculateDynamicAxiScore,
+  REGULATORY_DISCLOSURES,
+  EMERGENCY_SAFETY_INSTRUCTIONS,
+  isBargeInLockedChunk,
+  isAxirateAuthorized,
+  maskPhoneNumber,
+  maskPiiText,
+  sanitizeCallForPublic,
+  savePartialSession,
+  getPartialSession,
+  clearPartialSession,
+  sendMissedCallRecoverySms,
+  parseBinaryExif,
+  haversineMiles,
+  createCoachingLink,
+  getCoachingLink,
+  submitCoachingQuiz,
+  fsmPlumbingDispatchAdapter,
+  stripeRoscaWebhookHandler,
+  ivrConsentAndDiversionVerifier,
+  carrierWebhookDispatcher,
+  voiceServiceQualityGuard,
+  plumbingRegionalLifecycleEngine,
+  multiTradeAndClaimsEngine,
+  evaluateVoiceJevInCallTurn,
+  systemOneDecider
+};
+

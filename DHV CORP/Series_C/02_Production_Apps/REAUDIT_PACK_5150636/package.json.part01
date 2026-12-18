@@ -1,0 +1,14 @@
+{
+  "name": "angel-voice-server",
+  "version": "4.0.0",
+  "description": "Auto Claims Specialist Twilio Voice Webhook Server",
+  "main": "voice_webhook_server.js",
+  "scripts": {
+    "start": "node voice_webhook_server.js",
+    "validate:static": "node validate_specialist.js --target voice_webhook_server.js",
+    "validate:contract": "node specialist-contract-gate.js",
+    "validate:security": "node specialist-security-gate.js",
+    "validate:specialist": "npm run validate:static && npm run validate:contract && npm run validate:security"
+  },
+  "dependencies": {}
+}

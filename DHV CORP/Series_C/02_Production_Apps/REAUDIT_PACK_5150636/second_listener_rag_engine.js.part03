@@ -1,0 +1,168 @@
+        const reply = lang === 'es'
+          ? `Aún no tengo registrado el vehículo — ¿cuál es el año, marca y modelo?`
+          : `I don't have your vehicle recorded yet — what is the year, make, and model?`;
+        return { action: 'SESSION_FACT_MISSING_PROMPT', slot: 'vehicleInfo', recordedValue: null, text: reply };
+      }
+    }
+
+    if (isClaimRefInquiry) {
+      const ref = session.claimRef || 'FNOL-DEMO';
+      const reply = lang === 'es'
+        ? `Su número de referencia preliminar es ${ref}.`
+        : `Your preliminary claim reference number is ${ref}.`;
+      return { action: 'SESSION_FACT_READBACK', slot: 'claimRef', recordedValue: ref, text: reply };
+    }
+
+    return null;
+  }
+
+  // ── 2ND LISTENER ROLE 4: PRE-SUMMARY COMPLETENESS GATE ──
+  auditPreSummaryCompleteness(session) {
+    if (!session || !session.fnolData) return { ready: false, missingSlot: 'narrative' };
+    const data = session.fnolData;
+    if (!session.lossType) return { ready: false, missingSlot: 'losstype' };
+    if (!data.vehicleInfo) return { ready: false, missingSlot: 'vehicle' };
+    if (session.pendingAddressParts || !data.locationOfLoss || this.scoreLocationSpecificity(data.locationOfLoss) < 1) {
+      return { ready: false, missingSlot: 'location' };
+    }
+    if (!data.dateOfLoss && !data.timeOfLoss) {
+      return { ready: false, missingSlot: 'timeOfLoss' };
+    }
+    return { ready: true, missingSlot: null };
+  }
+
+  // ── 2ND LISTENER ROLE 5: MULTI-TURN IDENTITY, POSITION & COMPANY PLAUSIBILITY CONFIRMATION ──
+  auditCallerIdentityAndRole(speech, session, options = {}) {
+    if (!speech || typeof speech !== 'string' || !session) return null;
+    session.fnolData = session.fnolData || {};
+    const idEngine = require('./customer_identity_engine.js');
+    const extracted = idEngine.extractCallerIdentity(speech);
+    const roleInfo = idEngine.extractCallerRoleAndLevel(speech);
+
+    if (extracted && extracted.displayName) {
+      const check = idEngine.evaluateIdentityPlausibility(extracted.displayName, speech);
+      if (check.plausible) {
+        const isExplicitNameCorrection = /\b(my\s+name\s+is|last\s+name\s+is|surname\s+is|spelled)\b/i.test(speech);
+        if (!session.hostCallerName || (isExplicitNameCorrection && check.score >= (session.hostNamePlausibility || 0))) {
+          session.hostCallerName = extracted.displayName;
+          session.hostSpokenGreeting = extracted.spokenGreeting || extracted.displayName;
+          session.hostNamePlausibility = check.score;
+          session.fnolData.callerName = extracted.displayName;
+        }
+      }
+      if (extracted.detectedCompany && (!session.companyName || session.companyName === 'AI Agent Angel')) {
+        session.companyName = extracted.detectedCompany;
+        session.fnolData.companyName = extracted.detectedCompany;
+      }
+      if (extracted.detectedRole && !session.callerRoleTitle) {
+        session.callerRoleTitle = extracted.detectedRole;
+        session.fnolData.callerRoleTitle = extracted.detectedRole;
+      }
+      if (extracted.detectedRoleLevel && !session.callerRoleLevel) {
+        session.callerRoleLevel = extracted.detectedRoleLevel;
+        session.fnolData.callerRoleLevel = extracted.detectedRoleLevel;
+      }
+    }
+
+    if (roleInfo.roleTitle && !session.callerRoleTitle) {
+      session.callerRoleTitle = roleInfo.roleTitle;
+      session.fnolData.callerRoleTitle = roleInfo.roleTitle;
+    }
+    if (roleInfo.roleLevel && !session.callerRoleLevel) {
+      session.callerRoleLevel = roleInfo.roleLevel;
+      session.fnolData.callerRoleLevel = roleInfo.roleLevel;
+    }
+    if (roleInfo.detectedCompany && (!session.companyName || session.companyName === 'AI Agent Angel')) {
+      session.companyName = roleInfo.detectedCompany;
+      session.fnolData.companyName = roleInfo.detectedCompany;
+    }
+
+    session.secondListenerIdentityConfirmed = Boolean(
+      session.hostCallerName &&
+      (session.companyName || session.callerRoleTitle)
+    );
+
+    return {
+      confirmed: session.secondListenerIdentityConfirmed,
+      callerName: session.hostCallerName || null,
+      roleTitle: session.callerRoleTitle || null,
+      roleLevel: session.callerRoleLevel || 'manager',
+      companyName: session.companyName || null,
+      plausibilityScore: session.hostNamePlausibility || 0
+    };
+  }
+
+  processTurn(speech, session, options = {}) {
+    if (!speech || typeof speech !== 'string') return null;
+    const lang = options.language || (session && session.language) || 'en';
+    const spec = options.specialist || (session && session.specialist) || 'claims';
+    const currentSlot = options.currentSlot || (session && session.pendingSlot) || 'narrative';
+
+    // 0. Check for Live Session Fact Inquiry ("what do you have as the date of loss?")
+    const factInquiry = this.detectSessionFactInquiry(speech, session, { lang, spec, currentSlot });
+    if (factInquiry) return factInquiry;
+
+    // 1. Check for Correction / Retraction
+    const correction = this.detectCorrection(speech, session, { lang, spec, currentSlot, flow: options.flow });
+    if (correction) return correction;
+
+    // 2. Check for Hesitation / Pause
+    const hesitation = this.detectHesitation(speech, { lang });
+    if (hesitation) return hesitation;
+
+    // 3. Check for Inquiry / Question / FAQ
+    const inquiry = this.detectInquiry(speech, session, { lang, spec, currentSlot });
+    if (inquiry) return inquiry;
+
+    return null;
+  }
+}
+
+
+const SECOND_LISTENER_WEB_ALLOWLIST = Object.freeze([
+  'maps.googleapis.com',
+  'nominatim.openstreetmap.org',
+  'api.weather.gov'
+]);
+
+function isAllowedWebDomain(urlOrHost) {
+  if (!urlOrHost || typeof urlOrHost !== 'string') return false;
+  const clean = urlOrHost.trim().toLowerCase().replace(/^https?:\/\//, '').split('/')[0].split(':')[0];
+  return SECOND_LISTENER_WEB_ALLOWLIST.some(d => clean === d || clean.endsWith('.' + d));
+}
+
+SecondListenerRagEngine.prototype.getWebAllowlist = function() { return SECOND_LISTENER_WEB_ALLOWLIST; };
+SecondListenerRagEngine.prototype.isAllowedWebDomain = isAllowedWebDomain;
+
+const instance = new SecondListenerRagEngine();
+
+module.exports = instance;
+module.exports.SecondListenerRagEngine = SecondListenerRagEngine;
+module.exports.SCRIPT_DB = SCRIPT_DB;
+module.exports.SECOND_LISTENER_WEB_ALLOWLIST = SECOND_LISTENER_WEB_ALLOWLIST;
+module.exports.isAllowedWebDomain = isAllowedWebDomain;
+
+// Validate exported symbols integrity
+// Added self-test to ensure exported symbols are present and valid when run in test mode.
+/**
+ * Runs a simple self‑test verifying that all expected exports are present and that
+ * `validateExports()` returns true. Returns `true` on success, otherwise throws.
+ */
+function runSelfTest() {
+  const ok = validateExports();
+  if (!ok) {
+    const missing = ['SecondListenerRagEngine','SCRIPT_DB','SECOND_LISTENER_WEB_ALLOWLIST','isAllowedWebDomain']
+      .filter(k => !module.exports[k]);
+    throw new Error('Self‑test failed – missing exports: ' + missing.join(','));
+  }
+  return true;
+}
+// Export the test helper for CI or runtime verification.
+module.exports.runSelfTest = runSelfTest;
+function validateExports() {
+  const expected = ['SecondListenerRagEngine', 'SCRIPT_DB', 'SECOND_LISTENER_WEB_ALLOWLIST', 'isAllowedWebDomain'];
+  const missing = expected.filter(k => !module.exports[k]);
+  return missing.length === 0;
+}
+module.exports.validateExports = validateExports;
+

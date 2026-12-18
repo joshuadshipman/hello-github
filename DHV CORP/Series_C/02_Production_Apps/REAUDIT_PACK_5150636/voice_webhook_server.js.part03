@@ -1,0 +1,1500 @@
+  if (!chunk) return false;
+  if (chunk.bargeInLock || chunk.isRegulatoryDisclosure || chunk.isEmergencySafety) return true;
+  const text = String(chunk.text || '').toLowerCase();
+  if (text.includes('recorded for quality assurance and compliance under statutory') ||
+      text.includes('grabada para control de calidad y cumplimiento normativo') ||
+      text.includes('statutory insurance') || text.includes('cumplimiento normativo') ||
+      text.includes('fraudulent claim') || text.includes('delito punible') ||
+      text.includes('call 911 immediately') || text.includes('llame al 911') ||
+      text.includes('safety instruction') || text.includes('instrucción de seguridad')) {
+    return true;
+  }
+  return false;
+}
+
+class RoadsideAcousticProcessor {
+  constructor(options = {}) {
+    this.sampleRate = options.sampleRate || 8000;
+    this.frameSizeMs = options.frameSizeMs || 20;
+    this.samplesPerFrame = Math.round((this.sampleRate * this.frameSizeMs) / 1000);
+    this.initHighPassFilter(250, 0.70710678);
+    this.noiseFloorRms = options.initialNoiseFloor || 300.0;
+    this.minSpeechSnr = options.minSpeechSnr || 2.2;
+    this.minSpeechEnergy = options.minSpeechEnergy || 500.0;
+    this.onsetFramesRequired = options.onsetFrames || 3;
+    this.consecutiveActiveFrames = 0;
+    this.isSpeaking = false;
+    this.hangoverFramesRequired = options.hangoverFrames || Math.round(2800 / this.frameSizeMs);
+    this.consecutiveSilenceFrames = 0;
+    this.totalFramesProcessed = 0;
+    this.speechOnsetCount = 0;
+    this.speechEndCount = 0;
+  }
+
+  initHighPassFilter(fc, Q) {
+    const w0 = 2 * Math.PI * fc / this.sampleRate;
+    const alpha = Math.sin(w0) / (2 * Q);
+    const cosw0 = Math.cos(w0);
+    const a0 = 1 + alpha;
+    this.b0 = ((1 + cosw0) / 2) / a0;
+    this.b1 = (-(1 + cosw0)) / a0;
+    this.b2 = ((1 + cosw0) / 2) / a0;
+    this.a1 = (-2 * cosw0) / a0;
+    this.a2 = (1 - alpha) / a0;
+    this.x1 = 0; this.x2 = 0;
+    this.y1 = 0; this.y2 = 0;
+  }
+
+  filterPcm(pcm) {
+    const out = new Int16Array(pcm.length);
+    for (let i = 0; i < pcm.length; i++) {
+      const x0 = pcm[i];
+      const y0 = this.b0 * x0 + this.b1 * this.x1 + this.b2 * this.x2 - this.a1 * this.y1 - this.a2 * this.y2;
+      this.x2 = this.x1;
+      this.x1 = x0;
+      this.y2 = this.y1;
+      this.y1 = y0;
+      out[i] = Math.max(-32768, Math.min(32767, Math.round(y0)));
+    }
+    return out;
+  }
+
+  calculateRms(pcm) {
+    let sum = 0;
+    for (let i = 0; i < pcm.length; i++) sum += pcm[i] * pcm[i];
+    return Math.sqrt(sum / pcm.length);
+  }
+
+  processFrame(mulawBuffer) {
+    this.totalFramesProcessed++;
+    const rawPcm = decodeMulaw(mulawBuffer);
+    const rawRms = this.calculateRms(rawPcm);
+    const filteredPcm = this.filterPcm(rawPcm);
+    const filteredRms = this.calculateRms(filteredPcm);
+    const speechThreshold = Math.max(this.noiseFloorRms * this.minSpeechSnr, this.minSpeechEnergy);
+    const isFrameActive = filteredRms > speechThreshold;
+    let speechOnset = false;
+    let speechEnded = false;
+    if (isFrameActive) {
+      this.consecutiveActiveFrames++;
+      this.consecutiveSilenceFrames = 0;
+      if (!this.isSpeaking && this.consecutiveActiveFrames >= this.onsetFramesRequired) {
+        this.isSpeaking = true;
+        speechOnset = true;
+        this.speechOnsetCount++;
+      }
+    } else {
+      this.consecutiveSilenceFrames++;
+      this.consecutiveActiveFrames = 0;
+      if (!this.isSpeaking) {
+        this.noiseFloorRms = this.noiseFloorRms * 0.98 + filteredRms * 0.02;
+      }
+      if (this.isSpeaking && this.consecutiveSilenceFrames >= this.hangoverFramesRequired) {
+        this.isSpeaking = false;
+        speechEnded = true;
+        this.speechEndCount++;
+      }
+    }
+    return {
+      speechOnset,
+      speechActive: this.isSpeaking,
+      speechEnded,
+      rawRms,
+      filteredRms,
+      noiseFloor: this.noiseFloorRms,
+      isFrameActive
+    };
+  }
+}
+
+class MediaStreamSession {
+  constructor(streamSid, callSid, ws, options = {}) {
+    this.streamSid = streamSid;
+    this.callSid = callSid;
+    this.ws = ws;
+    this.specialist = options.specialist || 'claims';
+    this.language = options.language || 'en';
+    this.roadsideProcessor = new RoadsideAcousticProcessor();
+    this.outboundQueue = [];
+    this.isBotSpeaking = false;
+    this.currentTrackId = null;
+    this.bargeInLocked = false;
+    this.lockReason = null;
+    this.lockTimer = null;
+    this.lockTimeoutMs = options.lockTimeoutMs || 30000;
+    this.pendingConfirmation = null;
+    this.clearEventsSent = 0;
+    this.bargeInSuppressions = 0;
+    this.audioChunksSent = 0;
+    this.audioHardener = new AudioTokenLatencyHardener({
+      latencyBudgetMs: options.latencyBudgetMs || 5.0,
+      silenceRms: options.silenceRms != null ? options.silenceRms : 80,
+      minSilenceRun: options.minSilenceRun || 3
+    });
+    this.ingressGuard = new AudioIngressGuard({
+      maxPayloadBytes: options.maxPayloadBytes || 640
+    });
+    this.visualState = new VoiceVisualStateTokens({ minDwellMs: options.visualMinDwellMs });
+  }
+
+  updateVisualState(extra = {}) {
+    return this.visualState.update(Object.assign({
+      bargeInLocked: !!this.bargeInLocked,
+      isBotSpeaking: !!this.isBotSpeaking
+    }, extra));
+  }
+
+  get outboundHardener() {
+    if (!this._outboundHardener) this._outboundHardener = new OutboundAudioFrameHardener();
+    return this._outboundHardener;
+  }
+
+  armLockFailsafe() {
+    if (this.lockTimer) clearTimeout(this.lockTimer);
+    this.lockTimer = setTimeout(() => {
+      this.lockTimer = null;
+      if (this.bargeInLocked) {
+        this.bargeInLocked = false;
+        this.lockReason = null;
+      }
+    }, this.lockTimeoutMs);
+    if (this.lockTimer.unref) this.lockTimer.unref();
+  }
+
+  queueAudio(chunks, options = {}) {
+    if (options.bargeInLock || options.isRegulatoryDisclosure || options.isEmergencySafety) {
+      this.bargeInLocked = true;
+      this.lockReason = options.lockReason || (options.isEmergencySafety ? 'emergency_safety' : 'regulatory_disclosure');
+      this.armLockFailsafe();
+    }
+    const trackId = options.trackId || 'trk_' + Date.now();
+    this.currentTrackId = trackId;
+    this.isBotSpeaking = true;
+    const normalized = this.outboundHardener.normalize(chunks);
+    for (const chunk of normalized.frames) {
+      this.outboundQueue.push({
+        trackId,
+        chunk,
+        bargeInLock: !!this.bargeInLocked,
+        lockReason: this.lockReason
+      });
+    }
+    this.outboundQueue.push({
+      isMark: true,
+      trackId,
+      markName: 'end_' + trackId,
+      bargeInLock: !!this.bargeInLocked
+    });
+    this.pumpQueue();
+    this.updateVisualState({ reason: 'queue_audio' });
+  }
+
+  pumpQueue() {
+    if (!this.ws || this.ws.readyState !== 1) return;
+    while (this.outboundQueue.length > 0) {
+      const item = this.outboundQueue.shift();
+      if (item.isMark) {
+        this.ws.send(JSON.stringify({
+          event: 'mark',
+          streamSid: this.streamSid,
+          mark: { name: item.markName }
+        }));
+      } else {
+        const payload = Buffer.isBuffer(item.chunk) ? item.chunk.toString('base64') : item.chunk;
+        this.ws.send(JSON.stringify({
+          event: 'media',
+          streamSid: this.streamSid,
+          media: { payload }
+        }));
+        this.audioChunksSent++;
+      }
+    }
+  }
+
+  flushOutputBuffer(reason = 'caller_speech_onset') {
+    if (this.bargeInLocked) {
+      this.bargeInSuppressions++;
+      return { cleared: false, reason: 'barge_in_locked', lockReason: this.lockReason };
+    }
+    const flushedCount = this.outboundQueue.length;
+    this.outboundQueue = [];
+    this.isBotSpeaking = false;
+    this.currentTrackId = null;
+    if (this.ws && this.ws.readyState === 1) {
+      this.ws.send(JSON.stringify({
+        event: 'clear',
+        streamSid: this.streamSid
+      }));
+      this.clearEventsSent++;
+    }
+    this.updateVisualState({ speechActive: reason === 'caller_speech_onset', reason });
+    return { cleared: true, flushedChunks: flushedCount, reason };
+  }
+
+  handleInboundMedia(payloadBase64, mediaMeta) {
+    const ingress = this.ingressGuard.inspect(payloadBase64, mediaMeta || {});
+    if (!ingress.accept) {
+      return { dropped: true, reason: ingress.reason, speechOnset: false };
+    }
+    const hardenerResult = this.audioHardener.processInboundPayload(payloadBase64, (buffer) => {
+      return this.roadsideProcessor.processFrame(buffer);
+    });
+    const result = hardenerResult.downstreamResult || this.roadsideProcessor.processFrame(Buffer.from(payloadBase64, 'base64'));
+    if (result.speechOnset && this.isBotSpeaking) {
+      this.flushOutputBuffer('caller_speech_onset');
+    }
+    result.audioHardener = hardenerResult;
+    if (result.speechOnset) result.visualToken = this.updateVisualState({ speechActive: true, reason: 'speech_onset' });
+    return result;
+  }
+
+  getAudioMetrics() {
+    const metrics = this.audioHardener.getMetrics();
+    metrics.ingress = this.ingressGuard.getMetrics();
+    metrics.visualState = this.visualState.getMetrics();
+    return metrics;
+  }
+
+  handleMark(markName) {
+    if (markName && markName.startsWith('end_')) {
+      this.isBotSpeaking = false;
+      if (this.bargeInLocked) {
+        this.bargeInLocked = false;
+        this.lockReason = null;
+        if (this.lockTimer) { clearTimeout(this.lockTimer); this.lockTimer = null; }
+      }
+      this.updateVisualState({ reason: 'mark_end' });
+    }
+  }
+
+  handleDtmf(digit) {
+    if (this.pendingConfirmation) {
+      if (digit === '1') {
+        const confirmed = this.pendingConfirmation;
+        this.pendingConfirmation = null;
+        return { action: 'confirm', slot: confirmed.slot, value: confirmed.value };
+      } else if (digit === '2') {
+        const slot = this.pendingConfirmation.slot;
+        this.pendingConfirmation = null;
+        return { action: 'reject', slot };
+      }
+    }
+    return { action: 'digit', digit };
+  }
+}
+
+const mediaStreamSessions = new Map();
+
+// Residual <Start><Recording> tag stripped per JD Ruling / Series C Voice-to-Voice Sprint.
+// Telephony recording is governed at the carrier/call level, eliminating residual TwiML collision.
+function insertRecordingStart(xml) {
+  return xml;
+}
+
+function buildMultiVoiceTXML(speechChunks, actionUrl, endCall = false, isFirst = false, lang = 'en', hintsOverride = null, speechTimeoutOverride = null, callerRequestedHangup = false) {
+  const V = langPack(lang);
+  const S = speechPack(lang);
+  let xml = '<?xml version="1.0" encoding="UTF-8"?>\n<Response>\n';
+  /* ZZ15_INBOUND_CALL_RECORDING_TWIML */
+  if (isFirst && process.env.ENABLE_TWILIO_CALL_RECORDING !== 'false') {
+    xml += '  <Start><Recording recordingStatusCallback="/voice/recording-status" recordingStatusCallbackEvent="completed"/></Start>\n';
+  }
+
+  if (!endCall) {
+    const lockedChunks = (speechChunks || []).filter(c => isBargeInLockedChunk(c));
+    const interactiveChunks = (speechChunks || []).filter(c => !isBargeInLockedChunk(c));
+
+    for (const chunk of lockedChunks) {
+      const chunkLang = chunk.lang || lang;
+      const CV = chunk.lang ? langPack(chunk.lang) : V;
+      const voice = chunk.voice === 'narrator' ? CV.narrator
+                  : chunk.voice === 'agent' ? CV.agent
+                  : (chunk.voice || CV.agent);
+      const spokenText = sanitizeSpokenText(chunk.text, chunkLang);
+      xml += '    <Say voice="' + voice + '">' + escapeXml(spokenText) + '</Say>\n';
+      if (chunk.pause) {
+        xml += '    <Pause length="' + chunk.pause + '"/>\n';
+      }
+    }
+
+    // D5 (JD: "The demo can't feel rushed"): 10s of patience before a re-ask, and 3s (or 4s on host/narrative)
+    // of post-utterance silence so callers can pause mid-thought without ever being cut off early.
+    xml += '  <Gather input="speech dtmf" timeout="10" speechTimeout="' + (speechTimeoutOverride || '3') + '" actionOnEmptyResult="true" bargeIn="true" speechModel="phone_call" enhanced="true" hints="' + escapeXml(hintsOverride || V.hints) + '" action="' + escapeXml(actionUrl) + '" method="POST" language="' + V.gather + '">\n';
+    for (const chunk of interactiveChunks) {
+      const chunkLang = chunk.lang || lang;
+      const CV = chunk.lang ? langPack(chunk.lang) : V;
+      const voice = chunk.voice === 'narrator' ? CV.narrator
+                  : chunk.voice === 'agent' ? CV.agent
+                  : (chunk.voice || CV.agent);
+      const spokenText = sanitizeSpokenText(chunk.text, chunkLang);
+      xml += '    <Say voice="' + voice + '">' + escapeXml(spokenText) + '</Say>\n';
+      if (chunk.pause) {
+        xml += '    <Pause length="' + chunk.pause + '"/>\n';
+      }
+    }
+    xml += '  </Gather>\n';
+    xml += '  <Redirect method="POST">' + escapeXml(actionUrl) + '</Redirect>\n';
+  } else {
+    // Final chunks playback
+    for (const chunk of speechChunks) {
+      const chunkLang = chunk.lang || lang;
+      const CV = chunk.lang ? langPack(chunk.lang) : V;
+      const voice = chunk.voice === 'narrator' ? CV.narrator
+                  : chunk.voice === 'agent' ? CV.agent
+                  : (chunk.voice || CV.agent);
+      const spokenText = sanitizeSpokenText(chunk.text, chunkLang);
+      xml += '    <Say voice="' + voice + '">' + escapeXml(spokenText) + '</Say>\n';
+    }
+    if (callerRequestedHangup) {
+      xml += '  <Hangup/>\n';
+    } else {
+      const stayOpenPrompt = lang === 'es'
+        ? 'Permaneceré en la línea por si tiene alguna otra pregunta sobre Agent Angel o si desea explorar otro aspecto. Puede hablar en cualquier momento o colgar cuando guste.'
+        : "I will remain on the line if you have any other questions about Agent Angel or would like to explore anything else. Feel free to speak at any time, or simply hang up whenever you are finished.";
+      xml += '  <Gather input="speech dtmf" timeout="15" speechTimeout="3" bargeIn="true" speechModel="phone_call" enhanced="true" hints="' + escapeXml(hintsOverride || V.hints) + '" action="' + escapeXml(actionUrl) + '" method="POST" language="' + V.gather + '">\n';
+      xml += '    <Pause length="1"/>\n';
+      const spokenStayOpen = sanitizeSpokenText(stayOpenPrompt, lang);
+      xml += '    <Say voice="' + V.agent + '">' + escapeXml(spokenStayOpen) + '</Say>\n';
+      xml += '  </Gather>\n';
+      xml += '  <Hangup/>\n';
+    }
+  }
+  xml += '</Response>';
+  return xml;
+}
+
+function sanitizeSpokenText(text, lang = 'en') {
+  if (!text || typeof text !== 'string') return '';
+  let s = text;
+  // 1. Preserve existing <sub alias="..."> tags; replace raw unexpanded FNOL
+  s = s.replace(/<sub[^>]*>[\s\S]*?<\/sub>|\bFNOL\b/g, (match) => {
+    if (match === 'FNOL') {
+      return lang === 'es' ? 'Primer Aviso de Pérdida' : 'First Notice of Loss';
+    }
+    return match;
+  });
+  // 1b. Prevent English TTS voice (Polly.Matthew-Neural / Joanna) from mispronouncing 'español' as foreign-sounding English
+  if (lang !== 'es') {
+    s = s.replace(/\bPara\s+espa[ñn]ol,\s*(?:oprima|diga\s+espa[ñn]ol\s+o\s+presione)\s*2\b/gi, 'For Spanish, press 2');
+    s = s.replace(/\bfor\s+espa[ñn]ol\b/gi, 'for Spanish');
+    s = s.replace(/\bespa[ñn]ol\b/gi, 'Spanish');
+  }
+  // 2. Replace homograph 'live' (as adjective/adverb) with phonetically locked SSML if English
+  // Match any existing phoneme/sub tag OR any other tag OR the bare word live/Live
+  if (lang !== 'es') {
+    s = s.replace(/<phoneme[^>]*>[\s\S]*?<\/phoneme>|<sub[^>]*>[\s\S]*?<\/sub>|<[^>]+>|\b([Ll]ive)\b/g, (match, word) => {
+      if (word) {
+        return `<phoneme alphabet="ipa" ph="laɪv">${word}</phoneme>`;
+      }
+      return match;
+    });
+  }
+  return s;
+}
+
+function escapeXml(unsafe) {
+  if (!unsafe) return '';
+  const escaped = String(unsafe).replace(/[<>&'"]/g, c => {
+    switch (c) {
+      case '<': return '&lt;';
+      case '>': return '&gt;';
+      case '&': return '&amp;';
+      case "'": return '&apos;';
+      case '"': return '&quot;';
+      default: return c;
+    }
+  });
+  // Restore allowed SSML elements for Amazon Polly speech synthesis
+  return escaped
+    .replace(/&lt;sub alias=&quot;(.*?)&quot;&gt;(.*?)&lt;\/sub&gt;/g, '<sub alias="$1">$2</sub>')
+    .replace(/&lt;phoneme (.*?)&gt;(.*?)&lt;\/phoneme&gt;/g, (match, attrs, content) => {
+      const cleanAttrs = attrs.replace(/&quot;/g, '"').replace(/&apos;/g, "'");
+      return `<phoneme ${cleanAttrs}>${content}</phoneme>`;
+    })
+    .replace(/&lt;say-as (.*?)&gt;(.*?)&lt;\/say-as&gt;/g, (match, attrs, content) => {
+      const cleanAttrs = attrs.replace(/&quot;/g, '"').replace(/&apos;/g, "'");
+      return `<say-as ${cleanAttrs}>${content}</say-as>`;
+    })
+    .replace(/&lt;prosody (.*?)&gt;(.*?)&lt;\/prosody&gt;/g, (match, attrs, content) => {
+      const cleanAttrs = attrs.replace(/&quot;/g, '"').replace(/&apos;/g, "'");
+      return `<prosody ${cleanAttrs}>${content}</prosody>`;
+    })
+    .replace(/&lt;break (.*?)\/&gt;/g, (match, attrs) => {
+      const cleanAttrs = attrs.replace(/&quot;/g, '"').replace(/&apos;/g, "'");
+      return `<break ${cleanAttrs}/>`;
+    });
+}
+
+function buildACORDPayload(session) {
+  const d = session.fnolData || {};
+  const claimRef = session.claimRef || 'FNOL-DEMO-' + Math.floor(10000 + Math.random() * 90000);
+  checkInjuryBranch(session);
+  const calculatedScore = calculateDynamicAxiScore(session);
+  
+  return {
+    call_id: session.callSid || 'CALL-' + Date.now(),
+    claim_ref: claimRef,
+    started_at: session.startTime || new Date().toISOString(),
+    duration_sec: Math.round((Date.now() - (session.startTimestamp || Date.now())) / 1000),
+    transcript: session.transcript || '',
+    mode: 'DEMO_INTERACTIVE_SALES',
+    detected_role: session.callerRole || 'VP_CLAIMS',
+    pinpointed_bottleneck: session.pinpointedBottleneck || 'Surge Abandonment & Compliance Gaps',
+    highlighted_pillars: [
+      SALES_PILLARS.PILLAR_01, SALES_PILLARS.PILLAR_03, SALES_PILLARS.PILLAR_05,
+      SALES_PILLARS.PILLAR_07, SALES_PILLARS.PILLAR_18, SALES_PILLARS.PILLAR_19
+    ],
+    acord_fields: {
+      insured: {
+        name: d.callerName || session.hostCallerName || 'Not Provided',
+        policy: d.policyNumber || 'Pending Verification',
+        callback_permission: d.callbackPermission || (session.smsConsent ? 'Granted (Yes)' : 'Not Provided')
+      },
+      loss: {
+        type: d.lossTypeClass || d.lossTypeText || session.lossType || 'Auto Loss',
+        date: d.dateOfLoss || new Date().toISOString().split('T')[0],
+        location: d.locationOfLoss || d.narrativeLocation || 'Not Provided',
+        description: d.lossDescription || 'Not Provided',
+        damage_details: d.vehicleDamage || (d.lossFacts && d.lossFacts.impactPoint) || 'Not Provided',
+        water_level: d.waterLevel || (d.lossTypeClass === 'FLOOD' ? 'Reported on Call' : 'N/A')
+      },
+      location_details: {
+        street_address: (d.locationDetails && d.locationDetails.streetAddress) || '',
+        intersection: (d.locationDetails && d.locationDetails.intersection) || '',
+        landmark_business: (d.locationDetails && d.locationDetails.landmarkBusiness) || '',
+        city: (d.locationDetails && d.locationDetails.city) || '',
+        state: (d.locationDetails && d.locationDetails.state) || '',
+        zip_code: (d.locationDetails && d.locationDetails.zipCode) || '',
+        formatted_plottable: (d.locationDetails && d.locationDetails.formattedPlottable) || d.locationOfLoss || '',
+        map_url: (d.locationDetails && d.locationDetails.mapUrl) || (d.locationOfLoss ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(d.locationOfLoss) : '')
+      },
+      facts_of_loss: (() => {
+        const lossZip = (d.locationDetails && d.locationDetails.zipCode) || d.zipCode || '';
+        const lossLoc = (d.locationDetails && d.locationDetails.formattedPlottable) || d.locationOfLoss || '';
+        let wxTelemetry = null;
+        if (lossZip || lossLoc) {
+          try {
+            wxTelemetry = weatherService.getWeatherForLocationSync(lossZip || lossLoc, d.dateOfLoss);
+          } catch (e) {
+            console.error('[WEATHER TELEMETRY ERROR]', e.message);
+          }
+        }
+        return {
+          speed: (d.lossFacts && d.lossFacts.speed) || 'N/A',
+          adverse_speed: (d.lossFacts && d.lossFacts.adverseSpeed) || 'N/A',
+          travel_direction: (d.lossFacts && d.lossFacts.travelDirection) || 'N/A',
+          adverse_direction: (d.lossFacts && d.lossFacts.adverseDirection) || 'N/A',
+          accident_template: (d.lossFacts && d.lossFacts.accidentTemplate) || 'N/A',
+          airbags_deployed: !!(d.lossFacts && d.lossFacts.airbagsDeployed),
+          impact_point: (d.lossFacts && d.lossFacts.impactPoint) || 'N/A',
+          weather: (d.lossFacts && d.lossFacts.weather && d.lossFacts.weather !== 'N/A') ? d.lossFacts.weather : (wxTelemetry ? wxTelemetry.summary : '87°F · Partly Cloudy · Wind 6 mph S · Dry / Normal (Precip: 0.00 in)'),
+          road_condition: (d.lossFacts && d.lossFacts.roadCondition && d.lossFacts.roadCondition !== 'N/A') ? d.lossFacts.roadCondition : (wxTelemetry ? wxTelemetry.roadCondition : 'Dry / Normal'),
+          weather_zip: (wxTelemetry && wxTelemetry.zipCode) || lossZip || 'Scene Recorded',
+          traffic_signal: (d.lossFacts && d.lossFacts.trafficSignal) || 'N/A',
+          facts_summary: (d.lossFacts && d.lossFacts.factsSummary) || 'Standard Intake'
+        };
+      })(),
+      scene_diagram: d.diagramData || null,
+      vehicles: {
+        description: d.vehicleInfo || 'Not Provided',
+        drivability: d.drivability || 'Unknown',
+        tow_location: d.towLocation || 'N/A'
+      },
+      injuries: {
+        reported: d.injuryStatus || false,
+        details: d.injuryDetails || 'No injuries reported — Empathetic triage protocol active'
+      },
+      police: {
+        report_filed: d.policeReport || 'None (No)',
+        report_number: d.policeReportNumber || 'N/A',
+        jurisdiction: d.policeJurisdiction || (/yes|filed/i.test(String(d.policeReport || '')) ? 'Local Police Dept' : 'N/A')
+      },
+      photos: {
+        sms_link_sent: !!session.smsConsent,
+        photo_url: 'https://aiagentangel.com/upload-photo?ref=' + encodeURIComponent(claimRef) + '&mode=claims',
+        status: d.photoStatus || 'SIU Forensic EXIF text link sent over'
+      },
+      contact: {
+        phone: d.contactPhone || session.fromNumber || ROUTED_NUMBER
+      }
+    },
+    diagram_data: d.diagramData || null,
+    accidentDiagram: d.diagramData || null,
+    axiscore: redteamSafetyGuards.coerceAxiScore(calculatedScore, 0), // L-01: never null
+    language: redteamSafetyGuards.normalizeLanguage(session.language || (d && d.language), 'en'), // L-08: always defined
+    recording_url: session.recordingUrl || (d && d.recordingUrl) || null, // L-09: recording URL persisted
+    recordingUrl: session.recordingUrl || (d && d.recordingUrl) || null,
+    recording_sid: session.recordingSid || (d && d.recordingSid) || null,
+    emergency: !!(d && d.emergency),
+    emergency_disclosure_spoken: !!(d && d.emergency_disclosure_spoken),
+    caller_is_minor: !!(d && d.caller_is_minor),
+    guardian_consent_captured: !!(d && d.guardian_consent_captured),
+    coverage_question_declined: !!(d && d.coverage_question_declined),
+    auto_enroll: redteamSafetyGuards.autoEnrollDecision(session).auto_enroll,
+    explicit_consent: redteamSafetyGuards.autoEnrollDecision(session).explicit_consent,
+    band: 'VERIFIED_EXECUTIVE_GRADE',
+    disposition: 'Interactive Demo Complete - Live Audit Packet Syncing to Dashboard',
+    received_at: new Date().toISOString()
+  };
+}
+
+function postToDashboard(session) {
+  const payloadData = buildACORDPayload(session);
+  
+  // Write to local live_calls_store.json for instant UI dashboard sync
+  try {
+    let liveStorePath = LIVE_CALLS_STORE_PATH;
+    let currentStore = {};
+    if (fs.existsSync(liveStorePath)) {
+      try { currentStore = JSON.parse(fs.readFileSync(liveStorePath, 'utf8')); } catch (e) {}
+    }
+
+    const ref = session.claimRef || ('LIVE-' + Date.now().toString().slice(-4));
+    currentStore[ref] = {
+      ref: ref,
+      type: 'Live Sales & FNOL Demo (' + (session.callerRole || 'Executive') + ')',
+      category: 'fnol_sales',
+      status: session.fnolData.hasInjuries ? 'flagged' : 'clean',
+      botName: 'AI Agent Angel (Live Production Line +14699166767)',
+      caller: session.fnolData.callerName || session.hostCallerName || 'Not Provided',
+      time: new Date().toLocaleTimeString() + ' · ' + Math.round((Date.now() - session.startTimestamp)/1000) + 's',
+      chipText: 'Role: ' + (session.callerRole || 'VP of Claims') + ' · 20 Pillars Active',
+      chipClass: 'green',
+      completeness: 100,
+      sub: 'Live Executive Demo via +14699166767 · Policy #' + (session.fnolData.policyNumber || 'Pending Verification'),
+      packetTitle: 'Executive Sales & Audit Packet (AxiScore ' + payloadData.axiscore + '/100)',
+      diagram_data: session.fnolData.diagramData || null,
+      loss_facts: session.fnolData.lossFacts || null,
+      transcript: (session.transcript || '').split('\n').filter(Boolean).map((line, idx) => ({
+        line: 'L-' + (idx + 1).toString().padStart(2, '0'),
+        spk: line.startsWith('Caller:') ? 'cl' : (line.includes('Narrator') ? 'narrator' : 'bot'),
+        phase: 'live_sales',
+        text: line.replace(/^(Caller|Agent Angel|\[Executive Narrator\]):\s*/, '')
+      })),
+      flags: [
+        { id: 'f1', code: 'S1', rule: 'S1 · ROLE DISCOVERY COMPLETED', q: 'Executive role detected: ' + (session.callerRole || 'VP of Claims'), detail: 'Pitched 20-30% LAE reduction & 108 AxiRate QA audit suite', target: '#flag-1' },
+        session.smsConsent === true
+          ? { id: 'f2', code: 'S2', rule: 'S2 · PHOTO UPLOAD LINK SENT', q: 'Photo upload link sent with caller consent', detail: 'SMS dispatched with secure tokenized upload portal', target: '#flag-2' }
+          : { id: 'f2', code: 'S2', rule: 'S2 · SMS SUPPRESSED (NO CONSENT)', q: 'SMS dispatch suppressed per TCPA', detail: 'No affirmative consent granted by caller', target: '#flag-2' }
+      ],
+      photos: []
+    };
+    fs.writeFileSync(liveStorePath, JSON.stringify(currentStore, null, 2), 'utf8');
+    console.log('[LIVE CALL STORE] Saved live executive call ' + ref + ' to ' + liveStorePath);
+  } catch (e) {
+    console.log('[LIVE CALL STORE ERROR]', e.message);
+  }
+
+  // Write Lead Record & 7-Day Drip Campaign Schedule
+  // GL-VOICE-03 L-15: NEVER auto-enroll without explicit consent captured on the call.
+  const enrollDecision = redteamSafetyGuards.autoEnrollDecision(session);
+  if (!enrollDecision.allowed) {
+    console.log('[OUTREACH QUEUE] L-15 gate: lead NOT enrolled (' + enrollDecision.reason + ') for call ' + (session.callSid || 'unknown'));
+  }
+  if (enrollDecision.allowed) try {
+    let queueDir = path.join(__dirname, 'outreach_queue');
+    try {
+      if (!fs.existsSync(queueDir)) fs.mkdirSync(queueDir, { recursive: true });
+    } catch (mkdirErr) {
+      queueDir = path.join('/tmp', 'outreach_queue');
+      if (!fs.existsSync(queueDir)) fs.mkdirSync(queueDir, { recursive: true });
+    }
+    
+    const leadsPath = path.join(queueDir, 'leads.json');
+    let leads = [];
+    if (fs.existsSync(leadsPath)) {
+      try { leads = JSON.parse(fs.readFileSync(leadsPath, 'utf8')); } catch (e) {}
+    }
+
+    const d = session.fnolData || {};
+    const followUpDateStr = d.followUpDate || new Date(Date.now() + 7 * 86400000).toISOString().split('T')[0];
+
+    const leadRecord = {
+      leadId: 'LEAD-' + Date.now(),
+      callerName: d.callerName || 'Commercial Prospect',
+      companyName: d.companyName || (session.companyName || 'Commercial Partner'),
+      emailAddress: d.emailAddress || session.callerEmail || null,
+      phoneNumber: session.fromNumber || ROUTED_NUMBER,
+      callerRole: session.callerRole || 'VP_CLAIMS',
+      painPoints: d.painPoints || ['CATASTROPHE_SURGE_BACKLOG', 'HIGH_LAE_COSTS', '100_PERCENT_QA_AUDITING'],
+      nextStepStakeholder: d.nextStepStakeholder || session.nextStepStakeholder || null,
+      meetingPreference: d.meetingPreference || session.meetingPreference || null,
+      calendarInviteDispatched: Boolean(d.calendarInviteDispatched || session.smsConsent),
+      claimRef: session.claimRef,
+      followUpAuthorized: session.smsConsent === true,
+      followUpDate: followUpDateStr,
+      videoShortsDispatched: d.videoShortsDispatched || ['45_SEC_EXEC_OVERVIEW', 'PILLAR_01_SURGE', 'PILLAR_05_AXIRATE_108', 'PILLAR_07_SIU_PHOTO'],
+      requiresGate3Approval: true,
+      campaignSchedule: [
+        { day: 0, title: 'Immediate Text & Email Delivery: Executive ROI Report, Dashboard Access & 15-Min Pilot Calendar Link', status: session.smsConsent === true ? 'STAGED_PENDING_GATE3_APPROVAL' : 'SUPPRESSED_NO_CONSENT' },
+        { day: 1, title: 'Day +1: 20-30% LAE Cost Reduction Financial Model & ACORD Integration Blueprint', status: session.smsConsent === true ? 'STAGED_PENDING_GATE3_APPROVAL' : 'SUPPRESSED_NO_CONSENT' },
+        { day: 3, title: 'Day +3: 108 AxiRate Compliance QA Deep-Dive Video Short', status: session.smsConsent === true ? 'STAGED_PENDING_GATE3_APPROVAL' : 'SUPPRESSED_NO_CONSENT' },
+        { day: 7, title: 'Day +7: Scheduled Enterprise 1-on-1 Pilot Review Meeting & Live Sandbox Kickoff', status: session.smsConsent === true ? 'STAGED_PENDING_GATE3_APPROVAL' : 'SUPPRESSED_NO_CONSENT' },
+        { day: 10, title: 'Day +10: Free Pilot Allocation Status Alert', status: session.smsConsent === true ? 'STAGED_PENDING_GATE3_APPROVAL' : 'SUPPRESSED_NO_CONSENT' }
+      ],
+      createdAt: new Date().toISOString()
+    };
+
+    leads.unshift(leadRecord);
+    fs.writeFileSync(leadsPath, JSON.stringify(leads, null, 2), 'utf8');
+    console.log('[OUTREACH QUEUE] Lead & 7-Day Campaign scheduled for ' + leadRecord.emailAddress + ' at ' + leadsPath);
+  } catch (e) {
+    console.log('[OUTREACH QUEUE ERROR]', e.message);
+  }
+
+  try {
+    const parsedUrl = new URL(AXIRATE_URL + '/api/live-fnol');
+    const opts = {
+      hostname: parsedUrl.hostname,
+      port: parsedUrl.port,
+      path: parsedUrl.pathname,
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(JSON.stringify(payloadData))
+      }
+    };
+
+    const req = http.request(opts, (res) => {
+      console.log('[AXIRATE FEED] Posted call ' + session.callSid + ' to dashboard (HTTP ' + res.statusCode + ')');
+    });
+
+    req.setTimeout(2000, () => {
+      req.destroy();
+      console.log('[AXIRATE FEED TIMEOUT] Dashboard POST timed out safely after 2s');
+    });
+
+    req.on('error', (err) => {
+      console.log('[AXIRATE FEED WARNING] Dashboard offline: ' + err.message);
+    });
+
+    req.write(JSON.stringify(payloadData));
+    req.end();
+  } catch (e) {}
+}
+
+async function triggerInCallSms(session, { forceResend = false } = {}) {
+  if (session.inCallSmsDispatched && !forceResend) return;
+  // TCPA & Consent Gate: Only dispatch SMS if caller has granted affirmative consent
+  if (session.smsConsent !== true && session.ticket?.smsConsent !== true) {
+    session.outboundSuppressed = true;
+    session.suppressionReason = 'ABSENT_CONSENT';
+    return;
+  }
+  const toNum = session.fromNumber;
+  if (!toNum || toNum.length < 10) return;
+
+  // Opt-Out Verification Gate: verify no prior STOP event in opt-out registry
+  try {
+    const consent = smsInbound.getMessagingConsent ? smsInbound.getMessagingConsent(TRANSCRIPT_DIR, toNum) : { consented: true };
+    if (!consent.consented) {
+      session.outboundSuppressed = true;
+      session.suppressionReason = consent.reason; // e.g. PRIOR_STOP
+      console.log(`[SMS SUPPRESSED] To=${toNum} suppressed due to ${consent.reason}`);
+      return;
+    }
+  } catch (e) {
+    console.error('[SMS CONSENT CHECK ERROR]', e.message);
+  }
+
+  session.inCallSmsDispatched = true;
+
+  if (!session.postCallToken) {
+    session.postCallToken = require('crypto').randomBytes(16).toString('hex');
+  }
+
+  const isNonClaims = session.specialist && session.specialist !== 'claims';
+  let recordLink = null;
+  try {
+    const payload = isNonClaims
+      ? { specialist: session.specialist, ticket: session.ticket || {}, ref: session.claimRef || session.callSid }
+      : buildACORDPayload(session);
+    const art = postCallDashboard.recordCallArtifacts(session, payload, {
+      transcriptDir: TRANSCRIPT_DIR,
+      reuseToken: session.postCallToken
+    });
+    recordLink = art.shortLink || art.link;
+  } catch (e) {
+    console.error('[IN-CALL RECORD ERROR]', e.message);
+  }
+
+  const liveDashUrl = recordLink || `https://angel-voice-server-yjckvdlrga-uc.a.run.app/c/${encodeURIComponent(session.shortCode || session.callSid)}`;
+  const photoUploadUrl = `${liveDashUrl}#upload`;
+
+  let smsText;
+  if (session.specialist === 'plumbing') {
+    smsText = session.language === 'es'
+      ? `AgentAngel.io Plomería: 1. Subir Fotos de la Fuga/Placa: ${photoUploadUrl} | 2. Orden de Trabajo en Vivo y Evaluación 90 Factores: ${liveDashUrl} Responda STOP para cancelar.`
+      : `AgentAngel.io Plumbing: 1. Upload Leak/Data-Plate Photos: ${photoUploadUrl} | 2. Live Service Job-Ticket & 90-Factor Audit: ${liveDashUrl} Reply STOP to opt out.`;
+  } else if (session.specialist === 'hvac') {
+    smsText = session.language === 'es'
+      ? `AgentAngel.io Climatización: 1. Subir Fotos de Unidad/Termostato: ${photoUploadUrl} | 2. Orden de Trabajo en Vivo: ${liveDashUrl} Responda STOP para cancelar.`
+      : `AgentAngel.io HVAC: 1. Upload Unit/Thermostat Photos: ${photoUploadUrl} | 2. Live Service Job-Ticket: ${liveDashUrl} Reply STOP to opt out.`;
+  } else if (session.specialist === 'roofing') {
+    smsText = session.language === 'es'
+      ? `AgentAngel.io Techos: 1. Subir Fotos del Daño/Gotera: ${photoUploadUrl} | 2. Orden de Trabajo en Vivo: ${liveDashUrl} Responda STOP para cancelar.`
+      : `AgentAngel.io Roofing: 1. Upload Roof/Leak Photos: ${photoUploadUrl} | 2. Live Service Job-Ticket: ${liveDashUrl} Reply STOP to opt out.`;
+  } else if (session.specialist && session.specialist !== 'claims') {
+    smsText = session.language === 'es'
+      ? `AgentAngel.io (${session.specialist}): 1. Subir Fotos: ${photoUploadUrl} | 2. Orden de Trabajo en Vivo: ${liveDashUrl} Responda STOP para cancelar.`
+      : `AgentAngel.io (${session.specialist}): 1. Upload Issue Photos: ${photoUploadUrl} | 2. Live Service Job-Ticket: ${liveDashUrl} Reply STOP to opt out.`;
+  } else {
+    smsText = session.language === 'es'
+      ? `AI Agent Angel Demo (${session.claimRef || 'CLM-DEMO'}): 1. Subir 5 Fotos de Escena/VIN, 2. Diagrama Interactivo de 20 Escenarios, 3. Resumen Preliminar y Tarjeta AxiRate: ${liveDashUrl} Responda STOP para cancelar.`
+      : `AI Agent Angel Live Demo (${session.claimRef || 'CLM-DEMO'}): 1. Upload 5 Scene/VIN Photos, 2. Interactive 20-Scenario Diagram, 3. Preliminary Claim Summary & AxiRate Scorecard: ${liveDashUrl} Reply STOP to opt out.`;
+  }
+
+  let sendingNum = process.env.TWILIO_PHONE_NUMBER || '+14699166767';
+  if (session.specialist === 'plumbing') {
+    sendingNum = process.env.TWILIO_PHONE_NUMBER_754 || '+17543342877';
+  } else if (session.specialist === 'hvac') {
+    sendingNum = process.env.TWILIO_PHONE_NUMBER_754 || '+17542917994';
+  } else if (session.specialist === 'roofing') {
+    sendingNum = process.env.TWILIO_PHONE_NUMBER_754 || '+17543342877';
+  } else if (toNum === sendingNum || toNum.endsWith('9166767')) {
+    sendingNum = process.env.TWILIO_PHONE_NUMBER_754 || '+17543342877';
+  }
+
+  if (process.env.UAT_SIDE_EFFECTS === 'off' || process.env.DRY_RUN === 'true' || process.env.NODE_ENV === 'test') {
+    session.outboundSuppressed = true;
+    session.suppressionReason = session.suppressionReason || 'UAT_SIDE_EFFECTS_OFF';
+    console.log(`[IN-CALL SMS SUPPRESSED IN UAT_SIDE_EFFECTS=off / TEST/DRY-RUN] Target=${toNum} from ${sendingNum}: ${smsText}`);
+    return;
+  }
+
+  const dispatchPromises = [];
+  console.log(`[IN-CALL SMS] Dispatching (${session.specialist || 'claims'}) to ${toNum} from ${sendingNum}...`);
+  dispatchPromises.push(
+    postCallSender.sendSmsViaTwilio({ to: toNum, from: sendingNum, body: smsText, enforceQuietHours: false, allowCrossDidCascade: true })
+      .then(tw => console.log(`[IN-CALL SMS ACCEPTED] SID=${tw.sid}`))
+      .catch(err => console.error(`[IN-CALL SMS FAILED] ${err.message}`))
+  );
+
+  // Dual-channel delivery: Dispatch immediate email with real-time dossier & photo upload links
+  let emailTarget = session.callerEmail || session.email || (session.fnolData && session.fnolData.emailAddress) || null;
+  if (!emailTarget && toNum && (toNum.includes('7549990710') || toNum === '+17549990710')) {
+    emailTarget = process.env.CEO_ALERT_EMAIL || 'joshuadshipman@gmail.com';
+  }
+  if (emailTarget && (process.env.EMAIL_APP_PASSWORD || process.env.GOOGLE_APP_PASSWORD)) {
+    console.log(`[IN-CALL EMAIL] Dispatching real-time dossier link to ${emailTarget}...`);
+    dispatchPromises.push(
+      postCallSender.sendEmailViaTlsSmtp({
+        to: emailTarget,
+        subject: `AI Agent Angel: Live Call Dossier & Photo Upload (${session.claimRef || session.callSid || 'DEMO'})`,
+        body: `AI Agent Angel Live Call Dossier & Photo Upload\n\nPhoto Upload Portal: ${photoUploadUrl}\nLive Call Audit Dashboard: ${liveDashUrl}\n\nCall Reference: ${session.claimRef || session.callSid || 'DEMO'}\nSpecialist: ${session.specialist || 'claims'}\nTimestamp: ${new Date().toISOString()}`
+      }).then(info => console.log(`[IN-CALL EMAIL SENT] Target=${emailTarget} MsgID=${info.messageId}`))
+        .catch(e => console.error(`[IN-CALL EMAIL ERROR] ${e.message}`))
+    );
+  }
+
+  await Promise.race([
+    Promise.allSettled(dispatchPromises),
+    new Promise(r => setTimeout(r, 4000))
+  ]);
+}
+
+const archivedCallsBySid = new Map();
+
+function attachRecordingUrlToArchivedCall(callSid, recordingUrl, transcriptDirOverride, recordingSid) {
+  if (!callSid || !recordingUrl) return { updated: false, reason: 'missing_args' };
+  const safeSid = String(callSid).replace(/[^A-Za-z0-9-_]/g, '');
+  let updatedAcord = false;
+  let updatedCallRecord = false;
+  const meta = archivedCallsBySid.get(callSid);
+  if (meta && meta.acordPath && fs.existsSync(meta.acordPath)) {
+    try {
+      const acordObj = JSON.parse(fs.readFileSync(meta.acordPath, 'utf8'));
+      acordObj.recording_url = recordingUrl;
+      acordObj.recordingUrl = recordingUrl;
+      if (recordingSid) acordObj.recording_sid = recordingSid;
+      fs.writeFileSync(meta.acordPath, JSON.stringify(acordObj, null, 2), 'utf8');
+      updatedAcord = true;
+    } catch (_) {}
+  }
+  const baseDir = transcriptDirOverride || (meta && meta.transcriptDir) || TRANSCRIPT_DIR;
+  if (safeSid && baseDir) {
+    const recFile = path.join(baseDir, 'call_records', safeSid + '.json');
+    if (fs.existsSync(recFile)) {
+      try {
+        const recObj = JSON.parse(fs.readFileSync(recFile, 'utf8'));
+        recObj.recordingUrl = recordingUrl;
+        recObj.recording_url = recordingUrl;
+        if (recordingSid) recObj.recordingSid = recordingSid;
+        fs.writeFileSync(recFile, JSON.stringify(recObj, null, 2), 'utf8');
+        updatedCallRecord = true;
+      } catch (_) {}
+    }
+  }
+  return { updated: updatedAcord || updatedCallRecord, updatedAcord, updatedCallRecord };
+}
+
+function archiveCall(session) {
+  /* ZZ15_DURABLE_PROD_CALL_RECORD */
+  if (session && session.callSid) {
+    try {
+      const snap = postCallDashboard.enrichDemoCallRecord({
+        callSid: session.callSid,
+        claimRef: session.claimRef || null,
+        specialist: session.specialist || 'claims',
+        mode: session.mode || 'fnol',
+        language: session.language || 'en',
+        carrier: session.carrierName || null,
+        fnol: Object.assign({}, session.fnolData || {})
+      }, session);
+      cloudDurableStore.writeProductionCallRecord(session.callSid, snap).catch(() => {});
+    } catch (_) {}
+  }
+  const currentTranscriptLen = typeof session.transcript === 'string'
+    ? session.transcript.length
+    : (Array.isArray(session.transcript) ? session.transcript.length : 0);
+  const currentRecUrl = session.recordingUrl || null;
+  if (session.archived && session.archivedTranscriptLen === currentTranscriptLen && session.archivedRecordingUrl === currentRecUrl) return;
+  session.archived = true;
+  session.archivedTranscriptLen = currentTranscriptLen;
+  session.archivedRecordingUrl = currentRecUrl;
+  const claimRef = session.claimRef || 'FNOL-DEMO-' + Date.now();
+  session.claimRef = claimRef;
+  const rawTenantId = session.tenantId || session.carrierId || 'tenant_default';
+  const tenantId = rawTenantId.replace(/[^a-zA-Z0-9_-]/g, ''); // Path traversal protection
+  const redactPii = (text) => {
+    if (text) { text = String(scrubTranscriptPii(text)); }
+    if (!text) return '';
+    return String(text)
+      .replace(/\b\d{3}-\d{2}-\d{4}\b/g, '[REDACTED_SSN]')
+      .replace(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g, '[REDACTED_EMAIL]')
+      .replace(/\b\d{3}[-.]?\d{3}[-.]?\d{4}\b/g, '[REDACTED_PHONE]')
+      .replace(/\b(dob|birthdate|date of birth)\s*[:=]\s*\S+/gi, '$1: [REDACTED_DOB]');
+  };
+  const transcriptPath = path.join(TRANSCRIPT_DIR, tenantId, 'Claim_Demo-' + claimRef + '_Transcript.txt');
+  const acordPath = path.join(TRANSCRIPT_DIR, tenantId, 'Claim_Demo-' + claimRef + '_ACORD.json');
+
+  const transcriptContent = [
+    'CALL TRANSCRIPT — Agent Angel Auto Claims Interactive Sales Demo (Tenant: ' + tenantId + ')',
+    '==================================================================',
+    'Call SID: ' + session.callSid,
+    'Date: ' + new Date().toISOString(),
+    'From: ' + session.fromNumber,
+    'Duration: ' + Math.round((Date.now() - session.startTimestamp) / 1000) + ' seconds',
+    'Claim Ref: ' + claimRef,
+    'Detected Role: ' + (session.callerRole || 'VP_CLAIMS'),
+    'Pinpointed Bottleneck: ' + (session.pinpointedBottleneck || 'Catastrophe Surge & Compliance'),
+    '',
+    '--- REDACTED TRANSCRIPT ---',
+    redactPii(session.transcript || '(empty)'),
+    '',
+    '--- EXTRACTED ACORD 125/140 PAYLOAD ---',
+    JSON.stringify(buildACORDPayload(session), null, 2)
+  ].join('\n');
+
+  try {
+    const tenantDir = path.dirname(transcriptPath);
+    if (!fs.existsSync(tenantDir)) fs.mkdirSync(tenantDir, { recursive: true });
+    fs.writeFileSync(transcriptPath, transcriptContent, 'utf8');
+    fs.writeFileSync(acordPath, JSON.stringify(buildACORDPayload(session), null, 2), 'utf8');
+    if (session.callSid) {
+      if (archivedCallsBySid.size >= 200) {
+        const oldestKey = archivedCallsBySid.keys().next().value;
+        if (oldestKey) archivedCallsBySid.delete(oldestKey);
+      }
+      archivedCallsBySid.set(session.callSid, { acordPath, claimRef, tenantId, transcriptDir: TRANSCRIPT_DIR });
+    }
+  } catch (e) {}
+
+  // VOICE-SMS-ROUTE-01: index the call so a later MMS photo upload from the
+  // same number can be matched back to this FNOL record.
+  smsInbound.recordRecentCall(TRANSCRIPT_DIR, {
+    callSid: session.callSid,
+    from: session.fromNumber,
+    claimRef: claimRef,
+    language: session.language || 'en',
+    ts: Date.now(),
+  });
+
+  // DEMO-DOD-06 (INTEGRATION_D8): persist post-call record + send review link.
+  // A re-archive (D7 pivot archived the intake; sales close archives again with
+  // the full transcript) reuses the token and never re-sends the link.
+  const { record, link, shortLink } = postCallDashboard.recordCallArtifacts(session, buildACORDPayload(session), { transcriptDir: TRANSCRIPT_DIR, reuseToken: session.postCallToken });
+  if (!session.postCallLinkSent && !session.inCallSmsDispatched && session.completedFullIntake) {
+    session.postCallLinkSent = true;
+    session.postCallToken = record.token;
+    if (session.smsConsent === true) {
+      postCallSender.sendPostCallLink({ record, link: shortLink || link, transcriptDir: TRANSCRIPT_DIR }).catch(e => console.error('[POSTCALL] ' + e.message));
+    } else {
+      console.log(`[POSTCALL] Suppressed post-call SMS review link for ${session.callSid} - no affirmative caller consent (session.smsConsent !== true).`);
+    }
+  } else if (!session.postCallToken && record && record.token) {
+    session.postCallToken = record.token;
+  }
+
+  // SC-CLAIMS-AXIRATE-AUDIT-P0-04: Guard archiveCall() so call_review_agent.js is NEVER executed
+  // when transcriptPath is missing/empty OR when caller turns < 2.
+  const hasArrayCallerTurns = Array.isArray(session.transcript) && session.transcript.filter(t => t.role === 'user' || t.speaker === 'caller').length >= 2;
+  const stringCallerTurnsCount = typeof session.transcript === 'string'
+    ? (session.transcript.match(/^(?:Caller|User):/gmi) || []).length
+    : 0;
+  const callerTurnCount = Array.isArray(session.transcript)
+    ? session.transcript.filter(t => t && (t.role === 'user' || t.speaker === 'caller')).length
+    : stringCallerTurnsCount;
+  const hasEnoughCallerTurns = hasArrayCallerTurns || stringCallerTurnsCount >= 2;
+
+  // SC-ADDON-AUDIT-P0-04: If call dropped/disconnected with <2 caller turns or incomplete intake,
+  // persist PARTIAL_INCOMPLETE session by caller ANI and fire instant missed-call SMS recovery (<5s)
+  if (!session.completedFullIntake && (callerTurnCount < 2 || session.claimIntent === 'PARTIAL_CLAIM' || session.status === 'PARTIAL_INCOMPLETE')) {
+    savePartialSession(session.fromNumber, session, session.routeDid);
+    if (callerTurnCount < 2 && !session.missedCallSmsRecovery) {
+      session.missedCallSmsRecovery = sendMissedCallRecoverySms(session);
+    }
+  } else if (session.completedFullIntake) {
+    clearPartialSession(session.fromNumber, session.routeDid);
+  }
+
+  const hasValidTranscriptFile = Boolean(
+    transcriptPath &&
+    typeof transcriptPath === 'string' &&
+    transcriptPath !== 'undefined' &&
+    fs.existsSync(transcriptPath) &&
+    fs.statSync(transcriptPath).size > 0
+  );
+
+  // Execute deterministic in-process rule audit AND call_review_agent.reviewPostCall in-process
+  // before closing webhook lifecycle (Cloud Run cpuIdle: true safety — detached child processes get throttled!)
+  let autoReviewSummary = null;
+  const callReviewScript = path.join(__dirname, 'call_review_agent.js');
+  const rootCallReviewScript = path.join(__dirname, '../../../scripts/call_review_agent.js');
+  const reviewScriptToRun = fs.existsSync(callReviewScript) ? callReviewScript : (fs.existsSync(rootCallReviewScript) ? rootCallReviewScript : null);
+  if (reviewScriptToRun && hasValidTranscriptFile && hasEnoughCallerTurns) {
+    try {
+      const callReviewAgent = require(reviewScriptToRun);
+      if (callReviewAgent && typeof callReviewAgent.reviewPostCall === 'function') {
+        callReviewAgent.reviewPostCall({
+          transcriptPath,
+          acordPath,
+          callSid: session.callSid || '',
+          mode: session.subMode || session.mode || 'composite',
+          fromNumber: session.fromNumber || ''
+        }).then(res => {
+          if (res) {
+            session.inProcessAudit.reviewResult = {
+              overallScore: res.overallScore,
+              defectCount: (res.defectRulesTriggered || []).length,
+              defectIds: (res.defectRulesTriggered || []).map(d => d.id)
+            };
+          }
+        }).catch(err => console.error('[IN-PROCESS CALL REVIEW ERROR]', err.message));
+      }
+      if (callReviewAgent && typeof callReviewAgent.evaluateDefectRules === 'function') {
+        const syncDefects = callReviewAgent.evaluateDefectRules(transcriptContent, buildACORDPayload(session));
+        const syncPenalty = syncDefects.reduce((acc, d) => acc + (d.severity === 'P0' ? 18 : 8), 0);
+        autoReviewSummary = {
+          overallScore: Math.max(20, 100 - syncPenalty),
+          defectCount: syncDefects.length,
+          defectIds: syncDefects.map(d => d.id),
+          evaluatedAt: new Date().toISOString()
+        };
+      }
+      console.log('[POST-CALL AUDIT TRIGGERED IN-PROCESS] reviewPostCall executed for CallSid=' + session.callSid + ' callerTurns=' + callerTurnCount);
+    } catch (e) {
+      console.error('[POST-CALL AUDIT ERROR] ' + e.message);
+    }
+  } else {
+    console.log('[POST-CALL AUDIT SKIPPED] CallSid=' + (session.callSid || 'N/A') + ' callerTurns=' + callerTurnCount + ' (<2 caller turns or missing transcriptPath)');
+  }
+
+  session.inProcessAudit = {
+    evaluatedAt: new Date().toISOString(),
+    callSid: session.callSid || '',
+    callerTurnCount,
+    hasValidTranscriptFile,
+    record_type: 'Preliminary',
+    status: (hasValidTranscriptFile && hasEnoughCallerTurns) ? 'AUDITED_IN_PROCESS' : 'SKIPPED_INSUFFICIENT_TURNS',
+    autoReview: autoReviewSummary
+  };
+
+  // Sync claims call to live_calls_store.json so it immediately renders on /axirate/calls
+  try {
+    const liveStorePaths = [LIVE_CALLS_STORE_PATH];
+    let store = {};
+    for (const p of liveStorePaths) {
+      if (fs.existsSync(p)) {
+        try {
+          Object.assign(store, JSON.parse(fs.readFileSync(p, 'utf8')));
+        } catch (_) {}
+      }
+    }
+    const fnolData = session.fnolData || {};
+    const callEntry = {
+      ref: claimRef,
+      callSid: session.callSid,
+      caller: session.hostCallerName || fnolData.callerName || 'Valued Caller',
+      phone: session.fromNumber,
+      time: new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true }) + ' · ' + (session.language || 'en').toUpperCase(),
+      sub: (session.carrierName || 'Auto Claims') + ' (' + (session.callerRole || 'Direct') + ')',
+      transcript: session.transcript || '',
+      packetTitle: `AxiScore ${record.axiscore || 95}/100 · ${record.band || 'EXCELLENT'}`,
+      specialist: 'claims',
+      axiscore: record.axiscore || 95,
+      autoReview: autoReviewSummary,
+      timestamp: new Date().toISOString()
+    };
+    store[claimRef] = callEntry;
+    for (const p of liveStorePaths) {
+      try {
+        const dir = path.dirname(p);
+        if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(p, JSON.stringify(store, null, 2), 'utf8');
+      } catch (_) {}
+    }
+    console.log('[CLAIMS LIVE STORE SYNC] Saved call ' + claimRef + ' to live_calls_store.json');
+  } catch (err) {
+    console.error('[CLAIMS LIVE STORE ERROR]', err.message);
+  }
+
+  // Persist distinct lead files into data/intake_leads/ and data/crm/
+  if (!session.leadDisposedWritten || session.completedFullIntake) {
+    session.leadDisposedWritten = true;
+    try {
+      const crmDir = path.join(process.cwd(), 'data', 'crm');
+      const intakeLeadsDir = path.join(process.cwd(), 'data', 'intake_leads');
+      fs.mkdirSync(crmDir, { recursive: true });
+      fs.mkdirSync(intakeLeadsDir, { recursive: true });
+
+      const isNonClaimInquiry = session.claimIntent === 'INQUIRY_NON_CLAIM';
+      const isPartialClaim = session.claimIntent === 'PARTIAL_CLAIM';
+      const leadPrefix = isNonClaimInquiry ? 'lead_INQUIRY_' : (isPartialClaim ? 'lead_PARTIAL_' : 'lead_CLAIMS_');
+      const leadStatus = isNonClaimInquiry ? 'INQUIRY_TRANSFER_TO_HUMAN' : (isPartialClaim ? 'PARTIAL_CLAIM_PENDING' : 'DEMO_COMPLETED');
+
+      const leadData = {
+        lead_id: 'LEAD-' + (isNonClaimInquiry ? 'INQUIRY-' : (isPartialClaim ? 'PARTIAL-' : 'CLAIMS-')) + Date.now(),
+        record_type: 'Preliminary', // REDTEAM-LEGAL-CLAIMS-INTAKE-BOUNDARY-01: Texas Adjuster Shield
+        disclaimer: 'Preliminary Intake Assistance Only; not a coverage, liability, drivability, fraud, or settlement determination.',
+        call_sid: session.callSid,
+        claim_ref: claimRef,
+        timestamp: new Date().toISOString(),
+        status: leadStatus,
+        disposition: session.disposition || (isNonClaimInquiry ? 'TRANSFER_TO_HUMAN_QUEUE' : (isPartialClaim ? 'PARTIAL_CLAIM_CAPTURED' : 'STANDARD_FNOL')),
+        intent: session.claimIntent || 'FULL_CLAIM_INTAKE',
+        contact: {
+          name: session.hostCallerName || (session.fnolData && session.fnolData.callerName) || 'Prospect',
+          phone: session.fromNumber || '+14699166767',
+          company: (session.fnolData && session.fnolData.companyName) || session.companyName || 'Unknown Carrier',
+          detected_role: session.callerRole || 'VP_CLAIMS',
+          next_step_stakeholder: (session.fnolData && session.fnolData.nextStepStakeholder) || session.nextStepStakeholder || null,
+          meeting_preference: (session.fnolData && session.fnolData.meetingPreference) || session.meetingPreference || null
+        },
+        intake_summary: {
+          loss_type: (session.fnolData && session.fnolData.lossTypeClass) || session.lossType || 'collision',
+          partial_facts_captured: session.fnolData || {},
+          rental_requested: (session.fnolData && session.fnolData.rentalRequested) || false,
+          additional_notes: (session.fnolData && session.fnolData.additionalAdjusterNotes) || ''
+        },
+        next_steps: isNonClaimInquiry
+          ? ['ROUTE_TO_CUSTOMER_SERVICE_OR_POLICY_ADMIN', 'VERIFY_POLICY_STATUS']
+          : (isPartialClaim
+              ? ['EXPRESS_ADJUSTER_CALLBACK', 'SEND_ONLINE_CLAIM_FORM_LINK', 'REVIEW_DEDUCTIBLE_INQUIRY']
+              : ['SCHEDULE_EXECUTIVE_PRESENTATION', 'INVITE_NEXT_STEP_STAKEHOLDER', 'PROVISION_30_DAY_PILOT_SANDBOX'])
+      };
+
+      fs.appendFileSync(path.join(crmDir, 'claims_specialist_leads.jsonl'), JSON.stringify(leadData) + '\n', 'utf8');
+      const safeSid = String(session.callSid || Date.now()).replace(/[^a-zA-Z0-9_-]/g, '');
+      fs.writeFileSync(path.join(intakeLeadsDir, leadPrefix + safeSid + '.json'), JSON.stringify(leadData, null, 2), 'utf8');
+    } catch (err) {
+      console.error('[LEAD DISPOSITION WRITE ERROR]', err.message);
+    }
+  }
+}
+
+const server = http.createServer((req, res) => {
+  const reqHost = req.headers && req.headers.host ? req.headers.host : 'localhost';
+  const reqProtocol = req.headers && req.headers['x-forwarded-proto'] ? req.headers['x-forwarded-proto'] : 'http';
+  let myUrl;
+  try {
+    myUrl = new URL(req.url, `${reqProtocol}://${reqHost}`);
+  } catch (_) {
+    myUrl = new URL(req.url, 'http://localhost');
+  }
+  const queryObj = Object.fromEntries(myUrl.searchParams.entries());
+  const parsedUrl = {
+    pathname: myUrl.pathname,
+    query: queryObj,
+    search: myUrl.search,
+    href: myUrl.href
+  };
+
+  // DEMO-DOD-06 (INTEGRATION_D8): post-call dashboard + outbox routes first.
+  if (postCallDashboard.handleDashboardRequest(req, res, parsedUrl, { transcriptDir: TRANSCRIPT_DIR, activeSessions })) return;
+  if (parsedUrl.pathname.startsWith('/outbox') && (process.env.K_SERVICE || process.env.REQUIRE_OUTBOX_AUTH === '1') && !isAxirateAuthorized(req)) {
+    res.writeHead(401, { 'Content-Type': 'application/json' });
+    return res.end(JSON.stringify({ error: 'Unauthorized: Bearer token required for /outbox' }));
+  }
+  if (postCallSender.handleOutboxRequest(req, res, parsedUrl, { transcriptDir: TRANSCRIPT_DIR })) return;
+  // VOICE-DEFECT-82089321-DR-09 (DEMO-TOUR-01): serves the sequenced dashboard tour page
+  if (dashboardTourEngine.handleTourRequest(req, res, parsedUrl, { transcriptDir: TRANSCRIPT_DIR })) return;
+
+  if (req.method === 'POST' && parsedUrl.pathname === '/api/live-fnol') {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+      res.end(JSON.stringify({ status: 'ok', success: true, timestamp: new Date().toISOString() }));
+    });
+    return;
+  }
+
+  if (req.method === 'GET' && (parsedUrl.pathname === '/claims/presentation' || parsedUrl.pathname === '/claims-demo-flow' || parsedUrl.pathname === '/claims_demo_flow_presentation.html')) {
+    const claimsPresPaths = [
+      path.join(__dirname, 'aaio-claims-uat-deploy', 'claims_demo_flow_presentation.html'),
+      path.join(__dirname, 'claims_demo_flow_presentation.html')
+    ];
+    for (const cp of claimsPresPaths) {
+      if (fs.existsSync(cp)) {
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+        return res.end(fs.readFileSync(cp, 'utf8'));
+      }
+    }
+  }
+
+  if (req.method === 'GET' && (parsedUrl.pathname === '/axirate/presentation' || parsedUrl.pathname === '/axirate/demo')) {
+    const presPath = path.join(__dirname, 'axirate_presentation.html');
+    if (fs.existsSync(presPath)) {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      return res.end(fs.readFileSync(presPath, 'utf8'));
+    }
+  }
+
+  // SC-CLAIMS-AXIRATE-AUDIT-P0-02: Lock Down Unauthenticated PII Exposure on GET /axirate/calls & GET /api/axirate/calls
+  if (req.method === 'GET' && (parsedUrl.pathname === '/axirate/calls' || parsedUrl.pathname === '/api/axirate/calls')) {
+    const isAuthenticated = isAxirateAuthorized(req);
+    const candidatePaths = [LIVE_CALLS_STORE_PATH];
+    let rawCallsData = {};
+    for (const p of candidatePaths) {
+      if (fs.existsSync(p)) {
+        try {
+          const parsed = JSON.parse(fs.readFileSync(p, 'utf8'));
+          rawCallsData = Object.assign(rawCallsData, parsed);
+        } catch (_) {}
+      }
+    }
+    const callsData = {};
+    for (const [k, v] of Object.entries(rawCallsData)) {
+      callsData[k] = isAuthenticated ? v : sanitizeCallForPublic(v);
+    }
+    if (parsedUrl.pathname === '/api/axirate/calls') {
+      const headers = { 'Content-Type': 'application/json', 'X-PII-Redacted': isAuthenticated ? 'false' : 'true' };
+      if (isAuthenticated) headers['Access-Control-Allow-Origin'] = '*';
+      res.writeHead(200, headers);
+      return res.end(JSON.stringify({
+        status: 'ok',
+        authenticated: isAuthenticated,
+        piiRedacted: !isAuthenticated,
+        record_type: 'Preliminary',
+        count: Object.keys(callsData).length,
+        calls: callsData
+      }));
+    }
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'X-PII-Redacted': isAuthenticated ? 'false' : 'true' });
+    const callEntries = Object.values(callsData).reverse();
+    const html = '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n' +
+      '<title>AxiRate™ Live Demo Calls Intelligence —AIAgentAngel.com</title>\n' +
+      '<style>\n' +
+      ':root{--bg:#EEF0F4;--card:#FFFFFF;--navy:#172554;--blue:#3B82F6;--text:#1F2937;--gray:#6B7280;--border:#E5E7EB;--green:#059669;}\n' +
+      'body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding:24px;}\n' +
+      '.header{max-width:1100px;margin:0 auto 24px;display:flex;justify-content:space-between;align-items:center;background:var(--card);padding:20px 28px;border-radius:12px;border:1px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,0.05);}\n' +
+      '.title{font-size:22px;font-weight:700;color:var(--navy);margin:0;}\n' +
+      '.sub{font-size:13px;color:var(--gray);margin-top:4px;}\n' +
+      '.badge{background:#EFF6FF;color:var(--blue);font-weight:600;font-size:12px;padding:6px 12px;border-radius:20px;border:1px solid #BFDBFE;}\n' +
+      '.container{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:16px;}\n' +
+      '.call-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 24px;box-shadow:0 1px 3px rgba(0,0,0,0.04);}\n' +
+      '.card-top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:12px;}\n' +
+      '.call-ref{font-size:16px;font-weight:700;color:var(--navy);}\n' +
+      '.call-meta{font-size:13px;color:var(--gray);margin-top:2px;}\n' +
+      '.score-pill{background:#ECFDF5;color:var(--green);font-weight:700;font-size:14px;padding:4px 10px;border-radius:6px;border:1px solid #A7F3D0;}\n' +
+      '.transcript-box{background:#F9FAFB;border:1px solid var(--border);border-radius:8px;padding:12px;font-size:13px;line-height:1.5;max-height:220px;overflow-y:auto;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;}\n' +
+      '.turn-cl{color:#2563EB;font-weight:600;}\n' +
+      '.turn-bot{color:var(--navy);font-weight:600;}\n' +
+      '.empty{text-align:center;padding:48px;color:var(--gray);background:var(--card);border-radius:12px;border:1px solid var(--border);}\n' +
+      '</style>\n</head>\n<body>\n' +
+      '<div class="header">\n  <div>\n    <div class="title">AxiRate™ Live Telephony & Demo Review Feed</div>\n    <div class="sub">Autonomous Call Intelligence · Record Type: Preliminary · ' + (isAuthenticated ? 'Authenticated Admin View' : 'Public Redacted View (PII Masked)') + '</div>\n  </div>\n  <div class="badge">Live Calls: ' + callEntries.length + '</div>\n</div>\n' +
+      '<div class="container">\n' +
+      (callEntries.length === 0 ? '  <div class="empty">No calls recorded yet. Place a live demo call to +1 (***) ***-6767 to populate instant audit.</div>\n' :
+        callEntries.map(c => {
+          const rawTr = c.transcript;
+          let lines = [];
+          if (Array.isArray(rawTr)) {
+            lines = rawTr.map(t => ({ spk: t.spk || 'bot', text: t.text || '' }));
+          } else if (typeof rawTr === 'string') {
+            lines = rawTr.split('\n').filter(Boolean).map(l => ({
+              spk: l.startsWith('Caller:') ? 'cl' : 'bot',
+              text: l.replace(/^(Caller|Agent Angel|AI Agent Angel|Demo Disclosure|Executive Narrator):\s*/i, '')
+            }));
+          }
+          const trHtml = lines.map(t => '      <div><span class="' + (t.spk === 'cl' ? 'turn-cl' : 'turn-bot') + '">' + (t.spk === 'cl' ? 'Caller' : 'Angel') + ':</span> ' + escapeXml(t.text || '') + '</div>').join('\n');
+          return '  <div class="call-card">\n    <div class="card-top">\n      <div>\n        <div class="call-ref">' + escapeXml(c.ref || 'DEMO-CALL') + ' · ' + escapeXml(c.caller || 'Caller') + ' (' + escapeXml(c.phone || '+1 (***) ***-0000') + ')</div>\n        <div class="call-meta">' + escapeXml(c.time || '') + ' · ' + escapeXml(c.sub || '') + '</div>\n      </div>\n      <div class="score-pill">' + escapeXml(c.packetTitle || 'AxiScore 95/100') + '</div>\n    </div>\n    <div class="transcript-box">\n' +
+            trHtml +
+            '\n    </div>\n  </div>\n';
+        }).join('\n')) +
+      '</div>\n</body>\n</html>';
+    return res.end(html);
+  }
+
+  if (req.method === 'GET' && parsedUrl.pathname === '/api/axirate/test-run') {
+    if ((process.env.K_SERVICE || process.env.REQUIRE_OUTBOX_AUTH === '1') && !isAxirateAuthorized(req)) {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ error: 'Unauthorized: Bearer token required for /api/axirate/test-run' }));
+    }
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+    const testRunId = parsedUrl.query ? (typeof parsedUrl.query === 'string' ? querystring.parse(parsedUrl.query).test_run_id : parsedUrl.query.test_run_id) : null;
+    const axirateMocks = __reqVoiceMod('./axirate_mocks');
+    if (testRunId && axirateMocks.AXI_RATE_MOCKS[testRunId]) {
+      return res.end(JSON.stringify({ status: 'ok', data: axirateMocks.AXI_RATE_MOCKS[testRunId] }));
+    } else {
+      return res.end(JSON.stringify({ status: 'ok', available_scenarios: Object.keys(axirateMocks.AXI_RATE_MOCKS), mocks: axirateMocks.AXI_RATE_MOCKS }));
+    }
+  }
+
+  if (req.method === 'GET' && (parsedUrl.pathname === '/health' || parsedUrl.pathname === '/healthz' || parsedUrl.pathname === '/api/healthz' || parsedUrl.pathname === '/readyz')) {
+    /* ZZ15_UNIFIED_HEALTH_AND_DURABLE_BACKEND */
+    cloudDurableStore.getKillSwitchState().then((ks) => {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({
+        status: 'HEALTHY',
+        number: ROUTED_NUMBER,
+        plumbing_did: '+17543342877',
+        gitSha: process.env.GIT_SHA || process.env.COMMIT_SHA || RESOLVED_RUNTIME_GIT_SHA,
+        codeTreeSha: process.env.CODE_TREE_SHA || RESOLVED_RUNTIME_GIT_SHA,
+        executableJsManifestSha256: process.env.EXECUTABLE_JS_MANIFEST_SHA256 || COMPUTED_RUNTIME_JS_MANIFEST_SHA256,
+        computedRuntimeJsManifestSha256: COMPUTED_RUNTIME_JS_MANIFEST_SHA256,
+        serviceRevision: process.env.K_REVISION || process.env.SERVICE_REVISION || 'local-verified',
+        durableStorageBackend: cloudDurableStore.getBackendMode(),
+        pilotKillSwitch: Boolean(ks && ks.killSwitchActive),
+        fallbackHumanNumber: process.env.PILOT_HUMAN_FALLBACK_NUMBER || '+19723099156',
+        a2pStatus: process.env.POSTCALL_SMS_ENABLED === 'true' ? 'ENABLED' : 'PENDING_DISABLED_BY_DEFAULT',
+        recordingConfig: {
+          inboundRecordingEnabled: process.env.ENABLE_TWILIO_CALL_RECORDING !== 'false',
+          recordingCallbackPath: '/voice/recording-status',
+          retentionDays: 90
+        },
+        dependencyStatus: {
+          fsmDispatchAdapter: Boolean(fsmPlumbingDispatchAdapter && (typeof fsmPlumbingDispatchAdapter.dispatchTicket === 'function' || typeof fsmPlumbingDispatchAdapter.dispatch === 'function')),
+          carrierWebhookDispatcher: Boolean(carrierWebhookDispatcher && typeof carrierWebhookDispatcher.dispatchFnolWebhook === 'function'),
+          smsOutboundSender: true,
+          cloudDurableStore: true
+        },
+        voice_agent: VOICE_AGENT,
+        voice_narrator: VOICE_NARRATOR,
+        active_sessions: activeSessions.size,
+        state_compliance_loaded: Boolean(STATE_COMPLIANCE_MATRIX),
+        default_state_rule: Boolean(getStateComplianceRule('TX')),
+        version: '4.3.0-reaudit-10gate'
+      }));
+    }).catch((err) => {
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ status: 'DEGRADED', error: err.message }));
+    });
+    return;
+  }
+
+  // Gate 10: Immediate Operator Kill-Switch & One-Shop Pilot Metrics Endpoint (Authenticated & Disk-Durable)
+  /* ZZ25_CLAIM_ATTACHMENT_AND_FIXTURE_ENDPOINTS */
+  if (req.method === 'GET' && parsedUrl.pathname === '/api/pilot/test-fixture/damage-photo.png') {
+    const pngBuf = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC', 'base64');
+    res.writeHead(200, {
+      'Content-Type': 'image/png',
+      'Content-Length': pngBuf.length,
+      'Cache-Control': 'no-store'
+    });
+    return res.end(pngBuf);
+  }
+  if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/claim-attachments/')) {
+    const activeTok = process.env.AXIRATE_ADMIN_TOKEN || AXIRATE_ADMIN_TOKEN;
+    const authHeader = String(req.headers['authorization'] || '').trim();
+    if (!activeTok || authHeader !== 'Bearer ' + activeTok) {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ ok: false, error: 'ERR_PILOT_ADMIN_UNAUTHORIZED' }));
+    }
+    const claimRef = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/claim-attachments/'.length));
+    cloudDurableStore.getClaimMatchedAttachments(claimRef).then((doc) => {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify(Object.assign({ ok: true }, doc)));
+    }).catch((e) => {
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ ok: false, error: e.message }));
+    });
+    return;
+  }
+  if (parsedUrl.pathname === '/api/pilot/kill-switch') {
+    /* ZZ15_CLOUD_DURABLE_KILL_SWITCH */
+    const checkAdminAuth = () => {
+      const activeTok = process.env.AXIRATE_ADMIN_TOKEN || AXIRATE_ADMIN_TOKEN;
+      if (!activeTok || activeTok.length < 12) return false;
+      const h = String(req.headers['authorization'] || '').trim();
+      const x = String(req.headers['x-axirate-token'] || '').trim();
+      if (h.startsWith('Bearer ') && h.slice(7).trim() === activeTok) return true;
+      if (x && x === activeTok) return true;
+      return false;
+    };
+    if (req.method === 'GET') {
+      cloudDurableStore.getKillSwitchState().then((st) => {
+        global.__PILOT_KILL_SWITCH_ACTIVE = Boolean(st.killSwitchActive);
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify(Object.assign({
+          ok: true,
+          serviceRevision: process.env.K_REVISION || process.env.SERVICE_REVISION || 'local-verified',
+          fallbackHumanNumber: process.env.PILOT_HUMAN_FALLBACK_NUMBER || '+19723099156'
+        }, st)));
+      });
+      return;
+    }
+    if (req.method === 'POST') {
+      if (!checkAdminAuth()) {
+        res.writeHead(401, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ ok: false, error: 'Unauthorized: Bearer admin token required to toggle pilot kill switch' }));
+      }
+      let body = '';
+      req.on('data', (c) => { body += c.toString(); });
+      req.on('end', async () => {
+        try {
+          const payload = body ? JSON.parse(body) : {};
+          const nextState = Boolean(payload.active !== undefined ? payload.active : true);
+          const saved = await cloudDurableStore.setKillSwitchState({
+            active: nextState,
+            reason: payload.reason || 'operator_command',
+            updatedBy: 'pilot_admin_api'
+          });
+          if (!saved.persisted) {
+            res.writeHead(503, { 'Content-Type': 'application/json' });
+            return res.end(JSON.stringify({ ok: false, error: 'DURABLE_KILL_SWITCH_WRITE_FAILED', detail: saved.error }));
+          }
+          global.__PILOT_KILL_SWITCH_ACTIVE = nextState;
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify(Object.assign({
+            ok: true,
+            serviceRevision: process.env.K_REVISION || process.env.SERVICE_REVISION || 'local-verified'
+          }, saved)));
+        } catch (e) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({ ok: false, error: e.message }));
+        }
+      });
+      return;
+    }
+  }
+
+  /* ZZ15_DEPLOYED_PROOF_AND_RECORDING_ENDPOINTS */
+  if (req.method === 'POST' && parsedUrl.pathname === '/voice/recording-status') {
+    let body = '';
+    req.on('data', (c) => { body += c.toString(); });
+    req.on('end', async () => {
+      const data = querystring.parse(body);
+      if (!isValidTwilioRequest(req, data)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain' });
+        return res.end('Invalid Twilio signature');
+      }
+      const saved = await cloudDurableStore.writeRecordingArtifact({
+        recordingSid: data.RecordingSid || ('RE_' + Date.now()),
+        callSid: data.CallSid || null,
+        recordingStatus: data.RecordingStatus || 'completed',
+        recordingDurationSec: Number(data.RecordingDuration || 0),
+        retentionDays: 90
+      });
+      res.writeHead(200, {
+        'Content-Type': 'application/json',
+        'X-Recording-Persisted': String(Boolean(saved.persisted)),
+        'X-Recording-Storage-Backend': String(saved.storageBackend || '')
+      });
+      return res.end(JSON.stringify({ ok: Boolean(saved.persisted), recordingSid: saved.recordingSid, retentionDays: 90, storageBackend: saved.storageBackend }));
+    });
+    return;
+  }
+
+  if (parsedUrl.pathname.startsWith('/api/pilot/callbacks/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/emergency-events/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/call-record/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/recordings/') ||
+      parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+    const activeTok = process.env.AXIRATE_ADMIN_TOKEN || AXIRATE_ADMIN_TOKEN;
+    const authH = String(req.headers['authorization'] || '').trim();
+    const isAuth = Boolean(activeTok && activeTok.length >= 12 && authH === 'Bearer ' + activeTok);
+    if (!isAuth) {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ ok: false, error: 'Unauthorized' }));
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/callbacks/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/callbacks/'.length));
+      cloudDurableStore.getPriorityCallback(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callback: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/emergency-events/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/emergency-events/'.length));
+      cloudDurableStore.getEmergencyEvent(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', emergencyEvent: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/recordings/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/recordings/'.length));
+      cloudDurableStore.getRecordingArtifact(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', recording: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/call-record/')) {
+      const sid = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/call-record/'.length));
+      cloudDurableStore.getProductionCallRecord(sid).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callRecord: doc }));
+      });
+      return;
+    }
+    if (req.method === 'POST' && parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+      let body = '';
+      req.on('data', (c) => { body += c.toString(); });
+      req.on('end', async () => {
+        try {
+          const p = body ? JSON.parse(body) : {};
+          const smsOut = require('./sms_outbound_sender');
+          const smsIn = require('./sms_inbound_engine');
+          const probeDir = path.join(os.tmpdir(), 'angel_voice_compliance_probe');
+          fs.mkdirSync(probeDir, { recursive: true });
+          if (p.seedOptOut === true && p.to) {
+            smsIn.recordOptOut(probeDir, p.to, 'STOP', 'en');
+          }
+          const gate = postCallSender.checkSmsComplianceGate
+            ? postCallSender.checkSmsComplianceGate({
+                to: p.to,
+                hasAffirmativeConsent: p.hasAffirmativeConsent,
+                transcriptDir: probeDir,
+                recipientTimezone: p.recipientTimezone || 'America/Chicago',
+                nowOverride: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date()
+              })
+            : { allowed: false, reason: 'GATE_UNAVAILABLE' };
+          let sendRes = null;
+          if (gate.allowed) {
+            sendRes = await smsOut.sendSms({
+              to: p.to,
+              body: p.body || 'Agent Angel preliminary claim link.',
+              hasAffirmativeConsent: p.hasAffirmativeConsent === true,
+              recipientTimezone: p.recipientTimezone || 'America/Chicago',
+              now: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date(),
+              dryRun: false,
+              providerTransport: async () => ({ sid: 'SM_DRYRUN_VERIFIED_' + Date.now(), status: 'queued' })
+            });
+          }
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({
+            ok: true,
+            serviceRevision: process.env.K_REVISION || 'local',
+            smsNowOverrideIgnoredInProd: Boolean(process.env.NODE_ENV === 'production' || process.env.K_SERVICE),
+            gate,
+            sendRes
+          }));
+        } catch (e) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({ ok: false, error: e.message }));
+        }
+      });
+      return;

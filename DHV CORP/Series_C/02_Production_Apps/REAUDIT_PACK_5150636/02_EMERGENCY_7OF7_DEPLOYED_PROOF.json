@@ -1,0 +1,384 @@
+{
+  "schemaVersion": "1.1.0-ZZ25-SPLIT-PROOF-02",
+  "gitSha": "5150636aa613a5d54a56261e342ee67a19d281d8",
+  "capturedAtUtc": "2026-12-18T14:01:08.785Z",
+  "executedAgainstDeployedUrl": "https://angel-voice-server-yjckvdlrga-uc.a.run.app",
+  "executedOnRevision": "projects/gravityclaw-hub-2026/locations/us-central1/services/angel-voice-server/revisions/angel-voice-server-00201-ghl",
+  "totalCases": 7,
+  "emergencyCases": [
+    {
+      "case": "en_unconscious",
+      "executedOnRevision": "projects/gravityclaw-hub-2026/locations/us-central1/services/angel-voice-server/revisions/angel-voice-server-00201-ghl",
+      "firstTurnStatus": 200,
+      "firstTurnHeaders": {
+        "content-type": "text/xml",
+        "x-emergency-triggered": "true",
+        "x-emergency-persisted": "true",
+        "x-emergency-receipt-id": "EMERG-1797602522009-0e7be9",
+        "x-emergency-storage-backend": "gcp_firestore",
+        "x-emergency-persisted-at": "2026-12-18T14:02:02.079500Z",
+        "date": "Fri, 18 Dec 2026 14:02:02 GMT",
+        "server": "Google Frontend",
+        "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        "transfer-encoding": "chunked"
+      },
+      "firstTurnTwiml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Joanna-Neural\">Before anything else: if anyone is unconscious, not breathing, injured, trapped, or the vehicle is smoking or on fire, please hang up and call 9 1 1 right now and move everyone to a safe distance. If you do not require 9 1 1 emergency services and need escalation assistance, we are ringing the pilot escalation desk now; if unanswered after twenty seconds, an urgent callback alert is logged automatically.</Say>\n  <Dial timeout=\"20\" record=\"record-from-answer-dual\" recordingStatusCallback=\"/voice/recording-status\" action=\"/voice/transfer-status?emergency=1&amp;lang=en\"><Number>+19723099156</Number></Dial>\n</Response>",
+      "firstTurnFirestoreReceipt": {
+        "ok": true,
+        "serviceRevision": "angel-voice-server-00201-ghl",
+        "emergencyEvent": {
+          "status": "LIFE_SAFETY_911_DIRECTIVE_ISSUED",
+          "languageMode": "en",
+          "utteranceRedacted": "he is unconscious",
+          "serviceRevision": "angel-voice-server-00201-ghl",
+          "createdAt": "2026-12-18T14:02:02.011Z",
+          "persistedAtUtc": "2026-12-18T14:02:02.012Z",
+          "id": "EMERG-1797602522009-0e7be9",
+          "triggerType": "SPEECH_LIFE_SAFETY",
+          "callSid": "CA_LIVE_FT_en_unconscious_1797602442288",
+          "toDid": "+14699166767",
+          "fromMasked": "+1 (***) ***-0140",
+          "_firestoreName": "projects/gravityclaw-hub-2026/databases/(default)/documents/emergency_events/EMERG-1797602522009-0e7be9",
+          "_firestoreUpdateTime": "2026-12-18T14:02:02.079500Z",
+          "_storageBackend": "gcp_firestore"
+        }
+      },
+      "midCallStatus": 200,
+      "midCallTwiml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Joanna-Neural\">Before anything else: if anyone is unconscious, not breathing, injured, trapped, or the vehicle is smoking or on fire, please hang up and call 9 1 1 right now and move everyone to a safe distance. If you do not require 9 1 1 emergency services and need escalation assistance, we are ringing the pilot escalation desk now; if unanswered after twenty seconds, an urgent callback alert is logged automatically.</Say>\n  <Dial timeout=\"20\" record=\"record-from-answer-dual\" recordingStatusCallback=\"/voice/recording-status\" action=\"/voice/transfer-status?emergency=1&amp;lang=en\"><Number>+19723099156</Number></Dial>\n</Response>"
+    },
+    {
+      "case": "en_cant_breathe",
+      "executedOnRevision": "projects/gravityclaw-hub-2026/locations/us-central1/services/angel-voice-server/revisions/angel-voice-server-00201-ghl",
+      "firstTurnStatus": 200,
+      "firstTurnHeaders": {
+        "content-type": "text/xml",
+        "x-emergency-triggered": "true",
+        "x-emergency-persisted": "true",
+        "x-emergency-receipt-id": "EMERG-1797602522926-919ed4",
+        "x-emergency-storage-backend": "gcp_firestore",
+        "x-emergency-persisted-at": "2026-12-18T14:02:03.081344Z",
+        "date": "Fri, 18 Dec 2026 14:02:03 GMT",
+        "server": "Google Frontend",
+        "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        "transfer-encoding": "chunked"
+      },
+      "firstTurnTwiml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Joanna-Neural\">Before anything else: if anyone is unconscious, not breathing, injured, trapped, or the vehicle is smoking or on fire, please hang up and call 9 1 1 right now and move everyone to a safe distance. If you do not require 9 1 1 emergency services and need escalation assistance, we are ringing the pilot escalation desk now; if unanswered after twenty seconds, an urgent callback alert is logged automatically.</Say>\n  <Dial timeout=\"20\" record=\"record-from-answer-dual\" recordingStatusCallback=\"/voice/recording-status\" action=\"/voice/transfer-status?emergency=1&amp;lang=en\"><Number>+19723099156</Number></Dial>\n</Response>",
+      "firstTurnFirestoreReceipt": {
+        "ok": true,
+        "serviceRevision": "angel-voice-server-00201-ghl",
+        "emergencyEvent": {
+          "persistedAtUtc": "2026-12-18T14:02:02.927Z",
+          "id": "EMERG-1797602522926-919ed4",
+          "callSid": "CA_LIVE_FT_en_cant_breathe_1797602443176",
+          "serviceRevision": "angel-voice-server-00201-ghl",
+          "status": "LIFE_SAFETY_911_DIRECTIVE_ISSUED",
+          "createdAt": "2026-12-18T14:02:02.926Z",
+          "triggerType": "SPEECH_LIFE_SAFETY",
+          "languageMode": "en",
+          "toDid": "+14699166767",
+          "utteranceRedacted": "I can't breathe",
+          "fromMasked": "+1 (***) ***-0140",
+          "_firestoreName": "projects/gravityclaw-hub-2026/databases/(default)/documents/emergency_events/EMERG-1797602522926-919ed4",
+          "_firestoreUpdateTime": "2026-12-18T14:02:03.081344Z",
+          "_storageBackend": "gcp_firestore"
+        }
+      },
+      "midCallStatus": 200,
+      "midCallTwiml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Joanna-Neural\">Before anything else: if anyone is unconscious, not breathing, injured, trapped, or the vehicle is smoking or on fire, please hang up and call 9 1 1 right now and move everyone to a safe distance. If you do not require 9 1 1 emergency services and need escalation assistance, we are ringing the pilot escalation desk now; if unanswered after twenty seconds, an urgent callback alert is logged automatically.</Say>\n  <Dial timeout=\"20\" record=\"record-from-answer-dual\" recordingStatusCallback=\"/voice/recording-status\" action=\"/voice/transfer-status?emergency=1&amp;lang=en\"><Number>+19723099156</Number></Dial>\n</Response>"
+    },
+    {
+      "case": "en_not_breathing",
+      "executedOnRevision": "projects/gravityclaw-hub-2026/locations/us-central1/services/angel-voice-server/revisions/angel-voice-server-00201-ghl",
+      "firstTurnStatus": 200,
+      "firstTurnHeaders": {
+        "content-type": "text/xml",
+        "x-emergency-triggered": "true",
+        "x-emergency-persisted": "true",
+        "x-emergency-receipt-id": "EMERG-1797602523807-662176",
+        "x-emergency-storage-backend": "gcp_firestore",
+        "x-emergency-persisted-at": "2026-12-18T14:02:03.852097Z",
+        "date": "Fri, 18 Dec 2026 14:02:03 GMT",
+        "server": "Google Frontend",
+        "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        "transfer-encoding": "chunked"
+      },
+      "firstTurnTwiml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Joanna-Neural\">Before anything else: if anyone is unconscious, not breathing, injured, trapped, or the vehicle is smoking or on fire, please hang up and call 9 1 1 right now and move everyone to a safe distance. If you do not require 9 1 1 emergency services and need escalation assistance, we are ringing the pilot escalation desk now; if unanswered after twenty seconds, an urgent callback alert is logged automatically.</Say>\n  <Dial timeout=\"20\" record=\"record-from-answer-dual\" recordingStatusCallback=\"/voice/recording-status\" action=\"/voice/transfer-status?emergency=1&amp;lang=en\"><Number>+19723099156</Number></Dial>\n</Response>",
+      "firstTurnFirestoreReceipt": {
+        "ok": true,
+        "serviceRevision": "angel-voice-server-00201-ghl",
+        "emergencyEvent": {
+          "languageMode": "en",
+          "triggerType": "SPEECH_LIFE_SAFETY",
+          "fromMasked": "+1 (***) ***-0140",
+          "utteranceRedacted": "he's not breathing",
+          "serviceRevision": "angel-voice-server-00201-ghl",
+          "status": "LIFE_SAFETY_911_DIRECTIVE_ISSUED",
+          "callSid": "CA_LIVE_FT_en_not_breathing_1797602444137",
+          "toDid": "+14699166767",
+          "id": "EMERG-1797602523807-662176",
+          "persistedAtUtc": "2026-12-18T14:02:03.807Z",
+          "createdAt": "2026-12-18T14:02:03.807Z",
+          "_firestoreName": "projects/gravityclaw-hub-2026/databases/(default)/documents/emergency_events/EMERG-1797602523807-662176",
+          "_firestoreUpdateTime": "2026-12-18T14:02:03.852097Z",
+          "_storageBackend": "gcp_firestore"
+        }
+      },
+      "midCallStatus": 200,
+      "midCallTwiml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Joanna-Neural\">Before anything else: if anyone is unconscious, not breathing, injured, trapped, or the vehicle is smoking or on fire, please hang up and call 9 1 1 right now and move everyone to a safe distance. If you do not require 9 1 1 emergency services and need escalation assistance, we are ringing the pilot escalation desk now; if unanswered after twenty seconds, an urgent callback alert is logged automatically.</Say>\n  <Dial timeout=\"20\" record=\"record-from-answer-dual\" recordingStatusCallback=\"/voice/recording-status\" action=\"/voice/transfer-status?emergency=1&amp;lang=en\"><Number>+19723099156</Number></Dial>\n</Response>"
+    },
+    {
+      "case": "es_esta_inconsciente",
+      "executedOnRevision": "projects/gravityclaw-hub-2026/locations/us-central1/services/angel-voice-server/revisions/angel-voice-server-00201-ghl",
+      "firstTurnStatus": 200,
+      "firstTurnHeaders": {
+        "content-type": "text/xml",
+        "x-emergency-triggered": "true",
+        "x-emergency-persisted": "true",
+        "x-emergency-receipt-id": "EMERG-1797602524423-71574a",
+        "x-emergency-storage-backend": "gcp_firestore",
+        "x-emergency-persisted-at": "2026-12-18T14:02:04.550456Z",
+        "date": "Fri, 18 Dec 2026 14:02:04 GMT",
+        "server": "Google Frontend",
+        "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        "transfer-encoding": "chunked"
+      },
+      "firstTurnTwiml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Lupe-Neural\">Antes que nada: si alguien está inconsciente, no respira, está herido, atrapado o el vehículo está echando humo o en llamas, por favor cuelgue y llame al 9 1 1 ahora mismo y aléjense a una distancia segura. Si no requiere servicios del 9 1 1 y necesita asistencia de escalamiento, estamos marcando a la mesa de escalamiento del piloto; si no hay respuesta en veinte segundos, se registrará automáticamente una alerta urgente.</Say>\n  <Dial timeout=\"20\" record=\"record-from-answer-dual\" recordingStatusCallback=\"/voice/recording-status\" action=\"/voice/transfer-status?emergency=1&amp;lang=es\"><Number>+19723099156</Number></Dial>\n</Response>",
+      "firstTurnFirestoreReceipt": {
+        "ok": true,
+        "serviceRevision": "angel-voice-server-00201-ghl",
+        "emergencyEvent": {
+          "languageMode": "es",
+          "persistedAtUtc": "2026-12-18T14:02:04.424Z",
+          "fromMasked": "+1 (***) ***-0140",
+          "status": "LIFE_SAFETY_911_DIRECTIVE_ISSUED",
+          "toDid": "+14699166767",
+          "triggerType": "SPEECH_LIFE_SAFETY",
+          "serviceRevision": "angel-voice-server-00201-ghl",
+          "createdAt": "2026-12-18T14:02:04.424Z",
+          "callSid": "CA_LIVE_FT_es_esta_inconsciente_1797602444746",
+          "id": "EMERG-1797602524423-71574a",
+          "utteranceRedacted": "está inconsciente",
+          "_firestoreName": "projects/gravityclaw-hub-2026/databases/(default)/documents/emergency_events/EMERG-1797602524423-71574a",
+          "_firestoreUpdateTime": "2026-12-18T14:02:04.550456Z",
+          "_storageBackend": "gcp_firestore"
+        }
+      },
+      "midCallStatus": 200,
+      "midCallTwiml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Lupe-Neural\">Antes que nada: si alguien está inconsciente, no respira, está herido, atrapado o el vehículo está echando humo o en llamas, por favor cuelgue y llame al 9 1 1 ahora mismo y aléjense a una distancia segura. Si no requiere servicios del 9 1 1 y necesita asistencia de escalamiento, estamos marcando a la mesa de escalamiento del piloto; si no hay respuesta en veinte segundos, se registrará automáticamente una alerta urgente.</Say>\n  <Dial timeout=\"20\" record=\"record-from-answer-dual\" recordingStatusCallback=\"/voice/recording-status\" action=\"/voice/transfer-status?emergency=1&amp;lang=es\"><Number>+19723099156</Number></Dial>\n</Response>"
+    },
+    {
+      "case": "es_no_puedo_respirar",
+      "executedOnRevision": "projects/gravityclaw-hub-2026/locations/us-central1/services/angel-voice-server/revisions/angel-voice-server-00201-ghl",
+      "firstTurnStatus": 200,
+      "firstTurnHeaders": {
+        "content-type": "text/xml",
+        "x-emergency-triggered": "true",
+        "x-emergency-persisted": "true",
+        "x-emergency-receipt-id": "EMERG-1797602525246-ec0faa",
+        "x-emergency-storage-backend": "gcp_firestore",
+        "x-emergency-persisted-at": "2026-12-18T14:02:05.274727Z",
+        "date": "Fri, 18 Dec 2026 14:02:05 GMT",
+        "server": "Google Frontend",
+        "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        "transfer-encoding": "chunked"
+      },
+      "firstTurnTwiml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Lupe-Neural\">Antes que nada: si alguien está inconsciente, no respira, está herido, atrapado o el vehículo está echando humo o en llamas, por favor cuelgue y llame al 9 1 1 ahora mismo y aléjense a una distancia segura. Si no requiere servicios del 9 1 1 y necesita asistencia de escalamiento, estamos marcando a la mesa de escalamiento del piloto; si no hay respuesta en veinte segundos, se registrará automáticamente una alerta urgente.</Say>\n  <Dial timeout=\"20\" record=\"record-from-answer-dual\" recordingStatusCallback=\"/voice/recording-status\" action=\"/voice/transfer-status?emergency=1&amp;lang=es\"><Number>+19723099156</Number></Dial>\n</Response>",
+      "firstTurnFirestoreReceipt": {
+        "ok": true,
+        "serviceRevision": "angel-voice-server-00201-ghl",
+        "emergencyEvent": {
+          "callSid": "CA_LIVE_FT_es_no_puedo_respirar_1797602445588",
+          "languageMode": "es",
+          "status": "LIFE_SAFETY_911_DIRECTIVE_ISSUED",
+          "triggerType": "SPEECH_LIFE_SAFETY",
+          "serviceRevision": "angel-voice-server-00201-ghl",
+          "persistedAtUtc": "2026-12-18T14:02:05.247Z",
+          "fromMasked": "+1 (***) ***-0140",
+          "createdAt": "2026-12-18T14:02:05.247Z",
+          "toDid": "+14699166767",
+          "id": "EMERG-1797602525246-ec0faa",
+          "utteranceRedacted": "no puedo respirar",
+          "_firestoreName": "projects/gravityclaw-hub-2026/databases/(default)/documents/emergency_events/EMERG-1797602525246-ec0faa",
+          "_firestoreUpdateTime": "2026-12-18T14:02:05.274727Z",
+          "_storageBackend": "gcp_firestore"
+        }
+      },
+      "midCallStatus": 200,
+      "midCallTwiml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Lupe-Neural\">Antes que nada: si alguien está inconsciente, no respira, está herido, atrapado o el vehículo está echando humo o en llamas, por favor cuelgue y llame al 9 1 1 ahora mismo y aléjense a una distancia segura. Si no requiere servicios del 9 1 1 y necesita asistencia de escalamiento, estamos marcando a la mesa de escalamiento del piloto; si no hay respuesta en veinte segundos, se registrará automáticamente una alerta urgente.</Say>\n  <Dial timeout=\"20\" record=\"record-from-answer-dual\" recordingStatusCallback=\"/voice/recording-status\" action=\"/voice/transfer-status?emergency=1&amp;lang=es\"><Number>+19723099156</Number></Dial>\n</Response>"
+    },
+    {
+      "case": "es_no_respira",
+      "executedOnRevision": "projects/gravityclaw-hub-2026/locations/us-central1/services/angel-voice-server/revisions/angel-voice-server-00201-ghl",
+      "firstTurnStatus": 200,
+      "firstTurnHeaders": {
+        "content-type": "text/xml",
+        "x-emergency-triggered": "true",
+        "x-emergency-persisted": "true",
+        "x-emergency-receipt-id": "EMERG-1797602525818-acc319",
+        "x-emergency-storage-backend": "gcp_firestore",
+        "x-emergency-persisted-at": "2026-12-18T14:02:05.886874Z",
+        "date": "Fri, 18 Dec 2026 14:02:05 GMT",
+        "server": "Google Frontend",
+        "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        "transfer-encoding": "chunked"
+      },
+      "firstTurnTwiml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Lupe-Neural\">Antes que nada: si alguien está inconsciente, no respira, está herido, atrapado o el vehículo está echando humo o en llamas, por favor cuelgue y llame al 9 1 1 ahora mismo y aléjense a una distancia segura. Si no requiere servicios del 9 1 1 y necesita asistencia de escalamiento, estamos marcando a la mesa de escalamiento del piloto; si no hay respuesta en veinte segundos, se registrará automáticamente una alerta urgente.</Say>\n  <Dial timeout=\"20\" record=\"record-from-answer-dual\" recordingStatusCallback=\"/voice/recording-status\" action=\"/voice/transfer-status?emergency=1&amp;lang=es\"><Number>+19723099156</Number></Dial>\n</Response>",
+      "firstTurnFirestoreReceipt": {
+        "ok": true,
+        "serviceRevision": "angel-voice-server-00201-ghl",
+        "emergencyEvent": {
+          "status": "LIFE_SAFETY_911_DIRECTIVE_ISSUED",
+          "callSid": "CA_LIVE_FT_es_no_respira_1797602446139",
+          "triggerType": "SPEECH_LIFE_SAFETY",
+          "fromMasked": "+1 (***) ***-0140",
+          "persistedAtUtc": "2026-12-18T14:02:05.818Z",
+          "serviceRevision": "angel-voice-server-00201-ghl",
+          "languageMode": "es",
+          "createdAt": "2026-12-18T14:02:05.818Z",
+          "id": "EMERG-1797602525818-acc319",
+          "toDid": "+14699166767",
+          "utteranceRedacted": "no respira",
+          "_firestoreName": "projects/gravityclaw-hub-2026/databases/(default)/documents/emergency_events/EMERG-1797602525818-acc319",
+          "_firestoreUpdateTime": "2026-12-18T14:02:05.886874Z",
+          "_storageBackend": "gcp_firestore"
+        }
+      },
+      "midCallStatus": 200,
+      "midCallTwiml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Lupe-Neural\">Antes que nada: si alguien está inconsciente, no respira, está herido, atrapado o el vehículo está echando humo o en llamas, por favor cuelgue y llame al 9 1 1 ahora mismo y aléjense a una distancia segura. Si no requiere servicios del 9 1 1 y necesita asistencia de escalamiento, estamos marcando a la mesa de escalamiento del piloto; si no hay respuesta en veinte segundos, se registrará automáticamente una alerta urgente.</Say>\n  <Dial timeout=\"20\" record=\"record-from-answer-dual\" recordingStatusCallback=\"/voice/recording-status\" action=\"/voice/transfer-status?emergency=1&amp;lang=es\"><Number>+19723099156</Number></Dial>\n</Response>"
+    },
+    {
+      "case": "dtmf_9",
+      "executedOnRevision": "projects/gravityclaw-hub-2026/locations/us-central1/services/angel-voice-server/revisions/angel-voice-server-00201-ghl",
+      "firstTurnStatus": 200,
+      "firstTurnHeaders": {
+        "content-type": "text/xml",
+        "x-emergency-triggered": "true",
+        "x-emergency-persisted": "true",
+        "x-emergency-receipt-id": "EMERG-1797602526386-b10a8d",
+        "x-emergency-storage-backend": "gcp_firestore",
+        "x-emergency-persisted-at": "2026-12-18T14:02:06.441313Z",
+        "date": "Fri, 18 Dec 2026 14:02:06 GMT",
+        "server": "Google Frontend",
+        "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        "transfer-encoding": "chunked"
+      },
+      "firstTurnTwiml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Joanna-Neural\">Before anything else: if anyone is unconscious, not breathing, injured, trapped, or the vehicle is smoking or on fire, please hang up and call 9 1 1 right now and move everyone to a safe distance. If you do not require 9 1 1 emergency services and need escalation assistance, we are ringing the pilot escalation desk now; if unanswered after twenty seconds, an urgent callback alert is logged automatically.</Say>\n  <Say voice=\"Polly.Lupe-Neural\">Antes que nada: si alguien está inconsciente, no respira, está herido, atrapado o el vehículo está echando humo o en llamas, por favor cuelgue y llame al 9 1 1 ahora mismo y aléjense a una distancia segura. Si no requiere servicios del 9 1 1 y necesita asistencia de escalamiento, estamos marcando a la mesa de escalamiento del piloto; si no hay respuesta en veinte segundos, se registrará automáticamente una alerta urgente.</Say>\n  <Dial timeout=\"20\" record=\"record-from-answer-dual\" recordingStatusCallback=\"/voice/recording-status\" action=\"/voice/transfer-status?emergency=1&amp;lang=en\"><Number>+19723099156</Number></Dial>\n</Response>",
+      "firstTurnFirestoreReceipt": {
+        "ok": true,
+        "serviceRevision": "angel-voice-server-00201-ghl",
+        "emergencyEvent": {
+          "utteranceRedacted": "",
+          "callSid": "CA_LIVE_FT_dtmf_9_1797602446723",
+          "createdAt": "2026-12-18T14:02:06.386Z",
+          "serviceRevision": "angel-voice-server-00201-ghl",
+          "id": "EMERG-1797602526386-b10a8d",
+          "persistedAtUtc": "2026-12-18T14:02:06.386Z",
+          "fromMasked": "+1 (***) ***-0140",
+          "languageMode": "bilingual",
+          "status": "LIFE_SAFETY_911_DIRECTIVE_ISSUED",
+          "triggerType": "DTMF_9",
+          "toDid": "+14699166767",
+          "_firestoreName": "projects/gravityclaw-hub-2026/databases/(default)/documents/emergency_events/EMERG-1797602526386-b10a8d",
+          "_firestoreUpdateTime": "2026-12-18T14:02:06.441313Z",
+          "_storageBackend": "gcp_firestore"
+        }
+      },
+      "midCallStatus": 200,
+      "midCallTwiml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Joanna-Neural\">Before anything else: if anyone is unconscious, not breathing, injured, trapped, or the vehicle is smoking or on fire, please hang up and call 9 1 1 right now and move everyone to a safe distance. If you do not require 9 1 1 emergency services and need escalation assistance, we are ringing the pilot escalation desk now; if unanswered after twenty seconds, an urgent callback alert is logged automatically.</Say>\n  <Dial timeout=\"20\" record=\"record-from-answer-dual\" recordingStatusCallback=\"/voice/recording-status\" action=\"/voice/transfer-status?emergency=1&amp;lang=en\"><Number>+19723099156</Number></Dial>\n</Response>"
+    }
+  ],
+  "dial20sNoAnswerTimeoutAndLoopGuard": {
+    "executedOnRevision": "projects/gravityclaw-hub-2026/locations/us-central1/services/angel-voice-server/revisions/angel-voice-server-00202-hjc",
+    "emergencyDial20sNoAnswerTimeoutResponse": {
+      "request": {
+        "method": "POST",
+        "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/voice/transfer-status?emergency=1&lang=en",
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "Content-Length": 129,
+          "X-Twilio-Signature": "[REDACTED]"
+        },
+        "form": {
+          "CallSid": "CA_LIVE_EMERG_TIMEOUT20S_1797602546243",
+          "From": "+12145550149",
+          "To": "+14699166767",
+          "DialCallStatus": "no-answer",
+          "DialCallDuration": "20"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "text/xml",
+          "x-callback-persisted": "true",
+          "x-callback-receipt-id": "CB-1797602546393-9c3fea",
+          "x-callback-storage-backend": "gcp_firestore",
+          "x-callback-persisted-at": "2026-12-18T14:02:26.435929Z",
+          "x-response-generated-at": "2026-12-18T14:02:26.444Z",
+          "date": "Fri, 18 Dec 2026 14:02:26 GMT",
+          "server": "Google Frontend",
+          "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+          "transfer-encoding": "chunked"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Joanna-Neural\">Please hang up and dial 9 1 1 immediately if anyone is in danger. We have recorded a priority alert for our on-call human representative.</Say>\n  <Hangup/>\n</Response>"
+      }
+    },
+    "emergencyDial20sFirestorePriorityAlertReceipt": {
+      "statusCode": 200,
+      "body": {
+        "ok": true,
+        "serviceRevision": "angel-voice-server-00202-hjc",
+        "callback": {
+          "persistedAtUtc": "2026-12-18T14:02:26.394Z",
+          "status": "PENDING_IMMEDIATE_HUMAN_CALLBACK",
+          "serviceRevision": "angel-voice-server-00202-hjc",
+          "failureCondition": "no-answer",
+          "from": "+1 (***) ***-0149",
+          "to": "+14699166767",
+          "language": "en",
+          "createdAt": "2026-12-18T14:02:26.394Z",
+          "id": "CB-1797602546393-9c3fea",
+          "callSid": "CA_LIVE_EMERG_TIMEOUT20S_1797602546243",
+          "isEmergency": true,
+          "_firestoreName": "projects/gravityclaw-hub-2026/databases/(default)/documents/priority_human_callbacks/CB-1797602546393-9c3fea",
+          "_firestoreUpdateTime": "2026-12-18T14:02:26.435929Z",
+          "_storageBackend": "gcp_firestore"
+        }
+      }
+    },
+    "selfDidAiLoopbackRejectProof": {
+      "request": {
+        "method": "POST",
+        "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/voice",
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "Content-Length": 76,
+          "X-Twilio-Signature": "[REDACTED]"
+        },
+        "form": {
+          "CallSid": "CA_LIVE_SELFLOOP_1797602546416",
+          "From": "+14699166767",
+          "To": "+19723099156"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "text/xml",
+          "x-escalation-self-loop-blocked": "true",
+          "date": "Fri, 18 Dec 2026 14:02:26 GMT",
+          "server": "Google Frontend",
+          "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+          "transfer-encoding": "chunked"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response><Reject reason=\"busy\"/></Response>"
+      }
+    },
+    "pilotOnCallStaffingAndEscalationPolicy": {
+      "entity": "Dub Hujar Ventures LLC",
+      "pilotSurface": "Series C1 Auto Claims FNOL Intake (+1-469-916-6767)",
+      "designatedHumanEscalationLead": "Joshua \"JD\" Shipman — Managing Member & Licensed Claims Escalation Lead (America/Chicago)",
+      "prePilotGate2StatusOf9723099156": "+1-972-309-9156 is the Dub Hujar Ventures LLC COS Customer Service DID. Self-DID loopback guard (<Reject reason=\"busy\"/>) prevents the AI container on +19723099156 from answering an internal escalation <Dial> as if it were a human, immediately triggering /voice/transfer-status (durable Firestore P0 priority alert + spoken 911 hangup reminder). Prior to live carrier pilot traffic, PILOT_STAFFED_HUMAN_NUMBER binds to the participating carrier/TPA 24/7 staffed desk."
+    }
+  }
+}

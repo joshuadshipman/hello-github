@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "1.1.0-ZZ25-SPLIT-PROOF-04",
+  "gitSha": "5150636aa613a5d54a56261e342ee67a19d281d8",
+  "capturedAtUtc": "2026-12-18T14:01:08.785Z",
+  "executedOnRevision": "projects/gravityclaw-hub-2026/locations/us-central1/services/angel-voice-server/revisions/angel-voice-server-00201-ghl",
+  "b_iv_durable_callback_before_promise": {
+    "transferBusyResponse": {
+      "sentAtUtc": "2026-12-18T14:00:48.987Z",
+      "receivedAtUtc": "2026-12-18T14:00:49.101Z",
+      "request": {
+        "method": "POST",
+        "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/voice/transfer-status?retry=1&lang=en",
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "Content-Length": 97,
+          "X-Forwarded-Proto": "https",
+          "Host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+          "X-Twilio-Signature": "[REDACTED_SIGNATURE_OR_TOKEN]"
+        },
+        "form": {
+          "CallSid": "CA_LIVE_XFER_BUSY_1797602448987",
+          "From": "+1214555XXXX",
+          "To": "+14699166767",
+          "DialCallStatus": "busy"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "text/xml",
+          "x-callback-persisted": "true",
+          "x-callback-receipt-id": "CB-1797602528608-fb9648",
+          "x-callback-storage-backend": "gcp_firestore",
+          "x-callback-persisted-at": "2026-12-18T14:02:08.671964Z",
+          "x-response-generated-at": "2026-12-18T14:02:08.682Z",
+          "date": "Fri, 18 Dec 2026 14:02:08 GMT",
+          "server": "Google Frontend",
+          "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+          "transfer-encoding": "chunked"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Joanna-Neural\">All of our representatives are currently assisting other callers. Your priority callback request has been recorded and a human representative will call you back shortly.</Say>\n  <Hangup/>\n</Response>"
+      }
+    },
+    "durableCallbackReceiptOnRevA": {
+      "statusCode": 200,
+      "body": {
+        "ok": true,
+        "serviceRevision": "angel-voice-server-00201-ghl",
+        "callback": {
+          "serviceRevision": "angel-voice-server-00201-ghl",
+          "to": "+14699166767",
+          "language": "en",
+          "id": "CB-1797602528608-fb9648",
+          "persistedAtUtc": "2026-12-18T14:02:08.609Z",
+          "createdAt": "2026-12-18T14:02:08.609Z",
+          "failureCondition": "busy",
+          "status": "PENDING_IMMEDIATE_HUMAN_CALLBACK",
+          "isEmergency": false,
+          "from": "+1 (***) ***-0170",
+          "callSid": "CA_LIVE_XFER_BUSY_1797602448987",
+          "_firestoreName": "projects/gravityclaw-hub-2026/databases/(default)/documents/priority_human_callbacks/CB-1797602528608-fb9648",
+          "_firestoreUpdateTime": "2026-12-18T14:02:08.671964Z",
+          "_storageBackend": "gcp_firestore"
+        }
+      }
+    }
+  },
+  "b_v_callback_write_failure_injected": {
+    "sentAtUtc": "2026-12-18T14:00:49.277Z",
+    "receivedAtUtc": "2026-12-18T14:00:49.325Z",
+    "request": {
+      "method": "POST",
+      "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/voice/transfer-status?retry=1&lang=en",
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded",
+        "Content-Length": 102,
+        "X-Forwarded-Proto": "https",
+        "Host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+        "Authorization": "[REDACTED_SIGNATURE_OR_TOKEN]",
+        "X-Inject-Callback-Write-Failure": "1",
+        "X-Twilio-Signature": "[REDACTED_SIGNATURE_OR_TOKEN]"
+      },
+      "form": {
+        "CallSid": "CA_LIVE_XFER_FAILINJ_1797602449276",
+        "From": "+1214555XXXX",
+        "To": "+14699166767",
+        "DialCallStatus": "failed"
+      }
+    },
+    "response": {
+      "statusCode": 200,
+      "headers": {
+        "content-type": "text/xml",
+        "x-callback-persisted": "false",
+        "x-callback-storage-backend": "gcp_firestore",
+        "x-callback-error": "INJECTED_DURABLE_WRITE_FAILURE",
+        "x-response-generated-at": "2026-12-18T14:02:08.900Z",
+        "date": "Fri, 18 Dec 2026 14:02:08 GMT",
+        "server": "Google Frontend",
+        "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        "transfer-encoding": "chunked"
+      },
+      "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Joanna-Neural\">If this is a medical or safety emergency, please hang up and dial 9 1 1 immediately. Automated callback storage is temporarily unavailable; please hang up and dial 9 1 1 immediately for any emergency, or hold while we ring our pilot escalation desk.</Say>\n  <Dial timeout=\"25\"><Number>+19723099156</Number></Dial>\n</Response>"
+    }
+  },
+  "b_iv_emergency_20s_timeout_and_loop_guard": {
+    "executedOnRevision": "projects/gravityclaw-hub-2026/locations/us-central1/services/angel-voice-server/revisions/angel-voice-server-00202-hjc",
+    "emergencyDial20sNoAnswerTimeoutResponse": {
+      "request": {
+        "method": "POST",
+        "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/voice/transfer-status?emergency=1&lang=en",
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "Content-Length": 129,
+          "X-Twilio-Signature": "[REDACTED]"
+        },
+        "form": {
+          "CallSid": "CA_LIVE_EMERG_TIMEOUT20S_1797602546243",
+          "From": "+12145550149",
+          "To": "+14699166767",
+          "DialCallStatus": "no-answer",
+          "DialCallDuration": "20"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "text/xml",
+          "x-callback-persisted": "true",
+          "x-callback-receipt-id": "CB-1797602546393-9c3fea",
+          "x-callback-storage-backend": "gcp_firestore",
+          "x-callback-persisted-at": "2026-12-18T14:02:26.435929Z",
+          "x-response-generated-at": "2026-12-18T14:02:26.444Z",
+          "date": "Fri, 18 Dec 2026 14:02:26 GMT",
+          "server": "Google Frontend",
+          "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+          "transfer-encoding": "chunked"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Joanna-Neural\">Please hang up and dial 9 1 1 immediately if anyone is in danger. We have recorded a priority alert for our on-call human representative.</Say>\n  <Hangup/>\n</Response>"
+      }
+    },
+    "emergencyDial20sFirestorePriorityAlertReceipt": {
+      "statusCode": 200,
+      "body": {
+        "ok": true,
+        "serviceRevision": "angel-voice-server-00202-hjc",
+        "callback": {
+          "persistedAtUtc": "2026-12-18T14:02:26.394Z",
+          "status": "PENDING_IMMEDIATE_HUMAN_CALLBACK",
+          "serviceRevision": "angel-voice-server-00202-hjc",
+          "failureCondition": "no-answer",
+          "from": "+1 (***) ***-0149",
+          "to": "+14699166767",
+          "language": "en",
+          "createdAt": "2026-12-18T14:02:26.394Z",
+          "id": "CB-1797602546393-9c3fea",
+          "callSid": "CA_LIVE_EMERG_TIMEOUT20S_1797602546243",
+          "isEmergency": true,
+          "_firestoreName": "projects/gravityclaw-hub-2026/databases/(default)/documents/priority_human_callbacks/CB-1797602546393-9c3fea",
+          "_firestoreUpdateTime": "2026-12-18T14:02:26.435929Z",
+          "_storageBackend": "gcp_firestore"
+        }
+      }
+    },
+    "selfDidAiLoopbackRejectProof": {
+      "request": {
+        "method": "POST",
+        "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/voice",
+        "headers": {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "Content-Length": 76,
+          "X-Twilio-Signature": "[REDACTED]"
+        },
+        "form": {
+          "CallSid": "CA_LIVE_SELFLOOP_1797602546416",
+          "From": "+14699166767",
+          "To": "+19723099156"
+        }
+      },
+      "response": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "text/xml",
+          "x-escalation-self-loop-blocked": "true",
+          "date": "Fri, 18 Dec 2026 14:02:26 GMT",
+          "server": "Google Frontend",
+          "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+          "transfer-encoding": "chunked"
+        },
+        "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response><Reject reason=\"busy\"/></Response>"
+      }
+    },
+    "pilotOnCallStaffingAndEscalationPolicy": {
+      "entity": "Dub Hujar Ventures LLC",
+      "pilotSurface": "Series C1 Auto Claims FNOL Intake (+1-469-916-6767)",
+      "designatedHumanEscalationLead": "Joshua \"JD\" Shipman — Managing Member & Licensed Claims Escalation Lead (America/Chicago)",
+      "prePilotGate2StatusOf9723099156": "+1-972-309-9156 is the Dub Hujar Ventures LLC COS Customer Service DID. Self-DID loopback guard (<Reject reason=\"busy\"/>) prevents the AI container on +19723099156 from answering an internal escalation <Dial> as if it were a human, immediately triggering /voice/transfer-status (durable Firestore P0 priority alert + spoken 911 hangup reminder). Prior to live carrier pilot traffic, PILOT_STAFFED_HUMAN_NUMBER binds to the participating carrier/TPA 24/7 staffed desk."
+    }
+  }
+}

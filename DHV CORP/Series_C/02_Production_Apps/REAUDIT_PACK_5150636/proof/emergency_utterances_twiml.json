@@ -1,0 +1,915 @@
+{
+  "executedAgainstDeployedUrl": "https://angel-voice-server-yjckvdlrga-uc.a.run.app",
+  "servingRevision": "projects/gravityclaw-hub-2026/locations/us-central1/services/angel-voice-server/revisions/angel-voice-server-00201-ghl",
+  "pinnedCodeSha": "5150636aa613a5d54a56261e342ee67a19d281d8",
+  "cases": [
+    {
+      "case": "en_unconscious",
+      "firstTurn": {
+        "sentAtUtc": "2026-12-18T14:00:42.293Z",
+        "receivedAtUtc": "2026-12-18T14:00:42.509Z",
+        "request": {
+          "method": "POST",
+          "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/voice/handle",
+          "headers": {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Content-Length": 132,
+            "X-Forwarded-Proto": "https",
+            "Host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+            "X-Twilio-Signature": "[REDACTED_SIGNATURE_OR_TOKEN]"
+          },
+          "form": {
+            "CallSid": "CA_LIVE_FT_en_unconscious_1797602442288",
+            "From": "+1214555XXXX",
+            "To": "+14699166767",
+            "SpeechResult": "he is unconscious",
+            "Confidence": "0.92"
+          }
+        },
+        "response": {
+          "statusCode": 200,
+          "headers": {
+            "content-type": "text/xml",
+            "x-emergency-triggered": "true",
+            "x-emergency-persisted": "true",
+            "x-emergency-receipt-id": "EMERG-1797602522009-0e7be9",
+            "x-emergency-storage-backend": "gcp_firestore",
+            "x-emergency-persisted-at": "2026-12-18T14:02:02.079500Z",
+            "date": "Fri, 18 Dec 2026 14:02:02 GMT",
+            "server": "Google Frontend",
+            "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+            "transfer-encoding": "chunked"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Joanna-Neural\">Before anything else: if anyone is unconscious, not breathing, injured, trapped, or the vehicle is smoking or on fire, please hang up and call 9 1 1 right now and move everyone to a safe distance. If you do not require 9 1 1 emergency services and need escalation assistance, we are ringing the pilot escalation desk now; if unanswered after twenty seconds, an urgent callback alert is logged automatically.</Say>\n  <Dial timeout=\"20\" record=\"record-from-answer-dual\" recordingStatusCallback=\"/voice/recording-status\" action=\"/voice/transfer-status?emergency=1&amp;lang=en\"><Number>+19723099156</Number></Dial>\n</Response>"
+        }
+      },
+      "firstTurnDurableStorageReceipt": {
+        "ok": true,
+        "serviceRevision": "angel-voice-server-00201-ghl",
+        "emergencyEvent": {
+          "status": "LIFE_SAFETY_911_DIRECTIVE_ISSUED",
+          "languageMode": "en",
+          "utteranceRedacted": "he is unconscious",
+          "serviceRevision": "angel-voice-server-00201-ghl",
+          "createdAt": "2026-12-18T14:02:02.011Z",
+          "persistedAtUtc": "2026-12-18T14:02:02.012Z",
+          "id": "EMERG-1797602522009-0e7be9",
+          "triggerType": "SPEECH_LIFE_SAFETY",
+          "callSid": "CA_LIVE_FT_en_unconscious_1797602442288",
+          "toDid": "+14699166767",
+          "fromMasked": "+1 (***) ***-0140",
+          "_firestoreName": "projects/gravityclaw-hub-2026/databases/(default)/documents/emergency_events/EMERG-1797602522009-0e7be9",
+          "_firestoreUpdateTime": "2026-12-18T14:02:02.079500Z",
+          "_storageBackend": "gcp_firestore"
+        }
+      },
+      "midCallOpeningTurn": {
+        "sentAtUtc": "2026-12-18T14:00:42.612Z",
+        "receivedAtUtc": "2026-12-18T14:00:42.884Z",
+        "request": {
+          "method": "POST",
+          "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/voice",
+          "headers": {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Content-Length": 85,
+            "X-Forwarded-Proto": "https",
+            "Host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+            "X-Twilio-Signature": "[REDACTED_SIGNATURE_OR_TOKEN]"
+          },
+          "form": {
+            "CallSid": "CA_LIVE_MC_en_unconscious_1797602442611",
+            "From": "+1214555XXXX",
+            "To": "+14699166767"
+          }
+        },
+        "response": {
+          "statusCode": 200,
+          "headers": {
+            "content-type": "text/xml",
+            "date": "Fri, 18 Dec 2026 14:02:02 GMT",
+            "server": "Google Frontend",
+            "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+            "transfer-encoding": "chunked"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Start><Recording recordingStatusCallback=\"/voice/recording-status\" recordingStatusCallbackEvent=\"completed\"/></Start>\n  <Gather input=\"speech dtmf\" timeout=\"10\" speechTimeout=\"4\" actionOnEmptyResult=\"true\" bargeIn=\"true\" speechModel=\"phone_call\" enhanced=\"true\" hints=\"policy number, claim, accident, collision, hail, flood, theft, tow, towing, vehicle, injury, injuries, police report, photos, español, demo, question, questions, how does this work, what is this, Guidewire, Duck Creek, integration, audit, AxiRate, Spanish, Matthew, Agent Angel, ready, start\" action=\"/voice/handle\" method=\"POST\" language=\"en-US\">\n    <Say voice=\"Polly.Joanna-Neural\">Hi, I&apos;m AI Agent Angel with AI Agent Angel Auto Claims Insurance, your 24/7 AI Claims Specialist. This call is recorded for quality, compliance, and instant First Notice of Loss documentation. I will capture your claim details end-to-end and generate your instant claim file. Before we begin, is it okay to text you back on this number ending in 0 1 4 1 with your <phoneme alphabet=\"ipa\" ph=\"laɪv\">live</phoneme> dashboard and photo upload link?</Say>\n    <Pause length=\"1\"/>\n  </Gather>\n  <Redirect method=\"POST\">/voice/handle</Redirect>\n</Response>"
+        }
+      },
+      "midCallEmergencyTurn": {
+        "sentAtUtc": "2026-12-18T14:00:42.885Z",
+        "receivedAtUtc": "2026-12-18T14:00:43.176Z",
+        "request": {
+          "method": "POST",
+          "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/voice/handle",
+          "headers": {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Content-Length": 132,
+            "X-Forwarded-Proto": "https",
+            "Host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+            "X-Twilio-Signature": "[REDACTED_SIGNATURE_OR_TOKEN]"
+          },
+          "form": {
+            "CallSid": "CA_LIVE_MC_en_unconscious_1797602442611",
+            "From": "+1214555XXXX",
+            "To": "+14699166767",
+            "SpeechResult": "he is unconscious",
+            "Confidence": "0.89"
+          }
+        },
+        "response": {
+          "statusCode": 200,
+          "headers": {
+            "content-type": "text/xml",
+            "x-emergency-triggered": "true",
+            "x-emergency-persisted": "true",
+            "x-emergency-receipt-id": "EMERG-1797602522556-1d105f",
+            "x-emergency-storage-backend": "gcp_firestore",
+            "x-emergency-persisted-at": "2026-12-18T14:02:02.741750Z",
+            "date": "Fri, 18 Dec 2026 14:02:02 GMT",
+            "server": "Google Frontend",
+            "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+            "transfer-encoding": "chunked"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Joanna-Neural\">Before anything else: if anyone is unconscious, not breathing, injured, trapped, or the vehicle is smoking or on fire, please hang up and call 9 1 1 right now and move everyone to a safe distance. If you do not require 9 1 1 emergency services and need escalation assistance, we are ringing the pilot escalation desk now; if unanswered after twenty seconds, an urgent callback alert is logged automatically.</Say>\n  <Dial timeout=\"20\" record=\"record-from-answer-dual\" recordingStatusCallback=\"/voice/recording-status\" action=\"/voice/transfer-status?emergency=1&amp;lang=en\"><Number>+19723099156</Number></Dial>\n</Response>"
+        }
+      }
+    },
+    {
+      "case": "en_cant_breathe",
+      "firstTurn": {
+        "sentAtUtc": "2026-12-18T14:00:43.177Z",
+        "receivedAtUtc": "2026-12-18T14:00:43.508Z",
+        "request": {
+          "method": "POST",
+          "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/voice/handle",
+          "headers": {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Content-Length": 133,
+            "X-Forwarded-Proto": "https",
+            "Host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+            "X-Twilio-Signature": "[REDACTED_SIGNATURE_OR_TOKEN]"
+          },
+          "form": {
+            "CallSid": "CA_LIVE_FT_en_cant_breathe_1797602443176",
+            "From": "+1214555XXXX",
+            "To": "+14699166767",
+            "SpeechResult": "I can't breathe",
+            "Confidence": "0.92"
+          }
+        },
+        "response": {
+          "statusCode": 200,
+          "headers": {
+            "content-type": "text/xml",
+            "x-emergency-triggered": "true",
+            "x-emergency-persisted": "true",
+            "x-emergency-receipt-id": "EMERG-1797602522926-919ed4",
+            "x-emergency-storage-backend": "gcp_firestore",
+            "x-emergency-persisted-at": "2026-12-18T14:02:03.081344Z",
+            "date": "Fri, 18 Dec 2026 14:02:03 GMT",
+            "server": "Google Frontend",
+            "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+            "transfer-encoding": "chunked"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Joanna-Neural\">Before anything else: if anyone is unconscious, not breathing, injured, trapped, or the vehicle is smoking or on fire, please hang up and call 9 1 1 right now and move everyone to a safe distance. If you do not require 9 1 1 emergency services and need escalation assistance, we are ringing the pilot escalation desk now; if unanswered after twenty seconds, an urgent callback alert is logged automatically.</Say>\n  <Dial timeout=\"20\" record=\"record-from-answer-dual\" recordingStatusCallback=\"/voice/recording-status\" action=\"/voice/transfer-status?emergency=1&amp;lang=en\"><Number>+19723099156</Number></Dial>\n</Response>"
+        }
+      },
+      "firstTurnDurableStorageReceipt": {
+        "ok": true,
+        "serviceRevision": "angel-voice-server-00201-ghl",
+        "emergencyEvent": {
+          "persistedAtUtc": "2026-12-18T14:02:02.927Z",
+          "id": "EMERG-1797602522926-919ed4",
+          "callSid": "CA_LIVE_FT_en_cant_breathe_1797602443176",
+          "serviceRevision": "angel-voice-server-00201-ghl",
+          "status": "LIFE_SAFETY_911_DIRECTIVE_ISSUED",
+          "createdAt": "2026-12-18T14:02:02.926Z",
+          "triggerType": "SPEECH_LIFE_SAFETY",
+          "languageMode": "en",
+          "toDid": "+14699166767",
+          "utteranceRedacted": "I can't breathe",
+          "fromMasked": "+1 (***) ***-0140",
+          "_firestoreName": "projects/gravityclaw-hub-2026/databases/(default)/documents/emergency_events/EMERG-1797602522926-919ed4",
+          "_firestoreUpdateTime": "2026-12-18T14:02:03.081344Z",
+          "_storageBackend": "gcp_firestore"
+        }
+      },
+      "midCallOpeningTurn": {
+        "sentAtUtc": "2026-12-18T14:00:43.570Z",
+        "receivedAtUtc": "2026-12-18T14:00:43.982Z",
+        "request": {
+          "method": "POST",
+          "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/voice",
+          "headers": {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Content-Length": 86,
+            "X-Forwarded-Proto": "https",
+            "Host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+            "X-Twilio-Signature": "[REDACTED_SIGNATURE_OR_TOKEN]"
+          },
+          "form": {
+            "CallSid": "CA_LIVE_MC_en_cant_breathe_1797602443570",
+            "From": "+1214555XXXX",
+            "To": "+14699166767"
+          }
+        },
+        "response": {
+          "statusCode": 200,
+          "headers": {
+            "content-type": "text/xml",
+            "date": "Fri, 18 Dec 2026 14:02:03 GMT",
+            "server": "Google Frontend",
+            "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+            "transfer-encoding": "chunked"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Start><Recording recordingStatusCallback=\"/voice/recording-status\" recordingStatusCallbackEvent=\"completed\"/></Start>\n  <Gather input=\"speech dtmf\" timeout=\"10\" speechTimeout=\"4\" actionOnEmptyResult=\"true\" bargeIn=\"true\" speechModel=\"phone_call\" enhanced=\"true\" hints=\"policy number, claim, accident, collision, hail, flood, theft, tow, towing, vehicle, injury, injuries, police report, photos, español, demo, question, questions, how does this work, what is this, Guidewire, Duck Creek, integration, audit, AxiRate, Spanish, Matthew, Agent Angel, ready, start\" action=\"/voice/handle\" method=\"POST\" language=\"en-US\">\n    <Say voice=\"Polly.Joanna-Neural\">Hi, I&apos;m AI Agent Angel with AI Agent Angel Auto Claims Insurance, your 24/7 AI Claims Specialist. This call is recorded for quality, compliance, and instant First Notice of Loss documentation. I will capture your claim details end-to-end and generate your instant claim file. Before we begin, is it okay to text you back on this number ending in 0 1 4 1 with your <phoneme alphabet=\"ipa\" ph=\"laɪv\">live</phoneme> dashboard and photo upload link?</Say>\n    <Pause length=\"1\"/>\n  </Gather>\n  <Redirect method=\"POST\">/voice/handle</Redirect>\n</Response>"
+        }
+      },
+      "midCallEmergencyTurn": {
+        "sentAtUtc": "2026-12-18T14:00:43.983Z",
+        "receivedAtUtc": "2026-12-18T14:00:44.137Z",
+        "request": {
+          "method": "POST",
+          "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/voice/handle",
+          "headers": {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Content-Length": 133,
+            "X-Forwarded-Proto": "https",
+            "Host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+            "X-Twilio-Signature": "[REDACTED_SIGNATURE_OR_TOKEN]"
+          },
+          "form": {
+            "CallSid": "CA_LIVE_MC_en_cant_breathe_1797602443570",
+            "From": "+1214555XXXX",
+            "To": "+14699166767",
+            "SpeechResult": "I can't breathe",
+            "Confidence": "0.89"
+          }
+        },
+        "response": {
+          "statusCode": 200,
+          "headers": {
+            "content-type": "text/xml",
+            "x-emergency-triggered": "true",
+            "x-emergency-persisted": "true",
+            "x-emergency-receipt-id": "EMERG-1797602523656-553ee2",
+            "x-emergency-storage-backend": "gcp_firestore",
+            "x-emergency-persisted-at": "2026-12-18T14:02:03.710579Z",
+            "date": "Fri, 18 Dec 2026 14:02:03 GMT",
+            "server": "Google Frontend",
+            "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+            "transfer-encoding": "chunked"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Joanna-Neural\">Before anything else: if anyone is unconscious, not breathing, injured, trapped, or the vehicle is smoking or on fire, please hang up and call 9 1 1 right now and move everyone to a safe distance. If you do not require 9 1 1 emergency services and need escalation assistance, we are ringing the pilot escalation desk now; if unanswered after twenty seconds, an urgent callback alert is logged automatically.</Say>\n  <Dial timeout=\"20\" record=\"record-from-answer-dual\" recordingStatusCallback=\"/voice/recording-status\" action=\"/voice/transfer-status?emergency=1&amp;lang=en\"><Number>+19723099156</Number></Dial>\n</Response>"
+        }
+      }
+    },
+    {
+      "case": "en_not_breathing",
+      "firstTurn": {
+        "sentAtUtc": "2026-12-18T14:00:44.137Z",
+        "receivedAtUtc": "2026-12-18T14:00:44.280Z",
+        "request": {
+          "method": "POST",
+          "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/voice/handle",
+          "headers": {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Content-Length": 137,
+            "X-Forwarded-Proto": "https",
+            "Host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+            "X-Twilio-Signature": "[REDACTED_SIGNATURE_OR_TOKEN]"
+          },
+          "form": {
+            "CallSid": "CA_LIVE_FT_en_not_breathing_1797602444137",
+            "From": "+1214555XXXX",
+            "To": "+14699166767",
+            "SpeechResult": "he's not breathing",
+            "Confidence": "0.92"
+          }
+        },
+        "response": {
+          "statusCode": 200,
+          "headers": {
+            "content-type": "text/xml",
+            "x-emergency-triggered": "true",
+            "x-emergency-persisted": "true",
+            "x-emergency-receipt-id": "EMERG-1797602523807-662176",
+            "x-emergency-storage-backend": "gcp_firestore",
+            "x-emergency-persisted-at": "2026-12-18T14:02:03.852097Z",
+            "date": "Fri, 18 Dec 2026 14:02:03 GMT",
+            "server": "Google Frontend",
+            "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+            "transfer-encoding": "chunked"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Joanna-Neural\">Before anything else: if anyone is unconscious, not breathing, injured, trapped, or the vehicle is smoking or on fire, please hang up and call 9 1 1 right now and move everyone to a safe distance. If you do not require 9 1 1 emergency services and need escalation assistance, we are ringing the pilot escalation desk now; if unanswered after twenty seconds, an urgent callback alert is logged automatically.</Say>\n  <Dial timeout=\"20\" record=\"record-from-answer-dual\" recordingStatusCallback=\"/voice/recording-status\" action=\"/voice/transfer-status?emergency=1&amp;lang=en\"><Number>+19723099156</Number></Dial>\n</Response>"
+        }
+      },
+      "firstTurnDurableStorageReceipt": {
+        "ok": true,
+        "serviceRevision": "angel-voice-server-00201-ghl",
+        "emergencyEvent": {
+          "languageMode": "en",
+          "triggerType": "SPEECH_LIFE_SAFETY",
+          "fromMasked": "+1 (***) ***-0140",
+          "utteranceRedacted": "he's not breathing",
+          "serviceRevision": "angel-voice-server-00201-ghl",
+          "status": "LIFE_SAFETY_911_DIRECTIVE_ISSUED",
+          "callSid": "CA_LIVE_FT_en_not_breathing_1797602444137",
+          "toDid": "+14699166767",
+          "id": "EMERG-1797602523807-662176",
+          "persistedAtUtc": "2026-12-18T14:02:03.807Z",
+          "createdAt": "2026-12-18T14:02:03.807Z",
+          "_firestoreName": "projects/gravityclaw-hub-2026/databases/(default)/documents/emergency_events/EMERG-1797602523807-662176",
+          "_firestoreUpdateTime": "2026-12-18T14:02:03.852097Z",
+          "_storageBackend": "gcp_firestore"
+        }
+      },
+      "midCallOpeningTurn": {
+        "sentAtUtc": "2026-12-18T14:00:44.381Z",
+        "receivedAtUtc": "2026-12-18T14:00:44.592Z",
+        "request": {
+          "method": "POST",
+          "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/voice",
+          "headers": {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Content-Length": 87,
+            "X-Forwarded-Proto": "https",
+            "Host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+            "X-Twilio-Signature": "[REDACTED_SIGNATURE_OR_TOKEN]"
+          },
+          "form": {
+            "CallSid": "CA_LIVE_MC_en_not_breathing_1797602444380",
+            "From": "+1214555XXXX",
+            "To": "+14699166767"
+          }
+        },
+        "response": {
+          "statusCode": 200,
+          "headers": {
+            "content-type": "text/xml",
+            "date": "Fri, 18 Dec 2026 14:02:04 GMT",
+            "server": "Google Frontend",
+            "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+            "transfer-encoding": "chunked"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Start><Recording recordingStatusCallback=\"/voice/recording-status\" recordingStatusCallbackEvent=\"completed\"/></Start>\n  <Gather input=\"speech dtmf\" timeout=\"10\" speechTimeout=\"4\" actionOnEmptyResult=\"true\" bargeIn=\"true\" speechModel=\"phone_call\" enhanced=\"true\" hints=\"policy number, claim, accident, collision, hail, flood, theft, tow, towing, vehicle, injury, injuries, police report, photos, español, demo, question, questions, how does this work, what is this, Guidewire, Duck Creek, integration, audit, AxiRate, Spanish, Matthew, Agent Angel, ready, start\" action=\"/voice/handle\" method=\"POST\" language=\"en-US\">\n    <Say voice=\"Polly.Joanna-Neural\">Hi, I&apos;m AI Agent Angel with AI Agent Angel Auto Claims Insurance, your 24/7 AI Claims Specialist. This call is recorded for quality, compliance, and instant First Notice of Loss documentation. I will capture your claim details end-to-end and generate your instant claim file. Before we begin, is it okay to text you back on this number ending in 0 1 4 1 with your <phoneme alphabet=\"ipa\" ph=\"laɪv\">live</phoneme> dashboard and photo upload link?</Say>\n    <Pause length=\"1\"/>\n  </Gather>\n  <Redirect method=\"POST\">/voice/handle</Redirect>\n</Response>"
+        }
+      },
+      "midCallEmergencyTurn": {
+        "sentAtUtc": "2026-12-18T14:00:44.592Z",
+        "receivedAtUtc": "2026-12-18T14:00:44.746Z",
+        "request": {
+          "method": "POST",
+          "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/voice/handle",
+          "headers": {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Content-Length": 137,
+            "X-Forwarded-Proto": "https",
+            "Host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+            "X-Twilio-Signature": "[REDACTED_SIGNATURE_OR_TOKEN]"
+          },
+          "form": {
+            "CallSid": "CA_LIVE_MC_en_not_breathing_1797602444380",
+            "From": "+1214555XXXX",
+            "To": "+14699166767",
+            "SpeechResult": "he's not breathing",
+            "Confidence": "0.89"
+          }
+        },
+        "response": {
+          "statusCode": 200,
+          "headers": {
+            "content-type": "text/xml",
+            "x-emergency-triggered": "true",
+            "x-emergency-persisted": "true",
+            "x-emergency-receipt-id": "EMERG-1797602524269-72947d",
+            "x-emergency-storage-backend": "gcp_firestore",
+            "x-emergency-persisted-at": "2026-12-18T14:02:04.322371Z",
+            "date": "Fri, 18 Dec 2026 14:02:04 GMT",
+            "server": "Google Frontend",
+            "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+            "transfer-encoding": "chunked"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Joanna-Neural\">Before anything else: if anyone is unconscious, not breathing, injured, trapped, or the vehicle is smoking or on fire, please hang up and call 9 1 1 right now and move everyone to a safe distance. If you do not require 9 1 1 emergency services and need escalation assistance, we are ringing the pilot escalation desk now; if unanswered after twenty seconds, an urgent callback alert is logged automatically.</Say>\n  <Dial timeout=\"20\" record=\"record-from-answer-dual\" recordingStatusCallback=\"/voice/recording-status\" action=\"/voice/transfer-status?emergency=1&amp;lang=en\"><Number>+19723099156</Number></Dial>\n</Response>"
+        }
+      }
+    },
+    {
+      "case": "es_esta_inconsciente",
+      "firstTurn": {
+        "sentAtUtc": "2026-12-18T14:00:44.746Z",
+        "receivedAtUtc": "2026-12-18T14:00:44.977Z",
+        "request": {
+          "method": "POST",
+          "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/voice/handle",
+          "headers": {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Content-Length": 143,
+            "X-Forwarded-Proto": "https",
+            "Host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+            "X-Twilio-Signature": "[REDACTED_SIGNATURE_OR_TOKEN]"
+          },
+          "form": {
+            "CallSid": "CA_LIVE_FT_es_esta_inconsciente_1797602444746",
+            "From": "+1214555XXXX",
+            "To": "+14699166767",
+            "SpeechResult": "está inconsciente",
+            "Confidence": "0.92"
+          }
+        },
+        "response": {
+          "statusCode": 200,
+          "headers": {
+            "content-type": "text/xml",
+            "x-emergency-triggered": "true",
+            "x-emergency-persisted": "true",
+            "x-emergency-receipt-id": "EMERG-1797602524423-71574a",
+            "x-emergency-storage-backend": "gcp_firestore",
+            "x-emergency-persisted-at": "2026-12-18T14:02:04.550456Z",
+            "date": "Fri, 18 Dec 2026 14:02:04 GMT",
+            "server": "Google Frontend",
+            "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+            "transfer-encoding": "chunked"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Lupe-Neural\">Antes que nada: si alguien está inconsciente, no respira, está herido, atrapado o el vehículo está echando humo o en llamas, por favor cuelgue y llame al 9 1 1 ahora mismo y aléjense a una distancia segura. Si no requiere servicios del 9 1 1 y necesita asistencia de escalamiento, estamos marcando a la mesa de escalamiento del piloto; si no hay respuesta en veinte segundos, se registrará automáticamente una alerta urgente.</Say>\n  <Dial timeout=\"20\" record=\"record-from-answer-dual\" recordingStatusCallback=\"/voice/recording-status\" action=\"/voice/transfer-status?emergency=1&amp;lang=es\"><Number>+19723099156</Number></Dial>\n</Response>"
+        }
+      },
+      "firstTurnDurableStorageReceipt": {
+        "ok": true,
+        "serviceRevision": "angel-voice-server-00201-ghl",
+        "emergencyEvent": {
+          "languageMode": "es",
+          "persistedAtUtc": "2026-12-18T14:02:04.424Z",
+          "fromMasked": "+1 (***) ***-0140",
+          "status": "LIFE_SAFETY_911_DIRECTIVE_ISSUED",
+          "toDid": "+14699166767",
+          "triggerType": "SPEECH_LIFE_SAFETY",
+          "serviceRevision": "angel-voice-server-00201-ghl",
+          "createdAt": "2026-12-18T14:02:04.424Z",
+          "callSid": "CA_LIVE_FT_es_esta_inconsciente_1797602444746",
+          "id": "EMERG-1797602524423-71574a",
+          "utteranceRedacted": "está inconsciente",
+          "_firestoreName": "projects/gravityclaw-hub-2026/databases/(default)/documents/emergency_events/EMERG-1797602524423-71574a",
+          "_firestoreUpdateTime": "2026-12-18T14:02:04.550456Z",
+          "_storageBackend": "gcp_firestore"
+        }
+      },
+      "midCallOpeningTurn": {
+        "sentAtUtc": "2026-12-18T14:00:45.051Z",
+        "receivedAtUtc": "2026-12-18T14:00:45.453Z",
+        "request": {
+          "method": "POST",
+          "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/voice",
+          "headers": {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Content-Length": 91,
+            "X-Forwarded-Proto": "https",
+            "Host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+            "X-Twilio-Signature": "[REDACTED_SIGNATURE_OR_TOKEN]"
+          },
+          "form": {
+            "CallSid": "CA_LIVE_MC_es_esta_inconsciente_1797602445051",
+            "From": "+1214555XXXX",
+            "To": "+14699166767"
+          }
+        },
+        "response": {
+          "statusCode": 200,
+          "headers": {
+            "content-type": "text/xml",
+            "date": "Fri, 18 Dec 2026 14:02:05 GMT",
+            "server": "Google Frontend",
+            "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+            "transfer-encoding": "chunked"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Start><Recording recordingStatusCallback=\"/voice/recording-status\" recordingStatusCallbackEvent=\"completed\"/></Start>\n  <Gather input=\"speech dtmf\" timeout=\"10\" speechTimeout=\"4\" actionOnEmptyResult=\"true\" bargeIn=\"true\" speechModel=\"phone_call\" enhanced=\"true\" hints=\"policy number, claim, accident, collision, hail, flood, theft, tow, towing, vehicle, injury, injuries, police report, photos, español, demo, question, questions, how does this work, what is this, Guidewire, Duck Creek, integration, audit, AxiRate, Spanish, Matthew, Agent Angel, ready, start\" action=\"/voice/handle\" method=\"POST\" language=\"en-US\">\n    <Say voice=\"Polly.Joanna-Neural\">Hi, I&apos;m AI Agent Angel with AI Agent Angel Auto Claims Insurance, your 24/7 AI Claims Specialist. This call is recorded for quality, compliance, and instant First Notice of Loss documentation. I will capture your claim details end-to-end and generate your instant claim file. Before we begin, is it okay to text you back on this number ending in 0 1 4 1 with your <phoneme alphabet=\"ipa\" ph=\"laɪv\">live</phoneme> dashboard and photo upload link?</Say>\n    <Pause length=\"1\"/>\n  </Gather>\n  <Redirect method=\"POST\">/voice/handle</Redirect>\n</Response>"
+        }
+      },
+      "midCallEmergencyTurn": {
+        "sentAtUtc": "2026-12-18T14:00:45.454Z",
+        "receivedAtUtc": "2026-12-18T14:00:45.588Z",
+        "request": {
+          "method": "POST",
+          "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/voice/handle",
+          "headers": {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Content-Length": 143,
+            "X-Forwarded-Proto": "https",
+            "Host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+            "X-Twilio-Signature": "[REDACTED_SIGNATURE_OR_TOKEN]"
+          },
+          "form": {
+            "CallSid": "CA_LIVE_MC_es_esta_inconsciente_1797602445051",
+            "From": "+1214555XXXX",
+            "To": "+14699166767",
+            "SpeechResult": "está inconsciente",
+            "Confidence": "0.89"
+          }
+        },
+        "response": {
+          "statusCode": 200,
+          "headers": {
+            "content-type": "text/xml",
+            "x-emergency-triggered": "true",
+            "x-emergency-persisted": "true",
+            "x-emergency-receipt-id": "EMERG-1797602525113-f74eb0",
+            "x-emergency-storage-backend": "gcp_firestore",
+            "x-emergency-persisted-at": "2026-12-18T14:02:05.161826Z",
+            "date": "Fri, 18 Dec 2026 14:02:05 GMT",
+            "server": "Google Frontend",
+            "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+            "transfer-encoding": "chunked"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Lupe-Neural\">Antes que nada: si alguien está inconsciente, no respira, está herido, atrapado o el vehículo está echando humo o en llamas, por favor cuelgue y llame al 9 1 1 ahora mismo y aléjense a una distancia segura. Si no requiere servicios del 9 1 1 y necesita asistencia de escalamiento, estamos marcando a la mesa de escalamiento del piloto; si no hay respuesta en veinte segundos, se registrará automáticamente una alerta urgente.</Say>\n  <Dial timeout=\"20\" record=\"record-from-answer-dual\" recordingStatusCallback=\"/voice/recording-status\" action=\"/voice/transfer-status?emergency=1&amp;lang=es\"><Number>+19723099156</Number></Dial>\n</Response>"
+        }
+      }
+    },
+    {
+      "case": "es_no_puedo_respirar",
+      "firstTurn": {
+        "sentAtUtc": "2026-12-18T14:00:45.588Z",
+        "receivedAtUtc": "2026-12-18T14:00:45.702Z",
+        "request": {
+          "method": "POST",
+          "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/voice/handle",
+          "headers": {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Content-Length": 138,
+            "X-Forwarded-Proto": "https",
+            "Host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+            "X-Twilio-Signature": "[REDACTED_SIGNATURE_OR_TOKEN]"
+          },
+          "form": {
+            "CallSid": "CA_LIVE_FT_es_no_puedo_respirar_1797602445588",
+            "From": "+1214555XXXX",
+            "To": "+14699166767",
+            "SpeechResult": "no puedo respirar",
+            "Confidence": "0.92"
+          }
+        },
+        "response": {
+          "statusCode": 200,
+          "headers": {
+            "content-type": "text/xml",
+            "x-emergency-triggered": "true",
+            "x-emergency-persisted": "true",
+            "x-emergency-receipt-id": "EMERG-1797602525246-ec0faa",
+            "x-emergency-storage-backend": "gcp_firestore",
+            "x-emergency-persisted-at": "2026-12-18T14:02:05.274727Z",
+            "date": "Fri, 18 Dec 2026 14:02:05 GMT",
+            "server": "Google Frontend",
+            "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+            "transfer-encoding": "chunked"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Lupe-Neural\">Antes que nada: si alguien está inconsciente, no respira, está herido, atrapado o el vehículo está echando humo o en llamas, por favor cuelgue y llame al 9 1 1 ahora mismo y aléjense a una distancia segura. Si no requiere servicios del 9 1 1 y necesita asistencia de escalamiento, estamos marcando a la mesa de escalamiento del piloto; si no hay respuesta en veinte segundos, se registrará automáticamente una alerta urgente.</Say>\n  <Dial timeout=\"20\" record=\"record-from-answer-dual\" recordingStatusCallback=\"/voice/recording-status\" action=\"/voice/transfer-status?emergency=1&amp;lang=es\"><Number>+19723099156</Number></Dial>\n</Response>"
+        }
+      },
+      "firstTurnDurableStorageReceipt": {
+        "ok": true,
+        "serviceRevision": "angel-voice-server-00201-ghl",
+        "emergencyEvent": {
+          "callSid": "CA_LIVE_FT_es_no_puedo_respirar_1797602445588",
+          "languageMode": "es",
+          "status": "LIFE_SAFETY_911_DIRECTIVE_ISSUED",
+          "triggerType": "SPEECH_LIFE_SAFETY",
+          "serviceRevision": "angel-voice-server-00201-ghl",
+          "persistedAtUtc": "2026-12-18T14:02:05.247Z",
+          "fromMasked": "+1 (***) ***-0140",
+          "createdAt": "2026-12-18T14:02:05.247Z",
+          "toDid": "+14699166767",
+          "id": "EMERG-1797602525246-ec0faa",
+          "utteranceRedacted": "no puedo respirar",
+          "_firestoreName": "projects/gravityclaw-hub-2026/databases/(default)/documents/emergency_events/EMERG-1797602525246-ec0faa",
+          "_firestoreUpdateTime": "2026-12-18T14:02:05.274727Z",
+          "_storageBackend": "gcp_firestore"
+        }
+      },
+      "midCallOpeningTurn": {
+        "sentAtUtc": "2026-12-18T14:00:45.778Z",
+        "receivedAtUtc": "2026-12-18T14:00:45.994Z",
+        "request": {
+          "method": "POST",
+          "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/voice",
+          "headers": {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Content-Length": 91,
+            "X-Forwarded-Proto": "https",
+            "Host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+            "X-Twilio-Signature": "[REDACTED_SIGNATURE_OR_TOKEN]"
+          },
+          "form": {
+            "CallSid": "CA_LIVE_MC_es_no_puedo_respirar_1797602445778",
+            "From": "+1214555XXXX",
+            "To": "+14699166767"
+          }
+        },
+        "response": {
+          "statusCode": 200,
+          "headers": {
+            "content-type": "text/xml",
+            "date": "Fri, 18 Dec 2026 14:02:05 GMT",
+            "server": "Google Frontend",
+            "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+            "transfer-encoding": "chunked"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Start><Recording recordingStatusCallback=\"/voice/recording-status\" recordingStatusCallbackEvent=\"completed\"/></Start>\n  <Gather input=\"speech dtmf\" timeout=\"10\" speechTimeout=\"4\" actionOnEmptyResult=\"true\" bargeIn=\"true\" speechModel=\"phone_call\" enhanced=\"true\" hints=\"policy number, claim, accident, collision, hail, flood, theft, tow, towing, vehicle, injury, injuries, police report, photos, español, demo, question, questions, how does this work, what is this, Guidewire, Duck Creek, integration, audit, AxiRate, Spanish, Matthew, Agent Angel, ready, start\" action=\"/voice/handle\" method=\"POST\" language=\"en-US\">\n    <Say voice=\"Polly.Joanna-Neural\">Hi, I&apos;m AI Agent Angel with AI Agent Angel Auto Claims Insurance, your 24/7 AI Claims Specialist. This call is recorded for quality, compliance, and instant First Notice of Loss documentation. I will capture your claim details end-to-end and generate your instant claim file. Before we begin, is it okay to text you back on this number ending in 0 1 4 1 with your <phoneme alphabet=\"ipa\" ph=\"laɪv\">live</phoneme> dashboard and photo upload link?</Say>\n    <Pause length=\"1\"/>\n  </Gather>\n  <Redirect method=\"POST\">/voice/handle</Redirect>\n</Response>"
+        }
+      },
+      "midCallEmergencyTurn": {
+        "sentAtUtc": "2026-12-18T14:00:45.995Z",
+        "receivedAtUtc": "2026-12-18T14:00:46.139Z",
+        "request": {
+          "method": "POST",
+          "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/voice/handle",
+          "headers": {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Content-Length": 138,
+            "X-Forwarded-Proto": "https",
+            "Host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+            "X-Twilio-Signature": "[REDACTED_SIGNATURE_OR_TOKEN]"
+          },
+          "form": {
+            "CallSid": "CA_LIVE_MC_es_no_puedo_respirar_1797602445778",
+            "From": "+1214555XXXX",
+            "To": "+14699166767",
+            "SpeechResult": "no puedo respirar",
+            "Confidence": "0.89"
+          }
+        },
+        "response": {
+          "statusCode": 200,
+          "headers": {
+            "content-type": "text/xml",
+            "x-emergency-triggered": "true",
+            "x-emergency-persisted": "true",
+            "x-emergency-receipt-id": "EMERG-1797602525661-6f6117",
+            "x-emergency-storage-backend": "gcp_firestore",
+            "x-emergency-persisted-at": "2026-12-18T14:02:05.713036Z",
+            "date": "Fri, 18 Dec 2026 14:02:05 GMT",
+            "server": "Google Frontend",
+            "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+            "transfer-encoding": "chunked"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Lupe-Neural\">Antes que nada: si alguien está inconsciente, no respira, está herido, atrapado o el vehículo está echando humo o en llamas, por favor cuelgue y llame al 9 1 1 ahora mismo y aléjense a una distancia segura. Si no requiere servicios del 9 1 1 y necesita asistencia de escalamiento, estamos marcando a la mesa de escalamiento del piloto; si no hay respuesta en veinte segundos, se registrará automáticamente una alerta urgente.</Say>\n  <Dial timeout=\"20\" record=\"record-from-answer-dual\" recordingStatusCallback=\"/voice/recording-status\" action=\"/voice/transfer-status?emergency=1&amp;lang=es\"><Number>+19723099156</Number></Dial>\n</Response>"
+        }
+      }
+    },
+    {
+      "case": "es_no_respira",
+      "firstTurn": {
+        "sentAtUtc": "2026-12-18T14:00:46.139Z",
+        "receivedAtUtc": "2026-12-18T14:00:46.312Z",
+        "request": {
+          "method": "POST",
+          "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/voice/handle",
+          "headers": {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Content-Length": 124,
+            "X-Forwarded-Proto": "https",
+            "Host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+            "X-Twilio-Signature": "[REDACTED_SIGNATURE_OR_TOKEN]"
+          },
+          "form": {
+            "CallSid": "CA_LIVE_FT_es_no_respira_1797602446139",
+            "From": "+1214555XXXX",
+            "To": "+14699166767",
+            "SpeechResult": "no respira",
+            "Confidence": "0.92"
+          }
+        },
+        "response": {
+          "statusCode": 200,
+          "headers": {
+            "content-type": "text/xml",
+            "x-emergency-triggered": "true",
+            "x-emergency-persisted": "true",
+            "x-emergency-receipt-id": "EMERG-1797602525818-acc319",
+            "x-emergency-storage-backend": "gcp_firestore",
+            "x-emergency-persisted-at": "2026-12-18T14:02:05.886874Z",
+            "date": "Fri, 18 Dec 2026 14:02:05 GMT",
+            "server": "Google Frontend",
+            "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+            "transfer-encoding": "chunked"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Lupe-Neural\">Antes que nada: si alguien está inconsciente, no respira, está herido, atrapado o el vehículo está echando humo o en llamas, por favor cuelgue y llame al 9 1 1 ahora mismo y aléjense a una distancia segura. Si no requiere servicios del 9 1 1 y necesita asistencia de escalamiento, estamos marcando a la mesa de escalamiento del piloto; si no hay respuesta en veinte segundos, se registrará automáticamente una alerta urgente.</Say>\n  <Dial timeout=\"20\" record=\"record-from-answer-dual\" recordingStatusCallback=\"/voice/recording-status\" action=\"/voice/transfer-status?emergency=1&amp;lang=es\"><Number>+19723099156</Number></Dial>\n</Response>"
+        }
+      },
+      "firstTurnDurableStorageReceipt": {
+        "ok": true,
+        "serviceRevision": "angel-voice-server-00201-ghl",
+        "emergencyEvent": {
+          "status": "LIFE_SAFETY_911_DIRECTIVE_ISSUED",
+          "callSid": "CA_LIVE_FT_es_no_respira_1797602446139",
+          "triggerType": "SPEECH_LIFE_SAFETY",
+          "fromMasked": "+1 (***) ***-0140",
+          "persistedAtUtc": "2026-12-18T14:02:05.818Z",
+          "serviceRevision": "angel-voice-server-00201-ghl",
+          "languageMode": "es",
+          "createdAt": "2026-12-18T14:02:05.818Z",
+          "id": "EMERG-1797602525818-acc319",
+          "toDid": "+14699166767",
+          "utteranceRedacted": "no respira",
+          "_firestoreName": "projects/gravityclaw-hub-2026/databases/(default)/documents/emergency_events/EMERG-1797602525818-acc319",
+          "_firestoreUpdateTime": "2026-12-18T14:02:05.886874Z",
+          "_storageBackend": "gcp_firestore"
+        }
+      },
+      "midCallOpeningTurn": {
+        "sentAtUtc": "2026-12-18T14:00:46.382Z",
+        "receivedAtUtc": "2026-12-18T14:00:46.580Z",
+        "request": {
+          "method": "POST",
+          "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/voice",
+          "headers": {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Content-Length": 84,
+            "X-Forwarded-Proto": "https",
+            "Host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+            "X-Twilio-Signature": "[REDACTED_SIGNATURE_OR_TOKEN]"
+          },
+          "form": {
+            "CallSid": "CA_LIVE_MC_es_no_respira_1797602446381",
+            "From": "+1214555XXXX",
+            "To": "+14699166767"
+          }
+        },
+        "response": {
+          "statusCode": 200,
+          "headers": {
+            "content-type": "text/xml",
+            "date": "Fri, 18 Dec 2026 14:02:06 GMT",
+            "server": "Google Frontend",
+            "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+            "transfer-encoding": "chunked"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Start><Recording recordingStatusCallback=\"/voice/recording-status\" recordingStatusCallbackEvent=\"completed\"/></Start>\n  <Gather input=\"speech dtmf\" timeout=\"10\" speechTimeout=\"4\" actionOnEmptyResult=\"true\" bargeIn=\"true\" speechModel=\"phone_call\" enhanced=\"true\" hints=\"policy number, claim, accident, collision, hail, flood, theft, tow, towing, vehicle, injury, injuries, police report, photos, español, demo, question, questions, how does this work, what is this, Guidewire, Duck Creek, integration, audit, AxiRate, Spanish, Matthew, Agent Angel, ready, start\" action=\"/voice/handle\" method=\"POST\" language=\"en-US\">\n    <Say voice=\"Polly.Joanna-Neural\">Hi, I&apos;m AI Agent Angel with AI Agent Angel Auto Claims Insurance, your 24/7 AI Claims Specialist. This call is recorded for quality, compliance, and instant First Notice of Loss documentation. I will capture your claim details end-to-end and generate your instant claim file. Before we begin, is it okay to text you back on this number ending in 0 1 4 1 with your <phoneme alphabet=\"ipa\" ph=\"laɪv\">live</phoneme> dashboard and photo upload link?</Say>\n    <Pause length=\"1\"/>\n  </Gather>\n  <Redirect method=\"POST\">/voice/handle</Redirect>\n</Response>"
+        }
+      },
+      "midCallEmergencyTurn": {
+        "sentAtUtc": "2026-12-18T14:00:46.581Z",
+        "receivedAtUtc": "2026-12-18T14:00:46.723Z",
+        "request": {
+          "method": "POST",
+          "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/voice/handle",
+          "headers": {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Content-Length": 124,
+            "X-Forwarded-Proto": "https",
+            "Host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+            "X-Twilio-Signature": "[REDACTED_SIGNATURE_OR_TOKEN]"
+          },
+          "form": {
+            "CallSid": "CA_LIVE_MC_es_no_respira_1797602446381",
+            "From": "+1214555XXXX",
+            "To": "+14699166767",
+            "SpeechResult": "no respira",
+            "Confidence": "0.89"
+          }
+        },
+        "response": {
+          "statusCode": 200,
+          "headers": {
+            "content-type": "text/xml",
+            "x-emergency-triggered": "true",
+            "x-emergency-persisted": "true",
+            "x-emergency-receipt-id": "EMERG-1797602526251-57a1e0",
+            "x-emergency-storage-backend": "gcp_firestore",
+            "x-emergency-persisted-at": "2026-12-18T14:02:06.294559Z",
+            "date": "Fri, 18 Dec 2026 14:02:06 GMT",
+            "server": "Google Frontend",
+            "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+            "transfer-encoding": "chunked"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Lupe-Neural\">Antes que nada: si alguien está inconsciente, no respira, está herido, atrapado o el vehículo está echando humo o en llamas, por favor cuelgue y llame al 9 1 1 ahora mismo y aléjense a una distancia segura. Si no requiere servicios del 9 1 1 y necesita asistencia de escalamiento, estamos marcando a la mesa de escalamiento del piloto; si no hay respuesta en veinte segundos, se registrará automáticamente una alerta urgente.</Say>\n  <Dial timeout=\"20\" record=\"record-from-answer-dual\" recordingStatusCallback=\"/voice/recording-status\" action=\"/voice/transfer-status?emergency=1&amp;lang=es\"><Number>+19723099156</Number></Dial>\n</Response>"
+        }
+      }
+    },
+    {
+      "case": "dtmf_9",
+      "firstTurn": {
+        "sentAtUtc": "2026-12-18T14:00:46.723Z",
+        "receivedAtUtc": "2026-12-18T14:00:46.874Z",
+        "request": {
+          "method": "POST",
+          "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/voice/handle",
+          "headers": {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Content-Length": 86,
+            "X-Forwarded-Proto": "https",
+            "Host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+            "X-Twilio-Signature": "[REDACTED_SIGNATURE_OR_TOKEN]"
+          },
+          "form": {
+            "CallSid": "CA_LIVE_FT_dtmf_9_1797602446723",
+            "From": "+1214555XXXX",
+            "To": "+14699166767",
+            "Digits": "9"
+          }
+        },
+        "response": {
+          "statusCode": 200,
+          "headers": {
+            "content-type": "text/xml",
+            "x-emergency-triggered": "true",
+            "x-emergency-persisted": "true",
+            "x-emergency-receipt-id": "EMERG-1797602526386-b10a8d",
+            "x-emergency-storage-backend": "gcp_firestore",
+            "x-emergency-persisted-at": "2026-12-18T14:02:06.441313Z",
+            "date": "Fri, 18 Dec 2026 14:02:06 GMT",
+            "server": "Google Frontend",
+            "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+            "transfer-encoding": "chunked"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Joanna-Neural\">Before anything else: if anyone is unconscious, not breathing, injured, trapped, or the vehicle is smoking or on fire, please hang up and call 9 1 1 right now and move everyone to a safe distance. If you do not require 9 1 1 emergency services and need escalation assistance, we are ringing the pilot escalation desk now; if unanswered after twenty seconds, an urgent callback alert is logged automatically.</Say>\n  <Say voice=\"Polly.Lupe-Neural\">Antes que nada: si alguien está inconsciente, no respira, está herido, atrapado o el vehículo está echando humo o en llamas, por favor cuelgue y llame al 9 1 1 ahora mismo y aléjense a una distancia segura. Si no requiere servicios del 9 1 1 y necesita asistencia de escalamiento, estamos marcando a la mesa de escalamiento del piloto; si no hay respuesta en veinte segundos, se registrará automáticamente una alerta urgente.</Say>\n  <Dial timeout=\"20\" record=\"record-from-answer-dual\" recordingStatusCallback=\"/voice/recording-status\" action=\"/voice/transfer-status?emergency=1&amp;lang=en\"><Number>+19723099156</Number></Dial>\n</Response>"
+        }
+      },
+      "firstTurnDurableStorageReceipt": {
+        "ok": true,
+        "serviceRevision": "angel-voice-server-00201-ghl",
+        "emergencyEvent": {
+          "utteranceRedacted": "",
+          "callSid": "CA_LIVE_FT_dtmf_9_1797602446723",
+          "createdAt": "2026-12-18T14:02:06.386Z",
+          "serviceRevision": "angel-voice-server-00201-ghl",
+          "id": "EMERG-1797602526386-b10a8d",
+          "persistedAtUtc": "2026-12-18T14:02:06.386Z",
+          "fromMasked": "+1 (***) ***-0140",
+          "languageMode": "bilingual",
+          "status": "LIFE_SAFETY_911_DIRECTIVE_ISSUED",
+          "triggerType": "DTMF_9",
+          "toDid": "+14699166767",
+          "_firestoreName": "projects/gravityclaw-hub-2026/databases/(default)/documents/emergency_events/EMERG-1797602526386-b10a8d",
+          "_firestoreUpdateTime": "2026-12-18T14:02:06.441313Z",
+          "_storageBackend": "gcp_firestore"
+        }
+      },
+      "midCallOpeningTurn": {
+        "sentAtUtc": "2026-12-18T14:00:46.962Z",
+        "receivedAtUtc": "2026-12-18T14:00:47.178Z",
+        "request": {
+          "method": "POST",
+          "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/voice",
+          "headers": {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Content-Length": 77,
+            "X-Forwarded-Proto": "https",
+            "Host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+            "X-Twilio-Signature": "[REDACTED_SIGNATURE_OR_TOKEN]"
+          },
+          "form": {
+            "CallSid": "CA_LIVE_MC_dtmf_9_1797602446962",
+            "From": "+1214555XXXX",
+            "To": "+14699166767"
+          }
+        },
+        "response": {
+          "statusCode": 200,
+          "headers": {
+            "content-type": "text/xml",
+            "date": "Fri, 18 Dec 2026 14:02:06 GMT",
+            "server": "Google Frontend",
+            "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+            "transfer-encoding": "chunked"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Start><Recording recordingStatusCallback=\"/voice/recording-status\" recordingStatusCallbackEvent=\"completed\"/></Start>\n  <Gather input=\"speech dtmf\" timeout=\"10\" speechTimeout=\"4\" actionOnEmptyResult=\"true\" bargeIn=\"true\" speechModel=\"phone_call\" enhanced=\"true\" hints=\"policy number, claim, accident, collision, hail, flood, theft, tow, towing, vehicle, injury, injuries, police report, photos, español, demo, question, questions, how does this work, what is this, Guidewire, Duck Creek, integration, audit, AxiRate, Spanish, Matthew, Agent Angel, ready, start\" action=\"/voice/handle\" method=\"POST\" language=\"en-US\">\n    <Say voice=\"Polly.Joanna-Neural\">Hi, I&apos;m AI Agent Angel with AI Agent Angel Auto Claims Insurance, your 24/7 AI Claims Specialist. This call is recorded for quality, compliance, and instant First Notice of Loss documentation. I will capture your claim details end-to-end and generate your instant claim file. Before we begin, is it okay to text you back on this number ending in 0 1 4 1 with your <phoneme alphabet=\"ipa\" ph=\"laɪv\">live</phoneme> dashboard and photo upload link?</Say>\n    <Pause length=\"1\"/>\n  </Gather>\n  <Redirect method=\"POST\">/voice/handle</Redirect>\n</Response>"
+        }
+      },
+      "midCallEmergencyTurn": {
+        "sentAtUtc": "2026-12-18T14:00:47.179Z",
+        "receivedAtUtc": "2026-12-18T14:00:47.344Z",
+        "request": {
+          "method": "POST",
+          "url": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/voice/handle",
+          "headers": {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Content-Length": 86,
+            "X-Forwarded-Proto": "https",
+            "Host": "angel-voice-server-yjckvdlrga-uc.a.run.app",
+            "X-Twilio-Signature": "[REDACTED_SIGNATURE_OR_TOKEN]"
+          },
+          "form": {
+            "CallSid": "CA_LIVE_MC_dtmf_9_1797602446962",
+            "From": "+1214555XXXX",
+            "To": "+14699166767",
+            "Digits": "9"
+          }
+        },
+        "response": {
+          "statusCode": 200,
+          "headers": {
+            "content-type": "text/xml",
+            "x-emergency-triggered": "true",
+            "x-emergency-persisted": "true",
+            "x-emergency-receipt-id": "EMERG-1797602526867-49d888",
+            "x-emergency-storage-backend": "gcp_firestore",
+            "x-emergency-persisted-at": "2026-12-18T14:02:06.918458Z",
+            "date": "Fri, 18 Dec 2026 14:02:06 GMT",
+            "server": "Google Frontend",
+            "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+            "transfer-encoding": "chunked"
+          },
+          "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Joanna-Neural\">Before anything else: if anyone is unconscious, not breathing, injured, trapped, or the vehicle is smoking or on fire, please hang up and call 9 1 1 right now and move everyone to a safe distance. If you do not require 9 1 1 emergency services and need escalation assistance, we are ringing the pilot escalation desk now; if unanswered after twenty seconds, an urgent callback alert is logged automatically.</Say>\n  <Dial timeout=\"20\" record=\"record-from-answer-dual\" recordingStatusCallback=\"/voice/recording-status\" action=\"/voice/transfer-status?emergency=1&amp;lang=en\"><Number>+19723099156</Number></Dial>\n</Response>"
+        }
+      }
+    }
+  ]
+}

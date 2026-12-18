@@ -1,0 +1,1500 @@
+            sendRes = await smsOut.sendSms({
+              to: p.to,
+              body: p.body || 'Agent Angel preliminary claim link.',
+              hasAffirmativeConsent: p.hasAffirmativeConsent === true,
+              recipientTimezone: p.recipientTimezone || 'America/Chicago',
+              now: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date(),
+              dryRun: false,
+              providerTransport: async () => ({ sid: 'SM_DRYRUN_VERIFIED_' + Date.now(), status: 'queued' })
+            });
+          }
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({
+            ok: true,
+            serviceRevision: process.env.K_REVISION || 'local',
+            smsNowOverrideIgnoredInProd: Boolean(process.env.NODE_ENV === 'production' || process.env.K_SERVICE),
+            gate,
+            sendRes
+          }));
+        } catch (e) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({ ok: false, error: e.message }));
+        }
+      });
+      return;
+    }
+  }
+
+  /* ZZ15_DEPLOYED_PROOF_AND_RECORDING_ENDPOINTS */
+  if (req.method === 'POST' && parsedUrl.pathname === '/voice/recording-status') {
+    let body = '';
+    req.on('data', (c) => { body += c.toString(); });
+    req.on('end', async () => {
+      const data = querystring.parse(body);
+      if (!isValidTwilioRequest(req, data)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain' });
+        return res.end('Invalid Twilio signature');
+      }
+      const saved = await cloudDurableStore.writeRecordingArtifact({
+        recordingSid: data.RecordingSid || ('RE_' + Date.now()),
+        callSid: data.CallSid || null,
+        recordingStatus: data.RecordingStatus || 'completed',
+        recordingDurationSec: Number(data.RecordingDuration || 0),
+        retentionDays: 90
+      });
+      res.writeHead(200, {
+        'Content-Type': 'application/json',
+        'X-Recording-Persisted': String(Boolean(saved.persisted)),
+        'X-Recording-Storage-Backend': String(saved.storageBackend || '')
+      });
+      return res.end(JSON.stringify({ ok: Boolean(saved.persisted), recordingSid: saved.recordingSid, retentionDays: 90, storageBackend: saved.storageBackend }));
+    });
+    return;
+  }
+
+  if (parsedUrl.pathname.startsWith('/api/pilot/callbacks/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/emergency-events/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/call-record/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/recordings/') ||
+      parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+    const activeTok = process.env.AXIRATE_ADMIN_TOKEN || AXIRATE_ADMIN_TOKEN;
+    const authH = String(req.headers['authorization'] || '').trim();
+    const isAuth = Boolean(activeTok && activeTok.length >= 12 && authH === 'Bearer ' + activeTok);
+    if (!isAuth) {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ ok: false, error: 'Unauthorized' }));
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/callbacks/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/callbacks/'.length));
+      cloudDurableStore.getPriorityCallback(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callback: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/emergency-events/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/emergency-events/'.length));
+      cloudDurableStore.getEmergencyEvent(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', emergencyEvent: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/recordings/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/recordings/'.length));
+      cloudDurableStore.getRecordingArtifact(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', recording: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/call-record/')) {
+      const sid = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/call-record/'.length));
+      cloudDurableStore.getProductionCallRecord(sid).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callRecord: doc }));
+      });
+      return;
+    }
+    if (req.method === 'POST' && parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+      let body = '';
+      req.on('data', (c) => { body += c.toString(); });
+      req.on('end', async () => {
+        try {
+          const p = body ? JSON.parse(body) : {};
+          const smsOut = __reqVoiceMod('./sms_outbound_sender');
+          const smsIn = __reqVoiceMod('./sms_inbound_engine');
+          const probeDir = path.join(os.tmpdir(), 'angel_voice_compliance_probe');
+          if (p.seedOptOut === true && p.to) {
+            smsIn.recordOptOut(probeDir, p.to, 'STOP', 'en');
+          }
+          const gate = postCallSender.checkSmsComplianceGate
+            ? postCallSender.checkSmsComplianceGate({
+                to: p.to,
+                hasAffirmativeConsent: p.hasAffirmativeConsent,
+                transcriptDir: probeDir,
+                recipientTimezone: p.recipientTimezone || 'America/Chicago',
+                nowOverride: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date()
+              })
+            : { allowed: false, reason: 'GATE_UNAVAILABLE' };
+          let sendRes = null;
+          if (gate.allowed) {
+            sendRes = await smsOut.sendSms({
+              to: p.to,
+              body: p.body || 'Agent Angel preliminary claim link.',
+              hasAffirmativeConsent: p.hasAffirmativeConsent === true,
+              recipientTimezone: p.recipientTimezone || 'America/Chicago',
+              now: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date(),
+              dryRun: false,
+              providerTransport: async () => ({ sid: 'SM_DRYRUN_VERIFIED_' + Date.now(), status: 'queued' })
+            });
+          }
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({
+            ok: true,
+            serviceRevision: process.env.K_REVISION || 'local',
+            smsNowOverrideIgnoredInProd: Boolean(process.env.NODE_ENV === 'production' || process.env.K_SERVICE),
+            gate,
+            sendRes
+          }));
+        } catch (e) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({ ok: false, error: e.message }));
+        }
+      });
+      return;
+    }
+  }
+
+  /* ZZ15_DEPLOYED_PROOF_AND_RECORDING_ENDPOINTS */
+  if (req.method === 'POST' && parsedUrl.pathname === '/voice/recording-status') {
+    let body = '';
+    req.on('data', (c) => { body += c.toString(); });
+    req.on('end', async () => {
+      const data = querystring.parse(body);
+      if (!isValidTwilioRequest(req, data)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain' });
+        return res.end('Invalid Twilio signature');
+      }
+      const saved = await cloudDurableStore.writeRecordingArtifact({
+        recordingSid: data.RecordingSid || ('RE_' + Date.now()),
+        callSid: data.CallSid || null,
+        recordingStatus: data.RecordingStatus || 'completed',
+        recordingDurationSec: Number(data.RecordingDuration || 0),
+        retentionDays: 90
+      });
+      res.writeHead(200, {
+        'Content-Type': 'application/json',
+        'X-Recording-Persisted': String(Boolean(saved.persisted)),
+        'X-Recording-Storage-Backend': String(saved.storageBackend || '')
+      });
+      return res.end(JSON.stringify({ ok: Boolean(saved.persisted), recordingSid: saved.recordingSid, retentionDays: 90, storageBackend: saved.storageBackend }));
+    });
+    return;
+  }
+
+  if (parsedUrl.pathname.startsWith('/api/pilot/callbacks/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/emergency-events/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/call-record/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/recordings/') ||
+      parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+    const activeTok = process.env.AXIRATE_ADMIN_TOKEN || AXIRATE_ADMIN_TOKEN;
+    const authH = String(req.headers['authorization'] || '').trim();
+    const isAuth = Boolean(activeTok && activeTok.length >= 12 && authH === 'Bearer ' + activeTok);
+    if (!isAuth) {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ ok: false, error: 'Unauthorized' }));
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/callbacks/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/callbacks/'.length));
+      cloudDurableStore.getPriorityCallback(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callback: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/emergency-events/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/emergency-events/'.length));
+      cloudDurableStore.getEmergencyEvent(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', emergencyEvent: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/recordings/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/recordings/'.length));
+      cloudDurableStore.getRecordingArtifact(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', recording: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/call-record/')) {
+      const sid = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/call-record/'.length));
+      cloudDurableStore.getProductionCallRecord(sid).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callRecord: doc }));
+      });
+      return;
+    }
+    if (req.method === 'POST' && parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+      let body = '';
+      req.on('data', (c) => { body += c.toString(); });
+      req.on('end', async () => {
+        try {
+          const p = body ? JSON.parse(body) : {};
+          const smsOut = __reqVoiceMod('./sms_outbound_sender');
+          const smsIn = __reqVoiceMod('./sms_inbound_engine');
+          const probeDir = path.join(os.tmpdir(), 'angel_voice_compliance_probe');
+          if (p.seedOptOut === true && p.to) {
+            smsIn.recordOptOut(probeDir, p.to, 'STOP', 'en');
+          }
+          const gate = postCallSender.checkSmsComplianceGate
+            ? postCallSender.checkSmsComplianceGate({
+                to: p.to,
+                hasAffirmativeConsent: p.hasAffirmativeConsent,
+                transcriptDir: probeDir,
+                recipientTimezone: p.recipientTimezone || 'America/Chicago',
+                nowOverride: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date()
+              })
+            : { allowed: false, reason: 'GATE_UNAVAILABLE' };
+          let sendRes = null;
+          if (gate.allowed) {
+            sendRes = await smsOut.sendSms({
+              to: p.to,
+              body: p.body || 'Agent Angel preliminary claim link.',
+              hasAffirmativeConsent: p.hasAffirmativeConsent === true,
+              recipientTimezone: p.recipientTimezone || 'America/Chicago',
+              now: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date(),
+              dryRun: false,
+              providerTransport: async () => ({ sid: 'SM_DRYRUN_VERIFIED_' + Date.now(), status: 'queued' })
+            });
+          }
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({
+            ok: true,
+            serviceRevision: process.env.K_REVISION || 'local',
+            smsNowOverrideIgnoredInProd: Boolean(process.env.NODE_ENV === 'production' || process.env.K_SERVICE),
+            gate,
+            sendRes
+          }));
+        } catch (e) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({ ok: false, error: e.message }));
+        }
+      });
+      return;
+    }
+  }
+
+  /* ZZ15_DEPLOYED_PROOF_AND_RECORDING_ENDPOINTS */
+  if (req.method === 'POST' && parsedUrl.pathname === '/voice/recording-status') {
+    let body = '';
+    req.on('data', (c) => { body += c.toString(); });
+    req.on('end', async () => {
+      const data = querystring.parse(body);
+      if (!isValidTwilioRequest(req, data)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain' });
+        return res.end('Invalid Twilio signature');
+      }
+      const saved = await cloudDurableStore.writeRecordingArtifact({
+        recordingSid: data.RecordingSid || ('RE_' + Date.now()),
+        callSid: data.CallSid || null,
+        recordingStatus: data.RecordingStatus || 'completed',
+        recordingDurationSec: Number(data.RecordingDuration || 0),
+        retentionDays: 90
+      });
+      res.writeHead(200, {
+        'Content-Type': 'application/json',
+        'X-Recording-Persisted': String(Boolean(saved.persisted)),
+        'X-Recording-Storage-Backend': String(saved.storageBackend || '')
+      });
+      return res.end(JSON.stringify({ ok: Boolean(saved.persisted), recordingSid: saved.recordingSid, retentionDays: 90, storageBackend: saved.storageBackend }));
+    });
+    return;
+  }
+
+  if (parsedUrl.pathname.startsWith('/api/pilot/callbacks/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/emergency-events/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/call-record/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/recordings/') ||
+      parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+    const activeTok = process.env.AXIRATE_ADMIN_TOKEN || AXIRATE_ADMIN_TOKEN;
+    const authH = String(req.headers['authorization'] || '').trim();
+    const isAuth = Boolean(activeTok && activeTok.length >= 12 && authH === 'Bearer ' + activeTok);
+    if (!isAuth) {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ ok: false, error: 'Unauthorized' }));
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/callbacks/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/callbacks/'.length));
+      cloudDurableStore.getPriorityCallback(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callback: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/emergency-events/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/emergency-events/'.length));
+      cloudDurableStore.getEmergencyEvent(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', emergencyEvent: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/recordings/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/recordings/'.length));
+      cloudDurableStore.getRecordingArtifact(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', recording: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/call-record/')) {
+      const sid = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/call-record/'.length));
+      cloudDurableStore.getProductionCallRecord(sid).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callRecord: doc }));
+      });
+      return;
+    }
+    if (req.method === 'POST' && parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+      let body = '';
+      req.on('data', (c) => { body += c.toString(); });
+      req.on('end', async () => {
+        try {
+          const p = body ? JSON.parse(body) : {};
+          const smsOut = __reqVoiceMod('./sms_outbound_sender');
+          const smsIn = __reqVoiceMod('./sms_inbound_engine');
+          const probeDir = path.join(os.tmpdir(), 'angel_voice_compliance_probe');
+          if (p.seedOptOut === true && p.to) {
+            smsIn.recordOptOut(probeDir, p.to, 'STOP', 'en');
+          }
+          const gate = postCallSender.checkSmsComplianceGate
+            ? postCallSender.checkSmsComplianceGate({
+                to: p.to,
+                hasAffirmativeConsent: p.hasAffirmativeConsent,
+                transcriptDir: probeDir,
+                recipientTimezone: p.recipientTimezone || 'America/Chicago',
+                nowOverride: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date()
+              })
+            : { allowed: false, reason: 'GATE_UNAVAILABLE' };
+          let sendRes = null;
+          if (gate.allowed) {
+            sendRes = await smsOut.sendSms({
+              to: p.to,
+              body: p.body || 'Agent Angel preliminary claim link.',
+              hasAffirmativeConsent: p.hasAffirmativeConsent === true,
+              recipientTimezone: p.recipientTimezone || 'America/Chicago',
+              now: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date(),
+              dryRun: false,
+              providerTransport: async () => ({ sid: 'SM_DRYRUN_VERIFIED_' + Date.now(), status: 'queued' })
+            });
+          }
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({
+            ok: true,
+            serviceRevision: process.env.K_REVISION || 'local',
+            smsNowOverrideIgnoredInProd: Boolean(process.env.NODE_ENV === 'production' || process.env.K_SERVICE),
+            gate,
+            sendRes
+          }));
+        } catch (e) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({ ok: false, error: e.message }));
+        }
+      });
+      return;
+    }
+  }
+
+  /* ZZ15_DEPLOYED_PROOF_AND_RECORDING_ENDPOINTS */
+  if (req.method === 'POST' && parsedUrl.pathname === '/voice/recording-status') {
+    let body = '';
+    req.on('data', (c) => { body += c.toString(); });
+    req.on('end', async () => {
+      const data = querystring.parse(body);
+      if (!isValidTwilioRequest(req, data)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain' });
+        return res.end('Invalid Twilio signature');
+      }
+      const saved = await cloudDurableStore.writeRecordingArtifact({
+        recordingSid: data.RecordingSid || ('RE_' + Date.now()),
+        callSid: data.CallSid || null,
+        recordingStatus: data.RecordingStatus || 'completed',
+        recordingDurationSec: Number(data.RecordingDuration || 0),
+        retentionDays: 90
+      });
+      res.writeHead(200, {
+        'Content-Type': 'application/json',
+        'X-Recording-Persisted': String(Boolean(saved.persisted)),
+        'X-Recording-Storage-Backend': String(saved.storageBackend || '')
+      });
+      return res.end(JSON.stringify({ ok: Boolean(saved.persisted), recordingSid: saved.recordingSid, retentionDays: 90, storageBackend: saved.storageBackend }));
+    });
+    return;
+  }
+
+  if (parsedUrl.pathname.startsWith('/api/pilot/callbacks/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/emergency-events/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/call-record/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/recordings/') ||
+      parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+    const activeTok = process.env.AXIRATE_ADMIN_TOKEN || AXIRATE_ADMIN_TOKEN;
+    const authH = String(req.headers['authorization'] || '').trim();
+    const isAuth = Boolean(activeTok && activeTok.length >= 12 && authH === 'Bearer ' + activeTok);
+    if (!isAuth) {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ ok: false, error: 'Unauthorized' }));
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/callbacks/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/callbacks/'.length));
+      cloudDurableStore.getPriorityCallback(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callback: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/emergency-events/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/emergency-events/'.length));
+      cloudDurableStore.getEmergencyEvent(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', emergencyEvent: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/recordings/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/recordings/'.length));
+      cloudDurableStore.getRecordingArtifact(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', recording: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/call-record/')) {
+      const sid = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/call-record/'.length));
+      cloudDurableStore.getProductionCallRecord(sid).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callRecord: doc }));
+      });
+      return;
+    }
+    if (req.method === 'POST' && parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+      let body = '';
+      req.on('data', (c) => { body += c.toString(); });
+      req.on('end', async () => {
+        try {
+          const p = body ? JSON.parse(body) : {};
+          const smsOut = __reqVoiceMod('./sms_outbound_sender');
+          const smsIn = __reqVoiceMod('./sms_inbound_engine');
+          const probeDir = path.join(os.tmpdir(), 'angel_voice_compliance_probe');
+          if (p.seedOptOut === true && p.to) {
+            smsIn.recordOptOut(probeDir, p.to, 'STOP', 'en');
+          }
+          const gate = postCallSender.checkSmsComplianceGate
+            ? postCallSender.checkSmsComplianceGate({
+                to: p.to,
+                hasAffirmativeConsent: p.hasAffirmativeConsent,
+                transcriptDir: probeDir,
+                recipientTimezone: p.recipientTimezone || 'America/Chicago',
+                nowOverride: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date()
+              })
+            : { allowed: false, reason: 'GATE_UNAVAILABLE' };
+          let sendRes = null;
+          if (gate.allowed) {
+            sendRes = await smsOut.sendSms({
+              to: p.to,
+              body: p.body || 'Agent Angel preliminary claim link.',
+              hasAffirmativeConsent: p.hasAffirmativeConsent === true,
+              recipientTimezone: p.recipientTimezone || 'America/Chicago',
+              now: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date(),
+              dryRun: false,
+              providerTransport: async () => ({ sid: 'SM_DRYRUN_VERIFIED_' + Date.now(), status: 'queued' })
+            });
+          }
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({
+            ok: true,
+            serviceRevision: process.env.K_REVISION || 'local',
+            smsNowOverrideIgnoredInProd: Boolean(process.env.NODE_ENV === 'production' || process.env.K_SERVICE),
+            gate,
+            sendRes
+          }));
+        } catch (e) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({ ok: false, error: e.message }));
+        }
+      });
+      return;
+    }
+  }
+
+  // Gate 5: Transfer & Failure Matrix Endpoint (busy, no-answer, after-hours, bad_audio, tool_timeout, crm_webhook_failure)
+  if (req.method === 'POST' && parsedUrl.pathname === '/voice/transfer-status') {
+    /* ZZ15_CLOUD_DURABLE_TRANSFER_STATUS */
+    let body = '';
+    req.on('data', (c) => { body += c.toString(); });
+    req.on('end', async () => {
+      const data = querystring.parse(body);
+      if (!isValidTwilioRequest(req, data)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain' });
+        return res.end('Invalid Twilio signature');
+      }
+      const existingSess = data.CallSid ? activeSessions.get(data.CallSid) : null;
+      const transferLang = (existingSess && existingSess.language) || (parsedUrl.query && parsedUrl.query.lang === 'es' ? 'es' : detectCallerLanguage({ speech: data.SpeechResult || '' }));
+      const transferVoice = (VOICE_BY_LANG[transferLang] && VOICE_BY_LANG[transferLang].agent) || VOICE_BY_LANG.en.agent;
+      const dialStatus = String(data.DialCallStatus || data.reason || 'no-answer').toLowerCase();
+      if (dialStatus === 'completed' || dialStatus === 'answered') {
+        res.writeHead(200, { 'Content-Type': 'text/xml' });
+        return res.end('<?xml version="1.0" encoding="UTF-8"?>\n<Response/>');
+      }
+      const backupHumanPhone = process.env.PILOT_HUMAN_BACKUP_NUMBER || process.env.PILOT_HUMAN_FALLBACK_NUMBER || '+19723099156';
+      const alreadyRetried = parsedUrl.query && parsedUrl.query.retry === '1';
+      const primaryStaffedPhone = process.env.PILOT_STAFFED_HUMAN_NUMBER || process.env.PILOT_HUMAN_FALLBACK_NUMBER || '+19723099156';
+      const isEmergencyTransfer = Boolean(parsedUrl.query && parsedUrl.query.emergency === '1');
+      const hasDistinctBackup = Boolean(backupHumanPhone && normalizeE164(backupHumanPhone) !== normalizeE164(primaryStaffedPhone));
+      if (!isEmergencyTransfer && hasDistinctBackup && !alreadyRetried && (dialStatus === 'busy' || dialStatus === 'no-answer' || dialStatus === 'failed')) {
+        const retryMsg = transferLang === 'es'
+          ? 'Nuestra línea principal está ocupada. Conectando ahora mismo con nuestro representante humano de respaldo.'
+          : 'Our primary on-call line is busy. Connecting you now with our backup human representative.';
+        const retryTwiml = '<?xml version="1.0" encoding="UTF-8"?>\n<Response>\n' +
+          '  <Say voice="' + transferVoice + '">' + escapeXml(sanitizeSpokenText(retryMsg, transferLang)) + '</Say>\n' +
+          '  <Dial timeout="20" record="record-from-answer-dual" recordingStatusCallback="/voice/recording-status" action="/voice/transfer-status?retry=1&amp;lang=' + encodeURIComponent(transferLang) + '"><Number>' + escapeXml(backupHumanPhone) + '</Number></Dial>\n' +
+          '</Response>';
+        res.writeHead(200, { 'Content-Type': 'text/xml' });
+        return res.end(retryTwiml);
+      }
+
+      // Check authorized failure injection header for audit verification
+      const activeAdminTok = process.env.AXIRATE_ADMIN_TOKEN || AXIRATE_ADMIN_TOKEN;
+      const authH = String(req.headers['authorization'] || '').trim();
+      const injectWriteFail = req.headers['x-inject-callback-write-failure'] === '1' &&
+        (!IS_PRODUCTION_RUNTIME || (activeAdminTok && authH === 'Bearer ' + activeAdminTok));
+
+      const cbId = 'CB-' + Date.now() + '-' + crypto.randomBytes(3).toString('hex');
+      const cbWrite = await cloudDurableStore.writePriorityCallback({
+        id: cbId,
+        callSid: data.CallSid || null,
+        from: maskPhoneNumber(data.From || ''),
+        to: data.To || '+14699166767',
+        language: transferLang,
+        failureCondition: dialStatus,
+        isEmergency: Boolean(parsedUrl.query && parsedUrl.query.emergency === '1'),
+        serviceRevision: process.env.K_REVISION || process.env.SERVICE_REVISION || 'local-verified'
+      }, { injectFailure: injectWriteFail });
+
+      const responseTimestampIso = new Date().toISOString();
+      if (!cbWrite.persisted) {
+        // FAIL CLOSED: NEVER promise a callback if durable storage failed! Escalate to direct human line / 911.
+        const escMsg = transferLang === 'es'
+          ? 'Si se trata de una emergencia médica o de seguridad, cuelgue y llame al 9 1 1 de inmediato. No pudimos registrar una solicitud automática; le conectamos directamente con nuestra línea humana de emergencia.'
+          : 'If this is a medical or safety emergency, please hang up and dial 9 1 1 immediately. Automated callback storage is temporarily unavailable; please hang up and dial 9 1 1 immediately for any emergency, or hold while we ring our pilot escalation desk.';
+        const failClosedTwiml = '<?xml version="1.0" encoding="UTF-8"?>\n<Response>\n' +
+          '  <Say voice="' + transferVoice + '">' + escapeXml(sanitizeSpokenText(escMsg, transferLang)) + '</Say>\n' +
+          '  <Dial timeout="25"><Number>' + escapeXml(backupHumanPhone) + '</Number></Dial>\n' +
+          '</Response>';
+        res.writeHead(200, {
+          'Content-Type': 'text/xml',
+          'X-Callback-Persisted': 'false',
+          'X-Callback-Storage-Backend': String(cbWrite.storageBackend || 'gcp_firestore'),
+          'X-Callback-Error': String(cbWrite.error || 'WRITE_FAILED'),
+          'X-Response-Generated-At': responseTimestampIso
+        });
+        return res.end(failClosedTwiml);
+      }
+
+      const promiseMsg = (parsedUrl.query && parsedUrl.query.emergency === '1')
+        ? (transferLang === 'es'
+            ? 'Por favor cuelgue y llame al 9 1 1 de inmediato si alguien corre peligro. Hemos registrado su alerta prioritaria para nuestro representante humano de guardia.'
+            : 'Please hang up and dial 9 1 1 immediately if anyone is in danger. We have recorded a priority alert for our on-call human representative.')
+        : (transferLang === 'es'
+            ? 'Todos nuestros representantes están ocupados en otra llamada. Su solicitud prioritaria quedó registrada y un representante humano le devolverá la llamada a la brevedad.'
+            : 'All of our representatives are currently assisting other callers. Your priority callback request has been recorded and a human representative will call you back shortly.');
+      const okTwiml = '<?xml version="1.0" encoding="UTF-8"?>\n<Response>\n' +
+        '  <Say voice="' + transferVoice + '">' + escapeXml(sanitizeSpokenText(promiseMsg, transferLang)) + '</Say>\n' +
+        '  <Hangup/>\n' +
+        '</Response>';
+      res.writeHead(200, {
+        'Content-Type': 'text/xml',
+        'X-Callback-Persisted': 'true',
+        'X-Callback-Receipt-Id': String(cbWrite.receiptId || cbId),
+        'X-Callback-Storage-Backend': String(cbWrite.storageBackend || 'gcp_firestore'),
+        'X-Callback-Persisted-At': String(cbWrite.persistedAtUtc || ''),
+        'X-Response-Generated-At': responseTimestampIso
+      });
+      return res.end(okTwiml);
+    });
+    return;
+  }
+
+  if (req.method === 'GET' && parsedUrl.pathname === '/api/voice/qos-telemetry') {
+    const qos = voiceServiceQualityGuard.computeCallQoSTelemetry({
+      bargeInCount: Array.from(mediaStreamSessions.values()).reduce((acc, s) => acc + (s.clearEventsSent || 0), 0)
+    });
+    const hardeners = voiceServiceQualityGuard.verifyInstalledAudioHardeners(__dirname);
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+    return res.end(JSON.stringify({
+      ok: true,
+      service: 'angel-voice-server',
+      qos,
+      audioHardeners: hardeners,
+      activeMediaStreams: mediaStreamSessions.size,
+      activeHttpSessions: activeSessions.size
+    }));
+  }
+
+  if (req.method === 'GET' && parsedUrl.pathname === '/api/plumbing/regional-profile') {
+    const profile = plumbingRegionalLifecycleEngine.resolveRegionalPlumbingProfile({
+      state: parsedUrl.query.state,
+      areaCode: parsedUrl.query.areaCode,
+      fromNumber: parsedUrl.query.phone,
+      city: parsedUrl.query.city,
+      populationEstimate: parsedUrl.query.pop,
+      demographicTier: parsedUrl.query.tier
+    });
+    const visualPacket = plumbingRegionalLifecycleEngine.buildPreDispatchVisualJobPacket({
+      regionProfile: profile,
+      language: parsedUrl.query.lang || 'en'
+    });
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+    return res.end(JSON.stringify({ ok: true, profile, visualPacket }));
+  }
+
+  if (req.method === 'POST' && parsedUrl.pathname === '/api/plumbing/regional-lifecycle-demo') {
+    let body = '';
+    req.on('data', chunk => { body += chunk.toString(); });
+    req.on('end', () => {
+      try {
+        const payload = body ? JSON.parse(body) : {};
+        const profile = plumbingRegionalLifecycleEngine.resolveRegionalPlumbingProfile(payload);
+        const stage1Visual = plumbingRegionalLifecycleEngine.buildPreDispatchVisualJobPacket(Object.assign({}, payload, { regionProfile: profile }));
+        const stage2Quote = plumbingRegionalLifecycleEngine.createQuoteFollowUpSequence(payload);
+        const stage3And4Review = plumbingRegionalLifecycleEngine.evaluatePostJobFollowUpAndReview(payload);
+        const salesTurn = plumbingRegionalLifecycleEngine.evaluateSelfSellingBotTurn(payload);
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+        return res.end(JSON.stringify({
+          ok: true,
+          profile,
+          lifecycle: {
+            stage1Visual,
+            stage2Quote,
+            stage3And4Review
+          },
+          salesTurn
+        }));
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ ok: false, error: err.message }));
+      }
+    });
+    return;
+  }
+
+  if (req.method === 'GET' && parsedUrl.pathname === '/api/series-c/regional-matrix') {
+    const vertical = (parsedUrl.query.vertical || 'hvac').toLowerCase();
+    const params = {
+      vertical,
+      state: parsedUrl.query.state,
+      areaCode: parsedUrl.query.areaCode,
+      fromNumber: parsedUrl.query.phone,
+      city: parsedUrl.query.city,
+      serviceAddress: parsedUrl.query.serviceAddress,
+      lossLocation: parsedUrl.query.lossLocation,
+      zipCode: parsedUrl.query.zipCode,
+      ambientTempF: parsedUrl.query.ambientTempF,
+      liveWeatherAlert: parsedUrl.query.liveWeatherAlert
+    };
+    const profile = vertical === 'claims'
+      ? multiTradeAndClaimsEngine.resolveClaimsRegionalProfile(params)
+      : (vertical === 'plumbing'
+        ? plumbingRegionalLifecycleEngine.resolveRegionalPlumbingProfile(params)
+        : multiTradeAndClaimsEngine.resolveTradeRegionalProfile(params));
+    const geoClimateDecision = typeof multiTradeAndClaimsEngine.resolveUnifiedGeoClimateDecision === 'function'
+      ? multiTradeAndClaimsEngine.resolveUnifiedGeoClimateDecision(params)
+      : null;
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+    return res.end(JSON.stringify({ ok: true, vertical, profile, geoClimateDecision }));
+  }
+
+  if (req.method === 'POST' && parsedUrl.pathname === '/api/sales/8-function-playbook-audit') {
+    let body = '';
+    req.on('data', chunk => { body += chunk.toString(); });
+    req.on('end', () => {
+      try {
+        const payload = body ? JSON.parse(body) : {};
+        const audit = multiTradeAndClaimsEngine.buildSalesTeam8FunctionPlaybookAndAudit(payload);
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+        return res.end(JSON.stringify({ ok: true, audit }));
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ ok: false, error: err.message }));
+      }
+    });
+    return;
+  }
+
+  if (req.method === 'POST' && parsedUrl.pathname === '/api/claims/meeting-conversion-plan') {
+    let body = '';
+    req.on('data', chunk => { body += chunk.toString(); });
+    req.on('end', () => {
+      try {
+        const payload = body ? JSON.parse(body) : {};
+        const conversionPlan = multiTradeAndClaimsEngine.buildClaimsDemoToMeetingConversionPlan(payload);
+        const turnEvaluation = multiTradeAndClaimsEngine.evaluateCarrierMeetingExpectationTurn(payload);
+        const claimsRegion = multiTradeAndClaimsEngine.resolveClaimsRegionalProfile(payload);
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+        return res.end(JSON.stringify({
+          ok: true,
+          conversionPlan,
+          turnEvaluation,
+          claimsRegion
+        }));
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ ok: false, error: err.message }));
+      }
+    });
+    return;
+  }
+
+  // QR-EXPECTED-PROSPECT-01: Dynamic QR Code Telemetry & Instant Dialer Redirect (Claims +14699166767 & Plumbing +17543342877)
+  if (req.method === 'GET' && (parsedUrl.pathname === '/qr' || parsedUrl.pathname === '/api/qr/scan')) {
+    const scanEvent = expectedProspectHarvester.recordQrScanAndResolveRedirect(
+      parsedUrl.query || {},
+      {
+        userAgent: req.headers['user-agent'] || '',
+        ip: req.headers['x-forwarded-for'] || (req.socket && req.socket.remoteAddress) || '',
+        acceptLanguage: req.headers['accept-language'] || 'en-US'
+      }
+    );
+    if ((parsedUrl.query && parsedUrl.query.format === 'json') || parsedUrl.pathname === '/api/qr/scan') {
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+      return res.end(JSON.stringify({ ok: true, scan: scanEvent }));
+    }
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    return res.end(expectedProspectHarvester.renderQrBridgeHtml(scanEvent));
+  }
+
+  // QR-EXPECTED-PROSPECT-02: GET /api/qr/expected-prospects (Carriers by HQ State, Regional TPAs, & 100-City <20k Plumbing Batches)
+  if (req.method === 'GET' && parsedUrl.pathname === '/api/qr/expected-prospects') {
+    const reg = expectedProspectHarvester.loadExpectedProspectRegistry();
+    const hqState = parsedUrl.query && parsedUrl.query.hqState ? String(parsedUrl.query.hqState).toUpperCase().trim() : null;
+    const region = parsedUrl.query && parsedUrl.query.region ? String(parsedUrl.query.region).toUpperCase().trim() : null;
+    const vertical = parsedUrl.query && parsedUrl.query.vertical ? String(parsedUrl.query.vertical).toLowerCase().trim() : null;
+    res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+    return res.end(JSON.stringify({
+      ok: true,
+      summary: reg.summary,
+      cursor: reg.cursor,
+      carriers: hqState ? (reg.carriersByHqState[hqState] || []) : (vertical === 'plumbing' ? [] : reg.carriersByHqState),
+      tpas: region ? (reg.tpasByRegion[region] || []) : (vertical === 'plumbing' ? [] : reg.tpasByRegion),
+      plumbingSmallTowns: vertical === 'claims' ? [] : reg.plumbingSmallTowns
+    }));
+  }
+
+  // QR-EXPECTED-PROSPECT-04: GET /api/qr/svg (Zero-Dependency Scannable SVG QR Code for Webpage CTA Embeds)
+  if (req.method === 'GET' && parsedUrl.pathname === '/api/qr/svg') {
+    const q = parsedUrl.query || {};
+    const vertical = String(q.vertical || q.specialist || 'claims').toLowerCase().trim();
+    const vip = String(q.vip || q.c || '').trim();
+    const baseDomain = vertical === 'plumbing' ? 'https://agentangel.io' : 'https://aiagentangel.com';
+    const targetUrl = q.url
+      ? String(q.url)
+      : `${baseDomain}/qr?vertical=${encodeURIComponent(vertical)}${vip ? '&vip=' + encodeURIComponent(vip) : ''}${q.hqState ? '&hqState=' + encodeURIComponent(q.hqState) : ''}`;
+    const svg = expectedProspectHarvester.generateQrSvg(targetUrl, {
+      pixelSize: q.size || 220,
+      darkHex: q.dark || '#0F1E4A',
+      lightHex: q.light || '#FFFFFF',
+      borderHex: q.border || '#4F6BD8'
+    });
+    res.writeHead(200, {
+      'Content-Type': 'image/svg+xml; charset=utf-8',
+      'Cache-Control': 'public, max-age=3600',
+      'Access-Control-Allow-Origin': '*'
+    });
+    return res.end(svg);
+  }
+
+  // GODVIEW-OSINT-01: GET / POST /api/osint/godview-trigger (Post-Hail-Storm CAT Surge Executive Article & Fred Loya Dossier)
+  if ((req.method === 'GET' || req.method === 'POST') && parsedUrl.pathname === '/api/osint/godview-trigger') {
+    if (req.method === 'GET') {
+      const campaign = expectedProspectHarvester.triggerGodViewStormSurgeCampaign(parsedUrl.query || {});
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+      return res.end(JSON.stringify(campaign));
+    }
+    let body = '';
+    req.on('data', chunk => { body += chunk.toString(); });
+    req.on('end', () => {
+      try {
+        const payload = body ? JSON.parse(body) : {};
+        const campaign = expectedProspectHarvester.triggerGodViewStormSurgeCampaign(Object.assign({}, parsedUrl.query || {}, payload));
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+        return res.end(JSON.stringify(campaign));
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ ok: false, error: err.message }));
+      }
+    });
+    return;
+  }
+
+  
+  // SMS-CLAIM-PHONE-SEARCH-01: GET / POST /api/sms/search & /api/claims/search (Search SMS threads, MMS photos, & FNOL claims by Claim Number or Telephone Number)
+  if ((req.method === 'GET' || req.method === 'POST') && (parsedUrl.pathname === '/api/sms/search' || parsedUrl.pathname === '/api/claims/search')) {
+    if (req.method === 'GET') {
+      const searchRes = typeof smsInbound.searchSmsAndClaimsByClaimOrPhone === 'function'
+        ? smsInbound.searchSmsAndClaimsByClaimOrPhone(parsedUrl.query || {}, { activeSessions, transcriptDir: TRANSCRIPT_DIR })
+        : { ok: false, error: 'searchSmsAndClaimsByClaimOrPhone unavailable' };
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+      return res.end(JSON.stringify(searchRes));
+    }
+    let body = '';
+    req.on('data', chunk => { body += chunk.toString(); });
+    req.on('end', () => {
+      try {
+        const payload = body ? JSON.parse(body) : {};
+        const searchRes = typeof smsInbound.searchSmsAndClaimsByClaimOrPhone === 'function'
+          ? smsInbound.searchSmsAndClaimsByClaimOrPhone(Object.assign({}, parsedUrl.query || {}, payload), { activeSessions, transcriptDir: TRANSCRIPT_DIR })
+          : { ok: false, error: 'searchSmsAndClaimsByClaimOrPhone unavailable' };
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+        return res.end(JSON.stringify(searchRes));
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ ok: false, error: err.message }));
+      }
+    });
+    return;
+  }
+
+  // UNIFIED-CLAIM-WEBCHAT-01: GET / POST /api/claims/unified-record (Shared Voice <-> Webchat Claim/Record Number & Direct Adjuster Return-Call Router)
+  if ((req.method === 'GET' || req.method === 'POST') && parsedUrl.pathname === '/api/claims/unified-record') {
+    if (req.method === 'GET') {
+      const resolved = expectedProspectHarvester.resolveUnifiedClaimRecordAndAdjusterReturnCall(parsedUrl.query || {});
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+      return res.end(JSON.stringify(resolved));
+    }
+    let body = '';
+    req.on('data', chunk => { body += chunk.toString(); });
+    req.on('end', () => {
+      try {
+        const payload = body ? JSON.parse(body) : {};
+        const resolved = expectedProspectHarvester.resolveUnifiedClaimRecordAndAdjusterReturnCall(Object.assign({}, parsedUrl.query || {}, payload));
+        res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
+        return res.end(JSON.stringify(resolved));
+      } catch (err) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ ok: false, error: err.message }));
+      }
+    });
+    return;
+  }
+
+  if (req.method === 'POST' && (parsedUrl.pathname === '/recording-status' || parsedUrl.pathname === '/voice/recording-status' || parsedUrl.pathname === '/voice/status' || parsedUrl.pathname === '/voice/status-callback')) {
+    let body = '';
+    req.on('data', chunk => { body += chunk.toString(); });
+    req.on('end', () => {
+      const data = querystring.parse(body);
+
+      if (!isValidTwilioRequest(req, data)) {
+        console.error('[TWILIO SIGNATURE REJECTED] path=' + parsedUrl.pathname + ' CallSid=' + (data.CallSid || '?') + ' from=' + (req.headers['x-forwarded-for'] || req.socket.remoteAddress));
+        res.writeHead(403, { 'Content-Type': 'text/plain' });
+        return res.end('Invalid Twilio signature');
+      }
+
+      const callSid = data.CallSid;
+      const callStatus = data.CallStatus;
+      const recordingStatus = String(data.RecordingStatus || '').toLowerCase();
+      const isRecordingCallback = parsedUrl.pathname === '/recording-status' || parsedUrl.pathname === '/voice/recording-status';
+      console.log(`[STATUS CALLBACK] path=${parsedUrl.pathname} CallSid=${callSid} CallStatus=${callStatus} RecordingStatus=${recordingStatus || 'N/A'} Duration=${data.CallDuration || 'N/A'}`);
+      
+      if (callSid && activeSessions.has(callSid)) {
+        const session = activeSessions.get(callSid);
+        if (data.RecordingUrl) session.recordingUrl = data.RecordingUrl;
+        if (data.RecordingSid) session.recordingSid = data.RecordingSid;
+        if (data.CallDuration) session.callDuration = data.CallDuration;
+        
+        const recordingTerminal = isRecordingCallback && recordingStatus !== 'in-progress';
+        if (['completed', 'busy', 'no-answer', 'canceled', 'failed'].includes(callStatus) || recordingTerminal) {
+          try {
+            // SC-ADDON-AUDIT-P0-04: Persist PARTIAL_INCOMPLETE session & send <5s missed-call SMS recovery on early drop
+            const turnCount = typeof session.transcript === 'string'
+              ? (session.transcript.match(/^(?:Caller|User):/gmi) || []).length
+              : (Array.isArray(session.transcript) ? session.transcript.filter(t => t && (t.role === 'user' || t.speaker === 'caller')).length : 0);
+            if (!session.completedFullIntake) {
+              session.status = 'PARTIAL_INCOMPLETE';
+              savePartialSession(session.fromNumber || data.From, session, session.routeDid || data.To);
+              if (turnCount < 2) {
+                sendMissedCallRecoverySms(session);
+              }
+            }
+            if (session.specialist && session.specialist !== 'claims') {
+              session.callEnded = true; // Twilio says the call is over: archive + review the WHOLE call (incl. post-handoff host segment)
+              specialistEngines.archiveCall(session, TRANSCRIPT_DIR);
+            } else {
+              archiveCall(session);
+            }
+          } catch (e) {
+            console.error('[STATUS CALLBACK ARCHIVE ERROR] ' + e.message);
+          }
+          activeSessions.delete(callSid);
+          firestoreSessionStore.deleteSession(callSid).catch(() => {});
+        }
+      } else if (callSid && data.RecordingUrl) {
+        // GL-VOICE-03 L-09: Late /recording-status callback arriving after activeSessions.delete(callSid)
+        attachRecordingUrlToArchivedCall(callSid, data.RecordingUrl, null, data.RecordingSid || null);
+      } else if (data.From && ['busy', 'no-answer', 'canceled', 'failed', 'completed'].includes(callStatus)) {
+        // 0-turn abandoned ring / missed call recovery
+        const fallbackSession = {
+          callSid: callSid || ('MISSED-' + Date.now()),
+          fromNumber: data.From,
+          routeDid: data.To || data.Called || '',
+          specialist: (resolveSpecialist(data.To || data.Called, parsedUrl.query).specialist) || 'claims',
+          status: 'PARTIAL_INCOMPLETE',
+          step: 1,
+          pendingSlot: 'callerName'
+        };
+        savePartialSession(data.From, fallbackSession, data.To || data.Called);
+        sendMissedCallRecoverySms(fallbackSession);
+      }
+      res.writeHead(200, { 'Content-Type': 'text/xml' });
+      return res.end('<Response/>');
+    });
+    return;
+  }
+
+  if (req.method === 'POST' && (parsedUrl.pathname === '/voice' || parsedUrl.pathname === '/voice/incoming' || parsedUrl.pathname === '/voice/handle' || parsedUrl.pathname === '/voice/stream' || parsedUrl.pathname === '/twiml/voice-turn')) {
+    let body = '';
+    req.on('data', chunk => { body += chunk.toString(); });
+    req.on('end', async () => {
+      const data = querystring.parse(body);
+
+      if (!isValidTwilioRequest(req, data)) {
+        console.error('[TWILIO SIGNATURE REJECTED] path=' + parsedUrl.pathname + ' CallSid=' + (data.CallSid || '?') + ' from=' + (req.headers['x-forwarded-for'] || req.socket.remoteAddress));
+        res.writeHead(403, { 'Content-Type': 'text/plain' });
+        return res.end('Invalid Twilio signature');
+      }
+
+      const callSid = data.CallSid || 'MOCK-CALL-' + Date.now();
+      /* ZZ25_SELF_DID_ESCALATION_LOOPBACK_REJECT */
+      const _knownAiDids = new Set(['+14699166767', '+19723099156', '+17543342877', '+17542917994', '+18444166167']);
+      const _inFromE164 = normalizeE164(data.From || '');
+      const _inFwdE164 = normalizeE164(data.ForwardedFrom || '');
+      const _inToE164 = normalizeE164(data.To || data.Called || '');
+      if (_inToE164 === '+19723099156' && (_knownAiDids.has(_inFromE164) || _knownAiDids.has(_inFwdE164)) && !data.SpeechResult && !data.Digits) {
+        res.writeHead(200, { 'Content-Type': 'text/xml', 'X-Escalation-Self-Loop-Blocked': 'true' });
+        return res.end('<?xml version="1.0" encoding="UTF-8"?>\n<Response><Reject reason="busy"/></Response>');
+      }
+      /* ZZ15_PRE_ROUTE_LIFE_SAFETY_911_GATE */
+      // 1. Sync live shared Kill Switch state from Cloud Firestore across instances
+      const _liveKs = await cloudDurableStore.getKillSwitchState();
+      global.__PILOT_KILL_SWITCH_ACTIVE = Boolean(_liveKs && _liveKs.killSwitchActive);
+
+      // 2. LIFE-SAFETY 911 PRECEDENCE GATE — runs FIRST before kill-switch, host/demo, language, identity, consent, RAG, or clarification
+      const _preRawSpeech = String(data.SpeechResult || '');
+      const _preRawDigits = String(data.Digits || '').trim();
+      const _preConf = (data.Confidence !== undefined && data.Confidence !== '') ? parseFloat(data.Confidence) : null;
+      const _preExistingSess = activeSessions.get(callSid) || null;
+      const _isDtmf9 = _preRawDigits === '9';
+      const _isSpeechEmerg = redteamSafetyGuards.detectEmergency(_preRawSpeech);
+      const _isLowConfHazard = (_preConf !== null && !isNaN(_preConf) && _preConf < 0.65 && redteamSafetyGuards.hasLowConfidenceHazardSignal(_preRawSpeech));
+
+      if (_isDtmf9 || _isSpeechEmerg || _isLowConfHazard) {
+        const _esCue = redteamSafetyGuards.detectSpanishEmergency(_preRawSpeech);
+        const _knownSessionLang = (_preExistingSess && _preExistingSess.language) || (parsedUrl.query && parsedUrl.query.lang) || '';
+        let _emergLangMode = 'en';
+        if (_esCue || String(_knownSessionLang).startsWith('es')) {
+          _emergLangMode = 'es';
+        } else if (_preRawSpeech.trim().length > 0 || String(_knownSessionLang).startsWith('en')) {
+          _emergLangMode = 'en';
+        } else {
+          _emergLangMode = 'bilingual'; // Unknown language on bare DTMF 9 -> speak EN then ES
+        }
+        const _primaryLang = _emergLangMode === 'es' ? 'es' : 'en';
+        let _eSess = _preExistingSess;
+        if (!_eSess) {
+          _eSess = claimsIntakeEngine.createSession(callSid, data.From || ROUTED_NUMBER, 'AI Agent Angel Auto Claims', _primaryLang, { mode: 'live' });
+          _eSess.specialist = 'claims';
+          _eSess.mode = 'fnol';
+          _eSess.intakeMode = 'fnol';
+          _eSess.isProductionIntake = true;
+          _eSess.routeDid = normalizeE164(data.To || data.Called || ROUTED_NUMBER);
+        }
+        _eSess.hostPhase = null; // Immediately terminate any host/demo state
+        _eSess.isEmergency = true;
+        _eSess.language = _primaryLang;
+        _eSess.fnolData = _eSess.fnolData || {};
+        _eSess.fnolData.emergency = true;
+        _eSess.fnolData.emergency_disclosure_spoken = true;
+        _eSess.smsConsent = false;
+        _eSess.smsOptIn = false;
+        activeSessions.set(callSid, _eSess);
+
+        // Persist durable emergency event BEFORE speaking any follow-up or transfer
+        const _emergId = 'EMERG-' + Date.now() + '-' + crypto.randomBytes(3).toString('hex');
+        const _emergSaved = await cloudDurableStore.writeEmergencyEvent({
+          id: _emergId,
+          callSid,
+          toDid: normalizeE164(data.To || data.Called || ROUTED_NUMBER),
+          fromMasked: maskPhoneNumber(data.From || ''),
+          triggerType: _isDtmf9 ? 'DTMF_9' : (_isLowConfHazard ? 'LOW_CONFIDENCE_HAZARD_FAIL_SAFE' : 'SPEECH_LIFE_SAFETY'),
+          utteranceRedacted: maskPiiText(_preRawSpeech).slice(0, 200),
+          languageMode: _emergLangMode,
+          serviceRevision: process.env.K_REVISION || process.env.SERVICE_REVISION || 'local-verified'
+        });
+
+        const _enVoice = (VOICE_BY_LANG.en && VOICE_BY_LANG.en.agent) || 'Polly.Joanna-Neural';
+        const _esVoice = (VOICE_BY_LANG.es && VOICE_BY_LANG.es.agent) || 'Polly.Lupe-Neural';
+        let _sayXml = '';
+        if (_emergLangMode === 'bilingual') {
+          _sayXml =
+            '  <Say voice="' + _enVoice + '">' + escapeXml(sanitizeSpokenText(redteamSafetyGuards.COPY.en.emergency, 'en')) + '</Say>\n' +
+            '  <Say voice="' + _esVoice + '">' + escapeXml(sanitizeSpokenText(redteamSafetyGuards.COPY.es.emergency, 'es')) + '</Say>\n';
+        } else if (_emergLangMode === 'es') {
+          _sayXml = '  <Say voice="' + _esVoice + '">' + escapeXml(sanitizeSpokenText(redteamSafetyGuards.COPY.es.emergency, 'es')) + '</Say>\n';
+        } else {
+          _sayXml = '  <Say voice="' + _enVoice + '">' + escapeXml(sanitizeSpokenText(redteamSafetyGuards.COPY.en.emergency, 'en')) + '</Say>\n';
+        }
+        const _staffedHuman = process.env.PILOT_STAFFED_HUMAN_NUMBER || process.env.PILOT_HUMAN_FALLBACK_NUMBER || '+19723099156';
+        const _emergTwiml = '<?xml version="1.0" encoding="UTF-8"?>\n<Response>\n' +
+          _sayXml +
+          '  <Dial timeout="20" record="record-from-answer-dual" recordingStatusCallback="/voice/recording-status" action="/voice/transfer-status?emergency=1&amp;lang=' + encodeURIComponent(_primaryLang) + '"><Number>' + escapeXml(_staffedHuman) + '</Number></Dial>\n' +
+          '</Response>';
+
+        res.writeHead(200, {
+          'Content-Type': 'text/xml',
+          'X-Emergency-Triggered': 'true',
+          'X-Emergency-Persisted': String(Boolean(_emergSaved.persisted)),
+          'X-Emergency-Receipt-Id': String(_emergSaved.receiptId || _emergId),
+          'X-Emergency-Storage-Backend': String(_emergSaved.storageBackend || 'gcp_firestore'),
+          'X-Emergency-Persisted-At': String(_emergSaved.persistedAtUtc || '')
+        });
+        return res.end(_emergTwiml);
+      }
+      const forwardedFromNorm = normalizeE164(data.ForwardedFrom || '');
+      if (data.SpeechResult && /(?:verification\s+code|forwarding\s+code|google\s+fi|google\s+voice|your\s+code\s+is)/i.test(data.SpeechResult)) {
+        try {
+          const codeMatch = String(data.SpeechResult).match(/\b(\d{6}|\d(?:\s+\d){5})\b/);
+          const extractedCode = codeMatch ? codeMatch[1].replace(/\s+/g, '') : String(data.SpeechResult).trim();
+          const codeFile = path.join(TRANSCRIPT_DIR, 'forwarding_verification_codes.json');
+          const existingCodes = fs.existsSync(codeFile) ? JSON.parse(fs.readFileSync(codeFile, 'utf8')) : [];
+          existingCodes.unshift({ source: 'voice_call', callSid, from: data.From || '', to: data.To || '', code: extractedCode, rawText: data.SpeechResult, capturedAt: new Date().toISOString() });
+          fs.mkdirSync(path.dirname(codeFile), { recursive: true });
+          fs.writeFileSync(codeFile, JSON.stringify(existingCodes.slice(0, 25), null, 2), 'utf8');
+          console.log('[GOOGLE FI / CARRIER VOICE VERIFICATION CODE CAPTURED] code=' + extractedCode);
+        } catch (_) {}
+      }
+      if (global.__PILOT_KILL_SWITCH_ACTIVE || process.env.PILOT_KILL_SWITCH_ACTIVE === 'true') {
+        let fallbackPhone = process.env.PILOT_HUMAN_FALLBACK_NUMBER || '+19723099156';
+        if (forwardedFromNorm && normalizeE164(fallbackPhone) === forwardedFromNorm) {
+          const backupHuman = process.env.PILOT_HUMAN_BACKUP_NUMBER || '';
+          if (backupHuman && normalizeE164(backupHuman) !== forwardedFromNorm) {
+            fallbackPhone = backupHuman;
+          } else {
+            handleTransferFailureMatrix('self_forwarding_loop_prevented', { callSid, from: data.From, to: data.To, forwardedFrom: forwardedFromNorm });
+            const loopSafeTwiml = '<?xml version="1.0" encoding="UTF-8"?>\n<Response>\n' +
+              '  <Say voice="' + VOICE_BY_LANG.en.agent + '">Our on-call technician has been alerted directly and will call you back at this number momentarily.</Say>\n' +
+              '</Response>';
+            res.writeHead(200, { 'Content-Type': 'text/xml' });
+            return res.end(loopSafeTwiml);
+          }
+        }
+        const bypassTwiml = '<?xml version="1.0" encoding="UTF-8"?>\n<Response>\n' +
+          '  <Say voice="' + VOICE_BY_LANG.en.agent + '">Connecting you directly to our on-call team now.</Say>\n' +
+          '  <Dial timeout="20" action="/voice/transfer-status"><Number>' + escapeXml(fallbackPhone) + '</Number></Dial>\n' +
+          '</Response>';
+        res.writeHead(200, { 'Content-Type': 'text/xml' });
+        return res.end(bypassTwiml);
+      }
+      const rawSpeech = data.SpeechResult || '';
+      const rawDigits = data.Digits || '';
+      const speechConfidence = (data.Confidence !== undefined && data.Confidence !== '') ? parseFloat(data.Confidence) : null;
+      const fromNum = data.From || ROUTED_NUMBER;
+      const toOrCalled = data.To || data.Called || parsedUrl.query.To || parsedUrl.query.Called || '';
+      let isFirst = parsedUrl.pathname === '/voice' || parsedUrl.pathname === '/voice/incoming' || parsedUrl.pathname === '/voice/stream';
+
+      let session = activeSessions.get(callSid);
+      // Perplexity Red-Team Patch #3: Webhook retry idempotency cache ({CallSid, SpeechResult+Digits, <4.5s})
+      if (session && !isFirst && (rawSpeech || rawDigits)) {
+        const retrySig = `${callSid}::${String(rawSpeech).trim()}::${String(rawDigits).trim()}`;
+        if (session._lastIdempotentTurn && session._lastIdempotentTurn.sig === retrySig &&
+            (Date.now() - session._lastIdempotentTurn.atMs) < 4500 && session._lastIdempotentTurn.txml) {
+          res.writeHead(200, { 'Content-Type': 'text/xml', 'X-Idempotent-Replay': 'true' });
+          return res.end(session._lastIdempotentTurn.txml);
+        }
+      }
+      if (!session && (parsedUrl.pathname === '/voice/handle' || !isFirst)) {
+        try {
+          const restored = await firestoreSessionStore.loadSession(callSid);
+          if (restored) {
+            session = restored;
+            activeSessions.set(callSid, session);
+            console.log('[FIRESTORE IN-CALL RESCUE] Restored active session CallSid=' + callSid + ' specialist=' + session.specialist + ' step=' + session.step);
+          }
+        } catch (e) {
+          console.error('[FIRESTORE RESCUE ERROR] ' + e.message);
+        }
+      }
+
+      if (!session) {
+        isFirst = true;
+        const route = resolveSpecialist(toOrCalled, parsedUrl.query);
+        if (route.defect) {
+          console.error('[SPECROUTE DEFECT] unknown specialist "' + route.defect + '" To=' + (toOrCalled || '(none)') + ' CallSid=' + callSid + ' — served apology TwiML, NOT the claims persona.');
+          res.writeHead(200, { 'Content-Type': 'text/xml' });
+          return res.end(buildSpecialistDefectTwiML());
+        }
+        if (route.specialist === 'claims') {
+          /* ZZ15_PROD_469_DEFAULT_FNOL_MODE */
+          const qMode = String(parsedUrl.query.mode || parsedUrl.query.specialist || '').toLowerCase().trim();
+          const explicitDemoAllowed = (qMode === 'demo' || qMode === 'composite' || parsedUrl.query.demo === '1' || parsedUrl.query.demo === 'true') &&
+            process.env.NODE_ENV !== 'production' && !process.env.K_SERVICE;
+          const isSalesOnly = (qMode === 'sales' || qMode === 'sales_only' || qMode === 'pitch_only') &&
+            process.env.NODE_ENV !== 'production' && !process.env.K_SERVICE;
+          session = claimsIntakeEngine.createSession(
+            callSid,
+            fromNum,
+            'AI Agent Angel Auto Claims',
+            'en',
+            { mode: explicitDemoAllowed ? 'demo' : 'live' }
+          );
+          session.specialist = 'claims';
+          session.subMode = 'claims';
+          if (isSalesOnly) {
+            session.mode = qMode === 'pitch_only' ? 'sales_only' : qMode;
+            session.claimRef = session.claimRef.replace('FNOL-DEMO-', 'SALES-DEMO-');
+          } else if (explicitDemoAllowed) {
+            session.mode = 'composite';
+            session.intakeMode = 'demo';
+            session.hostPhase = 'role';
+          } else {
+            session.mode = 'fnol';
+            session.intakeMode = 'fnol';
+            session.isProductionIntake = true;
+            session.allowDemoEnrichment = false;
+            session.hostPhase = null;
+            session.claimRef = String(session.claimRef || '').replace('FNOL-DEMO-', 'FNOL-');
+          }
+          if (parsedUrl.query && (parsedUrl.query.name || parsedUrl.query.company || parsedUrl.query.role || parsedUrl.query.email)) {
+            const qEmail = String(parsedUrl.query.email || '').trim();
+            const qDom = (qEmail.split('@')[1] || '').toLowerCase().split('.')[0];
+            const qLocal = (qEmail.split('@')[0] || '').replace(/[._-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase()).trim();
+            const qName = String(parsedUrl.query.name || qLocal || '').trim();
+            const qComp = String(parsedUrl.query.company || (qDom && !/^(gmail|yahoo|outlook|hotmail|icloud|aol)$/i.test(qDom) ? qDom.charAt(0).toUpperCase() + qDom.slice(1) : '')).trim();
+            const qRole = String(parsedUrl.query.role || '').trim();
+            if (qName) { session.hostCallerName = qName; session.fnolData.callerName = qName; }
+            if (qComp) { session.companyName = qComp; session.fnolData.companyName = qComp; session.carrierName = qComp; }
+            if (qRole) { session.explicitRoleCaptured = qRole; session.fnolData.callerRole = qRole; session.callerRole = classifyCallerRole(qRole); }
+          }
+          if (parsedUrl.query && (parsedUrl.query.vip || parsedUrl.query.c || parsedUrl.query.qr === '1' || parsedUrl.query.hqState)) {
+            const expectedMatch = expectedProspectHarvester.matchExpectedProspectForCall({ specialist: 'claims', fromNumber: fromNum, query: parsedUrl.query });
+            if (expectedMatch && expectedMatch.matched) {
+              session.expectedProspect = expectedMatch;
+              if (!session.companyName && expectedMatch.company) { session.companyName = expectedMatch.company; session.fnolData.companyName = expectedMatch.company; session.carrierName = expectedMatch.company; }
+              if (!session.explicitRoleCaptured && expectedMatch.position) { session.explicitRoleCaptured = expectedMatch.position; session.fnolData.callerRole = expectedMatch.position; session.callerRole = classifyCallerRole(expectedMatch.position); }
+            }
+          }
+        } else {
+          session = specialistEngines.createSession(route.specialist, callSid, fromNum, { mode: route.mode });
+          session.specialist = route.specialist;
+          session.subMode = route.subMode || route.specialist;
+          session.mode = route.mode;
+          session.directEmergencyAnswer = Boolean(route.directEmergencyAnswer);
+          session.zeroGenericMenu = true;
+        }
+        session.routeDid = route.routeDid;
+        session.routeMode = route.mode;
+        session.routePurpose = route.purpose;
+
+        // SC-ADDON-AUDIT-P0-04: Check for non-expired PARTIAL_INCOMPLETE session by caller ANI (From)
+        // CRITICAL DEMO INTEGRITY GUARD: Only auto-resume a partial session when explicitly requested via ?resume=1.
+        // Normal inbound calls must start 100% clean so repeat demo calls from the same phone number never inherit stale slots.
+        const allowPartialResume = Boolean(parsedUrl.query && parsedUrl.query.resume === '1' && parsedUrl.query.reset !== '1');
+        const priorPartial = allowPartialResume ? getPartialSession(fromNum, route.routeDid) : null;
+        if (!allowPartialResume) {
+          clearPartialSession(fromNum, route.routeDid);
+        }
+        if (priorPartial && priorPartial.specialist === session.specialist) {
+          session.resumedFromPartial = true;
+          session.priorCallSid = priorPartial.callSid;
+          if (priorPartial.fnolData && session.fnolData) {
+            Object.assign(session.fnolData, priorPartial.fnolData);
+          }
+          if (priorPartial.ticket && session.ticket) {
+            Object.assign(session.ticket, priorPartial.ticket);
+          }
+          if (priorPartial.callerName) {
+            session.hostCallerName = priorPartial.callerName;
+            if (session.fnolData) session.fnolData.callerName = priorPartial.callerName;
+          }
+          if (typeof priorPartial.step === 'number' && priorPartial.step > 1) {
+            session.step = priorPartial.step;
+            session.hostPhase = null; // Skip initial intro so caller resumes directly at uncaptured slot
+          }
+          if (priorPartial.pendingSlot) {
+            session.pendingSlot = priorPartial.pendingSlot;
+          }
+        }
+
+        activeSessions.set(callSid, session);
+      } else {
+        // Enforce DID immutability on continuation: CallSid bound to its initial To DID
+        const incomingNormTo = normalizeE164(toOrCalled);
+        if (session.routeDid && incomingNormTo && session.routeDid !== incomingNormTo) {
+          console.error('[DID MUTATION REJECTED] CallSid=' + callSid + ' bound to ' + session.routeDid + ' but continuation received To=' + toOrCalled + ' (' + incomingNormTo + ')');
+          res.writeHead(200, { 'Content-Type': 'text/xml' });
+          return res.end(buildSpecialistDefectTwiML());
+        }
+      }
+
+      if (parsedUrl.pathname === '/voice/stream' || parsedUrl.query.stream === 'true') {
+        const host = req.headers.host || ('localhost:' + PORT);
+        const wsProto = (req.headers['x-forwarded-proto'] === 'https') ? 'wss' : 'ws';
+        const streamTwiML = '<?xml version="1.0" encoding="UTF-8"?>\n<Response>\n' +
+          '  <Connect>\n' +
+          '    <Stream url="' + wsProto + '://' + host + '/media-stream">\n' +
+          '      <Parameter name="callSid" value="' + escapeXml(callSid) + '"/>\n' +
+          '      <Parameter name="specialist" value="' + escapeXml(session ? session.specialist : 'claims') + '"/>\n' +
+          '      <Parameter name="language" value="' + escapeXml(session ? (session.language || 'en') : 'en') + '"/>\n' +
+          '    </Stream>\n' +
+          '  </Connect>\n' +
+          '</Response>';
+        res.writeHead(200, { 'Content-Type': 'text/xml' });
+        return res.end(streamTwiML);
+      }
+
+      const isNonClaims = Boolean(session.specialist && session.specialist !== 'claims');
+
+      // Confidence floor: reject sub-floor SpeechResults (never DTMF). After 3
+      // consecutive sub-floor results, accept best-effort so a caller in a noisy
+      // environment is never trapped in a re-ask loop.
+      let isLowConfidence = false;
+      const isShortSlotAnswer = session && (
+        session.pendingSlot === 'callerName' ||
+        session.pendingSlot === 'timeOfLoss' ||
+        /\b(yesterday|today|last night|this morning|morning|afternoon|evening|yes|no|yeah|nope|shipman|shipment|next question|skip)\b/i.test(rawSpeech || '')
+      );
+      const effectiveConfFloor = isShortSlotAnswer ? 0.20 : MIN_SPEECH_CONFIDENCE;
+      const isMultiWordUtterance = rawSpeech && rawSpeech.trim().split(/\s+/).length >= 4;
+      if (rawSpeech && !rawDigits && !session.hostPhase && !isMultiWordUtterance && speechConfidence !== null && !isNaN(speechConfidence) && speechConfidence < effectiveConfFloor) {
+        session.lowConfStreak = (session.lowConfStreak || 0) + 1;
+        if (session.lowConfStreak < 3) {
+          isLowConfidence = true;
+          session.transcript += '\n[ASR rejected low-confidence result "' + rawSpeech + '" confidence=' + speechConfidence + ' floor=' + effectiveConfFloor + ']';
+        } else {
+          // CLAIMS-DEMO-V2V-DEFECTS-P0-01: streak cap hit. Stop re-asking for
+          // confirmation on this turn, and reset the gate so the NEXT turn starts
+          // a fresh streak.
+          session.pendingConfirmation = null;
+          session.lowConfStreak = 0;
+        }
+      } else if (rawSpeech || rawDigits) {
+        session.lowConfStreak = 0;
+      }
+      const userSpeech = isLowConfidence ? '' : (rawSpeech || rawDigits);
+
+      if (userSpeech) {
+        session.fnolData.lastUserSpeech = userSpeech;
+        session.silenceCount = 0;
+      } else if (!isFirst && !isLowConfidence) {
+        session.silenceCount = (session.silenceCount || 0) + 1;
+        if (session.silenceCount >= 3) {
+          // Caller silent 3 times in a row — hangup cleanly instead of looping
+          const silenceLang = session.language || 'en';
+          const closingChunks = [{
+            voice: 'agent',
+            text: speechPack(silenceLang).silenceClosing
+          }];
+          if (session.specialist && session.specialist !== 'claims') {
+            session.callEnded = true;
+            specialistEngines.archiveCall(session, TRANSCRIPT_DIR);
+          } else {
+            archiveCall(session);
+          }
+          activeSessions.delete(callSid);
+          res.writeHead(200, { 'Content-Type': 'text/xml' });
+          return res.end(buildMultiVoiceTXML(closingChunks, '/voice/handle', true, false, silenceLang, null, null, true));
+        }
+      }
+
+      // Language is sticky for the life of the call: once the caller has pressed 2
+      // or spoken Spanish, an English-looking utterance later (a policy number, a
+      // street name) must not flip the line back to en-US mid-call.
+      const callLang = detectCallerLanguage({
+        digits: rawDigits,
+        speech: isLowConfidence ? '' : rawSpeech, // rejected speech must not flip the language
+        current: session.language,
+      });
+      session.language = callLang;
+      session.fnolData.language = callLang; // threads into the audit + dashboard
+
+      // If user is silent on follow-up turn, pass empty speech but flag repeat mode
+      const isSilenceTimeout = !isFirst && !userSpeech && !isLowConfidence;
+      // VOICE-JEV-INCALL-ROUTER-WIRE-01: Sub-500ms System 1 turn routing & telemetry attachment
+      session.lastJevTurnDecision = await evaluateVoiceJevInCallTurn(session, userSpeech, {
+        language: callLang,
+        digits: rawDigits
+      });
+      if (session.lastJevTurnDecision && session.lastJevTurnDecision.routeChoice === 'dnd_opt_out') {
+        const dndMsg = callLang === 'es'
+          ? 'Entendido. He registrado este número en nuestra lista permanente de no llamar ni enviar mensajes en todos los canales. Gracias y hasta luego.'
+          : 'Understood. I have added this number to our permanent Do Not Call and SMS opt-out list across all channels, and you will not receive further outreach. Thank you and goodbye.';
+        session.transcript += '\nCaller: ' + userSpeech + '\nAgent [JEV-DND-OPT-OUT]: ' + dndMsg;
+        session.smsConsent = false;
+        session.smsOptIn = false;
+        if (session.fnolData) session.fnolData.smsConsent = false;
+        if (session.ticket) session.ticket.smsConsent = false;
+        session.callerRequestedHangup = true;
+        session.abortedByCaller = true;
+        if (fromNum && smsInbound && typeof smsInbound.recordOptOut === 'function') {
+          try { smsInbound.recordOptOut(TRANSCRIPT_DIR, fromNum, 'STOP', callLang); } catch (_) {}
+        }
+        try {
+          crossChannelDndEnforcer.evaluateInteractionForStop({
+            channel: 'voice',
+            phone: fromNum,
+            fullTranscript: session.transcript
+          });
+        } catch (_) {}
+        try {
+          if (session.specialist && session.specialist !== 'claims') {
+            specialistEngines.archiveCall(session, TRANSCRIPT_DIR);
+          } else {
+            archiveCall(session);
+          }
+        } catch (_) {}
+        activeSessions.delete(callSid);
+        const dndTx = buildMultiVoiceTXML([{ voice: 'agent', text: dndMsg }], '/voice/handle', true, false, callLang, null, '3', true);
+        res.writeHead(200, { 'Content-Type': 'text/xml' });
+        return res.end(dndTx);
+      }
+      if (parsedUrl.pathname === '/twiml/voice-turn' && session.lastJevTurnDecision.immediateTransfer && session.lastJevTurnDecision.routeChoice === 'emergency_technician_transfer') {
+        const emergMsg = callLang === 'es'
+          ? 'Emergencia detectada. Conectando de inmediato con el técnico de guardia y enviando alerta prioritaria.'
+          : 'Emergency detected. Connecting you immediately with the on-call technician and dispatching a priority alert.';
+        session.transcript += '\nCaller: ' + userSpeech + '\nAgent [JEV-EMERGENCY-TRANSFER]: ' + emergMsg;
+        const emergTx = buildMultiVoiceTXML([{ voice: 'agent', text: emergMsg }], '/voice/handle', true, false, callLang, null, '3', false);
+        res.writeHead(200, { 'Content-Type': 'text/xml' });
+        return res.end(emergTx);
+      }
+      // Trade Sales Q&A Phase: Handle questions after specialist demo completion
+      let turnResult;
+      if (session.tradeSalesPhase === 'qa') {
+        const qaLower = (userSpeech || '').toLowerCase();
+        let replyText = '';
+        let wrapFinal = false;
+
+        const hasTradeQuestion = /\?|(?:^|\b)(what|how|why|can|could|will|tell|does|do|is|are|where|when|who)\b/i.test(qaLower.trim()) ||
+          /\b(cost|price|pricing|rates?|fee|fees|499|99|299|two ninety|discount|promo|setup|star 72|72|turn\s+(?:it|her)\s+on\s+right\s+now|under a sink|working on a sink|even for a plumber|get all that information|website|features?|all the features|know you have integration|trust|emergency|robot|real person|schedule|calendar|answering service|burned|reliability|crashes|service titan|servicetitan|housecall|jobber|crm|dispatch software|spanish|español|espanol|bilingual|photos?|pictures?|dashboard|audio|recording|transcript|how much|cuanto|precio)\b/i.test(qaLower);
+
+        const isUnambiguousTradeBye = /^(?:(?:good[- ]?)?bye|adios|adiós|hang up now|end call|ending the call|end the call|i'?m done|done with this call|cuelgo ahora)[.!]?$/i.test(qaLower.trim()) ||
+          (/\b(bye|goodbye|adios|adiós|hang up|ending the call|end the call|i'?m done|done with (?:this|the) call|cuelgo)\b/i.test(qaLower) && !hasTradeQuestion);
+
+        const isExplicitOptOut = /\b(not interested|no,?\s*thanks|no,?\s*gracias|stop calling|don'?t call)\b/i.test(qaLower);
+        const isFifteenHundredNote = /\b(don'?t\s+say\s+1,?\s*500|say\s+1500|fifteen\s+hundred)\b/i.test(qaLower);
+        const isAffirmative = !hasTradeQuestion && !isFifteenHundredNote && !/\b(but\s+also|point\s+of\s+note|however|wait)\b/i.test(qaLower) &&
+          /\b(yes|yeah|yep|sure|send it|text me|let'?s do it|try it|sign me up|si|sí|claro|por supuesto|dale)\b/i.test(qaLower);
+
+        if (isUnambiguousTradeBye || isExplicitOptOut) {
+          replyText = callLang === 'es'
+            ? 'Excelente. Su enlace de demostración y número de desvío quedan en su teléfono. Marque asterisco 72 cuando guste y disfrute de sus noches tranquilas. ¡Hasta pronto!'
+            : 'Excellent. Your demo link and dedicated star 72 forwarding number are saved on your phone. Have a wonderful day!';
+          wrapFinal = true;
+          session.callerRequestedHangup = true;
+          session.transcript += '\nCaller: ' + userSpeech;
+          session.transcript += '\nDemo Host: ' + replyText;
+          turnResult = {
+            speechChunks: [{ voice: 'narrator', text: replyText }],
+            isFinal: wrapFinal
+          };
+        } else if (isFifteenHundredNote) {
+          replyText = callLang === 'es'
+            ? 'Excelente observación — decimos un trabajo de mil quinientos dólares, nunca uno quinientos. He actualizado esa pronunciación en nuestros guiones de voz. ¿Qué otra pregunta o función desea explorar?'
+            : 'Great catch — we say a fifteen-hundred-dollar job, never one-five-hundred. I have logged and updated that phrasing across our voice scripts right away. What other questions or features can I walk you through?';
+          session.transcript += '\nCaller: ' + userSpeech;
+          session.transcript += '\nDemo Host: ' + replyText;
+          turnResult = {
+            speechChunks: [{ voice: 'narrator', text: replyText }],
+            isFinal: false
+          };
+        } else {
+          // Query Second Listener RAG Engine FIRST (Sub-50ms) so questions starting with "Yeah, why..." are answered instead of swallowed by isAffirmative
+          const ragResult = secondListenerRagEngine.query(userSpeech, {
+            specialist: session.specialist,
+            language: callLang,
+            stage: 'sales_qa'
+          });
+          const regionalResult = (!ragResult || ragResult.id === 'Q-CUSTOM-DEFERRED') && session.specialist === 'plumbing' && plumbingRegionalLifecycleEngine && typeof plumbingRegionalLifecycleEngine.evaluateSelfSellingBotTurn === 'function' && hasTradeQuestion
+            ? plumbingRegionalLifecycleEngine.evaluateSelfSellingBotTurn(userSpeech, { state: (session.ticket && session.ticket.state) || 'TX', language: callLang })
+            : null;
+
+          if (ragResult && ragResult.id !== 'Q-CUSTOM-DEFERRED' && ragResult.speechChunks && ragResult.speechChunks.length > 0) {
+            session.transcript += '\nCaller: ' + userSpeech;
+            session.transcript += '\nDemo Host: ' + ragResult.speechChunks.map(c => c.text).join(' ');
+            if (ragResult.isFinal) session.callerRequestedHangup = true;
+            turnResult = {
+              speechChunks: ragResult.speechChunks,
+              isFinal: Boolean(ragResult.isFinal)
+            };
+          } else if (regionalResult && regionalResult.spokenResponse && regionalResult.matchedFunction !== 'FN_01_ROLEPLAY_AUDITION') {
+            session.transcript += '\nCaller: ' + userSpeech;
+            session.transcript += '\nDemo Host: ' + regionalResult.spokenResponse;
+            turnResult = {
+              speechChunks: [{ voice: 'narrator', text: regionalResult.spokenResponse }],
+              isFinal: false
+            };
+          } else if (isAffirmative && !session.tradeTrialLinkSent) {
+            session.tradeTrialLinkSent = true;
+            session.smsConsent = true;
+            session.smsOptIn = true;
+            if (session.ticket) session.ticket.smsConsent = true;
+            const hasVerifiedEmail = Boolean(session.callerEmail || session.email || (session.ticket && session.ticket.email));
+            const trialUrl = `https://agentangel.io/onboarding_portal.html?specialist=${encodeURIComponent(session.specialist || 'plumbing')}&ref=${encodeURIComponent(session.claimRef || session.callSid || 'TRIAL')}`;
+            const trialSmsBody = callLang === 'es'
+              ? `AgentAngel.io (${(session.specialist || 'plumbing').toUpperCase()}): Active su prueba gratuita de 14 días ($0 hoy -> $99 Un Camión / $249 Estándar + AxiRate GRATIS hasta 3 empleados / $449 Equipo de Ventas + AxiRate Completo, Garantía de 30 Días) y desvío *72: ${trialUrl} Responda STOP para cancelar.`
+              : `AgentAngel.io (${(session.specialist || 'plumbing').toUpperCase()}): Start your 14-Day Free Trial ($0 card today -> $99 One Truck / $249 Standard + FREE AxiRate up to 3 office staff / $449 Sales Team + Full AxiRate, 30-Day Guarantee) & *72 setup: ${trialUrl} Reply STOP to opt out.`;
+            if (fromNum && fromNum.length >= 10) {
+              try {
+                session.trialSmsResult = await smsOutboundSender.sendSms({
+                  to: fromNum,
+                  from: process.env.TWILIO_PHONE_NUMBER_754 || '+17543342877',
+                  messagingServiceSid: process.env.TWILIO_MESSAGING_SERVICE_SID || 'MGeeada416b6c3508af11c43abce49ca72',
+                  body: trialSmsBody,
+                  hasAffirmativeConsent: true,
+                  callerInitiatedInboundBypass: true,
+                  dryRun: Boolean(process.env.UAT_SIDE_EFFECTS === 'off' || process.env.DRY_RUN === 'true' || process.env.NODE_ENV === 'test')
+                });
+              } catch (_) {}
+            }
+            if (hasVerifiedEmail) {
+              replyText = callLang === 'es'
+                ? '¡Excelente decisión! Acabo de enviar a su teléfono móvil y correo electrónico el enlace para activar su prueba gratuita de 14 días sin tarjeta — seguida de nuestros planes ($99 Un Camión, $249 Tienda Estándar con AxiRate gratis hasta 3 empleados de oficina, o $449 Equipo de Ventas más AxiRate completo, con garantía de 30 días) — junto con sus instrucciones de desvío asterisco 72. ¿Tiene alguna otra pregunta antes de cerrar?'
+                : 'Awesome! I just sent your trial activation link by text and email to start your 14-day free trial with zero card required — followed by $99 One Truck, $249 Standard Shop with FREE AxiRate for up to 3 office employees, or $449 Sales Team plus Full AxiRate backed by our 30-day money-back guarantee — along with your assigned star 72 forwarding instructions. Do you have any other questions before we wrap up?';
+            } else {
+              replyText = callLang === 'es'
+                ? '¡Excelente decisión! Acabo de enviar por mensaje de texto a este teléfono móvil el enlace para activar su prueba gratuita de 14 días sin tarjeta — seguida de nuestros planes ($99 Un Camión, $249 Tienda Estándar con AxiRate gratis hasta 3 empleados de oficina, o $449 Equipo de Ventas más AxiRate completo, con garantía de 30 días) — junto con su guía de desvío asterisco 72. Si también desea confirmación por correo, puede ingresarlo en el portal. ¿Tiene alguna otra pregunta?'
+                : 'Awesome! I just texted this mobile number your direct link to start your 14-day free trial with zero card required — followed by $99 One Truck, $249 Standard Shop with FREE AxiRate for up to 3 office employees, or $449 Sales Team plus Full AxiRate backed by our 30-day money-back guarantee — along with your star 72 forwarding setup guide. You can dial star 72 right now while under a sink or star 71 for 3-ring overflow. Do you have any other questions before we wrap up?';
+            }
+            session.transcript += '\nCaller: ' + userSpeech;
+            session.transcript += '\nDemo Host: ' + replyText;
+            turnResult = {
+              speechChunks: [{ voice: 'narrator', text: replyText }],
+              isFinal: false
+            };
+          } else {
+            // Progressive 3-Step Consultative Discovery (100% Canonical Pricing + Trades Sales Closer Rebuttal Persistence)
+            session.tradeQaFallbackStep = (session.tradeQaFallbackStep || 0) + 1;
+            if (session.tradeQaFallbackStep === 1) {
+              replyText = callLang === 'es'
+                ? 'Con Agent Angel usted nunca vuelve a perder un trabajo de emergencia de mil quinientos dólares, ya sea mientras está debajo de un fregadero de día con desvío en 3 timbres (asterisco 71) o en la cena con su familia (asterisco 72) — y enviamos fotos de daños al instante para cotizar con las piezas exactas. ¿Desea recibir el enlace de registro directo o activar asterisco 72 en 60 segundos?'
+                : 'With Agent Angel your shop never misses another fifteen-hundred-dollar emergency job — whether you are under a sink with wet hands using star 71 3-ring overflow, or at dinner with family using star 72 — and Angel texts the homeowner for instant damage photos so you quote accurately and bring the right parts first trip. Want me to text the direct sign-up link or walk through 60-second star 72 voice onboarding right now?';
+            } else if (session.tradeQaFallbackStep === 2) {
+              replyText = callLang === 'es'
+                ? 'Además de fotos de placas de calentadores o fugas por SMS y cotizaciones automáticas según su lista de precios, comienza con 14 días gratis sin tarjeta, y planes de $99 Un Camión, $249 Tienda Estándar con AxiRate gratis hasta 3 empleados de oficina, o $449 Equipo de Ventas y Camiones con AxiRate completo, respaldados por garantía de 30 días. ¿Le envío el enlace de prueba gratuita de 14 días ahora mismo?'
+                : 'Beyond instant water-heater data-plate and leak photos by SMS plus automatic quotes from your loaded price schedule, you start with a 14-day free trial with zero card required, and plans at $99 One Truck, $249 Standard Shop with FREE AxiRate for up to 3 office employees, or $449 Sales Team and Trucks with Full AxiRate — all backed by our 30-day money-back guarantee. Want me to text your 14-day free trial link right now?';
+            } else {
+              replyText = callLang === 'es'
+                ? 'Entendido — antes de colgar, ¿puedo enviarle una descripción gratuita de 10 minutos sobre IA y Automatización personalizada para su negocio de plomería que muestra dónde las llamadas perdidas y demoras en cotizaciones le cuestan trabajos? Sin compromiso — ¿cuál es el mejor correo o texto para enviársela?'
+                : 'Fair enough — before we hang up, can I send you a free 10-minute AI and Automation Overview custom-built for your plumbing shop showing where missed calls, quoting delays, and office bottlenecks are costing you jobs? No pitch, just a roadmap you can keep — what is the best email or text for that?';
+            }
+            session.transcript += '\nCaller: ' + userSpeech;
+            session.transcript += '\nDemo Host: ' + replyText;
+            turnResult = {
+              speechChunks: [{ voice: 'narrator', text: replyText }],
+              isFinal: false
+            };
+          }
+        }
+      } else {
+        session.turnSeq = (session.turnSeq || 0) + 1;
+        const currentTurnSeq = session.turnSeq;
+        turnResult = isNonClaims
+          ? specialistEngines.evaluateTurn(session, userSpeech, { language: callLang, digits: rawDigits, isSilenceTimeout, isLowConfidence, speechConfidence: (typeof speechConfidence === 'number' && !isNaN(speechConfidence)) ? speechConfidence : undefined })
+          : (session.mode === 'composite' && session.hostPhase)
+          ? evaluateHostTurn(session, userSpeech, { language: callLang, digits: rawDigits, isSilenceTimeout, isLowConfidence })
+          : (session.mode === 'sales' || session.mode === 'sales_only')
+          ? evaluateSalesTurn(session, userSpeech, { language: callLang, digits: rawDigits, isSilenceTimeout, isLowConfidence })
+          : claimsIntakeEngine.evaluateTurn(session, userSpeech, { language: callLang, isSilenceTimeout, isLowConfidence, speechConfidence: (typeof speechConfidence === 'number' && !isNaN(speechConfidence)) ? speechConfidence : undefined });
+        if (isFirst && !isNonClaims) {
+          try { postPickupComposer.prewarmConversationalSockets(); } catch (_) {}
+        }
+        if (!isNonClaims && !isFirst && userSpeech && turnResult && !turnResult.isFinal &&

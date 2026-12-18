@@ -1,0 +1,68 @@
+{
+  "success": true,
+  "evaluationScope": "TEXT_ONLY_TRANSCRIPT_EVALUATION_Plus_AUDIO_CONTAINER_FORMAT_CHECKS",
+  "claimsModalityDisclosure": "TEXT-ONLY: Engine extraction, recall, accuracy, and rubric results below were run on text dialogueTurns; 0 WAVs were run through speech recognition.",
+  "commitSha": "5150636aa613a5d54a56261e342ee67a19d281d8",
+  "executedAt": "2026-12-18T13:59:35.017Z",
+  "nodeVersion": "v24.11.1",
+  "totalCalls": 300,
+  "totalChecks": 3930,
+  "passedChecks": 3930,
+  "failedChecksCount": 0,
+  "failedChecks": [],
+  "audioContainerFormatAudit": {
+    "modality": "CONTAINER_HEADER_AND_BITRATE_ONLY_NOT_SPEECH_RECOGNITION",
+    "wavValidCount": 300,
+    "mp3ValidCount": 300,
+    "totalAudioMinutes": 59.34
+  },
+  "textOnlyTranscriptEvaluation": {
+    "modality": "text-only",
+    "fieldRecallRate": 100,
+    "criticalAccuracyRate": 100,
+    "liveNegativeAssertionPassRate": 100,
+    "productionFnolSuite": {
+      "intakeMode": "fnol",
+      "threshold": 85,
+      "passedCount": 300,
+      "minScore": 100,
+      "factPreservationBlockedEnrichmentCount": 300
+    },
+    "demoCompositeMirofishSuite": {
+      "intakeMode": "demo",
+      "threshold": 85,
+      "passedCount": 300,
+      "minScore": 98,
+      "worstCallDiagnostic": {
+        "callId": "FNOL-SYNTH-001",
+        "mfScore": 98,
+        "axiScore": 100,
+        "dr25Defect": null,
+        "needsImprovement": []
+      }
+    },
+    "fieldStateMachinePassedCount": 300,
+    "perilQuestionFlowPassedCount": 300,
+    "mappingGeoPassedCount": 300,
+    "sceneDiagramPassedCount": 300,
+    "axiRateSummaryPassedCount": 300,
+    "sampleMismatches": []
+  },
+  "fieldRecallRate": 100,
+  "criticalAccuracyRate": 100,
+  "mirofishPassedCount": 300,
+  "productionFnolPassedCount": 300,
+  "deepRecordZeroFabricationPassedCount": 300,
+  "fieldStateMachinePassedCount": 300,
+  "perilQuestionFlowPassedCount": 300,
+  "mappingGeoPassedCount": 300,
+  "sceneDiagramPassedCount": 300,
+  "axiRateSummaryPassedCount": 300,
+  "audioDrivenAsrEvaluation": {
+    "requested": false,
+    "available": false,
+    "backend": "NOT_REQUESTED_TEXT_ONLY_DEFAULT",
+    "wavsTranscribed": 0,
+    "note": "All recall/accuracy claims in textOnlyTranscriptEvaluation are strictly text-only (dialogueTurns) unless wavsTranscribed > 0."
+  }
+}

@@ -1,0 +1,1500 @@
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/recordings/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/recordings/'.length));
+      cloudDurableStore.getRecordingArtifact(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', recording: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/call-record/')) {
+      const sid = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/call-record/'.length));
+      cloudDurableStore.getProductionCallRecord(sid).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callRecord: doc }));
+      });
+      return;
+    }
+    if (req.method === 'POST' && parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+      let body = '';
+      req.on('data', (c) => { body += c.toString(); });
+      req.on('end', async () => {
+        try {
+          const p = body ? JSON.parse(body) : {};
+          const smsOut = require('./sms_outbound_sender');
+          const smsIn = require('./sms_inbound_engine');
+          const probeDir = path.join(os.tmpdir(), 'angel_voice_compliance_probe');
+          fs.mkdirSync(probeDir, { recursive: true });
+          if (p.seedOptOut === true && p.to) {
+            smsIn.recordOptOut(probeDir, p.to, 'STOP', 'en');
+          }
+          const gate = postCallSender.checkSmsComplianceGate
+            ? postCallSender.checkSmsComplianceGate({
+                to: p.to,
+                hasAffirmativeConsent: p.hasAffirmativeConsent,
+                transcriptDir: probeDir,
+                recipientTimezone: p.recipientTimezone || 'America/Chicago',
+                nowOverride: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date()
+              })
+            : { allowed: false, reason: 'GATE_UNAVAILABLE' };
+          let sendRes = null;
+          if (gate.allowed) {
+            sendRes = await smsOut.sendSms({
+              to: p.to,
+              body: p.body || 'Agent Angel preliminary claim link.',
+              hasAffirmativeConsent: p.hasAffirmativeConsent === true,
+              recipientTimezone: p.recipientTimezone || 'America/Chicago',
+              now: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date(),
+              dryRun: false,
+              providerTransport: async () => ({ sid: 'SM_DRYRUN_VERIFIED_' + Date.now(), status: 'queued' })
+            });
+          }
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({
+            ok: true,
+            serviceRevision: process.env.K_REVISION || 'local',
+            smsNowOverrideIgnoredInProd: Boolean(process.env.NODE_ENV === 'production' || process.env.K_SERVICE),
+            gate,
+            sendRes
+          }));
+        } catch (e) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({ ok: false, error: e.message }));
+        }
+      });
+      return;
+    }
+  }
+
+  /* ZZ15_DEPLOYED_PROOF_AND_RECORDING_ENDPOINTS */
+  if (req.method === 'POST' && parsedUrl.pathname === '/voice/recording-status') {
+    let body = '';
+    req.on('data', (c) => { body += c.toString(); });
+    req.on('end', async () => {
+      const data = querystring.parse(body);
+      if (!isValidTwilioRequest(req, data)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain' });
+        return res.end('Invalid Twilio signature');
+      }
+      const saved = await cloudDurableStore.writeRecordingArtifact({
+        recordingSid: data.RecordingSid || ('RE_' + Date.now()),
+        callSid: data.CallSid || null,
+        recordingStatus: data.RecordingStatus || 'completed',
+        recordingDurationSec: Number(data.RecordingDuration || 0),
+        retentionDays: 90
+      });
+      res.writeHead(200, {
+        'Content-Type': 'application/json',
+        'X-Recording-Persisted': String(Boolean(saved.persisted)),
+        'X-Recording-Storage-Backend': String(saved.storageBackend || '')
+      });
+      return res.end(JSON.stringify({ ok: Boolean(saved.persisted), recordingSid: saved.recordingSid, retentionDays: 90, storageBackend: saved.storageBackend }));
+    });
+    return;
+  }
+
+  if (parsedUrl.pathname.startsWith('/api/pilot/callbacks/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/emergency-events/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/call-record/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/recordings/') ||
+      parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+    const activeTok = process.env.AXIRATE_ADMIN_TOKEN || AXIRATE_ADMIN_TOKEN;
+    const authH = String(req.headers['authorization'] || '').trim();
+    const isAuth = Boolean(activeTok && activeTok.length >= 12 && authH === 'Bearer ' + activeTok);
+    if (!isAuth) {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ ok: false, error: 'Unauthorized' }));
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/callbacks/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/callbacks/'.length));
+      cloudDurableStore.getPriorityCallback(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callback: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/emergency-events/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/emergency-events/'.length));
+      cloudDurableStore.getEmergencyEvent(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', emergencyEvent: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/recordings/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/recordings/'.length));
+      cloudDurableStore.getRecordingArtifact(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', recording: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/call-record/')) {
+      const sid = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/call-record/'.length));
+      cloudDurableStore.getProductionCallRecord(sid).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callRecord: doc }));
+      });
+      return;
+    }
+    if (req.method === 'POST' && parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+      let body = '';
+      req.on('data', (c) => { body += c.toString(); });
+      req.on('end', async () => {
+        try {
+          const p = body ? JSON.parse(body) : {};
+          const smsOut = require('./sms_outbound_sender');
+          const smsIn = require('./sms_inbound_engine');
+          const probeDir = path.join(os.tmpdir(), 'angel_voice_compliance_probe');
+          fs.mkdirSync(probeDir, { recursive: true });
+          if (p.seedOptOut === true && p.to) {
+            smsIn.recordOptOut(probeDir, p.to, 'STOP', 'en');
+          }
+          const gate = postCallSender.checkSmsComplianceGate
+            ? postCallSender.checkSmsComplianceGate({
+                to: p.to,
+                hasAffirmativeConsent: p.hasAffirmativeConsent,
+                transcriptDir: probeDir,
+                recipientTimezone: p.recipientTimezone || 'America/Chicago',
+                nowOverride: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date()
+              })
+            : { allowed: false, reason: 'GATE_UNAVAILABLE' };
+          let sendRes = null;
+          if (gate.allowed) {
+            sendRes = await smsOut.sendSms({
+              to: p.to,
+              body: p.body || 'Agent Angel preliminary claim link.',
+              hasAffirmativeConsent: p.hasAffirmativeConsent === true,
+              recipientTimezone: p.recipientTimezone || 'America/Chicago',
+              now: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date(),
+              dryRun: false,
+              providerTransport: async () => ({ sid: 'SM_DRYRUN_VERIFIED_' + Date.now(), status: 'queued' })
+            });
+          }
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({
+            ok: true,
+            serviceRevision: process.env.K_REVISION || 'local',
+            smsNowOverrideIgnoredInProd: Boolean(process.env.NODE_ENV === 'production' || process.env.K_SERVICE),
+            gate,
+            sendRes
+          }));
+        } catch (e) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({ ok: false, error: e.message }));
+        }
+      });
+      return;
+    }
+  }
+
+  /* ZZ15_DEPLOYED_PROOF_AND_RECORDING_ENDPOINTS */
+  if (req.method === 'POST' && parsedUrl.pathname === '/voice/recording-status') {
+    let body = '';
+    req.on('data', (c) => { body += c.toString(); });
+    req.on('end', async () => {
+      const data = querystring.parse(body);
+      if (!isValidTwilioRequest(req, data)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain' });
+        return res.end('Invalid Twilio signature');
+      }
+      const saved = await cloudDurableStore.writeRecordingArtifact({
+        recordingSid: data.RecordingSid || ('RE_' + Date.now()),
+        callSid: data.CallSid || null,
+        recordingStatus: data.RecordingStatus || 'completed',
+        recordingDurationSec: Number(data.RecordingDuration || 0),
+        retentionDays: 90
+      });
+      res.writeHead(200, {
+        'Content-Type': 'application/json',
+        'X-Recording-Persisted': String(Boolean(saved.persisted)),
+        'X-Recording-Storage-Backend': String(saved.storageBackend || '')
+      });
+      return res.end(JSON.stringify({ ok: Boolean(saved.persisted), recordingSid: saved.recordingSid, retentionDays: 90, storageBackend: saved.storageBackend }));
+    });
+    return;
+  }
+
+  if (parsedUrl.pathname.startsWith('/api/pilot/callbacks/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/emergency-events/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/call-record/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/recordings/') ||
+      parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+    const activeTok = process.env.AXIRATE_ADMIN_TOKEN || AXIRATE_ADMIN_TOKEN;
+    const authH = String(req.headers['authorization'] || '').trim();
+    const isAuth = Boolean(activeTok && activeTok.length >= 12 && authH === 'Bearer ' + activeTok);
+    if (!isAuth) {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ ok: false, error: 'Unauthorized' }));
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/callbacks/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/callbacks/'.length));
+      cloudDurableStore.getPriorityCallback(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callback: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/emergency-events/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/emergency-events/'.length));
+      cloudDurableStore.getEmergencyEvent(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', emergencyEvent: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/recordings/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/recordings/'.length));
+      cloudDurableStore.getRecordingArtifact(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', recording: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/call-record/')) {
+      const sid = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/call-record/'.length));
+      cloudDurableStore.getProductionCallRecord(sid).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callRecord: doc }));
+      });
+      return;
+    }
+    if (req.method === 'POST' && parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+      let body = '';
+      req.on('data', (c) => { body += c.toString(); });
+      req.on('end', async () => {
+        try {
+          const p = body ? JSON.parse(body) : {};
+          const smsOut = require('./sms_outbound_sender');
+          const smsIn = require('./sms_inbound_engine');
+          const probeDir = path.join(os.tmpdir(), 'angel_voice_compliance_probe');
+          fs.mkdirSync(probeDir, { recursive: true });
+          if (p.seedOptOut === true && p.to) {
+            smsIn.recordOptOut(probeDir, p.to, 'STOP', 'en');
+          }
+          const gate = postCallSender.checkSmsComplianceGate
+            ? postCallSender.checkSmsComplianceGate({
+                to: p.to,
+                hasAffirmativeConsent: p.hasAffirmativeConsent,
+                transcriptDir: probeDir,
+                recipientTimezone: p.recipientTimezone || 'America/Chicago',
+                nowOverride: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date()
+              })
+            : { allowed: false, reason: 'GATE_UNAVAILABLE' };
+          let sendRes = null;
+          if (gate.allowed) {
+            sendRes = await smsOut.sendSms({
+              to: p.to,
+              body: p.body || 'Agent Angel preliminary claim link.',
+              hasAffirmativeConsent: p.hasAffirmativeConsent === true,
+              recipientTimezone: p.recipientTimezone || 'America/Chicago',
+              now: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date(),
+              dryRun: false,
+              providerTransport: async () => ({ sid: 'SM_DRYRUN_VERIFIED_' + Date.now(), status: 'queued' })
+            });
+          }
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({
+            ok: true,
+            serviceRevision: process.env.K_REVISION || 'local',
+            smsNowOverrideIgnoredInProd: Boolean(process.env.NODE_ENV === 'production' || process.env.K_SERVICE),
+            gate,
+            sendRes
+          }));
+        } catch (e) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({ ok: false, error: e.message }));
+        }
+      });
+      return;
+    }
+  }
+
+  /* ZZ15_DEPLOYED_PROOF_AND_RECORDING_ENDPOINTS */
+  if (req.method === 'POST' && parsedUrl.pathname === '/voice/recording-status') {
+    let body = '';
+    req.on('data', (c) => { body += c.toString(); });
+    req.on('end', async () => {
+      const data = querystring.parse(body);
+      if (!isValidTwilioRequest(req, data)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain' });
+        return res.end('Invalid Twilio signature');
+      }
+      const saved = await cloudDurableStore.writeRecordingArtifact({
+        recordingSid: data.RecordingSid || ('RE_' + Date.now()),
+        callSid: data.CallSid || null,
+        recordingStatus: data.RecordingStatus || 'completed',
+        recordingDurationSec: Number(data.RecordingDuration || 0),
+        retentionDays: 90
+      });
+      res.writeHead(200, {
+        'Content-Type': 'application/json',
+        'X-Recording-Persisted': String(Boolean(saved.persisted)),
+        'X-Recording-Storage-Backend': String(saved.storageBackend || '')
+      });
+      return res.end(JSON.stringify({ ok: Boolean(saved.persisted), recordingSid: saved.recordingSid, retentionDays: 90, storageBackend: saved.storageBackend }));
+    });
+    return;
+  }
+
+  if (parsedUrl.pathname.startsWith('/api/pilot/callbacks/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/emergency-events/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/call-record/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/recordings/') ||
+      parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+    const activeTok = process.env.AXIRATE_ADMIN_TOKEN || AXIRATE_ADMIN_TOKEN;
+    const authH = String(req.headers['authorization'] || '').trim();
+    const isAuth = Boolean(activeTok && activeTok.length >= 12 && authH === 'Bearer ' + activeTok);
+    if (!isAuth) {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ ok: false, error: 'Unauthorized' }));
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/callbacks/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/callbacks/'.length));
+      cloudDurableStore.getPriorityCallback(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callback: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/emergency-events/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/emergency-events/'.length));
+      cloudDurableStore.getEmergencyEvent(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', emergencyEvent: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/recordings/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/recordings/'.length));
+      cloudDurableStore.getRecordingArtifact(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', recording: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/call-record/')) {
+      const sid = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/call-record/'.length));
+      cloudDurableStore.getProductionCallRecord(sid).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callRecord: doc }));
+      });
+      return;
+    }
+    if (req.method === 'POST' && parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+      let body = '';
+      req.on('data', (c) => { body += c.toString(); });
+      req.on('end', async () => {
+        try {
+          const p = body ? JSON.parse(body) : {};
+          const smsOut = require('./sms_outbound_sender');
+          const smsIn = require('./sms_inbound_engine');
+          const probeDir = path.join(os.tmpdir(), 'angel_voice_compliance_probe');
+          fs.mkdirSync(probeDir, { recursive: true });
+          if (p.seedOptOut === true && p.to) {
+            smsIn.recordOptOut(probeDir, p.to, 'STOP', 'en');
+          }
+          const gate = postCallSender.checkSmsComplianceGate
+            ? postCallSender.checkSmsComplianceGate({
+                to: p.to,
+                hasAffirmativeConsent: p.hasAffirmativeConsent,
+                transcriptDir: probeDir,
+                recipientTimezone: p.recipientTimezone || 'America/Chicago',
+                nowOverride: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date()
+              })
+            : { allowed: false, reason: 'GATE_UNAVAILABLE' };
+          let sendRes = null;
+          if (gate.allowed) {
+            sendRes = await smsOut.sendSms({
+              to: p.to,
+              body: p.body || 'Agent Angel preliminary claim link.',
+              hasAffirmativeConsent: p.hasAffirmativeConsent === true,
+              recipientTimezone: p.recipientTimezone || 'America/Chicago',
+              now: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date(),
+              dryRun: false,
+              providerTransport: async () => ({ sid: 'SM_DRYRUN_VERIFIED_' + Date.now(), status: 'queued' })
+            });
+          }
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({
+            ok: true,
+            serviceRevision: process.env.K_REVISION || 'local',
+            smsNowOverrideIgnoredInProd: Boolean(process.env.NODE_ENV === 'production' || process.env.K_SERVICE),
+            gate,
+            sendRes
+          }));
+        } catch (e) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({ ok: false, error: e.message }));
+        }
+      });
+      return;
+    }
+  }
+
+  /* ZZ15_DEPLOYED_PROOF_AND_RECORDING_ENDPOINTS */
+  if (req.method === 'POST' && parsedUrl.pathname === '/voice/recording-status') {
+    let body = '';
+    req.on('data', (c) => { body += c.toString(); });
+    req.on('end', async () => {
+      const data = querystring.parse(body);
+      if (!isValidTwilioRequest(req, data)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain' });
+        return res.end('Invalid Twilio signature');
+      }
+      const saved = await cloudDurableStore.writeRecordingArtifact({
+        recordingSid: data.RecordingSid || ('RE_' + Date.now()),
+        callSid: data.CallSid || null,
+        recordingStatus: data.RecordingStatus || 'completed',
+        recordingDurationSec: Number(data.RecordingDuration || 0),
+        retentionDays: 90
+      });
+      res.writeHead(200, {
+        'Content-Type': 'application/json',
+        'X-Recording-Persisted': String(Boolean(saved.persisted)),
+        'X-Recording-Storage-Backend': String(saved.storageBackend || '')
+      });
+      return res.end(JSON.stringify({ ok: Boolean(saved.persisted), recordingSid: saved.recordingSid, retentionDays: 90, storageBackend: saved.storageBackend }));
+    });
+    return;
+  }
+
+  if (parsedUrl.pathname.startsWith('/api/pilot/callbacks/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/emergency-events/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/call-record/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/recordings/') ||
+      parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+    const activeTok = process.env.AXIRATE_ADMIN_TOKEN || AXIRATE_ADMIN_TOKEN;
+    const authH = String(req.headers['authorization'] || '').trim();
+    const isAuth = Boolean(activeTok && activeTok.length >= 12 && authH === 'Bearer ' + activeTok);
+    if (!isAuth) {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ ok: false, error: 'Unauthorized' }));
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/callbacks/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/callbacks/'.length));
+      cloudDurableStore.getPriorityCallback(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callback: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/emergency-events/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/emergency-events/'.length));
+      cloudDurableStore.getEmergencyEvent(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', emergencyEvent: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/recordings/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/recordings/'.length));
+      cloudDurableStore.getRecordingArtifact(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', recording: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/call-record/')) {
+      const sid = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/call-record/'.length));
+      cloudDurableStore.getProductionCallRecord(sid).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callRecord: doc }));
+      });
+      return;
+    }
+    if (req.method === 'POST' && parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+      let body = '';
+      req.on('data', (c) => { body += c.toString(); });
+      req.on('end', async () => {
+        try {
+          const p = body ? JSON.parse(body) : {};
+          const smsOut = require('./sms_outbound_sender');
+          const smsIn = require('./sms_inbound_engine');
+          const probeDir = path.join(os.tmpdir(), 'angel_voice_compliance_probe');
+          fs.mkdirSync(probeDir, { recursive: true });
+          if (p.seedOptOut === true && p.to) {
+            smsIn.recordOptOut(probeDir, p.to, 'STOP', 'en');
+          }
+          const gate = postCallSender.checkSmsComplianceGate
+            ? postCallSender.checkSmsComplianceGate({
+                to: p.to,
+                hasAffirmativeConsent: p.hasAffirmativeConsent,
+                transcriptDir: probeDir,
+                recipientTimezone: p.recipientTimezone || 'America/Chicago',
+                nowOverride: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date()
+              })
+            : { allowed: false, reason: 'GATE_UNAVAILABLE' };
+          let sendRes = null;
+          if (gate.allowed) {
+            sendRes = await smsOut.sendSms({
+              to: p.to,
+              body: p.body || 'Agent Angel preliminary claim link.',
+              hasAffirmativeConsent: p.hasAffirmativeConsent === true,
+              recipientTimezone: p.recipientTimezone || 'America/Chicago',
+              now: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date(),
+              dryRun: false,
+              providerTransport: async () => ({ sid: 'SM_DRYRUN_VERIFIED_' + Date.now(), status: 'queued' })
+            });
+          }
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({
+            ok: true,
+            serviceRevision: process.env.K_REVISION || 'local',
+            smsNowOverrideIgnoredInProd: Boolean(process.env.NODE_ENV === 'production' || process.env.K_SERVICE),
+            gate,
+            sendRes
+          }));
+        } catch (e) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({ ok: false, error: e.message }));
+        }
+      });
+      return;
+    }
+  }
+
+  /* ZZ15_DEPLOYED_PROOF_AND_RECORDING_ENDPOINTS */
+  if (req.method === 'POST' && parsedUrl.pathname === '/voice/recording-status') {
+    let body = '';
+    req.on('data', (c) => { body += c.toString(); });
+    req.on('end', async () => {
+      const data = querystring.parse(body);
+      if (!isValidTwilioRequest(req, data)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain' });
+        return res.end('Invalid Twilio signature');
+      }
+      const saved = await cloudDurableStore.writeRecordingArtifact({
+        recordingSid: data.RecordingSid || ('RE_' + Date.now()),
+        callSid: data.CallSid || null,
+        recordingStatus: data.RecordingStatus || 'completed',
+        recordingDurationSec: Number(data.RecordingDuration || 0),
+        retentionDays: 90
+      });
+      res.writeHead(200, {
+        'Content-Type': 'application/json',
+        'X-Recording-Persisted': String(Boolean(saved.persisted)),
+        'X-Recording-Storage-Backend': String(saved.storageBackend || '')
+      });
+      return res.end(JSON.stringify({ ok: Boolean(saved.persisted), recordingSid: saved.recordingSid, retentionDays: 90, storageBackend: saved.storageBackend }));
+    });
+    return;
+  }
+
+  if (parsedUrl.pathname.startsWith('/api/pilot/callbacks/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/emergency-events/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/call-record/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/recordings/') ||
+      parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+    const activeTok = process.env.AXIRATE_ADMIN_TOKEN || AXIRATE_ADMIN_TOKEN;
+    const authH = String(req.headers['authorization'] || '').trim();
+    const isAuth = Boolean(activeTok && activeTok.length >= 12 && authH === 'Bearer ' + activeTok);
+    if (!isAuth) {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ ok: false, error: 'Unauthorized' }));
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/callbacks/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/callbacks/'.length));
+      cloudDurableStore.getPriorityCallback(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callback: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/emergency-events/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/emergency-events/'.length));
+      cloudDurableStore.getEmergencyEvent(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', emergencyEvent: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/recordings/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/recordings/'.length));
+      cloudDurableStore.getRecordingArtifact(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', recording: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/call-record/')) {
+      const sid = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/call-record/'.length));
+      cloudDurableStore.getProductionCallRecord(sid).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callRecord: doc }));
+      });
+      return;
+    }
+    if (req.method === 'POST' && parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+      let body = '';
+      req.on('data', (c) => { body += c.toString(); });
+      req.on('end', async () => {
+        try {
+          const p = body ? JSON.parse(body) : {};
+          const smsOut = require('./sms_outbound_sender');
+          const smsIn = require('./sms_inbound_engine');
+          const probeDir = path.join(os.tmpdir(), 'angel_voice_compliance_probe');
+          fs.mkdirSync(probeDir, { recursive: true });
+          if (p.seedOptOut === true && p.to) {
+            smsIn.recordOptOut(probeDir, p.to, 'STOP', 'en');
+          }
+          const gate = postCallSender.checkSmsComplianceGate
+            ? postCallSender.checkSmsComplianceGate({
+                to: p.to,
+                hasAffirmativeConsent: p.hasAffirmativeConsent,
+                transcriptDir: probeDir,
+                recipientTimezone: p.recipientTimezone || 'America/Chicago',
+                nowOverride: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date()
+              })
+            : { allowed: false, reason: 'GATE_UNAVAILABLE' };
+          let sendRes = null;
+          if (gate.allowed) {
+            sendRes = await smsOut.sendSms({
+              to: p.to,
+              body: p.body || 'Agent Angel preliminary claim link.',
+              hasAffirmativeConsent: p.hasAffirmativeConsent === true,
+              recipientTimezone: p.recipientTimezone || 'America/Chicago',
+              now: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date(),
+              dryRun: false,
+              providerTransport: async () => ({ sid: 'SM_DRYRUN_VERIFIED_' + Date.now(), status: 'queued' })
+            });
+          }
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({
+            ok: true,
+            serviceRevision: process.env.K_REVISION || 'local',
+            smsNowOverrideIgnoredInProd: Boolean(process.env.NODE_ENV === 'production' || process.env.K_SERVICE),
+            gate,
+            sendRes
+          }));
+        } catch (e) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({ ok: false, error: e.message }));
+        }
+      });
+      return;
+    }
+  }
+
+  /* ZZ15_DEPLOYED_PROOF_AND_RECORDING_ENDPOINTS */
+  if (req.method === 'POST' && parsedUrl.pathname === '/voice/recording-status') {
+    let body = '';
+    req.on('data', (c) => { body += c.toString(); });
+    req.on('end', async () => {
+      const data = querystring.parse(body);
+      if (!isValidTwilioRequest(req, data)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain' });
+        return res.end('Invalid Twilio signature');
+      }
+      const saved = await cloudDurableStore.writeRecordingArtifact({
+        recordingSid: data.RecordingSid || ('RE_' + Date.now()),
+        callSid: data.CallSid || null,
+        recordingStatus: data.RecordingStatus || 'completed',
+        recordingDurationSec: Number(data.RecordingDuration || 0),
+        retentionDays: 90
+      });
+      res.writeHead(200, {
+        'Content-Type': 'application/json',
+        'X-Recording-Persisted': String(Boolean(saved.persisted)),
+        'X-Recording-Storage-Backend': String(saved.storageBackend || '')
+      });
+      return res.end(JSON.stringify({ ok: Boolean(saved.persisted), recordingSid: saved.recordingSid, retentionDays: 90, storageBackend: saved.storageBackend }));
+    });
+    return;
+  }
+
+  if (parsedUrl.pathname.startsWith('/api/pilot/callbacks/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/emergency-events/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/call-record/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/recordings/') ||
+      parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+    const activeTok = process.env.AXIRATE_ADMIN_TOKEN || AXIRATE_ADMIN_TOKEN;
+    const authH = String(req.headers['authorization'] || '').trim();
+    const isAuth = Boolean(activeTok && activeTok.length >= 12 && authH === 'Bearer ' + activeTok);
+    if (!isAuth) {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ ok: false, error: 'Unauthorized' }));
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/callbacks/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/callbacks/'.length));
+      cloudDurableStore.getPriorityCallback(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callback: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/emergency-events/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/emergency-events/'.length));
+      cloudDurableStore.getEmergencyEvent(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', emergencyEvent: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/recordings/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/recordings/'.length));
+      cloudDurableStore.getRecordingArtifact(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', recording: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/call-record/')) {
+      const sid = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/call-record/'.length));
+      cloudDurableStore.getProductionCallRecord(sid).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callRecord: doc }));
+      });
+      return;
+    }
+    if (req.method === 'POST' && parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+      let body = '';
+      req.on('data', (c) => { body += c.toString(); });
+      req.on('end', async () => {
+        try {
+          const p = body ? JSON.parse(body) : {};
+          const smsOut = require('./sms_outbound_sender');
+          const smsIn = require('./sms_inbound_engine');
+          const probeDir = path.join(os.tmpdir(), 'angel_voice_compliance_probe');
+          fs.mkdirSync(probeDir, { recursive: true });
+          if (p.seedOptOut === true && p.to) {
+            smsIn.recordOptOut(probeDir, p.to, 'STOP', 'en');
+          }
+          const gate = postCallSender.checkSmsComplianceGate
+            ? postCallSender.checkSmsComplianceGate({
+                to: p.to,
+                hasAffirmativeConsent: p.hasAffirmativeConsent,
+                transcriptDir: probeDir,
+                recipientTimezone: p.recipientTimezone || 'America/Chicago',
+                nowOverride: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date()
+              })
+            : { allowed: false, reason: 'GATE_UNAVAILABLE' };
+          let sendRes = null;
+          if (gate.allowed) {
+            sendRes = await smsOut.sendSms({
+              to: p.to,
+              body: p.body || 'Agent Angel preliminary claim link.',
+              hasAffirmativeConsent: p.hasAffirmativeConsent === true,
+              recipientTimezone: p.recipientTimezone || 'America/Chicago',
+              now: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date(),
+              dryRun: false,
+              providerTransport: async () => ({ sid: 'SM_DRYRUN_VERIFIED_' + Date.now(), status: 'queued' })
+            });
+          }
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({
+            ok: true,
+            serviceRevision: process.env.K_REVISION || 'local',
+            smsNowOverrideIgnoredInProd: Boolean(process.env.NODE_ENV === 'production' || process.env.K_SERVICE),
+            gate,
+            sendRes
+          }));
+        } catch (e) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({ ok: false, error: e.message }));
+        }
+      });
+      return;
+    }
+  }
+
+  /* ZZ15_DEPLOYED_PROOF_AND_RECORDING_ENDPOINTS */
+  if (req.method === 'POST' && parsedUrl.pathname === '/voice/recording-status') {
+    let body = '';
+    req.on('data', (c) => { body += c.toString(); });
+    req.on('end', async () => {
+      const data = querystring.parse(body);
+      if (!isValidTwilioRequest(req, data)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain' });
+        return res.end('Invalid Twilio signature');
+      }
+      const saved = await cloudDurableStore.writeRecordingArtifact({
+        recordingSid: data.RecordingSid || ('RE_' + Date.now()),
+        callSid: data.CallSid || null,
+        recordingStatus: data.RecordingStatus || 'completed',
+        recordingDurationSec: Number(data.RecordingDuration || 0),
+        retentionDays: 90
+      });
+      res.writeHead(200, {
+        'Content-Type': 'application/json',
+        'X-Recording-Persisted': String(Boolean(saved.persisted)),
+        'X-Recording-Storage-Backend': String(saved.storageBackend || '')
+      });
+      return res.end(JSON.stringify({ ok: Boolean(saved.persisted), recordingSid: saved.recordingSid, retentionDays: 90, storageBackend: saved.storageBackend }));
+    });
+    return;
+  }
+
+  if (parsedUrl.pathname.startsWith('/api/pilot/callbacks/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/emergency-events/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/call-record/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/recordings/') ||
+      parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+    const activeTok = process.env.AXIRATE_ADMIN_TOKEN || AXIRATE_ADMIN_TOKEN;
+    const authH = String(req.headers['authorization'] || '').trim();
+    const isAuth = Boolean(activeTok && activeTok.length >= 12 && authH === 'Bearer ' + activeTok);
+    if (!isAuth) {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ ok: false, error: 'Unauthorized' }));
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/callbacks/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/callbacks/'.length));
+      cloudDurableStore.getPriorityCallback(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callback: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/emergency-events/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/emergency-events/'.length));
+      cloudDurableStore.getEmergencyEvent(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', emergencyEvent: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/recordings/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/recordings/'.length));
+      cloudDurableStore.getRecordingArtifact(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', recording: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/call-record/')) {
+      const sid = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/call-record/'.length));
+      cloudDurableStore.getProductionCallRecord(sid).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callRecord: doc }));
+      });
+      return;
+    }
+    if (req.method === 'POST' && parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+      let body = '';
+      req.on('data', (c) => { body += c.toString(); });
+      req.on('end', async () => {
+        try {
+          const p = body ? JSON.parse(body) : {};
+          const smsOut = __reqVoiceMod('./sms_outbound_sender');
+          const smsIn = __reqVoiceMod('./sms_inbound_engine');
+          const probeDir = path.join(os.tmpdir(), 'angel_voice_compliance_probe');
+          fs.mkdirSync(probeDir, { recursive: true });
+          if (p.seedOptOut === true && p.to) {
+            smsIn.recordOptOut(probeDir, p.to, 'STOP', 'en');
+          }
+          const gate = postCallSender.checkSmsComplianceGate
+            ? postCallSender.checkSmsComplianceGate({
+                to: p.to,
+                hasAffirmativeConsent: p.hasAffirmativeConsent,
+                transcriptDir: probeDir,
+                recipientTimezone: p.recipientTimezone || 'America/Chicago',
+                nowOverride: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date()
+              })
+            : { allowed: false, reason: 'GATE_UNAVAILABLE' };
+          let sendRes = null;
+          if (gate.allowed) {
+            sendRes = await smsOut.sendSms({
+              to: p.to,
+              body: p.body || 'Agent Angel preliminary claim link.',
+              hasAffirmativeConsent: p.hasAffirmativeConsent === true,
+              recipientTimezone: p.recipientTimezone || 'America/Chicago',
+              now: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date(),
+              dryRun: false,
+              providerTransport: async () => ({ sid: 'SM_DRYRUN_VERIFIED_' + Date.now(), status: 'queued' })
+            });
+          }
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({
+            ok: true,
+            serviceRevision: process.env.K_REVISION || 'local',
+            smsNowOverrideIgnoredInProd: Boolean(process.env.NODE_ENV === 'production' || process.env.K_SERVICE),
+            gate,
+            sendRes
+          }));
+        } catch (e) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({ ok: false, error: e.message }));
+        }
+      });
+      return;
+    }
+  }
+
+  /* ZZ15_DEPLOYED_PROOF_AND_RECORDING_ENDPOINTS */
+  if (req.method === 'POST' && parsedUrl.pathname === '/voice/recording-status') {
+    let body = '';
+    req.on('data', (c) => { body += c.toString(); });
+    req.on('end', async () => {
+      const data = querystring.parse(body);
+      if (!isValidTwilioRequest(req, data)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain' });
+        return res.end('Invalid Twilio signature');
+      }
+      const saved = await cloudDurableStore.writeRecordingArtifact({
+        recordingSid: data.RecordingSid || ('RE_' + Date.now()),
+        callSid: data.CallSid || null,
+        recordingStatus: data.RecordingStatus || 'completed',
+        recordingDurationSec: Number(data.RecordingDuration || 0),
+        retentionDays: 90
+      });
+      res.writeHead(200, {
+        'Content-Type': 'application/json',
+        'X-Recording-Persisted': String(Boolean(saved.persisted)),
+        'X-Recording-Storage-Backend': String(saved.storageBackend || '')
+      });
+      return res.end(JSON.stringify({ ok: Boolean(saved.persisted), recordingSid: saved.recordingSid, retentionDays: 90, storageBackend: saved.storageBackend }));
+    });
+    return;
+  }
+
+  if (parsedUrl.pathname.startsWith('/api/pilot/callbacks/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/emergency-events/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/call-record/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/recordings/') ||
+      parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+    const activeTok = process.env.AXIRATE_ADMIN_TOKEN || AXIRATE_ADMIN_TOKEN;
+    const authH = String(req.headers['authorization'] || '').trim();
+    const isAuth = Boolean(activeTok && activeTok.length >= 12 && authH === 'Bearer ' + activeTok);
+    if (!isAuth) {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ ok: false, error: 'Unauthorized' }));
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/callbacks/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/callbacks/'.length));
+      cloudDurableStore.getPriorityCallback(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callback: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/emergency-events/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/emergency-events/'.length));
+      cloudDurableStore.getEmergencyEvent(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', emergencyEvent: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/recordings/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/recordings/'.length));
+      cloudDurableStore.getRecordingArtifact(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', recording: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/call-record/')) {
+      const sid = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/call-record/'.length));
+      cloudDurableStore.getProductionCallRecord(sid).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callRecord: doc }));
+      });
+      return;
+    }
+    if (req.method === 'POST' && parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+      let body = '';
+      req.on('data', (c) => { body += c.toString(); });
+      req.on('end', async () => {
+        try {
+          const p = body ? JSON.parse(body) : {};
+          const smsOut = __reqVoiceMod('./sms_outbound_sender');
+          const smsIn = __reqVoiceMod('./sms_inbound_engine');
+          const probeDir = path.join(os.tmpdir(), 'angel_voice_compliance_probe');
+          fs.mkdirSync(probeDir, { recursive: true });
+          if (p.seedOptOut === true && p.to) {
+            smsIn.recordOptOut(probeDir, p.to, 'STOP', 'en');
+          }
+          const gate = postCallSender.checkSmsComplianceGate
+            ? postCallSender.checkSmsComplianceGate({
+                to: p.to,
+                hasAffirmativeConsent: p.hasAffirmativeConsent,
+                transcriptDir: probeDir,
+                recipientTimezone: p.recipientTimezone || 'America/Chicago',
+                nowOverride: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date()
+              })
+            : { allowed: false, reason: 'GATE_UNAVAILABLE' };
+          let sendRes = null;
+          if (gate.allowed) {
+            sendRes = await smsOut.sendSms({
+              to: p.to,
+              body: p.body || 'Agent Angel preliminary claim link.',
+              hasAffirmativeConsent: p.hasAffirmativeConsent === true,
+              recipientTimezone: p.recipientTimezone || 'America/Chicago',
+              now: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date(),
+              dryRun: false,
+              providerTransport: async () => ({ sid: 'SM_DRYRUN_VERIFIED_' + Date.now(), status: 'queued' })
+            });
+          }
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({
+            ok: true,
+            serviceRevision: process.env.K_REVISION || 'local',
+            smsNowOverrideIgnoredInProd: Boolean(process.env.NODE_ENV === 'production' || process.env.K_SERVICE),
+            gate,
+            sendRes
+          }));
+        } catch (e) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({ ok: false, error: e.message }));
+        }
+      });
+      return;
+    }
+  }
+
+  /* ZZ15_DEPLOYED_PROOF_AND_RECORDING_ENDPOINTS */
+  if (req.method === 'POST' && parsedUrl.pathname === '/voice/recording-status') {
+    let body = '';
+    req.on('data', (c) => { body += c.toString(); });
+    req.on('end', async () => {
+      const data = querystring.parse(body);
+      if (!isValidTwilioRequest(req, data)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain' });
+        return res.end('Invalid Twilio signature');
+      }
+      const saved = await cloudDurableStore.writeRecordingArtifact({
+        recordingSid: data.RecordingSid || ('RE_' + Date.now()),
+        callSid: data.CallSid || null,
+        recordingStatus: data.RecordingStatus || 'completed',
+        recordingDurationSec: Number(data.RecordingDuration || 0),
+        retentionDays: 90
+      });
+      res.writeHead(200, {
+        'Content-Type': 'application/json',
+        'X-Recording-Persisted': String(Boolean(saved.persisted)),
+        'X-Recording-Storage-Backend': String(saved.storageBackend || '')
+      });
+      return res.end(JSON.stringify({ ok: Boolean(saved.persisted), recordingSid: saved.recordingSid, retentionDays: 90, storageBackend: saved.storageBackend }));
+    });
+    return;
+  }
+
+  if (parsedUrl.pathname.startsWith('/api/pilot/callbacks/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/emergency-events/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/call-record/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/recordings/') ||
+      parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+    const activeTok = process.env.AXIRATE_ADMIN_TOKEN || AXIRATE_ADMIN_TOKEN;
+    const authH = String(req.headers['authorization'] || '').trim();
+    const isAuth = Boolean(activeTok && activeTok.length >= 12 && authH === 'Bearer ' + activeTok);
+    if (!isAuth) {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ ok: false, error: 'Unauthorized' }));
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/callbacks/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/callbacks/'.length));
+      cloudDurableStore.getPriorityCallback(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callback: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/emergency-events/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/emergency-events/'.length));
+      cloudDurableStore.getEmergencyEvent(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', emergencyEvent: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/recordings/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/recordings/'.length));
+      cloudDurableStore.getRecordingArtifact(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', recording: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/call-record/')) {
+      const sid = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/call-record/'.length));
+      cloudDurableStore.getProductionCallRecord(sid).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callRecord: doc }));
+      });
+      return;
+    }
+    if (req.method === 'POST' && parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+      let body = '';
+      req.on('data', (c) => { body += c.toString(); });
+      req.on('end', async () => {
+        try {
+          const p = body ? JSON.parse(body) : {};
+          const smsOut = __reqVoiceMod('./sms_outbound_sender');
+          const smsIn = __reqVoiceMod('./sms_inbound_engine');
+          const probeDir = path.join(os.tmpdir(), 'angel_voice_compliance_probe');
+          if (p.seedOptOut === true && p.to) {
+            smsIn.recordOptOut(probeDir, p.to, 'STOP', 'en');
+          }
+          const gate = postCallSender.checkSmsComplianceGate
+            ? postCallSender.checkSmsComplianceGate({
+                to: p.to,
+                hasAffirmativeConsent: p.hasAffirmativeConsent,
+                transcriptDir: probeDir,
+                recipientTimezone: p.recipientTimezone || 'America/Chicago',
+                nowOverride: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date()
+              })
+            : { allowed: false, reason: 'GATE_UNAVAILABLE' };
+          let sendRes = null;
+          if (gate.allowed) {
+            sendRes = await smsOut.sendSms({
+              to: p.to,
+              body: p.body || 'Agent Angel preliminary claim link.',
+              hasAffirmativeConsent: p.hasAffirmativeConsent === true,
+              recipientTimezone: p.recipientTimezone || 'America/Chicago',
+              now: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date(),
+              dryRun: false,
+              providerTransport: async () => ({ sid: 'SM_DRYRUN_VERIFIED_' + Date.now(), status: 'queued' })
+            });
+          }
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({
+            ok: true,
+            serviceRevision: process.env.K_REVISION || 'local',
+            smsNowOverrideIgnoredInProd: Boolean(process.env.NODE_ENV === 'production' || process.env.K_SERVICE),
+            gate,
+            sendRes
+          }));
+        } catch (e) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({ ok: false, error: e.message }));
+        }
+      });
+      return;
+    }
+  }
+
+  /* ZZ15_DEPLOYED_PROOF_AND_RECORDING_ENDPOINTS */
+  if (req.method === 'POST' && parsedUrl.pathname === '/voice/recording-status') {
+    let body = '';
+    req.on('data', (c) => { body += c.toString(); });
+    req.on('end', async () => {
+      const data = querystring.parse(body);
+      if (!isValidTwilioRequest(req, data)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain' });
+        return res.end('Invalid Twilio signature');
+      }
+      const saved = await cloudDurableStore.writeRecordingArtifact({
+        recordingSid: data.RecordingSid || ('RE_' + Date.now()),
+        callSid: data.CallSid || null,
+        recordingStatus: data.RecordingStatus || 'completed',
+        recordingDurationSec: Number(data.RecordingDuration || 0),
+        retentionDays: 90
+      });
+      res.writeHead(200, {
+        'Content-Type': 'application/json',
+        'X-Recording-Persisted': String(Boolean(saved.persisted)),
+        'X-Recording-Storage-Backend': String(saved.storageBackend || '')
+      });
+      return res.end(JSON.stringify({ ok: Boolean(saved.persisted), recordingSid: saved.recordingSid, retentionDays: 90, storageBackend: saved.storageBackend }));
+    });
+    return;
+  }
+
+  if (parsedUrl.pathname.startsWith('/api/pilot/callbacks/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/emergency-events/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/call-record/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/recordings/') ||
+      parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+    const activeTok = process.env.AXIRATE_ADMIN_TOKEN || AXIRATE_ADMIN_TOKEN;
+    const authH = String(req.headers['authorization'] || '').trim();
+    const isAuth = Boolean(activeTok && activeTok.length >= 12 && authH === 'Bearer ' + activeTok);
+    if (!isAuth) {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ ok: false, error: 'Unauthorized' }));
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/callbacks/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/callbacks/'.length));
+      cloudDurableStore.getPriorityCallback(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callback: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/emergency-events/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/emergency-events/'.length));
+      cloudDurableStore.getEmergencyEvent(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', emergencyEvent: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/recordings/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/recordings/'.length));
+      cloudDurableStore.getRecordingArtifact(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', recording: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/call-record/')) {
+      const sid = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/call-record/'.length));
+      cloudDurableStore.getProductionCallRecord(sid).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callRecord: doc }));
+      });
+      return;
+    }
+    if (req.method === 'POST' && parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+      let body = '';
+      req.on('data', (c) => { body += c.toString(); });
+      req.on('end', async () => {
+        try {
+          const p = body ? JSON.parse(body) : {};
+          const smsOut = __reqVoiceMod('./sms_outbound_sender');
+          const smsIn = __reqVoiceMod('./sms_inbound_engine');
+          const probeDir = path.join(os.tmpdir(), 'angel_voice_compliance_probe');
+          if (p.seedOptOut === true && p.to) {
+            smsIn.recordOptOut(probeDir, p.to, 'STOP', 'en');
+          }
+          const gate = postCallSender.checkSmsComplianceGate
+            ? postCallSender.checkSmsComplianceGate({
+                to: p.to,
+                hasAffirmativeConsent: p.hasAffirmativeConsent,
+                transcriptDir: probeDir,
+                recipientTimezone: p.recipientTimezone || 'America/Chicago',
+                nowOverride: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date()
+              })
+            : { allowed: false, reason: 'GATE_UNAVAILABLE' };
+          let sendRes = null;
+          if (gate.allowed) {
+            sendRes = await smsOut.sendSms({
+              to: p.to,
+              body: p.body || 'Agent Angel preliminary claim link.',
+              hasAffirmativeConsent: p.hasAffirmativeConsent === true,
+              recipientTimezone: p.recipientTimezone || 'America/Chicago',
+              now: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date(),
+              dryRun: false,
+              providerTransport: async () => ({ sid: 'SM_DRYRUN_VERIFIED_' + Date.now(), status: 'queued' })
+            });
+          }
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({
+            ok: true,
+            serviceRevision: process.env.K_REVISION || 'local',
+            smsNowOverrideIgnoredInProd: Boolean(process.env.NODE_ENV === 'production' || process.env.K_SERVICE),
+            gate,
+            sendRes
+          }));
+        } catch (e) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({ ok: false, error: e.message }));
+        }
+      });
+      return;
+    }
+  }
+
+  /* ZZ15_DEPLOYED_PROOF_AND_RECORDING_ENDPOINTS */
+  if (req.method === 'POST' && parsedUrl.pathname === '/voice/recording-status') {
+    let body = '';
+    req.on('data', (c) => { body += c.toString(); });
+    req.on('end', async () => {
+      const data = querystring.parse(body);
+      if (!isValidTwilioRequest(req, data)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain' });
+        return res.end('Invalid Twilio signature');
+      }
+      const saved = await cloudDurableStore.writeRecordingArtifact({
+        recordingSid: data.RecordingSid || ('RE_' + Date.now()),
+        callSid: data.CallSid || null,
+        recordingStatus: data.RecordingStatus || 'completed',
+        recordingDurationSec: Number(data.RecordingDuration || 0),
+        retentionDays: 90
+      });
+      res.writeHead(200, {
+        'Content-Type': 'application/json',
+        'X-Recording-Persisted': String(Boolean(saved.persisted)),
+        'X-Recording-Storage-Backend': String(saved.storageBackend || '')
+      });
+      return res.end(JSON.stringify({ ok: Boolean(saved.persisted), recordingSid: saved.recordingSid, retentionDays: 90, storageBackend: saved.storageBackend }));
+    });
+    return;
+  }
+
+  if (parsedUrl.pathname.startsWith('/api/pilot/callbacks/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/emergency-events/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/call-record/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/recordings/') ||
+      parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+    const activeTok = process.env.AXIRATE_ADMIN_TOKEN || AXIRATE_ADMIN_TOKEN;
+    const authH = String(req.headers['authorization'] || '').trim();
+    const isAuth = Boolean(activeTok && activeTok.length >= 12 && authH === 'Bearer ' + activeTok);
+    if (!isAuth) {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ ok: false, error: 'Unauthorized' }));
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/callbacks/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/callbacks/'.length));
+      cloudDurableStore.getPriorityCallback(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callback: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/emergency-events/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/emergency-events/'.length));
+      cloudDurableStore.getEmergencyEvent(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', emergencyEvent: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/recordings/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/recordings/'.length));
+      cloudDurableStore.getRecordingArtifact(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', recording: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/call-record/')) {
+      const sid = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/call-record/'.length));
+      cloudDurableStore.getProductionCallRecord(sid).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callRecord: doc }));
+      });
+      return;
+    }
+    if (req.method === 'POST' && parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+      let body = '';
+      req.on('data', (c) => { body += c.toString(); });
+      req.on('end', async () => {
+        try {
+          const p = body ? JSON.parse(body) : {};
+          const smsOut = __reqVoiceMod('./sms_outbound_sender');
+          const smsIn = __reqVoiceMod('./sms_inbound_engine');
+          const probeDir = path.join(os.tmpdir(), 'angel_voice_compliance_probe');
+          if (p.seedOptOut === true && p.to) {
+            smsIn.recordOptOut(probeDir, p.to, 'STOP', 'en');
+          }
+          const gate = postCallSender.checkSmsComplianceGate
+            ? postCallSender.checkSmsComplianceGate({
+                to: p.to,
+                hasAffirmativeConsent: p.hasAffirmativeConsent,
+                transcriptDir: probeDir,
+                recipientTimezone: p.recipientTimezone || 'America/Chicago',
+                nowOverride: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date()
+              })
+            : { allowed: false, reason: 'GATE_UNAVAILABLE' };
+          let sendRes = null;
+          if (gate.allowed) {
+            sendRes = await smsOut.sendSms({
+              to: p.to,
+              body: p.body || 'Agent Angel preliminary claim link.',
+              hasAffirmativeConsent: p.hasAffirmativeConsent === true,
+              recipientTimezone: p.recipientTimezone || 'America/Chicago',
+              now: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date(),
+              dryRun: false,
+              providerTransport: async () => ({ sid: 'SM_DRYRUN_VERIFIED_' + Date.now(), status: 'queued' })
+            });
+          }
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({
+            ok: true,
+            serviceRevision: process.env.K_REVISION || 'local',
+            smsNowOverrideIgnoredInProd: Boolean(process.env.NODE_ENV === 'production' || process.env.K_SERVICE),
+            gate,
+            sendRes
+          }));
+        } catch (e) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({ ok: false, error: e.message }));
+        }
+      });
+      return;
+    }
+  }
+
+  /* ZZ15_DEPLOYED_PROOF_AND_RECORDING_ENDPOINTS */
+  if (req.method === 'POST' && parsedUrl.pathname === '/voice/recording-status') {
+    let body = '';
+    req.on('data', (c) => { body += c.toString(); });
+    req.on('end', async () => {
+      const data = querystring.parse(body);
+      if (!isValidTwilioRequest(req, data)) {
+        res.writeHead(403, { 'Content-Type': 'text/plain' });
+        return res.end('Invalid Twilio signature');
+      }
+      const saved = await cloudDurableStore.writeRecordingArtifact({
+        recordingSid: data.RecordingSid || ('RE_' + Date.now()),
+        callSid: data.CallSid || null,
+        recordingStatus: data.RecordingStatus || 'completed',
+        recordingDurationSec: Number(data.RecordingDuration || 0),
+        retentionDays: 90
+      });
+      res.writeHead(200, {
+        'Content-Type': 'application/json',
+        'X-Recording-Persisted': String(Boolean(saved.persisted)),
+        'X-Recording-Storage-Backend': String(saved.storageBackend || '')
+      });
+      return res.end(JSON.stringify({ ok: Boolean(saved.persisted), recordingSid: saved.recordingSid, retentionDays: 90, storageBackend: saved.storageBackend }));
+    });
+    return;
+  }
+
+  if (parsedUrl.pathname.startsWith('/api/pilot/callbacks/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/emergency-events/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/call-record/') ||
+      parsedUrl.pathname.startsWith('/api/pilot/recordings/') ||
+      parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+    const activeTok = process.env.AXIRATE_ADMIN_TOKEN || AXIRATE_ADMIN_TOKEN;
+    const authH = String(req.headers['authorization'] || '').trim();
+    const isAuth = Boolean(activeTok && activeTok.length >= 12 && authH === 'Bearer ' + activeTok);
+    if (!isAuth) {
+      res.writeHead(401, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ ok: false, error: 'Unauthorized' }));
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/callbacks/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/callbacks/'.length));
+      cloudDurableStore.getPriorityCallback(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callback: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/emergency-events/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/emergency-events/'.length));
+      cloudDurableStore.getEmergencyEvent(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', emergencyEvent: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/recordings/')) {
+      const id = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/recordings/'.length));
+      cloudDurableStore.getRecordingArtifact(id).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', recording: doc }));
+      });
+      return;
+    }
+    if (req.method === 'GET' && parsedUrl.pathname.startsWith('/api/pilot/call-record/')) {
+      const sid = decodeURIComponent(parsedUrl.pathname.slice('/api/pilot/call-record/'.length));
+      cloudDurableStore.getProductionCallRecord(sid).then((doc) => {
+        res.writeHead(doc ? 200 : 404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: Boolean(doc), serviceRevision: process.env.K_REVISION || 'local', callRecord: doc }));
+      });
+      return;
+    }
+    if (req.method === 'POST' && parsedUrl.pathname === '/api/pilot/compliance-probe/sms') {
+      let body = '';
+      req.on('data', (c) => { body += c.toString(); });
+      req.on('end', async () => {
+        try {
+          const p = body ? JSON.parse(body) : {};
+          const smsOut = __reqVoiceMod('./sms_outbound_sender');
+          const smsIn = __reqVoiceMod('./sms_inbound_engine');
+          const probeDir = path.join(os.tmpdir(), 'angel_voice_compliance_probe');
+          if (p.seedOptOut === true && p.to) {
+            smsIn.recordOptOut(probeDir, p.to, 'STOP', 'en');
+          }
+          const gate = postCallSender.checkSmsComplianceGate
+            ? postCallSender.checkSmsComplianceGate({
+                to: p.to,
+                hasAffirmativeConsent: p.hasAffirmativeConsent,
+                transcriptDir: probeDir,
+                recipientTimezone: p.recipientTimezone || 'America/Chicago',
+                nowOverride: p.probeTimestampIso ? new Date(p.probeTimestampIso) : new Date()
+              })
+            : { allowed: false, reason: 'GATE_UNAVAILABLE' };
+          let sendRes = null;
+          if (gate.allowed) {
