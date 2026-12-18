@@ -1,0 +1,33 @@
+{
+  "row": "P0DESIGN-DFLdvi_hBSE",
+  "priority": "P0",
+  "cost": "$0",
+  "gated": false,
+  "target": "DHV CORP/Series_C/02_Production_Apps/agentangel-io/index.html",
+  "verifiedAt": "2026-09-20T19:49:23.458Z",
+  "method": "headless Chromium (puppeteer 25.2.1), file:// local, no network, no deploy",
+  "dod": {
+    "trust-signals section present": true,
+    ">=3 objection items": "true (actual 4)",
+    "zero console errors @375": true,
+    "zero console errors @1280": true,
+    "inside responsive layout (no horizontal scroll @375/@1280)": true,
+    "no $ figure on page (global no-price hold)": true,
+    "WCAG AAA contrast on all section text": "true (min 7.58:1 vs 7:1)"
+  },
+  "headings": [
+    "“Will this break a live claimant call?”",
+    "“Where does claimant PII actually go?”",
+    "“What if the AI scores a call wrong?”",
+    "“How hard is it to walk away?”"
+  ],
+  "edit": "index.html L205 text-slate-600 -> text-slate-700 (intro copy was 6.64:1 on #EEF0F4, below AAA 7:1). Section itself was already built by a prior lane; only the contrast defect was new work.",
+  "DOD_SPEC_DEFECT": {
+    "claim": "row DoD required lib/brand_law_filter checkBrandLaw() to return ok",
+    "finding": "NO SUCH MODULE EXISTS anywhere under C:/Users/17549/antigravity (find over scripts,lib,tools,truth,Governance,brain,audit,config + repo-wide grep for checkBrandLaw: zero hits). The DoD cites a fabricated artifact.",
+    "substitute": "audit/brand_lint.js (real, CLI). Ran it: exit 1 repo-wide, but ZERO violations fall in the #trust-signals range (L202-240). All 18 line-anchored violations are at L1,17,19,35,46,83,93,94,109,139,168,262,263,289,324,336,339,343 - pre-existing, outside this row scope.",
+    "rowsAffected": 1,
+    "action": "NOT fixed here (out of row scope, would be extra building). Recorded for the lane."
+  },
+  "ALL_PASS": true
+}

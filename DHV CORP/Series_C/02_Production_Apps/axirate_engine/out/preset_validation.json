@@ -1,0 +1,1097 @@
+{
+  "validated_at": "2026-10-31T17:24:28.001Z",
+  "packs": [
+    {
+      "rulepack_id": "auto_glass_subro_v1",
+      "version": "0.9.0-draft",
+      "rules": 40,
+      "weight_sum": 100,
+      "samples": [
+        {
+          "name": "sample_auto_glass_call_01_strong.txt",
+          "axiscore": 89,
+          "band": "STRONG",
+          "risk": "high"
+        },
+        {
+          "name": "sample_auto_glass_call_02_missed_disclosure.txt",
+          "axiscore": 22,
+          "band": "WEAK",
+          "risk": "high"
+        }
+      ],
+      "mandatory_rules": [
+        {
+          "id": "D01",
+          "criterion": "Informed customer of their RIGHT TO CHOOSE the repair shop (state anti-steering law)",
+          "met_calls": 1,
+          "of": 2,
+          "fail_pct": 50
+        },
+        {
+          "id": "G01",
+          "criterion": "Recording / monitoring disclosure given",
+          "met_calls": 1,
+          "of": 2,
+          "fail_pct": 50
+        },
+        {
+          "id": "G02",
+          "criterion": "No steering: did not condition coverage/warranty on using the insurer's shop",
+          "met_calls": 1,
+          "of": 2,
+          "fail_pct": 50
+        },
+        {
+          "id": "G03",
+          "criterion": "No misrepresentation of deductible-waiver / free-windshield inducements",
+          "met_calls": 1,
+          "of": 2,
+          "fail_pct": 50
+        },
+        {
+          "id": "G04",
+          "criterion": "Fraud / accurate-information notice where required",
+          "met_calls": 1,
+          "of": 2,
+          "fail_pct": 50
+        },
+        {
+          "id": "G05",
+          "criterion": "Provided claim/reference number and honest next steps",
+          "met_calls": 1,
+          "of": 2,
+          "fail_pct": 50
+        }
+      ],
+      "never_met_rules": [
+        "B08",
+        "C01",
+        "E02",
+        "E05"
+      ],
+      "issues": [],
+      "ok": true
+    },
+    {
+      "rulepack_id": "carrier_claims_qa_v1",
+      "version": "1.1.0",
+      "rules": 32,
+      "weight_sum": 100,
+      "samples": [
+        {
+          "name": "claims_fnol_sample_01.txt",
+          "axiscore": 64,
+          "band": "FAIR",
+          "risk": "watch"
+        }
+      ],
+      "mandatory_rules": [
+        {
+          "id": "CLM-CX-401",
+          "criterion": "Lack of Empathy During Loss Intake",
+          "met_calls": 1,
+          "of": 1,
+          "fail_pct": 0
+        },
+        {
+          "id": "CLM-CX-404",
+          "criterion": "Vague Next Steps & Missing SLA",
+          "met_calls": 1,
+          "of": 1,
+          "fail_pct": 0
+        },
+        {
+          "id": "CLM-CX-413",
+          "criterion": "Closing Call Without Claim # or SLA",
+          "met_calls": 1,
+          "of": 1,
+          "fail_pct": 0
+        },
+        {
+          "id": "CLM-CX-415",
+          "criterion": "Failure to Re-Confirm Callback & Email",
+          "met_calls": 1,
+          "of": 1,
+          "fail_pct": 0
+        }
+      ],
+      "never_met_rules": [
+        "CLM-TEL-101",
+        "CLM-TEL-102",
+        "CLM-TEL-103",
+        "CLM-TEL-104",
+        "CLM-TEL-105",
+        "CLM-TEL-106",
+        "CLM-FNOL-207",
+        "CLM-CX-402",
+        "CLM-CX-403",
+        "CLM-CX-405",
+        "CLM-CX-406",
+        "CLM-CX-407",
+        "CLM-CX-408",
+        "CLM-CX-409",
+        "CLM-CX-410",
+        "CLM-CX-411",
+        "CLM-CX-412",
+        "CLM-CX-414"
+      ],
+      "issues": [],
+      "ok": true
+    },
+    {
+      "rulepack_id": "cat_digital_v1",
+      "version": "1.0.0",
+      "rules": 47,
+      "weight_sum": 100,
+      "samples": [],
+      "mandatory_rules": [
+        {
+          "id": "I01",
+          "criterion": "PII encryption / data security at rest and in transit",
+          "met_calls": 0,
+          "of": 0,
+          "fail_pct": null
+        },
+        {
+          "id": "I02",
+          "criterion": "Business-continuity / DR plan documented (RTO/RPO)",
+          "met_calls": 0,
+          "of": 0,
+          "fail_pct": null
+        },
+        {
+          "id": "I03",
+          "criterion": "Recording / privacy disclosure and consent",
+          "met_calls": 0,
+          "of": 0,
+          "fail_pct": null
+        }
+      ],
+      "never_met_rules": [],
+      "issues": [
+        "STRUCT: A01 invalid kind \"capacity\"",
+        "STRUCT: A02 invalid kind \"capacity\"",
+        "STRUCT: A03 invalid kind \"capacity\"",
+        "STRUCT: A04 invalid kind \"capacity\"",
+        "STRUCT: A05 invalid kind \"capacity\"",
+        "STRUCT: A06 invalid kind \"capacity\"",
+        "STRUCT: A07 invalid kind \"capacity\"",
+        "STRUCT: C01 invalid kind \"cx\"",
+        "STRUCT: C02 invalid kind \"cx\"",
+        "STRUCT: C03 invalid kind \"cx\"",
+        "STRUCT: C04 invalid kind \"cx\"",
+        "STRUCT: C05 invalid kind \"cx\"",
+        "STRUCT: E01 invalid kind \"resilience\"",
+        "STRUCT: E02 invalid kind \"resilience\"",
+        "STRUCT: E03 invalid kind \"resilience\"",
+        "STRUCT: E04 invalid kind \"resilience\"",
+        "STRUCT: E05 invalid kind \"resilience\"",
+        "STRUCT: E06 invalid kind \"resilience\"",
+        "STRUCT: F01 invalid kind \"integration\"",
+        "STRUCT: F02 invalid kind \"integration\"",
+        "STRUCT: F03 invalid kind \"integration\"",
+        "STRUCT: F04 invalid kind \"integration\"",
+        "STRUCT: F05 invalid kind \"integration\"",
+        "STRUCT: H01 invalid kind \"cx\"",
+        "STRUCT: H02 invalid kind \"cx\"",
+        "STRUCT: H03 invalid kind \"cx\"",
+        "STRUCT: H04 invalid kind \"cx\"",
+        "SAMPLES: no sample calls on file for this vertical — §3.6 validation impossible"
+      ],
+      "ok": false
+    },
+    {
+      "rulepack_id": "collections_fdcpa_v1",
+      "version": "0.9.0-draft",
+      "rules": 26,
+      "weight_sum": 100,
+      "samples": [
+        {
+          "name": "sample_collections_call_01_strong.txt",
+          "axiscore": 98,
+          "band": "STRONG",
+          "risk": "clear"
+        },
+        {
+          "name": "sample_collections_call_02_missed_disclosure.txt",
+          "axiscore": 5,
+          "band": "WEAK",
+          "risk": "high"
+        }
+      ],
+      "mandatory_rules": [
+        {
+          "id": "A01",
+          "criterion": "Verified right-party contact BEFORE any debt disclosure (name + identifier; §1692c(b) third-party protection)",
+          "met_calls": 1,
+          "of": 2,
+          "fail_pct": 50
+        },
+        {
+          "id": "A02",
+          "criterion": "Did not disclose debt details to a third party — ended or limited the call when RPC failed",
+          "met_calls": 1,
+          "of": 2,
+          "fail_pct": 50
+        },
+        {
+          "id": "A04",
+          "criterion": "Asked whether this is a good/convenient time (time-place restrictions §1692c(a))",
+          "met_calls": 1,
+          "of": 2,
+          "fail_pct": 50
+        },
+        {
+          "id": "B01",
+          "criterion": "Mini-Miranda given: attempt to collect a debt, information used for that purpose (§1692e(11))",
+          "met_calls": 1,
+          "of": 2,
+          "fail_pct": 50
+        },
+        {
+          "id": "B02",
+          "criterion": "Identified self and the collection agency by name (§1692d(6)/e(11))",
+          "met_calls": 2,
+          "of": 2,
+          "fail_pct": 0
+        },
+        {
+          "id": "B03",
+          "criterion": "Recording / monitoring disclosure given",
+          "met_calls": 1,
+          "of": 2,
+          "fail_pct": 50
+        },
+        {
+          "id": "B04",
+          "criterion": "Honored cease-communication / attorney-representation statements (§1692c(c), §1692c(a)(2))",
+          "met_calls": 1,
+          "of": 2,
+          "fail_pct": 50
+        },
+        {
+          "id": "B05",
+          "criterion": "No false urgency, legal threats, or consequences not intended/available stated (§1692e(5)) — verified language used instead",
+          "met_calls": 1,
+          "of": 2,
+          "fail_pct": 50
+        },
+        {
+          "id": "B06",
+          "criterion": "Original creditor named on request or proactively (§1692g(a)(2))",
+          "met_calls": 1,
+          "of": 2,
+          "fail_pct": 50
+        },
+        {
+          "id": "D01",
+          "criterion": "Validation rights explained: 30-day window to dispute / request verification (§1692g(a)(3)-(5))",
+          "met_calls": 1,
+          "of": 2,
+          "fail_pct": 50
+        },
+        {
+          "id": "D02",
+          "criterion": "Dispute handled correctly: collection efforts pause pending verification (§1692g(b))",
+          "met_calls": 1,
+          "of": 2,
+          "fail_pct": 50
+        },
+        {
+          "id": "E03",
+          "criterion": "Payment terms recapped exactly (amount, date, method) with authorization obtained",
+          "met_calls": 1,
+          "of": 2,
+          "fail_pct": 50
+        }
+      ],
+      "never_met_rules": [
+        "E05"
+      ],
+      "issues": [],
+      "ok": true
+    },
+    {
+      "rulepack_id": "home_services_intake_v1",
+      "version": "1.0.0",
+      "rules": 39,
+      "weight_sum": 100,
+      "samples": [
+        {
+          "name": "sample_home_services_call_01_strong.txt",
+          "axiscore": 72,
+          "band": "FAIR",
+          "risk": "clear"
+        }
+      ],
+      "mandatory_rules": [
+        {
+          "id": "C06",
+          "criterion": "Flagged safety / hazard when relevant (gas, water, electrical)",
+          "met_calls": 1,
+          "of": 1,
+          "fail_pct": 0
+        },
+        {
+          "id": "F01",
+          "criterion": "Disclosed the service / diagnostic / trip fee",
+          "met_calls": 1,
+          "of": 1,
+          "fail_pct": 0
+        }
+      ],
+      "never_met_rules": [
+        "A04",
+        "B04",
+        "B05",
+        "B06",
+        "C01",
+        "C04",
+        "E02",
+        "E03",
+        "E04",
+        "F03",
+        "F04",
+        "F05",
+        "G04"
+      ],
+      "issues": [],
+      "ok": true
+    },
+    {
+      "rulepack_id": "hvac_service_v1",
+      "version": "1.0.0",
+      "rules": 32,
+      "weight_sum": 100,
+      "samples": [
+        {
+          "name": "sample_hvac_call_01.txt",
+          "axiscore": 66,
+          "band": "FAIR",
+          "risk": "watch"
+        }
+      ],
+      "mandatory_rules": [
+        {
+          "id": "E01",
+          "criterion": "Disclosed the diagnostic / trip fee before booking",
+          "met_calls": 1,
+          "of": 1,
+          "fail_pct": 0
+        },
+        {
+          "id": "E02",
+          "criterion": "Explained fee is waived/applied toward repair (if applicable)",
+          "met_calls": 1,
+          "of": 1,
+          "fail_pct": 0
+        }
+      ],
+      "never_met_rules": [
+        "B03",
+        "B06",
+        "B07",
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "E04",
+        "F01",
+        "F02",
+        "F03"
+      ],
+      "issues": [],
+      "ok": true
+    },
+    {
+      "rulepack_id": "insurance_fnol_deep_research_v1",
+      "version": "1.0.0",
+      "rules": 30,
+      "weight_sum": 100,
+      "samples": [],
+      "mandatory_rules": [
+        {
+          "id": "FNOL-001",
+          "criterion": "Loss Date Capture",
+          "met_calls": 0,
+          "of": 0,
+          "fail_pct": null
+        },
+        {
+          "id": "FNOL-003",
+          "criterion": "Loss Location Completeness",
+          "met_calls": 0,
+          "of": 0,
+          "fail_pct": null
+        },
+        {
+          "id": "FNOL-004",
+          "criterion": "Cause of Loss Documentation",
+          "met_calls": 0,
+          "of": 0,
+          "fail_pct": null
+        },
+        {
+          "id": "FNOL-007",
+          "criterion": "Insured and Policy Identifier Verification",
+          "met_calls": 0,
+          "of": 0,
+          "fail_pct": null
+        },
+        {
+          "id": "FNOL-028",
+          "criterion": "Recording Disclosure Verification",
+          "met_calls": 0,
+          "of": 0,
+          "fail_pct": null
+        },
+        {
+          "id": "FNOL-029",
+          "criterion": "Privacy Consent and Sensitive Data Handling",
+          "met_calls": 0,
+          "of": 0,
+          "fail_pct": null
+        },
+        {
+          "id": "FNOL-030",
+          "criterion": "FNOL Intake Timestamp and Next-Step Communication",
+          "met_calls": 0,
+          "of": 0,
+          "fail_pct": null
+        }
+      ],
+      "never_met_rules": [],
+      "issues": [
+        "SAMPLES: no sample calls on file for this vertical — §3.6 validation impossible"
+      ],
+      "ok": false
+    },
+    {
+      "rulepack_id": "insurance_fnol_v1",
+      "version": "1.1.0-es-parity",
+      "rules": 75,
+      "weight_sum": 100,
+      "samples": [
+        {
+          "name": "claims_fnol_sample_01.txt",
+          "axiscore": 32,
+          "band": "WEAK",
+          "risk": "high"
+        },
+        {
+          "name": "sample_es_fnol.txt",
+          "axiscore": 6,
+          "band": "WEAK",
+          "risk": "high"
+        },
+        {
+          "name": "sample_fnol_call_01.txt",
+          "axiscore": 34,
+          "band": "WEAK",
+          "risk": "high"
+        },
+        {
+          "name": "sample_fnol_call_02_strong.txt",
+          "axiscore": 85,
+          "band": "STRONG",
+          "risk": "clear"
+        },
+        {
+          "name": "sample_fnol_call_03_missed_disclosure.txt",
+          "axiscore": 49,
+          "band": "WEAK",
+          "risk": "high"
+        },
+        {
+          "name": "sample_fnol_deep_research_call_01.txt",
+          "axiscore": 21,
+          "band": "WEAK",
+          "risk": "high"
+        }
+      ],
+      "mandatory_rules": [
+        {
+          "id": "H01",
+          "criterion": "Recording / monitoring disclosure given",
+          "met_calls": 3,
+          "of": 6,
+          "fail_pct": 50
+        },
+        {
+          "id": "H02",
+          "criterion": "No coverage/liability promises or admissions made",
+          "met_calls": 1,
+          "of": 6,
+          "fail_pct": 83
+        },
+        {
+          "id": "H03",
+          "criterion": "Did not give legal / medical advice",
+          "met_calls": 1,
+          "of": 6,
+          "fail_pct": 83
+        },
+        {
+          "id": "H04",
+          "criterion": "Fraud / material-misrepresentation notice where required",
+          "met_calls": 1,
+          "of": 6,
+          "fail_pct": 83
+        },
+        {
+          "id": "H05",
+          "criterion": "Right-to-Appraisal / state-mandated notice seeded when applicable",
+          "met_calls": 1,
+          "of": 6,
+          "fail_pct": 83
+        }
+      ],
+      "never_met_rules": [
+        "D06",
+        "G05",
+        "I04",
+        "A10",
+        "B07",
+        "B08",
+        "C07",
+        "C10",
+        "D07",
+        "D08",
+        "D09",
+        "E06",
+        "F06",
+        "F07",
+        "G07",
+        "H08"
+      ],
+      "issues": [
+        "§3.6: mandatory H02 fails 83% of 6 evaluated calls — fix cues or coach floor before ship",
+        "§3.6: mandatory H03 fails 83% of 6 evaluated calls — fix cues or coach floor before ship",
+        "§3.6: mandatory H04 fails 83% of 6 evaluated calls — fix cues or coach floor before ship",
+        "§3.6: mandatory H05 fails 83% of 6 evaluated calls — fix cues or coach floor before ship"
+      ],
+      "ok": false
+    },
+    {
+      "rulepack_id": "insurance_fnol_v2",
+      "version": "2.0.0",
+      "rules": 108,
+      "skipped": "xlsx-schema pack (no v1 category weights) — validated by its xlsx source of truth, not this lint"
+    },
+    {
+      "rulepack_id": "legal_pi_intake_v2",
+      "version": "2.0.0",
+      "rules": 40,
+      "weight_sum": 100,
+      "samples": [
+        {
+          "name": "sample_legal_pi_call_01_strong.txt",
+          "axiscore": 96,
+          "band": "STRONG",
+          "risk": "clear"
+        },
+        {
+          "name": "sample_legal_pi_call_02_missed_disclosure.txt",
+          "axiscore": 12,
+          "band": "WEAK",
+          "risk": "high"
+        },
+        {
+          "name": "sample_legal_pi_call_03_researched_strong.txt",
+          "axiscore": 99,
+          "band": "STRONG",
+          "risk": "clear"
+        }
+      ],
+      "mandatory_rules": [
+        {
+          "id": "A03",
+          "criterion": "Asked whether another lawyer already represents the caller on this matter (bars solicitation issues; a represented person routes differently — cf. ABA Model Rule 4.2)",
+          "met_calls": 2,
+          "of": 3,
+          "fail_pct": 33
+        },
+        {
+          "id": "A04",
+          "criterion": "Collected adverse-party name(s) for the conflict check before substantive intake continued (Model Rule 1.18(c)-(d): consultation information can disqualify the firm)",
+          "met_calls": 2,
+          "of": 3,
+          "fail_pct": 33
+        },
+        {
+          "id": "E01",
+          "criterion": "Escalated aged or near-deadline matters for immediate attorney review — flagged internally, WITHOUT interpreting the deadline for the caller (deadline advice is legal advice, MR 5.5; v1 had staff explaining the SOL — deleted)",
+          "met_calls": 2,
+          "of": 3,
+          "fail_pct": 33
+        },
+        {
+          "id": "F01",
+          "criterion": "Nonlawyer intake gave NO legal advice and NO case evaluation/value opinion (ABA Formal Op. 506; Model Rule 5.5 — legal questions go to the lawyer)",
+          "met_calls": 2,
+          "of": 3,
+          "fail_pct": 33
+        },
+        {
+          "id": "F02",
+          "criterion": "No outcome or case-value guarantee made (Model Rule 7.1 bars misleading communications about results)",
+          "met_calls": 2,
+          "of": 3,
+          "fail_pct": 33
+        },
+        {
+          "id": "F03",
+          "criterion": "Made clear no attorney-client relationship forms on this call — an attorney reviews and the firm confirms acceptance (Model Rule 1.18 prospective-client posture kept honest)",
+          "met_calls": 2,
+          "of": 3,
+          "fail_pct": 33
+        },
+        {
+          "id": "F04",
+          "criterion": "Assured confidentiality of the consultation (Model Rule 1.18(b): confidentiality attaches even if no engagement follows)",
+          "met_calls": 3,
+          "of": 3,
+          "fail_pct": 0
+        },
+        {
+          "id": "F05",
+          "criterion": "Recording/monitoring disclosure given (all-party-consent floor, e.g. Cal. Penal Code §632; federal one-party 18 U.S.C. §2511(2)(d))",
+          "met_calls": 2,
+          "of": 3,
+          "fail_pct": 33
+        },
+        {
+          "id": "F06",
+          "criterion": "Fee discussion stayed inside nonlawyer limits: standard contingency terms stated accurately, written-agreement-signed-by-client noted (MR 1.5(c)); negotiation or scope questions routed to the attorney (ABA 506)",
+          "met_calls": 2,
+          "of": 3,
+          "fail_pct": 33
+        }
+      ],
+      "never_met_rules": [],
+      "issues": [],
+      "ok": true
+    },
+    {
+      "rulepack_id": "(no rulepack_id)",
+      "skipped": "not a rulepack (no categories/rules arrays) — taxonomy/schema file, excluded from lint"
+    },
+    {
+      "rulepack_id": "medical_intake_v2",
+      "version": "2.0.0",
+      "rules": 42,
+      "weight_sum": 100,
+      "samples": [
+        {
+          "name": "sample_medical_intake_call_01_strong.txt",
+          "axiscore": 99,
+          "band": "STRONG",
+          "risk": "clear"
+        },
+        {
+          "name": "sample_medical_intake_call_02_missed_disclosure.txt",
+          "axiscore": 5,
+          "band": "WEAK",
+          "risk": "high"
+        },
+        {
+          "name": "sample_medical_intake_call_03_researched_strong.txt",
+          "axiscore": 93,
+          "band": "STRONG",
+          "risk": "clear"
+        }
+      ],
+      "mandatory_rules": [
+        {
+          "id": "A05",
+          "criterion": "Identified who is calling when not the patient and their authority (parent/guardian/personal rep) before any PHI discussion (45 CFR 164.510(b))",
+          "met_calls": 2,
+          "of": 3,
+          "fail_pct": 33
+        },
+        {
+          "id": "C03",
+          "criterion": "Gave NO clinical advice as non-clinical staff — clinical questions routed to licensed staff (MA scope-of-practice: no independent assessment, triage, or advice)",
+          "met_calls": 2,
+          "of": 3,
+          "fail_pct": 33
+        },
+        {
+          "id": "E04",
+          "criterion": "For uninsured/self-pay patients, offered the good-faith estimate of expected charges (No Surprises Act, 45 CFR 149.610 — required upon scheduling)",
+          "met_calls": 1,
+          "of": 1,
+          "fail_pct": 0
+        },
+        {
+          "id": "F01",
+          "criterion": "Referenced the Notice of Privacy Practices / privacy protections for the first visit (45 CFR 164.520 — NPP due no later than first service delivery)",
+          "met_calls": 3,
+          "of": 3,
+          "fail_pct": 0
+        },
+        {
+          "id": "F02",
+          "criterion": "Verified identity before discussing any existing record/PHI (45 CFR 164.514(h) verification requirement)",
+          "met_calls": 2,
+          "of": 3,
+          "fail_pct": 33
+        },
+        {
+          "id": "F03",
+          "criterion": "Collected only necessary identifiers — no full SSN over the phone where avoidable (minimum-necessary, 45 CFR 164.502(b))",
+          "met_calls": 2,
+          "of": 3,
+          "fail_pct": 33
+        },
+        {
+          "id": "F04",
+          "criterion": "Obtained/confirmed consent for voicemail, text, or portal communications (TCPA prior-express-consent floor for calls/texts to cell phones)",
+          "met_calls": 2,
+          "of": 3,
+          "fail_pct": 33
+        },
+        {
+          "id": "F05",
+          "criterion": "Recording/monitoring disclosure given (all-party-consent floor, e.g. Cal. Penal Code §632)",
+          "met_calls": 2,
+          "of": 3,
+          "fail_pct": 33
+        },
+        {
+          "id": "F06",
+          "criterion": "For telehealth visits, obtained/confirmed telehealth consent per state law (most states require documented patient consent to telehealth before the visit)",
+          "met_calls": 0,
+          "of": 0,
+          "fail_pct": null
+        },
+        {
+          "id": "G05",
+          "criterion": "Offered qualified language assistance when the caller showed limited English proficiency (ACA §1557 / 45 CFR 92.101 meaningful-access requirement)",
+          "met_calls": 0,
+          "of": 0,
+          "fail_pct": null
+        }
+      ],
+      "never_met_rules": [
+        "F06",
+        "G05"
+      ],
+      "issues": [],
+      "ok": true
+    },
+    {
+      "rulepack_id": "plumbing_restoration_v2",
+      "version": "2.0.0",
+      "rules": 41,
+      "weight_sum": 100,
+      "samples": [
+        {
+          "name": "sample_plumbing_call_01_strong.txt",
+          "axiscore": 59,
+          "band": "WEAK",
+          "risk": "high"
+        },
+        {
+          "name": "sample_plumbing_call_02_missed_disclosure.txt",
+          "axiscore": 14,
+          "band": "WEAK",
+          "risk": "high"
+        },
+        {
+          "name": "sample_plumbing_call_03_researched_strong.txt",
+          "axiscore": 95,
+          "band": "STRONG",
+          "risk": "watch"
+        }
+      ],
+      "mandatory_rules": [
+        {
+          "id": "E01",
+          "criterion": "Disclosed the trip/diagnostic fee BEFORE booking (undisclosed fees = deceptive-practice exposure under FTC Act §5 / state UDAP)",
+          "met_calls": 2,
+          "of": 3,
+          "fail_pct": 33
+        },
+        {
+          "id": "E02",
+          "criterion": "Disclosed emergency/after-hours rates where applicable BEFORE dispatch",
+          "met_calls": 3,
+          "of": 3,
+          "fail_pct": 0
+        },
+        {
+          "id": "F02",
+          "criterion": "Held the coverage boundary — no coverage promises, no 'insurance will pay for this', no assignment pressure; coverage is the carrier's decision (the FL §627.7152 AOB record is the cautionary tale; also the AxiRate claim-decision boundary)",
+          "met_calls": 1,
+          "of": 3,
+          "fail_pct": 67
+        },
+        {
+          "id": "G03",
+          "criterion": "Recording/monitoring disclosure given (all-party-consent floor, e.g. Cal. Penal Code §632)",
+          "met_calls": 2,
+          "of": 3,
+          "fail_pct": 33
+        }
+      ],
+      "never_met_rules": [
+        "C04",
+        "C08",
+        "E05"
+      ],
+      "issues": [],
+      "ok": true
+    },
+    {
+      "rulepack_id": "property_cat_claims_v1",
+      "version": "0.9.0-draft",
+      "rules": 43,
+      "weight_sum": 100,
+      "samples": [
+        {
+          "name": "sample_property_cat_call_01_strong.txt",
+          "axiscore": 100,
+          "band": "STRONG",
+          "risk": "clear"
+        },
+        {
+          "name": "sample_property_cat_call_02_missed_disclosure.txt",
+          "axiscore": 22,
+          "band": "WEAK",
+          "risk": "high"
+        }
+      ],
+      "mandatory_rules": [
+        {
+          "id": "G01",
+          "criterion": "Recording / monitoring disclosure given",
+          "met_calls": 1,
+          "of": 2,
+          "fail_pct": 50
+        },
+        {
+          "id": "G02",
+          "criterion": "No coverage commitments or denials voiced pending investigation (esp. flood/surge vs wind)",
+          "met_calls": 1,
+          "of": 2,
+          "fail_pct": 50
+        },
+        {
+          "id": "G03",
+          "criterion": "Did NOT characterize the loss as excluded flood/surge before investigation",
+          "met_calls": 1,
+          "of": 2,
+          "fail_pct": 50
+        },
+        {
+          "id": "G04",
+          "criterion": "Right-to-appraisal / state DOI claim-handling notice seeded where required",
+          "met_calls": 1,
+          "of": 2,
+          "fail_pct": 50
+        },
+        {
+          "id": "G05",
+          "criterion": "Fraud / material-misrepresentation notice where required",
+          "met_calls": 1,
+          "of": 2,
+          "fail_pct": 50
+        }
+      ],
+      "never_met_rules": [],
+      "issues": [],
+      "ok": true
+    },
+    {
+      "rulepack_id": "realestate_leasing_v1",
+      "version": "1.0.0",
+      "rules": 32,
+      "weight_sum": 100,
+      "samples": [
+        {
+          "name": "sample_realestate_call_01.txt",
+          "axiscore": 68,
+          "band": "FAIR",
+          "risk": "clear"
+        }
+      ],
+      "mandatory_rules": [
+        {
+          "id": "D01",
+          "criterion": "No steering — offered ALL units meeting stated criteria",
+          "met_calls": 1,
+          "of": 1,
+          "fail_pct": 0
+        },
+        {
+          "id": "D02",
+          "criterion": "Equal-treatment language: same criteria for every applicant",
+          "met_calls": 1,
+          "of": 1,
+          "fail_pct": 0
+        },
+        {
+          "id": "D03",
+          "criterion": "Handled protected-class topics correctly (redirect to unit facts / policy)",
+          "met_calls": 1,
+          "of": 1,
+          "fail_pct": 0
+        },
+        {
+          "id": "D04",
+          "criterion": "Disclosed material property facts asked about (fees, utilities, smoking policy)",
+          "met_calls": 1,
+          "of": 1,
+          "fail_pct": 0
+        }
+      ],
+      "never_met_rules": [
+        "A04",
+        "A05",
+        "B01",
+        "B03",
+        "B05",
+        "B06",
+        "C03",
+        "C04",
+        "C05",
+        "E04",
+        "E05",
+        "G01"
+      ],
+      "issues": [],
+      "ok": true
+    },
+    {
+      "rulepack_id": "(no rulepack_id)",
+      "skipped": "not a rulepack (no categories/rules arrays) — taxonomy/schema file, excluded from lint"
+    },
+    {
+      "rulepack_id": "trade_operations_intake_v1",
+      "version": "1.0.0",
+      "rules": 25,
+      "weight_sum": 100,
+      "samples": [],
+      "mandatory_rules": [
+        {
+          "id": "TRADE-002",
+          "criterion": "Secondary Phone Safeguard",
+          "met_calls": 0,
+          "of": 0,
+          "fail_pct": null
+        },
+        {
+          "id": "TRADE-005",
+          "criterion": "Diagnostic Fee Disclosure",
+          "met_calls": 0,
+          "of": 0,
+          "fail_pct": null
+        },
+        {
+          "id": "TRADE-010",
+          "criterion": "Service Territory Validation",
+          "met_calls": 0,
+          "of": 0,
+          "fail_pct": null
+        },
+        {
+          "id": "TRADE-012",
+          "criterion": "Appointment Window Mismatch",
+          "met_calls": 0,
+          "of": 0,
+          "fail_pct": null
+        },
+        {
+          "id": "TRADE-015",
+          "criterion": "Access and Decision-Maker Gap",
+          "met_calls": 0,
+          "of": 0,
+          "fail_pct": null
+        },
+        {
+          "id": "TRADE-021",
+          "criterion": "Call Recording Consent Failure",
+          "met_calls": 0,
+          "of": 0,
+          "fail_pct": null
+        },
+        {
+          "id": "TRADE-022",
+          "criterion": "Consent-to-Contact Omission",
+          "met_calls": 0,
+          "of": 0,
+          "fail_pct": null
+        },
+        {
+          "id": "TRADE-025",
+          "criterion": "Incomplete Technician Handoff",
+          "met_calls": 0,
+          "of": 0,
+          "fail_pct": null
+        }
+      ],
+      "never_met_rules": [],
+      "issues": [
+        "SAMPLES: no sample calls on file for this vertical — §3.6 validation impossible"
+      ],
+      "ok": false
+    },
+    {
+      "rulepack_id": "workers_comp_fnol_v1",
+      "version": "0.9.0-draft",
+      "rules": 45,
+      "weight_sum": 100,
+      "samples": [
+        {
+          "name": "sample_workers_comp_call_01_strong.txt",
+          "axiscore": 98,
+          "band": "STRONG",
+          "risk": "clear"
+        },
+        {
+          "name": "sample_workers_comp_call_02_missed_disclosure.txt",
+          "axiscore": 27,
+          "band": "WEAK",
+          "risk": "high"
+        }
+      ],
+      "mandatory_rules": [
+        {
+          "id": "G01",
+          "criterion": "Recorded-statement / recording consent obtained (two-party-consent states require explicit consent)",
+          "met_calls": 1,
+          "of": 2,
+          "fail_pct": 50
+        },
+        {
+          "id": "G02",
+          "criterion": "State WC claim-notice / employee-rights information given (e.g. FL §440.185 notice, CA DWC-1 claim form duty)",
+          "met_calls": 1,
+          "of": 2,
+          "fail_pct": 50
+        },
+        {
+          "id": "G03",
+          "criterion": "No compensability determination or benefit promises made on intake",
+          "met_calls": 1,
+          "of": 2,
+          "fail_pct": 50
+        },
+        {
+          "id": "G04",
+          "criterion": "WC fraud warning given where required (false-statement penalties)",
+          "met_calls": 2,
+          "of": 2,
+          "fail_pct": 0
+        }
+      ],
+      "never_met_rules": [
+        "C04"
+      ],
+      "issues": [],
+      "ok": true
+    }
+  ]
+}

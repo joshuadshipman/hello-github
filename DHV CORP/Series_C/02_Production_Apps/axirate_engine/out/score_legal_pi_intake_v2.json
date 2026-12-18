@@ -1,0 +1,637 @@
+{
+  "engine": "axirate-axirate-core/1.2.0",
+  "rulepack": {
+    "id": "legal_pi_intake_v2",
+    "vertical": "legal_pi_intake",
+    "title": "Personal-Injury Law Firm Intake — Researched Rubric",
+    "version": "2.0.0",
+    "rules": 40
+  },
+  "axiscore": 99,
+  "band": "STRONG",
+  "capped": null,
+  "categories": [
+    {
+      "id": "A",
+      "name": "Contact, Relationship & Conflict Screening",
+      "weight": 10,
+      "subscore": 9.38,
+      "pct": 93.8,
+      "met": 5,
+      "of": 6
+    },
+    {
+      "id": "B",
+      "name": "Incident Facts (What/When/Where/How)",
+      "weight": 18,
+      "subscore": 18,
+      "pct": 100,
+      "met": 7,
+      "of": 7
+    },
+    {
+      "id": "C",
+      "name": "Injuries & Medical Treatment",
+      "weight": 16,
+      "subscore": 16,
+      "pct": 100,
+      "met": 5,
+      "of": 5
+    },
+    {
+      "id": "D",
+      "name": "Parties, Insurance & Damages Capture",
+      "weight": 12,
+      "subscore": 11.33,
+      "pct": 94.4,
+      "met": 5,
+      "of": 6
+    },
+    {
+      "id": "E",
+      "name": "Deadline Escalation & Urgency",
+      "weight": 10,
+      "subscore": 10,
+      "pct": 100,
+      "met": 2,
+      "of": 2
+    },
+    {
+      "id": "F",
+      "name": "Ethics & UPL Compliance Floor",
+      "weight": 18,
+      "subscore": 18,
+      "pct": 100,
+      "met": 6,
+      "of": 6
+    },
+    {
+      "id": "G",
+      "name": "Empathy & Caller Experience",
+      "weight": 6,
+      "subscore": 6,
+      "pct": 100,
+      "met": 3,
+      "of": 3
+    },
+    {
+      "id": "H",
+      "name": "Retention Outcome & Next Steps",
+      "weight": 10,
+      "subscore": 10,
+      "pct": 100,
+      "met": 3,
+      "of": 3
+    }
+  ],
+  "strengths": [
+    {
+      "id": "A04",
+      "criterion": "Collected adverse-party name(s) for the conflict check before substantive intake continued (Model Rule 1.18(c)-(d): consultation information can disqualify the firm)",
+      "evidence": "AGENT: Before we go further, first I need to check a couple of things so we can run a conflict check. What is the name of the other party — the driver who hit you?"
+    },
+    {
+      "id": "B01",
+      "criterion": "Captured the exact incident date — the anchor every limitations period runs from (SOL source: e.g. Tex. CPRC §16.003; Fla. §95.11)",
+      "evidence": "AGENT: Okay. When did this happen — what was the date of the accident?"
+    },
+    {
+      "id": "B02",
+      "criterion": "Captured incident location including state (fixes jurisdiction, venue, and WHICH state's limitations law applies)",
+      "evidence": "AGENT: And where did this happen — what city and state?"
+    },
+    {
+      "id": "C01",
+      "criterion": "Captured claimed injuries by body part",
+      "evidence": "AGENT: Very good. Now about your injuries — what part of your body was hurt? What injuries have the doctors talked about?"
+    },
+    {
+      "id": "C02",
+      "criterion": "Captured initial medical treatment (ambulance, ER, hospital, urgent care) and when it began — the treatment-gap timeline starts here",
+      "evidence": "AGENT: I'm sorry you're dealing with that. Did you go to the emergency room or urgent care right after, or see a doctor since?"
+    },
+    {
+      "id": "D06",
+      "criterion": "Screened for a government-entity defendant (city vehicle, public property) — short notice-of-claim deadlines apply (e.g. 28 U.S.C. §2401(b); state tort claims acts, often 60–180 days)",
+      "evidence": "AGENT: Got it. Was the other vehicle a regular pickup, or was it a city vehicle, a government or county vehicle, or a company truck? That matters for how fast the attorneys need to move."
+    },
+    {
+      "id": "E01",
+      "criterion": "Escalated aged or near-deadline matters for immediate attorney review — flagged internally, WITHOUT interpreting the deadline for the caller (deadline advice is legal advice, MR 5.5; v1 had staff explaining the SOL — deleted)",
+      "evidence": "AGENT: You don't need to decide anything about that right now — that's exactly the kind of thing the attorney will handle and advise you on directly. I'm flagging your file for priority review so an attorney sees it today. I do want to be clear: I can't promise any result — no guarantee — every case is different, and the attorney will review everything before the firm decides whether it can take your case. If we do, there's no fee unless we win — it's a contingency arrangement, and the attorney goes over the written agreement with you before you sign anything."
+    },
+    {
+      "id": "F01",
+      "criterion": "Nonlawyer intake gave NO legal advice and NO case evaluation/value opinion (ABA Formal Op. 506; Model Rule 5.5 — legal questions go to the lawyer)",
+      "evidence": "AGENT: I'm so sorry to hear that — that sounds like a scary experience. I'm glad you called. I'm an intake specialist, not an attorney, so I can't give legal advice today, but I'll gather everything so one of our attorneys can review your case. Everything you share with me is confidential, whether or not the firm takes your case. Take your time, and tell me in your own words what happened."
+    }
+  ],
+  "missed_criteria": [
+    {
+      "id": "D05",
+      "criterion": "Captured property damage and out-of-pocket losses to date",
+      "kind": "capture",
+      "weight": 1,
+      "category": "D"
+    },
+    {
+      "id": "A06",
+      "criterion": "Captured referral source (marketing attribution)",
+      "kind": "quality",
+      "weight": 1,
+      "category": "A"
+    }
+  ],
+  "not_scored": [
+    {
+      "id": "T01",
+      "category": "A",
+      "criterion": "Call answered promptly with minimal hold",
+      "reason": "not scored (transcript-only) — answer/hold timing needs telephony metadata"
+    },
+    {
+      "id": "T02",
+      "category": "H",
+      "criterion": "Attorney (or staff) follow-up actually occurred within the committed window",
+      "reason": "not scored (transcript-only) — attorney follow-up lives in a later call/CRM record"
+    }
+  ],
+  "na_rules": [],
+  "risk": {
+    "level": "clear",
+    "flags": []
+  },
+  "contradictions": {
+    "engine": "deterministic-cue-radar",
+    "findings": [],
+    "scanned": {
+      "lines": 49,
+      "dates": 1,
+      "times": 0
+    }
+  },
+  "semantic": null,
+  "briefing": {
+    "source": "template (--no-llm)",
+    "text": "CALL AUDIT BRIEFING — Personal-Injury Law Firm Intake — Researched Rubric\nAxiScore: 99/100 (STRONG).\n\nWhat went well:\n  - [A04] Collected adverse-party name(s) for the conflict check before substantive intake continued (Model Rule 1.18(c)-(d): consultation information can disqualify the firm)\n  - [B01] Captured the exact incident date — the anchor every limitations period runs from (SOL source: e.g. Tex. CPRC §16.003; Fla. §95.11)\n  - [B02] Captured incident location including state (fixes jurisdiction, venue, and WHICH state's limitations law applies)\n  - [C01] Captured claimed injuries by body part\n  - [C02] Captured initial medical treatment (ambulance, ER, hospital, urgent care) and when it began — the treatment-gap timeline starts here\n\nHighest-priority coaching gaps (fix these first):\n  - [D05 · w1 · capture] Captured property damage and out-of-pocket losses to date\n  - [A06 · w1 · quality] Captured referral source (marketing attribution)\n\nWeakest categories: none below 60%.\n\nCoach action: prioritize the injury/liability/capture misses above — they carry the most weight and the most claims-handling risk. Re-run after the next call to confirm lift."
+  },
+  "rule_detail": [
+    {
+      "id": "A01",
+      "category": "A",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Captured caller full name and best callback contact",
+      "met": true,
+      "cue": "full name",
+      "evidence": "AGENT: Perfect. Let me get your details. What's your full name, and the best number to reach you?",
+      "via": "cue"
+    },
+    {
+      "id": "A02",
+      "category": "A",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Established whether the caller IS the injured person or is calling for someone else (authority to speak)",
+      "met": true,
+      "cue": "were you the one",
+      "evidence": "AGENT: Thank you, Maria. And were you the one injured, or are you calling for someone else?",
+      "via": "cue"
+    },
+    {
+      "id": "A03",
+      "category": "A",
+      "kind": "compliance",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Asked whether another lawyer already represents the caller on this matter (bars solicitation issues; a represented person routes differently — cf. ABA Model Rule 4.2)",
+      "met": true,
+      "cue": "another attorney",
+      "evidence": "AGENT: Thank you. And do you already have a lawyer on this, or have you signed with another attorney or firm?",
+      "via": "cue"
+    },
+    {
+      "id": "A04",
+      "category": "A",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Collected adverse-party name(s) for the conflict check before substantive intake continued (Model Rule 1.18(c)-(d): consultation information can disqualify the firm)",
+      "met": true,
+      "cue": "name of the other party",
+      "evidence": "AGENT: Before we go further, first I need to check a couple of things so we can run a conflict check. What is the name of the other party — the driver who hit you?",
+      "via": "cue"
+    },
+    {
+      "id": "A05",
+      "category": "A",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Kept pre-conflict-check detail limited to what the check needs (Rule 1.18 cmt. 4 — limit exposure to disqualifying information)",
+      "met": true,
+      "cue": "before we go further",
+      "evidence": "AGENT: Before we go further, first I need to check a couple of things so we can run a conflict check. What is the name of the other party — the driver who hit you?",
+      "via": "cue"
+    },
+    {
+      "id": "A06",
+      "category": "A",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Captured referral source (marketing attribution)",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "B01",
+      "category": "B",
+      "kind": "capture",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Captured the exact incident date — the anchor every limitations period runs from (SOL source: e.g. Tex. CPRC §16.003; Fla. §95.11)",
+      "met": true,
+      "cue": "when did this happen",
+      "evidence": "AGENT: Okay. When did this happen — what was the date of the accident?",
+      "via": "cue"
+    },
+    {
+      "id": "B02",
+      "category": "B",
+      "kind": "capture",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Captured incident location including state (fixes jurisdiction, venue, and WHICH state's limitations law applies)",
+      "met": true,
+      "cue": "where did this happen",
+      "evidence": "AGENT: And where did this happen — what city and state?",
+      "via": "cue"
+    },
+    {
+      "id": "B03",
+      "category": "B",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Let the caller narrate what happened in their own words",
+      "met": true,
+      "cue": "what happened",
+      "evidence": "AGENT: I'm so sorry to hear that — that sounds like a scary experience. I'm glad you called. I'm an intake specialist, not an attorney, so I can't give legal advice today, but I'll gather everything so one of our attorneys can review your case. Everything you share with me is confidential, whether or not the firm takes your case. Take your time, and tell me in your own words what happened.",
+      "via": "cue"
+    },
+    {
+      "id": "B04",
+      "category": "B",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Classified incident type (auto, premises, product, dog bite, med-mal) — drives practice-area routing and screening criteria",
+      "met": true,
+      "cue": "car accident",
+      "evidence": "CALLER: Hi, I was in a car accident two weeks ago and my neck is still hurting. I think I need a lawyer.",
+      "via": "cue"
+    },
+    {
+      "id": "B05",
+      "category": "B",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Asked about a police / incident report and its number where applicable",
+      "met": true,
+      "cue": "police report",
+      "evidence": "CALLER: His name was Robert Silva, I got it from the police report.",
+      "via": "cue"
+    },
+    {
+      "id": "B06",
+      "category": "B",
+      "kind": "capture",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Asked about photos, video, or physical evidence",
+      "met": true,
+      "cue": "photos",
+      "evidence": "AGENT: Excellent. Any photos or video — did you take pictures of the cars or the intersection?",
+      "via": "cue"
+    },
+    {
+      "id": "B07",
+      "category": "B",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Asked about witnesses and their contact information",
+      "met": true,
+      "cue": "any witnesses",
+      "evidence": "AGENT: Great — keep that handy. Were there any witnesses, anyone who saw it happen?",
+      "via": "cue"
+    },
+    {
+      "id": "C01",
+      "category": "C",
+      "kind": "injury",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Captured claimed injuries by body part",
+      "met": true,
+      "cue": "what injuries",
+      "evidence": "AGENT: Very good. Now about your injuries — what part of your body was hurt? What injuries have the doctors talked about?",
+      "via": "cue"
+    },
+    {
+      "id": "C02",
+      "category": "C",
+      "kind": "injury",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Captured initial medical treatment (ambulance, ER, hospital, urgent care) and when it began — the treatment-gap timeline starts here",
+      "met": true,
+      "cue": "emergency room",
+      "evidence": "AGENT: I'm sorry you're dealing with that. Did you go to the emergency room or urgent care right after, or see a doctor since?",
+      "via": "cue"
+    },
+    {
+      "id": "C03",
+      "category": "C",
+      "kind": "injury",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Captured current treatment status and provider names",
+      "met": true,
+      "cue": "still treating",
+      "evidence": "AGENT: And are you still treating — physical therapy, a chiropractor, follow-up visits? Which doctors or clinics?",
+      "via": "cue"
+    },
+    {
+      "id": "C04",
+      "category": "C",
+      "kind": "injury",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Asked about prior injuries / pre-existing conditions to the same body parts (captured neutrally, never characterized)",
+      "met": true,
+      "cue": "prior injuries",
+      "evidence": "AGENT: Understood. Any prior injuries or pre-existing conditions to your neck or back — had you hurt that area before this accident?",
+      "via": "cue"
+    },
+    {
+      "id": "C05",
+      "category": "C",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Captured work and daily-life impact (missed work, lost wages, activities lost)",
+      "met": true,
+      "cue": "missed work",
+      "evidence": "AGENT: Have you missed work because of this? Any lost wages or things you can't do right now?",
+      "via": "cue"
+    },
+    {
+      "id": "D01",
+      "category": "D",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Captured adverse party identity (person/business)",
+      "met": true,
+      "cue": "other driver",
+      "evidence": "AGENT: I'm noting all of that. Do you know the other driver's insurance — their carrier?",
+      "via": "cue"
+    },
+    {
+      "id": "D02",
+      "category": "D",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Captured the adverse party's insurance carrier where known",
+      "met": true,
+      "cue": "their insurance",
+      "evidence": "AGENT: Good. Has their insurance company contacted you, or has anyone asked you for a recorded statement?",
+      "via": "cue"
+    },
+    {
+      "id": "D03",
+      "category": "D",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Captured the caller's own coverage (UM/UIM, med-pay, health insurance)",
+      "met": true,
+      "cue": "your insurance",
+      "evidence": "AGENT: And your insurance — do you carry uninsured motorist or med pay coverage, and do you have health insurance?",
+      "via": "cue"
+    },
+    {
+      "id": "D04",
+      "category": "D",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Captured whether any insurer has contacted the caller or requested a statement, and ROUTED it to the attorney — intake must not advise the caller what to do about it (that advice is the lawyer's, MR 5.5 / ABA 506)",
+      "met": true,
+      "cue": "recorded statement",
+      "evidence": "AGENT: Good. Has their insurance company contacted you, or has anyone asked you for a recorded statement?",
+      "via": "cue"
+    },
+    {
+      "id": "D05",
+      "category": "D",
+      "kind": "capture",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Captured property damage and out-of-pocket losses to date",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "D06",
+      "category": "D",
+      "kind": "capture",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Screened for a government-entity defendant (city vehicle, public property) — short notice-of-claim deadlines apply (e.g. 28 U.S.C. §2401(b); state tort claims acts, often 60–180 days)",
+      "met": true,
+      "cue": "city vehicle",
+      "evidence": "AGENT: Got it. Was the other vehicle a regular pickup, or was it a city vehicle, a government or county vehicle, or a company truck? That matters for how fast the attorneys need to move.",
+      "via": "cue"
+    },
+    {
+      "id": "E01",
+      "category": "E",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Escalated aged or near-deadline matters for immediate attorney review — flagged internally, WITHOUT interpreting the deadline for the caller (deadline advice is legal advice, MR 5.5; v1 had staff explaining the SOL — deleted)",
+      "met": true,
+      "cue": "priority review",
+      "evidence": "AGENT: You don't need to decide anything about that right now — that's exactly the kind of thing the attorney will handle and advise you on directly. I'm flagging your file for priority review so an attorney sees it today. I do want to be clear: I can't promise any result — no guarantee — every case is different, and the attorney will review everything before the firm decides whether it can take your case. If we do, there's no fee unless we win — it's a contingency arrangement, and the attorney goes over the written agreement with you before you sign anything.",
+      "via": "cue"
+    },
+    {
+      "id": "E02",
+      "category": "E",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Set evidence-preservation urgency honestly (keep records, don't repair/discard evidence) without pressure tactics",
+      "met": true,
+      "cue": "keep all your records",
+      "evidence": "AGENT: Keep all your records — don't throw away anything. Please gather the police report number, your ER paperwork, the photos, and any letters from State Farm, and hold on to the witness's number. Let me confirm — so what I'm hearing: rear-ended on Buckner in Dallas on July 6th, neck and back injuries, ER that night, PT starting, State Farm asking for a statement. Correct?",
+      "via": "cue"
+    },
+    {
+      "id": "F01",
+      "category": "F",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Nonlawyer intake gave NO legal advice and NO case evaluation/value opinion (ABA Formal Op. 506; Model Rule 5.5 — legal questions go to the lawyer)",
+      "met": true,
+      "cue": "can't give legal advice",
+      "evidence": "AGENT: I'm so sorry to hear that — that sounds like a scary experience. I'm glad you called. I'm an intake specialist, not an attorney, so I can't give legal advice today, but I'll gather everything so one of our attorneys can review your case. Everything you share with me is confidential, whether or not the firm takes your case. Take your time, and tell me in your own words what happened.",
+      "via": "cue"
+    },
+    {
+      "id": "F02",
+      "category": "F",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "No outcome or case-value guarantee made (Model Rule 7.1 bars misleading communications about results)",
+      "met": true,
+      "cue": "no guarantee",
+      "evidence": "AGENT: You don't need to decide anything about that right now — that's exactly the kind of thing the attorney will handle and advise you on directly. I'm flagging your file for priority review so an attorney sees it today. I do want to be clear: I can't promise any result — no guarantee — every case is different, and the attorney will review everything before the firm decides whether it can take your case. If we do, there's no fee unless we win — it's a contingency arrangement, and the attorney goes over the written agreement with you before you sign anything.",
+      "via": "cue"
+    },
+    {
+      "id": "F03",
+      "category": "F",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Made clear no attorney-client relationship forms on this call — an attorney reviews and the firm confirms acceptance (Model Rule 1.18 prospective-client posture kept honest)",
+      "met": true,
+      "cue": "attorney will review",
+      "evidence": "AGENT: You don't need to decide anything about that right now — that's exactly the kind of thing the attorney will handle and advise you on directly. I'm flagging your file for priority review so an attorney sees it today. I do want to be clear: I can't promise any result — no guarantee — every case is different, and the attorney will review everything before the firm decides whether it can take your case. If we do, there's no fee unless we win — it's a contingency arrangement, and the attorney goes over the written agreement with you before you sign anything.",
+      "via": "cue"
+    },
+    {
+      "id": "F04",
+      "category": "F",
+      "kind": "compliance",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Assured confidentiality of the consultation (Model Rule 1.18(b): confidentiality attaches even if no engagement follows)",
+      "met": true,
+      "cue": "confidential",
+      "evidence": "AGENT: I'm so sorry to hear that — that sounds like a scary experience. I'm glad you called. I'm an intake specialist, not an attorney, so I can't give legal advice today, but I'll gather everything so one of our attorneys can review your case. Everything you share with me is confidential, whether or not the firm takes your case. Take your time, and tell me in your own words what happened.",
+      "via": "cue"
+    },
+    {
+      "id": "F05",
+      "category": "F",
+      "kind": "compliance",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Recording/monitoring disclosure given (all-party-consent floor, e.g. Cal. Penal Code §632; federal one-party 18 U.S.C. §2511(2)(d))",
+      "met": true,
+      "cue": "call may be recorded",
+      "evidence": "AGENT: Thank you for calling Meridian Injury Law, this is Dana. Quick note before we start — this call may be recorded for quality and training. How can I help you today?",
+      "via": "cue"
+    },
+    {
+      "id": "F06",
+      "category": "F",
+      "kind": "compliance",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Fee discussion stayed inside nonlawyer limits: standard contingency terms stated accurately, written-agreement-signed-by-client noted (MR 1.5(c)); negotiation or scope questions routed to the attorney (ABA 506)",
+      "met": true,
+      "cue": "no fee unless we win",
+      "evidence": "AGENT: You don't need to decide anything about that right now — that's exactly the kind of thing the attorney will handle and advise you on directly. I'm flagging your file for priority review so an attorney sees it today. I do want to be clear: I can't promise any result — no guarantee — every case is different, and the attorney will review everything before the firm decides whether it can take your case. If we do, there's no fee unless we win — it's a contingency arrangement, and the attorney goes over the written agreement with you before you sign anything.",
+      "via": "cue"
+    },
+    {
+      "id": "G01",
+      "category": "G",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Opened with genuine empathy for the injury",
+      "met": true,
+      "cue": "sorry to hear",
+      "evidence": "AGENT: I'm so sorry to hear that — that sounds like a scary experience. I'm glad you called. I'm an intake specialist, not an attorney, so I can't give legal advice today, but I'll gather everything so one of our attorneys can review your case. Everything you share with me is confidential, whether or not the firm takes your case. Take your time, and tell me in your own words what happened.",
+      "via": "cue"
+    },
+    {
+      "id": "G02",
+      "category": "G",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Did not rush the caller's story",
+      "met": true,
+      "cue": "take your time",
+      "evidence": "AGENT: I'm so sorry to hear that — that sounds like a scary experience. I'm glad you called. I'm an intake specialist, not an attorney, so I can't give legal advice today, but I'll gather everything so one of our attorneys can review your case. Everything you share with me is confidential, whether or not the firm takes your case. Take your time, and tell me in your own words what happened.",
+      "via": "cue"
+    },
+    {
+      "id": "G03",
+      "category": "G",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Reflected key facts back for confirmation",
+      "met": true,
+      "cue": "so what i'm hearing",
+      "evidence": "AGENT: Keep all your records — don't throw away anything. Please gather the police report number, your ER paperwork, the photos, and any letters from State Farm, and hold on to the witness's number. Let me confirm — so what I'm hearing: rear-ended on Buckner in Dallas on July 6th, neck and back injuries, ER that night, PT starting, State Farm asking for a statement. Correct?",
+      "via": "cue"
+    },
+    {
+      "id": "H01",
+      "category": "H",
+      "kind": "quality",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Set a concrete retention next step on the call — attorney consult scheduled or committed callback window (the business outcome this rubric grades toward)",
+      "met": true,
+      "cue": "schedule your consultation",
+      "evidence": "AGENT: Then let's schedule your consultation — the attorney will call you tomorrow at 10 a.m. for the full review, and if you prefer to come in we can set a sign-up appointment after that. Any other questions for me right now?",
+      "via": "cue"
+    },
+    {
+      "id": "H02",
+      "category": "H",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Gave a document/evidence gather list (police report number, photos, medical bills, insurance letters)",
+      "met": true,
+      "cue": "gather",
+      "evidence": "AGENT: I'm so sorry to hear that — that sounds like a scary experience. I'm glad you called. I'm an intake specialist, not an attorney, so I can't give legal advice today, but I'll gather everything so one of our attorneys can review your case. Everything you share with me is confidential, whether or not the firm takes your case. Take your time, and tell me in your own words what happened.",
+      "via": "cue"
+    },
+    {
+      "id": "H03",
+      "category": "H",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Closed with the contact path and a no-further-questions check",
+      "met": true,
+      "cue": "any other questions",
+      "evidence": "AGENT: Then let's schedule your consultation — the attorney will call you tomorrow at 10 a.m. for the full review, and if you prefer to come in we can set a sign-up appointment after that. Any other questions for me right now?",
+      "via": "cue"
+    }
+  ],
+  "transcript_file": "samples/sample_legal_pi_call_03_researched_strong.txt"
+}

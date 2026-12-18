@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentAngel.io — System Directory & Table of Contents</title>
+  <meta name="description" content="Complete Table of Contents and System Directory for AgentAngel.io 24/7 AI Voice Specialists, AxiRate™ 41-rule Trade CSR rubric Compliance Engine, and Executive Portal.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../aiagentangel-com/assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #EEF0F4;
+      --panel: #FFFFFF;
+      --ink: #0F172A;
+      --ink70: #3F4A5F;
+      --ink45: #6B7489;
+      --sap: #4F6BD8;
+      --sap-d: #1D4ED8;
+      --sap-l: #EAF1FE;
+      --navy: #172554;
+      --navy-deep: #0F1B3D;
+      --line: #CBD5E1;
+      --platinum: #E2E8F0;
+      --success: #10B981;
+      --warning: #F59E0B;
+      --font-display: 'Outfit', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --card-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.6; }
+    a { color: var(--sap-d); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--line);
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .logo-wordmark {font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1.35rem;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none; color: #0F172A;}
+    .logo-wordmark span { color: var(--sap-d); }
+    nav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .nav-a { color: var(--ink70); font-weight: 600; font-size: 0.88rem; font-family: var(--font-display); }
+    .nav-a:hover { color: var(--sap-d); text-decoration: none; }
+    .btn-header {
+      background: var(--sap-d);
+      color: #FFFFFF !important;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    .toc-container {
+      max-width: 1200px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .hero-banner {
+      background: var(--panel);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      border: 1px solid var(--line);
+      box-shadow: var(--card-shadow);
+      margin-bottom: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--sap-d), var(--sap));
+    }
+    .hero-kicker {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--sap-d);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+    .hero-banner h1 {
+      font-family: var(--font-display);
+      font-size: 2.25rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 0.75rem;
+    }
+    .hero-banner p {
+      font-size: 1.05rem;
+      color: var(--ink70);
+      max-width: 820px;
+    }
+
+    /* 10-Bucket Grid */
+    .bucket-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .bucket-card {
+      background: var(--panel);
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      padding: 1.5rem;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .bucket-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      border-color: var(--sap);
+    }
+    .bucket-badge {
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      margin-bottom: 0.85rem;
+      letter-spacing: 0.05em;
+    }
+    .badge-core { background: rgba(59, 130, 246, 0.12); color: var(--sap-d); }
+    .badge-flagship { background: rgba(16, 185, 129, 0.12); color: var(--success); }
+    .badge-trades { background: rgba(245, 158, 11, 0.12); color: #B45309; }
+    .badge-parity { background: rgba(147, 51, 234, 0.12); color: #7E22CE; }
+
+    .bucket-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .bucket-desc {
+      font-size: 0.88rem;
+      color: var(--ink70);
+      margin-bottom: 1.25rem;
+      line-height: 1.5;
+    }
+    .bucket-links {
+      list-style: none;
+      margin-top: auto;
+      border-top: 1px solid var(--platinum);
+      padding-top: 0.85rem;
+    }
+    .bucket-links li {
+      margin-bottom: 0.5rem;
+      font-size: 0.875rem;
+    }
+    .bucket-links li:last-child { margin-bottom: 0; }
+    .bucket-links a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--navy);
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.35rem 0.5rem;
+      border-radius: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .bucket-links a:hover {
+      background: var(--sap-l);
+      color: var(--sap-d);
+      text-decoration: none;
+    }
+    .link-tag {
+      font-size: 0.72rem;
+      color: var(--ink45);
+      font-family: monospace;
+      background: var(--bg);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+    }
+
+    footer {
+      background: var(--navy-deep);
+      color: #94A3B8;
+      padding: 40px 24px 28px;
+      border-top: 1px solid var(--line);
+      font-size: 0.85rem;
+      text-align: center;
+      margin-top: auto;
+    }
+    .footer-links a { color: #CBD5E1; margin: 0 10px; }
+    .footer-links a:hover { color: #FFFFFF; }
+  
+/* ENTERPRISE ABOVE-THE-FOLD & IMAGE HEIGHT GOVERNANCE (LAW T3.16 / JD FOLD RULING) */
+main { max-width: 1120px !important; padding: 28px 24px 36px !important; }
+.kicker { margin-bottom: 8px !important; font-size: 0.78rem !important; }
+h1 { font-size: clamp(2.0rem, 4.2vw, 3.1rem) !important; line-height: 1.06 !important; margin: 0 auto 12px !important; max-width: 820px; }
+.sub { font-size: 1.0rem !important; max-width: 720px !important; margin: 0 auto 18px !important; line-height: 1.52 !important; }
+figure { max-width: 720px !important; margin: 14px auto 20px !important; }
+figure img, .workflow-figure img {
+  max-height: 320px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
+  border-radius: 14px !important;
+}
+.callback-widget { padding: 20px 24px !important; margin: 18px auto !important; max-width: 760px !important; }
+
+/* MOBILE UX HARDENING — 390x844 BREAKPOINT (COS Pass 5: 50ms Visual Trust / Mobile UX / CRO) */
+@media (max-width: 480px) {
+  header { padding: 10px 16px; flex-wrap: wrap; gap: 8px; }
+  nav { width: 100%; justify-content: flex-start; gap: 10px; }
+  .btn-header { order: -1; width: 100%; text-align: center; padding: 10px 16px; }
+  .toc-container { margin: 1.25rem auto; padding: 0 1rem; }
+  .hero-banner { padding: 1.5rem; }
+  .hero-banner h1 { font-size: 1.6rem; }
+  .bucket-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .bucket-card { padding: 1.25rem; }
+}
+
+</style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+
+<header>
+  <a href="./index.html" class="logo-wordmark">
+    AgentAngel<span>.io</span>
+  </a>
+  <nav>
+    <a href="./index.html" class="nav-a">Home</a>
+    <a href="./onboarding_demo_questionnaire.html" class="nav-a">Executive Portal</a>
+    <a href="./index.html" class="nav-a">AxiRate 41-Rule CSR Audit</a>
+    <a href="./index.html" class="nav-a">Auto Claims</a>
+    <a href="./es/index.html" class="nav-a">Español</a>
+    <a href="tel:+17543342877" class="btn-header">📞 (754) 334-2877</a>
+  </nav>
+</header>
+
+<main class="toc-container">
+  <div class="hero-banner">
+    <div class="hero-kicker">Architecture & Site Inventory</div>
+    <h1>System Directory & Table of Contents</h1>
+    <p>
+      Complete architectural directory for AgentAngel.io enterprise deployments, containing all 10 core operational buckets, executive presentation tools, live AI voice demonstration lines, and compliance frameworks.
+    </p>
+  </div>
+
+  <div class="bucket-grid">
+    <!-- BUCKET 1: EXECUTIVE PORTAL & ROI -->
+    <div class="bucket-card">
+      <span class="bucket-badge badge-flagship">Flagship Portal</span>
+      <h2 class="bucket-title">1. Executive Presentation & Onboarding</h2>
+      <p class="bucket-desc">Private tailored workspace with carrier OSINT dossiers, verified call loss facts, multi-step LAE reduction ROI calculator, and follow-up demo scheduler.</p>
+      <ul class="bucket-links">
+        <li><a href="./onboarding_demo_questionnaire.html">Executive Onboarding & LAE ROI <span class="link-tag">/onboarding_demo_questionnaire.html</span></a></li>
+        <li><a href="./onboarding_demo_questionnaire.html?token=EXEC-78416&carrier=GraceInsurance">Grace Insurance Tailored Demo <span class="link-tag">?token=EXEC-78416</span></a></li>
+      </ul>
+    </div>
+
+    <!-- BUCKET 2: AXIRATE 41-RULE CSR QA -->
+    <div class="bucket-card">
+      <span class="bucket-badge badge-core">Quality Engine</span>
+      <h2 class="bucket-title">2. AxiRate™ 41-Rule CSR Audit Engine</h2>
+      <p class="bucket-desc">100% call evaluation across 8 operational categories: Plain Language, Empathy, Driver Verification, Drivability, Tow Custody, State Disclosures, Hallucination Prevention.</p>
+      <ul class="bucket-links">
+        <li><a href="./index.html">AxiRate™ 41-Rule Trade CSR Compliance Engine <span class="link-tag">/claims_auditor_ai.html</span></a></li>
+        <li><a href="./axirate_inbound_demo_dashboard.html">AxiRate™ Live Inbound Demo <span class="link-tag">/axirate_inbound_demo_dashboard.html</span></a></li>
+        <li><a href="./axirate_human_call_dashboard.html">Human vs AI Call Audit Comparison <span class="link-tag">/axirate_human_call_dashboard.html</span></a></li>
+      </ul>
+    </div>
+
+    <!-- BUCKET 3: PILLAR 1 FNOL INTAKE -->
+    <div class="bucket-card">
+      <span class="bucket-badge badge-core">Pillar 1</span>
+      <h2 class="bucket-title">3. 24/7 AI Voice FNOL Intake</h2>
+      <p class="bucket-desc">Ring-one answer across 7 canonical loss types (collision, hail, theft, flood, glass, vandalism, fire) with sub-800ms natural latency and open narrative capture.</p>
+      <ul class="bucket-links">
+        <li><a href="./index.html">Auto Claims FNOL Intake Overview <span class="link-tag">/claims-intake.html</span></a></li>
+        <li><a href="./index.html">Auto Claims Specialist Portal <span class="link-tag">/auto-claims/</span></a></li>
+        <li><a href="./index.html">Interactive Audio Scenario Player <span class="link-tag">/claims_demo.html</span></a></li>
+      </ul>
+    </div>
+
+    <!-- BUCKET 4: PILLAR 2 AUDIT & SIU FORENSICS -->
+    <div class="bucket-card">
+      <span class="bucket-badge badge-core">Pillar 2</span>
+      <h2 class="bucket-title">4. Real-Time Audit & SIU Forensics</h2>
+      <p class="bucket-desc">Mid-call SMS photo upload link, raw camera EXIF metadata extraction, density-aware geolocation anomaly alerts, and automatic 59% AxiScore capping.</p>
+      <ul class="bucket-links">
+        <li><a href="./index.html">Live Call Audit & Red Flag Engine <span class="link-tag">/claims_live_audit.html</span></a></li>
+        <li><a href="./claims_dashboard.html">Carrier Claims Operations Dashboard <span class="link-tag">/claims_dashboard.html</span></a></li>
+      </ul>
+    </div>
+
+    <!-- BUCKET 5: PILLAR 3 SUMMARY REVIEW -->
+    <div class="bucket-card">
+      <span class="bucket-badge badge-core">Pillar 3</span>
+      <h2 class="bucket-title">5. Summary Review & ACORD XML</h2>
+      <p class="bucket-desc">Dual statement comparison, 10-slot ACORD 125 XML file generation, structured adjuster notes, and automated discrepancy detection before human review.</p>
+      <ul class="bucket-links">
+        <li><a href="./index.html">Pillar 3 Claims Summary & Review <span class="link-tag">/pillar3_claims_summary_review.html</span></a></li>
+      </ul>
+    </div>
+
+    <!-- BUCKET 6: COMMERCIAL TRADES -->
+    <div class="bucket-card">
+      <span class="bucket-badge badge-trades">Commercial Lines</span>
+      <h2 class="bucket-title">6. Specialist Commercial Trades</h2>
+      <p class="bucket-desc">Trained AI voice agents for emergency contractor services with dedicated DIDs, urgent triage, and dispatch integration.</p>
+      <ul class="bucket-links">
+        <li><a href="./plumbing/index.html">Plumbing Voice Specialist <span class="link-tag">/plumbing/</span></a></li>
+        <li><a href="./hvac/index.html">HVAC Emergency Specialist <span class="link-tag">/hvac/</span></a></li>
+        <li><a href="./roofing/index.html">Roofing & Hail Storm Specialist <span class="link-tag">/roofing/</span></a></li>
+      </ul>
+    </div>
+
+    <!-- BUCKET 7: SPANISH PARITY -->
+    <div class="bucket-card">
+      <span class="bucket-badge badge-parity">100% Spanish Parity</span>
+      <h2 class="bucket-title">7. Ecosistema en Español</h2>
+      <p class="bucket-desc">Paridad 100% bilingüe en español neutro formal (usted), transcripción y auditoría AxiRate™ simultánea.</p>
+      <ul class="bucket-links">
+        <li><a href="./es/index.html">Página de Inicio en Español <span class="link-tag">/es/</span></a></li>
+        <li><a href="./index.html">Especialista en Reclamos de Autos <span class="link-tag">/es/auto-claims/</span></a></li>
+        <li><a href="./index.html">Toma de Reclamos (FNOL) <span class="link-tag">/es/claims-intake.html</span></a></li>
+        <li><a href="./index.html">Auditoría AxiRate™ en Vivo <span class="link-tag">/es/claims_auditor_ai.html</span></a></li>
+      </ul>
+    </div>
+
+    <!-- BUCKET 8: LIVE VOICE DEMO LINES -->
+    <div class="bucket-card">
+      <span class="bucket-badge badge-flagship">Live Telephone</span>
+      <h2 class="bucket-title">8. Dedicated Live Phone Lines</h2>
+      <p class="bucket-desc">Dial in directly 24/7/365 to speak live with dual-voice neural specialists on Twilio / Cloud Run infrastructure.</p>
+      <ul class="bucket-links">
+        <li><a href="tel:+17543342877">Auto Claims Specialist Line <span class="link-tag">+1 (754) 334-2877</span></a></li>
+        <li><a href="tel:+17543342877">Commercial Trades Line <span class="link-tag">+1 (754) 334-2877</span></a></li>
+      </ul>
+    </div>
+
+    <!-- BUCKET 9: INTERACTIVE WEBCHAT & UAT -->
+    <div class="bucket-card">
+      <span class="bucket-badge badge-core">UAT & Webchat</span>
+      <h2 class="bucket-title">9. Webchat & Specialist UAT</h2>
+      <p class="bucket-desc">Browser-based chat fallback, multi-turn dialogue tester, and independent validator dashboard for automated QA sweeps.</p>
+      <ul class="bucket-links">
+        <li><a href="./index.html">Interactive Claims Webchat <span class="link-tag">/claims_webchat_demo.html</span></a></li>
+        <li><a href="./index.html">Specialist UAT & Test Matrix <span class="link-tag">/claims_uat_dashboard.html</span></a></li>
+      </ul>
+    </div>
+
+    <!-- BUCKET 10: LEGAL & COMPLIANCE -->
+    <div class="bucket-card">
+      <span class="bucket-badge badge-core">Compliance Vault</span>
+      <h2 class="bucket-title">10. Legal, Privacy & Compliance</h2>
+      <p class="bucket-desc">Statutory disclosures, 10DLC SMS consent terms, privacy framework, and SOC2 / HIPAA data handling protocols.</p>
+      <ul class="bucket-links">
+        <li><a href="./privacy/index.html">Privacy Policy <span class="link-tag">/privacy/</span></a></li>
+        <li><a href="./sms-terms/index.html">SMS Terms of Service <span class="link-tag">/sms-terms/</span></a></li>
+        <li><a href="./sms-opt-in/index.html">10DLC SMS Consent & Opt-In <span class="link-tag">/sms-opt-in/</span></a></li>
+        <li><a href="./terms.html">Master Terms of Service <span class="link-tag">/terms.html</span></a></li>
+        <li><a href="./security.html">Security & Architecture <span class="link-tag">/security.html</span></a></li>
+      </ul>
+    </div>
+
+    <!-- BUCKET 11: CALLER/BUYER END-TO-END JOURNEY (COS Pass 2) -->
+    <div class="bucket-card">
+      <span class="bucket-badge badge-flagship">Journey Map</span>
+      <h2 class="bucket-title">11. Caller/Buyer Journey: First Touch → Fulfillment</h2>
+      <p class="bucket-desc">Voice Persona and webchat intake capture the FNOL, a photo/document link hands off to the caller's phone in <5s (SLA-bound link handoff), the specialist drafts a preliminary ACORD 80 and opens a dispatch ticket, and billing settles on the Stripe-Gumroad dual-rail.</p>
+      <ul class="bucket-links">
+        <li><a href="./index.html">1. Voice/Webchat FNOL Intake <span class="link-tag">/claims-intake.html</span></a></li>
+        <li><a href="./sms-opt-in/index.html">2. &lt;5s (SLA-bound link handoff) <span class="link-tag">/sms-opt-in/</span></a></li>
+        <li><a href="./index.html">3. Preliminary ACORD 80 & Dispatch Ticket <span class="link-tag">/pillar3_claims_summary_review.html</span></a></li>
+        <li><a href="./claims_dashboard.html">4. Stripe-Gumroad Dual-Rail Fulfillment <span class="link-tag">/claims_dashboard.html</span></a></li>
+      </ul>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;">
+    <div>AgentAngel.io — 24/7 AI Voice Specialists & 100% AxiRate™ Call Auditing</div>
+    <div class="footer-links">
+      <a href="./index.html">Home</a> |
+      <a href="./onboarding_demo_questionnaire.html">Executive Portal</a> |
+      <a href="./toc.html">Table of Contents</a> |
+      <a href="./privacy/index.html">Privacy Policy</a> |
+      <a href="./sms-terms/index.html">SMS Terms</a>
+    </div>
+    <div>© 2026 Dub Hujar Ventures LLC dba AgentAngel.io · All Rights Reserved</div>
+  </div>
+</footer>
+
+</body>
+</html>

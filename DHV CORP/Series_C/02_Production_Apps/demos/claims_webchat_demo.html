@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Claims Webchat Demo — SC-PHYS-06</title>
+<style>
+  :root { --bg:#0f172a; --panel:#1e293b; --accent:#38bdf8; --text:#e2e8f0; --muted:#94a3b8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:16px 24px; background:var(--panel); border-bottom:1px solid #334155; }
+  header h1 { margin:0; font-size:18px; }
+  header p { margin:4px 0 0; color:var(--muted); font-size:13px; }
+  main { display:flex; gap:16px; padding:16px; max-width:1100px; margin:0 auto; }
+  #chat { flex:1; background:var(--panel); border-radius:12px; display:flex; flex-direction:column; min-height:520px; }
+  #log { flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px; }
+  .msg { max-width:78%; padding:10px 14px; border-radius:12px; line-height:1.4; font-size:14px; white-space:pre-wrap; }
+  .msg.user { align-self:flex-end; background:var(--accent); color:#04263a; }
+  .msg.bot { align-self:flex-start; background:#334155; }
+  .card { align-self:flex-start; background:#0b1220; border:1px solid #334155; border-radius:12px; padding:12px; max-width:78%; font-size:13px; }
+  .card h3 { margin:0 0 8px; font-size:14px; color:var(--accent); }
+  .card ul { margin:0; padding-left:18px; }
+  .card button { margin-top:8px; background:var(--accent); border:0; color:#04263a; padding:6px 10px; border-radius:8px; cursor:pointer; font-weight:600; }
+  #composer { display:flex; gap:8px; padding:12px; border-top:1px solid #334155; }
+  #composer input[type=text] { flex:1; padding:10px 12px; border-radius:8px; border:1px solid #334155; background:#0b1220; color:var(--text); }
+  #composer button { background:var(--accent); border:0; color:#04263a; padding:10px 16px; border-radius:8px; font-weight:700; cursor:pointer; }
+  #composer label { display:flex; align-items:center; gap:6px; color:var(--muted); font-size:12px; cursor:pointer; }
+  aside { width:280px; background:var(--panel); border-radius:12px; padding:16px; font-size:13px; }
+  aside h2 { font-size:14px; margin:0 0 8px; }
+  aside code { color:var(--accent); }
+  .status { color:var(--muted); font-size:12px; margin-top:8px; }
+</style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+<header>
+  <h1>Claims Webchat Demo</h1>
+  <p>SC-PHYS-06-WEBCHAT-WIDGET-OMNICHANNEL — multi-turn dialogue, cards &amp; photo attachment</p>
+</header>
+<main>
+  <section id="chat">
+    <div id="log" aria-live="polite"></div>
+    <form id="composer" autocomplete="off">
+      <input id="text" type="text" placeholder="Type a message…" aria-label="Message" />
+      <label title="Attach a photo">
+        <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+        📎 Photo
+      </label>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+  <aside>
+    <h2>Endpoints</h2>
+    <p><code>POST /api/chat</code></p>
+    <p><code>POST /api/chat/attachment</code></p>
+    <p><code>GET /widget/demo_widget.js</code></p>
+    <h2>Cards</h2>
+    <p><code>cards/appointment_slots.js</code></p>
+    <p><code>cards/photo_request.js</code></p>
+    <p><code>cards/pricing_quote.js</code></p>
+    <div class="status" id="status">idle</div>
+  </aside>
+</main>
+<script>
+'use strict';
+
+(function () {
+  var SESSION_ID = 'web-' + Math.random().toString(36).slice(2, 10);
+  var log = document.getElementById('log');
+  var form = document.getElementById('composer');
+  var input = document.getElementById('text');
+  var photo = document.getElementById('photo');
+  var status = document.getElementById('status');
+
+  function setStatus(s) { status.textContent = s; }
+
+  function addMessage(role, text) {
+    var el = document.createElement('div');
+    el.className = 'msg ' + role;
+    el.textContent = text;
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+    return el;
+  }
+
+  function addCard(card) {
+    if (!card) return;
+    var el = document.createElement('div');
+    el.className = 'card';
+    var html = '<h3>' + card.type + '</h3>';
+    if (card.type === 'appointment_slots') {
+      html += '<ul>' + card.slots.map(function (s) {
+        return '<li>' + s.label + '</li>';
+      }).join('') + '</ul>';
+    } else if (card.type === 'photo_request') {
+      html += '<p>' + card.prompt + '</p>';
+      html += '<p>Accepted: ' + card.accepted.join(', ') + '</p>';
+    } else if (card.type === 'pricing_quote') {
+      html += '<p>' + card.currency + ' ' + card.amount.toFixed(2) + '</p>';
+      html += '<ul>' + card.breakdown.map(function (b) {
+        return '<li>' + b.label + ': ' + b.amount.toFixed(2) + '</li>';
+      }).join('') + '</ul>';
+    }
+    el.innerHTML = html;
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function postJSON(url, body) {
+    var started = performance.now();
+    return fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (res) {
+      var elapsed = performance.now() - started;
+      setStatus(url + ' ' + res.status + ' in ' + elapsed.toFixed(0) + 'ms');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var text = input.value.trim();
+    if (!text) return;
+    addMessage('user', text);
+    input.value = '';
+    postJSON('/api/chat', { sessionId: SESSION_ID, message: text })
+      .then(function (data) {
+        addMessage('bot', data.reply);
+        addCard(data.card);
+      })
+      .catch(function (err) {
+        addMessage('bot', 'Error: ' + err.message);
+      });
+  });
+
+  photo.addEventListener('change', function () {
+    var file = photo.files && photo.files[0];
+    if (!file) return;
+    addMessage('user', '[photo] ' + file.name + ' (' + file.type + ', ' + file.size + ' bytes)');
+    var reader = new FileReader();
+    reader.onload = function () {
+      postJSON('/api/chat/attachment', {
+        sessionId: SESSION_ID,
+        filename: file.name,
+        contentType: file.type,
+        size: file.size,
+        data: String(reader.result).split(',')[1] || ''
+      }).then(function (data) {
+        addMessage('bot', data.reply);
+        addCard(data.card);
+      }).catch(function (err) {
+        addMessage('bot', 'Upload error: ' + err.message);
+      });
+    };
+    reader.readAsDataURL(file);
+    photo.value = '';
+  });
+
+  addMessage('bot', 'Hello, how can I help you today?');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/payloads/action.failed.schema.json",
+  "title": "ActionFailedPayload",
+  "description": "Payload schema for action.failed event",
+  "type": "object",
+  "properties": {
+    "action_id": {
+      "type": "string",
+      "pattern": "^act_",
+      "description": "Action identifier prefixed with act_"
+    },
+    "receipt_id": {
+      "type": "string",
+      "pattern": "^rcp_",
+      "description": "Receipt identifier prefixed with rcp_"
+    },
+    "error_code": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Error code describing action failure"
+    }
+  },
+  "required": [
+    "action_id",
+    "receipt_id",
+    "error_code"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,2669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentAngel.io Series C — Page Layouts Visual Studio & Motion Console</title>
+  <meta name="robots" content="noindex, nofollow">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+    /* ================================================================= */
+    /* PASS 05: 50MS VISUAL TRUST PALETTE GOVERNANCE TOKENS               */
+    /* Canonical brand hexes centralized so every surface (desktop 1920  */
+    /* and mobile 390) reads from one source instead of scattered hexes. */
+    /* ================================================================= */
+    :root {
+      --dhv-navy: #172554;
+      --dhv-blue: #4F6BD8;
+      --dhv-fog: #EEF0F4;
+    }
+
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, h4, .font-heading { font-family: 'Outfit', sans-serif; }
+    code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+    /* Canvas dot grid */
+    .blueprint-canvas {
+      background-color: #0b1120;
+      background-image: radial-gradient(rgba(59, 130, 246, 0.25) 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+
+    /* Wireframe Blocks */
+    .wf-block { transition: all 0.15s ease; position: relative; }
+    .wf-block:hover { outline: 2px solid #4F6BD8; outline-offset: 1px; cursor: pointer; }
+    .wf-image { background: rgba(168, 85, 247, 0.08); border: 1.5px dashed #a855f7; color: #7e22ce; }
+    .wf-link { background: rgba(59, 130, 246, 0.08); border: 1.5px solid #4F6BD8; color: #1d4ed8; }
+    .wf-text { background: rgba(245, 158, 11, 0.08); border: 1.5px solid #f59e0b; color: #1d4ed8; }
+    .wf-form { background: rgba(16, 185, 129, 0.08); border: 1.5px solid #10b981; color: #047857; }
+    .wf-container { background: #ffffff; border: 1px solid #cbd5e1; }
+
+    /* PENDING ASSET CARD STYLING */
+    .wf-pending-card {
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(245, 158, 11, 0.04),
+        rgba(245, 158, 11, 0.04) 10px,
+        rgba(245, 158, 11, 0.1) 10px,
+        rgba(245, 158, 11, 0.1) 20px
+      );
+      border: 2px dashed #f59e0b !important;
+      position: relative;
+    }
+    .wf-pending-card:hover {
+      border-color: #d97706 !important;
+      background-color: rgba(245, 158, 11, 0.12);
+    }
+
+    /* Active Selection Highlight */
+    .selected-wf { outline: 3px solid #2563eb !important; box-shadow: 0 0 15px rgba(37, 99, 235, 0.45); }
+
+    /* ================================================================= */
+    /* ANIMATION & MOTION KEYFRAMES */
+    /* ================================================================= */
+
+    /* 1. Micromovement / Parallax Float */
+    @keyframes microFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(0.6deg); }
+    }
+    .anim-micro-float {
+      animation: microFloat 5s ease-in-out infinite;
+    }
+
+    /* 2. 3D Card Spin / Flip */
+    .perspective-1000 { perspective: 1000px; }
+    .card-3d-wrap {
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    .card-3d-wrap:hover, .card-3d-wrap.active-spin {
+      transform: rotateY(180deg);
+    }
+    .card-face-front, .card-face-back {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .card-face-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Continuous 3D slow spin for preview */
+    @keyframes continuous3DSpin {
+      0% { transform: rotateY(0deg); }
+      50% { transform: rotateY(180deg); }
+      100% { transform: rotateY(360deg); }
+    }
+    .anim-continuous-spin {
+      animation: continuous3DSpin 10s infinite linear;
+      transform-style: preserve-3d;
+    }
+
+    /* 3. Counter-Rotating Cards */
+    @keyframes rotateClockwise {
+      0% { transform: rotate(0deg) translateY(0px); }
+      50% { transform: rotate(2deg) translateY(-4px); }
+      100% { transform: rotate(0deg) translateY(0px); }
+    }
+    @keyframes rotateCounterClockwise {
+      0% { transform: rotate(0deg) translateY(0px); }
+      50% { transform: rotate(-2deg) translateY(4px); }
+      100% { transform: rotate(0deg) translateY(0px); }
+    }
+    .anim-rotate-left {
+      animation: rotateCounterClockwise 6s ease-in-out infinite;
+    }
+    .anim-rotate-right {
+      animation: rotateClockwise 6s ease-in-out infinite;
+    }
+
+    /* 4. Photo Morph / GIF Sequential Fade */
+    @keyframes photoCycle {
+      0%, 45% { opacity: 1; }
+      50%, 95% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes photoCycleAlt {
+      0%, 45% { opacity: 0; }
+      50%, 95% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    .anim-photo-a { animation: photoCycle 6s infinite ease-in-out; }
+    .anim-photo-b { animation: photoCycleAlt 6s infinite ease-in-out; }
+
+    /* Motion Zone Highlight Ring */
+    .motion-badge-indicator {
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.4);
+      border: 1.5px solid #a855f7;
+    }
+    .motion-highlight-glow {
+      box-shadow: 0 0 0 2px #a855f7, 0 0 20px rgba(168, 85, 247, 0.35) !important;
+    }
+  
+/* ENTERPRISE ABOVE-THE-FOLD & IMAGE HEIGHT GOVERNANCE (LAW T3.16 / JD FOLD RULING) */
+main { max-width: 1120px !important; padding: 28px 24px 36px !important; }
+.kicker { margin-bottom: 8px !important; font-size: 0.78rem !important; }
+h1 { font-size: clamp(2.0rem, 4.2vw, 3.1rem) !important; line-height: 1.06 !important; margin: 0 auto 12px !important; max-width: 820px; }
+.sub { font-size: 1.0rem !important; max-width: 720px !important; margin: 0 auto 18px !important; line-height: 1.52 !important; }
+figure { max-width: 720px !important; margin: 14px auto 20px !important; }
+figure img, .workflow-figure img {
+  max-height: 320px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
+  border-radius: 14px !important;
+}
+.callback-widget { padding: 20px 24px !important; margin: 18px auto !important; max-width: 760px !important; }
+
+</style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body class="bg-[#090d16] text-slate-100 min-h-screen flex flex-col antialiased">
+
+  <!-- ================================================================= -->
+  <!-- TOP NAVIGATION & CONTROL BAR -->
+  <!-- ================================================================= -->
+  <header class="bg-[#0f172a] border-b border-slate-800 px-6 py-3.5 sticky top-0 z-50 shadow-2xl">
+    <div class="max-w-[1720px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      
+      <!-- Brand & Studio Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-700 via-indigo-600 to-cyan-500 flex items-center justify-center font-heading font-black text-xl text-white shadow-lg shadow-blue-500/20">
+          C
+        </div>
+        <div>
+          <div class="font-heading font-black text-xl tracking-tight text-white flex items-center gap-2">
+            Series C Page Layouts Visual Studio
+            <span class="text-xs bg-blue-500/20 text-blue-300 font-semibold px-2 py-0.5 rounded border border-blue-400/30">AgentAngel.io</span>
+          </div>
+          <div class="text-xs text-slate-400 flex items-center gap-2">
+            <span>30 Layouts</span>
+            <span class="text-slate-600">·</span>
+            <span class="text-emerald-400 font-medium">Side-by-Side Validation</span>
+            <span class="text-slate-600">·</span>
+            <span class="text-pink-400 font-medium">Visual Annotation</span>
+            <span class="text-slate-600">·</span>
+            <span class="text-purple-400 font-medium">✨ Motion & Animation Zones</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center / Right Actions: View Switcher, Motion Mode, Filter & Tools -->
+      <div class="flex flex-wrap items-center gap-3">
+        
+        <!-- View Mode Switcher -->
+        <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
+          <button id="btnViewSplit" onclick="setViewMode('split')" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-blue-600 text-white transition flex items-center gap-1.5 shadow-md shadow-blue-600/30">
+            <span>🌓</span> Split Studio
+          </button>
+          <button id="btnViewGrid" onclick="setViewMode('grid')" class="px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition flex items-center gap-1.5">
+            <span>▦</span> XL Card Gallery
+          </button>
+        </div>
+
+        <!-- MOTION & ANIMATION HIGHLIGHT TOGGLE -->
+        <button id="btnToggleMotion" onclick="toggleMotionHighlights()" class="bg-purple-600/20 hover:bg-purple-600/30 text-purple-300 border border-purple-500/40 font-bold text-xs px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-sm">
+          <span id="motionToggleDot" class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
+          <span>✨ Motion & Video Zones: ON</span>
+        </button>
+
+        <!-- CRO Matrix Modal Trigger -->
+        <button onclick="openCroMatrixModal()" class="bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/40 font-bold text-xs px-3 py-1.5 rounded-xl transition flex items-center gap-1.5">
+          <span>🔬</span> CRO Matrix (AA-001..042)
+        </button>
+
+        <!-- Feedback Export Button -->
+        <button onclick="exportFeedbackSummary()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-xs px-3 py-1.5 rounded-xl transition flex items-center gap-1.5">
+          <span>📥</span> Export Feedback
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Category & Filter Strip -->
+    <div class="max-w-[1720px] mx-auto mt-3 pt-3 border-t border-slate-800/80 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs">
+      
+      <!-- Category Tabs -->
+      <div class="flex items-center gap-1 overflow-x-auto pb-1" id="categoryTabContainer">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Specialist Sub-Filter -->
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="text-slate-400 text-[11px] font-semibold uppercase tracking-wider">Specialist:</span>
+          <select id="specialistFilter" onchange="onSpecialistFilterChange(this.value)" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2.5 py-1 outline-none focus:border-blue-500">
+            <option value="all">All Series Specialists</option>
+            <option value="claims">Intake & Claims Processing Specialist</option>
+            <option value="trades">Emergency Trades SMB Specialist</option>
+            <option value="axirate">AxiRate™ Forensic QA Auditor</option>
+            <option value="dev">Developer & Systems Integrator</option>
+            <option value="brand">Brand & Governance Custodian</option>
+          </select>
+        </div>
+
+        <!-- Pending Asset Quick Filter -->
+        <button id="btnPendingFilter" onclick="togglePendingFilter()" class="text-[11px] font-bold px-2.5 py-1 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 transition flex items-center gap-1">
+          <span>🟡</span> Pending Assets Only
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================================================================= -->
+  <!-- MAIN WORKSPACE -->
+  <!-- ================================================================= -->
+  <main class="flex-1 max-w-[1720px] w-full mx-auto p-4 lg:p-6 flex flex-col gap-6">
+
+    <!-- =============================================================== -->
+    <!-- VIEW A: INTERACTIVE SPLIT STUDIO (Blueprint + Live Result) -->
+    <!-- =============================================================== -->
+    <section id="splitStudioView" class="space-y-4">
+      
+      <!-- Studio Header Bar -->
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xl">
+        
+        <!-- Left: Active Page Info & Selector -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+          <div class="space-y-0.5">
+            <div class="flex items-center gap-2">
+              <span id="studioCategoryBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30 uppercase">Category</span>
+              <span id="studioLiveStatusBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">🟢 Live Result Available</span>
+              <span id="studioPendingBadge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">🟡 Has Pending Asset</span>
+            </div>
+            <h2 id="studioPageTitle" class="font-heading font-black text-xl text-white">1. Flagship Master Dual Portal</h2>
+            <div id="studioPageMeta" class="text-xs text-slate-400 font-mono">agentangel-io/index.html · 20,529 bytes · 720 lines</div>
+          </div>
+
+          <div class="sm:ml-4 sm:pl-4 sm:border-l border-slate-800 flex items-center gap-2">
+            <label class="text-xs text-slate-400 font-semibold">Select Page:</label>
+            <select id="studioPageSelector" onchange="switchStudioPage(this.value)" class="bg-slate-950 border border-slate-700 text-white text-xs rounded-xl px-3 py-2 outline-none focus:border-blue-500 font-medium">
+              <!-- Populated via JS -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Center / Right: Canvas Mode Toggles & Annotation Tools -->
+        <div class="flex flex-wrap items-center gap-2">
+          
+          <!-- Split Ratio Toggles -->
+          <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
+            <button id="btnRatioSide" onclick="setStudioSplitRatio('split')" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold transition">
+              🌓 2 : 1 Side-by-Side
+            </button>
+            <button id="btnRatioBlueprint" onclick="setStudioSplitRatio('blueprint')" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white font-semibold transition">
+              📐 Blueprint Only
+            </button>
+            <button id="btnRatioResult" onclick="setStudioSplitRatio('result')" class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white font-semibold transition">
+              🖥️ Live Result Only
+            </button>
+          </div>
+
+          <!-- Annotation Toolbar -->
+          <div class="flex items-center gap-1.5 bg-slate-950 p-1 px-2 rounded-xl border border-slate-800 text-xs">
+            <span class="text-[10px] font-bold uppercase text-pink-400 mr-1">Feedback Tools:</span>
+            
+            <button id="toolBox" onclick="setAnnotationTool('box')" title="Draw Highlight Box" class="p-1.5 px-2 rounded-lg bg-pink-500/20 border border-pink-500/40 text-pink-300 font-bold transition flex items-center gap-1">
+              <span>🔲</span> Box
+            </button>
+            <button id="toolPin" onclick="setAnnotationTool('pin')" title="Drop Note Pin" class="p-1.5 px-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 font-semibold transition flex items-center gap-1">
+              <span>📌</span> Pin
+            </button>
+            <button id="toolBadge" onclick="setAnnotationTool('badge')" title="Add Callout Note" class="p-1.5 px-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 font-semibold transition flex items-center gap-1">
+              <span>💬</span> Note Badge
+            </button>
+
+            <!-- Color Palette -->
+            <div class="flex items-center gap-1 ml-2 pl-2 border-l border-slate-800">
+              <button onclick="setAnnotationColor('#ff007f')" class="w-4 h-4 rounded-full bg-[#ff007f] border border-white/40 ring-2 ring-pink-500/30" title="Pink"></button>
+              <button onclick="setAnnotationColor('#00f0ff')" class="w-4 h-4 rounded-full bg-[#00f0ff] border border-white/40" title="Cyan"></button>
+              <button onclick="setAnnotationColor('#00ff66')" class="w-4 h-4 rounded-full bg-[#00ff66] border border-white/40" title="Green"></button>
+              <button onclick="setAnnotationColor('#ffaa00')" class="w-4 h-4 rounded-full bg-[#ffaa00] border border-white/40" title="Amber"></button>
+              <button onclick="setAnnotationColor('#ff3333')" class="w-4 h-4 rounded-full bg-[#ff3333] border border-white/40" title="Red"></button>
+            </div>
+
+            <!-- Preloaded Screenshot Feedback Button -->
+            <button onclick="loadUserScreenshotAnnotations()" title="Pre-load JD's exact feedback annotations from uploaded screenshot" class="ml-2 bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white font-bold text-[11px] px-2.5 py-1 rounded-lg transition shadow-md shadow-pink-600/30">
+              ⚡ Load Screenshot Feedback
+            </button>
+
+            <button onclick="clearCurrentAnnotations()" title="Clear all notes on this page" class="p-1.5 text-slate-400 hover:text-red-400 transition text-[11px]">
+              🧹
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Studio Body: Dual Canvas + Inspector -->
+      <div class="grid grid-cols-12 gap-5 min-h-[780px]">
+        
+        <!-- Left + Center: Canvases -->
+        <div id="studioCanvasContainer" class="col-span-12 xl:col-span-8 grid grid-cols-12 gap-4">
+          
+          <!-- Pane A: Blueprint Wireframe (~65% width in split mode) -->
+          <div id="blueprintCol" class="col-span-12 lg:col-span-8 bg-[#0b1120] border border-slate-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden relative">
+            
+            <div class="p-3 bg-slate-950/80 border-b border-slate-800 flex justify-between items-center text-xs">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-blue-400 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-blue-500 animate-ping"></span>
+                  📐 Wireframe Layout Blueprint
+                </span>
+                <span class="text-[10px] text-purple-400 font-mono bg-purple-950/60 px-2 py-0.5 rounded border border-purple-800/60">
+                  ✨ Interactive Animations Active
+                </span>
+              </div>
+              <div class="text-[10px] text-slate-400 font-medium">
+                Click blocks to inspect · Hover cards to test 3D spin & micro-movements
+              </div>
+            </div>
+
+            <!-- Blueprint Viewport Canvas -->
+            <div class="flex-1 p-5 overflow-y-auto blueprint-canvas relative select-none" id="blueprintCanvasWrapper">
+              
+              <!-- The Wireframe Document -->
+              <div id="blueprintDocument" class="w-full bg-white text-slate-900 border border-slate-300 rounded-xl shadow-2xl overflow-hidden relative">
+                <!-- Injected via JS -->
+              </div>
+
+              <!-- Annotation SVG / Canvas Overlay -->
+              <svg id="blueprintAnnotationOverlay" class="absolute inset-0 w-full h-full pointer-events-auto cursor-crosshair z-20" style="min-height: 100%;">
+                <!-- Annotation lines, rects, pins rendered here -->
+              </svg>
+
+            </div>
+
+          </div>
+
+          <!-- Pane B: Existing Page Results (~35% width — ~1/2 size in split mode) -->
+          <div id="resultCol" class="col-span-12 lg:col-span-4 bg-slate-950 border border-slate-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden relative">
+            
+            <div class="p-3 bg-slate-900 border-b border-slate-800 flex justify-between items-center text-xs">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-emerald-400 flex items-center gap-1">
+                  <span>🖥️</span> Existing Page Result
+                </span>
+                <span class="text-[10px] text-slate-400 font-mono" id="resultScaleLabel">(~50% scale)</span>
+              </div>
+              
+              <div class="flex items-center gap-2">
+                <a id="btnOpenExternalLive" href="./contact.html" target="_blank" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-blue-300 px-2 py-0.5 rounded border border-slate-700 transition">
+                  Open Source ↗
+                </a>
+              </div>
+            </div>
+
+            <!-- Page Result Viewport Canvas -->
+            <div class="flex-1 p-4 overflow-y-auto bg-slate-900/80 relative" id="resultCanvasWrapper">
+              
+              <!-- Scaled Live Page Container -->
+              <div class="border border-slate-700 rounded-xl overflow-hidden shadow-2xl bg-white text-slate-900 text-xs" id="resultDocument">
+                <!-- Injected via JS -->
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Right Side: Component Inspector, Specialist Card & Motion Architecture -->
+        <div class="col-span-12 xl:col-span-4 space-y-4">
+          
+          <!-- 1. ASSIGNED SERIES SPECIALIST CARD (Requirement 4) -->
+          <div class="bg-gradient-to-b from-[#131c31] to-[#0f172a] border border-blue-500/30 rounded-2xl p-5 shadow-xl relative overflow-hidden">
+            <div class="absolute -right-8 -top-8 w-28 h-28 bg-blue-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="flex items-center justify-between border-b border-slate-800/80 pb-3 mb-3">
+              <div class="text-[10px] font-bold uppercase tracking-widest text-blue-400 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                Assigned Series Specialist
+              </div>
+              <span id="specBadgeType" class="text-[10px] font-bold bg-blue-500/20 text-blue-300 border border-blue-400/30 px-2 py-0.5 rounded">Specialist Persona</span>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div id="specAvatar" class="w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center font-heading font-black text-xl text-white shadow-lg shadow-blue-600/30 shrink-0">
+                🛡️
+              </div>
+              <div class="space-y-1">
+                <h3 id="specTitle" class="font-heading font-black text-base text-white leading-snug">Intake & Claims Processing Specialist</h3>
+                <div id="specPersona" class="text-xs text-blue-300 font-semibold flex items-center gap-2">
+                  <span>🎙️ Voice Persona: Jasmine & Maria</span>
+                  <span class="text-slate-600">·</span>
+                  <span>🌐 EN/ES</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Specialist Telephony & Protocol Strip -->
+            <div class="mt-4 grid grid-cols-2 gap-2 text-[11px] bg-slate-950/70 p-3 rounded-xl border border-slate-800/80">
+              <div>
+                <div class="text-slate-400 text-[10px] uppercase font-bold">Live Telephony DID:</div>
+                <div id="specPhone" class="font-mono font-bold text-emerald-400 mt-0.5">+1 (754) 334-2877</div>
+              </div>
+              <div>
+                <div class="text-slate-400 text-[10px] uppercase font-bold">Voice Latency SLA:</div>
+                <div id="specLatency" class="font-mono font-bold text-blue-400 mt-0.5">&lt;800ms Cloud Run SIP</div>
+              </div>
+              <div class="col-span-2 pt-2 border-t border-slate-800/60">
+                <div class="text-slate-400 text-[10px] uppercase font-bold">Identity Contract (AA-001):</div>
+                <div id="specContract" class="text-slate-300 text-[11px] mt-0.5">100% vocabulary isolation enforced. Zero Claims/Trades cross-bleed.</div>
+              </div>
+            </div>
+
+            <!-- Mapped Campaigns & Anxiety Relieved -->
+            <div class="mt-3 pt-3 border-t border-slate-800/80 space-y-2 text-xs">
+              <div>
+                <span class="text-[10px] font-bold text-slate-400 uppercase">Core Campaign Systems:</span>
+                <div id="specCampaigns" class="text-slate-200 mt-0.5 font-medium">
+                  Campaign 02: "Do Not Gamble On 2%" & Campaign 04: "When The Storm Hits"
+                </div>
+              </div>
+              <div>
+                <span class="text-[10px] font-bold text-slate-400 uppercase">Target ICP & Anxiety Relieved:</span>
+                <div id="specAnxiety" class="text-slate-300 mt-0.5 leading-snug">
+                  Carrier VP of Claims & TPA Directors — Eliminates 98% QA blind spots and manual statement audits.
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- 2. ANIMATION & MOTION ARCHITECTURE CARD (NEW USER SPECIFICATION) -->
+          <div class="bg-gradient-to-b from-[#18182f] to-[#0f172a] border border-purple-500/40 rounded-2xl p-5 shadow-xl space-y-3">
+            <div class="flex items-center justify-between border-b border-purple-900/60 pb-2.5">
+              <div class="text-[10px] font-bold uppercase tracking-widest text-purple-400 flex items-center gap-1.5">
+                <span>✨</span> Animation & Motion Architecture
+              </div>
+              <span id="motionCountBadge" class="text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30 px-2 py-0.5 rounded-full">
+                4 Motion Zones Active
+              </span>
+            </div>
+
+            <div id="motionSpecsList" class="space-y-2 text-xs">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+
+          <!-- 3. LAYOUT COMPONENT INSPECTOR -->
+          <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+            <div class="border-b border-slate-800 pb-3 flex items-center justify-between">
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Layout Component Inspector</div>
+                <div id="inspectorTitle" class="font-heading font-extrabold text-sm text-blue-400 mt-0.5">Click any block to inspect</div>
+              </div>
+              <span id="inspectorTypeBadge" class="text-[10px] font-bold bg-slate-800 text-slate-400 px-2 py-0.5 rounded border border-slate-700">ELEMENT</span>
+            </div>
+
+            <div id="inspectorContent" class="text-xs text-slate-300 space-y-3 leading-relaxed">
+              <p class="text-slate-500 italic">Click on any Image, Link, Text Area, or Form block in the wireframe on the left to inspect its specifications, asset file paths, and exact copy.</p>
+              
+              <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1.5 text-[11px]">
+                <div class="font-bold text-slate-200">Page Architecture Summary:</div>
+                <p id="inspectorPageSummary" class="text-slate-400 leading-normal">
+                  The primary dual-motion landing page serving both Enterprise Claims executives and 72 Trades SMB contractors.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. PROVEN CRO CONCEPTS CARD (From Audit Matrix) -->
+          <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-5 shadow-xl space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+              <div class="text-[10px] font-bold uppercase tracking-widest text-indigo-400">Proven CRO Concepts On This Page</div>
+              <button onclick="openCroMatrixModal()" class="text-[10px] text-blue-400 hover:underline">View Matrix <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:-3px;width:15px;height:15px"><path d="M4 10h12M12 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+
+            <div id="provenCroChips" class="flex flex-wrap gap-1.5">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+
+          <!-- 5. ACTIVE PAGE FEEDBACK & ANNOTATIONS LIST -->
+          <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-5 shadow-xl space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+              <div class="text-[10px] font-bold uppercase tracking-widest text-pink-400 flex items-center gap-1.5">
+                <span>💬</span> Page Feedback & Review Notes
+              </div>
+              <span id="annoCountBadge" class="text-[10px] font-bold bg-pink-500/20 text-pink-300 border border-pink-500/30 px-2 py-0.2 rounded-full">0 Notes</span>
+            </div>
+
+            <div id="annotationList" class="space-y-2 max-h-60 overflow-y-auto text-xs">
+              <p class="text-slate-500 italic text-[11px]">No feedback notes recorded for this page yet. Use the Box, Pin, or Note Badge tools above to highlight and comment.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- VIEW B: XL GRID CARD IMAGES GALLERY (Requirement 5) -->
+    <!-- =============================================================== -->
+    <section id="xlGalleryView" class="hidden space-y-4">
+      
+      <!-- Gallery Sub-Bar -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-400 bg-slate-900/80 p-4 rounded-2xl border border-slate-800">
+        <div>
+          <span id="galleryCountLabel" class="font-bold text-white text-sm">Showing 30 Screen Layouts</span>
+          <span class="ml-2 text-slate-500">· Click any card to launch full interactive Split Studio</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="text" id="gallerySearchInput" oninput="applyGalleryFilter()" placeholder="Search layouts by title, specialist, or keyword..." class="bg-slate-950 border border-slate-700 text-white text-xs rounded-xl px-3 py-1.5 outline-none focus:border-blue-500 w-72">
+        </div>
+      </div>
+
+      <!-- XL Grid Container -->
+      <div id="xlGridContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <!-- Rendered via JS -->
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ================================================================= -->
+  <!-- MODAL: CRO STANDARDS & CONCEPT VALIDATOR MATRIX (Bonus Feature) -->
+  <!-- ================================================================= -->
+  <div id="croMatrixModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="bg-[#0f172a] border border-slate-700 rounded-3xl max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col animate-in fade-in zoom-in-95 duration-150">
+      
+      <!-- Modal Header -->
+      <div class="p-6 border-b border-slate-800 flex justify-between items-center sticky top-0 bg-[#0f172a] z-10">
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-widest text-indigo-400">AgentAngel.io Series C</div>
+          <h2 class="font-heading font-black text-2xl text-white mt-0.5">CRO & Standards Audit Matrix Validator</h2>
+          <div class="text-xs text-slate-400 mt-1">Cross-referencing `series_c_cro_and_standards_audit_matrix.md` with physical implementations</div>
+        </div>
+        <button onclick="closeCroMatrixModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center text-sm font-bold transition">
+          <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:-3px;width:15px;height:15px"><path d="M6 6l8 8M6 14L14 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <!-- Modal Body: Table of Standards & Concepts -->
+      <div class="p-6 space-y-6 text-xs">
+        
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-slate-300 leading-relaxed">
+          <span class="font-bold text-blue-400">Verification Gate Protocol:</span> Every CRO rule from the Student's Guide, the 10 Core Campaign Systems, and Backlog Tickets AA-001 through AA-042 is physically mapped to an active page template below. Click <b>"Jump to Proof"</b> to immediately load the page in the Split Studio and pulse the exact proving block.
+        </div>
+
+        <div class="border border-slate-800 rounded-xl overflow-hidden shadow-sm">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-900 text-slate-400 font-bold border-b border-slate-800">
+              <tr>
+                <th class="p-3">CRO Principle / Ticket</th>
+                <th class="p-3">Source & Category</th>
+                <th class="p-3">Implementing Page & Block</th>
+                <th class="p-3">Operational Standard Enforced</th>
+                <th class="p-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/80" id="croMatrixTableBody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- JAVASCRIPT LOGIC & DATABASE -->
+  <!-- ================================================================= -->
+  <script>
+    // ===============================================================
+    // 0. PASS 05: 50MS VISUAL TRUST, MOBILE UX & CRO CONVERSION GOVERNANCE
+    // ===============================================================
+
+    // Two-domain split (AIAgentAngel.com = consumer/claims AI voice brand;
+    // AgentAngel.io = trades/dev/specialist operating platform). Keeps every
+    // page's canonical domain deterministic instead of hand-typed per page.
+    const TWO_DOMAIN_SPLIT_MAP = Object.freeze({
+      claims: 'aiagentangel.com',
+      brand: 'aiagentangel.com',
+      trades: 'agentangel.io',
+      axirate: 'agentangel.io',
+      dev: 'agentangel.io'
+    });
+    const DEFAULT_DOMAIN = 'agentangel.io';
+    function resolveCanonicalDomain(specialistGroup) {
+      return TWO_DOMAIN_SPLIT_MAP[specialistGroup] || DEFAULT_DOMAIN;
+    }
+
+    // 8K master-source asset governance: every pending/visual asset is
+    // captured/rendered at 8K then derived down (WebP/dims) for production.
+    const ASSET_RESOLUTION_TIER = '8K master source -> WebP derivative pipeline';
+    function getAssetTierLabel() {
+      return ASSET_RESOLUTION_TIER;
+    }
+
+    // <=2-click CTA conversion governance: every primary CTA on this
+    // dashboard must resolve to an action in at most 2 user interactions.
+    const MAX_CTA_CLICKS = 2;
+    const CTA_CLICK_DEPTH_MAP = Object.freeze({
+      headerPhoneCall: 1,      // click-to-call tel: link in header
+      openCroMatrixModal: 1,   // single click opens CRO matrix modal
+      switchStudioPage: 1,     // single select change loads a page
+      jumpToProofFromMatrix: 2 // open matrix (1) + jump-to-proof action (2)
+    });
+    function ctaClickDepth(ctaId) {
+      if (!Object.prototype.hasOwnProperty.call(CTA_CLICK_DEPTH_MAP, ctaId)) {
+        throw new Error(`unknown CTA id: ${ctaId}`);
+      }
+      return CTA_CLICK_DEPTH_MAP[ctaId];
+    }
+    function isWithinCtaClickBudget(ctaId) {
+      return ctaClickDepth(ctaId) <= MAX_CTA_CLICKS;
+    }
+
+    // ===============================================================
+    // 1. COMPREHENSIVE 30-PAGE TEMPLATES DATABASE (With Motion Specs & Pending Assets)
+    // ===============================================================
+    const PAGES_DATA = [
+      // -------------------------------------------------------------
+      // CATEGORY 1: BRAND / BRAND PAGES / GUIDES
+      // -------------------------------------------------------------
+      {
+        id: "star72_guide",
+        category: "brand",
+        categoryLabel: "1. Brand & Guides",
+        title: "1. *72 Call Forwarding Quick Reference Manual",
+        file: "DHV CORP/Series_C/02_Production_Apps/agentangel-io/STAR72_Call_Forwarding_Setup_Guide.html",
+        size: "9,260 bytes · 291 lines",
+        specialistGroup: "trades",
+        specialist: {
+          role: "Emergency Trades SMB Specialist",
+          persona: "Jasmine (Voice Dispatch)",
+          phone: "+1 (754) 334-2877",
+          latency: "<800ms Cloud Run SIP",
+          contract: "Trades identity isolated from claims. Dial *72 to activate, *73 to return line.",
+          campaigns: "Campaign 01: 'Your Next Hire Shouldn't Sleep...' & Campaign 05: 'Technician Answering Machine'",
+          anxiety: "Master Plumbers & HVAC Owners — Eliminates anxiety over lost night/weekend emergency calls."
+        },
+        summary: "Step-by-step contractor manual detailing universal *72 activation formulas and *73 morning deactivation across major telecom carriers.",
+        croConcepts: [
+          "Universal *72 Formula", "Zero-Friction Onboarding", "FUD-Reducer: Free Pilot", "Carrier Specific Shortcodes"
+        ],
+        liveResultAvailable: true,
+        hasPendingAssets: false,
+        motionSpecs: [
+          {
+            type: "Micro-Float",
+            badge: "🌊 PARALLAX MICROMOVEMENT",
+            element: "Carrier Shortcode Badges",
+            trigger: "Subtle continuous hover float",
+            format: "CSS Transform (translateY -3px)",
+            purpose: "Highlights interactive shortcode copy-to-clipboard cards."
+          }
+        ],
+        wireframeHtml: `
+          <div class="wf-container p-3 border-b flex justify-between items-center bg-white">
+            <span class="font-bold text-sm">AgentAngel<span class="text-blue-600">.io</span></span>
+            <span class="text-[10px] font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full uppercase">*72 REFERENCE MANUAL</span>
+          </div>
+          <div class="p-6 bg-slate-50 space-y-4">
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+              <div class="font-heading font-black text-xl text-slate-900">*72 Call Forwarding Quick Reference Manual</div>
+              <p class="text-xs text-slate-500">Step-by-step activation guide to forward your business line to your dedicated AgentAngel AI specialist.</p>
+              
+              <div class="wf-block p-4 rounded-xl border-l-4 border-blue-600 bg-blue-50/70 space-y-1" onclick="inspectElement('text', 'Universal *72 Formula Callout', 'Dial *72 followed by assigned DID to forward line. Dial *73 to restore normal handset ringing.')">
+                <div class="font-bold text-xs text-blue-900">UNIVERSAL ACTIVATION FORMULA</div>
+                <div class="text-sm font-mono font-bold text-blue-800">Dial: * 7 2 + [Your Assigned AgentAngel DID]</div>
+                <div class="text-[11px] text-blue-700">Listen for two confirmation beeps, then hang up. Forwarding is active immediately.</div>
+              </div>
+
+              <div class="text-xs font-bold text-slate-700 uppercase pt-2">CARRIER SPECIFIC SHORTCODES</div>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div class="p-2 border rounded bg-slate-50 anim-micro-float"><b>AT&T Business:</b> *72 + number</div>
+                <div class="p-2 border rounded bg-slate-50 anim-micro-float"><b>Verizon Wireless:</b> *72 + number</div>
+                <div class="p-2 border rounded bg-slate-50 anim-micro-float"><b>T-Mobile:</b> **21* + number + #</div>
+                <div class="p-2 border rounded bg-slate-50 anim-micro-float"><b>Comcast / Spectrum:</b> *72 + number</div>
+              </div>
+
+              <div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
+                <b>Morning Deactivation:</b> Dial <span class="font-mono font-bold">*73</span> and hang up to immediately return calls to your standard shop handset.
+              </div>
+            </div>
+          </div>
+        `,
+        resultHtml: `
+          <div class="p-4 bg-slate-50 border-b flex justify-between items-center">
+            <div class="font-black text-sm tracking-tight">AgentAngel<span class="text-blue-600">.io</span></div>
+            <span class="text-[9px] font-bold bg-blue-600 text-white px-2 py-0.5 rounded">PDF Ready</span>
+          </div>
+          <div class="p-4 space-y-3 bg-white">
+            <div class="text-xs font-bold text-slate-900">*72 Forwarding Guide</div>
+            <div class="p-2.5 bg-blue-50 rounded border border-blue-200 text-[10px] text-blue-900 font-mono font-bold">
+              *72 (754) 334-2877 -> [2 Beeps] -> Active
+            </div>
+            <div class="text-[10px] text-slate-600">Morning Reset: Dial *73 to take back lines.</div>
+          </div>
+        `
+      },
+      {
+        id: "brand_stripe",
+        category: "brand",
+        categoryLabel: "1. Brand & Guides",
+        title: "2. Stripe Payments & Direct Billing Protocol",
+        file: "DHV CORP/Series_C/02_Production_Apps/agentangel-io/brand/stripe-payments.html",
+        size: "11,400 bytes · 310 lines",
+        specialistGroup: "brand",
+        specialist: {
+          role: "Brand & Governance Custodian",
+          persona: "Hermes Financial Auditor",
+          phone: "Webhooks via api/fulfillment_webhook.js",
+          latency: "Idempotent event receipt",
+          contract: "Enforces 4-Gate Spend Control & Stripe-Gumroad dual-rail Direct Billing regex validation. Gumroad ping webhook mirrors Stripe fulfillment for digital SKUs so a single failed rail never stalls license provisioning.",
+          campaigns: "Campaign 10: 'Buy A Starting Point, Not Another Project'",
+          anxiety: "CEO & Finance Team — Guarantees automated subscription billing with zero manual invoices."
+        },
+        summary: "Commercial checkout flow and Stripe customer portal integrations for instant pilot and developer licenses.",
+        croConcepts: ["Top 5 FUD-Reducers", "Zero-Prompt Stripe Checkout", "Transparent Pricing Guarantee"],
+        liveResultAvailable: true,
+        hasPendingAssets: true,
+        motionSpecs: [
+          {
+            type: "Micro-Interaction",
+            badge: "🔒 SSL SECURITY PULSE",
+            element: "Stripe 256-Bit SSL Badge",
+            trigger: "Subtle neon pulse on scroll",
+            format: "CSS Box-Shadow Animation",
+            purpose: "Establishes institutional payment trust heuristic."
+          }
+        ],
+        wireframeHtml: `
+          <div class="wf-container p-3 border-b flex justify-between items-center bg-slate-900 text-white">
+            <span class="font-bold text-sm">AgentAngel<span class="text-blue-500">.io</span> <span class="text-xs text-slate-400">| Stripe Billing</span></span>
+            <span class="text-[10px] bg-emerald-500 text-white font-bold px-2 py-0.5 rounded">🔒 256-Bit SSL</span>
+          </div>
+          <div class="p-6 bg-slate-50 space-y-4">
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+              <div class="font-heading font-black text-xl text-slate-900">Stripe Direct Billing & Checkout Protocol</div>
+              <p class="text-xs text-slate-500">Secure automated credit card processing and instant digital license provisioning via Stripe API.</p>
+              
+              <!-- PENDING ASSET CARD (Requirement: If an image does not exist yet show an image card 'pending') -->
+              <div class="wf-pending-card p-4 rounded-xl text-center space-y-2" onclick="inspectElement('pending', 'Stripe Telephony Checkout Diagram (Pending)', 'Asset Name: stripe_checkout_telephony_flow.png · Target Dims: 1200x500 · Format: WebP derivative · Status: PENDING GRAPHIC DESIGN')">
+                <div class="flex items-center justify-center gap-2">
+                  <span class="text-xs font-bold text-amber-800 bg-amber-200 px-2 py-0.5 rounded border border-amber-300">🟡 ASSET PENDING · IN QUEUE</span>
+                  <span class="text-[10px] font-mono text-amber-900 font-semibold">1200x500px WebP</span>
+                </div>
+                <div class="text-xs font-bold text-amber-950 font-heading">Stripe Direct Billing Architecture & Webhook Flow Diagram</div>
+                <div class="text-[11px] text-amber-900 max-w-md mx-auto">Visual diagram illustrating immediate Twilio DID provisioning upon successful Stripe $0 pilot authorization webhook.</div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 pt-2">
+                <div class="wf-block p-3 border rounded-xl bg-slate-50 space-y-1" onclick="inspectElement('link', 'Single-Seat License Checkout', 'Price: $499 USD · Stripe Checkout Session · Instant Webhook dispatch')">
+                  <div class="font-bold text-xs text-blue-700">14-Day Pilot Plan</div>
+                  <div class="text-sm font-black">$0 Today, $249/mo</div>
+                  <div class="text-[10px] text-slate-500">Includes dedicated DID and 500 audited minutes.</div>
+                </div>
+                <div class="wf-block p-3 border rounded-xl bg-slate-50 space-y-1" onclick="inspectElement('link', 'Developer Pack Checkout', 'Price: $999 USD · Stripe Checkout Session · Webhook fulfillment with HMAC download link')">
+                  <div class="font-bold text-xs text-purple-700">Enterprise Carrier Tier</div>
+                  <div class="text-sm font-black">Custom / Contract</div>
+                  <div class="text-[10px] text-slate-500">Unlimited concurrent telephony SIP and 100% AxiRate QA.</div>
+                </div>
+                <div class="wf-block p-3 border rounded-xl bg-slate-50 space-y-1" onclick="inspectElement('link', 'Gumroad Fallback Checkout', 'Price-matched Gumroad listing · Mirrors Stripe fulfillment webhook for digital SKU delivery when the Stripe rail is degraded')">
+                  <div class="font-bold text-xs text-emerald-700">Gumroad Fulfillment Mirror</div>
+                  <div class="text-sm font-black">Same SKU, dual-rail</div>
+                  <div class="text-[10px] text-slate-500">Secondary fulfillment rail; same HMAC download link contract as Stripe.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `,
+        resultHtml: `
+          <div class="p-3 bg-slate-900 text-white text-xs font-bold flex justify-between items-center">
+            <span>Stripe Direct Billing</span>
+            <span class="text-emerald-400 text-[10px]">Verified SSL</span>
+          </div>
+          <div class="p-4 bg-white space-y-2 text-[11px]">
+            <div class="font-bold">Automated Checkout</div>
+            <div class="p-2 border-2 border-dashed border-amber-400 bg-amber-50 rounded text-center text-amber-800 text-[10px]">
+              🟡 [Pending Asset: stripe_checkout_telephony_flow.png]
+            </div>
+            <p class="text-slate-500">Stripe Customer Portal + Instant Fulfillment Webhooks.</p>
+          </div>
+        `
+      },
+      {
+        id: "brand_refunds",
+        category: "brand",
+        categoryLabel: "1. Brand & Guides",
+        title: "3. Refunds, Cancellation & 14-Day Pilot Terms",
+        file: "DHV CORP/Series_C/02_Production_Apps/agentangel-io/cancel.html",
+        size: "8,400 bytes · 240 lines",
+        specialistGroup: "brand",
+        specialist: {
+          role: "Brand & Governance Custodian",
+          persona: "Hermes Compliance Guardian",
+          phone: "support@agentangel.io",
+          latency: "SLA <2hr response",
+          contract: "Zero lock-in terms explicitly published to satisfy CRO FUD-reduction standards.",
+          campaigns: "Campaign 01: Trades SMB & Campaign 08: 'Build A Better Front Door'",
+          anxiety: "Contractor Business Owners — Neutralizes fear of hidden recurring subscriptions or contract traps."
+        },
+        summary: "Customer protection policy explaining 100% refund terms during the 14-day trial and 1-click self-service cancellation.",
+        croConcepts: ["Top 5 FUD-Reducers", "No-Risk Trial Policy", "Review-Mined Objection Neutralization"],
+        liveResultAvailable: true,
+        hasPendingAssets: false,
+        motionSpecs: [],
+        wireframeHtml: `
+          <div class="wf-container p-3 border-b flex justify-between items-center bg-white">
+            <span class="font-bold text-sm">AgentAngel<span class="text-blue-600">.io</span></span>
+            <span class="text-xs text-slate-500">Customer Terms</span>
+          </div>
+          <div class="p-6 bg-slate-50 space-y-3">
+            <div class="font-heading font-black text-xl text-slate-900">14-Day Pilot & Transparent Cancellation Policy</div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 text-xs space-y-2">
+              <p>You can cancel your pilot at any time before day 14 with a single click in your portal or by replying CANCEL to our dispatch SMS.</p>
+              <div class="p-2 bg-emerald-50 text-emerald-800 rounded font-bold">✓ $0 Charged during initial 14-day test period</div>
+              <div class="p-2 bg-blue-50 text-blue-800 rounded font-bold">✓ Zero long-term equipment contracts</div>
+            </div>
+          </div>
+        `,
+        resultHtml: `
+          <div class="p-3 bg-white border-b text-xs font-bold">Cancellation Policy</div>
+          <div class="p-4 bg-slate-50 text-[11px] text-slate-600 space-y-2">
+            <div>1-Click Self-Service Cancel</div>
+            <div class="text-emerald-600 font-bold">$0 Charged During Trial</div>
+          </div>
+        `
+      },
+
+      // -------------------------------------------------------------
+      // CATEGORY 2: SPECIALIST LANDING PAGES & SUBPAGES
+      // -------------------------------------------------------------
+      {
+        id: "flagship_index",
+        category: "specialist_pages",
+        categoryLabel: "2. Specialist Landing Pages & SubPages",
+        title: "7. Flagship Master Dual Portal (index.html)",
+        file: "DHV CORP/Series_C/02_Production_Apps/agentangel-io/index.html",
+        size: "20,529 bytes · 720 lines",
+        specialistGroup: "claims",
+        specialist: {
+          role: "Intake & Claims Processing Specialist (Dual-Router)",
+          persona: "Jasmine (Frontline Voice) & Maria (Post-Demo Closer)",
+          phone: "+1 (754) 334-2877",
+          latency: "<800ms Sub-Second Voice Turnaround",
+          contract: "Dual router header cleanly separating Office & Trades vs Intake & Claims Processing.",
+          campaigns: "Campaign 01: 'Your Next Hire Shouldn't Sleep...' & Campaign 02: 'Do Not Gamble On 2%'",
+          anxiety: "Contractors & Claims VPs — The call nobody answered costs more than we do."
+        },
+        summary: "The flagship master dual portal featuring the 3D Headset and Halo in glass cloche visual, 3 large spinning 3D cards for the core 'Always' pillars, counter-rotating claim cards, and photo-morph SMS dispatch.",
+        croConcepts: [
+          "80/90 Rule Above-The-Fold", "50ms Halo Effect Heuristic", "6-Part Hero Section Anatomy",
+          "3-Part Headline: Desired Result + Time + Relieved Anxiety", "The 'So-That' Principle",
+          "Labor Illusion: 42 Acoustic Parameters in 380ms", "Dual-Agent Sales Funnel (Jasmine + Maria)"
+        ],
+        liveResultAvailable: true,
+        hasPendingAssets: true,
+        motionSpecs: [
+          {
+            type: "3D Card Spin",
+            badge: "🌀 3D INTERACTIVE CARD SPIN",
+            element: "3 Core 'Always' Pillar Cards",
+            trigger: "Hover / Mousemove 3D perspective flip (rotateY 180°)",
+            format: "CSS transform-style: preserve-3d / WebGL",
+            purpose: "Presents frontline intake proof on front; technical SLA & ACORD architecture on back."
+          },
+          {
+            type: "Counter-Rotation",
+            badge: "🔄 COUNTER-ROTATING CARDS",
+            element: "Claim Features vs Trade Intercept Badges",
+            trigger: "Scroll-linked opposing rotation (-2° vs +2°)",
+            format: "CSS Animation / requestAnimationFrame",
+            purpose: "Visual tension highlighting separation between Office Trades and Enterprise Claims."
+          },
+          {
+            type: "Photo Morph / Animated GIF",
+            badge: "🎞️ PHOTO MORPH / SEQUENTIAL GIF",
+            element: "SMS Tow & Photo Evidence Stream",
+            trigger: "Automatic sequential photo cross-fade (every 3s)",
+            format: "CSS Opacity Cross-fade / Animated WebP",
+            purpose: "Shows real claimant vehicle damage photo transitioning to AI EXIF tamper check."
+          },
+          {
+            type: "Parallax Micromovement",
+            badge: "🌊 MICROMOVEMENT PARALLAX",
+            element: "Hero 3D Headset in Glass Cloche",
+            trigger: "Smooth floating micro-interaction (translateY -7px, rotate 0.6deg)",
+            format: "flagshipFloat 5s ease-in-out infinite",
+            purpose: "Establishes 50ms Halo Effect institutional credibility without distracting eye from H1."
+          }
+        ],
+        wireframeHtml: `
+          <!-- Header with User Annotation Focus -->
+          <div class="wf-container p-3 border-b flex justify-between items-center bg-white">
+            <div class="flex items-center gap-2 wf-block p-1 rounded" onclick="inspectElement('img', 'AgentAngel.io Wordmark', 'Logo icon (32x32) + Outfit font typography.')">
+              <span class="text-xs font-bold text-purple-700 bg-purple-100 px-1.5 py-0.5 rounded">IMG</span>
+              <span class="font-bold text-sm">AgentAngel<span class="text-blue-600">.io</span></span>
+            </div>
+            <div class="flex items-center gap-3 text-xs">
+              <div class="wf-block p-1 rounded font-semibold text-slate-700" onclick="inspectElement('link', 'Specialist Doors Nav Grouping', 'Office & Trade Specialist / Intake & Claims Processing Specialists nav links')">
+                <span class="text-blue-600 font-bold">Auto Claims</span> | Plumbing | HVAC | Roofing | <span class="text-purple-600 font-bold">Español</span>
+              </div>
+              <div class="wf-block px-2.5 py-1 rounded bg-blue-600 text-white font-bold" onclick="inspectElement('link', 'Header Phone CTA', 'Target: tel:+17543342877. Claims demo telephony route.')">
+                📞 (754) 334-2877
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Section with Micromovement Visual -->
+          <div class="p-6 bg-slate-50 border-b">
+            <div class="grid grid-cols-12 gap-6 items-center">
+              <div class="col-span-7 space-y-3">
+                <div class="wf-block p-1.5 rounded inline-block bg-blue-50 text-blue-700 text-[10px] font-bold uppercase tracking-wider">
+                  ✨ AGENTANGEL.IO · AI VOICE SPECIALISTS · ENGLISH & ESPAÑOL
+                </div>
+                <div class="wf-block p-2 rounded" onclick="inspectElement('text', 'H1 Headline', 'The call nobody answered costs more than we do. (Outfit 900)')">
+                  <div class="font-heading font-black text-2xl text-slate-900 leading-tight">
+                    The call nobody answered costs more than we do.
+                  </div>
+                </div>
+                <div class="wf-block p-2 rounded text-xs text-slate-600 leading-relaxed">
+                  AgentAngel.io builds specialists: AI voice agents trained for your trade. They answer 24/7 on ring one, document what was said, and audit 100% of calls — not a 2% sample. English and Spanish, from the first call.
+                </div>
+                <div class="flex gap-2 pt-2">
+                  <div class="wf-block px-3 py-2 rounded bg-blue-600 text-white font-bold text-xs">
+                    📞 Call Live Line Directly: (754) 334-2877
+                  </div>
+                  <div class="wf-block px-3 py-2 rounded bg-white text-blue-900 border font-bold text-xs">
+                    ⚡ Have AI Call You in 3 Seconds
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hero Visual: 3D Headset in Glass Cloche with Micromovement -->
+              <div class="col-span-5">
+                <div class="wf-block p-3 rounded-2xl bg-white border border-slate-200 text-center shadow-lg relative overflow-hidden anim-micro-float" onclick="inspectElement('motion', 'Hero 3D Headset & Halo Micromovement', 'Class: anim-micro-float · Trigger: flagshipFloat 5s ease-in-out · Parallax depth: 15px · File: master_headset_object.png')">
+                  <span class="absolute top-2 right-2 text-[9px] font-bold px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 border border-purple-300">
+                    🌊 MICROMOVEMENT ACTIVE
+                  </span>
+                  <div class="text-[10px] font-bold text-purple-700 uppercase mb-1">🖼️ FLAGSHIP HEADSET & HALO VISUAL</div>
+                  <div class="h-40 bg-purple-50 rounded-xl flex items-center justify-center text-purple-800 text-xs font-mono border border-purple-200">
+                    master_headset_object.png
+                  </div>
+                  <div class="text-[10px] text-slate-500 font-semibold mt-1">
+                    AgentAngel Flagship Headset & Halo Architecture — 24/7 AI Operational Floor
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Counter-Rotating Cards Section (Requirement: cards that rotate in opposite direction) -->
+          <div class="p-4 bg-slate-100 border-b">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-purple-700 text-center mb-2">
+              🔄 COUNTER-ROTATING FEATURE CARDS (Opposing Motion Direction on Scroll)
+            </div>
+            <div class="grid grid-cols-2 gap-3 max-w-xl mx-auto">
+              <div class="wf-block p-3 bg-white rounded-xl border border-slate-300 shadow-sm anim-rotate-left" onclick="inspectElement('motion', 'Left Feature Card (Rotate Counter-Clockwise)', 'Animation: rotateCounterClockwise 6s ease-in-out infinite · Tilts -2deg on scroll.')">
+                <div class="text-[9px] font-bold text-blue-600 uppercase">OFFICE & TRADES SPECIALIST</div>
+                <div class="font-bold text-xs text-slate-900">Sub-Second Ring 1 Intercept</div>
+                <div class="text-[10px] text-slate-500">Tilts counter-clockwise to emphasize agile emergency dispatch.</div>
+              </div>
+              <div class="wf-block p-3 bg-white rounded-xl border border-slate-300 shadow-sm anim-rotate-right" onclick="inspectElement('motion', 'Right Feature Card (Rotate Clockwise)', 'Animation: rotateClockwise 6s ease-in-out infinite · Tilts +2deg on scroll.')">
+                <div class="text-[9px] font-bold text-purple-600 uppercase">INTAKE & CLAIMS SPECIALIST</div>
+                <div class="font-bold text-xs text-slate-900">100% AxiRate™ Forensic Audit</div>
+                <div class="text-[10px] text-slate-500">Tilts clockwise to balance visual composition.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Direct Call & 3-Second Callback Widget Section -->
+          <div class="p-6 bg-white border-b">
+            <div class="grid grid-cols-2 gap-4">
+              <div class="wf-block p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
+                <div class="font-bold text-xs text-slate-800">Prefer to call the live line directly?</div>
+                <div class="text-[11px] text-slate-500">Dial +1 (754) 334-2877 right now from any phone to talk with our Auto Claims & Intake Specialist live 24/7.</div>
+                <div class="p-2 text-center rounded-lg font-bold text-xs bg-blue-100 text-blue-800 border border-blue-200">
+                  📞 (754) 334-2877 <span class="text-[9px] text-blue-600 font-normal">[Claims Demo]</span>
+                </div>
+              </div>
+              <div class="wf-block p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
+                <div class="font-bold text-xs text-slate-800">Experience the AI calling your phone in 3 seconds</div>
+                <div class="text-[11px] text-slate-500">Enter your mobile number to test sub-800ms natural human voice on your line:</div>
+                <div class="flex gap-2">
+                  <input class="w-full text-xs p-1.5 border rounded bg-white" placeholder="(940) 322-0199" disabled>
+                  <button class="bg-blue-600 text-white font-bold text-xs px-3 py-1.5 rounded shrink-0">Call Me Now</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- THREE 3D SPINNING PILLAR CARDS (Requirement: 3 large cards spinning showing 3 core "Always" aspects) -->
+          <div class="p-6 bg-slate-50 border-b text-center space-y-4">
+            <div>
+              <div class="text-[10px] font-bold text-purple-700 uppercase flex items-center justify-center gap-1.5">
+                <span>🌀</span> 3D INTERACTIVE SPINNING CARDS (Hover or Click to Flip 180°)
+              </div>
+              <div class="font-heading font-black text-xl text-slate-900 mt-1">The Three Pillars: Always There · Always Listening · Always Helpful</div>
+              <div class="text-xs text-slate-500">Three large interactive 3D cards that spin to reveal architectural and SLA proof on the reverse side.</div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 text-left perspective-1000">
+              
+              <!-- Pillar 1 3D Spin Card -->
+              <div class="card-3d-wrap h-52 relative cursor-pointer" onclick="this.classList.toggle('active-spin'); inspectElement('motion', 'Pillar 1 3D Spinning Card (Always There)', 'Trigger: Hover/Click 3D Spin (rotateY 180deg) · Front: 24/7 FNOL Intake Overview · Back: ACORD 80 Webhook & Cloud SIP Mesh Specs')">
+                <!-- Front Face -->
+                <div class="card-face-front absolute inset-0 bg-white p-4 rounded-2xl border-2 border-blue-400 shadow-md flex flex-col justify-between">
+                  <div>
+                    <div class="flex justify-between items-center">
+                      <span class="text-[10px] font-bold text-blue-600 uppercase">PILLAR 1</span>
+                      <span class="text-[9px] font-bold bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded">🌀 3D Flip</span>
+                    </div>
+                    <div class="font-bold text-sm text-slate-900 mt-1">Always There</div>
+                    <div class="text-[11px] text-slate-600 mt-1">24/7 FNOL Loss Intake & Storm Triage. Never drops call #47 during CAT hail surges.</div>
+                  </div>
+                  <div class="text-[10px] font-bold text-blue-600 flex items-center gap-1">
+                    <span>Flip for Architecture Proof ↻</span>
+                  </div>
+                </div>
+                <!-- Back Face -->
+                <div class="card-face-back absolute inset-0 bg-slate-900 text-white p-4 rounded-2xl border-2 border-blue-500 shadow-xl flex flex-col justify-between">
+                  <div>
+                    <div class="text-[10px] font-bold text-blue-400 uppercase">PILLAR 1 ARCHITECTURE</div>
+                    <div class="text-xs font-bold text-white mt-1">Elastic Cloud SIP & ACORD 80</div>
+                    <div class="text-[10px] text-slate-300 mt-1 leading-snug">
+                      • Instant Tow & EMS dispatch hooks<br>
+                      • SMS photo upload stream dispatch<br>
+                      • Automatic ACORD 80 JSON generator
+                    </div>
+                  </div>
+                  <div class="text-[9px] text-slate-400 font-mono">Status: Production Live (Jasmine)</div>
+                </div>
+              </div>
+
+              <!-- Pillar 2 3D Spin Card -->
+              <div class="card-3d-wrap h-52 relative cursor-pointer" onclick="this.classList.toggle('active-spin'); inspectElement('motion', 'Pillar 2 3D Spinning Card (Always Listening)', 'Trigger: Hover/Click 3D Spin · Front: 100% AxiRate QA Overview · Back: 150+ Rule Scoring & Acoustic Tremor Engine')">
+                <!-- Front Face -->
+                <div class="card-face-front absolute inset-0 bg-white p-4 rounded-2xl border-2 border-indigo-400 shadow-md flex flex-col justify-between">
+                  <div>
+                    <div class="flex justify-between items-center">
+                      <span class="text-[10px] font-bold text-indigo-600 uppercase">PILLAR 2</span>
+                      <span class="text-[9px] font-bold bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded">🌀 3D Flip</span>
+                    </div>
+                    <div class="font-bold text-sm text-slate-900 mt-1">Always Listening</div>
+                    <div class="text-[11px] text-slate-600 mt-1">100% AxiRate™ Call Auditing vs 2% Carrier Sampling. Transcribed & graded in real-time.</div>
+                  </div>
+                  <div class="text-[10px] font-bold text-indigo-600 flex items-center gap-1">
+                    <span>Flip for Scoring Proof ↻</span>
+                  </div>
+                </div>
+                <!-- Back Face -->
+                <div class="card-face-back absolute inset-0 bg-slate-900 text-white p-4 rounded-2xl border-2 border-indigo-500 shadow-xl flex flex-col justify-between">
+                  <div>
+                    <div class="text-[10px] font-bold text-indigo-400 uppercase">PILLAR 2 QA ENGINE</div>
+                    <div class="text-xs font-bold text-white mt-1">150+ SOP Assertions in 380ms</div>
+                    <div class="text-[10px] text-slate-300 mt-1 leading-snug">
+                      • R-001 Life safety 911 deflect<br>
+                      • R-014 Two-party consent audit<br>
+                      • Acoustic distress tremor detection
+                    </div>
+                  </div>
+                  <div class="text-[9px] text-slate-400 font-mono">Status: 100% Audited Coverage</div>
+                </div>
+              </div>
+              <div class="text-[10px] text-slate-400">Handoff: 12-defect post-call QA report triggers Groq/AxiRate flywheel (api/call_review_agent.js) when any of the 12 defect codes (D01-D12) are detected; flywheel output feeds verify_prospect_gate before Second Brain sync.</div>
+
+              <!-- PASS 04: Mirofish Adversarial Persona & Multi-Turn Stress Simulation -->
+              <div class="wf-block p-3 border rounded-xl bg-slate-50 space-y-1 mt-2" onclick="inspectElement('text', 'Mirofish Adversarial Call Simulation Suite', 'Multi-turn adversarial caller/buyer personas replayed against Pillar 2 Always Listening QA engine before any scoring rule ships to production.')">
+                <div class="text-[10px] font-bold text-rose-600 uppercase">PASS 04 · ADVERSARIAL PERSONA &amp; MULTI-TURN STRESS SIMULATION</div>
+                <div class="text-[11px] text-slate-700">Mirofish caller/buyer simulation personas replayed against the AxiRate QA engine on every regression pass:</div>
+                <div class="text-[10px] text-slate-500 leading-snug">
+                  • Interrupted speech &amp; barge-in mid-sentence recovery<br>
+                  • Mid-sentence digit correction (policy #, phone, VIN re-spelled live)<br>
+                  • EN/ES code-switching within a single turn<br>
+                  • Noisy roadside audio (traffic, wind, siren bleed-through)<br>
+                  • SMB price objection &amp; renewal-cost pushback scripts
+                </div>
+                <div class="text-[10px] text-slate-400">Handoff: Mirofish simulation transcript diff is scored by the same 150+ SOP assertion set (api/call_review_agent.js) as live calls; any new defect feeds the Groq/AxiRate flywheel and must clear verify_prospect_gate before the hardened rule is promoted ahead of Second Brain sync.</div>
+              </div>
+
+              <!-- Pillar 3 3D Spin Card -->
+              <div class="card-3d-wrap h-52 relative cursor-pointer" onclick="this.classList.toggle('active-spin'); inspectElement('motion', 'Pillar 3 3D Spinning Card (Always Helpful)', 'Trigger: Hover/Click 3D Spin · Front: Claims Summary Review · Back: 3-Way Reconciliation Matrix')">
+                <!-- Front Face -->
+                <div class="card-face-front absolute inset-0 bg-white p-4 rounded-2xl border-2 border-emerald-400 shadow-md flex flex-col justify-between">
+                  <div>
+                    <div class="flex justify-between items-center">
+                      <span class="text-[10px] font-bold text-emerald-600 uppercase">PILLAR 3</span>
+                      <span class="text-[9px] font-bold bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded">🌀 3D Flip</span>
+                    </div>
+                    <div class="font-bold text-sm text-slate-900 mt-1">Always Helpful</div>
+                    <div class="text-[11px] text-slate-600 mt-1">Claims Summary Review. Flagging discrepancies and statement contradictions before adjuster opens file.</div>
+                  </div>
+                  <div class="text-[10px] font-bold text-emerald-600 flex items-center gap-1">
+                    <span>Flip for Reconciliation ↻</span>
+                  </div>
+                </div>
+                <!-- Back Face -->
+                <div class="card-face-back absolute inset-0 bg-slate-900 text-white p-4 rounded-2xl border-2 border-emerald-500 shadow-xl flex flex-col justify-between">
+                  <div>
+                    <div class="text-[10px] font-bold text-emerald-400 uppercase">PILLAR 3 RECONCILIATION</div>
+                    <div class="text-xs font-bold text-white mt-1">3-Way Comparison Matrix</div>
+                    <div class="text-[10px] text-slate-300 mt-1 leading-snug">
+                      • AI Auditor vs Human QA vs Benchmark<br>
+                      • +5.2% distress detection advantage<br>
+                      • Automated subrogation flags
+                    </div>
+                  </div>
+                  <div class="text-[9px] text-slate-400 font-mono">Status: Carrier Data Lake Synced</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- PHOTO MORPH / SEQUENTIAL GIF DEMO SECTION -->
+          <div class="p-6 bg-white border-b">
+            <div class="text-[10px] font-bold text-purple-700 uppercase text-center mb-1">
+              🎞️ SEQUENTIAL PHOTO MORPH & ANIMATED GIF STREAM
+            </div>
+            <div class="font-heading font-black text-lg text-slate-900 text-center mb-4">
+              Real-Time Mid-Call Evidence Ingest Stream
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <!-- Animated Photo Morph Container -->
+              <div class="wf-block p-4 rounded-2xl bg-slate-900 text-white border border-slate-800 space-y-2" onclick="inspectElement('motion', 'Photo Morph / Changing Photos Animation', 'Type: Sequential Cross-Fade (every 3s) · Photo A: Vehicle Radiator Crack -> Photo B: AI EXIF Metadata Tamper Inspection · Format: Animated WebP / CSS Keyframes')">
+                <div class="flex justify-between items-center text-xs">
+                  <span class="font-bold text-cyan-400">Photo A/B Morph Animation</span>
+                  <span class="text-[9px] bg-cyan-900 text-cyan-200 px-1.5 py-0.5 rounded font-mono">Cycles 3s</span>
+                </div>
+                <!-- Morphing Visual Box -->
+                <div class="h-32 bg-slate-950 rounded-xl relative overflow-hidden flex items-center justify-center border border-slate-800">
+                  <div class="anim-photo-a absolute inset-0 flex flex-col items-center justify-center bg-blue-950/80 p-2 text-center">
+                    <span class="text-2xl">📸</span>
+                    <span class="text-[10px] font-bold text-blue-300">PHOTO A: Caller Upload (Highway 75 Front Fender)</span>
+                    <span class="text-[9px] text-slate-400">Captured via SMS upload token in &lt;5s (SLA-bound link handoff)</span>
+                  </div>
+                  <div class="anim-photo-b absolute inset-0 flex flex-col items-center justify-center bg-purple-950/80 p-2 text-center">
+                    <span class="text-2xl">🔍</span>
+                    <span class="text-[10px] font-bold text-purple-300">PHOTO B: AI EXIF Metadata Analysis</span>
+                    <span class="text-[9px] text-slate-400">GPS Timestamp Match Verified · 0 Tamper Flags</span>
+                  </div>
+                </div>
+                <div class="text-[10px] text-slate-400">Autonomous transition demonstrates AI verifying real claimant photos mid-call.</div>
+              </div>
+
+              <!-- PENDING ASSET CARD (Requirement: If an image does not exist yet show an image card 'pending') -->
+              <div class="wf-pending-card p-4 rounded-2xl space-y-2 flex flex-col justify-between" onclick="inspectElement('pending', 'CAT Storm Surge Concurrency Video (Pending)', 'Asset: cat_storm_surge_video_loop.mp4 · Dims: 1920x1080 · FPS: 60fps · Purpose: Looping video demonstrating 50 simultaneous calls during Texas hail storm · Status: PENDING 3D PRODUCTION')">
+                <div>
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-bold text-amber-900 bg-amber-200 px-2 py-0.5 rounded">🟡 ASSET PENDING · IN PRODUCTION</span>
+                    <span class="font-mono text-[10px] text-amber-800">1920x1080 60fps MP4</span>
+                  </div>
+                  <div class="font-heading font-black text-sm text-amber-950 mt-2">
+                    CAT Storm Surge Concurrency Animated Video Loop
+                  </div>
+                  <p class="text-[11px] text-amber-900 mt-1 leading-snug">
+                    3D animated map showing 50 concurrent inbound emergency calls routing across distributed Cloud Run SIP nodes during hail storm surge.
+                  </p>
+                </div>
+                <div class="p-2 bg-amber-100/80 rounded-lg text-[10px] text-amber-900 font-mono">
+                  Spec: H.265/AV1 Video Loop (Autoplay, Muted, Loop, Playsinline)
+                </div>
+              </div>
+            </div>
+          </div>
+        `,
+        resultHtml: `
+          <!-- High-Fidelity Render of agentangel-io/index.html with Motion Badges -->
+          <div class="p-3 bg-white border-b flex justify-between items-center text-xs">
+            <div class="font-black text-sm text-slate-900">AgentAngel<span class="text-blue-600">.io</span></div>
+            <div class="text-[10px] text-slate-600 font-semibold flex items-center gap-1.5">
+              <span>Auto Claims</span> · <span>Plumbing</span> · <span>HVAC</span> · <span class="text-blue-600 font-bold">(754) 334-2877</span>
+            </div>
+          </div>
+          <div class="p-4 bg-slate-50 space-y-3">
+            <div class="text-[9px] font-bold text-blue-700 bg-blue-100/60 inline-block px-1.5 py-0.5 rounded">
+              ✨ 24/7 AI VOICE SPECIALISTS · EN & ES
+            </div>
+            <div class="font-heading font-black text-base text-slate-900 leading-tight">
+              The call nobody answered costs more than we do.
+            </div>
+            <p class="text-[10px] text-slate-600 leading-relaxed">
+              AgentAngel.io builds specialists: AI voice agents trained for your trade. Ring one answer, 100% audit, sub-800ms turnaround.
+            </p>
+            <div class="p-3 bg-white border rounded-lg text-center my-2 anim-micro-float">
+              <div class="text-[9px] font-bold text-purple-700">🖼️ 3D Headset Halo Architecture (Parallax Floating)</div>
+              <div class="h-20 bg-slate-100 rounded my-1 flex items-center justify-center text-[10px] text-purple-600 font-bold">
+                [ 3D Halo Headset · Micro-Float Active ]
+              </div>
+            </div>
+            <div class="text-[10px] font-bold text-slate-800">3 Core "Always" Pillars (3D Flip Live)</div>
+            <div class="grid grid-cols-3 gap-1 text-[9px] text-slate-700">
+              <div class="bg-white p-1.5 border rounded border-blue-400 font-bold">1. Always There (3D Spin)</div>
+              <div class="bg-white p-1.5 border rounded border-indigo-400 font-bold">2. Always Listening (3D Spin)</div>
+              <div class="bg-white p-1.5 border rounded border-emerald-400 font-bold">3. Always Helpful (3D Spin)</div>
+            </div>
+            <div class="p-2 border-2 border-dashed border-amber-400 bg-amber-50 rounded text-center text-amber-900 text-[10px]">
+              🟡 [Pending Asset: CAT Storm Concurrency MP4 Loop]
+            </div>
+          </div>
+        `
+      },
+      {
+        id: "autoclaims_hub",
+        category: "specialist_pages",
+        categoryLabel: "2. Specialist Landing Pages & SubPages",
+        title: "8. Auto Claims & AxiRate™ Hub",
+        file: "DHV CORP/Series_C/02_Production_Apps/aaio-claims-uat-deploy/auto-claims/index.html",
+        size: "48,751 bytes · 840 lines",
+        specialistGroup: "claims",
+        specialist: {
+          role: "Intake & Claims Processing Specialist",
+          persona: "Jasmine (FNOL Specialist) & Maria (Carrier Account Executive)",
+          phone: "+1 (754) 334-2877",
+          latency: "<800ms Sub-Second Voice Turnaround",
+          contract: "100% Claims vocabulary isolation. Zero trade terminology permitted.",
+          campaigns: "Campaign 02: 'Do Not Gamble On 2%' & Campaign 04: 'When The Storm Hits'",
+          anxiety: "Carrier Claim Executives & TPA Directors — 98% unaudited blind spot risk."
+        },
+        summary: "The enterprise insurance flagship hub featuring the 2% vs 100% 4-color grid, 5-card AgentAngel.io Bento layout, and direct PSTN dialer.",
+        croConcepts: ["AxiRate 100% vs 2% 4-Color Grid", "Enterprise Specialist Bento Grid", "Labor Illusion (42 Acoustic Parameters)", "Carrier Trust Badges"],
+        liveResultAvailable: true,
+        hasPendingAssets: true,
+        motionSpecs: [
+          {
+            type: "Counter-Rotation",
+            badge: "🔄 COUNTER-ROTATION TILES",
+            element: "2% Sample vs 100% AxiRate Comparison Tiles",
+            trigger: "Opposing hover tilt (2% tile shifts -3°, 100% tile shifts +3°)",
+            format: "CSS Transform / Transition",
+            purpose: "Dramatizes the visual gap between unaudited blind spots and 100% coverage."
+          },
+          {
+            type: "Pending Video Asset",
+            badge: "🟡 ASSET PENDING (VIDEO)",
+            element: "AxiRate Waveform Forensic Player",
+            trigger: "Interactive waveform scrub animation",
+            format: "MP4 / Lottie JSON Forensic Player",
+            purpose: "Demonstrates real-time acoustic tremor detection."
+          }
+        ],
+        wireframeHtml: `
+          <div class="wf-container p-3 border-b flex justify-between items-center bg-white">
+            <span class="font-bold text-sm">AgentAngel<span class="text-blue-600">.io</span> <span class="text-xs text-slate-500">| Auto Claims</span></span>
+            <span class="wf-block px-2 py-1 rounded bg-blue-600 text-white font-bold text-xs">📞 (754) 334-2877</span>
+          </div>
+          <div class="p-6 bg-slate-900 text-white space-y-4">
+            <div class="grid grid-cols-12 gap-6 items-center">
+              <div class="col-span-6 space-y-2">
+                <div class="text-[10px] font-bold uppercase text-blue-400">✨ AxiRate™ Enterprise Audit Engine</div>
+                <div class="font-heading font-black text-2xl">Audit 100% of your claim calls. Not a 2% sample.</div>
+                <p class="text-xs text-slate-400">Transcribes and audits every FNOL call and recorded statement in real-time — scoring 122+ compliance & SOP rules.</p>
+              </div>
+              <div class="col-span-6">
+                <!-- Counter-Rotating Comparison Boxes -->
+                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-center">
+                  <div class="text-[10px] font-bold text-blue-400 uppercase mb-2">AXIRATE™ 100% COVERAGE VS 2% SAMPLING</div>
+                  <div class="grid grid-cols-2 gap-2 text-[10px]">
+                    <div class="bg-slate-900 p-2 rounded border border-red-500/40 anim-rotate-left">
+                      <div class="text-red-400 font-bold">CARRIER STATUS QUO</div>
+                      <div class="text-xs font-bold text-white">2% Manual Sample</div>
+                      <div class="text-slate-400">49/50 Calls Unaudited (?)</div>
+                    </div>
+                    <div class="bg-slate-900 p-2 rounded border border-blue-500 anim-rotate-right">
+                      <div class="text-blue-400 font-bold">AXI-RATE™ AI</div>
+                      <div class="text-xs font-bold text-white">100% Full Audit</div>
+                      <div class="text-slate-400">All 50 Calls Graded (✓)</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PENDING ASSET CARD -->
+            <div class="wf-pending-card p-4 rounded-xl text-center space-y-2" onclick="inspectElement('pending', 'Carrier Benchmark Waveform Video (Pending)', 'Asset: carrier_benchmark_acoustic_waveform.mp4 · Dims: 1600x600 · Status: PENDING 3D PRODUCTION')">
+              <div class="flex items-center justify-center gap-2">
+                <span class="text-xs font-bold text-amber-800 bg-amber-200 px-2 py-0.5 rounded">🟡 ASSET PENDING · IN QUEUE</span>
+                <span class="text-[10px] font-mono text-amber-900 font-semibold">1600x600px 60fps MP4</span>
+              </div>
+              <div class="text-xs font-bold text-amber-950 font-heading">Interactive AxiRate Acoustic Waveform Video Loop</div>
+              <div class="text-[11px] text-amber-900">Synchronized multi-channel waveform audio player showing 42 acoustic parameters scored in sub-380ms.</div>
+            </div>
+          </div>
+        `,
+        resultHtml: `
+          <div class="p-3 bg-slate-900 text-white text-xs font-bold">Auto Claims & AxiRate™ Hub</div>
+          <div class="p-4 bg-slate-950 text-white space-y-2 text-[11px]">
+            <div class="text-blue-400 font-bold">Audit 100% of Claims Calls. Not 2%.</div>
+            <div class="grid grid-cols-2 gap-2 text-[10px] text-center">
+              <div class="bg-slate-900 p-2 rounded border border-red-500/30 text-red-400">2% Status Quo</div>
+              <div class="bg-slate-900 p-2 rounded border border-blue-500 text-blue-300">100% Coverage</div>
+            </div>
+            <div class="p-2 border-2 border-dashed border-amber-400 bg-amber-950/60 rounded text-center text-amber-300 text-[10px]">
+              🟡 [Pending Asset: carrier_benchmark_acoustic_waveform.mp4]
+            </div>
+          </div>
+        `
+      },
+      {
+        id: "subpage_fnol",
+        category: "specialist_pages",
+        categoryLabel: "2. Specialist Landing Pages & SubPages",
+        title: "9. SubPage: 24/7 FNOL Loss Intake & Triage",
+        file: "DHV CORP/Series_C/Claims_And_Consultancy/Claims_FNOL_Intake/02_Production/claims-intake.html",
+        size: "27,100 bytes · 560 lines",
+        specialistGroup: "claims",
+        specialist: {
+          role: "Intake & Claims Processing Specialist",
+          persona: "Jasmine (Loss Intake Bot)",
+          phone: "+1 (754) 334-2877",
+          latency: "<800ms Voice Latency",
+          contract: "ACORD 80 standard schema compliance. Physical drivability & tow webhook dispatch.",
+          campaigns: "Campaign 04: 'When The Storm Hits, Who Answers Call #47?'",
+          anxiety: "Carrier Claims Directors — Eliminates telephone queue drops during CAT weather surges."
+        },
+        summary: "Autonomous loss intake portal with interactive claim slot capture, drivability checks, SMS photo evidence upload dispatch, and instant ACORD 80 export.",
+        croConcepts: ["Simple Step Blueprint", "PAS (Problem-Agitate-Solve)", "Photo SMS Stream Verification", "Instant ACORD 80 Generation"],
+        liveResultAvailable: true,
+        hasPendingAssets: true,
+        motionSpecs: [
+          {
+            type: "Photo Morph",
+            badge: "🎞️ CHANGING PHOTO SEQUENCE",
+            element: "SMS Photo Dispatch Stream",
+            trigger: "Sequential cross-fade demonstrating photo arrival",
+            format: "CSS Animation",
+            purpose: "Proves sub-60s photo capture during live call."
+          }
+        ],
+        wireframeHtml: `
+          <div class="wf-container p-3 border-b flex justify-between items-center bg-white">
+            <span class="font-bold text-sm">AgentAngel<span class="text-blue-600">.io</span> <span class="text-xs text-slate-500">| FNOL Intake</span></span>
+            <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">🟢 Line Ready</span>
+          </div>
+          <div class="p-6 bg-slate-50 space-y-4">
+            <div class="font-heading font-black text-xl text-slate-900">Pillar 1: 24/7 First Notice of Loss (FNOL) Intake</div>
+            <div class="bg-white p-4 rounded-xl border space-y-3">
+              <div class="text-xs font-bold text-blue-700 uppercase">STEP 1: INCIDENT TRIAGE & POLICY VERIFICATION</div>
+              <div class="grid grid-cols-3 gap-2">
+                <input class="text-xs p-1.5 border rounded" placeholder="Policy # / VIN" disabled>
+                <input class="text-xs p-1.5 border rounded" placeholder="Caller Role: Insured Driver" disabled>
+                <input class="text-xs p-1.5 border rounded" placeholder="Auto-Geocoded GPS" disabled>
+              </div>
+
+              <!-- PENDING ASSET CARD -->
+              <div class="wf-pending-card p-3 rounded-xl text-center space-y-1" onclick="inspectElement('pending', 'Satellite GIS Tow Dispatch Map (Pending)', 'Asset: gis_satellite_tow_dispatch_map.png · Target Dims: 1000x400 · Status: PENDING GIS SATELLITE RENDER')">
+                <div class="text-[10px] font-bold text-amber-800 bg-amber-200 inline-block px-2 py-0.5 rounded">🟡 ASSET PENDING · SATELLITE GIS MAPPING</div>
+                <div class="text-xs font-bold text-amber-950">Live Carrier Preferred Tow Network GIS Routing Map</div>
+                <div class="text-[10px] text-amber-900">Real-time geocoding visual showing closest available flatbed dispatched within 90 seconds of airbag deployment confirmation.</div>
+              </div>
+
+              <div class="wf-block p-3 rounded-lg bg-blue-50 border border-blue-200 flex justify-between items-center" onclick="inspectElement('button', 'Download ACORD 80 Package', 'Generates standardized ACORD 80 JSON and PDF loss notices.')">
+                <span class="text-xs font-bold text-blue-900">Standardized ACORD 80 Loss Notice</span>
+                <span class="bg-blue-600 text-white font-bold text-xs px-2.5 py-1 rounded">Export ACORD 80</span>
+              </div>
+              <div class="text-[10px] text-slate-400">Handoff: ACORD 80 export triggers api/fulfillment_webhook.js (Stripe-Gumroad dual-rail) for pilot provisioning.</div>
+              <div class="text-[10px] text-slate-400">Gate: verify_prospect_gate handoff requires consent=true and company_name before ACORD 80 export is released to Second Brain sync.</div>
+              <div class="text-[10px] text-slate-400">Sync: ACORD 80 record is canonicalized and sync-key hashed before Second Brain sync to guarantee idempotent cross-service state transitions.</div>
+            </div>
+          </div>
+        `,
+        resultHtml: `
+          <div class="p-3 bg-white border-b text-xs font-bold">24/7 FNOL Intake</div>
+          <div class="p-4 bg-slate-50 text-[11px] space-y-2">
+            <div>Step 1: Incident & VIN Triage</div>
+            <div class="p-1.5 border border-dashed border-amber-400 bg-amber-50 text-[10px] text-amber-800 rounded">
+              🟡 [Pending Asset: gis_satellite_tow_dispatch_map.png]
+            </div>
+            <div class="text-blue-600 font-bold">Instant ACORD 80 JSON Generation</div>
+          </div>
+        `
+      },
+      {
+        id: "subpage_axirate",
+        category: "specialist_pages",
+        categoryLabel: "2. Specialist Landing Pages & SubPages",
+        title: "10. SubPage: Call Auditor AI & 100% AxiRate™ Engine",
+        file: "DHV CORP/Series_C/Claims_And_Consultancy/Claims_FNOL_Intake/02_Production/claims_auditor_ai.html",
+        size: "28,240 bytes · 515 lines",
+        specialistGroup: "axirate",
+        specialist: {
+          role: "AxiRate™ Forensic QA Auditor",
+          persona: "AxiRate Telephony Analyzer",
+          phone: "Acoustic Telemetry Stream",
+          latency: "380ms Discrepancy Latency",
+          contract: "150+ customizable assertions across physical safety, fraud flags, and two-party legal consent.",
+          campaigns: "Campaign 02: 'Do Not Gamble On 2%' & Campaign 03: 'Listen To Every Call'",
+          anxiety: "VP of Quality & General Counsel — Prohibits regulatory fines and bad-faith claims penalties."
+        },
+        summary: "100% Inbound call review engine scoring transcripts against 150+ customizable SOP assertions with four severity tiers.",
+        croConcepts: ["The Labor Illusion: 42 Acoustic Parameters", "150+ Rule Configuration Matrix", "4-Tier Color Scoring Heuristic", "Two-Party Consent Enforcement"],
+        liveResultAvailable: true,
+        hasPendingAssets: false,
+        motionSpecs: [
+          {
+            type: "Micromovement Scrubber",
+            badge: "🌊 SYNCHRONIZED WAVEFORM SCRUBBER",
+            element: "Rule Matrix Assertion Rows",
+            trigger: "Audio playback scrub micro-highlighting",
+            format: "CSS Animated Left Border Accent",
+            purpose: "Points reviewer eyes directly to passing or breached assertions in real-time."
+          }
+        ],
+        wireframeHtml: `
+          <div class="wf-container p-3 border-b flex justify-between items-center bg-slate-900 text-white">
+            <span class="font-bold text-sm">AgentAngel<span class="text-blue-500">.io</span> <span class="text-xs text-slate-400">| Call Auditor AI</span></span>
+            <span class="text-xs text-blue-400 font-mono">150+ Rules Active</span>
+          </div>
+          <div class="p-6 bg-slate-50 space-y-3">
+            <div class="font-heading font-black text-xl text-slate-900">Call Auditor AI & AxiRate™ Enterprise Audit Engine</div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-100 border-b font-bold">
+                  <tr><th class="p-2">Rule ID</th><th class="p-2">Assertion Logic</th><th class="p-2">Severity</th></tr>
+                </thead>
+                <tbody class="divide-y text-[11px]">
+                  <tr class="wf-block anim-micro-float" onclick="inspectElement('table-row', 'Rule R-001 Life Safety', 'Checks for chest pain or fire; triggers 911 deflect.')"><td class="p-2 font-mono font-bold text-blue-600">R-001</td><td class="p-2">Physical Safety & 911 Deflection</td><td class="p-2 text-red-600 font-bold">🔴 RED BREACH</td></tr>
+                  <tr class="wf-block anim-micro-float" onclick="inspectElement('table-row', 'Rule R-014 Recorded Consent', 'Verifies 2-party consent disclosure in CA, FL, PA, IL.')"><td class="p-2 font-mono font-bold text-blue-600">R-014</td><td class="p-2">Recorded Consent Acknowledged</td><td class="p-2 text-red-600 font-bold">🔴 RED BREACH</td></tr>
+                  <tr class="wf-block anim-micro-float" onclick="inspectElement('table-row', 'Rule R-088 Gig App Active', 'Probes if Uber/Lyft active at impact.')"><td class="p-2 font-mono font-bold text-blue-600">R-088</td><td class="p-2">Rideshare Exclusion Clause</td><td class="p-2 text-blue-600 font-bold">🔵 FRAUD FLAG</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `,
+        resultHtml: `
+          <div class="p-3 bg-slate-900 text-white text-xs font-bold">Call Auditor AI</div>
+          <div class="p-4 bg-white text-[11px] space-y-2">
+            <div class="font-bold">150+ Rule Scoring Engine</div>
+            <div class="text-red-600 font-bold">R-001 Life Safety · R-014 Consent</div>
+            <div class="text-blue-600 font-bold">R-088 Gig App Fraud Flag</div>
+          </div>
+        `
+      },
+      {
+        id: "trades_plumbing",
+        category: "specialist_pages",
+        categoryLabel: "2. Specialist Landing Pages & SubPages",
+        title: "11. Plumbing 24/7 Emergency Specialist",
+        file: "DHV CORP/Series_C/02_Production_Apps/agentangel-io/plumbing.html",
+        size: "5,227 bytes · 185 lines",
+        specialistGroup: "trades",
+        specialist: {
+          role: "Emergency Trades SMB Specialist (Plumbing)",
+          persona: "Jasmine (Plumbing Dispatcher)",
+          phone: "+1 (754) 334-2877",
+          latency: "<800ms Sub-Second Voice Turnaround",
+          contract: "100% Trades vocabulary isolation. Main shutoff guidance & on-call technician dispatch.",
+          campaigns: "Campaign 01: 'Your Next Hire Shouldn't Sleep...' & Campaign 05: 'Technician Answering Machine'",
+          anxiety: "Master Plumbers — Stop losing $1,800 emergency water heater and burst pipe calls at 2 a.m."
+        },
+        summary: "Specialist landing page for commercial and residential plumbers with instant *72 call forwarding, shutoff triage, and ROI calculation.",
+        croConcepts: ["Life Force 8: Survival & Home Protection", "Simple Step Blueprint (Test -> Forward -> Relax)", "Missed Call ROI Diagnostic"],
+        liveResultAvailable: true,
+        hasPendingAssets: false,
+        motionSpecs: [
+          {
+            type: "Micromovement Pulse",
+            badge: "⚡ *72 ACTIVATION PULSE",
+            element: "*72 Instant Activation Callout",
+            trigger: "Gentle blue glow pulse on hover",
+            format: "CSS Box-Shadow Pulse",
+            purpose: "Directs master plumber eye to immediate 30-second line forwarding."
+          }
+        ],
+        wireframeHtml: `
+          <div class="wf-container p-3 border-b flex justify-between items-center bg-slate-950 text-white">
+            <span class="font-bold text-sm">AgentAngel<span class="text-blue-500">.io</span> <span class="text-xs text-slate-400">| Plumbing</span></span>
+            <span class="text-xs font-bold text-emerald-400">📞 (754) 334-2877</span>
+          </div>
+          <div class="p-6 bg-slate-950 text-white space-y-4">
+            <div class="text-[10px] font-bold text-blue-400 uppercase">BUILT EXCLUSIVELY FOR BUSINESS LEADERS</div>
+            <div class="font-heading font-black text-2xl">Stop Busted Pipes Fast. Capture Every 2 A.M. Emergency.</div>
+            <p class="text-xs text-slate-400">Water runs downhill and emergencies do not wait for 8 a.m. AgentAngel answers ring one, walks homeowner to the shutoff valve, and dispatches your on-call tech.</p>
+            <div class="wf-block p-3 rounded-xl bg-blue-950/80 border border-blue-800 anim-micro-float">
+              <div class="text-xs font-bold text-blue-300">⚡ INSTANT ACTIVATION: Dial *72 + DID</div>
+            </div>
+          </div>
+        `,
+        resultHtml: `
+          <div class="p-3 bg-slate-950 text-white text-xs font-bold">Plumbing Specialist</div>
+          <div class="p-4 bg-slate-900 text-white text-[11px] space-y-2">
+            <div class="font-bold">Stop Busted Pipes Fast.</div>
+            <p class="text-slate-400">Ring-one answer, shutoff valve triage, SMS tech dispatch.</p>
+          </div>
+        `
+      },
+
+      // -------------------------------------------------------------
+      // CATEGORY 3: ADD-ON ITEMS
+      // -------------------------------------------------------------
+      {
+        id: "addon_dev",
+        category: "addons",
+        categoryLabel: "3. Add-on Items",
+        title: "15. Developer Ecosystem Add-Ons Portal (/dev)",
+        file: "DHV CORP/Series_C/02_Production_Apps/agentangel-io/dev/index.html",
+        size: "13,329 bytes · 389 lines",
+        specialistGroup: "dev",
+        specialist: {
+          role: "Developer & Systems Integrator",
+          persona: "Hermes Developer API Bot",
+          phone: "Stripe Webhook Fulfillment",
+          latency: "Instant Digital Download",
+          contract: "Pre-built CLI tools, WebRTC servers, and ACORD extraction schemas.",
+          campaigns: "Campaign 10: 'Buy A Starting Point, Not Another Project'",
+          anxiety: "Engineering Directors — Eliminates 6 months building voice WebRTC from scratch."
+        },
+        summary: "Catalog of 10 turnkey operational add-on SKUs, blueprints, CLI tools, and instant Stripe checkouts.",
+        croConcepts: ["The Labor Illusion (Pre-Built Parsers)", "Stripe Digital Checkout", "Instant Fulfillment SLA"],
+        liveResultAvailable: true,
+        hasPendingAssets: true,
+        motionSpecs: [
+          {
+            type: "Terminal Typing Animation",
+            badge: "⌨️ ANIMATED TERMINAL CLI",
+            element: "Enterprise Parser Suite Terminal Mockup",
+            trigger: "Auto-typing terminal output sequence",
+            format: "CSS Monospace Typing Keyframes / GIF",
+            purpose: "Illustrates instantaneous JSON extraction from 12-page ACORD loss notices."
+          }
+        ],
+        wireframeHtml: `
+          <div class="wf-container p-3 border-b flex justify-between items-center bg-slate-950 text-white">
+            <span class="font-bold text-sm">AgentAngel<span class="text-cyan-400 font-mono">/dev</span></span>
+            <span class="text-xs bg-cyan-600 px-2 py-0.5 rounded font-bold">10 SKUs Ready</span>
+          </div>
+          <div class="p-6 bg-slate-900 text-white space-y-3">
+            <div class="font-heading font-black text-xl">Developer Ecosystem & Operational Add-Ons</div>
+            
+            <!-- PENDING ASSET CARD: Animated CLI Terminal GIF -->
+            <div class="wf-pending-card p-4 rounded-xl text-center space-y-2" onclick="inspectElement('pending', 'Animated CLI Extraction Terminal GIF (Pending)', 'Asset: acord_parser_cli_terminal_demo.gif · Dims: 1200x500 · Format: 60fps Animated GIF / WebM · Status: PENDING SCREENCAST CAPTURE')">
+              <div class="flex items-center justify-center gap-2">
+                <span class="text-xs font-bold text-amber-800 bg-amber-200 px-2 py-0.5 rounded">🟡 ASSET PENDING · SCREENCAST CAPTURE</span>
+                <span class="text-[10px] font-mono text-amber-900 font-semibold">1200x500px Animated GIF/WebM</span>
+              </div>
+              <div class="text-xs font-bold text-amber-950 font-heading">Enterprise ACORD Parser CLI Live Terminal Screencast</div>
+              <div class="text-[11px] text-amber-900">Looping animated screencast demonstrating npm install @agentangel/acord-parser and instant 140ms JSON extraction.</div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-xs pt-1">
+              <div class="wf-block p-3 bg-slate-950 border border-slate-800 rounded-xl space-y-1">
+                <div class="text-cyan-400 font-bold text-[10px]">CLI TOOLKIT</div>
+                <div class="font-bold">Enterprise ACORD Parser Suite</div>
+                <div class="text-slate-400 text-[11px]">$499 · Instant Checkout →</div>
+              </div>
+              <div class="wf-block p-3 bg-slate-950 border border-slate-800 rounded-xl space-y-1">
+                <div class="text-cyan-400 font-bold text-[10px]">MODULE</div>
+                <div class="font-bold">LeadRecall SMS Loop Engine</div>
+                <div class="text-slate-400 text-[11px]">$299 · Instant Checkout →</div>
+              </div>
+            </div>
+          </div>
+        `,
+        resultHtml: `
+          <div class="p-3 bg-slate-950 text-white text-xs font-mono font-bold">AgentAngel /dev</div>
+          <div class="p-4 bg-slate-900 text-white text-[11px] space-y-2">
+            <div class="text-cyan-400 font-bold">10 Production Developer SKUs</div>
+            <div class="p-2 border border-dashed border-amber-400 bg-amber-950/60 rounded text-center text-amber-300 text-[10px]">
+              🟡 [Pending Asset: acord_parser_cli_terminal_demo.gif]
+            </div>
+          </div>
+        `
+      },
+
+      // -------------------------------------------------------------
+      // CATEGORY 4: DASHBOARDS & SUMMARY REPORTS
+      // -------------------------------------------------------------
+      {
+        id: "dash_workstation",
+        category: "dashboards",
+        categoryLabel: "4. Dashboards & Summary Reports",
+        title: "18. Operational Call Audit Workstation",
+        file: "DHV CORP/Series_C/02_Production_Apps/agentangel-io/claims_dashboard.html",
+        size: "900,426 bytes · 18,392 lines",
+        specialistGroup: "axirate",
+        specialist: {
+          role: "AxiRate™ Forensic QA Auditor",
+          persona: "Operational Audit Console",
+          phone: "20 UAT Audio Feeds",
+          latency: "Synchronized Line-by-Line Playback",
+          contract: "100% full call telemetry with real-time contradiction flagging and ACORD schema export.",
+          campaigns: "Campaign 02: 'Do Not Gamble On 2%' & Campaign 07: 'Stop Managing By Anecdote'",
+          anxiety: "Claims Operations Managers — Replaces sample-based guessing with 100% operational visibility."
+        },
+        summary: "Flagship enterprise workstation displaying real-time call feeds, audio playback, line-by-line synchronized transcripts, and QA scores across 20 UAT test files.",
+        croConcepts: ["The Wall of Proof (20 Live Audio Files)", "Synchronized Line-by-Line QA", "Contradiction Flagging Heuristic"],
+        liveResultAvailable: true,
+        hasPendingAssets: false,
+        motionSpecs: [
+          {
+            type: "Synchronized Audio Visualizer",
+            badge: "🎙️ SYNCHRONIZED WAVEFORM AUDIO",
+            element: "Call Playback Audio Bar",
+            trigger: "Interactive scrubbing audio waveform",
+            format: "HTML5 Canvas Waveform / WebAudio API",
+            purpose: "Provides live audio feedback synchronized with line-by-line transcript highlighting."
+          }
+        ],
+        wireframeHtml: `
+          <div class="wf-container p-3 border-b flex justify-between items-center bg-slate-900 text-white">
+            <span class="font-bold text-sm">AgentAngel<span class="text-blue-500">.io</span> <span class="text-xs text-amber-400">20 UAT CALLS</span></span>
+            <div class="flex gap-2 text-xs">
+              <span class="bg-blue-600 px-2 py-0.5 rounded font-bold">Audit Feed</span>
+              <span class="text-slate-400">Export Rollup</span>
+            </div>
+          </div>
+          <div class="p-4 bg-slate-100 border-b grid grid-cols-4 gap-2 text-center text-xs">
+            <div class="bg-white p-2 rounded border"><b>20</b> Audited</div>
+            <div class="bg-white p-2 rounded border text-green-600"><b>95.0%</b> Pass</div>
+            <div class="bg-white p-2 rounded border text-blue-600"><b>94.2</b> Score</div>
+            <div class="bg-white p-2 rounded border text-red-600"><b>14</b> Flagged</div>
+          </div>
+          <div class="p-4 bg-white grid grid-cols-12 gap-3 text-xs">
+            <div class="col-span-5 border-r pr-2 space-y-1.5">
+              <div class="wf-block p-2 bg-blue-50 rounded border-l-4 border-blue-600">
+                <div class="font-bold">John D. (Austin, TX) — 98/100</div>
+                <div class="text-[10px] text-slate-500">Auto Claims · 3m 42s · PASS</div>
+              </div>
+            </div>
+            <div class="col-span-7 bg-slate-50 p-3 rounded-lg border font-mono text-[11px] space-y-1">
+              <div><span class="text-blue-600 font-bold">[BOT]:</span> "Are you in a safe location?"</div>
+              <div><span class="text-slate-700 font-bold">[CALLER]:</span> "Yes, everyone is out of the vehicle."</div>
+              <div class="text-purple-700 text-[10px] bg-purple-100 p-1 rounded font-bold">⚡ [AXIRATE]: R-001 Life Safety Assertion PASSED</div>
+            </div>
+          </div>
+        `,
+        resultHtml: `
+          <div class="p-3 bg-slate-900 text-white text-xs font-bold flex justify-between items-center">
+            <span>Call Audit Workstation</span>
+            <span class="text-emerald-400 text-[10px]">20 Calls Active</span>
+          </div>
+          <div class="p-4 bg-white text-[11px] space-y-2">
+            <div class="font-bold">Synchronized Transcript & Audio Player</div>
+            <div class="p-2 bg-slate-100 rounded font-mono text-[10px]">
+              [00:04] BOT: "Are you in a safe location?"<br>
+              [00:12] CLAIMANT: "Yes, Highway 75."
+            </div>
+          </div>
+        `
+      },
+
+      // -------------------------------------------------------------
+      // CATEGORY 5: LOGINS & GATEWAYS
+      // -------------------------------------------------------------
+      {
+        id: "login_sso",
+        category: "logins",
+        categoryLabel: "5. Logins & Gateways",
+        title: "21. Enterprise Client SSO Gateway (SAML 2.0 / OIDC)",
+        file: "DHV CORP/Series_C/02_Production_Apps/aaio-claims-uat-deploy/client_sso_gateway.html",
+        size: "16,159 bytes · 474 lines",
+        specialistGroup: "claims",
+        specialist: {
+          role: "Intake & Claims Processing Specialist",
+          persona: "Hermes Security Sentinel",
+          phone: "Enterprise SAML 2.0 / Okta / Azure AD",
+          latency: "<120ms Auth Gateway",
+          contract: "Role-based access control (Adjuster, TPA Supervisor, Carrier Executive, SIU Investigator).",
+          campaigns: "Campaign 03: SIU & Compliance",
+          anxiety: "Carrier IT & Security Officers — Strict SAML/OIDC compliance with zero shared passwords."
+        },
+        summary: "Carrier SSO gateway providing secure SAML 2.0 and OIDC authentication into the claims audit console, live feeds, and ACORD exports.",
+        croConcepts: ["Institutional Trust Heuristic", "Role-Based Access Enforcement", "Corporate Shield Visual Design"],
+        liveResultAvailable: true,
+        hasPendingAssets: false,
+        motionSpecs: [
+          {
+            type: "Shield Glow Micromovement",
+            badge: "🛡️ SECURITY SHIELD GLOW",
+            element: "SAML 2.0 Corporate Shield Icon",
+            trigger: "Gentle blue glow breath animation",
+            format: "CSS Box-Shadow Keyframes",
+            purpose: "Subtly signals active biometric/token cryptographic handshake."
+          }
+        ],
+        wireframeHtml: `
+          <div class="wf-container p-3 border-b flex justify-between items-center bg-[#172554] text-white">
+            <span class="font-bold text-sm">AgentAngel<span class="text-blue-400">.io</span> <span class="text-xs bg-blue-600 px-2 py-0.5 rounded font-bold">ENTERPRISE SSO</span></span>
+            <span class="text-xs text-slate-300">Return to Portal →</span>
+          </div>
+          <div class="p-8 bg-[#EEF0F4] flex items-center justify-center">
+            <div class="bg-white p-6 rounded-2xl border border-slate-300 max-w-sm w-full text-center space-y-4 shadow-xl anim-micro-float">
+              <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center mx-auto text-xl border border-blue-200">
+                🛡️
+              </div>
+              <div>
+                <div class="font-heading font-black text-lg text-slate-900">Carrier SSO Gateway</div>
+                <div class="text-xs text-slate-500">Authenticate with your corporate identity provider.</div>
+              </div>
+              <div class="space-y-2 text-xs">
+                <input class="w-full p-2 border rounded text-xs bg-slate-50" placeholder="work.email@carrier.com" disabled>
+                <button class="w-full bg-blue-600 text-white font-bold py-2 rounded text-xs">Continue with Enterprise SSO</button>
+              </div>
+              <div class="text-[10px] text-slate-400">Supported: Okta · Azure AD · PingFederate · Google Workspace</div>
+            </div>
+          </div>
+        `,
+        resultHtml: `
+          <div class="p-3 bg-[#172554] text-white text-xs font-bold">Client SSO Gateway</div>
+          <div class="p-6 bg-[#EEF0F4] text-center space-y-3">
+            <div class="bg-white p-4 rounded-xl border max-w-xs mx-auto text-[11px] space-y-2 anim-micro-float">
+              <div class="font-bold text-slate-900">Enterprise SAML 2.0 Auth</div>
+              <div class="p-1.5 bg-blue-600 text-white rounded font-bold">Continue with Okta / Azure</div>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    // ===============================================================
+    // 2. CRO STANDARDS AUDIT MATRIX
+    // ===============================================================
+    const CRO_STANDARDS = [
+      {
+        ticket: "CRO-01",
+        title: "80/90 Rule Above-The-Fold",
+        category: "The Anatomy of HCLP §2",
+        pageId: "flagship_index",
+        blockDesc: "Hero outcome headline, subhead, and high-contrast CTA fully above the 800px fold line.",
+        standard: "80% attention above the fold; 90% bounce if value unclear. Eliminates non-essential hero distractions."
+      },
+      {
+        ticket: "CRO-02",
+        title: "50ms Halo Effect Heuristic",
+        category: "The Anatomy of HCLP §2",
+        pageId: "flagship_index",
+        blockDesc: "3D Stamped Cybernetic Halo Headset Visual (#hero-visual) with Parallax Micromovement",
+        standard: "Visual trust heuristic: design, surface, and typography must establish institutional credibility in <=50ms."
+      },
+      {
+        ticket: "CRO-03",
+        title: "The 'Carousel Killer' Rule",
+        category: "The Anatomy of HCLP §4",
+        pageId: "flagship_index",
+        blockDesc: "Three-Pillar 3D Spinning Cards (Always There · Always Listening · Always Helpful)",
+        standard: "Review carousels/sliders banned (<1% interaction, CLS penalty). Replaced by Static Stacked or 3D Interactive Cards."
+      },
+      {
+        ticket: "CRO-04",
+        title: "The 'So-That' Principle",
+        category: "The Anatomy of HCLP §3",
+        pageId: "flagship_index",
+        blockDesc: "Hero Subhead: '...answer on ring one, SO THAT you never lose a $1,800 pipe burst.'",
+        standard: "Mandates 3 levels of 'So-That' questioning to translate technical features into biological/financial relief."
+      },
+      {
+        ticket: "CRO-05",
+        title: "The Labor Illusion (42 Parameters)",
+        category: "The Anatomy of HCLP §7",
+        pageId: "subpage_axirate",
+        blockDesc: "3-Second Callback labor-illusion bar & AxiRate 42 acoustic parameter engine",
+        standard: "Highlighting complex behind-the-scenes computational effort (42 acoustic parameters in 380ms) to boost perceived value."
+      },
+      {
+        ticket: "AA-001",
+        title: "Specialist Identity Isolation",
+        category: "Product Standards Backlog",
+        pageId: "flagship_index",
+        blockDesc: "Nav Router: Office & Trade Specialist vs Intake & Claims Processing Specialist",
+        standard: "100% vocabulary isolation between Claims and Trades. No entity cross-bleeding (tests/specialist_identity_gate.js)."
+      },
+      {
+        ticket: "AA-005",
+        title: "TCPA & FCC Voice AI Disclosures",
+        category: "Product Standards Backlog",
+        pageId: "brand_sms",
+        blockDesc: "A2P 10DLC Disclosure Strip & HermesBot first 5s automated disclosure",
+        standard: "First 5s automated disclosure: 'Automated AI specialist... recorded for QA' (HermesBot/voice_gateway.js)."
+      },
+      {
+        ticket: "AA-016",
+        title: "AxiRate™ 100% Call Audit vs 2% Sampling",
+        category: "Product Standards Backlog",
+        pageId: "autoclaims_hub",
+        blockDesc: "Counter-Rotating 4-Color Grid Comparison Box",
+        standard: "Interactive component contrasting 49 unreviewed squares with 100% audited grid (agentangel-io/axirate.html)."
+      },
+      {
+        ticket: "AA-041",
+        title: "Missed Revenue Diagnostic ROI Calculator",
+        category: "YouTube Ingest Benchmark",
+        pageId: "dash_calc",
+        blockDesc: "Interactive dynamic slider calculating monthly lost gross revenue",
+        standard: "Interactive dynamic slider on trade landing surfaces calculating monthly lost gross revenue based on call volume and ticket."
+      }
+    ];
+
+    // ===============================================================
+    // 3. APPLICATION STATE
+    // ===============================================================
+    let activePageIndex = 3; // Default to Flagship Master Portal
+    let currentCategory = "all";
+    let currentSpecialistFilter = "all";
+    let currentViewMode = "split"; // 'split' or 'grid'
+    let currentSplitRatio = "split"; // 'split', 'blueprint', 'result'
+    let activeAnnotationTool = "box"; // 'box', 'pin', 'badge'
+    let activeAnnotationColor = "#ff007f"; // Neon pink
+    let motionHighlightsActive = true;
+    let pendingFilterActive = false;
+    let annotationsStore = {};
+
+    // ===============================================================
+    // 4. INITIALIZATION
+    // ===============================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      loadAnnotationsFromStorage();
+      renderCategoryTabs();
+      populatePageSelectors();
+      switchStudioPage(activePageIndex);
+      renderXlGallery();
+      renderCroMatrix();
+      initAnnotationCanvasEvents();
+    });
+
+    function loadAnnotationsFromStorage() {
+      const saved = localStorage.getItem("series_c_page_annotations");
+      if (saved) {
+        try { annotationsStore = JSON.parse(saved); } catch (e) { annotationsStore = {}; }
+      }
+    }
+
+    function saveAnnotationsToStorage() {
+      localStorage.setItem("series_c_page_annotations", JSON.stringify(annotationsStore));
+    }
+
+    // ===============================================================
+    // 5. VIEW SWITCHING & CATEGORY FILTERING
+    // ===============================================================
+    function setViewMode(mode) {
+      currentViewMode = mode;
+      const splitView = document.getElementById("splitStudioView");
+      const gridView = document.getElementById("xlGalleryView");
+      const btnSplit = document.getElementById("btnViewSplit");
+      const btnGrid = document.getElementById("btnViewGrid");
+
+      if (mode === "split") {
+        splitView.classList.remove("hidden");
+        gridView.classList.add("hidden");
+        btnSplit.className = "px-3 py-1.5 text-xs font-bold rounded-lg bg-blue-600 text-white transition flex items-center gap-1.5 shadow-md shadow-blue-600/30";
+        btnGrid.className = "px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition flex items-center gap-1.5";
+      } else {
+        splitView.classList.add("hidden");
+        gridView.classList.remove("hidden");
+        btnGrid.className = "px-3 py-1.5 text-xs font-bold rounded-lg bg-blue-600 text-white transition flex items-center gap-1.5 shadow-md shadow-blue-600/30";
+        btnSplit.className = "px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition flex items-center gap-1.5";
+        renderXlGallery();
+      }
+    }
+
+    function setStudioSplitRatio(ratio) {
+      currentSplitRatio = ratio;
+      const bpCol = document.getElementById("blueprintCol");
+      const resCol = document.getElementById("resultCol");
+      const btnSide = document.getElementById("btnRatioSide");
+      const btnBp = document.getElementById("btnRatioBlueprint");
+      const btnRes = document.getElementById("btnRatioResult");
+
+      [btnSide, btnBp, btnRes].forEach(b => {
+        b.className = "px-2.5 py-1 rounded-lg text-slate-400 hover:text-white font-semibold transition";
+      });
+
+      if (ratio === 'split') {
+        bpCol.className = "col-span-12 lg:col-span-8 bg-[#0b1120] border border-slate-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden relative";
+        resCol.className = "col-span-12 lg:col-span-4 bg-slate-950 border border-slate-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden relative";
+        resCol.classList.remove("hidden");
+        btnSide.className = "px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold transition";
+      } else if (ratio === 'blueprint') {
+        bpCol.className = "col-span-12 bg-[#0b1120] border border-slate-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden relative";
+        resCol.classList.add("hidden");
+        btnBp.className = "px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold transition";
+      } else if (ratio === 'result') {
+        bpCol.classList.add("hidden");
+        resCol.className = "col-span-12 bg-slate-950 border border-slate-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden relative";
+        resCol.classList.remove("hidden");
+        btnRes.className = "px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold transition";
+      }
+    }
+
+    function toggleMotionHighlights() {
+      motionHighlightsActive = !motionHighlightsActive;
+      const btn = document.getElementById("btnToggleMotion");
+      const dot = document.getElementById("motionToggleDot");
+
+      if (motionHighlightsActive) {
+        btn.innerHTML = `<span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span><span>✨ Motion & Video Zones: ON</span>`;
+        btn.className = "bg-purple-600/20 hover:bg-purple-600/30 text-purple-300 border border-purple-500/40 font-bold text-xs px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-sm";
+      } else {
+        btn.innerHTML = `<span class="w-2 h-2 rounded-full bg-slate-500"></span><span>✨ Motion & Video Zones: OFF</span>`;
+        btn.className = "bg-slate-900 text-slate-400 border border-slate-800 font-semibold text-xs px-3 py-1.5 rounded-xl transition flex items-center gap-1.5";
+      }
+    }
+
+    function togglePendingFilter() {
+      pendingFilterActive = !pendingFilterActive;
+      const btn = document.getElementById("btnPendingFilter");
+      if (pendingFilterActive) {
+        btn.className = "text-[11px] font-bold px-2.5 py-1 rounded-lg border border-amber-500 bg-amber-500 text-slate-950 transition flex items-center gap-1";
+      } else {
+        btn.className = "text-[11px] font-bold px-2.5 py-1 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20 transition flex items-center gap-1";
+      }
+      renderXlGallery();
+    }
+
+    function renderCategoryTabs() {
+      const categories = [
+        { id: "all", label: "All Layouts", count: PAGES_DATA.length },
+        { id: "brand", label: "🏛️ Brand & Guides", count: PAGES_DATA.filter(p => p.category === 'brand').length },
+        { id: "specialist_pages", label: "🎯 Specialist Landing Pages & SubPages", count: PAGES_DATA.filter(p => p.category === 'specialist_pages').length },
+        { id: "addons", label: "🧩 Add-on Items", count: PAGES_DATA.filter(p => p.category === 'addons').length },
+        { id: "dashboards", label: "📊 Dashboards & Reports", count: PAGES_DATA.filter(p => p.category === 'dashboards').length },
+        { id: "logins", label: "🔐 Logins & Gateways", count: PAGES_DATA.filter(p => p.category === 'logins').length }
+      ];
+
+      const container = document.getElementById("categoryTabContainer");
+      container.innerHTML = categories.map(cat => `
+        <button onclick="selectCategory('${cat.id}')" class="px-3 py-1.5 rounded-xl font-semibold transition shrink-0 flex items-center gap-1.5 ${currentCategory === cat.id ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30' : 'bg-slate-900/90 text-slate-400 hover:text-white border border-slate-800'}">
+          <span>${cat.label}</span>
+          <span class="text-[10px] px-1.5 py-0.2 rounded-full ${currentCategory === cat.id ? 'bg-white/20 text-white' : 'bg-slate-800 text-slate-400'}">${cat.count}</span>
+        </button>
+      `).join("");
+    }
+
+    function selectCategory(catId) {
+      currentCategory = catId;
+      renderCategoryTabs();
+      populatePageSelectors();
+      
+      const firstIndex = PAGES_DATA.findIndex(p => currentCategory === "all" || p.category === currentCategory);
+      if (firstIndex !== -1) {
+        switchStudioPage(firstIndex);
+      }
+      renderXlGallery();
+    }
+
+    function onSpecialistFilterChange(val) {
+      currentSpecialistFilter = val;
+      renderXlGallery();
+    }
+
+    function populatePageSelectors() {
+      const selector = document.getElementById("studioPageSelector");
+      const filtered = PAGES_DATA.map((p, idx) => ({ page: p, idx }))
+        .filter(item => currentCategory === "all" || item.page.category === currentCategory);
+
+      selector.innerHTML = filtered.map(item => `
+        <option value="${item.idx}" ${item.idx === activePageIndex ? 'selected' : ''}>${item.page.title}</option>
+      `).join("");
+    }
+
+    // ===============================================================
+    // 6. SPLIT STUDIO PAGE SWITCHING & INSPECTION
+    // ===============================================================
+    function switchStudioPage(idx) {
+      activePageIndex = parseInt(idx);
+      const page = PAGES_DATA[activePageIndex];
+
+      document.getElementById("studioPageSelector").value = activePageIndex;
+      document.getElementById("studioPageTitle").innerText = page.title;
+      document.getElementById("studioPageMeta").innerText = `${page.file} · ${page.size}`;
+      document.getElementById("studioCategoryBadge").innerText = page.categoryLabel;
+      document.getElementById("blueprintDocument").innerHTML = page.wireframeHtml;
+      document.getElementById("resultDocument").innerHTML = page.resultHtml;
+      document.getElementById("btnOpenExternalLive").href = page.file;
+
+      // Pending badge toggle
+      const pendingBadge = document.getElementById("studioPendingBadge");
+      if (page.hasPendingAssets) pendingBadge.classList.remove("hidden");
+      else pendingBadge.classList.add("hidden");
+
+      // Update Assigned Specialist Card (Requirement 4)
+      document.getElementById("specTitle").innerText = page.specialist.role;
+      document.getElementById("specPersona").innerHTML = `<span>🎙️ ${page.specialist.persona}</span>`;
+      document.getElementById("specPhone").innerText = page.specialist.phone;
+      document.getElementById("specLatency").innerText = page.specialist.latency;
+      document.getElementById("specContract").innerText = page.specialist.contract;
+      document.getElementById("specCampaigns").innerText = page.specialist.campaigns;
+      document.getElementById("specAnxiety").innerText = page.specialist.anxiety;
+
+      // Update Motion Specs List in Inspector (NEW USER SPECIFICATION)
+      const motionContainer = document.getElementById("motionSpecsList");
+      const motionBadge = document.getElementById("motionCountBadge");
+      const specs = page.motionSpecs || [];
+      motionBadge.innerText = `${specs.length} Motion Zones`;
+
+      if (specs.length === 0) {
+        motionContainer.innerHTML = `<p class="text-slate-500 italic text-[11px]">No custom animations on this document surface (Static Reference Document).</p>`;
+      } else {
+        motionContainer.innerHTML = specs.map(s => `
+          <div class="p-2.5 rounded-xl border border-purple-800/60 bg-slate-950 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-purple-900/60 text-purple-300 font-mono">${s.badge}</span>
+              <span class="text-[9px] text-slate-400 font-mono">${s.type}</span>
+            </div>
+            <div class="font-bold text-white text-xs mt-1">${s.element}</div>
+            <div class="text-[10px] text-slate-300"><b>Trigger:</b> ${s.trigger}</div>
+            <div class="text-[10px] text-slate-300"><b>Format:</b> ${s.format}</div>
+            <div class="text-[10px] text-purple-300/90 font-medium">💡 ${s.purpose}</div>
+          </div>
+        `).join("");
+      }
+
+      // Update Proven CRO Chips
+      const chipsContainer = document.getElementById("provenCroChips");
+      chipsContainer.innerHTML = page.croConcepts.map(c => `
+        <span onclick="highlightConceptOnPage('${c}')" class="bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-2 py-0.5 rounded text-[10px] font-semibold cursor-pointer transition">
+          ✓ ${c}
+        </span>
+      `).join("");
+
+      resetInspector(page);
+      renderAnnotations();
+      renderAnnotationList();
+    }
+
+    function resetInspector(page) {
+      document.getElementById("inspectorTitle").innerText = "Click any block to inspect";
+      document.getElementById("inspectorTypeBadge").innerText = "ELEMENT";
+      document.getElementById("inspectorContent").innerHTML = `
+        <p class="text-slate-500 italic">Click on any Image, Link, Text Area, or Form block in the wireframe on the left to inspect its specifications, asset file paths, and exact copy.</p>
+        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1.5 text-[11px] mt-2">
+          <div class="font-bold text-slate-200">Page Architecture Summary:</div>
+          <p class="text-slate-400 leading-normal">${page.summary}</p>
+        </div>
+      `;
+    }
+
+    function inspectElement(type, title, details) {
+      const typeBadge = {
+        'img': '<span class="bg-purple-500/20 text-purple-300 border border-purple-500/40 px-2 py-0.5 rounded text-[10px] font-bold">🖼️ IMAGE ASSET</span>',
+        'pending': '<span class="bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded text-[10px] font-bold">🟡 PENDING ASSET</span>',
+        'motion': '<span class="bg-purple-500/20 text-purple-300 border border-purple-500/40 px-2 py-0.5 rounded text-[10px] font-bold">✨ MOTION ZONE</span>',
+        'link': '<span class="bg-blue-500/20 text-blue-300 border border-blue-500/40 px-2 py-0.5 rounded text-[10px] font-bold">🔗 LINK</span>',
+        'button': '<span class="bg-blue-500/20 text-blue-300 border border-blue-500/40 px-2 py-0.5 rounded text-[10px] font-bold">⚡ BUTTON</span>',
+        'text': '<span class="bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded text-[10px] font-bold">📝 TEXT</span>',
+        'form': '<span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded text-[10px] font-bold">📋 FORM</span>',
+        'table-row': '<span class="bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 px-2 py-0.5 rounded text-[10px] font-bold">📊 DATA</span>'
+      }[type] || '<span class="bg-slate-800 text-slate-300 px-2 py-0.5 rounded text-[10px] font-bold">ELEMENT</span>';
+
+      document.getElementById("inspectorTitle").innerText = title;
+      document.getElementById("inspectorTypeBadge").innerHTML = typeBadge;
+      document.getElementById("inspectorContent").innerHTML = `
+        <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-2 text-xs">
+          <div class="font-bold text-white">${title}</div>
+          <div class="text-slate-300 leading-relaxed">${details}</div>
+        </div>
+      `;
+    }
+
+    // ===============================================================
+    // 7. VISUAL FEEDBACK & ANNOTATION ENGINE
+    // ===============================================================
+    function setAnnotationTool(tool) {
+      activeAnnotationTool = tool;
+      ['toolBox', 'toolPin', 'toolBadge'].forEach(id => {
+        document.getElementById(id).className = "p-1.5 px-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-300 font-semibold transition flex items-center gap-1";
+      });
+      if (tool === 'box') document.getElementById('toolBox').className = "p-1.5 px-2 rounded-lg bg-pink-500/20 border border-pink-500/40 text-pink-300 font-bold transition flex items-center gap-1";
+      if (tool === 'pin') document.getElementById('toolPin').className = "p-1.5 px-2 rounded-lg bg-pink-500/20 border border-pink-500/40 text-pink-300 font-bold transition flex items-center gap-1";
+      if (tool === 'badge') document.getElementById('toolBadge').className = "p-1.5 px-2 rounded-lg bg-pink-500/20 border border-pink-500/40 text-pink-300 font-bold transition flex items-center gap-1";
+    }
+
+    function setAnnotationColor(color) {
+      activeAnnotationColor = color;
+    }
+
+    let isDrawing = false;
+    let startX = 0, startY = 0;
+    let tempRect = null;
+
+    function initAnnotationCanvasEvents() {
+      const svg = document.getElementById("blueprintAnnotationOverlay");
+
+      svg.addEventListener("mousedown", (e) => {
+        const rect = svg.getBoundingClientRect();
+        startX = e.clientX - rect.left;
+        startY = e.clientY - rect.top;
+
+        if (activeAnnotationTool === 'box') {
+          isDrawing = true;
+          tempRect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          tempRect.setAttribute("x", startX);
+          tempRect.setAttribute("y", startY);
+          tempRect.setAttribute("width", "0");
+          tempRect.setAttribute("height", "0");
+          tempRect.setAttribute("fill", activeAnnotationColor + "22");
+          tempRect.setAttribute("stroke", activeAnnotationColor);
+          tempRect.setAttribute("stroke-width", "2.5");
+          tempRect.setAttribute("rx", "6");
+          svg.appendChild(tempRect);
+        } else if (activeAnnotationTool === 'pin') {
+          const noteText = prompt("Enter note text for this pin:");
+          if (noteText) {
+            addAnnotation({
+              type: 'pin',
+              x: startX,
+              y: startY,
+              text: noteText,
+              color: activeAnnotationColor
+            });
+          }
+        } else if (activeAnnotationTool === 'badge') {
+          const badgeText = prompt("Enter callout note badge text (e.g. 'Claims Demo' or 'Change this to...'):");
+          if (badgeText) {
+            addAnnotation({
+              type: 'badge',
+              x: startX,
+              y: startY,
+              text: badgeText,
+              color: activeAnnotationColor
+            });
+          }
+        }
+      });
+
+      svg.addEventListener("mousemove", (e) => {
+        if (!isDrawing || !tempRect) return;
+        const rect = svg.getBoundingClientRect();
+        const currentX = e.clientX - rect.left;
+        const currentY = e.clientY - rect.top;
+
+        const w = Math.abs(currentX - startX);
+        const h = Math.abs(currentY - startY);
+        const x = Math.min(startX, currentX);
+        const y = Math.min(startY, currentY);
+
+        tempRect.setAttribute("x", x);
+        tempRect.setAttribute("y", y);
+        tempRect.setAttribute("width", w);
+        tempRect.setAttribute("height", h);
+      });
+
+      svg.addEventListener("mouseup", (e) => {
+        if (!isDrawing) return;
+        isDrawing = false;
+        if (tempRect) {
+          const w = parseFloat(tempRect.getAttribute("width"));
+          const h = parseFloat(tempRect.getAttribute("height"));
+          const x = parseFloat(tempRect.getAttribute("x"));
+          const y = parseFloat(tempRect.getAttribute("y"));
+          tempRect.remove();
+
+          if (w > 15 && h > 15) {
+            const comment = prompt("Add comment for this highlighted box (optional):");
+            addAnnotation({
+              type: 'box',
+              x, y, width: w, height: h,
+              text: comment || 'Highlighted area',
+              color: activeAnnotationColor
+            });
+          }
+        }
+      });
+    }
+
+    function addAnnotation(anno) {
+      const pageId = PAGES_DATA[activePageIndex].id;
+      if (!annotationsStore[pageId]) annotationsStore[pageId] = [];
+      anno.id = "anno_" + Date.now();
+      anno.createdAt = new Date().toLocaleTimeString();
+      annotationsStore[pageId].push(anno);
+      saveAnnotationsToStorage();
+      renderAnnotations();
+      renderAnnotationList();
+    }
+
+    function renderAnnotations() {
+      const svg = document.getElementById("blueprintAnnotationOverlay");
+      svg.innerHTML = "";
+      const pageId = PAGES_DATA[activePageIndex].id;
+      const list = annotationsStore[pageId] || [];
+
+      list.forEach((anno, index) => {
+        if (anno.type === 'box') {
+          const r = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          r.setAttribute("x", anno.x);
+          r.setAttribute("y", anno.y);
+          r.setAttribute("width", anno.width);
+          r.setAttribute("height", anno.height);
+          r.setAttribute("fill", anno.color + "22");
+          r.setAttribute("stroke", anno.color);
+          r.setAttribute("stroke-width", "2.5");
+          r.setAttribute("rx", "6");
+          svg.appendChild(r);
+
+          const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          c.setAttribute("cx", anno.x + 10);
+          c.setAttribute("cy", anno.y - 10);
+          c.setAttribute("r", "10");
+          c.setAttribute("fill", anno.color);
+          const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          t.setAttribute("x", anno.x + 10);
+          t.setAttribute("y", anno.y - 6);
+          t.setAttribute("fill", "#ffffff");
+          t.setAttribute("font-size", "10");
+          t.setAttribute("font-weight", "bold");
+          t.setAttribute("text-anchor", "middle");
+          t.textContent = (index + 1);
+          g.appendChild(c);
+          g.appendChild(t);
+          svg.appendChild(g);
+        } else if (anno.type === 'pin') {
+          const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          c.setAttribute("cx", anno.x);
+          c.setAttribute("cy", anno.y);
+          c.setAttribute("r", "12");
+          c.setAttribute("fill", anno.color);
+          c.setAttribute("stroke", "#ffffff");
+          c.setAttribute("stroke-width", "2");
+
+          const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          t.setAttribute("x", anno.x);
+          t.setAttribute("y", anno.y + 4);
+          t.setAttribute("fill", "#ffffff");
+          t.setAttribute("font-size", "11");
+          t.setAttribute("font-weight", "bold");
+          t.setAttribute("text-anchor", "middle");
+          t.textContent = (index + 1);
+
+          g.appendChild(c);
+          g.appendChild(t);
+          svg.appendChild(g);
+        } else if (anno.type === 'badge') {
+          const foreign = document.createElementNS("http://www.w3.org/2000/svg", "foreignObject");
+          foreign.setAttribute("x", anno.x);
+          foreign.setAttribute("y", anno.y);
+          foreign.setAttribute("width", "260");
+          foreign.setAttribute("height", "80");
+
+          const div = document.createElement("div");
+          div.className = "p-2 rounded-lg text-xs font-bold leading-snug select-none inline-block";
+          div.style.background = "#000000";
+          div.style.border = `2px solid ${anno.color}`;
+          div.style.color = anno.color;
+          div.style.boxShadow = `0 4px 15px ${anno.color}44`;
+          div.innerHTML = `<span>💬 ${anno.text}</span>`;
+          foreign.appendChild(div);
+          svg.appendChild(foreign);
+        }
+      });
+    }
+
+    function renderAnnotationList() {
+      const container = document.getElementById("annotationList");
+      const badge = document.getElementById("annoCountBadge");
+      const pageId = PAGES_DATA[activePageIndex].id;
+      const list = annotationsStore[pageId] || [];
+
+      badge.innerText = `${list.length} Notes`;
+
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-slate-500 italic text-[11px]">No feedback notes recorded for this page yet. Use the Box, Pin, or Note Badge tools above to highlight and comment.</p>`;
+        return;
+      }
+
+      container.innerHTML = list.map((anno, index) => `
+        <div class="p-2.5 rounded-xl border border-slate-800 bg-slate-950 flex items-start justify-between gap-2">
+          <div class="space-y-0.5">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded-full flex items-center justify-center text-[9px] font-black text-white" style="background:${anno.color}">${index + 1}</span>
+              <span class="text-[10px] font-bold uppercase text-slate-400 font-mono">${anno.type}</span>
+              <span class="text-[9px] text-slate-500">${anno.createdAt}</span>
+            </div>
+            <div class="text-white text-xs font-medium">${anno.text}</div>
+          </div>
+          <button onclick="deleteAnnotation('${anno.id}')" class="text-slate-500 hover:text-red-400 text-xs px-1">✕</button>
+        </div>
+      `).join("");
+    }
+
+    function deleteAnnotation(id) {
+      const pageId = PAGES_DATA[activePageIndex].id;
+      if (!annotationsStore[pageId]) return;
+      annotationsStore[pageId] = annotationsStore[pageId].filter(a => a.id !== id);
+      saveAnnotationsToStorage();
+      renderAnnotations();
+      renderAnnotationList();
+    }
+
+    function clearCurrentAnnotations() {
+      const pageId = PAGES_DATA[activePageIndex].id;
+      if (confirm(`Clear all feedback notes on ${PAGES_DATA[activePageIndex].title}?`)) {
+        delete annotationsStore[pageId];
+        saveAnnotationsToStorage();
+        renderAnnotations();
+        renderAnnotationList();
+      }
+    }
+
+    function loadUserScreenshotAnnotations() {
+      switchStudioPage(3); // Flagship Master Portal
+
+      const pageId = "flagship_index";
+      annotationsStore[pageId] = [
+        {
+          id: "anno_nav_specialists",
+          type: "badge",
+          x: 280,
+          y: 40,
+          color: "#00ff66",
+          text: "Change this to have 2 or 3 areas: Office & Trade Specialist / Intake & Claims Processing Specialists?",
+          createdAt: "Review Sample Image"
+        },
+        {
+          id: "anno_espanol",
+          type: "box",
+          x: 640,
+          y: 12,
+          width: 55,
+          height: 30,
+          color: "#ff007f",
+          text: "Español Language Selector",
+          createdAt: "Review Sample Image"
+        },
+        {
+          id: "anno_headset_halo",
+          type: "box",
+          x: 630,
+          y: 85,
+          width: 280,
+          height: 220,
+          color: "#ff007f",
+          text: "Flagship Headset & Halo in glass cloche architecture",
+          createdAt: "Review Sample Image"
+        },
+        {
+          id: "anno_claims_demo_btn",
+          type: "badge",
+          x: 740,
+          y: 50,
+          color: "#00f0ff",
+          text: "Claims Demo (Header Dial Button)",
+          createdAt: "Review Sample Image"
+        },
+        {
+          id: "anno_claims_demo_hero",
+          type: "badge",
+          x: 180,
+          y: 255,
+          color: "#00f0ff",
+          text: "Claims Demo (Primary Call Live Line CTA)",
+          createdAt: "Review Sample Image"
+        },
+        {
+          id: "anno_claims_demo_card",
+          type: "badge",
+          x: 180,
+          y: 395,
+          color: "#00f0ff",
+          text: "Claims Demo (Direct 469 Phone Card)",
+          createdAt: "Review Sample Image"
+        },
+        {
+          id: "anno_claim_only_pillars",
+          type: "badge",
+          x: 460,
+          y: 440,
+          color: "#00f0ff",
+          text: "Claim Only (Three-Pillar Architecture)",
+          createdAt: "Review Sample Image"
+        }
+      ];
+
+      saveAnnotationsToStorage();
+      renderAnnotations();
+      renderAnnotationList();
+      showToast("Loaded 7 review annotations from your uploaded screenshot onto Flagship Master Portal!");
+    }
+
+    // ===============================================================
+    // 8. XL GRID CARD GALLERY
+    // ===============================================================
+    function renderXlGallery() {
+      const container = document.getElementById("xlGridContainer");
+      const search = (document.getElementById("gallerySearchInput").value || "").toLowerCase();
+
+      const filtered = PAGES_DATA.filter(p => {
+        if (currentCategory !== "all" && p.category !== currentCategory) return false;
+        if (currentSpecialistFilter !== "all" && p.specialistGroup !== currentSpecialistFilter) return false;
+        if (pendingFilterActive && !p.hasPendingAssets) return false;
+        if (search) {
+          const matchTitle = p.title.toLowerCase().includes(search);
+          const matchSpec = p.specialist.role.toLowerCase().includes(search);
+          const matchSum = p.summary.toLowerCase().includes(search);
+          if (!matchTitle && !matchSpec && !matchSum) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("galleryCountLabel").innerText = `Showing ${filtered.length} of ${PAGES_DATA.length} Screen Layouts`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-full p-12 text-center text-slate-500">No screen layouts match your filter criteria.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(p => {
+        const globalIdx = PAGES_DATA.indexOf(p);
+        const annoCount = (annotationsStore[p.id] || []).length;
+        const motionCount = (p.motionSpecs || []).length;
+
+        return `
+          <div class="bg-slate-900 border ${p.hasPendingAssets ? 'border-amber-500/50' : 'border-slate-800'} rounded-3xl p-5 shadow-xl hover:border-blue-500/60 transition flex flex-col justify-between space-y-4 group">
+            
+            <div>
+              <!-- Card Top Strip -->
+              <div class="flex items-center justify-between text-xs mb-3">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30 uppercase">
+                  ${p.categoryLabel.split(' ')[1]}
+                </span>
+                <div class="flex items-center gap-1.5">
+                  ${p.hasPendingAssets ? '<span class="text-[9px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40">🟡 Has Pending Asset</span>' : ''}
+                  ${motionCount > 0 ? `<span class="text-[9px] font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-400/40">✨ ${motionCount} Motions</span>` : ''}
+                </div>
+              </div>
+
+              <!-- Side-by-Side Split Preview Thumbnail (XL) -->
+              <div class="h-44 bg-slate-950 rounded-2xl border border-slate-800/80 overflow-hidden grid grid-cols-12 relative group-hover:border-blue-500/40 transition">
+                <!-- Left half: Blueprint Preview -->
+                <div class="col-span-7 p-2 bg-[#0b1120] blueprint-canvas overflow-hidden flex flex-col justify-center opacity-85">
+                  <div class="bg-white rounded p-1.5 text-[7px] text-slate-800 space-y-1 shadow">
+                    <div class="font-bold border-b pb-0.5">${p.title.split('. ')[1] || p.title}</div>
+                    <div class="h-8 bg-slate-100 rounded flex items-center justify-center text-slate-400">[ Blueprint Wireframe ]</div>
+                  </div>
+                </div>
+                <!-- Right half: Page Result Preview -->
+                <div class="col-span-5 p-2 bg-slate-900 border-l border-slate-800 overflow-hidden flex flex-col justify-center">
+                  <div class="bg-white rounded p-1 text-[7px] text-slate-700 space-y-0.5 shadow">
+                    <div class="font-bold text-[8px] text-blue-700">Live Result</div>
+                    <div class="h-6 bg-slate-50 rounded flex items-center justify-center text-[6px] text-slate-400">Rendered DOM</div>
+                  </div>
+                </div>
+
+                <span class="absolute bottom-2 right-2 bg-slate-900/90 text-emerald-400 border border-emerald-500/30 text-[9px] font-bold px-2 py-0.5 rounded-full">
+                  🟢 Live Result Ready
+                </span>
+              </div>
+
+              <!-- Card Content -->
+              <div class="mt-4 space-y-1.5">
+                <h3 class="font-heading font-black text-base text-white group-hover:text-blue-400 transition leading-snug">
+                  ${p.title}
+                </h3>
+                <div class="text-xs text-blue-300 font-semibold flex items-center gap-1.5">
+                  <span>🛡️ ${p.specialist.role}</span>
+                </div>
+                <p class="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">
+                  ${p.summary}
+                </p>
+              </div>
+
+              <!-- Motion Chips -->
+              ${motionCount > 0 ? `
+                <div class="mt-2 flex flex-wrap gap-1">
+                  ${p.motionSpecs.map(m => `<span class="bg-purple-950/80 border border-purple-800/80 text-purple-300 text-[9px] px-1.5 py-0.5 rounded font-mono">✨ ${m.type}</span>`).join("")}
+                </div>
+              ` : ''}
+
+              <!-- CRO Chips -->
+              <div class="mt-2 flex flex-wrap gap-1">
+                ${p.croConcepts.slice(0, 3).map(c => `
+                  <span class="bg-slate-950 border border-slate-800 text-slate-400 text-[9px] px-1.5 py-0.5 rounded">✓ ${c}</span>
+                `).join("")}
+              </div>
+            </div>
+
+            <!-- Card Footer & Launch Actions -->
+            <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
+              <div class="text-[11px] font-bold ${annoCount > 0 ? 'text-pink-400' : 'text-slate-500'}">
+                💬 ${annoCount} Notes
+              </div>
+              <button onclick="launchStudioPageFromGallery(${globalIdx})" class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs px-3.5 py-1.5 rounded-xl transition shadow-md shadow-blue-600/30">
+                Open Studio →
+              </button>
+            </div>
+
+          </div>
+        `;
+      }).join("");
+    }
+
+    function applyGalleryFilter() {
+      renderXlGallery();
+    }
+
+    function launchStudioPageFromGallery(idx) {
+      setViewMode('split');
+      switchStudioPage(idx);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ===============================================================
+    // 9. CRO MATRIX MODAL & CONCEPT JUMPER
+    // ===============================================================
+    function openCroMatrixModal() {
+      document.getElementById("croMatrixModal").classList.remove("hidden");
+    }
+
+    function closeCroMatrixModal() {
+      document.getElementById("croMatrixModal").classList.add("hidden");
+    }
+
+    function renderCroMatrix() {
+      const tbody = document.getElementById("croMatrixTableBody");
+      tbody.innerHTML = CRO_STANDARDS.map(item => `
+        <tr class="hover:bg-slate-800/50 transition">
+          <td class="p-3 font-mono font-bold text-blue-400">${item.ticket}</td>
+          <td class="p-3 font-semibold text-white">${item.title}<div class="text-[10px] text-slate-400">${item.category}</div></td>
+          <td class="p-3 text-slate-300">${item.blockDesc}</td>
+          <td class="p-3 text-slate-400 text-[11px]">${item.standard}</td>
+          <td class="p-3 text-right">
+            <button onclick="jumpToProof('${item.pageId}', '${item.title}')" class="bg-blue-600/30 hover:bg-blue-600 text-blue-300 hover:text-white px-2.5 py-1 rounded-lg font-bold text-[11px] transition">
+              Jump to Proof →
+            </button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function jumpToProof(pageId, title) {
+      closeCroMatrixModal();
+      setViewMode('split');
+      const idx = PAGES_DATA.findIndex(p => p.id === pageId);
+      if (idx !== -1) {
+        switchStudioPage(idx);
+        showToast(`Jumped to proof for "${title}" on ${PAGES_DATA[idx].title}`);
+      }
+    }
+
+    function highlightConceptOnPage(concept) {
+      showToast(`Proven CRO Concept: "${concept}" is actively verified on this layout.`);
+    }
+
+    // ===============================================================
+    // 10. FEEDBACK REPORT EXPORTER
+    // ===============================================================
+    function exportFeedbackSummary() {
+      let md = `# Series C — Page Layouts Visual Review Feedback Report\n`;
+      md += `Generated: ${new Date().toLocaleString()}\n\n`;
+
+      let totalCount = 0;
+      PAGES_DATA.forEach(p => {
+        const notes = annotationsStore[p.id] || [];
+        if (notes.length > 0) {
+          totalCount += notes.length;
+          md += `## ${p.title}\n`;
+          md += `- **File**: \`${p.file}\`\n`;
+          md += `- **Specialist**: ${p.specialist.role}\n\n`;
+          notes.forEach((n, i) => {
+            md += `${i + 1}. **[${n.type.toUpperCase()}]** ${n.text} *(Color: ${n.color}, Created: ${n.createdAt})*\n`;
+          });
+          md += `\n---\n\n`;
+        }
+      });
+
+      if (totalCount === 0) {
+        showToast("No feedback notes recorded yet across any page layouts.");
+        return;
+      }
+
+      const blob = new Blob([md], { type: "text/markdown" });
+      const url = URL[`createObjectURL`](blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `series_c_layout_feedback_${Date.now()}.md`;
+      a.click();
+    }
+    // Pass 4 Non-Blocking Notification Toast (replaces blocking alert dialogs)
+    function showToast(message, duration = 3000) {
+      let toast = document.getElementById("toastNotification");
+      if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "toastNotification";
+        toast.className = "fixed bottom-5 right-5 z-50 bg-slate-900 border border-blue-500/40 text-slate-100 text-xs px-4 py-2.5 rounded-xl shadow-xl shadow-black/50 transition-all duration-300 opacity-0 pointer-events-none transform translate-y-2";
+        document.body.appendChild(toast);
+      }
+      toast.textContent = message;
+      toast.classList.remove("opacity-0", "pointer-events-none", "translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+      if (toast._timer) clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.remove("opacity-100", "translate-y-0");
+        toast.classList.add("opacity-0", "pointer-events-none", "translate-y-2");
+      }, duration);
+    }
+  </script>
+</body>
+</html>

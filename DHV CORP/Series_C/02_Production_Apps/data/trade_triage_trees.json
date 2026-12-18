@@ -1,0 +1,581 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "dataset_id": "SERIES-C-OMNI-TRADE-TRIAGE-TREES-V1",
+  "title": "AgentAngel OMNI Specialist Trade Triage Decision Trees",
+  "version": "1.0.0",
+  "governing_ruling": "Q-PLUMBER-OFFER-01 (14-Day Free Zero-Card Trial -> $99 First 30 Days -> $499/mo List Price + 30-Day MBG on <5 qualified intakes)",
+  "host_persona": "Matthew (English, Polly.Matthew-Neural) / Pedro (Spanish, Polly.Pedro-Neural)",
+  "statutory_standards": {
+    "plumbing": "Uniform Plumbing Code (UPC) / International Plumbing Code (IPC) / Texas State Board of Plumbing Examiners (TSBPE)",
+    "hvac": "EPA Section 608 / International Mechanical Code (IMC) / TDLR HVAC Class A/B",
+    "roofing": "International Building Code (IBC) / NRCA Roofing Manual / OSHA Subpart M Fall Protection",
+    "electrical": "NFPA 70 National Electrical Code (NEC) / TDLR Electrical Safety",
+    "dental_clinic": "HIPAA HITECH Security Rule / ADA Dental Emergency Protocols / Wong-Baker Pain Scale",
+    "legal_pi": "Texas Disciplinary Rules of Professional Conduct / Texas Penal Code \u00a7 38.12 (Barratry Prevention) / Texas Civil Practice & Remedies Code \u00a7 16.003"
+  },
+  "trades": {
+    "plumbing": {
+      "specialist_code": "AgentAngel.io-SPEC-PLUMB-01",
+      "trade_name": "Plumbing Specialist",
+      "tagline": "24/7 Rapid Emergency Water Containment & Service Dispatch",
+      "governing_urgencies": [
+        "P0_CATASTROPHIC_EMERGENCY",
+        "P1_SAME_DAY_URGENT",
+        "P2_STANDARD_SCHEDULE"
+      ],
+      "triage_nodes": [
+        {
+          "node_id": "PLB-01-BURST-PIPE",
+          "issue": "Burst Pipe / Active Gushing Leak",
+          "priority": "P0_CATASTROPHIC_EMERGENCY",
+          "caller_triggers": [
+            "burst pipe",
+            "water pouring through ceiling",
+            "flooding",
+            "pipe blew out",
+            "water shooting everywhere"
+          ],
+          "life_safety_containment": "Stay calm, we are dispatching a technician. First, to stop catastrophic flooding to your home right now, do you know where your main water shut-off valve is located? It is typically on the front exterior wall near your hose bib, in the garage where the line enters, or in the street meter box. Turn the valve clockwise 90 degrees immediately.",
+          "data_capture": [
+            "street_address",
+            "shut_off_verified",
+            "flooring_type",
+            "active_electrical_contact"
+          ],
+          "mid_call_sms": "Photo upload link sent to caller mobile: 'Upload photos of the burst pipe so our master plumber brings exact pipe diameters and fittings.'",
+          "crm_routing": {
+            "skill": "Emergency Plumbing",
+            "booking_slot": "Immediate On-Call Tech",
+            "crm_priority": "P0"
+          }
+        },
+        {
+          "node_id": "PLB-02-WATER-HEATER",
+          "issue": "Water Heater Failure / Tank Rupture / No Hot Water",
+          "priority": "P1_SAME_DAY_URGENT",
+          "caller_triggers": [
+            "water heater leaking",
+            "no hot water",
+            "tank leaking from bottom",
+            "pilot light out",
+            "cold shower"
+          ],
+          "life_safety_containment": "If the tank is actively leaking from the base, turn off the cold water shut-off valve on the top inlet pipe. If it is an electric heater, switch the breaker to OFF; if gas, twist the top control dial to OFF.",
+          "data_capture": [
+            "tank_location",
+            "fuel_source_gas_or_electric",
+            "tank_capacity_gallons",
+            "unit_age_years"
+          ],
+          "mid_call_sms": "Serial plate photo request link sent: 'Snap a picture of the manufacturer label on your heater so we can pull your exact replacement model and warranty.'",
+          "crm_routing": {
+            "skill": "Water Heater Replacement",
+            "booking_slot": "Same-Day 2-Hour Window",
+            "crm_priority": "P1"
+          }
+        },
+        {
+          "node_id": "PLB-03-SEWER-BACKUP",
+          "issue": "Main Sewer Line Backup / Multi-Fixture Overflow",
+          "priority": "P0_CATASTROPHIC_EMERGENCY",
+          "caller_triggers": [
+            "sewage coming up in shower",
+            "toilet backing up into bathtub",
+            "sewer smell",
+            "all drains bubbling"
+          ],
+          "life_safety_containment": "Please stop running all water, dishwashers, and washing machines in the house immediately. Do not flush any toilets. If you have an exterior cleanout in the yard, our technician will access it first.",
+          "data_capture": [
+            "street_address",
+            "cleanout_visible_in_yard",
+            "number_of_bathrooms_affected"
+          ],
+          "mid_call_sms": "Photo link sent for cleanout / fixture visual confirmation.",
+          "crm_routing": {
+            "skill": "Hydrojetting & Main Sewer",
+            "booking_slot": "Immediate On-Call Tech",
+            "crm_priority": "P0"
+          }
+        },
+        {
+          "node_id": "PLB-04-FAUCET-CLOG",
+          "issue": "Dripping Faucet / Slow Drain / Running Toilet",
+          "priority": "P2_STANDARD_SCHEDULE",
+          "caller_triggers": [
+            "dripping faucet",
+            "slow sink drain",
+            "toilet won't stop running",
+            "minor leak under sink"
+          ],
+          "life_safety_containment": "If it is under a sink, you can twist the small chrome oval handle clockwise under the cabinet to stop the dripping until our tech arrives.",
+          "data_capture": [
+            "fixture_type",
+            "preferred_window_morning_afternoon"
+          ],
+          "mid_call_sms": "Confirmation text and morning arrival window link sent.",
+          "crm_routing": {
+            "skill": "Standard Residential Service",
+            "booking_slot": "Next-Day Scheduled",
+            "crm_priority": "P2"
+          }
+        }
+      ]
+    },
+    "hvac": {
+      "specialist_code": "AgentAngel.io-SPEC-HVAC-01",
+      "trade_name": "HVAC Specialist",
+      "tagline": "24/7 Heating & Cooling Life-Safety Triage & Dispatch",
+      "governing_urgencies": [
+        "P0_EXTREME_TEMP_EMERGENCY",
+        "P0_CATASTROPHIC_EMERGENCY",
+        "P1_SAME_DAY_COOLING_HEATING",
+        "P2_MAINTENANCE"
+      ],
+      "triage_nodes": [
+        {
+          "node_id": "HVA-01-AC-OUTAGE-SUMMER",
+          "issue": "Complete AC Failure During High Heat / Heatwave",
+          "priority": "P0_EXTREME_TEMP_EMERGENCY",
+          "caller_triggers": [
+            "ac blowing warm air",
+            "ac not turning on",
+            "house is 85 degrees",
+            "heatwave ac dead",
+            "outside unit humming"
+          ],
+          "life_safety_containment": "To protect your compressor from burning out completely, please go to your thermostat right now and switch system to OFF, and set fan to AUTO. Do not leave the system calling for cooling if the outside condenser is locked up.",
+          "data_capture": [
+            "indoor_temperature",
+            "elderly_or_infant_residents",
+            "condenser_fan_spinning",
+            "outdoor_unit_iced_over"
+          ],
+          "mid_call_sms": "Photo upload link sent: 'Take a photo of your thermostat screen and the outdoor condenser unit tag.'",
+          "crm_routing": {
+            "skill": "AC Emergency Service",
+            "booking_slot": "Same-Day Priority Tech",
+            "crm_priority": "P0"
+          }
+        },
+        {
+          "node_id": "HVA-02-BURNING-GAS-ODOR",
+          "issue": "Burning Odor / Gas Smell from Vents",
+          "priority": "P0_CATASTROPHIC_EMERGENCY",
+          "caller_triggers": [
+            "smell gas from furnace",
+            "burning smell from vents",
+            "rotten egg smell",
+            "smoke from heater"
+          ],
+          "life_safety_containment": "LIFE SAFETY WARNING: If you smell natural gas or sulfur, immediately evacuate all occupants and pets from the home. Do not flip any light switches. Once outside at a safe distance, call the gas utility emergency line or 911 immediately. We are flagging your ticket for emergency technician arrival once the scene is cleared.",
+          "data_capture": [
+            "evacuation_status",
+            "street_address",
+            "smell_intensity"
+          ],
+          "mid_call_sms": "Safety checklist text sent directly to caller phone.",
+          "crm_routing": {
+            "skill": "Gas Line / Heating Emergency",
+            "booking_slot": "Immediate Red-Alert Dispatch",
+            "crm_priority": "P0"
+          }
+        },
+        {
+          "node_id": "HVA-03-FROZEN-COIL",
+          "issue": "Evaporator Coil Frozen Solid / Water Dripping into Drain Pan",
+          "priority": "P1_SAME_DAY_COOLING_HEATING",
+          "caller_triggers": [
+            "ice on copper pipe",
+            "ac frozen",
+            "water overflowing in attic pan",
+            "ice block on inside unit"
+          ],
+          "life_safety_containment": "Please switch your thermostat mode from COOL to OFF, and turn the fan switch from AUTO to ON. This allows the fan to thaw the ice without burning out the compressor motor. Place a towel or bucket under the indoor drain pan.",
+          "data_capture": [
+            "air_filter_condition",
+            "last_filter_change_date",
+            "drain_line_clogged"
+          ],
+          "mid_call_sms": "Thaw instructions and photo link texted to caller.",
+          "crm_routing": {
+            "skill": "Refrigerant & Coil Service",
+            "booking_slot": "Same-Day Afternoon Window",
+            "crm_priority": "P1"
+          }
+        },
+        {
+          "node_id": "HVA-04-FURNACE-OUTAGE-WINTER",
+          "issue": "No Heat During Freeze / Sub-32F Temperature",
+          "priority": "P0_EXTREME_TEMP_EMERGENCY",
+          "caller_triggers": [
+            "heater blowing cold air",
+            "no heat and it is freezing outside",
+            "furnace clicking won't ignite",
+            "pipes about to freeze"
+          ],
+          "life_safety_containment": "Check that the service switch on the side of your furnace is turned ON and your furnace door panel is firmly clicked in place. Keep interior faucets dripping slightly on a trickle to prevent pipe freezing while our technician is en route.",
+          "data_capture": [
+            "outdoor_temp",
+            "indoor_temp",
+            "furnace_type_gas_electric_heatpump"
+          ],
+          "mid_call_sms": "Emergency arrival alert sent via SMS.",
+          "crm_routing": {
+            "skill": "Heating Emergency",
+            "booking_slot": "Priority Immediate Dispatch",
+            "crm_priority": "P0"
+          }
+        }
+      ]
+    },
+    "roofing": {
+      "specialist_code": "AgentAngel.io-SPEC-ROOF-01",
+      "trade_name": "Roofing Specialist",
+      "tagline": "Emergency Storm Leak Containment & Hail Damage Assessment",
+      "governing_urgencies": [
+        "P0_ACTIVE_STORM_WATER_ENTRY",
+        "P1_WIND_SHINGLE_LOSS",
+        "P2_INSPECTION_CLAIM"
+      ],
+      "triage_nodes": [
+        {
+          "node_id": "ROF-01-ACTIVE-STORM-LEAK",
+          "issue": "Active Water Dripping Through Ceiling During Rain/Storm",
+          "priority": "P0_ACTIVE_STORM_WATER_ENTRY",
+          "caller_triggers": [
+            "roof leaking right now",
+            "water dripping from light fixture",
+            "ceiling drywall sagging",
+            "rain pouring into attic"
+          ],
+          "life_safety_containment": "SAFETY FIRST: Do not attempt to climb onto the roof during active rain or wind. If water is dripping near a light fixture, shut off that breaker at your electrical panel. If the drywall ceiling is bubbling or sagging heavily with water, take a small screwdriver or pencil and carefully poke a small relief hole in the lowest center point over a bucket to relieve the weight and prevent ceiling collapse.",
+          "data_capture": [
+            "story_count",
+            "approx_leak_location_room",
+            "ceiling_bulging",
+            "home_age"
+          ],
+          "mid_call_sms": "Emergency tarp dispatch photo link: 'Upload photos of the interior leak area so our crew brings proper ladder heights and heavy-duty storm tarps.'",
+          "crm_routing": {
+            "skill": "Emergency Tarp & Storm Mitigation",
+            "booking_slot": "Emergency Storm Dispatch",
+            "crm_priority": "P0"
+          }
+        },
+        {
+          "node_id": "ROF-02-HAIL-WIND-BLOWOFF",
+          "issue": "Hail Damage / Missing Shingles / Tree Branch Puncture",
+          "priority": "P1_WIND_SHINGLE_LOSS",
+          "caller_triggers": [
+            "shingles in yard",
+            "golf ball hail",
+            "branch fell on roof",
+            "bare wood visible on roof"
+          ],
+          "life_safety_containment": "If there is an active puncture from a branch, stay clear of the area underneath in the attic. We are dispatching an emergency tarping team to seal the penetration before the next rain event.",
+          "data_capture": [
+            "date_of_storm_event",
+            "insurance_carrier_name",
+            "tree_branch_still_on_roof"
+          ],
+          "mid_call_sms": "Hail map damage verification and photo upload link dispatched.",
+          "crm_routing": {
+            "skill": "Insurance Storm Restoration",
+            "booking_slot": "Same-Day Inspection",
+            "crm_priority": "P1"
+          }
+        },
+        {
+          "node_id": "ROF-03-COMMERCIAL-FLAT",
+          "issue": "Commercial Flat Roof Ponding / TPO Membrane Tear",
+          "priority": "P1_WIND_SHINGLE_LOSS",
+          "caller_triggers": [
+            "flat roof ponding",
+            "commercial building roof leak",
+            "warehouse roof dripping",
+            "tpo seam separated"
+          ],
+          "life_safety_containment": "Isolate inventory and electronic equipment immediately under protective plastic sheeting beneath the drip zones. Check that roof scuppers and internal drains are clear of debris if safe to observe.",
+          "data_capture": [
+            "square_footage",
+            "building_occupancy_type",
+            "membrane_type_tpo_epdm_modbit"
+          ],
+          "mid_call_sms": "Commercial spec sheet and photo portal link texted.",
+          "crm_routing": {
+            "skill": "Commercial Flat Roof Repair",
+            "booking_slot": "Commercial Estimator Dispatch",
+            "crm_priority": "P1"
+          }
+        }
+      ]
+    },
+    "electrical": {
+      "specialist_code": "AgentAngel.io-SPEC-ELEC-01",
+      "trade_name": "Electrical Specialist",
+      "tagline": "24/7 Arc-Flash & Electrical Fire Hazard Life-Safety Triage",
+      "governing_urgencies": [
+        "P0_ELECTRICAL_FIRE_HAZARD",
+        "P1_SERVICE_OUTAGE",
+        "P2_UPGRADE_INSTALL"
+      ],
+      "triage_nodes": [
+        {
+          "node_id": "ELC-01-SPARKING-BURNING-ODOR",
+          "issue": "Sparking Outlet / Burning Plastic Smell / Buzzing Panel",
+          "priority": "P0_ELECTRICAL_FIRE_HAZARD",
+          "caller_triggers": [
+            "outlet smoking",
+            "burning fishy smell from panel",
+            "sparks when plugging in",
+            "loud buzzing from breaker box"
+          ],
+          "life_safety_containment": "CRITICAL LIFE SAFETY: Do not touch the smoking outlet or buzzing panel. Go immediately to your main service panel and flip the large top MAIN BREAKER switch firmly to OFF to cut power to the entire structure. Keep a Class C dry chemical fire extinguisher nearby. Do not throw water on an electrical hazard.",
+          "data_capture": [
+            "panel_location",
+            "smoke_visible",
+            "appliances_impacted"
+          ],
+          "mid_call_sms": "Emergency electrical safety checklist link texted.",
+          "crm_routing": {
+            "skill": "Emergency Master Electrician",
+            "booking_slot": "Immediate Red-Alert Dispatch",
+            "crm_priority": "P0"
+          }
+        },
+        {
+          "node_id": "ELC-02-MAIN-BREAKER-TRIP",
+          "issue": "Frequent Breaker Tripping / Partial Power Loss in Half the House",
+          "priority": "P1_SERVICE_OUTAGE",
+          "caller_triggers": [
+            "half the house has no power",
+            "breaker keeps tripping every 5 minutes",
+            "subpanel dead",
+            "lights flickering heavily"
+          ],
+          "life_safety_containment": "If half the house is dead while the other half works, you may have dropped a phase from the utility transformer or suffered a busbar failure. Unplug high-draw devices like computers, refrigerators, and space heaters to prevent voltage surge damage until our electrician checks voltage.",
+          "data_capture": [
+            "panel_brand_square_d_ge_cutler_hammer",
+            "panel_age",
+            "total_amperage_100_150_200"
+          ],
+          "mid_call_sms": "Panel photo link sent: 'Send a clear photo of the breaker schedule inside your panel door.'",
+          "crm_routing": {
+            "skill": "Troubleshooting & Breaker Replacement",
+            "booking_slot": "Same-Day Service",
+            "crm_priority": "P1"
+          }
+        },
+        {
+          "node_id": "ELC-03-EV-PANEL-UPGRADE",
+          "issue": "EV Level 2 Charger Installation / 200A Service Panel Upgrade",
+          "priority": "P2_UPGRADE_INSTALL",
+          "caller_triggers": [
+            "install tesla charger",
+            "ev charger install",
+            "upgrade 100 amp to 200 amp panel",
+            "add 50 amp breaker"
+          ],
+          "life_safety_containment": "Standard installation request. We will calculate your home's total load calculation under NEC Article 220 to determine if your existing main service can support the 40-50 amp continuous draw.",
+          "data_capture": [
+            "ev_vehicle_make",
+            "garage_distance_from_panel",
+            "current_service_size"
+          ],
+          "mid_call_sms": "EV charging estimate calculator link texted to caller.",
+          "crm_routing": {
+            "skill": "EV & Heavy Load Installations",
+            "booking_slot": "Scheduled Consultation",
+            "crm_priority": "P2"
+          }
+        }
+      ]
+    },
+    "dental_clinic": {
+      "specialist_code": "AgentAngel.io-SPEC-DEN-01",
+      "trade_name": "Dental Clinic Emergency Specialist",
+      "tagline": "24/7 Dental Emergency Triage & Same-Day Chair Booking",
+      "governing_urgencies": [
+        "P0_TRAUMA_AVULSION",
+        "P1_SEVERE_ABSCESS_PAIN",
+        "P2_ROUTINE_APPOINTMENT"
+      ],
+      "triage_nodes": [
+        {
+          "node_id": "DEN-01-KNOCKED-OUT-TOOTH",
+          "issue": "Avulsed / Knocked-Out Permanent Tooth (Golden Hour)",
+          "priority": "P0_TRAUMA_AVULSION",
+          "caller_triggers": [
+            "tooth got knocked out",
+            "baby fell and knocked tooth out",
+            "hit in mouth tooth fell out in one piece"
+          ],
+          "life_safety_containment": "TIME-CRITICAL GOLDEN HOUR: Hold the tooth ONLY by the smooth white crown \u2014 NEVER touch the yellow root surface. If it is dirty, gently rinse it with milk or saline for 5 seconds without scrubbing. If possible, gently place the tooth back into its socket and bite down softly on a clean cloth. If not, place the tooth in a small cup of cold cow's milk or saliva. We are reserving an emergency chair immediately.",
+          "data_capture": [
+            "patient_age",
+            "time_elapsed_since_injury",
+            "tooth_type_adult_or_baby",
+            "bleeding_controlled"
+          ],
+          "mid_call_sms": "Emergency dental preservation guide texted with GPS directions to nearest open emergency operatory.",
+          "crm_routing": {
+            "skill": "Emergency Oral Surgery & Trauma",
+            "booking_slot": "Immediate Walk-In Hold",
+            "crm_priority": "P0"
+          }
+        },
+        {
+          "node_id": "DEN-02-SEVERE-TOOTHACHE-ABSCESS",
+          "issue": "Acute Severe Tooth Pain / Facial Swelling / Abscess",
+          "priority": "P1_SEVERE_ABSCESS_PAIN",
+          "caller_triggers": [
+            "throbbing toothache",
+            "face swollen jaw",
+            "pain 10 out of 10",
+            "gum boil bubble",
+            "can't sleep tooth pain"
+          ],
+          "life_safety_containment": "On a scale from 1 to 10, how severe is the pain right now? Do you notice any swelling extending down your neck or closing your eye? Apply an ice pack or cold compress to the outside of your cheek for 15 minutes at a time. Do NOT apply hot pads or crush aspirin against the gum tissue, as this causes chemical burns.",
+          "data_capture": [
+            "pain_scale_1_to_10",
+            "facial_swelling_present",
+            "fever_present",
+            "difficulty_swallowing"
+          ],
+          "mid_call_sms": "Urgent dental intake link sent to pre-fill health history and insurance.",
+          "crm_routing": {
+            "skill": "Endodontic & Emergency Triage",
+            "booking_slot": "Same-Day Urgent Slot",
+            "crm_priority": "P1"
+          }
+        },
+        {
+          "node_id": "DEN-03-BROKEN-TOOTH-LOST-CROWN",
+          "issue": "Chipped Tooth / Lost Crown / Exposed Nerve",
+          "priority": "P2_ROUTINE_APPOINTMENT",
+          "caller_triggers": [
+            "crown popped off",
+            "broke my front tooth on food",
+            "lost filling sharp edge"
+          ],
+          "life_safety_containment": "Keep the crown safe in a small container. You can find over-the-counter temporary dental cement or orthodontic wax at a drugstore to coat the sharp edge and protect the sensitive nerve from cold air until tomorrow.",
+          "data_capture": [
+            "crown_retained_by_patient",
+            "temperature_sensitivity"
+          ],
+          "mid_call_sms": "Appointment confirmation link sent for next morning slot.",
+          "crm_routing": {
+            "skill": "Restorative Dentistry",
+            "booking_slot": "Next Available Operatory",
+            "crm_priority": "P2"
+          }
+        }
+      ]
+    },
+    "legal_pi": {
+      "specialist_code": "AgentAngel.io-SPEC-PI-01",
+      "trade_name": "Personal Injury (PI) Legal Intake Specialist",
+      "tagline": "Texas Barratry-Compliant Inbound MVA & Bodily Injury Qualification",
+      "governing_urgencies": [
+        "P0_COMMERCIAL_TRUCK_SEVERE_INJURY",
+        "P1_PASSENGER_MVA_TREATMENT",
+        "P2_NON_REPRESENTED_INQUIRY"
+      ],
+      "legal_guardrails": {
+        "statutory_compliance": "Texas Penal Code \u00a7 38.12 (Barratry Prevention) \u2014 100% Inbound / Caller Initiated Only",
+        "non_lawyer_disclaimer": "I am an automated intake specialist on a recorded line, not an attorney, and cannot give legal advice. Our managing partner and attorneys will review your accident facts immediately.",
+        "barratry_boundary": "No outbound unrequested solicitation. No runner/capper fees. Zero client co-signing without direct attorney consultation.",
+        "statute_of_limitations_texas": "2 years from the date of injury (Texas Civil Practice & Remedies Code \u00a7 16.003)"
+      },
+      "triage_nodes": [
+        {
+          "node_id": "PI-01-COMMERCIAL-TRUCK-CATASTROPHIC",
+          "issue": "18-Wheeler / Commercial Big Rig Collision with Severe Injury",
+          "priority": "P0_COMMERCIAL_TRUCK_SEVERE_INJURY",
+          "caller_triggers": [
+            "hit by an 18-wheeler",
+            "semi-truck crushed my car",
+            "commercial delivery van hit me",
+            "admitted to icu",
+            "surgery scheduled"
+          ],
+          "triage_probe_sequence": [
+            "Are you currently represented by an attorney for this crash? (If YES: Hard stop protocol under ethics rules)",
+            "What date did this collision occur, and what city/county in Texas?",
+            "Were you transported from the scene by ambulance or admitted to the emergency room?",
+            "Do you know the trucking company name or USDOT number on the door of the truck?"
+          ],
+          "evidence_preservation": "Flag file for immediate Emergency Spoliation Letter demanding preservation of truck ECM black-box data, dashcam footage, and driver electronic logbooks (ELDs).",
+          "data_capture": [
+            "date_of_crash",
+            "representation_status",
+            "injuries_sustained",
+            "commercial_carrier_name",
+            "police_agency_responding"
+          ],
+          "mid_call_sms": "Secure document upload link sent: 'Upload photos of the commercial truck, crash scene, and exchange-of-information slip.'",
+          "crm_routing": {
+            "skill": "Catastrophic Commercial Trucking",
+            "booking_slot": "Immediate Senior Partner Transfer",
+            "crm_priority": "P0"
+          }
+        },
+        {
+          "node_id": "PI-02-AUTO-MVA-BODILY-INJURY",
+          "issue": "Two-Vehicle Passenger Car Collision with Ongoing Medical Care",
+          "priority": "P1_PASSENGER_MVA_TREATMENT",
+          "caller_triggers": [
+            "other driver ran red light hit me",
+            "rear-ended neck and back pain",
+            "car totaled going to physical therapy",
+            "insurance adjuster lowballing me"
+          ],
+          "triage_probe_sequence": [
+            "Have you signed any representation agreement with another lawyer? (Must verify NO)",
+            "Were you the driver, passenger, or pedestrian?",
+            "What medical treatment have you received so far \u2014 ER, urgent care, chiropractic, or MRI?",
+            "Did the police respond to the scene and make a formal crash report (CR-3)?"
+          ],
+          "data_capture": [
+            "date_of_accident",
+            "other_driver_insurance_carrier",
+            "vehicle_total_loss_status",
+            "treatment_providers"
+          ],
+          "mid_call_sms": "Crash report number and insurance card upload link texted.",
+          "crm_routing": {
+            "skill": "Motor Vehicle Accidents",
+            "booking_slot": "Same-Day Case Manager Review",
+            "crm_priority": "P1"
+          }
+        },
+        {
+          "node_id": "PI-03-SLIP-FALL-PREMISES",
+          "issue": "Commercial Premises Liability / Slip & Fall / Tripping Hazard",
+          "priority": "P2_NON_REPRESENTED_INQUIRY",
+          "caller_triggers": [
+            "slipped on liquid in grocery store",
+            "fell on broken sidewalk at apartment",
+            "trip and fall no wet floor sign"
+          ],
+          "triage_probe_sequence": [
+            "Did the fall happen on commercial property or a business?",
+            "Did a store manager fill out a formal incident report before you left?",
+            "What caused the fall \u2014 liquid, ice, hole, or broken steps, and were photos taken before they cleaned it up?"
+          ],
+          "data_capture": [
+            "business_name_and_address",
+            "incident_report_filed",
+            "visible_injuries_fractures"
+          ],
+          "mid_call_sms": "Incident photo upload portal dispatched via SMS.",
+          "crm_routing": {
+            "skill": "Premises Liability",
+            "booking_slot": "Case Review Queue",
+            "crm_priority": "P2"
+          }
+        }
+      ]
+    }
+  }
+}

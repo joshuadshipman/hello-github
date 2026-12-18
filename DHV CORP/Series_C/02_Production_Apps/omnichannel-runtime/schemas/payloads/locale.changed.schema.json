@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/payloads/locale.changed.schema.json",
+  "title": "LocaleChangedPayload",
+  "description": "Payload schema for locale.changed event",
+  "type": "object",
+  "properties": {
+    "from": {
+      "type": "string",
+      "pattern": "^[a-z]{2}(-[A-Z]{2})?$",
+      "description": "Previous locale code (e.g. en or en-US)"
+    },
+    "to": {
+      "type": "string",
+      "pattern": "^[a-z]{2}(-[A-Z]{2})?$",
+      "description": "New locale code (e.g. es or es-MX)"
+    }
+  },
+  "required": [
+    "from",
+    "to"
+  ],
+  "additionalProperties": false
+}

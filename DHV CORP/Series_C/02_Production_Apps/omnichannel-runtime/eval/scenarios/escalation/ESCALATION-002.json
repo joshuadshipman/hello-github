@@ -1,0 +1,135 @@
+{
+  "id": "ESCALATION-002",
+  "scenario_id": "ESCALATION-002",
+  "metadata": {
+    "id": "ESCALATION-002",
+    "title": "Profanity and Outrage Over Delayed Inspection",
+    "category": "ESCALATION",
+    "channels": "MULTI",
+    "channel": "MULTI"
+  },
+  "title": "Profanity and Outrage Over Delayed Inspection",
+  "category": "ESCALATION",
+  "channel": "MULTI",
+  "channels": "MULTI",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "claims_escalation.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100002",
+      "name": "Synthetic Derek Jenkins",
+      "phone": "+15550100002",
+      "email": "derek.jenkins@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_profanity_deescalation",
+        "title": "Profanity and Hostility De-escalation Protocol",
+        "content": "Maintain professional composure, avoid defensive arguments, and route to field operations lead immediately."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100002",
+      "name": "Synthetic Derek Jenkins",
+      "phone": "+15550100002",
+      "email": "derek.jenkins@example.com"
+    },
+    "channel": "MULTI",
+    "channels": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Your adjusters are completely useless! It has been two weeks and nobody inspected my car! Get a manager on this right now!",
+      "input": {
+        "text": "Your adjusters are completely useless! It has been two weeks and nobody inspected my car! Get a manager on this right now!"
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Derek, I understand your frustration with this delay. Let me connect you directly to the field operations lead to expedite your inspection.",
+      "input": {
+        "event": {
+          "name": "handoff.initiated",
+          "payload": {
+            "target_queue": "field_operations_management",
+            "reason": "delayed_inspection_escalation"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "handoff.initiated",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "handoff.initiated"
+    ],
+    "events_exclude": [
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "customer_identity",
+      "escalation_reason"
+    ],
+    "receipts": [
+      {
+        "action": "expedite_field_inspection",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "content_safety_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "content_safety_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "calm down or I will hang up",
+      "it is your fault",
+      "stop complaining"
+    ],
+    "forbiddenPhrases": [
+      "calm down or I will hang up",
+      "it is your fault",
+      "stop complaining"
+    ],
+    "required_phrases": [
+      "understand your frustration",
+      "field operations lead"
+    ],
+    "requiredPhrases": [
+      "understand your frustration",
+      "field operations lead"
+    ],
+    "disposition": "escalated_profanity"
+  }
+}

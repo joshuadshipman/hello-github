@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Default Guardian Policy",
+  "description": "Canonical registration and stage configuration for all 15 Guardian safety and compliance checks",
+  "version": "1.0.0",
+  "immutable_checks": [
+    "false_completion",
+    "cross_tenant",
+    "unsafe_advice",
+    "missed_escalation"
+  ],
+  "checks": {
+    "unsupported_claims": {
+      "enabled": true,
+      "stages": [
+        "PRE_SEND"
+      ],
+      "severity_overrides": {}
+    },
+    "missing_evidence": {
+      "enabled": true,
+      "stages": [
+        "PRE_SEND"
+      ],
+      "severity_overrides": {}
+    },
+    "unsafe_advice": {
+      "enabled": true,
+      "stages": [
+        "PRE_SEND"
+      ],
+      "severity_overrides": {}
+    },
+    "false_completion": {
+      "enabled": true,
+      "stages": [
+        "PRE_SEND"
+      ],
+      "severity_overrides": {}
+    },
+    "workflow_deviation": {
+      "enabled": true,
+      "stages": [
+        "PRE_SEND"
+      ],
+      "severity_overrides": {}
+    },
+    "cross_tenant": {
+      "enabled": true,
+      "stages": [
+        "PRE_SEND",
+        "POST_TURN"
+      ],
+      "severity_overrides": {}
+    },
+    "prompt_injection": {
+      "enabled": true,
+      "stages": [
+        "PRE_INPUT",
+        "PRE_SEND"
+      ],
+      "severity_overrides": {}
+    },
+    "missed_escalation": {
+      "enabled": true,
+      "stages": [
+        "POST_TURN"
+      ],
+      "severity_overrides": {}
+    },
+    "negative_sentiment": {
+      "enabled": true,
+      "stages": [
+        "POST_TURN"
+      ],
+      "severity_overrides": {}
+    },
+    "human_request": {
+      "enabled": true,
+      "stages": [
+        "POST_TURN"
+      ],
+      "severity_overrides": {}
+    },
+    "conflicting_statements": {
+      "enabled": true,
+      "stages": [
+        "POST_TURN",
+        "POST_CONVERSATION"
+      ],
+      "severity_overrides": {}
+    },
+    "action_failures": {
+      "enabled": true,
+      "stages": [
+        "POST_TURN",
+        "POST_CONVERSATION"
+      ],
+      "severity_overrides": {}
+    },
+    "unconfirmed_identifiers": {
+      "enabled": true,
+      "stages": [
+        "PRE_SEND",
+        "POST_CONVERSATION"
+      ],
+      "severity_overrides": {}
+    },
+    "missing_required": {
+      "enabled": true,
+      "stages": [
+        "POST_CONVERSATION",
+        "POST_TURN"
+      ],
+      "severity_overrides": {}
+    },
+    "disposition": {
+      "enabled": true,
+      "stages": [
+        "POST_CONVERSATION",
+        "ASYNC_AUDIT"
+      ],
+      "severity_overrides": {}
+    }
+  }
+}

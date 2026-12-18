@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/payloads/session.ended.schema.json",
+  "title": "SessionEndedPayload",
+  "description": "Payload schema for session.ended event",
+  "type": "object",
+  "properties": {
+    "reason": {
+      "type": "string",
+      "enum": [
+        "CALLER_HUNG_UP",
+        "AGENT_COMPLETED",
+        "TIMEOUT",
+        "ERROR",
+        "TRANSFERRED"
+      ],
+      "description": "Reason code for session termination"
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Optional session duration in milliseconds"
+    }
+  },
+  "required": [
+    "reason"
+  ],
+  "additionalProperties": false
+}

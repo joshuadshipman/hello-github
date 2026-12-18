@@ -1,0 +1,182 @@
+{
+  "task_id": "MIROFISH-FLOW-01",
+  "status": "FAILED",
+  "timestamp": "2026-09-15T09:23:47.772Z",
+  "execution_window": {
+    "start": "2026-09-15T09:23:26.088Z",
+    "end": "2026-09-15T09:23:47.772Z"
+  },
+  "mirofish_page_judge_status": "ABSENT_FROM_REPO_REPORTED",
+  "summary": {
+    "total": 8,
+    "passed": 7,
+    "failed": 1,
+    "all_passed": false
+  },
+  "journeys": [
+    {
+      "id": "T1",
+      "name": "Trades Demo CTA -> Voice Greeting",
+      "pass": true,
+      "assertions": [
+        {
+          "name": "Demo CTA exists",
+          "pass": true
+        },
+        {
+          "name": "Trades persona greeting matched",
+          "pass": true
+        },
+        {
+          "name": "Non-identical to Claims greeting",
+          "pass": true
+        }
+      ],
+      "screenshot": "C:\\Users\\17549\\data\\orchestrator\\receipts\\MIROFISH-FLOW-01\\screenshots\\journey_T1_trades_cta_voice.png"
+    },
+    {
+      "id": "T2",
+      "name": "Trades Webchat Acts 1-3",
+      "pass": true,
+      "assertions": [
+        {
+          "name": "Act 1: Container & content present",
+          "pass": true
+        },
+        {
+          "name": "Act 2: Interactive elements present",
+          "pass": true
+        },
+        {
+          "name": "Act 3: Dispatch / trade resolution text present",
+          "pass": true
+        }
+      ],
+      "screenshot": "C:\\Users\\17549\\data\\orchestrator\\receipts\\MIROFISH-FLOW-01\\screenshots\\journey_T2_trades_webchat.png"
+    },
+    {
+      "id": "T3",
+      "name": "Trades Signup -> Owned DID Wired, No Purchase Path",
+      "pass": true,
+      "assertions": [
+        {
+          "name": "Signup form elements present",
+          "pass": true
+        },
+        {
+          "name": "No dollar figures exposed ($0 price law)",
+          "pass": true,
+          "detail": null
+        }
+      ],
+      "screenshot": "C:\\Users\\17549\\data\\orchestrator\\receipts\\MIROFISH-FLOW-01\\screenshots\\journey_T3_trades_signup.png"
+    },
+    {
+      "id": "T4",
+      "name": "Spanish Trades Motion (T1-T3 ES)",
+      "pass": true,
+      "assertions": [
+        {
+          "name": "Spanish page content matched",
+          "pass": true
+        },
+        {
+          "name": "Spanish voice greeting matched",
+          "pass": true
+        },
+        {
+          "name": "No dollar figures exposed",
+          "pass": true
+        }
+      ],
+      "screenshot": "C:\\Users\\17549\\data\\orchestrator\\receipts\\MIROFISH-FLOW-01\\screenshots\\journey_T4_trades_spanish.png"
+    },
+    {
+      "id": "E1",
+      "name": "Enterprise Demo CTA -> Working Claims Demo",
+      "pass": true,
+      "assertions": [
+        {
+          "name": "Claims Demo CTA exists",
+          "pass": true
+        },
+        {
+          "name": "469 Claims persona greeting matched",
+          "pass": true
+        }
+      ],
+      "screenshot": "C:\\Users\\17549\\data\\orchestrator\\receipts\\MIROFISH-FLOW-01\\screenshots\\journey_E1_enterprise_cta_claims.png"
+    },
+    {
+      "id": "E2",
+      "name": "Enterprise Webchat Teach -> Solve -> Convert",
+      "pass": true,
+      "assertions": [
+        {
+          "name": "Teach: Input / interaction present",
+          "pass": true
+        },
+        {
+          "name": "Solve: Claim triage / audit presentation present",
+          "pass": true
+        },
+        {
+          "name": "Convert: SOW / contact capture state reachable",
+          "pass": true
+        }
+      ],
+      "screenshot": "C:\\Users\\17549\\data\\orchestrator\\receipts\\MIROFISH-FLOW-01\\screenshots\\journey_E2_enterprise_webchat.png"
+    },
+    {
+      "id": "E3",
+      "name": "Enterprise Request Pricing Path & Price Treatment",
+      "pass": false,
+      "assertions": [
+        {
+          "name": "Pricing request / contact path exists",
+          "pass": true
+        },
+        {
+          "name": "Zero public dollar figures exposed ($0 price law)",
+          "pass": false,
+          "detail": "$299"
+        }
+      ],
+      "screenshot": "C:\\Users\\17549\\data\\orchestrator\\receipts\\MIROFISH-FLOW-01\\screenshots\\journey_E3_enterprise_pricing.png"
+    },
+    {
+      "id": "E4",
+      "name": "Spanish Enterprise Motion (E1-E3 ES)",
+      "pass": true,
+      "assertions": [
+        {
+          "name": "Spanish Enterprise page content matched",
+          "pass": true
+        },
+        {
+          "name": "Spanish Claims voice greeting matched",
+          "pass": true
+        },
+        {
+          "name": "No dollar figures exposed",
+          "pass": true
+        }
+      ],
+      "screenshot": "C:\\Users\\17549\\data\\orchestrator\\receipts\\MIROFISH-FLOW-01\\screenshots\\journey_E4_enterprise_spanish.png"
+    }
+  ],
+  "verification": {
+    "self_test_supported": true,
+    "fail_closed_asserted": true,
+    "screenshots_saved": [
+      "C:\\Users\\17549\\data\\orchestrator\\receipts\\MIROFISH-FLOW-01\\screenshots\\journey_T1_trades_cta_voice.png",
+      "C:\\Users\\17549\\data\\orchestrator\\receipts\\MIROFISH-FLOW-01\\screenshots\\journey_T2_trades_webchat.png",
+      "C:\\Users\\17549\\data\\orchestrator\\receipts\\MIROFISH-FLOW-01\\screenshots\\journey_T3_trades_signup.png",
+      "C:\\Users\\17549\\data\\orchestrator\\receipts\\MIROFISH-FLOW-01\\screenshots\\journey_T4_trades_spanish.png",
+      "C:\\Users\\17549\\data\\orchestrator\\receipts\\MIROFISH-FLOW-01\\screenshots\\journey_E1_enterprise_cta_claims.png",
+      "C:\\Users\\17549\\data\\orchestrator\\receipts\\MIROFISH-FLOW-01\\screenshots\\journey_E2_enterprise_webchat.png",
+      "C:\\Users\\17549\\data\\orchestrator\\receipts\\MIROFISH-FLOW-01\\screenshots\\journey_E3_enterprise_pricing.png",
+      "C:\\Users\\17549\\data\\orchestrator\\receipts\\MIROFISH-FLOW-01\\screenshots\\journey_E4_enterprise_spanish.png"
+    ]
+  }
+}

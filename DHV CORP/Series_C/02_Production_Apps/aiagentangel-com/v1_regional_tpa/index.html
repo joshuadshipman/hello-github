@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regional &amp; Multi-Book TPA Single-Call Triage (82 Rules: 72-CS + 10 Flags) | AIAgentAngel.com</title>
+  <meta name="description" content="24/7 single-call FNOL triage for Regional and Multi-Book TPAs across 82 Single-Call Rules (72-CS + 10 ACORD 1-4 Escalation Flags) in TTL=0 RAM.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Dub Hujar Ventures LLC (Texas LLC Formation Pending)","url":"https://aiagentangel.com/v1_regional_tpa","brand":"AIAgentAngel.com Regional TPA Suite"},{"@type":"SoftwareApplication","name":"AIAgentAngel.com 82-Rule TPA Triage","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Single-call 82-rule multi-book TPA FNOL triage and ACORD 1-4 escalation conduit."}]}</script>
+  <style id="dhv-header-brand-lock-2026">
+:root {
+  --bg-slate: #CFD8E8;
+  --surface-elevated: #DCE4F2;
+  --surface-card: #EBF0F8;
+  --royal-midnight: #0F1E4A;
+  --deep-midnight: #0B1636;
+  --panel-navy: #12214B;
+  --periwinkle: #4F6BD8;
+  --cta-aa-blue: #3E5AE0;
+  --periwinkle-ext: #8EA4FF;
+  --platinum: #F4F7FB;
+  --accent-ice: #AFC2FF;
+  --ink: #0F1E4A;
+  --ink-muted: #243665;
+  --border-slate: #9FB0CE;
+  --spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; background: #CFD8E8; }
+body {
+  background: var(--bg-slate);
+  color: var(--ink);
+  font-family: 'Public Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+  padding-bottom: 66px;
+}
+h1, h2, h3, h4 {
+  font-family: 'Barlow', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.15;
+  color: inherit;
+}
+.wm-serif {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.by-agent-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--royal-midnight);
+  color: var(--platinum);
+  border: 1px solid var(--periwinkle);
+  font-family: 'Barlow', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-left: 3px;
+  vertical-align: middle;
+}
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.dhv-preset-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: #0F1E4A;
+  color: #F4F7FB;
+  border-bottom: 2px solid #4F6BD8;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #F4F7FB;
+  flex-shrink: 0;
+}
+.clean-headset-mark {
+  display: block;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  background: transparent;
+  border: none;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+  font-family: 'Barlow', sans-serif;
+  font-weight: 700;
+  font-size: 0.79rem;
+  white-space: nowrap;
+}
+.nav-links a {
+  color: #DCE4F2;
+  text-decoration: none;
+  padding: 6px 8px;
+  border-radius: 8px;
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.nav-links a:hover, .nav-links a.active-route {
+  background: rgba(79, 107, 216, 0.34);
+  color: #FFFFFF;
+}
+.nav-links a.toolbox-pill {
+  background: #162B66;
+  color: #DCE4F2;
+  border: 1.5px solid #8EA4FF;
+  border-radius: 999px;
+  padding: 5px 11px;
+}
+.hdr-actions { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; white-space: nowrap; }
+.btn-lang {
+  min-height: 40px;
+  min-width: 60px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid #8EA4FF;
+  background: #16285E;
+  color: #FFFFFF;
+  font-family: 'Barlow', sans-serif;
+  font-weight: 700;
+  font-size: 0.81rem;
+  cursor: pointer;
+}
+.btn-lang.is-active {
+  background: #3E5AE0;
+  border-color: #FFFFFF;
+}
+.btn-cta-primary, .btn-cta-secondary {
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: #3E5AE0;
+  color: #FFFFFF;
+  border: 1.5px solid #AFC2FF;
+  font-family: 'Barlow', sans-serif;
+  font-weight: 800;
+  font-size: 0.91rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(62, 90, 224, 0.32);
+}
+.btn-cta-primary:hover, .btn-cta-secondary:hover { background: #314AC4; color: #FFFFFF; }
+.btn-cta-dark {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: #12214B;
+  color: #FFFFFF;
+  border: 1.5px solid #8EA4FF;
+  font-family: 'Barlow', sans-serif;
+  font-weight: 700;
+  font-size: 0.86rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.sec-midnight {
+  background: linear-gradient(165deg, #0B1636 0%, #0F1E4A 62%, #152862 100%);
+  color: #F4F7FB;
+  padding: 26px 0 30px;
+  border-bottom: 2px solid #4F6BD8;
+}
+.sec-slate {
+  background: var(--bg-slate);
+  color: var(--ink);
+  padding: 26px 0 30px;
+  border-bottom: 1.5px solid var(--border-slate);
+}
+.sec-elevated {
+  background: var(--surface-elevated);
+  color: var(--ink);
+  padding: 26px 0 30px;
+  border-bottom: 1.5px solid var(--border-slate);
+}
+.hero-visual-grid {
+  display: grid;
+  grid-template-columns: 0.88fr 1.12fr;
+  gap: 22px;
+  align-items: center;
+}
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.media-stage-card {
+  background: #0B1636;
+  color: #F4F7FB;
+  border: 2px solid #4F6BD8;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 14px 32px rgba(8, 15, 38, 0.36);
+}
+.media-plate-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 11px;
+  border: 1px solid rgba(142, 164, 255, 0.42);
+}
+.media-caption-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 9px;
+  font-size: 0.81rem;
+  color: #DCE4F2;
+}
+.card-slate {
+  background: var(--surface-card);
+  color: var(--ink);
+  border: 1.5px solid var(--border-slate);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 8px 22px rgba(15, 30, 74, 0.08);
+}
+.card-navy {
+  background: #12214B;
+  color: #F4F7FB;
+  border: 1.5px solid #4F6BD8;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 12px 28px rgba(8, 15, 38, 0.30);
+}
+.kicker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #162B66;
+  border: 1px solid #8EA4FF;
+  color: #DCE4F2;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-family: 'Barlow', sans-serif;
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 9px;
+}
+.trust-strip {
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(11, 22, 54, 0.88);
+  border: 1px solid rgba(142, 164, 255, 0.48);
+  font-size: 0.78rem;
+  color: #DCE4F2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.diag-link-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.diag-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: #0B1636;
+  color: #DCE4F2;
+  border: 1px solid #4F6BD8;
+  font-family: 'Barlow', sans-serif;
+  font-size: 0.77rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.diag-chip:hover { background: #3E5AE0; color: #FFFFFF; }
+input[type="text"], input[type="tel"], input[type="email"], select {
+  width: 100%;
+  min-height: 42px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1.5px solid #9FB0CE;
+  background: #F4F7FB;
+  color: #0F1E4A;
+  font-size: 0.89rem;
+  font-family: inherit;
+}
+input[type="range"] { width: 100%; accent-color: #3E5AE0; cursor: pointer; }
+.desktop-infographic-only { display: block; }
+.mobile-infographic-stack { display: grid; gap: 16px; }
+.enterprise-unified-footer {
+  background: #0B1636;
+  color: #DCE4F2;
+  border-top: 2px solid #4F6BD8;
+  padding: 32px 20px 24px;
+}
+.footer-grid-4col {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.dhv-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 15, 38, 0.86);
+  z-index: 120;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.dhv-modal-backdrop.open { display: flex; }
+.dhv-modal-panel {
+  background: #0F1E4A;
+  color: #F4F7FB;
+  border: 2px solid #8EA4FF;
+  border-radius: 16px;
+  max-width: 880px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 20px;
+}
+.dhv-triage-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 76px;
+  z-index: 90;
+  min-height: 46px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: #0F1E4A;
+  color: #FFFFFF;
+  border: 2px solid #8EA4FF;
+  font-family: 'Barlow', sans-serif;
+  font-weight: 800;
+  font-size: 0.83rem;
+  cursor: grab;
+  touch-action: none;
+  box-shadow: 0 10px 26px rgba(8, 15, 38, 0.45);
+}
+.dhv-triage-drawer {
+  position: fixed;
+  right: 16px;
+  bottom: 130px;
+  width: 324px;
+  max-width: calc(100vw - 32px);
+  background: #0B1636;
+  color: #F4F7FB;
+  border: 2px solid #8EA4FF;
+  border-radius: 14px;
+  padding: 14px;
+  z-index: 95;
+  display: none;
+  box-shadow: 0 16px 38px rgba(8, 15, 38, 0.55);
+}
+.dhv-triage-drawer.open { display: block; }
+.mobile-thumb-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 85;
+  background: #0B1636;
+  border-top: 2px solid #4F6BD8;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+@media (min-width: 960px) {
+  .mobile-thumb-bar { display: none; }
+  body { padding-bottom: 0; }
+}
+@media (max-width: 1080px) {
+  .dhv-preset-header { height: 64px; padding: 0 10px; gap: 6px; overflow: hidden; }
+  .dhv-preset-header [data-subtitle="brand-motto"] { display: none; }
+  .dhv-preset-header .clean-headset-mark { width: 34px; height: 34px; }
+  .dhv-preset-header .wm-serif { font-size: 1.14rem !important; }
+  .dhv-preset-header .nav-links { flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; gap: 2px; }
+  .dhv-preset-header .nav-links::-webkit-scrollbar { display: none; }
+  .dhv-preset-header .nav-links a { padding: 4px 6px; min-height: 34px; font-size: 0.74rem; flex: 0 0 auto; }
+  .dhv-preset-header .hdr-actions a { display: none; }
+  .dhv-preset-header .btn-lang { min-height: 34px; min-width: 54px; padding: 0 8px; font-size: 0.75rem; }
+}
+@media (max-width: 920px) {
+  .hero-visual-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .footer-grid-4col { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .dhv-preset-header { height: 58px; padding: 0 12px; justify-content: space-between; }
+  .dhv-preset-header .clean-headset-mark { width: 32px; height: 32px; }
+  .dhv-preset-header .nav-links { display: none; }
+  .footer-grid-4col { grid-template-columns: 1fr; }
+  .dhv-triage-fab { bottom: 74px; right: 10px; min-height: 38px; padding: 0 12px; font-size: 0.76rem; }
+}
+</style>
+</head>
+<body>
+<header class="dhv-preset-header dhv-header-brand-lock-2026" data-dhv-preset="c1-global-header-v361">
+  <a href="/" class="brand-lockup" aria-label="AIAgentAngel.com Home">
+    <img src="../assets/MASTER_HEADSET_HEADER_MARK_512.png" data-dhv-mark="v3-0deg" class="clean-headset-mark dhv-headset-mark" width="44" height="44" alt="AgentAngel 3D Headset and Halo">
+    <span>
+      <span class="wm-serif" style="font-size:1.4rem;line-height:1.02;display:block;white-space:nowrap;"><span style="color:#8EA4FF;margin-right:0.16em;">AI</span><span style="color:#FFFFFF;text-shadow:0 0 7px rgba(255,255,255,0.38),0 0 14px rgba(142,164,255,0.24);">AgentAngel</span><span style="color:#8EA4FF;">.com</span></span>
+      <span data-subtitle="brand-motto" style="font-family:'Barlow',sans-serif;font-size:0.54rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;display:block;white-space:nowrap;">
+        <span style="color:#8EA4FF;">ALWAYS</span> <span style="color:#DCE4F2;">THERE ·</span> <span style="color:#8EA4FF;">ALWAYS</span> <span style="color:#DCE4F2;">LISTENING ·</span> <span style="color:#8EA4FF;">ALWAYS</span> <span style="color:#DCE4F2;">HELPFUL</span>
+      </span>
+    </span>
+  </a>
+  <nav class="nav-links" aria-label="Enterprise Verticals">
+    <a href="/" class="" data-en="Enterprise Home" data-es="Inicio Empresarial">Enterprise Home</a>
+    <a href="/v3_axirate_siu_qa" class="" data-en="Carriers (152)" data-es="Aseguradoras (152)">Carriers (152)</a>
+    <a href="/v1_regional_tpa" class="active-route" data-en="TPAs (82)" data-es="TPAs (82)">TPAs (82)</a>
+    <a href="/v4_pi_prelit_intake" class="" data-en="TX PI Legal" data-es="Legal TX PI">TX PI Legal</a>
+    <a href="/nonprofit-gov" class="" data-en="Public & Advisory" data-es="Sector Público">Public & Advisory</a>
+  </nav>
+  <div class="hdr-actions">
+    <button type="button" class="btn-lang" id="dhvLangToggle" data-lang-toggle="en-es">EN | ES</button>
+    <a href="tel:+14699166767" class="btn-cta-dark" style="min-height:40px;padding:0 11px;font-size:0.81rem;">(469) 916-6767</a>
+    <a href="#pilot-nda" class="btn-cta-primary" style="min-height:40px;padding:0 12px;font-size:0.81rem;" data-en="10-Call TPA Pilot" data-es="Piloto TPA 10 Llamadas">10-Call TPA Pilot</a>
+  </div>
+</header>
+<main id="main-content">
+  <section class="sec-midnight" id="tpa-hero">
+    <div class="wrap hero-visual-grid">
+      <div>
+        <span class="kicker-pill" data-en="REGIONAL &amp; MULTI-BOOK TPAS · 82 SINGLE-CALL RULES (72-CS + 10 FLAGS)" data-es="TPAS MULTICARTERA · 82 REGLAS DE LLAMADA ÚNICA">REGIONAL &amp; MULTI-BOOK TPAS · 82 SINGLE-CALL RULES (72-CS + 10 FLAGS)</span>
+        <h1 style="font-size:clamp(1.82rem,3.05vw,2.44rem);color:#FFFFFF;margin-bottom:10px;" data-en="Switch Across 40+ Carrier Endorsements on Ring 1—In One Clean Single-Call Triage." data-es="Cambie Entre 40+ Programas en el Timbre 1 en Una Sola Llamada Limpia.">Switch Across 40+ Carrier Endorsements on Ring 1—In One Clean Single-Call Triage.</h1>
+        <p style="font-size:0.94rem;color:#DCE4F2;margin-bottom:14px;" data-en="Built for multi-book TPAs managing commercial fleet, habitational property, general liability, and public-entity pools. Enforces 82 Single-Call Rules (72-CS + 10 Escalation Flags) with zero two-call Insured-vs.-Claimant cross-examination." data-es="Ejecuta 82 Reglas de Llamada Única (72-CS + 10 Alertas ACORD 1-4) en RAM TTL=0 sin contrainterrogatorio de dos llamadas.">Built for multi-book TPAs managing commercial fleet, habitational property, general liability, and public-entity pools. Enforces <strong>82 Single-Call Rules</strong> (<strong>72-CS</strong> + <strong>10 ACORD 1–4 Escalation Flags</strong>) with zero two-call Insured-vs.-Claimant cross-examination.</p>
+        <div style="display:flex;gap:9px;flex-wrap:wrap;">
+          <a href="#pilot-nda" class="btn-cta-primary">10-Call Multi-Book Pilot (Mutual NDA)</a>
+          <a href="tel:+14699166767" class="btn-cta-secondary">TPA Desk: (469) 916-6767</a>
+        </div>
+        <div class="trust-strip">
+          <span>✓ Mutual NDA · Zero-Retention RAM</span>
+          <span>✓ 82 Single-Call Rules (72-CS + 10 Flags)</span>
+          <span>✓ Record Type: Preliminary - TX Ins. Code §4101.002</span>
+        </div>
+      </div>
+      <div class="media-stage-card desktop-infographic-only">
+        <img src="../assets/v5519_enterprise_workstation_clean.png" class="media-plate-img" width="1344" height="756" loading="eager" alt="Multi-book Regional TPA command portal routing 82 single-call triage rules and ACORD 1-4 escalations">
+        <div class="media-caption-bar">
+          <strong style="color:#AFC2FF;">Multi-Book Ring-1 Routing: Instant DID-to-Program Switching Across ACORD 1–4</strong>
+          <button type="button" class="btn-lang" data-open-modal="diagramModal" style="min-height:32px;font-size:0.73rem;">82-Rule Flow ↗</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-slate" id="process-diagrams">
+    <div class="wrap">
+      <div class="grid-2 mobile-infographic-stack">
+        <figure class="media-stage-card">
+          <img src="../assets/card_fnol_4corner_hail_real.png" class="media-plate-img" width="1600" height="900" loading="lazy" alt="CAT property and commercial auto single-call scene photo and escalation intake plate">
+          <figcaption class="media-caption-bar"><span><strong>10 Immediate Escalation Flags:</strong> Pages on-call adjusters for bodily injury, fatality, attorney notice, or DOT hazmat spills.</span></figcaption>
+        </figure>
+        <figure class="media-stage-card">
+          <img src="../assets/diagrams/INFOGRAPHIC_CARRIER_CLOUD_TOPOLOGY_V4_CLEAN.png" class="media-plate-img" width="1920" height="1080" loading="lazy" alt="Zero-retention TTL=0 isolated per-program cloud pod topology for multi-book TPAs">
+          <figcaption class="media-caption-bar"><span><strong>Per-Book Pod Isolation:</strong> Dedicated webhook payloads per MGA/carrier client with zero cross-book bleed.</span></figcaption>
+        </figure>
+      </div>
+      <div class="card-slate" style="margin-top:16px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center;">
+          <div>
+            <label for="tpaBookSelect" style="font-size:0.8rem;font-weight:800;color:#0F1E4A;display:block;margin-bottom:6px;">TEST MULTI-BOOK ENDORSEMENT SWITCHER</label>
+            <select id="tpaBookSelect">
+              <option value="auto">Program A · Commercial Fleet &amp; Trucking (ACORD 2)</option>
+              <option value="prop">Program B · Habitational Property MGA (ACORD 1)</option>
+              <option value="gl">Program C · General Liability &amp; Premise Slip (ACORD 3)</option>
+            </select>
+          </div>
+          <div id="tpaBookOut" role="status" style="background:#0F1E4A;color:#F4F7FB;padding:11px;border-radius:10px;font-size:0.83rem;">
+            <strong>Active (82 Rules):</strong> 72-CS Fleet Intake + 10 DOT/Fatality Flags · Record Type: Preliminary - TX Ins. Code §4101.002.
+          </div>
+        </div>
+        <details style="margin-top:10px;font-size:0.83rem;">
+          <summary style="cursor:pointer;font-weight:800;color:#0F1E4A;">View 82-Rule Single-Call TPA Breakdown (72-CS + 10 Escalation Flags)</summary>
+          <p style="margin-top:5px;color:#243665;">72-CS single-call intake checks + 10 ACORD 1–4 desk-adjuster escalation triggers (pairs seamlessly when carriers promote files to AxiRate™ by AgentAngel 152 Master Rules).</p>
+        </details>
+      </div>
+      <div class="diag-link-bar">
+        <a class="diag-chip" href="/diagrams/diag-c1-01-cat-fnol-intake.svg" target="_blank" rel="noopener">01 Enterprise FNOL TTL=0 ↗</a>
+        <a class="diag-chip" href="/diagrams/diag-c1-02-axirate-152-tpa-82-rules.svg" target="_blank" rel="noopener">02 152 Carrier / 82 TPA Rules ↗</a>
+        <a class="diag-chip" href="/diagrams/diag-c1-03-proportional-oem-cad-iv-cv1.svg" target="_blank" rel="noopener">03 1:1 OEM CAD IV vs CV1 ↗</a>
+        <a class="diag-chip" href="/diagrams/diag-c1-04-tx-pi-3812-ttl0-security.svg" target="_blank" rel="noopener">04 TX PI §38.12 &amp; Public Sector ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-midnight" id="pilot-nda">
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+      <div>
+        <h2 style="font-size:1.36rem;color:#FFFFFF;">Benchmark 10 Multi-Book TPA Calls Offline Under Mutual NDA</h2>
+        <p style="font-size:0.86rem;color:#DCE4F2;">Verify endorsement switching, formal Spanish Usted intake, and ACORD 1–4 payloads at no pilot charge.</p>
+      </div>
+      <a href="tel:+14699166767" class="btn-cta-primary">Call Enterprise TPA Desk: (469) 916-6767</a>
+    </div>
+  </section>
+</main>
+<footer class="enterprise-unified-footer" data-dhv-preset="c1-enterprise-footer-v361">
+  <div class="footer-grid-4col">
+    <div>
+      <div class="wm-serif" style="font-size:1.38rem;color:#FFFFFF;"><span style="color:#8EA4FF;margin-right:0.16em;">AI</span>AgentAngel<span style="color:#8EA4FF;">.com</span></div>
+      <p style="font-size:0.81rem;color:#DCE4F2;margin:8px 0;">24/7 Bilingual Enterprise Voice Intake, AxiRate<sup style="font-size:0.65em;">™</sup> <span class="by-agent-pill">by AgentAngel</span> 152 Master Rules (112 Live + 40 File), and Preliminary TTL=0 Cloud.</p>
+      <p style="font-size:0.78rem;color:#AFC2FF;">Enterprise Pilot Desk: <a href="tel:+14699166767" style="color:#FFFFFF;font-weight:700;">(469) 916-6767</a></p>
+    </div>
+    <div>
+      <div style="font-family:'Barlow',sans-serif;font-weight:700;color:#FFFFFF;margin-bottom:7px;">Enterprise Suites</div>
+      <ul style="list-style:none;font-size:0.81rem;line-height:1.85;">
+        <li><a href="/" style="color:#DCE4F2;text-decoration:none;">All-Enterprise Home</a></li>
+        <li><a href="/v3_axirate_siu_qa" style="color:#DCE4F2;text-decoration:none;">P&amp;C Carriers (152 Master Rules)</a></li>
+        <li><a href="/v1_regional_tpa" style="color:#DCE4F2;text-decoration:none;">Regional TPAs (82 Single-Call Rules)</a></li>
+        <li><a href="/v4_pi_prelit_intake" style="color:#DCE4F2;text-decoration:none;">Texas Inbound PI Legal (§38.12)</a></li>
+        <li><a href="/nonprofit-gov" style="color:#DCE4F2;text-decoration:none;">Public Sector &amp; Executive Advisory</a></li>
+      </ul>
+    </div>
+    <div>
+      <div style="font-family:'Barlow',sans-serif;font-weight:700;color:#FFFFFF;margin-bottom:7px;">Legal &amp; A2P 10DLC</div>
+      <ul style="list-style:none;font-size:0.81rem;line-height:1.85;">
+        <li><a href="/privacy.html" style="color:#DCE4F2;text-decoration:none;">Privacy Policy</a></li>
+        <li><a href="/terms.html" style="color:#DCE4F2;text-decoration:none;">Terms of Service</a></li>
+        <li><a href="/sms-terms.html" style="color:#DCE4F2;text-decoration:none;">SMS Terms &amp; Rates</a></li>
+        <li><a href="/sms-opt-in.html" style="color:#DCE4F2;text-decoration:none;">Consented SMS Opt-In</a></li>
+        <li><a href="/security.html" style="color:#DCE4F2;text-decoration:none;">TTL=0 Security Architecture</a></li>
+        <li><a href="/contact.html" style="color:#DCE4F2;text-decoration:none;">Enterprise Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div style="font-family:'Barlow',sans-serif;font-weight:700;color:#FFFFFF;margin-bottom:7px;">Regulatory Scope</div>
+      <p style="font-size:0.79rem;color:#DCE4F2;line-height:1.55;">Record Type: Preliminary - TX Ins. Code §4101.002 single-call clerical TPA conduit (82 Rules: 72-CS + 10 Flags). Licensed human adjusters retain 100% authority.</p>
+      <p style="font-size:0.76rem;color:#AFC2FF;margin-top:8px;">Consented caller SMS only. Reply STOP to opt out or HELP for help. © 2026–2027 Dub Hujar Ventures LLC (Texas LLC Formation Pending).</p>
+    </div>
+  </div>
+</footer>
+
+<div class="dhv-modal-backdrop" id="diagramModal" role="dialog" aria-modal="true" aria-labelledby="diagramModalTitle">
+  <div class="dhv-modal-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;">
+      <h3 id="diagramModalTitle" style="font-size:1.12rem;color:#FFFFFF;">AIAgentAngel.com Visual Architecture &amp; Rulepack Flows</h3>
+      <button type="button" class="btn-lang" data-close-modal="diagramModal">Close ✕</button>
+    </div>
+    <p style="font-size:0.85rem;color:#DCE4F2;margin-bottom:10px;">Select any visual flow diagram below (Dub Hujar Ventures LLC (Texas LLC Formation Pending)):</p>
+    <div class="diag-link-bar">
+      <a class="diag-chip" href="/diagrams/diag-c1-01-cat-fnol-intake.svg" target="_blank" rel="noopener">01 Enterprise FNOL TTL=0 ↗</a>
+      <a class="diag-chip" href="/diagrams/diag-c1-02-axirate-152-tpa-82-rules.svg" target="_blank" rel="noopener">02 152 Carrier / 82 TPA Rules ↗</a>
+      <a class="diag-chip" href="/diagrams/diag-c1-03-proportional-oem-cad-iv-cv1.svg" target="_blank" rel="noopener">03 1:1 OEM CAD IV vs CV1 ↗</a>
+      <a class="diag-chip" href="/diagrams/diag-c1-04-tx-pi-3812-ttl0-security.svg" target="_blank" rel="noopener">04 TX PI §38.12 &amp; Public Sector ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="dhv-modal-backdrop" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="policyModalTitle">
+  <div class="dhv-modal-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;">
+      <h3 id="policyModalTitle" style="font-size:1.12rem;color:#FFFFFF;">Privacy &amp; A2P SMS — Dub Hujar Ventures LLC (Texas LLC Formation Pending)</h3>
+      <button type="button" class="btn-lang" data-close-modal="policyModal">Close ✕</button>
+    </div>
+    <p style="font-size:0.86rem;color:#DCE4F2;">Dub Hujar Ventures LLC (Texas LLC Formation Pending) · Consented SMS photo links only · Reply STOP anytime to opt out.</p>
+  </div>
+</div>
+
+<button type="button" class="dhv-triage-fab aa-chat-fab" id="dhvTriageFab" data-floating-chat="true" aria-label="Open Quick Assistant">Ask AgentAngel · EN/ES</button>
+<div class="dhv-triage-drawer" id="dhvTriageDrawer" role="region" aria-label="AgentAngel Quick Assistant">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+    <strong style="font-family:'Barlow',sans-serif;font-size:0.89rem;color:#AFC2FF;">AgentAngel · Live Guide</strong>
+    <button type="button" id="dhvTriageClose" style="background:none;border:none;color:#FFFFFF;cursor:pointer;font-weight:700;padding:4px 8px;">✕</button>
+  </div>
+  <p id="dhvTriageReply" style="font-size:0.81rem;color:#DCE4F2;margin-bottom:9px;">Live Desk: (469) 916-6767.</p>
+  <div style="display:flex;flex-direction:column;gap:6px;">
+    <button type="button" class="btn-cta-dark" style="min-height:36px;font-size:0.78rem;width:100%;" data-q="tpa82">Why 82 Single-Call Rules for TPAs?</button>
+    <button type="button" class="btn-cta-dark" style="min-height:36px;font-size:0.78rem;width:100%;" data-q="books">How does per-client endorsement switching work?</button>
+    <button type="button" class="btn-cta-dark" style="min-height:36px;font-size:0.78rem;width:100%;" data-q="nda">What is required to run the 10-Call Pilot?</button>
+  </div>
+</div>
+
+<div class="mobile-thumb-bar" aria-label="Mobile Quick Actions">
+  <a href="#pilot-nda" class="btn-cta-primary" style="flex:1.15;min-height:46px;font-size:0.81rem;" data-en="10-Call TPA Pilot" data-es="Piloto TPA 10 Llamadas">10-Call TPA Pilot</a>
+  <a href="tel:+14699166767" class="btn-cta-secondary" style="flex:0.85;min-height:46px;font-size:0.8rem;">Call (469) 916-6767</a>
+</div>
+
+<script>
+(function() {
+  var lang = 'en';
+  var langBtn = document.getElementById('dhvLangToggle');
+  window.toggleLang = function() {
+    lang = (lang === 'en') ? 'es' : 'en';
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-en][data-es]').forEach(function(el) {
+      el.innerHTML = el.getAttribute('data-' + lang);
+    });
+  };
+  if (langBtn) langBtn.addEventListener('click', window.toggleLang);
+
+  document.querySelectorAll('[data-open-modal]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var m = document.getElementById(btn.getAttribute('data-open-modal'));
+      if (m) m.classList.add('open');
+    });
+  });
+  document.querySelectorAll('[data-close-modal]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var m = document.getElementById(btn.getAttribute('data-close-modal'));
+      if (m) m.classList.remove('open');
+    });
+  });
+  document.querySelectorAll('.dhv-modal-backdrop').forEach(function(bd) {
+    bd.addEventListener('click', function(ev) { if (ev.target === bd) bd.classList.remove('open'); });
+  });
+  window.addEventListener('keydown', function(ev) {
+    if (ev.key === 'Escape') {
+      document.querySelectorAll('.dhv-modal-backdrop.open').forEach(function(m) { m.classList.remove('open'); });
+    }
+  });
+
+  var fab = document.getElementById('dhvTriageFab');
+  var drawer = document.getElementById('dhvTriageDrawer');
+  var closeBtn = document.getElementById('dhvTriageClose');
+  var replyEl = document.getElementById('dhvTriageReply');
+  var answers = {"tpa82":"TPAs require fast single-call first-notice capture (72-CS rules + 10 ACORD 1–4 escalation flags) without multi-party file cross-examination.","books":"Each dedicated toll-free or local DID maps instantaneously to that MGA or carrier client endorsement profile in TTL=0 RAM.","nda":"Execute a standard Mutual NDA and benchmark 10 redacted calls offline with zero upfront IT integration."};
+
+  if (fab) {
+    var dragging = false, movedPx = 0, startX = 0, startY = 0, origL = 0, origT = 0;
+    fab.addEventListener('pointerdown', function(e) {
+      var r = fab.getBoundingClientRect();
+      dragging = true;
+      movedPx = 0;
+      startX = e.clientX;
+      startY = e.clientY;
+      origL = r.left;
+      origT = r.top;
+    });
+    window.addEventListener('pointermove', function(e) {
+      if (!dragging) return;
+      var dx = e.clientX - startX;
+      var dy = e.clientY - startY;
+      if (Math.abs(dx) + Math.abs(dy) > 4) {
+        movedPx = Math.abs(dx) + Math.abs(dy);
+        fab.style.right = 'auto';
+        fab.style.bottom = 'auto';
+        fab.style.left = Math.max(8, Math.min(window.innerWidth - 120, origL + dx)) + 'px';
+        fab.style.top = Math.max(8, Math.min(window.innerHeight - 56, origT + dy)) + 'px';
+      }
+    });
+    window.addEventListener('pointerup', function() { dragging = false; });
+    fab.addEventListener('click', function() {
+      if (movedPx > 8) { movedPx = 0; return; }
+      if (drawer) drawer.classList.toggle('open');
+    });
+  }
+  if (closeBtn && drawer) closeBtn.addEventListener('click', function() { drawer.classList.remove('open'); });
+  if (drawer) {
+    drawer.querySelectorAll('[data-q]').forEach(function(qb) {
+      qb.addEventListener('click', function() {
+        var k = qb.getAttribute('data-q');
+        if (replyEl && answers[k]) replyEl.textContent = answers[k];
+      });
+    });
+  }
+})();
+
+(function() {
+  var map = {
+    auto: 'Active (82 Rules): 72-CS Fleet Intake + 10 DOT/Fatality Flags · Record Type: Preliminary - TX Ins. Code §4101.002.',
+    prop: 'Active (82 Rules): 72-CS CAT Property Mitigation + 10 Water/Roof Surge Flags · Record Type: Preliminary - TX Ins. Code §4101.002.',
+    gl: 'Active (82 Rules): 72-CS Premise Incident Capture + 10 Attorney/Ambulance Flags · Record Type: Preliminary - TX Ins. Code §4101.002.'
+  };
+  var sel = document.getElementById('tpaBookSelect');
+  var out = document.getElementById('tpaBookOut');
+  if (sel && out) {
+    sel.addEventListener('change', function() { out.textContent = map[sel.value] || map.auto; });
+  }
+})();
+</script>
+</body>
+</html>

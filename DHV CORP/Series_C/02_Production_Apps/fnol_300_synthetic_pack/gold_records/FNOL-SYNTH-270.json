@@ -1,0 +1,145 @@
+{
+  "callId": "FNOL-SYNTH-270",
+  "scenarioGroup": "adversarial_noisy_asr",
+  "scenarioTitle": "Adversarial ASR: LOW SNR CLIPPING Roadside Stress",
+  "callerProfile": {
+    "name": "Heather Hernandez",
+    "phone": "+18322086191",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 1,
+    "acousticProfile": "low_snr_clipping"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-270.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-270.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Heather Hernandez, policy OH dash 535493, reporting an auto claim at North Tarrant Pkwy at Davis Blvd in Fort Worth."
+  },
+  "incidentLocation": {
+    "fullAddress": "6130 North Tarrant Pkwy at Davis Blvd, Fort Worth, TX 76102",
+    "street": "North Tarrant Pkwy at Davis Blvd",
+    "city": "Fort Worth",
+    "state": "TX",
+    "zip": "76102"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-11",
+    "timeOfLoss": "09:00 AM"
+  },
+  "goldExtraction": {
+    "callerName": "Heather Hernandez",
+    "policyNumber": "OH-535493",
+    "dateOfLoss": "2026-09-11",
+    "timeOfLoss": "09:00 AM",
+    "locationOfLoss": "6130 North Tarrant Pkwy at Davis Blvd, Fort Worth, TX 76102",
+    "lossDescription": "Caller phoning from active roadside shoulder on North Tarrant Pkwy at Davis Blvd under severe acoustic stress (low_snr_clipping). Spoke phonetic alphabet policy number with background noise.",
+    "vehicleInfo": "2023 Nissan Rogue",
+    "vehicleYear": 2023,
+    "vehicleMake": "Nissan",
+    "vehicleModel": "Rogue",
+    "vehicleColor": "Black",
+    "plateNumber": "RAL-5064",
+    "vin": "5N1BT3BB5PC514391",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": true,
+    "policeReportNumber": "PR-FOR-22450",
+    "policeJurisdiction": "Fort Worth Police Department",
+    "lossType": "collision",
+    "drivability": true,
+    "towStatus": false,
+    "towCompany": "None",
+    "currentLocation": "home_driveway",
+    "otherPartyInvolved": false,
+    "otherParty": null,
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Heather Hernandez and my policy number is OH dash 535493. I drive a 2023 Black Nissan Rogue. Caller phoning from active roadside shoulder on North Tarrant Pkwy at Davis Blvd under severe acoustic stress (low_snr_clipping). Spoke phonetic alphabet policy number with background noise."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is still drivable."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, Fort Worth Police Department responded and gave me report number PR-FOR-22450."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Heather. I have recorded all details for your collision claim under policy OH-535493. Your reference number is CLM-FNOL-SYNTH-270. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryStatus",
+      "otherPartyInvolved",
+      "policeReport"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

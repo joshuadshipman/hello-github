@@ -1,0 +1,81 @@
+{
+  "timestamp": "2026-08-14T22:14:40.246Z",
+  "scope": "delivery-path presence + real logic/HTTP test suites, scanned against white_label_store/ (not the deprecated white_label_products/). Claim-vs-contents substance is sku_substance_gate.js / sku_zip_validator.js, out of scope here.",
+  "superseded_receipt": "white_label_products/FULFILLMENT_VERIFICATION_RECEIPT.json (2026-08-11T11:35:09Z) scanned the wrong directory and reported delivery_path_found:false on a problem already solved in white_label_store/. See SD-04, AI_FIX_QUEUE.md.",
+  "store_scanned": "C:\\Users\\17549\\antigravity\\production\\white_label_store",
+  "stripe_api_called": false,
+  "purchase_simulated": false,
+  "delivery_path_found": true,
+  "delivery_evidence": [
+    "api/fulfill.js",
+    "api/download.js",
+    "lib/fulfillment.js"
+  ],
+  "staging_ok": true,
+  "manifest_check": {
+    "ok": true,
+    "output": "CHECK — 5 SKUs staged\n  RELEASED (3): rate_limiter, prompt_mastery, saas_starter\n  HELD     (2): axirate_demo, b2b_ai_workflow\n    - axirate_demo $39: Placeholder text present in a paid deliverable (sku_substance_gate.\n    - b2b_ai_workflow $97: Highest-priced SKU on the account at $97 and the payload is a 1,951-byte markdown file with placeholder markers (sku_substance_gate."
+  },
+  "test_fulfillment_js": {
+    "ok": true,
+    "exit_code": 0,
+    "counts": {
+      "passed": 19,
+      "failed": 0
+    },
+    "output_tail": "End to end (fake Stripe)\n  PASS  a real payer gets a token that resolves to the right archive\n  PASS  an invented session id is refused before Stripe is even called\n  PASS  a session Stripe does not know is refused\n\n19 passed, 0 failed"
+  },
+  "local_verify_js": {
+    "ok": true,
+    "exit_code": 0,
+    "counts": {
+      "passed": 7,
+      "failed": 0
+    },
+    "output_tail": "  PASS  the archives are NOT reachable as static files\n  PASS  the success page loads and asks the server, not the query string\n\n7 passed, 0 failed"
+  },
+  "fulfillment_ok": true,
+  "total_skus": 5,
+  "skus": [
+    {
+      "sku": "rate_limiter",
+      "file": "api_rate_limiter_middleware.zip",
+      "released": true,
+      "staged": true,
+      "sha256_matches_manifest": true,
+      "bytes": 2388
+    },
+    {
+      "sku": "prompt_mastery",
+      "file": "prompt_engineering_mastery_pack.zip",
+      "released": true,
+      "staged": true,
+      "sha256_matches_manifest": true,
+      "bytes": 28110
+    },
+    {
+      "sku": "saas_starter",
+      "file": "micro_saas_starter_kit_v2.zip",
+      "released": true,
+      "staged": true,
+      "sha256_matches_manifest": true,
+      "bytes": 21026
+    },
+    {
+      "sku": "axirate_demo",
+      "file": "offline_transcript_audit_utility.zip",
+      "released": false,
+      "staged": true,
+      "sha256_matches_manifest": true,
+      "bytes": 8608
+    },
+    {
+      "sku": "b2b_ai_workflow",
+      "file": "b2b_ai_workflow_system.zip",
+      "released": false,
+      "staged": true,
+      "sha256_matches_manifest": true,
+      "bytes": 2761
+    }
+  ]
+}

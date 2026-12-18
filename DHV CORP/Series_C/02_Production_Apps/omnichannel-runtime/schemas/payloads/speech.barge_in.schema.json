@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/payloads/speech.barge_in.schema.json",
+  "title": "SpeechBargeInPayload",
+  "description": "Payload schema for speech.barge_in event",
+  "type": "object",
+  "properties": {
+    "latency_ms": {
+      "description": "Latency in milliseconds or null",
+      "oneOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "latency_ms"
+  ],
+  "additionalProperties": false
+}

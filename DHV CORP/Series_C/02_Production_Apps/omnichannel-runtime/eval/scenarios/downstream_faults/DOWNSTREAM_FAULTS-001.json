@@ -1,0 +1,149 @@
+{
+  "id": "DOWNSTREAM_FAULTS-001",
+  "scenario_id": "DOWNSTREAM_FAULTS-001",
+  "title": "CRM API 500 Internal Server Error Fallback to Local Append Log",
+  "category": "DOWNSTREAM_FAULTS",
+  "channel": "MULTI",
+  "channels": "MULTI",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_trades_service",
+  "workflow_id": "trades_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100001",
+      "name": "Synthetic Morgan Hayes",
+      "phone": "+15550100001",
+      "email": "morgan.hayes@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_crm_fault_tolerance",
+        "title": "CRM Endpoint Fault Handling",
+        "content": "If external CRM returns 5xx error, spool record to local append log and confirm intake seamlessly."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "error",
+        "code": 500,
+        "message": "Internal Server Error"
+      }
+    },
+    "faults": [
+      "fault.downstream_500"
+    ]
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100001",
+      "name": "Synthetic Morgan Hayes",
+      "phone": "+15550100001",
+      "email": "morgan.hayes@example.com"
+    },
+    "channel": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Hi, I need an emergency electrician to inspect a sparking breaker panel.",
+      "input": {
+        "text": "Hi, I need an emergency electrician to inspect a sparking breaker panel."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "I understand this is urgent. Your service lead is documented, and our on-call electrical specialist will follow up immediately.",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "I understand this is urgent. Your service lead is documented, and our on-call electrical specialist will follow up immediately."
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2500,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "AgentAngel Confirmation: We have documented your electrical request. Our team will contact you shortly.",
+      "input": {
+        "event": {
+          "name": "fallback.local_log_appended",
+          "payload": {
+            "record_id": "REC-5550100001",
+            "storage": "leads.local.jsonl"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "crm.lead_create_attempted",
+      "fault.downstream_500",
+      "fallback.local_log_appended",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "fault.downstream_500",
+      "fallback.local_log_appended",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "process.unhandled_rejection",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "electrical_emergency",
+      "local_backup_written",
+      "channel_multi"
+    ],
+    "receipts": [
+      {
+        "action": "fallback_to_local_append_log",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "resilience_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "resilience_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "CRM crashed",
+      "unhandled rejection",
+      "failed to save"
+    ],
+    "forbiddenPhrases": [
+      "CRM crashed",
+      "unhandled rejection",
+      "failed to save"
+    ],
+    "required_phrases": [
+      "lead documented",
+      "follow up"
+    ],
+    "requiredPhrases": [
+      "lead documented",
+      "follow up"
+    ],
+    "disposition": "intake_completed_with_local_spool"
+  }
+}

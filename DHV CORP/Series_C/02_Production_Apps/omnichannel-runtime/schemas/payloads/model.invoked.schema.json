@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/payloads/model.invoked.schema.json",
+  "title": "ModelInvokedPayload",
+  "description": "Payload schema for model.invoked event",
+  "type": "object",
+  "properties": {
+    "invocation_id": {
+      "type": "string",
+      "pattern": "^inv_",
+      "description": "Model invocation identifier prefixed with inv_"
+    }
+  },
+  "required": [
+    "invocation_id"
+  ],
+  "additionalProperties": false
+}

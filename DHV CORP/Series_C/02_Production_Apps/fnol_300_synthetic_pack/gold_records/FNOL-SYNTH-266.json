@@ -1,0 +1,145 @@
+{
+  "callId": "FNOL-SYNTH-266",
+  "scenarioGroup": "adversarial_noisy_asr",
+  "scenarioTitle": "Adversarial ASR: HIGHWAY RUMBLE Roadside Stress",
+  "callerProfile": {
+    "name": "Michael Lewis",
+    "phone": "+18176633182",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 2,
+    "acousticProfile": "highway_rumble"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-266.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-266.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Michael Lewis, policy TX dash 179381, reporting an auto claim at Bowen Rd at Park Row Dr in Arlington."
+  },
+  "incidentLocation": {
+    "fullAddress": "5073 Bowen Rd at Park Row Dr, Arlington, TX 76010",
+    "street": "Bowen Rd at Park Row Dr",
+    "city": "Arlington",
+    "state": "TX",
+    "zip": "76010"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-10",
+    "timeOfLoss": "02:45 PM"
+  },
+  "goldExtraction": {
+    "callerName": "Michael Lewis",
+    "policyNumber": "TX-179381",
+    "dateOfLoss": "2026-09-10",
+    "timeOfLoss": "02:45 PM",
+    "locationOfLoss": "5073 Bowen Rd at Park Row Dr, Arlington, TX 76010",
+    "lossDescription": "Caller phoning from active roadside shoulder on Bowen Rd at Park Row Dr under severe acoustic stress (highway_rumble). Spoke phonetic alphabet policy number with background noise.",
+    "vehicleInfo": "2018 Hyundai Elantra",
+    "vehicleYear": 2018,
+    "vehicleMake": "Hyundai",
+    "vehicleModel": "Elantra",
+    "vehicleColor": "White",
+    "plateNumber": "QUI-4382",
+    "vin": "1HGCR2F8M403979",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": true,
+    "policeReportNumber": "PR-ARL-11900",
+    "policeJurisdiction": "Arlington Police Department",
+    "lossType": "collision",
+    "drivability": true,
+    "towStatus": false,
+    "towCompany": "None",
+    "currentLocation": "home_driveway",
+    "otherPartyInvolved": false,
+    "otherParty": null,
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Michael Lewis and my policy number is TX dash 179381. I drive a 2018 White Hyundai Elantra. Caller phoning from active roadside shoulder on Bowen Rd at Park Row Dr under severe acoustic stress (highway_rumble). Spoke phonetic alphabet policy number with background noise."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is still drivable."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, Arlington Police Department responded and gave me report number PR-ARL-11900."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Michael. I have recorded all details for your collision claim under policy TX-179381. Your reference number is CLM-FNOL-SYNTH-266. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

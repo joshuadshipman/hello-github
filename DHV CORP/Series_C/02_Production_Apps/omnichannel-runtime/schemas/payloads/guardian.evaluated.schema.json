@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/payloads/guardian.evaluated.schema.json",
+  "title": "GuardianEvaluatedPayload",
+  "description": "Payload schema for guardian.evaluated event",
+  "type": "object",
+  "properties": {
+    "stage": {
+      "type": "string",
+      "enum": [
+        "PRE_PROMPT",
+        "POST_MODEL",
+        "PRE_ACTION",
+        "PRE_DELIVERY"
+      ],
+      "description": "Evaluation pipeline stage"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "BLOCK",
+        "MODIFY",
+        "ESCALATE"
+      ],
+      "description": "Guardian evaluation outcome"
+    },
+    "findings": {
+      "type": "array",
+      "description": "Array of evaluated findings"
+    }
+  },
+  "required": [
+    "stage",
+    "outcome",
+    "findings"
+  ],
+  "additionalProperties": false
+}

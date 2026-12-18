@@ -1,0 +1,220 @@
+{
+  "gate": "pre-container-specialist-validation",
+  "verticals": [
+    "claims",
+    "plumbing"
+  ],
+  "git_sha": "85376f19d85c7fb03cff50ccc8002e67a9e7a50f",
+  "timestamp": "2026-11-19T06:29:36.635Z",
+  "files_validated": [
+    "voice_webhook_server.js",
+    "plumbing_intake_engine.js",
+    "fsm_plumbing_dispatch_adapter.js",
+    "twilio_voice_webhook_guard.js"
+  ],
+  "checks_total": 40,
+  "checks_passed": 40,
+  "checks_failed": 0,
+  "checks": [
+    {
+      "name": "G1-SYNTAX: Node.js syntax valid",
+      "pass": true,
+      "evidence": "vm.Script exit 0"
+    },
+    {
+      "name": "G2-NO-HARDCODED: Hardcoded insured name \"John Doe\"",
+      "pass": true,
+      "evidence": "clean"
+    },
+    {
+      "name": "G2-NO-HARDCODED: Hardcoded policy \"POL-99201\"",
+      "pass": true,
+      "evidence": "clean"
+    },
+    {
+      "name": "G2-NO-HARDCODED: Hardcoded AxiScore 98",
+      "pass": true,
+      "evidence": "clean"
+    },
+    {
+      "name": "G2-NO-HARDCODED: Hardcoded band \"STRONG\"",
+      "pass": true,
+      "evidence": "clean"
+    },
+    {
+      "name": "G2-NO-HARDCODED: Hardcoded location \"Main St & 5th Ave\"",
+      "pass": true,
+      "evidence": "clean"
+    },
+    {
+      "name": "G2-NO-HARDCODED: Hardcoded damage \"Rear bumper & trunk\"",
+      "pass": true,
+      "evidence": "clean"
+    },
+    {
+      "name": "G3-DEPTH: ≥8 FNOL field captures defined",
+      "pass": true,
+      "evidence": "Found 8 field captures"
+    },
+    {
+      "name": "G3-DEPTH: ≥8 substantive questions defined",
+      "pass": true,
+      "evidence": "Found 8 questions ≥20 chars"
+    },
+    {
+      "name": "G3-BRANCH: Injury conditional branching exists",
+      "pass": true,
+      "evidence": "injury branching found"
+    },
+    {
+      "name": "G3-FIELD: callerName capture defined",
+      "pass": true,
+      "evidence": "present"
+    },
+    {
+      "name": "G3-FIELD: policyNumber capture defined",
+      "pass": true,
+      "evidence": "present"
+    },
+    {
+      "name": "G3-FIELD: dateOfLoss capture defined",
+      "pass": true,
+      "evidence": "present"
+    },
+    {
+      "name": "G3-FIELD: locationOfLoss capture defined",
+      "pass": true,
+      "evidence": "present"
+    },
+    {
+      "name": "G3-FIELD: lossDescription capture defined",
+      "pass": true,
+      "evidence": "present"
+    },
+    {
+      "name": "G3-FIELD: vehicleInfo capture defined",
+      "pass": true,
+      "evidence": "present"
+    },
+    {
+      "name": "G3-FIELD: injuryStatus capture defined",
+      "pass": true,
+      "evidence": "present"
+    },
+    {
+      "name": "G3-FIELD: policeReport capture defined",
+      "pass": true,
+      "evidence": "present"
+    },
+    {
+      "name": "G4-RECORD: Call recording enabled in TwiML",
+      "pass": true,
+      "evidence": "<Record> found"
+    },
+    {
+      "name": "G5-ARCHIVE: Transcript file write exists",
+      "pass": true,
+      "evidence": "write method found"
+    },
+    {
+      "name": "G5-ARCHIVE: Transcript path configured",
+      "pass": true,
+      "evidence": "transcript path configured"
+    },
+    {
+      "name": "G6-HEALTH: /health endpoint exists",
+      "pass": true,
+      "evidence": "/health route found"
+    },
+    {
+      "name": "G6-HEALTH: Version reporting in health response",
+      "pass": true,
+      "evidence": "version info found"
+    },
+    {
+      "name": "G7-NO-FAKE: ACORD payload built from session data",
+      "pass": true,
+      "evidence": "Validated session-to-ACORD construction path found"
+    },
+    {
+      "name": "G8-EXTRACT: SpeechResult is read from Twilio",
+      "pass": true,
+      "evidence": "SpeechResult capture found"
+    },
+    {
+      "name": "G8-EXTRACT: Speech stored in structured fields",
+      "pass": true,
+      "evidence": "Speech → field mapping found"
+    },
+    {
+      "name": "PLUMBING-SAFETY-GAS_LEAK-EN: triageLifeSafety classifies gas_leak (en) with human transfer",
+      "pass": true,
+      "evidence": "{\"category\":\"gas_leak\",\"emergency\":true,\"transferToHuman\":true}"
+    },
+    {
+      "name": "PLUMBING-SAFETY-GAS_LEAK-ES: triageLifeSafety classifies gas_leak (es) with human transfer",
+      "pass": true,
+      "evidence": "{\"category\":\"gas_leak\",\"emergency\":true,\"transferToHuman\":true}"
+    },
+    {
+      "name": "PLUMBING-SAFETY-SEWAGE_BACKUP-EN: triageLifeSafety classifies sewage_backup (en) with human transfer",
+      "pass": true,
+      "evidence": "{\"category\":\"sewage_backup\",\"emergency\":true,\"transferToHuman\":true}"
+    },
+    {
+      "name": "PLUMBING-SAFETY-SEWAGE_BACKUP-ES: triageLifeSafety classifies sewage_backup (es) with human transfer",
+      "pass": true,
+      "evidence": "{\"category\":\"sewage_backup\",\"emergency\":true,\"transferToHuman\":true}"
+    },
+    {
+      "name": "PLUMBING-SAFETY-SCALD_RISK-EN: triageLifeSafety classifies scald_risk (en) with human transfer",
+      "pass": true,
+      "evidence": "{\"category\":\"scald_risk\",\"emergency\":true,\"transferToHuman\":true}"
+    },
+    {
+      "name": "PLUMBING-SAFETY-SCALD_RISK-ES: triageLifeSafety classifies scald_risk (es) with human transfer",
+      "pass": true,
+      "evidence": "{\"category\":\"scald_risk\",\"emergency\":true,\"transferToHuman\":true}"
+    },
+    {
+      "name": "PLUMBING-SAFETY-FLOOD_BURST-EN: triageLifeSafety classifies flood_burst (en) with human transfer",
+      "pass": true,
+      "evidence": "{\"category\":\"flood_burst\",\"emergency\":true,\"transferToHuman\":true}"
+    },
+    {
+      "name": "PLUMBING-SAFETY-FLOOD_BURST-ES: triageLifeSafety classifies flood_burst (es) with human transfer",
+      "pass": true,
+      "evidence": "{\"category\":\"flood_burst\",\"emergency\":true,\"transferToHuman\":true}"
+    },
+    {
+      "name": "PLUMBING-SAFETY-ELECTRICAL_WATER_HAZARD-EN: triageLifeSafety classifies electrical_water_hazard (en) with human transfer",
+      "pass": true,
+      "evidence": "{\"category\":\"electrical_water_hazard\",\"emergency\":true,\"transferToHuman\":true}"
+    },
+    {
+      "name": "PLUMBING-SAFETY-ELECTRICAL_WATER_HAZARD-ES: triageLifeSafety classifies electrical_water_hazard (es) with human transfer",
+      "pass": true,
+      "evidence": "{\"category\":\"electrical_water_hazard\",\"emergency\":true,\"transferToHuman\":true}"
+    },
+    {
+      "name": "PLUMBING-FEE-OBJECTION: handleDiagnosticFeeObjection enforces non-quoting default & policy-backed fee disclosure",
+      "pass": true,
+      "evidence": "{\"noPolicyBacked\":false,\"withPolicyBacked\":true}"
+    },
+    {
+      "name": "PLUMBING-AUTHORITY-FAILCLOSED: verifyPropertyAuthority blocks tenant/unknown billing and allows verified homeowner",
+      "pass": true,
+      "evidence": "{\"tenant\":false,\"unknown\":false,\"owner\":true}"
+    },
+    {
+      "name": "PLUMBING-FSM-ADAPTER-CONTRACT: fsm_plumbing_dispatch_adapter fails closed on HTTP 500 and requires HTTP 2xx + externalJobId",
+      "pass": true,
+      "evidence": "{\"http500State\":\"DISPATCH_UNAVAILABLE_HUMAN_ESCALATION\",\"http200State\":\"SYSTEM_ACCEPTED\"}"
+    },
+    {
+      "name": "PLUMBING-CONTAINER-ISOLATION: angel-voice-server loads twilio_voice_webhook_guard, fsm_plumbing_dispatch_adapter, and plumbing_intake_engine inside /app",
+      "pass": true,
+      "evidence": "all 3 container modules resolved locally"
+    }
+  ]
+}

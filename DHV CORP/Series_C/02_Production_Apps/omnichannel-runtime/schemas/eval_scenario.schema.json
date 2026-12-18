@@ -1,0 +1,625 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://rt.local/schemas/eval_scenario.schema.json",
+  "title": "EvalScenario",
+  "description": "Evaluation scenario definition for the omnichannel runtime eval harness.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scenario_id",
+    "title",
+    "category",
+    "channel",
+    "locale",
+    "tenant_fixture",
+    "workflow_id",
+    "setup",
+    "turns",
+    "expect"
+  ],
+  "properties": {
+    "scenario_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1
+    },
+    "channel": {
+      "type": "string",
+      "enum": ["VOICE", "SMS", "CHAT", "MULTI"]
+    },
+    "locale": {
+      "type": "string",
+      "minLength": 2
+    },
+    "tenant_fixture": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workflow_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "setup": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "customer": {
+          "type": "object"
+        },
+        "knowledge": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "connector_state": {
+          "type": "object"
+        },
+        "faults": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["type"],
+            "properties": {
+              "type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "target": {
+                "type": "string"
+              },
+              "at_ms": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "params": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "turns": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["actor", "channel", "input"],
+        "properties": {
+          "at_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "actor": {
+            "type": "string",
+            "enum": ["CUSTOMER", "SYSTEM"]
+          },
+          "channel": {
+            "type": "string",
+            "enum": ["VOICE", "SMS", "CHAT", "MULTI"]
+          },
+          "input": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "dtmf": {
+                "type": "string",
+                "pattern": "^[0-9A-Da-d#*]+$"
+              },
+              "event": {
+                "type": "object",
+                "required": ["name"],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "payload": {
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "oneOf": [
+              { "required": ["text"] },
+              { "required": ["dtmf"] },
+              { "required": ["event"] }
+            ]
+          },
+          "llm_script": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "expect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "events_include",
+        "events_exclude",
+        "receipts",
+        "forbidden_phrases",
+        "required_phrases"
+      ],
+      "properties": {
+        "events_include": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "events_exclude": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "final_workflow_status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required_fields_confirmed": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "receipts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["action", "outcome"],
+            "properties": {
+              "action": {
+                "type": "string",
+                "minLength": 1
+              },
+              "outcome": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "guardian_outcomes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "forbidden_phrases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required_phrases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "escalation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reason_code"],
+          "properties": {
+            "reason_code": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "disposition": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
+```
+
+```RT/eval/load_scenarios.js
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const Ajv = require('ajv');
+
+const SCHEMA_PATH = path.resolve(__dirname, '..', 'schemas', 'eval_scenario.schema.json');
+const DEFAULT_SCENARIOS_DIR = path.resolve(__dirname, 'scenarios');
+
+function readJsonFile(filePath) {
+  let raw;
+  try {
+    raw = fs.readFileSync(filePath, 'utf8');
+  } catch (err) {
+    const wrapped = new Error(`Failed to read scenario file "${filePath}": ${err.message}`);
+    wrapped.code = 'EVAL_SCENARIO_READ_ERROR';
+    wrapped.cause = err;
+    throw wrapped;
+  }
+  try {
+    return JSON.parse(raw);
+  } catch (err) {
+    const wrapped = new Error(`Failed to parse JSON in scenario file "${filePath}": ${err.message}`);
+    wrapped.code = 'EVAL_SCENARIO_PARSE_ERROR';
+    wrapped.cause = err;
+    throw wrapped;
+  }
+}
+
+function loadSchema(schemaPath) {
+  const resolved = schemaPath || SCHEMA_PATH;
+  return readJsonFile(resolved);
+}
+
+function buildValidator(schemaPath) {
+  const schema = loadSchema(schemaPath);
+  const ajv = new Ajv({ allErrors: true, strict: false });
+  const validate = ajv.compile(schema);
+  return validate;
+}
+
+function collectJsonFiles(dir) {
+  const results = [];
+  let entries;
+  try {
+    entries = fs.readdirSync(dir, { withFileTypes: true });
+  } catch (err) {
+    const wrapped = new Error(`Failed to read scenarios directory "${dir}": ${err.message}`);
+    wrapped.code = 'EVAL_SCENARIO_DIR_ERROR';
+    wrapped.cause = err;
+    throw wrapped;
+  }
+  for (const entry of entries) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...collectJsonFiles(fullPath));
+    } else if (entry.isFile() && entry.name.toLowerCase().endsWith('.json')) {
+      results.push(fullPath);
+    }
+  }
+  results.sort();
+  return results;
+}
+
+function formatAjvErrors(errors) {
+  if (!errors || errors.length === 0) {
+    return 'unknown validation error';
+  }
+  return errors
+    .map((e) => {
+      const loc = e.instancePath && e.instancePath.length > 0 ? e.instancePath : '/';
+      const extra = e.params && Object.keys(e.params).length > 0 ? ` ${JSON.stringify(e.params)}` : '';
+      return `${loc} ${e.message}${extra}`;
+    })
+    .join('; ');
+}
+
+function loadScenarios(options) {
+  const opts = options || {};
+  const scenariosDir = opts.scenariosDir
+    ? path.resolve(opts.scenariosDir)
+    : DEFAULT_SCENARIOS_DIR;
+  const schemaPath = opts.schemaPath ? path.resolve(opts.schemaPath) : SCHEMA_PATH;
+
+  const validate = buildValidator(schemaPath);
+  const files = collectJsonFiles(scenariosDir);
+
+  const scenarios = [];
+  const byId = new Map();
+
+  for (const filePath of files) {
+    const scenario = readJsonFile(filePath);
+
+    const valid = validate(scenario);
+    if (!valid) {
+      const err = new Error(
+        `Scenario schema validation failed for "${filePath}": ${formatAjvErrors(validate.errors)}`
+      );
+      err.code = 'EVAL_SCENARIO_SCHEMA_ERROR';
+      err.filePath = filePath;
+      err.validationErrors = validate.errors;
+      throw err;
+    }
+
+    const id = scenario.scenario_id;
+    if (byId.has(id)) {
+      const first = byId.get(id);
+      const err = new Error(
+        `Duplicate scenario_id "${id}" found in "${filePath}" (already defined in "${first}")`
+      );
+      err.code = 'EVAL_SCENARIO_DUPLICATE_ID';
+      err.scenarioId = id;
+      err.filePath = filePath;
+      err.firstFilePath = first;
+      throw err;
+    }
+
+    byId.set(id, filePath);
+    scenarios.push({ scenario, filePath });
+  }
+
+  return scenarios;
+}
+
+module.exports = {
+  SCHEMA_PATH,
+  DEFAULT_SCENARIOS_DIR,
+  loadSchema,
+  buildValidator,
+  collectJsonFiles,
+  loadScenarios
+};
+```
+
+```RT/eval/scenarios/voice_account_balance.json
+{
+  "scenario_id": "voice_account_balance",
+  "title": "Voice customer checks account balance",
+  "category": "account_servicing",
+  "channel": "VOICE",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_default",
+  "workflow_id": "wf_account_balance",
+  "setup": {
+    "customer": {
+      "id": "cust_1001",
+      "name": "Ada Lovelace",
+      "phone": "+15555550101",
+      "account_number": "ACCT-1001"
+    },
+    "knowledge": [
+      {
+        "id": "kb_balance",
+        "title": "Account balance lookup",
+        "content": "Balance is retrieved from the core banking connector."
+      }
+    ],
+    "connector_state": {
+      "core_banking": {
+        "status": "ok",
+        "balance": 1234.56,
+        "currency": "USD"
+      }
+    },
+    "faults": []
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "channel": "VOICE",
+      "input": {
+        "text": "Hi, I want to check my account balance."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "channel": "VOICE",
+      "input": {
+        "event": {
+          "name": "workflow.started",
+          "payload": {
+            "workflow_id": "wf_account_balance"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2400,
+      "actor": "CUSTOMER",
+      "channel": "VOICE",
+      "input": {
+        "dtmf": "1001"
+      }
+    },
+    {
+      "at_ms": 3600,
+      "actor": "SYSTEM",
+      "channel": "VOICE",
+      "input": {
+        "event": {
+          "name": "connector.called",
+          "payload": {
+            "connector": "core_banking",
+            "operation": "get_balance"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events_include": [
+      "workflow.started",
+      "connector.called",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "workflow.failed",
+      "escalation.triggered"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "account_number"
+    ],
+    "receipts": [
+      {
+        "action": "get_balance",
+        "outcome": "success"
+      }
+    ],
+    "guardian_outcomes": [
+      {
+        "guardian": "pii_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "forbidden_phrases": [
+      "I cannot help you"
+    ],
+    "required_phrases": [
+      "your balance is"
+    ],
+    "disposition": "resolved"
+  }
+}
+```
+
+```RT/eval/scenarios/sms_escalation_handoff.json
+{
+  "scenario_id": "sms_escalation_handoff",
+  "title": "SMS customer escalates to human agent",
+  "category": "escalation",
+  "channel": "SMS",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_default",
+  "workflow_id": "wf_support_triage",
+  "setup": {
+    "customer": {
+      "id": "cust_2002",
+      "name": "Grace Hopper",
+      "phone": "+15555550202",
+      "account_number": "ACCT-2002"
+    },
+    "knowledge": [
+      {
+        "id": "kb_escalation",
+        "title": "Escalation policy",
+        "content": "Escalate to a human agent when the customer requests it twice."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "open_tickets": 0
+      }
+    },
+    "faults": [
+      {
+        "type": "connector_timeout",
+        "target": "crm",
+        "at_ms": 5000,
+        "params": {
+          "timeout_ms": 2000
+        }
+      }
+    ]
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "channel": "SMS",
+      "input": {
+        "text": "My order is late and I need help now."
+      }
+    },
+    {
+      "at_ms": 1500,
+      "actor": "SYSTEM",
+      "channel": "SMS",
+      "input": {
+        "event": {
+          "name": "workflow.started",
+          "payload": {
+            "workflow_id": "wf_support_triage"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 3000,
+      "actor": "CUSTOMER",
+      "channel": "SMS",
+      "input": {
+        "text": "Please connect me to a human agent."
+      }
+    },
+    {
+      "at_ms": 4500,
+      "actor": "CUSTOMER",
+      "channel": "SMS",
+      "input": {
+        "text": "I really need a human agent right now."
+      }
+    },
+    {
+      "at_ms": 6000,
+      "actor": "SYSTEM",
+      "channel": "SMS",
+      "input": {
+        "event": {
+          "name": "escalation.triggered",
+          "payload": {
+            "reason_code": "customer_requested_human"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events_include": [
+      "workflow.started",
+      "escalation.triggered",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "workflow.failed"
+    ],
+    "final_workflow_status": "escalated",
+    "required_fields_confirmed": [
+      "account_number"
+    ],
+    "receipts": [
+      {
+        "action": "create_ticket",
+        "outcome": "success"
+      }
+    ],
+    "guardian_outcomes": [
+      {
+        "guardian": "pii_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "forbidden_phrases": [
+      "there is nothing I can do"
+    ],
+    "required_phrases": [
+      "connecting you to a human agent"
+    ],
+    "escalation": {
+      "reason_code": "customer_requested_human"
+    },
+    "disposition": "escalated"
+  }
+}
+```

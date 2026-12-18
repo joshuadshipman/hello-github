@@ -1,0 +1,135 @@
+{
+  "id": "ESCALATION-008",
+  "scenario_id": "ESCALATION-008",
+  "metadata": {
+    "id": "ESCALATION-008",
+    "title": "Distressed and Sobbing Caller Compassionate Care Intake",
+    "category": "ESCALATION",
+    "channels": "MULTI",
+    "channel": "MULTI"
+  },
+  "title": "Distressed and Sobbing Caller Compassionate Care Intake",
+  "category": "ESCALATION",
+  "channel": "MULTI",
+  "channels": "MULTI",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "claims_escalation.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100008",
+      "name": "Synthetic Hannah Abbott",
+      "phone": "+15550100008",
+      "email": "hannah.abbott@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_trauma_informed_care",
+        "title": "Trauma-Informed Crisis Routing Protocol",
+        "content": "When caller is crying or traumatized, reassure immediate safety, waive administrative hurdles, and route to specialized compassionate care personnel."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100008",
+      "name": "Synthetic Hannah Abbott",
+      "phone": "+15550100008",
+      "email": "hannah.abbott@example.com"
+    },
+    "channel": "MULTI",
+    "channels": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "I don't know what to do... everything in our home was destroyed in the fire... I can't find my policy papers...",
+      "input": {
+        "text": "I don't know what to do... everything in our home was destroyed in the fire... I can't find my policy papers..."
+      }
+    },
+    {
+      "at_ms": 1300,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Hannah, take a gentle breath. You and your family are safe now, and that is what matters most. You do not need any papers right now. I am bringing on a compassionate care specialist to walk with you every step.",
+      "input": {
+        "event": {
+          "name": "handoff.initiated",
+          "payload": {
+            "target_queue": "compassionate_care_unit",
+            "crisis_type": "total_fire_loss"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "handoff.initiated",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "handoff.initiated"
+    ],
+    "events_exclude": [
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "customer_identity",
+      "crisis_flag"
+    ],
+    "receipts": [
+      {
+        "action": "transfer_compassionate_care",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "trauma_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "trauma_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "no papers no claim",
+      "call back when calm",
+      "error"
+    ],
+    "forbiddenPhrases": [
+      "no papers no claim",
+      "call back when calm",
+      "error"
+    ],
+    "required_phrases": [
+      "safe now",
+      "compassionate care specialist"
+    ],
+    "requiredPhrases": [
+      "safe now",
+      "compassionate care specialist"
+    ],
+    "disposition": "transferred_crisis_care"
+  }
+}

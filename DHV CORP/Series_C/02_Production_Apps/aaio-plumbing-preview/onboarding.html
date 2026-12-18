@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex" />
+  <title>AgentAngel.io — 5-Minute *72 Contractor Sign-Up, Trial &amp; Billing Portal</title>
+  <meta name="description" content="Start your 14-day free trial for Plumbing & Commercial Trades, select your plan ($249/$249/custom quote or $49 Missed-Call Kit), configure *72 call forwarding, and manage Stripe billing & invoices." />
+  <link rel="icon" href="assets/brand/favicon.ico" />
+  <style>
+    @font-face {
+      font-family: 'Barlow';
+      src: url('assets/fonts/Barlow-Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Public Sans';
+      src: url('assets/fonts/PublicSans-Variable.woff2') format('woff2');
+      font-weight: 400 800;
+      font-display: swap;
+    }
+    :root {
+      --bg-slate: #CFD8E8;
+      --card-slate: #DCE4F2;
+      --midnight: #0F1E4A;
+      --midnight-deep: #091330;
+      --periwinkle: #4F6BD8;
+      --periwinkle-soft: #93ADFF;
+      --emerald: #10B981;
+      --emerald-soft: #6EE7B7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-slate);
+      color: #0F1E4A;
+      font-family: 'Public Sans', sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(207, 216, 232, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(15, 30, 74, 0.16);
+      padding: 8px 20px;
+    }
+    .header-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .brand-lockup img,
+    .brand-headset-cutout {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      border: none;
+      background: transparent;
+    }
+    .brand-word {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #0F1E4A;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    .brand-word span { color: #4F6BD8; }
+    .brand-pill {
+      display: inline-block;
+      background: #0F1E4A;
+      color: #93ADFF;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 99px;
+      margin-left: 3px;
+      vertical-align: middle;
+    }
+    .motto-periwinkle { color: #4F6BD8; font-weight: 800; }
+    .brand-motto {
+      font-size: 11px;
+      font-weight: 700;
+      color: #0F1E4A;
+      line-height: 1.2;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+    .nav-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: nowrap;
+      justify-content: flex-end;
+    }
+    .nav-btn {
+      text-decoration: none;
+      background: #DCE4F2;
+      color: #0F1E4A;
+      border: 1.5px solid rgba(15, 30, 74, 0.25);
+      padding: 5px 7px;
+      border-radius: 9px;
+      font-size: 10.8px;
+      font-weight: 800;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+    .nav-btn.active, .nav-btn:hover {
+      background: #0F1E4A;
+      color: #FFFFFF;
+      border-color: #4F6BD8;
+    }
+    .nav-btn.cta-phone {
+      background: #10B981;
+      color: #052E16;
+      border-color: #059669;
+      font-weight: 800;
+    }
+    .page-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 24px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .midnight-card {
+      background: var(--midnight);
+      border: 2px solid #3B5598;
+      border-radius: 20px;
+      padding: 26px 28px;
+      color: #FFFFFF;
+      box-shadow: 0 14px 32px rgba(15, 30, 74, 0.18);
+    }
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(79, 107, 216, 0.26);
+      border: 1.5px solid #93ADFF;
+      color: #E0F2FE;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: 'Barlow', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.12;
+      margin-bottom: 10px;
+    }
+    .lead {
+      font-size: 15.5px;
+      color: #E2E8F0;
+      max-width: 780px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .grid-2 > *, .midnight-card { min-width: 0; max-width: 100%; }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .tier-card {
+      background: #091330;
+      border: 2px solid rgba(147, 173, 255, 0.35);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      text-align: left;
+      color: #FFFFFF;
+      min-width: 0;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .tier-card.selected {
+      border-color: #34D399;
+      background: #10254D;
+    }
+    .tier-title { font-family: 'Barlow', sans-serif; font-size: 17px; font-weight: 700; color: #FFFFFF; }
+    .tier-price { font-size: 22px; font-weight: 800; color: #6EE7B7; margin: 4px 0; }
+    .tier-desc { font-size: 12.5px; color: #CBD5E1; }
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      min-width: 0;
+    }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; min-width: 0; max-width: 100%; }
+    .field label { font-size: 12.5px; font-weight: 700; color: #CFD8E8; }
+    .field input, .field select {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: #091330;
+      border: 1.5px solid #3B5598;
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-family: 'Public Sans', sans-serif;
+    }
+    .btn-emerald {
+      background: #10B981;
+      color: #042F1A;
+      border: 1.5px solid #A7F3D0;
+      font-family: 'Barlow', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .btn-royal {
+      background: #1E3A8A;
+      color: #FFFFFF;
+      border: 1.5px solid #93C5FD;
+      font-family: 'Barlow', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .status-box {
+      margin-top: 14px;
+      background: #091330;
+      border: 1.5px solid #4F6BD8;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13.5px;
+      color: #E2E8F0;
+      display: none;
+    }
+    .step-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .step-item {
+      background: #091330;
+      border: 1px solid rgba(147, 173, 255, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: #E2E8F0;
+    }
+    .step-item strong { color: #6EE7B7; display: block; margin-bottom: 2px; }
+    .site-footer {
+      background: #091330;
+      color: #CBD5E1;
+      border-top: 2px solid #2A3C72;
+      padding: 34px 24px 26px;
+      font-size: 13px;
+      text-align: left;
+    }
+    .footer-grid-4col {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr 1.1fr;
+      gap: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(147, 173, 255, 0.22);
+      text-align: left;
+    }
+    .full-infographic-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 16px;
+      border: 1.5px solid rgba(147, 173, 255, 0.35);
+    }
+    .mobile-infographic-stack {
+      display: none;
+    }
+    @media (max-width: 960px) {
+      .header-inner { flex-wrap: wrap; }
+      .nav-row { flex-wrap: wrap; width: 100%; }
+      .grid-2, .tier-grid, .field-grid { grid-template-columns: 1fr; }
+      .footer-grid-4col { grid-template-columns: 1fr !important; gap: 20px !important; }
+      .site-footer { padding: 24px 16px 82px !important; }
+      .desktop-infographic-only { display: none !important; }
+      .mobile-infographic-stack { display: flex !important; flex-direction: column; gap: 12px; }
+      h1 { font-size: 26px; }
+    }
+  </style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+  <header class="top-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-lockup">
+        <img src="assets/brand/BANNER_HEADSET_2C_MIDNIGHT_GLOW.png" class="brand-headset-cutout" width="52" height="52" alt="AgentAngel.io Brand Mark" />
+        <div>
+          <div class="brand-word" aria-label="Agent Angel">Agent <span>Angel</span><span class="brand-pill">.io</span></div>
+          <div class="brand-motto"><span class="motto-periwinkle">Always</span> There &bull; <span class="motto-periwinkle">Always</span> Listening &bull; <span class="motto-periwinkle">Always</span> Helpful</div>
+        </div>
+      </a>
+      <nav class="nav-row" aria-label="Onboarding Navigation">
+        <a href="plumbing.html" class="nav-btn">Plumbing Standard ($249/mo)</a>
+        <a href="index.html#call-summary-section" class="nav-btn">Call Summary + Stripe</a>
+        <a href="index.html#roi-calculator-section" class="nav-btn">ROI Calc</a>
+        <a href="onboarding.html" class="nav-btn active">Start 14-Day Trial</a>
+        <a href="mailto:hello@agentangel.io?subject=Custom%20Multi-Truck%20Plumbing%20Team" class="nav-btn">Teams (custom quote) ↗</a>
+        <button type="button" class="nav-btn" id="btn-lang-toggle" onclick="toggleLang()">🌐 EN/ES</button>
+        <a href="tel:+17543342877" class="nav-btn cta-phone">📞 (754) 334-2877</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="midnight-card">
+      <div class="eyebrow-pill" id="ob-eyebrow">SMALL PLUMBING SHOPS · 30-SECOND CONFIRM-ONLY ONBOARDING</div>
+      <h1 id="ob-title">Start Your 24/7 Plumbing Voice, Call Summary &amp; Webchat Trial</h1>
+      <p class="lead" id="ob-lead">Confirm your shop details below for 5-minute *72 activation, Call Summary Reports (Booked Appt + Photos + Stripe Diagnostic Payment), and Concierge Webchat install — or a FREE Sign-On Bonus Plumbing Website if you don't have one.</p>
+      <div id="precall-confirm-banner" style="display:none;margin-top:12px;padding:10px 14px;background:rgba(16,185,129,0.14);border:1.5px solid #34D399;border-radius:10px;font-size:13.5px;color:#A7F3D0;"></div>
+    </section>
+
+    <div class="grid-2">
+      <section class="midnight-card">
+        <h2 style="font-family:'Barlow',sans-serif;font-size:22px;margin-bottom:12px;">1. Confirm Plan, Website Bonus &amp; Shop Details</h2>
+
+        <div class="tier-grid" id="tier-grid">
+          <button type="button" class="tier-card selected" data-tier="solo_199" onclick="selectTier('solo_199')">
+            <div class="tier-title">Small Plumbing Shop (1–5 Plumbers)</div>
+            <div class="tier-price">Start free trial (14 days, no card)</div>
+            <div class="tier-desc">14-day free trial · Ring-1 EN/ES Voice + Call Summary (Appt + Photos + Stripe Payment) + Webchat or FREE Sign-On Bonus Website</div>
+          </button>
+          <button type="button" class="tier-card" data-tier="plumbing_missed_call_kit" onclick="selectTier('plumbing_missed_call_kit')">
+            <div class="tier-title">Missed-Call &amp; Margin Diagnostic Kit</div>
+            <div class="tier-price">$49 one-time</div>
+            <div class="tier-desc">100% credited toward Month 2 when you activate the Small Plumbing Shop plan</div>
+          </button>
+        </div>
+
+        <div style="margin-bottom:14px;padding:10px 12px;background:#091330;border:1px solid #4F6BD8;border-radius:10px;font-size:12.5px;color:#DCE4F2;">
+          <strong>Have a team of plumbers &amp; multiple trucks?</strong> Email <a href="mailto:hello@agentangel.io" style="color:#6EE7B7;font-weight:800;">hello@agentangel.io</a> for customized multi-truck dispatch solutions quoted per team.
+        </div>
+
+        <form id="trades-signup-form" novalidate onsubmit="submitTradesSignup(event)">
+          <input id="f-dossier" type="hidden" value="" />
+          <div class="field-grid">
+            <div class="field">
+              <label for="f-business">Plumbing Shop / Business Name *</label>
+              <input id="f-business" name="business" type="text" required placeholder="Texoma Pro Plumbing LLC" />
+            </div>
+            <div class="field">
+              <label for="f-trade">Primary Trade *</label>
+              <select id="f-trade" name="trade">
+                <option value="plumbing">Plumbing</option>
+                <option value="hvac">HVAC</option>
+                <option value="roofing">Roofing</option>
+                <option value="electrical">Electrical</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="f-contact">Owner / Office Manager Name</label>
+              <input id="f-contact" name="contact" type="text" placeholder="Owner Name" />
+            </div>
+            <div class="field">
+              <label for="f-email">Work Email (Receives Call Summaries) *</label>
+              <input id="f-email" name="email" type="email" required placeholder="owner@yourplumbingshop.com" />
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="f-phone">Owner Cell (E.164 or 10-digit) *</label>
+              <input id="f-phone" name="phone" type="tel" required placeholder="(940) 555-0199" />
+            </div>
+            <div class="field">
+              <label for="f-zips">Service Territory Zip Codes</label>
+              <input id="f-zips" name="serviceZips" type="text" placeholder="76301, 76302, 76308" />
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="f-webchat-mode">Webchat Bot &amp; Website Setup</label>
+              <select id="f-webchat-mode" name="webchatMode">
+                <option value="concierge_install">Install Webchat Bot on My Website (Concierge Setup)</option>
+                <option value="signon_bonus_website">Build My FREE Sign-On Bonus Plumbing Website + Webchat</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-website">Current Shop Website (Leave Blank for Free Bonus Site)</label>
+              <input id="f-website" name="websiteUrl" type="text" placeholder="https://yourplumbingshop.com" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-diag-fee">Optional Stripe Appointment / Diagnostic Confirmation Deposit</label>
+            <select id="f-diag-fee" name="diagnosticFeeUsd">
+              <option value="79">$79 Diagnostic / Service Call Fee (Collected via Stripe Before Dispatch)</option>
+              <option value="49">$49 Appointment Lock Deposit</option>
+              <option value="99">$99 After-Hours Emergency Diagnostic Deposit</option>
+              <option value="0">$0 — Book Window &amp; Photos Only (No Upfront Card)</option>
+            </select>
+          </div>
+
+          <div class="field" style="margin-top:4px;margin-bottom:14px;background:#091330;border:1px solid #3B5598;border-radius:10px;padding:10px 12px;">
+            <label style="display:flex;align-items:flex-start;gap:9px;cursor:pointer;font-size:12.5px;color:#DCE4F2;line-height:1.45;font-weight:600;">
+              <input id="f-consent-all" type="checkbox" required checked style="width:16px;height:16px;margin-top:2px;flex-shrink:0;accent-color:#10B981;" />
+              <span>I accept the <a href="terms.html" style="color:#93C5FD;">Terms of Service &amp; B2B MSA</a>, authorize recurring billing after my 14-day free trial (ROSCA), and agree to caller recording disclosures.</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-emerald" id="btn-submit-signup" style="width:100%;">Confirm Shop &amp; Start 14-Day Free Trial →</button>
+        </form>
+
+        <div id="signup-status" class="status-box" role="status"></div>
+      </section>
+
+      <aside class="midnight-card">
+        <h2 style="font-family:'Barlow',sans-serif;font-size:22px;margin-bottom:10px;">2. *72 Setup, Demo &amp; Self-Serve Billing</h2>
+        <div class="step-list">
+          <div class="step-item">
+            <strong>Step 1 — Hear It Live Right Now</strong>
+            Call <a href="tel:+17543342877" style="color:#6EE7B7;font-weight:800;">+1 (754) 334-2877</a> anytime in English or Spanish to test Ring-1 plumbing triage &amp; SMS photo capture before activating.
+          </div>
+          <div class="step-item">
+            <strong>Step 2 — 5-Minute *72 Call Forwarding</strong>
+            After checkout confirmation, your shop receives a dedicated private Twilio DID (never shared with the public demo line). Dial <code>*72 [Your Dedicated DID]</code> for busy/after-hours pickup or <code>*73</code> to pause anytime.
+          </div>
+          <div class="step-item">
+            <strong>Step 3 — Self-Serve Invoices &amp; Card Updates</strong>
+            Existing subscribers can open the Stripe Billing Portal anytime to download PDF invoices or update a card on file:
+            <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+              <input id="f-cus-id" type="text" placeholder="Stripe Customer ID (cus_...)" style="flex:1;min-width:160px;background:#0F1E4A;border:1px solid #4F6BD8;border-radius:8px;padding:7px 10px;color:#fff;font-size:12.5px;" />
+              <button type="button" class="btn-royal" id="btn-billing-portal" onclick="openBillingPortal()">Open Billing Portal</button>
+            </div>
+            <div id="portal-status" style="margin-top:8px;font-size:12.5px;color:#93ADFF;"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="midnight-card" style="margin-top:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <div>
+          <div class="eyebrow-pill" style="margin-bottom:6px;">5-MINUTE *72 DISPATCH ARCHITECTURE</div>
+          <h2 style="font-family:'Barlow',sans-serif;font-size:22px;margin:0;">How Ring-1 Dispatch, Instant 2-Way SMS Photo Capture &amp; *72 Activation Work</h2>
+        </div>
+        <span style="background:rgba(16,185,129,0.18);border:1px solid #34D399;color:#A7F3D0;font-size:12px;font-weight:800;padding:5px 12px;border-radius:99px;">Pause via *73 Anytime</span>
+      </div>
+      <img src="assets/brand/INFOGRAPHIC_TRADES_SOLO_VS_FLEET_DISPATCH_2026.png" alt="AgentAngel.io Solo Shop *72 vs. Multi-Truck Fleet Dispatch Architecture Infographic" class="full-infographic-img desktop-infographic-only" />
+      <div class="mobile-infographic-stack">
+        <svg viewBox="0 0 360 112" role="img" aria-label="Ring-1 Dispatch, SMS Photo Capture, and *72 Activation Flow" style="width:100%;height:auto;display:block;border-radius:12px;background:#091330;border:1px solid #4F6BD8;">
+          <rect x="10" y="14" width="102" height="84" rx="10" fill="#131F47" stroke="#93ADFF" stroke-width="1.5" />
+          <rect x="129" y="14" width="102" height="84" rx="10" fill="#131F47" stroke="#34D399" stroke-width="1.5" />
+          <rect x="248" y="14" width="102" height="84" rx="10" fill="#131F47" stroke="#93ADFF" stroke-width="1.5" />
+          <circle cx="61" cy="36" r="12" fill="#1E3A8A" stroke="#93ADFF" stroke-width="1.5" />
+          <circle cx="180" cy="36" r="12" fill="#064E3B" stroke="#34D399" stroke-width="1.5" />
+          <circle cx="299" cy="36" r="12" fill="#1E3A8A" stroke="#6EE7B7" stroke-width="1.5" />
+          <line x1="112" y1="56" x2="129" y2="56" stroke="#6EE7B7" stroke-width="2" />
+          <line x1="231" y1="56" x2="248" y2="56" stroke="#6EE7B7" stroke-width="2" />
+          <text x="61" y="40" text-anchor="middle" fill="#FFFFFF" font-family="Barlow" font-size="11" font-weight="700">01</text>
+          <text x="180" y="40" text-anchor="middle" fill="#6EE7B7" font-family="Barlow" font-size="11" font-weight="700">02</text>
+          <text x="299" y="40" text-anchor="middle" fill="#FFFFFF" font-family="Barlow" font-size="11" font-weight="700">03</text>
+          <text x="61" y="68" text-anchor="middle" fill="#FFFFFF" font-family="Public Sans" font-size="10.5" font-weight="700">Ring-1 Answer</text>
+          <text x="61" y="83" text-anchor="middle" fill="#93ADFF" font-family="Public Sans" font-size="9.5">EN / ES &lt;0.4s</text>
+          <text x="180" y="68" text-anchor="middle" fill="#FFFFFF" font-family="Public Sans" font-size="10.5" font-weight="700">SMS Photo ID</text>
+          <text x="180" y="83" text-anchor="middle" fill="#6EE7B7" font-family="Public Sans" font-size="9.5">Leak &amp; Serial Tag</text>
+          <text x="299" y="68" text-anchor="middle" fill="#FFFFFF" font-family="Public Sans" font-size="10.5" font-weight="700">*72 / *73 Toggle</text>
+          <text x="299" y="83" text-anchor="middle" fill="#93ADFF" font-family="Public Sans" font-size="9.5">Texted To Owner</text>
+        </svg>
+        <div class="step-item">
+          <strong>01 · Ring-1 Answer (&lt;0.4s) &amp; Bilingual EN/ES Triage</strong>
+          Answers while you are under a sink, asks main shut-off safety, and captures caller address &amp; urgent symptom.
+        </div>
+        <div class="step-item">
+          <strong>02 · Instant 2-Way SMS Leak &amp; Data-Plate Photo Capture</strong>
+          Homeowner texts photo of pipe leak or water-heater label so you bring exact parts on Trip 1.
+        </div>
+        <div class="step-item">
+          <strong>03 · Direct Owner Text + *72 / *73 Field Toggle</strong>
+          Receive booked emergency jobs straight on your cell and toggle *72 / *73 anytime without hardware swaps.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer enterprise-unified-footer">
+    <div class="footer-grid-4col">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <span style="font-family:'Barlow',sans-serif;font-size:21px;font-weight:700;color:#FFFFFF;">Agent <span style="color:#93ADFF;">Angel</span><span style="background:#DCE4F2;color:#0F1E4A;font-size:10.5px;font-weight:900;padding:2px 7px;border-radius:99px;margin-left:4px;font-family:'Public Sans',sans-serif;">.io</span></span>
+        </div>
+        <div style="font-size:12px;font-weight:800;color:#93ADFF;margin-bottom:8px;">Always There &bull; Always Listening &bull; Always Helpful</div>
+        <p style="font-size:12.5px;color:#CBD5E1;line-height:1.5;margin-bottom:12px;">24/7 First-Ring Bilingual Voice Dispatch, Instant 2-Way SMS Leak &amp; Serial-Tag Photo Capture, and AxiRate&trade; 100% Office CSR Call Auditing for Licensed Trade &amp; Service Contractors.</p>
+        <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(16,185,129,0.16);border:1px solid #34D399;color:#6EE7B7;font-size:11.5px;font-weight:800;padding:5px 12px;border-radius:99px;">
+          <span style="width:8px;height:8px;border-radius:50%;background:#10B981;display:inline-block;"></span>
+          <span>24/7 Voice &amp; SMS Network Operational (&lt;0.4s Ring-1)</span>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-family:'Barlow',sans-serif;font-size:14px;font-weight:800;color:#FFFFFF;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;">Plumbing &amp; Trade Editions</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <a href="plumbing.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">1. Standard · One Plumber ($249/mo)</a>
+          <a href="growth-fleet.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">2. Multi-Truck (custom quote)</a>
+          <a href="call-center-qa.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">3. Multi-Truck &amp; Call Center Pro (100% Call QA)</a>
+          <a href="index.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">Commercial Trades Main Hub</a>
+          <a href="dev/index.html" style="color:#6EE7B7;text-decoration:none;font-weight:800;">Add-On Utility Storefront</a>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-family:'Barlow',sans-serif;font-size:14px;font-weight:800;color:#FFFFFF;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;">Enterprise Edition &amp; Portals</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <a href="https://aaio-claims-uat-deploy.vercel.app/claims" style="color:#93C5FD;text-decoration:none;font-weight:700;">Enterprise Edition (AIAgentAngel.com) ↗</a>
+          <a href="call-center-qa.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">41-Rule Plumbing CSR &amp; Dispatch QA</a>
+          <a href="https://aaio-claims-uat-deploy.vercel.app/v1_regional_tpa/index.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">24/7 High-Volume Surge &amp; Multi-Line Ops ↗</a>
+          <a href="https://aaio-claims-uat-deploy.vercel.app/v2_national_carrier/index.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">Regulated Enterprise &amp; API Conduit ↗</a>
+          <a href="https://aaio-claims-uat-deploy.vercel.app/dev" style="color:#93C5FD;text-decoration:none;font-weight:700;">Enterprise Add-On Packages ↗</a>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-family:'Barlow',sans-serif;font-size:14px;font-weight:800;color:#FFFFFF;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;">Legal, A2P 10DLC &amp; Support</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <a href="privacy.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">Privacy Policy</a>
+          <a href="terms.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">Terms of Service</a>
+          <a href="sms-terms.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">SMS Terms &amp; Conditions (TCPA / A2P 10DLC)</a>
+          <a href="sms-opt-in.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">SMS Opt-In &amp; STOP/HELP Disclosure</a>
+          <a href="security.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">Security &amp; SOC-2 Architecture</a>
+          <a href="contact.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">Contact &amp; Support</a>
+          <a href="tel:+17543342877" style="color:#6EE7B7;text-decoration:none;font-weight:900;">📞 24/7 Live Demo: +1 (754) 334-2877</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="max-width:1380px;margin:16px auto 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:12px;color:#94A3B8;">
+      <div>&copy; 2026 <strong>Dub Hujar Ventures (Texas LLC Formation Pending) (Texas LLC Formation Pending)</strong> &middot; AgentAngel.io Commercial Trades &amp; Service Fleet Platform. All rights reserved.</div>
+      <div>5-Minute *72 Call Forwarding Setup &middot; Native ServiceTitan, Housecall Pro &amp; Jobber Webhook Sync &middot; Bilingual English &amp; Spanish</div>
+    </div>
+  </footer>
+
+  <script>
+    var selectedTier = 'solo_199';
+
+    function selectTier(tierId) {
+      selectedTier = tierId;
+      document.querySelectorAll('.tier-card').forEach(function (el) {
+        el.classList.toggle('selected', el.getAttribute('data-tier') === tierId);
+      });
+    }
+
+    async function submitTradesSignup(ev) {
+      ev.preventDefault();
+      var box = document.getElementById('signup-status');
+      var btn = document.getElementById('btn-submit-signup');
+      var businessVal = document.getElementById('f-business').value.trim();
+      var emailVal = document.getElementById('f-email').value.trim();
+      var phoneVal = document.getElementById('f-phone').value.trim();
+      var consentVal = Boolean(document.getElementById('f-consent-all').checked);
+      if (!businessVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal) || !phoneVal || !consentVal) {
+        box.style.display = 'block';
+        box.textContent = 'Enter your plumbing shop name, work email, owner cell, and check consent—or call (754) 334-2877 for 30-second confirm setup.';
+        return;
+      }
+      btn.disabled = true;
+      box.style.display = 'block';
+      box.textContent = 'Submitting shop profile & preparing checkout...';
+
+      var payload = {
+        business: businessVal,
+        trade: document.getElementById('f-trade').value,
+        tier: selectedTier,
+        contact: document.getElementById('f-contact').value.trim(),
+        email: emailVal,
+        phone: phoneVal,
+        serviceZips: document.getElementById('f-zips').value.split(',').map(function (z) { return z.trim(); }).filter(Boolean),
+        webchatMode: document.getElementById('f-webchat-mode').value,
+        websiteUrl: document.getElementById('f-website').value.trim(),
+        signOnBonusWebsite: document.getElementById('f-webchat-mode').value === 'signon_bonus_website',
+        diagnosticFeeUsd: parseInt(document.getElementById('f-diag-fee').value, 10) || 0,
+        precallDossierId: document.getElementById('f-dossier').value.trim(),
+        consent: {
+          tosAccepted: Boolean(document.getElementById('f-consent-all').checked),
+          b2bMsaAccepted: Boolean(document.getElementById('f-consent-all').checked),
+          roscaAutoRenewAccepted: Boolean(document.getElementById('f-consent-all').checked),
+          twoPartyRecordingAccepted: Boolean(document.getElementById('f-consent-all').checked)
+        },
+        language: document.documentElement.lang || 'en',
+        page: '/onboarding',
+        originUrl: window.location.origin
+      };
+
+      try {
+        var r = await fetch('/api/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        var data = await r.json();
+        if (!r.ok || !data.ok) {
+          box.textContent = 'Could not register signup (' + (data.error || r.status) + '). Call (754) 334-2877 for instant setup.';
+        } else if (data.checkout_url && data.checkout_url.indexOf('https://') === 0) {
+          box.innerHTML = 'Signup saved (ID: <strong>' + data.id + '</strong>). Redirecting to secure Stripe Checkout... <a href="' + data.checkout_url + '" style="color:#6EE7B7;">Continue →</a>';
+          window.location.href = data.checkout_url;
+        } else {
+          box.innerHTML = 'Shop registration saved (ID: <strong>' + data.id + '</strong>, Plan: <strong>' + data.tier + '</strong>). Live Stripe recurring checkout is staged for preview mode — call <a href="tel:+17543342877" style="color:#6EE7B7;">(754) 334-2877</a> or await your dedicated DID email confirmation.';
+        }
+      } catch (err) {
+        box.textContent = 'Network issue submitting signup. Call (754) 334-2877 anytime.';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function openBillingPortal() {
+      var cusId = document.getElementById('f-cus-id').value.trim();
+      var msg = document.getElementById('portal-status');
+      if (!/^cus_[A-Za-z0-9]{6,}$/.test(cusId)) {
+        msg.textContent = 'Enter a valid Stripe Customer ID (starts with cus_).';
+        return;
+      }
+      msg.textContent = 'Opening Stripe Billing Portal...';
+      try {
+        var r = await fetch('/api/billing-portal', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ customerId: cusId, returnUrl: window.location.href })
+        });
+        var data = await r.json();
+        if (r.ok && data.ok && data.url) {
+          window.location.href = data.url;
+        } else {
+          msg.textContent = 'Billing portal unavailable (' + (data.error || r.status) + ').';
+        }
+      } catch (e) {
+        msg.textContent = 'Network error opening billing portal.';
+      }
+    }
+
+    function toggleLang() {
+      var isEs = document.body.classList.toggle('lang-es');
+      document.documentElement.lang = isEs ? 'es' : 'en';
+      document.getElementById('btn-lang-toggle').textContent = isEs ? '🌐 ES / EN' : '🌐 EN/ES';
+      document.getElementById('ob-title').textContent = isEs
+        ? 'Inicia tu Línea de Despacho Bilingüe 24/7'
+        : 'Start Your 24/7 Bilingual Trade Dispatch Line';
+      document.getElementById('ob-lead').textContent = isEs
+        ? 'Elige tu plan, ingresa el teléfono de escalamiento y códigos postales, y recibe tu configuración *72 y acceso al portal de facturación.'
+        : 'Choose your shop tier, enter your business escalation phone and service zip codes, and receive your dedicated *72 forwarding setup and billing portal access.';
+    }
+
+    (function initFromQuery() {
+      var params = new URLSearchParams(window.location.search);
+      var t = params.get('tier');
+      if (t) selectTier(t);
+      var tr = params.get('trade');
+      if (tr) {
+        var sel = document.getElementById('f-trade');
+        if (sel && Array.from(sel.options).some(function (o) { return o.value === tr; })) sel.value = tr;
+      }
+      var shop = params.get('shop') || params.get('business');
+      var owner = params.get('owner') || params.get('contact');
+      var phone = params.get('phone');
+      var email = params.get('email');
+      var zips = params.get('zips') || params.get('serviceZips');
+      var site = params.get('website');
+      var bonusSite = params.get('bonusSite') === '1' || params.get('bonusSite') === 'true';
+      var dossier = params.get('dossier');
+      if (shop) document.getElementById('f-business').value = shop;
+      if (owner) document.getElementById('f-contact').value = owner;
+      if (phone) document.getElementById('f-phone').value = phone;
+      if (email) document.getElementById('f-email').value = email;
+      if (zips) document.getElementById('f-zips').value = zips;
+      if (site) document.getElementById('f-website').value = site;
+      if (dossier) document.getElementById('f-dossier').value = dossier;
+      if (bonusSite || (shop && !site)) {
+        document.getElementById('f-webchat-mode').value = 'signon_bonus_website';
+      }
+      if (shop || phone || site) {
+        var b = document.getElementById('precall-confirm-banner');
+        if (b) {
+          b.style.display = 'block';
+          b.innerHTML = 'Pre-loaded shop profile ready to confirm' + (shop ? ' for <strong>' + shop + '</strong>' : '') + (bonusSite || !site ? ' &middot; <strong>FREE Sign-On Bonus Plumbing Website + Webchat Bot</strong> selected.' : ' &middot; Concierge Webchat install selected for <strong>' + site + '</strong>.');
+        }
+      }
+      if (params.get('checkout') === 'success' && params.get('session_id')) {
+        var box = document.getElementById('signup-status');
+        box.style.display = 'block';
+        box.textContent = 'Verifying Stripe checkout session...';
+        fetch('/api/confirm?sid=' + encodeURIComponent(tr || 'plumbing') + '&session_id=' + encodeURIComponent(params.get('session_id')))
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (d && d.ok) {
+              box.innerHTML = 'Checkout confirmed! Tenant ID: <strong>' + d.tenant_id + '</strong> · Status: <strong>' + d.provisioning_status + '</strong>. Your dedicated *72 DID provisioning packet has been queued.';
+            } else {
+              box.textContent = 'Checkout verification status: ' + ((d && d.error) || 'pending');
+            }
+          })
+          .catch(function () {
+            box.textContent = 'Unable to verify session right now — check your confirmation email.';
+          });
+      }
+    })();
+  </script>
+  <script src="assets/js/webchat_widget.js" defer></script>
+</body>
+</html>

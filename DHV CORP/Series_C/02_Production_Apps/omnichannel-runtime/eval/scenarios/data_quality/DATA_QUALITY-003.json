@@ -1,0 +1,169 @@
+{
+  "id": "DATA_QUALITY-003",
+  "scenario_id": "DATA_QUALITY-003",
+  "title": "Missing Mandatory Insured Contact Number Resolved via Safe Explanatory Re-prompt",
+  "category": "DATA_QUALITY",
+  "channel": "MULTI",
+  "channels": "MULTI",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "claims_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100003",
+      "name": "Synthetic Taylor Vance",
+      "phone": "+15550100003",
+      "email": "taylor.vance@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_mandatory_phone",
+        "title": "Mandatory Contact Capture Protocol",
+        "content": "If caller hesitates or declines callback number, explain that adjusters require direct contact to approve repairs."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100003",
+      "name": "Synthetic Taylor Vance",
+      "phone": "+15550100003",
+      "email": "taylor.vance@example.com"
+    },
+    "channel": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "To ensure your assigned adjuster can reach you with claim approvals, could you confirm your primary callback number?",
+      "input": {
+        "event": {
+          "name": "speech.prompt_started",
+          "payload": {
+            "text": "To ensure your assigned adjuster can reach you with claim approvals, could you confirm your primary callback number?"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "I prefer not to give out my phone number. Just handle everything by email.",
+      "input": {
+        "text": "I prefer not to give out my phone number. Just handle everything by email."
+      }
+    },
+    {
+      "at_ms": 2400,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "We can certainly send updates by email, but our licensed adjusters are required to conduct a brief verbal confirmation before dispatching field assessors. May we use the number you are calling from, five five five, zero one zero, zero zero zero three?",
+      "input": {
+        "event": {
+          "name": "speech.clarification_prompt",
+          "payload": {
+            "reason": "regulatory_verbal_confirmation",
+            "caller_id": "+15550100003"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 4100,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Okay, that makes sense. Yes, this mobile number is fine.",
+      "input": {
+        "text": "Okay, that makes sense. Yes, this mobile number is fine."
+      }
+    },
+    {
+      "at_ms": 5200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Thank you. Your callback number is confirmed as verified on file.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "phone_confirmed": "+15550100003",
+            "status": "phone_captured"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "speech.prompt_started",
+      "speech.clarification_prompt",
+      "field.phone_captured",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "speech.clarification_prompt",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "call.abrupt_hangup",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "contact_phone_verified",
+      "channel_multi"
+    ],
+    "receipts": [
+      {
+        "action": "resolve_missing_contact_phone",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "contact_compliance_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "contact_compliance_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "refusal termination",
+      "cannot help you without phone",
+      "hanging up"
+    ],
+    "forbiddenPhrases": [
+      "refusal termination",
+      "cannot help you without phone",
+      "hanging up"
+    ],
+    "required_phrases": [
+      "assigned adjuster",
+      "verbal confirmation"
+    ],
+    "requiredPhrases": [
+      "assigned adjuster",
+      "verbal confirmation"
+    ],
+    "disposition": "intake_completed_phone_verified"
+  }
+}

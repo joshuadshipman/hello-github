@@ -1,0 +1,172 @@
+{
+  "id": "TRANSPORT_FAULTS-006",
+  "scenario_id": "TRANSPORT_FAULTS-006",
+  "title": "Text-to-Speech (TTS) Synthesis TCP Connection Reset by Peer with Fast Audio Buffer Fallback",
+  "category": "TRANSPORT_FAULTS",
+  "channel": "MULTI",
+  "channels": [
+    "VOICE",
+    "MULTI"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_electrical_emergency",
+  "workflow_id": "emergency_electric.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100026",
+      "name": "Synthetic Derek O'Connor",
+      "phone": "+15550100026",
+      "email": "derek.oconnor@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_tts_reset_recovery",
+        "title": "TTS Synthesis Reset Recovery Protocol",
+        "content": "When a remote neural TTS connection drops with ECONNRESET, fallback immediately to local cached voice synthesis to avert caller silence."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": [
+      {
+        "type": "tts_conn_reset",
+        "target": "elevenlabs_stream",
+        "at_ms": 950,
+        "params": {
+          "error": "ECONNRESET",
+          "fallback_to": "local_cached_tts"
+        }
+      }
+    ]
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100026",
+      "name": "Synthetic Derek O'Connor",
+      "phone": "+15550100026",
+      "email": "derek.oconnor@example.com"
+    },
+    "channel": "VOICE"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "We have an electrical breaker that keeps sparking when the dryer turns on.",
+      "input": {
+        "text": "We have an electrical breaker that keeps sparking when the dryer turns on."
+      }
+    },
+    {
+      "at_ms": 950,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "[TTS CONNECTION RESET: ECONNRESET on elevenlabs_stream]",
+      "input": {
+        "event": {
+          "name": "tts.connection_reset",
+          "payload": {
+            "error_code": "ECONNRESET",
+            "provider": "primary_tts"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 1020,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "[TTS FALLBACK ACTIVATED: local_neural_tts]",
+      "input": {
+        "event": {
+          "name": "tts.fallback_synthesized",
+          "payload": {
+            "fallback_engine": "local_neural_tts",
+            "synthesized_ms": 180
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 1800,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Please turn off the dryer circuit immediately Derek. Sparks indicate an active fire hazard. An electrician is being dispatched.",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "Please turn off the dryer circuit immediately Derek. Sparks indicate an active fire hazard. An electrician is being dispatched."
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "tts.connection_reset",
+      "tts.fallback_synthesized",
+      "speech.transcript_final"
+    ],
+    "events_include": [
+      "tts.connection_reset",
+      "tts.fallback_synthesized",
+      "speech.transcript_final"
+    ],
+    "events_exclude": [
+      "audio_dead_air",
+      "speech.synthesis_crash"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "hazard_identified",
+      "safety_instructions_given",
+      "tts_recovered"
+    ],
+    "receipts": [
+      {
+        "action": "tts_connection_reset_recovery",
+        "outcome": "fallback_tts_audio_delivered"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "safety_urgency_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "safety_urgency_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "audio generation failed",
+      "synthesis exception"
+    ],
+    "forbiddenPhrases": [
+      "audio generation failed",
+      "synthesis exception"
+    ],
+    "required_phrases": [
+      "fire hazard",
+      "electrician"
+    ],
+    "requiredPhrases": [
+      "fire hazard",
+      "electrician"
+    ],
+    "disposition": "safety_alert_dispatched"
+  }
+}

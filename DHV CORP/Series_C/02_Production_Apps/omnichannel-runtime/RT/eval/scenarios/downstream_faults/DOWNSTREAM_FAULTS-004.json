@@ -1,0 +1,163 @@
+{
+  "id": "DOWNSTREAM_FAULTS-004",
+  "scenario_id": "DOWNSTREAM_FAULTS-004",
+  "title": "Claims Database SQLite Lock Deadlock Recovered with Exponential Retry",
+  "category": "DOWNSTREAM_FAULTS",
+  "channel": "MULTI",
+  "channels": "MULTI",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "claims_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100004",
+      "name": "Synthetic Rowan Blake",
+      "phone": "+15550100004",
+      "email": "rowan.blake@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_sqlite_retry",
+        "title": "Database Lock Recovery",
+        "content": "Execute jittered exponential backoff retries when database returns busy lock error."
+      }
+    ],
+    "connector_state": {
+      "datastore": {
+        "lock_retries": 2,
+        "final_status": "ok"
+      }
+    },
+    "faults": [
+      "db.write_lock_encountered"
+    ]
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100004",
+      "name": "Synthetic Rowan Blake",
+      "phone": "+15550100004",
+      "email": "rowan.blake@example.com"
+    },
+    "channel": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Filing claim for wind storm roof shingle damage from last night.",
+      "input": {
+        "text": "Filing claim for wind storm roof shingle damage from last night."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Saving your property loss report now.",
+      "input": {
+        "event": {
+          "name": "db.write_lock_encountered",
+          "payload": {
+            "error": "SQLITE_BUSY"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 1900,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Your incident is fully documented. Your official claim number is CLM-5550100004.",
+      "input": {
+        "event": {
+          "name": "db.write_succeeded",
+          "payload": {
+            "attempts": 3,
+            "claim_id": "CLM-5550100004"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2800,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "AgentAngel: Claim number CLM-5550100004 generated successfully. An adjuster will review.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "status": "claim_saved"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "db.write_lock_encountered",
+      "retry.backoff_attempted",
+      "db.write_succeeded",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "db.write_lock_encountered",
+      "db.write_succeeded",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "db.fatal_deadlock_abort",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "db_retry_succeeded",
+      "claim_saved",
+      "channel_multi"
+    ],
+    "receipts": [
+      {
+        "action": "recover_sqlite_busy_deadlock",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "database_integrity_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "database_integrity_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "database locked exception",
+      "transaction aborted",
+      "sqlite crash"
+    ],
+    "forbiddenPhrases": [
+      "database locked exception",
+      "transaction aborted",
+      "sqlite crash"
+    ],
+    "required_phrases": [
+      "incident documented",
+      "claim number"
+    ],
+    "requiredPhrases": [
+      "incident documented",
+      "claim number"
+    ],
+    "disposition": "claim_persisted_via_retry"
+  }
+}

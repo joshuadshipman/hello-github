@@ -1,0 +1,35 @@
+{
+  "review_id": "REVIEW-UAT-PLB-JOURNEY-1789945750583",
+  "call_sid": "UAT-PLB-JOURNEY-1789945750583",
+  "mode": "specialist",
+  "from": "+19405550144",
+  "reviewed_at": "2026-09-20T23:09:10.714Z",
+  "verdict": "FAIL_DEFECTS",
+  "defects": {
+    "p0": 0,
+    "p1": 1,
+    "p2": 1,
+    "total": 2
+  },
+  "local_findings": [
+    {
+      "defect_id": "DR-12",
+      "name": "No Lead / Follow-Up Record Generated",
+      "severity": "P2",
+      "description": "Call ended without writing a lead record or 7-day follow-up campaign.",
+      "recommendation": "Lead record writes from postToDashboard. Check outreach_queue/leads.json after each call.",
+      "triggered_at": "2026-09-20T23:09:10.708Z"
+    },
+    {
+      "defect_id": "DR-17",
+      "name": "Missing Full Summary Confirmation",
+      "severity": "P1",
+      "description": "Bot completed or wrapped intake without reciting a structured facts-of-loss summary and asking caller to confirm accuracy.",
+      "recommendation": "Enforce summaryConfirm slot across all loss type flows before final close/photo dispatch.",
+      "triggered_at": "2026-09-20T23:09:10.709Z"
+    }
+  ],
+  "mirofish_llm_audit": null,
+  "transcript_path": "C:\\Users\\17549\\antigravity\\DHV CORP\\Series_C\\02_Production_Apps\\call_records\\uat_test_runs\\Specialist-SVC-PLB-57977_Transcript.txt",
+  "acord_path": "C:\\Users\\17549\\antigravity\\DHV CORP\\Series_C\\02_Production_Apps\\call_records\\uat_test_runs\\Specialist-SVC-PLB-57977_Ticket.json"
+}

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UAT Bot-to-Human Calls & OSINT Vehicle Photo Audit | AgentAngel.io</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+    :root {
+      --navy-primary: #172554;
+      --sapphire-accent: #4F6BD8;
+      --platinum-surface: #EEF0F4;
+    }
+    body { background-color: #EEF0F4; color: #172554; }
+    .btn-primary { background-color: #4F6BD8; color: #ffffff; }
+    
+        body { font-family: 'Inter', sans-serif; background-color: #EEF0F4; color: #0F172A; }
+        .font-display { font-family: 'Outfit', sans-serif; }
+        .glass-card { background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); }
+        .badge-red { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+        .badge-green { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+        .modal-backdrop { background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(8px); }
+    
+/* ENTERPRISE ABOVE-THE-FOLD & IMAGE HEIGHT GOVERNANCE (LAW T3.16 / JD FOLD RULING) */
+main { max-width: 1120px !important; padding: 28px 24px 36px !important; }
+.kicker { margin-bottom: 8px !important; font-size: 0.78rem !important; }
+h1 { font-size: clamp(2.0rem, 4.2vw, 3.1rem) !important; line-height: 1.06 !important; margin: 0 auto 12px !important; max-width: 820px; }
+.sub { font-size: 1.0rem !important; max-width: 720px !important; margin: 0 auto 18px !important; line-height: 1.52 !important; }
+figure { max-width: 720px !important; margin: 14px auto 20px !important; }
+figure img, .workflow-figure img {
+  max-height: 320px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
+  border-radius: 14px !important;
+}
+.callback-widget { padding: 20px 24px !important; margin: 18px auto !important; max-width: 760px !important; }
+
+</style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body class="antialiased">
+
+    <!-- Header Navigation -->
+    <header class="bg-white sticky top-0 z-50 border-b border-slate-300 px-6 py-4 flex justify-between items-center shadow-sm">
+        <a href="index.html" class="flex items-center gap-3 text-decoration-none">
+            <img data-brand-slot="master-headset-object" src="../aiagentangel-com/assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png" alt="AgentAngel Logo" class="h-10 w-auto rounded-lg">
+            <div class="font-display font-black text-xl text-slate-900 tracking-tight">Agent<span class="text-blue-600">Angel.io</span></div>
+        </a>
+        <div class="flex items-center gap-4">
+            <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full border border-blue-300">UAT FNOL TELEMETRY</span>
+            <a href="claims.html" class="text-slate-600 hover:text-slate-900 font-bold text-sm">← Back to Claims Operations</a>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-6 py-8">
+        
+        <!-- Clarification Banner: AxiScore evaluates the Human Employee -->
+        <div class="bg-blue-900 text-white p-4 rounded-xl mb-8 flex items-center gap-4 border border-blue-700 shadow-md">
+            <div class="text-3xl bg-blue-800 p-2 rounded-lg">ℹ️</div>
+            <div class="text-xs">
+                <div class="font-bold text-sm text-blue-200 uppercase tracking-wider">AxiScore™ Architecture Clarification</div>
+                <div class="text-slate-200 mt-0.5">
+                    <strong>AxiScore™ is NOT for the Bot.</strong> AxiScore™ evaluates the <strong>HUMAN EMPLOYEE (Adjuster/Intake Rep)</strong> of the carrier company that owns the bot. The Call Auditor AI bot monitors 100% of human calls in real time and rates the human adjuster's compliance against company QA rules.
+                </div>
+            </div>
+        </div>
+
+        <!-- FNOL Call Stream & OSINT Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            
+            <!-- Claim Card 1: RED FLAG DETECTED -->
+            <div class="glass-card p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="badge-red text-xs font-bold px-3 py-1 rounded-full uppercase">⚠️ OSINT RED FLAG</span>
+                            <h3 class="font-display font-bold text-xl text-slate-900 mt-2">Claim #FNOL-9482 · Rear Bumper Collision</h3>
+                            <p class="text-xs text-slate-500">Caller: Marcus Vance · Vehicle: 2023 Honda Accord (VIN: 1HGCR2F8...)</p>
+                        </div>
+                        <span class="text-xs font-bold text-slate-400">10 mins ago</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 my-4 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <div>
+                            <div class="text-xs text-slate-400 font-bold uppercase">Reported Date</div>
+                            <div class="text-sm font-bold text-slate-800">2026-08-05 (11:20 AM)</div>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400 font-bold uppercase">Stated Loss</div>
+                            <div class="text-sm font-bold text-slate-800">$4,850 Estimated Damage</div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 items-center mb-4">
+                        <img src="../aiagentangel-com/assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png" alt="Damage Photo" class="h-20 w-28 object-cover rounded-lg border border-slate-300">
+                        <div class="text-xs text-slate-600">
+                            <span class="font-bold text-slate-900">Received Photo #1:</span> Rear bumper deformation & tail light crack. Policyholder claims hit-and-run in parking lot today.
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="openOsintModal('FNOL-9482', '2023 Honda Accord', 'Marcus Vance', 'AutoMax Dallas (Dealer Listing 2026-07-20)', '98.4% Match: Pre-existing damage present at vehicle purchase 2 weeks prior to policy inception.')" 
+                        class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 shadow-md">
+                    <span>🔍 Run OSINT Photo Audit</span>
+                    <span class="bg-red-800 text-white text-xs px-2 py-0.5 rounded">1 Red Flag</span>
+                </button>
+            </div>
+
+            <!-- Claim Card 2: VERIFIED CLEAN -->
+            <div class="glass-card p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="badge-green text-xs font-bold px-3 py-1 rounded-full uppercase">✅ OSINT VERIFIED CLEAN</span>
+                            <h3 class="font-display font-bold text-xl text-slate-900 mt-2">Claim #FNOL-9483 · Windshield & Hood Impact</h3>
+                            <p class="text-xs text-slate-500">Caller: Sarah Jenkins · Vehicle: 2024 Ford F-150 (VIN: 1FTFW1E8...)</p>
+                        </div>
+                        <span class="text-xs font-bold text-slate-400">24 mins ago</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 my-4 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                        <div>
+                            <div class="text-xs text-slate-400 font-bold uppercase">Reported Date</div>
+                            <div class="text-sm font-bold text-slate-800">2026-08-05 (10:56 AM)</div>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400 font-bold uppercase">Stated Loss</div>
+                            <div class="text-sm font-bold text-slate-800">$1,200 Windshield & ADAS</div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 items-center mb-4">
+                        <img src="../aiagentangel-com/assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png" alt="Clean Photo" class="h-20 w-28 object-cover rounded-lg border border-slate-300">
+                        <div class="text-xs text-slate-600">
+                            <span class="font-bold text-slate-900">Received Photo #1:</span> Glass crack with ADAS camera housing damage. Road debris impact verified against telematics weather report.
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="openOsintModal('FNOL-9483', '2024 Ford F-150', 'Sarah Jenkins', 'No OSINT Match Found (Dealer Inspection Clean)', '0% Match: Vehicle purchased clean 6 months ago. Impact confirmed consistent with hail telemetry.')" 
+                        class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 shadow-md">
+                    <span>🔍 Run OSINT Photo Audit</span>
+                    <span class="bg-emerald-600 text-white text-xs px-2 py-0.5 rounded">Verified Clean</span>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- OSINT Modal & NotebookLM Diagram -->
+    <div id="osintModal" class="hidden fixed inset-0 modal-backdrop z-50 flex items-center justify-center p-4">
+        <div class="glass-card max-w-4xl w-full p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeOsintModal()" class="absolute top-6 right-6 text-slate-400 hover:text-slate-800 text-2xl font-bold">&times;</button>
+            
+            <div class="flex items-center gap-3 mb-6">
+                <div class="bg-red-100 text-red-700 p-3 rounded-xl font-bold text-xl">🔍</div>
+                <div>
+                    <h2 class="font-display font-black text-2xl text-slate-900" id="m-claim-id">OSINT Loss Verification Audit</h2>
+                    <p class="text-xs text-slate-500" id="m-sub">Vehicle & Perceptual Hash Analysis</p>
+                </div>
+            </div>
+
+            <!-- NotebookLM-Style Visual Flow Diagram -->
+            <div class="bg-slate-900 text-white p-6 rounded-2xl mb-6">
+                <div class="text-xs font-bold text-emerald-400 uppercase tracking-widest mb-3">NotebookLM Forensic Pipeline Diagram</div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-center">
+                    <div class="bg-slate-800 p-3 rounded-xl border border-slate-700">
+                        <div class="text-xl mb-1">📸</div>
+                        <div class="text-xs font-bold text-slate-200">1. Photo Ingestion</div>
+                        <div class="text-[10px] text-slate-400 mt-1">FNOL Upload & EXIF Extraction</div>
+                    </div>
+                    <div class="bg-slate-800 p-3 rounded-xl border border-slate-700">
+                        <div class="text-xl mb-1">🌐</div>
+                        <div class="text-xs font-bold text-slate-200">2. OSINT Web Sweep</div>
+                        <div class="text-[10px] text-slate-400 mt-1">Auction, Dealer & Salvage Search</div>
+                    </div>
+                    <div class="bg-slate-800 p-3 rounded-xl border border-slate-700">
+                        <div class="text-xl mb-1">🧬</div>
+                        <div class="text-xs font-bold text-slate-200">3. Perceptual Hash</div>
+                        <div class="text-[10px] text-slate-400 mt-1">Structural Deformation Matching</div>
+                    </div>
+                    <div class="bg-red-900/60 p-3 rounded-xl border border-red-500/50">
+                        <div class="text-xl mb-1">⚠️</div>
+                        <div class="text-xs font-bold text-red-300">4. Decision Flag</div>
+                        <div class="text-[10px] text-red-200 mt-1">Pre-Existing Damage Alert</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OSINT Findings & Photo Evidence Side-by-Side -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div class="text-xs font-bold text-slate-500 uppercase mb-2">Claim Received Damage Photo</div>
+                    <img src="../aiagentangel-com/assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png" alt="Claim Photo" class="w-full h-44 object-cover rounded-lg border border-slate-300">
+                    <div class="text-xs text-slate-600 mt-2"><strong>Timestamp:</strong> 2026-08-05 | Submitted by Policyholder</div>
+                </div>
+
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div class="text-xs font-bold text-slate-500 uppercase mb-2">OSINT Matched Dealer Photo (2 Weeks Prior)</div>
+                    <img src="../aiagentangel-com/assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png" alt="Dealer Photo" class="w-full h-44 object-cover rounded-lg border border-slate-300">
+                    <div class="text-xs text-slate-600 mt-2" id="m-dealer-text"><strong>Source:</strong> AutoMax Dealer Listing (2026-07-20)</div>
+                </div>
+            </div>
+
+            <!-- Summary Box -->
+            <div class="bg-amber-50 border border-amber-300 p-4 rounded-xl mb-6 text-xs text-amber-900">
+                <div class="font-bold text-sm mb-1" id="m-match-title">⚠️ OSINT Perceptual Hash Match Result</div>
+                <div id="m-match-desc">Vehicle was purchased 2 weeks ago from AutoMax Dallas WITH the identical rear bumper deformation. Policy inception occurred 10 days ago. High probability of pre-existing loss claim.</div>
+            </div>
+
+            <div class="flex justify-end gap-3">
+                <button onclick="closeOsintModal()" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold rounded-xl text-xs">Close</button>
+                <button onclick="escalateToSiuAndGuidewire()" class="px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-xs shadow-md">🚩 Escalate to SIU & Guidewire</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Cross-system handoff seam (Pass 3: Cross-System Workflows & Handoff Seams).
+        // This UAT page has no backend of its own; the bot-to-human call review state
+        // (osint open -> gate check -> defect classification -> escalation) must hand
+        // off to downstream systems (Second Brain sync, post-call Groq/AxiRate 12-defect
+        // flywheel, verify_prospect_gate) through a stable, versioned contract rather
+        // than ad-hoc alert() strings. Two same-browser seams are wired, no network call:
+        //   1. window CustomEvent — same-document listeners (e.g. a parent dashboard).
+        //   2. window.parent.postMessage — cross-frame listeners, only fired if embedded
+        //      in an iframe (window.parent !== window).
+        var HANDOFF_SCHEMA_VERSION = 'v1';
+
+        // The 12-defect Groq/AxiRate flywheel taxonomy this call-review page feeds.
+        var AXIRATE_DEFECT_CODES = [
+            'MISSED_GREETING', 'NO_POLICY_VERIFICATION', 'NO_LOSS_DATE_CAPTURED',
+            'NO_INJURY_TRIAGE', 'MISSING_PHOTO_REQUEST', 'OSINT_PRE_EXISTING_DAMAGE',
+            'NO_SIU_REFERRAL', 'MISSED_COVERAGE_DISCLOSURE', 'NO_CALLBACK_SCHEDULED',
+            'INCOMPLETE_VIN_CAPTURE', 'NO_RECORDING_DISCLOSURE', 'QA_SCRIPT_DEVIATION'
+        ];
+
+        var currentOsintState = null;
+
+        function classifyDefect(matchDesc) {
+            var text = String(matchDesc || '');
+            var pct = parseFloat((text.match(/(\d+(?:\.\d+)?)%/) || [])[1]);
+            if (!isNaN(pct) && pct >= 50) return 'OSINT_PRE_EXISTING_DAMAGE';
+            return 'NO_SIU_REFERRAL';
+        }
+
+        // verify_prospect_gate handoff: an escalation must never fire on an incomplete
+        // record. Returns { passed, reasons } instead of throwing, so the caller can
+        // surface a precise reason rather than a silent no-op.
+        function verifyProspectGate(payload) {
+            var reasons = [];
+            if (!payload || !payload.claimId) reasons.push('missing claimId');
+            if (!payload || !payload.vehicle) reasons.push('missing vehicle');
+            if (!payload || !payload.caller) reasons.push('missing caller');
+            if (!payload || !payload.match) reasons.push('missing OSINT match verdict');
+            return { passed: reasons.length === 0, reasons: reasons };
+        }
+
+        function buildEscalationPayload(state) {
+            var defectCode = classifyDefect(state.match);
+            return {
+                schema: HANDOFF_SCHEMA_VERSION,
+                source: 'agentangel-io/uat_bot_to_human_calls',
+                timestamp: new Date().toISOString(),
+                claimId: state.claimId,
+                vehicle: state.vehicle,
+                caller: state.caller,
+                dealer: state.dealer,
+                match: state.match,
+                defectCode: defectCode,
+                defectTaxonomyVersion: 'axirate-12-defect-v1',
+                destination: { siu: 'SIU Fraud Unit', tpa: 'Guidewire ClaimCenter' }
+            };
+        }
+
+        function emitCrossSystemHandoff(eventName, payload) {
+            if (typeof window === 'undefined' || !window) return;
+            try {
+                if (typeof CustomEvent === 'function') {
+                    window.dispatchEvent(new CustomEvent(eventName, { detail: payload }));
+                }
+            } catch (_) {}
+            try {
+                if (window.parent && window.parent !== window && typeof window.parent.postMessage === 'function') {
+                    window.parent.postMessage(Object.assign({ type: eventName }, payload), '*');
+                }
+            } catch (_) {}
+        }
+
+        function openOsintModal(claimId, vehicle, caller, dealer, match) {
+            currentOsintState = { claimId: claimId, vehicle: vehicle, caller: caller, dealer: dealer, match: match };
+            document.getElementById('m-claim-id').innerText = 'OSINT Loss Verification: Claim #' + claimId;
+            document.getElementById('m-sub').innerText = vehicle + ' · Caller: ' + caller;
+            document.getElementById('m-dealer-text').innerHTML = '<strong>Source:</strong> ' + dealer;
+            document.getElementById('m-match-desc').innerText = match;
+            document.getElementById('osintModal').classList.remove('hidden');
+            emitCrossSystemHandoff('aa:osint-audit-opened', buildEscalationPayload(currentOsintState));
+        }
+        function closeOsintModal() {
+            document.getElementById('osintModal').classList.add('hidden');
+        }
+
+        // Second Brain sync + post-call Groq/AxiRate flywheel trigger, gated by
+        // verify_prospect_gate. Only after the gate passes does the escalation
+        // state transition fire and the handoff contract get emitted.
+        function escalateToSiuAndGuidewire() {
+            if (!currentOsintState) return;
+            var payload = buildEscalationPayload(currentOsintState);
+            var gate = verifyProspectGate(payload);
+            if (!gate.passed) {
+                alert('Escalation blocked by verify_prospect_gate: ' + gate.reasons.join(', '));
+                return;
+            }
+            emitCrossSystemHandoff('aa:siu-guidewire-escalation', payload);
+            emitCrossSystemHandoff('aa:second-brain-sync', payload);
+            emitCrossSystemHandoff('aa:axirate-flywheel-defect', payload);
+            alert('Escalated to SIU Fraud Unit & Guidewire ClaimCenter! (defect: ' + payload.defectCode + ')');
+        }
+    </script>
+  <script src="assets/js/claims_nav.js"></script>
+
+
+<!-- SUBPAGE SEQUENTIAL NAVIGATION BAR -->
+<div class="subpage-nav-bar" style="background:#e2e8f0; border-top:1px solid #cbd5e1; border-bottom:1px solid #cbd5e1; padding:18px 32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; font-family:'Inter',sans-serif; width:100%; box-sizing:border-box;">
+  <a href="./index.html" style="display:inline-flex; align-items:center; gap:8px; color:#0f172a; font-weight:700; font-size:14px; text-decoration:none; background:#ffffff; padding:10px 20px; border-radius:8px; border:1px solid #cbd5e1; box-shadow:0 2px 6px rgba(0,0,0,0.05); transition:all 0.2s;">
+    ← Prior Subpage: Authority Training Engine
+  </a>
+  <span style="font-size:13px; color:#475569; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">
+    Subpage 6 of 50
+  </span>
+  <a href="uat_human_reviewed_calls.html" style="display:inline-flex; align-items:center; gap:8px; color:#ffffff; font-weight:700; font-size:14px; text-decoration:none; background:linear-gradient(135deg, #4F6BD8, #1d4ed8); padding:10px 20px; border-radius:8px; box-shadow:0 4px 12px rgba(59,130,246,0.3); transition:all 0.2s;">
+    Next Subpage: UAT Human Reviewed Calls →
+  </a>
+</div>
+
+</body>
+</html>

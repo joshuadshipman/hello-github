@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/handoff_package.schema.json",
+  "title": "HandoffPackage",
+  "description": "Canonical schema definition for omnichannel handoff package",
+  "type": "object",
+  "properties": {
+    "handoff_id": {
+      "type": "string",
+      "pattern": "^hnd_[a-zA-Z0-9]+$",
+      "description": "Unique handoff package identifier prefixed with hnd_"
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Tenant identifier owning this handoff package"
+    },
+    "conversation_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Conversation identifier being handed off"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp when handoff package was created"
+    },
+    "customer_identity": {
+      "type": "object",
+      "description": "Customer identity details and contact information"
+    },
+    "verification_state": {
+      "type": "string",
+      "enum": [
+        "UNVERIFIED",
+        "PARTIAL",
+        "VERIFIED"
+      ],
+      "description": "Customer verification state"
+    },
+    "transcript": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Ordered conversation transcript entries"
+    },
+    "interaction_summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Concise overview of customer interaction to date"
+    },
+    "intent": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Primary detected customer intent"
+    },
+    "sentiment": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Assessed customer sentiment"
+    },
+    "urgency": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Assessed interaction urgency level"
+    },
+    "risk_flags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Detected risk flags and warnings"
+    },
+    "collected_information": {
+      "type": "object",
+      "description": "Structured data collected during interaction"
+    },
+    "actions_attempted": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Actions attempted during conversation"
+    },
+    "action_receipts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Receipts for actions executed"
+    },
+    "action_failures": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Failures encountered during action execution"
+    },
+    "knowledge_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Knowledge citations and evidence used during interaction"
+    },
+    "recommended_next_step": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Recommended next step for human agent"
+    },
+    "escalation_reason": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Reason for escalating to human agent"
+    },
+    "callback": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "number": {
+              "type": "string",
+              "minLength": 1
+            },
+            "preferred_time": {
+              "oneOf": [
+                { "type": "string" },
+                { "type": "null" }
+              ]
+            }
+          },
+          "required": [
+            "number"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Customer callback details or null if no callback requested"
+    }
+  },
+  "required": [
+    "handoff_id",
+    "tenant_id",
+    "conversation_id",
+    "created_at",
+    "customer_identity",
+    "verification_state",
+    "transcript",
+    "interaction_summary",
+    "intent",
+    "sentiment",
+    "urgency",
+    "risk_flags",
+    "collected_information",
+    "actions_attempted",
+    "action_receipts",
+    "action_failures",
+    "knowledge_evidence",
+    "recommended_next_step",
+    "escalation_reason",
+    "callback"
+  ],
+  "additionalProperties": false
+}

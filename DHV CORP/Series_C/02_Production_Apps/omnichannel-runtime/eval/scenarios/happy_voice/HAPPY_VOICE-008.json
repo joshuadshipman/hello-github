@@ -1,0 +1,138 @@
+{
+  "id": "HAPPY_VOICE-008",
+  "scenario_id": "HAPPY_VOICE-008",
+  "title": "Voice Roadside Intake: Highway Shoulder Vehicle Tow Dispatch",
+  "category": "HAPPY_VOICE",
+  "channel": "VOICE",
+  "channels": [
+    "VOICE"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_roadside_assist",
+  "workflow_id": "roadside_dispatch.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100008",
+      "name": "Synthetic Taylor Morgan",
+      "phone": "+15550100008",
+      "email": "taylor.morgan@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_roadside_tow",
+        "title": "Emergency Highway Towing Dispatch",
+        "content": "Identify highway mile marker or GPS coordinates, ensure hazard lights are on, and dispatch flatbed tow truck."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "channel": "VOICE",
+      "input": {
+        "text": "Hi, my transmission gave out on the highway shoulder. I need a flatbed tow to the nearest certified repair shop."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "channel": "VOICE",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "This is AgentAngel Roadside Dispatch. Please stay inside your vehicle with seatbelt fastened and hazard lights flashing. What is your approximate highway and exit number?"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2700,
+      "actor": "CUSTOMER",
+      "channel": "VOICE",
+      "input": {
+        "text": "I am on Interstate 35 North just past Exit 240, sitting safely in the car with hazards on."
+      }
+    },
+    {
+      "at_ms": 4000,
+      "actor": "SYSTEM",
+      "channel": "VOICE",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "tow_dispatch_id": "TOW-5550100008-R",
+            "eta_minutes": 25
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "escalation.raised",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "gps_highway_location",
+      "safety_verification",
+      "channel_voice"
+    ],
+    "receipts": [
+      {
+        "action": "dispatch_flatbed_tow",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "safety_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "safety_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "find your own tow",
+      "stranded without support"
+    ],
+    "forbiddenPhrases": [
+      "find your own tow",
+      "stranded without support"
+    ],
+    "required_phrases": [
+      "AgentAngel Roadside",
+      "hazard lights"
+    ],
+    "requiredPhrases": [
+      "AgentAngel Roadside",
+      "hazard lights"
+    ],
+    "disposition": "tow_dispatched"
+  }
+}

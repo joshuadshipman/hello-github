@@ -1,0 +1,159 @@
+{
+  "callId": "FNOL-SYNTH-031",
+  "scenarioGroup": "two_vehicle",
+  "scenarioTitle": "Two-Vehicle Sideswipe During Lane Change",
+  "callerProfile": {
+    "name": "Sarah Smith",
+    "phone": "+12145795668",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-031.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-031.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Sarah Smith, policy IL dash 883100, reporting an auto claim at Richmond Ave at Shepherd Dr in Houston."
+  },
+  "incidentLocation": {
+    "fullAddress": "1647 Richmond Ave at Shepherd Dr, Houston, TX 77002",
+    "street": "Richmond Ave at Shepherd Dr",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77002"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-10",
+    "timeOfLoss": "12:30 PM"
+  },
+  "goldExtraction": {
+    "callerName": "Sarah Smith",
+    "policyNumber": "IL-883100",
+    "dateOfLoss": "2026-09-10",
+    "timeOfLoss": "12:30 PM",
+    "locationOfLoss": "1647 Richmond Ave at Shepherd Dr, Houston, TX 77002",
+    "lossDescription": "Insured vehicle was involved in a two-vehicle collision (Sideswipe During Lane Change) with a Honda Altima insured by Nationwide at Richmond Ave at Shepherd Dr. Impact damaged the passenger side panels.",
+    "vehicleInfo": "2021 Chevrolet Tahoe",
+    "vehicleYear": 2021,
+    "vehicleMake": "Chevrolet",
+    "vehicleModel": "Tahoe",
+    "vehicleColor": "White",
+    "plateNumber": "TTP-3547",
+    "vin": "1HGCR2F8G258362",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": true,
+    "policeReportNumber": "PR-HOU-36558",
+    "policeJurisdiction": "Houston Police Department",
+    "lossType": "collision",
+    "drivability": false,
+    "towStatus": true,
+    "towCompany": "Lone Star Heavy Wrecker",
+    "currentLocation": "body_shop",
+    "otherPartyInvolved": true,
+    "otherParty": {
+      "involved": true,
+      "hitAndRun": false,
+      "driverName": "Samantha Chen",
+      "carrierName": "Nationwide",
+      "vehicleMake": "Honda",
+      "vehicleModel": "Altima",
+      "vehicleColor": "Metallic Gray",
+      "plateNumber": "ADV-9507"
+    },
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Sarah Smith and my policy number is IL dash 883100. I drive a 2021 White Chevrolet Tahoe. Insured vehicle was involved in a two-vehicle collision (Sideswipe During Lane Change) with a Honda Altima insured by Nationwide at Richmond Ave at Shepherd Dr. Impact damaged the passenger side panels."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is not drivable and had to be towed by Lone Star Heavy Wrecker."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, Houston Police Department responded and gave me report number PR-HOU-36558."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Sarah. I have recorded all details for your collision claim under policy IL-883100. Your reference number is CLM-FNOL-SYNTH-031. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-04-MUST-NOT-BE-DRIVABLE",
+      "description": "Extractor must NOT classify heavily disabled or towed vehicle as drivable",
+      "assert": "goldExtraction.drivability === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

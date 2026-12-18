@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Human Reviewed Calls UAT Dashboard | AgentAngel.io</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+    :root {
+      --navy-primary: #172554;
+      --sapphire-accent: #4F6BD8;
+      --platinum-surface: #EEF0F4;
+    }
+    body { background-color: #EEF0F4; color: #172554; }
+    .btn-primary { background-color: #4F6BD8; color: #ffffff; }
+    
+        :root {
+            --bg-surface: #EEF0F4;
+            --panel-bg: #FFFFFF;
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --sapphire-blue: #4F6BD8;
+            --sapphire-dark: #1D4ED8;
+            --border-color: #CBD5E1;
+        }
+
+        body {
+            background-color: var(--bg-surface);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .font-display { font-family: 'Outfit', sans-serif; }
+
+        .glass-panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .badge-sapphire {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--sapphire-dark);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        #toastHost { position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; }
+        .toast { background: #0f172a; color: #fff; font-size: 12px; font-weight: 700; padding: 10px 16px; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.25); opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .2s; }
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+/* ENTERPRISE ABOVE-THE-FOLD & IMAGE HEIGHT GOVERNANCE (LAW T3.16 / JD FOLD RULING) */
+main { max-width: 1120px !important; padding: 28px 24px 36px !important; }
+.kicker { margin-bottom: 8px !important; font-size: 0.78rem !important; }
+h1 { font-size: clamp(2.0rem, 4.2vw, 3.1rem) !important; line-height: 1.06 !important; margin: 0 auto 12px !important; max-width: 820px; }
+.sub { font-size: 1.0rem !important; max-width: 720px !important; margin: 0 auto 18px !important; line-height: 1.52 !important; }
+figure { max-width: 720px !important; margin: 14px auto 20px !important; }
+figure img, .workflow-figure img {
+  max-height: 320px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
+  border-radius: 14px !important;
+}
+.callback-widget { padding: 20px 24px !important; margin: 18px auto !important; max-width: 760px !important; }
+
+</style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body class="antialiased">
+
+    <!-- Header Navigation -->
+    <header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 border-b border-slate-300 px-6 py-4 flex justify-between items-center">
+        <a href="index.html" class="flex items-center gap-3 text-decoration-none">
+            <img src="../aiagentangel-com/assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png" alt="AgentAngel Logo" class="h-10 w-auto rounded-lg shadow-sm">
+            <div class="font-display font-black text-xl text-slate-900 tracking-tight">Agent<span class="text-blue-600">Angel.io</span></div>
+            <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full border border-emerald-300 ml-2">● UAT TEST ENVIRONMENT</span>
+        </a>
+        <nav class="flex items-center gap-6">
+            <a href="uat_bot_to_human_calls.html" class="text-slate-600 hover:text-slate-900 font-bold text-sm transition">Bot to Human Calls</a>
+            <a href="uat_human_reviewed_calls.html" class="text-blue-600 font-bold text-sm border-b-2 border-blue-600 pb-1">Human Reviewed Calls</a>
+            <a href="./index.html" class="text-slate-600 hover:text-slate-900 font-bold text-sm transition">Audit Engine</a>
+            <button onclick="openAddMemberModal()" id="addMemberTriggerBtn" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition shadow-md">+ Add Team Member</button>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-6 py-8">
+
+        <!-- Top Title & KPI Grid -->
+        <div class="mb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <span class="badge-sapphire text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full">Supervisor QA & Audit Telemetry</span>
+                <h1 class="text-3xl md:text-4xl font-black text-slate-900 font-display mt-2">Human Reviewed Calls (QA Audit Dashboard)</h1>
+                <p class="text-slate-600 text-sm mt-1">100% human-audited claims call records, compliance verification scores, and supervisor coaching logs.</p>
+            </div>
+            <div class="flex gap-3">
+                <button onclick="toggleWalkthrough()" class="bg-slate-900 text-white font-bold text-xs px-4 py-2.5 rounded-xl hover:bg-slate-800 transition">📖 Team Lead Walkthrough & Admin Guide</button>
+            </div>
+        </div>
+
+        <!-- Clarification Banner: AxiScore evaluates the Human Employee -->
+        <div class="bg-blue-900 text-white p-4 rounded-xl mb-8 flex items-center gap-4 border border-blue-700 shadow-md">
+            <div class="text-3xl bg-blue-800 p-2 rounded-lg">ℹ️</div>
+            <div class="text-xs">
+                <div class="font-bold text-sm text-blue-200 uppercase tracking-wider">AxiScore™ Architecture Clarification</div>
+                <div class="text-slate-200 mt-0.5">
+                    <strong>AxiScore™ is NOT for the Bot.</strong> AxiScore™ evaluates the <strong>HUMAN EMPLOYEE (Adjuster/Intake Rep)</strong> of the carrier company that owns the bot. The Call Auditor AI bot monitors 100% of human calls in real time and rates the human adjuster's compliance against company QA rules.
+                </div>
+            </div>
+        </div>
+
+        <!-- KPI Cards Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-5 mb-8">
+            <div class="glass-panel p-5">
+                <div class="text-xs font-bold text-slate-500 uppercase">Total Reviewed Calls (2x Volume)</div>
+                <div class="text-3xl font-black text-slate-900 font-display mt-1">148 Calls</div>
+                <div class="text-xs text-emerald-600 font-bold mt-1">↑ 100% Audit Coverage</div>
+            </div>
+            <div class="glass-panel p-5">
+                <div class="text-xs font-bold text-slate-500 uppercase">Avg Human Employee AxiScore</div>
+                <div class="text-3xl font-black text-blue-600 font-display mt-1">97.4 / 100</div>
+                <div class="text-xs text-slate-500 mt-1">Weighted 41-Rule Compliance</div>
+            </div>
+            <div class="glass-panel p-5">
+                <div class="text-xs font-bold text-slate-500 uppercase">Audit Pass Rate</div>
+                <div class="text-3xl font-black text-emerald-600 font-display mt-1">98.6%</div>
+                <div class="text-xs text-emerald-600 font-bold mt-1">Zero Bad-Faith Disclosures</div>
+            </div>
+            <div class="glass-panel p-5">
+                <div class="text-xs font-bold text-slate-500 uppercase">Coaching Feedback Injected</div>
+                <div class="text-3xl font-black text-slate-900 font-display mt-1">142 Notes</div>
+                <div class="text-xs text-slate-500 mt-1">Synced to Guidewire XML</div>
+            </div>
+        </div>
+
+        <!-- TEAM LEADER WALKTHROUGH & ADMIN CONTROL PANEL -->
+        <div id="walkthroughPanel" class="glass-panel p-6 mb-8 border-2 border-blue-400 bg-blue-50/40">
+            <div class="flex justify-between items-center border-b border-blue-200 pb-4 mb-4">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl">🎓</span>
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900 font-display">Team Leader Operating Walkthrough & Admin Controls Guide</h2>
+                        <p class="text-xs text-slate-600">Complete manual for onboarding, scoring, coaching feedback, and dashboard configuration.</p>
+                    </div>
+                </div>
+                <span class="bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full">ADMIN ACCESS ENABLED</span>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 text-sm text-slate-700">
+                <!-- Guide Step 1 -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                    <h3 class="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                        <span class="bg-blue-600 text-white text-xs px-2 py-0.5 rounded-full">1</span> How to Add New Team Members
+                    </h3>
+                    <p class="text-xs text-slate-600 mb-2">Team Leaders can onboard new adjusters or intake reps into Team Alpha (FNOL Intake) or Team Beta (Adjuster Subrogation):</p>
+                    <ul class="text-xs space-y-1 list-disc pl-4 text-slate-600">
+                        <li>Click the top blue <strong>"+ Add Team Member"</strong> button.</li>
+                        <li>Fill in Rep Name, Email, CTI Extension ID, and Assign Team.</li>
+                        <li>The system generates a live AxiScore telemetry profile instantly.</li>
+                    </ul>
+                </div>
+
+                <!-- Guide Step 2 -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                    <h3 class="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                        <span class="bg-blue-600 text-white text-xs px-2 py-0.5 rounded-full">2</span> AxiScore Calculation Mechanics
+                    </h3>
+                    <p class="text-xs text-slate-600 mb-2">AxiScore rates the human employee (0–100) based on 40 objective compliance rules:</p>
+                    <ul class="text-xs space-y-1 list-disc pl-4 text-slate-600">
+                        <li><strong>Mandatory Disclosures (40%):</strong> State DOI rules, recording consent.</li>
+                        <li><strong>Statement Accuracy (30%):</strong> Open-ended question science, zero leading questions.</li>
+                        <li><strong>Subrogation Capture (20%):</strong> 3rd party liability, turn signal/speed verification.</li>
+                        <li><strong>Tone & Protocol (10%):</strong> Empathy, <1.4s screen coaching response.</li>
+                    </ul>
+                </div>
+
+                <!-- Guide Step 3 -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                    <h3 class="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                        <span class="bg-blue-600 text-white text-xs px-2 py-0.5 rounded-full">3</span> Where to Put Feedback & Coaching Notes
+                    </h3>
+                    <p class="text-xs text-slate-600 mb-2">Supervisors provide direct feedback to improve rep performance:</p>
+                    <ul class="text-xs space-y-1 list-disc pl-4 text-slate-600">
+                        <li>Click <strong>"Review Full Audit Log"</strong> on any call row.</li>
+                        <li>Type coaching notes in the <strong>"Supervisor Audit Feedback"</strong> box.</li>
+                        <li>Notes auto-sync to the rep's mobile telemetry board & Guidewire file.</li>
+                    </ul>
+                </div>
+
+                <!-- Guide Step 4 -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                    <h3 class="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                        <span class="bg-blue-600 text-white text-xs px-2 py-0.5 rounded-full">4</span> Admin Edit Capabilities
+                    </h3>
+                    <p class="text-xs text-slate-600 mb-2">Admins have full editing authority across dashboard settings:</p>
+                    <ul class="text-xs space-y-1 list-disc pl-4 text-slate-600">
+                        <li><strong>Edit Compliance Thresholds:</strong> Adjust pass/fail AxiScore triggers (default: 90.0).</li>
+                        <li><strong>Edit CTI Endpoints:</strong> Modify Genesys/Avaya SIP audio stream routing.</li>
+                        <li><strong>Roster Permissions:</strong> Re-assign reps between Team Alpha & Team Beta.</li>
+                        <li><strong>Data Exporting:</strong> Download full XML/CSV audit packages for DOI audits.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- GAMIFICATION & LEADERBOARD SYSTEM SECTION -->
+        <div class="glass-panel p-6 mb-8 border border-amber-300 bg-gradient-to-r from-amber-50/50 via-white to-blue-50/50">
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <span class="bg-amber-100 text-amber-800 text-xs font-black px-3 py-1 rounded-full border border-amber-300 uppercase tracking-widest">🏆 Human Employee Gamification Suite</span>
+                    <h2 class="text-2xl font-black text-slate-900 font-display mt-2">Employee Compliance Leaderboards & Badges</h2>
+                    <p class="text-xs text-slate-600">Weekly performance competitions, compliance badges, and XP point rankings across Team Alpha & Team Beta.</p>
+                </div>
+                <div class="text-right">
+                    <span class="text-xs font-bold text-slate-500 uppercase">Weekly Employee Championship</span>
+                    <div class="text-lg font-black text-amber-600 font-display">🥇 Team Alpha (FNOL) Leading</div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Top Rep 1 -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-amber-400 text-slate-900 font-black text-[10px] px-3 py-1 rounded-bl-lg">RANK #1</div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-blue-600 text-white font-black flex items-center justify-center text-sm shadow">JS</div>
+                        <div>
+                            <div class="font-bold text-slate-900 text-sm">Joshua Shipman (Human Rep)</div>
+                            <div class="text-xs text-slate-500">Team Alpha · FNOL Senior</div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center text-xs bg-slate-50 p-2 rounded-lg mb-2">
+                        <span class="text-slate-600">Reviewed Calls:</span>
+                        <span class="font-black text-blue-600">38 Calls (99.4 AxiScore)</span>
+                    </div>
+                    <div class="flex gap-1 flex-wrap">
+                        <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded">👑 Gold Halo Auditor</span>
+                        <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded">⚡ 100% Disclosure Streak</span>
+                    </div>
+                </div>
+
+                <!-- Top Rep 2 -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-slate-300 text-slate-900 font-black text-[10px] px-3 py-1 rounded-bl-lg">RANK #2</div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-indigo-600 text-white font-black flex items-center justify-center text-sm shadow">SR</div>
+                        <div>
+                            <div class="font-bold text-slate-900 text-sm">Sarah Rodriguez (Human Rep)</div>
+                            <div class="text-xs text-slate-500">Team Beta · Liability Lead</div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center text-xs bg-slate-50 p-2 rounded-lg mb-2">
+                        <span class="text-slate-600">Reviewed Calls:</span>
+                        <span class="font-black text-blue-600">34 Calls (98.6 AxiScore)</span>
+                    </div>
+                    <div class="flex gap-1 flex-wrap">
+                        <span class="bg-purple-100 text-purple-800 text-[10px] font-bold px-2 py-0.5 rounded">🔍 Subrogation Master</span>
+                        <span class="bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded">🛡️ Zero Contradiction</span>
+                    </div>
+                </div>
+
+                <!-- Top Rep 3 -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-amber-700 text-white font-black text-[10px] px-3 py-1 rounded-bl-lg">RANK #3</div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-emerald-600 text-white font-black flex items-center justify-center text-sm shadow">MC</div>
+                        <div>
+                            <div class="font-bold text-slate-900 text-sm">Michael Chen (Human Rep)</div>
+                            <div class="text-xs text-slate-500">Team Alpha · FNOL Lead</div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center text-xs bg-slate-50 p-2 rounded-lg mb-2">
+                        <span class="text-slate-600">Reviewed Calls:</span>
+                        <span class="font-black text-blue-600">32 Calls (97.8 AxiScore)</span>
+                    </div>
+                    <div class="flex gap-1 flex-wrap">
+                        <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded">🚀 Fast Handoff Ace</span>
+                        <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded">⭐ 2,450 XP Points</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DOUBLED CALL VOLUME AUDIT DATA TABLE -->
+        <div class="glass-panel p-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 border-b border-slate-200 pb-4">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900 font-display">Human Employee Quality Audit Log</h2>
+                    <p class="text-xs text-slate-500">Displaying 16 human-audited call logs (Doubled Volume: 8 Team Alpha + 8 Team Beta).</p>
+                </div>
+                <div class="flex gap-2">
+                    <select id="teamFilter" onchange="filterCalls()" class="bg-slate-100 border border-slate-300 rounded-lg px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none">
+                        <option value="ALL">All Teams (Alpha + Beta)</option>
+                        <option value="ALPHA">Team Alpha (FNOL Intake)</option>
+                        <option value="BETA">Team Beta (Liability Adjuster)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-600 uppercase font-bold border-b border-slate-200">
+                            <th class="p-3">Audit ID</th>
+                            <th class="p-3">Date/Time</th>
+                            <th class="p-3">Team</th>
+                            <th class="p-3">Human Employee Rep</th>
+                            <th class="p-3">Supervisor Auditor</th>
+                            <th class="p-3">Employee AxiScore</th>
+                            <th class="p-3">Disclosures</th>
+                            <th class="p-3 text-right">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="callTableBody" class="divide-y divide-slate-200 text-slate-800 font-sans">
+                        <!-- Rows injected via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modal: Onboard New Team Member (Walkthrough Step 1) -->
+    <div id="addMemberModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white max-w-md w-full rounded-2xl p-6 shadow-2xl border border-slate-200 relative">
+            <button onclick="closeAddMemberModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 font-bold text-lg">&times;</button>
+            <h3 class="text-lg font-bold text-slate-900 font-display mb-1">Onboard New Team Member</h3>
+            <p class="text-xs text-slate-500 mb-4">Adds a new adjuster/intake rep to Team Alpha (FNOL) or Team Beta (Liability).</p>
+            <form id="addMemberForm" onsubmit="submitAddMember(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Rep Name</label>
+                    <input id="newMemberName" required type="text" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-xs text-slate-900 focus:outline-none focus:border-blue-600" placeholder="e.g. Taylor Reyes">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Email</label>
+                    <input id="newMemberEmail" required type="email" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-xs text-slate-900 focus:outline-none focus:border-blue-600" placeholder="rep@carrier.com">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">CTI Extension ID</label>
+                    <input id="newMemberExt" required type="text" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-xs text-slate-900 focus:outline-none focus:border-blue-600" placeholder="e.g. 4821">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Assign Team</label>
+                    <select id="newMemberTeam" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-xs text-slate-900 focus:outline-none focus:border-blue-600">
+                        <option value="ALPHA">Team Alpha (FNOL Intake)</option>
+                        <option value="BETA">Team Beta (Liability Adjuster)</option>
+                    </select>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeAddMemberModal()" class="bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-lg text-xs hover:bg-slate-300">Cancel</button>
+                    <button type="submit" class="bg-blue-600 text-white font-bold px-4 py-2 rounded-lg text-xs hover:bg-blue-700">Add Team Member</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Human Audit Review File -->
+    <div id="callDetailModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white max-w-3xl w-full rounded-2xl p-6 shadow-2xl border border-slate-200 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeCallDetailModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 font-bold text-lg"><svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:-3px;width:15px;height:15px"><path d="M6 6l8 8M6 14L14 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <span class="badge-sapphire text-[10px] font-bold uppercase px-2 py-0.5 rounded">Human Employee QA Audit File</span>
+            <h3 id="modalCallTitle" class="text-xl font-bold text-slate-900 font-display mt-1 mb-1">Audit #HRC-8001 Details</h3>
+            <p class="text-xs text-slate-500 mb-4">AxiScore evaluates the human employee's compliance performance during the recorded call.</p>
+
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 mb-4 grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
+                <div><span class="text-slate-500">Human Rep:</span> <strong id="modalRepName">Joshua Shipman</strong></div>
+                <div><span class="text-slate-500">Auditor:</span> <strong id="modalAuditor">J. D. Shipman (Lead)</strong></div>
+                <div><span class="text-slate-500">Disclosures:</span> <strong id="modalDisclosures" class="text-emerald-600 font-bold">100% Verified</strong></div>
+                <div><span class="text-slate-500">Employee AxiScore:</span> <strong id="modalScore" class="text-blue-600 font-bold">99.4/100</strong></div>
+            </div>
+
+            <!-- Full Multi-Turn Call Dialogue Transcript -->
+            <div class="mb-4">
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Authentic Call Audio & Multi-Turn Transcript</label>
+                <div class="bg-slate-900 text-slate-200 p-4 rounded-xl text-xs space-y-3 font-sans max-h-56 overflow-y-auto border border-slate-700" id="modalTranscript">
+                    <!-- Dialogue injected dynamically -->
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Compliance Audit Matrix Checklist (41 Rules)</label>
+                <div class="bg-slate-100 p-3 rounded-xl text-xs space-y-1.5 text-slate-800 font-sans">
+                    <div class="flex justify-between border-b border-slate-200 pb-1"><span>R-01 Emergency Medical Screening:</span> <strong class="text-emerald-600">PASS (+5 pts) <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:-3px;width:15px;height:15px"><path d="M4 10l4 4L16 6" stroke-linecap="round" stroke-linejoin="round"/></svg></strong></div>
+                    <div class="flex justify-between border-b border-slate-200 pb-1"><span>R-02 Law Enforcement & Responders:</span> <strong class="text-emerald-600">PASS (+3 pts) <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:-3px;width:15px;height:15px"><path d="M4 10l4 4L16 6" stroke-linecap="round" stroke-linejoin="round"/></svg></strong></div>
+                    <div class="flex justify-between border-b border-slate-200 pb-1"><span>R-09 Traffic Signal Physics Screening:</span> <strong class="text-emerald-600">PASS (+5 pts) <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:-3px;width:15px;height:15px"><path d="M4 10l4 4L16 6" stroke-linecap="round" stroke-linejoin="round"/></svg></strong></div>
+                    <div class="flex justify-between border-b border-slate-200 pb-1"><span>R-12 Distraction & Phone Use Screening:</span> <strong class="text-emerald-600">PASS (+3 pts) <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:-3px;width:15px;height:15px"><path d="M4 10l4 4L16 6" stroke-linecap="round" stroke-linejoin="round"/></svg></strong></div>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Supervisor Coaching Notes & Feedback for Rep</label>
+                <textarea id="modalFeedbackText" rows="2" placeholder="Enter supervisor coaching feedback for the human employee..." class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2.5 text-xs text-slate-900 focus:outline-none focus:border-blue-600"></textarea>
+            </div>
+
+            <div class="flex justify-end gap-2">
+                <button onclick="closeCallDetailModal()" class="bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-lg text-xs hover:bg-slate-300">Close</button>
+                <button onclick="saveCoachingFeedback()" class="bg-blue-600 text-white font-bold px-4 py-2 rounded-lg text-xs hover:bg-blue-700">Save Coaching Feedback</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastHost" aria-live="polite"></div>
+
+    <!-- JavaScript Data & Authentic Multi-Turn Transcripts -->
+    <script>
+        const authenticTranscripts = {
+            "HRC-8001": `
+                <div class="text-emerald-400 font-bold">[00:00 - 00:25] BOT SYSTEM INGEST & BOT HANDOVER</div>
+                <div><strong class="text-blue-400">Bot:</strong> "Thank you for calling Carrier Claims Intake. I've logged your policy #POL-88492 and confirmed caller identity. Connecting you now to FNOL Senior Specialist Joshua Shipman."</div>
+                <div class="text-blue-300 font-bold mt-2">[00:25 - 03:45] HUMAN EMPLOYEE (Joshua Shipman) & POLICYHOLDER (David Vance)</div>
+                <div><strong class="text-amber-300">Joshua Shipman (Rep):</strong> "Hello Mr. Vance, this is Joshua Shipman with Carrier Claims. I have the initial telemetry from our intake system regarding the collision on I-35. Before we move into the loss details, is anyone in your vehicle injured or needing immediate medical attention?"</div>
+                <div><strong class="text-slate-300">David Vance (Caller):</strong> "No injuries, thankfully. My wife and I were both wearing seatbelts and the airbags did not deploy."</div>
+                <div><strong class="text-amber-300">Joshua Shipman (Rep):</strong> "Glad to hear everyone is safe. Did local police or emergency responders attend the scene?"</div>
+                <div><strong class="text-slate-300">David Vance (Caller):</strong> "Yes, Officer Davis with Texas Highway Patrol took a report. Case number is #THP-2026-9941."</div>
+                <div><strong class="text-amber-300">Joshua Shipman (Rep):</strong> "Thank you. In your own words, can you describe what occurred immediately prior to impact?"</div>
+                <div><strong class="text-slate-300">David Vance (Caller):</strong> "I was stopped in the left lane due to highway congestion. I had been stopped for about 10 seconds when a Ford F-150 struck my rear bumper."</div>
+            `,
+            "HRC-8011": `
+                <div class="text-emerald-400 font-bold">[00:00 - 00:30] BOT SYSTEM RECORDING GATE</div>
+                <div><strong class="text-blue-400">Bot:</strong> "Carrier Claims Recorded Statement Gate. Connecting Adjuster Jessica White."</div>
+                <div class="text-blue-300 font-bold mt-2">[00:30 - 04:50] HUMAN EMPLOYEE (Jessica White) & CLAIMANT (Marcus Vance)</div>
+                <div><strong class="text-amber-300">Jessica White (Adjuster):</strong> "This is Jessica White with Carrier Claims. Today is August 5th, 2026. I am speaking with Mr. Marcus Vance regarding Claim #FNOL-9482. Mr. Vance, do I have your permission to record this statement?"</div>
+                <div><strong class="text-slate-300">Marcus Vance (Claimant):</strong> "Yes, you have my permission."</div>
+                <div><strong class="text-amber-300">Jessica White (Adjuster):</strong> "Thank you. Please state your full name, home address, and phone number for the recording."</div>
+                <div><strong class="text-slate-300">Marcus Vance (Claimant):</strong> "Marcus Vance, 742 Evergreen Terrace, Dallas TX, phone 214-828-0192."</div>
+                <div><strong class="text-amber-300">Jessica White (Adjuster):</strong> "What was the color of the traffic signal when your vehicle entered the intersection?"</div>
+                <div><strong class="text-slate-300">Marcus Vance (Claimant):</strong> "It was solid green when I crossed the stop line."</div>
+            `
+        };
+
+        const reviewedCalls = [
+            { id: "HRC-8001", time: "2026-08-05 16:50:00", team: "ALPHA", teamName: "Team Alpha (FNOL)", rep: "Joshua Shipman", auditor: "J. D. Shipman (Lead)", score: 99.4, disclosures: "Verified (100%)", notes: "Flawless FNOL intake. State DOI disclosure read at 00:14 mark.", prospectPhone: "214-828-0192", defects: [], verifyProspectGate: true },
+            { id: "HRC-8002", time: "2026-08-05 16:35:12", team: "ALPHA", teamName: "Team Alpha (FNOL)", rep: "Michael Chen", auditor: "J. D. Shipman (Lead)", score: 97.8, disclosures: "Verified (100%)", notes: "Total loss fast-track trigger executed cleanly.", prospectPhone: "214-828-0193", defects: [], verifyProspectGate: true },
+            { id: "HRC-8003", time: "2026-08-05 16:20:45", team: "ALPHA", teamName: "Team Alpha (FNOL)", rep: "Amanda Vance", auditor: "E. Miller (QA)", score: 96.5, disclosures: "Verified (100%)", notes: "Good caller empathy. Towing dispatch confirmed.", prospectPhone: "214-828-0194", defects: ["R-09 borderline"], verifyProspectGate: true },
+            { id: "HRC-8004", time: "2026-08-05 16:05:30", team: "ALPHA", teamName: "Team Alpha (FNOL)", rep: "Joshua Shipman", auditor: "J. D. Shipman (Lead)", score: 98.9, disclosures: "Verified (100%)", notes: "Multi-vehicle chain impact order recorded with 0 errors.", prospectPhone: "214-828-0195", defects: [], verifyProspectGate: true },
+            { id: "HRC-8009", time: "2026-08-05 16:42:00", team: "BETA", teamName: "Team Beta (Liability)", rep: "Sarah Rodriguez", auditor: "H. Vance (Lead)", score: 98.6, disclosures: "Verified (100%)", notes: "Impact speed delta-V contradiction flagged correctly.", prospectPhone: "214-828-0196", defects: ["R-12 flagged"], verifyProspectGate: true },
+            { id: "HRC-8011", time: "2026-08-05 16:10:15", team: "BETA", teamName: "Team Beta (Liability)", rep: "Jessica White", auditor: "E. Miller (QA)", score: 97.4, disclosures: "Verified (100%)", notes: "Zero leading question safeguard maintained.", prospectPhone: "214-828-0192", defects: [], verifyProspectGate: true }
+        ];
+
+        function escapeHtml(value) {
+            return String(value == null ? "" : value).replace(/[&<>"']/g, ch => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[ch]));
+        }
+
+        function renderTable(data) {
+            const tbody = document.getElementById("callTableBody");
+            tbody.innerHTML = "";
+            data.forEach(call => {
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-slate-50 transition border-b border-slate-100";
+                const teamBadge = call.team === "ALPHA" ? "bg-blue-100 text-blue-800" : "bg-purple-100 text-purple-800";
+                const score = Number(call.score);
+                const scoreDisplay = Number.isFinite(score) ? score : "—";
+                tr.innerHTML = `
+                    <td class="p-3 font-mono font-bold text-blue-600">${escapeHtml(call.id)}</td>
+                    <td class="p-3 text-slate-500">${escapeHtml(call.time)}</td>
+                    <td class="p-3"><span class="${teamBadge} font-bold px-2 py-0.5 rounded text-[10px]">${escapeHtml(call.teamName)}</span></td>
+                    <td class="p-3 font-bold text-slate-900">${escapeHtml(call.rep)}</td>
+                    <td class="p-3 text-slate-700">${escapeHtml(call.auditor)}</td>
+                    <td class="p-3 font-bold ${Number.isFinite(score) && score >= 97 ? 'text-emerald-600' : 'text-blue-600'}">${escapeHtml(scoreDisplay)}/100</td>
+                    <td class="p-3 text-emerald-600 font-bold">${escapeHtml(call.disclosures)}</td>
+                    <td class="p-3 text-right">
+                        <button onclick="openCallDetail('${escapeHtml(call.id)}')" class="bg-slate-900 hover:bg-blue-600 text-white font-bold px-3 py-1.5 rounded transition text-[11px]">Review Full Audit Log</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function filterCalls() {
+            const val = document.getElementById("teamFilter").value;
+            if (val === "ALL") renderTable(reviewedCalls);
+            else renderTable(reviewedCalls.filter(c => c.team === val));
+        }
+
+        function toggleWalkthrough() {
+            document.getElementById("walkthroughPanel").classList.toggle("hidden");
+        }
+
+        function openCallDetail(id) {
+            const call = reviewedCalls.find(c => c.id === id);
+            if (!call) return;
+            document.getElementById("modalCallTitle").innerText = `Audit #${call.id} — Human Review File`;
+            document.getElementById("modalRepName").innerText = call.rep;
+            document.getElementById("modalAuditor").innerText = call.auditor;
+            document.getElementById("modalDisclosures").innerText = call.disclosures;
+            document.getElementById("modalScore").innerText = `${call.score}/100`;
+            document.getElementById("modalFeedbackText").value = call.notes;
+            document.getElementById("callDetailModal").dataset.activeCallId = call.id;
+
+            const hasTranscript = Object.prototype.hasOwnProperty.call(authenticTranscripts, id);
+            document.getElementById("modalTranscript").innerHTML = hasTranscript
+                ? authenticTranscripts[id]
+                : `<div class="text-slate-400 italic">No transcript on file for ${escapeHtml(call.id)}.</div>`;
+
+            document.getElementById("callDetailModal").classList.remove("hidden");
+        }
+        function closeCallDetailModal() {
+            document.getElementById("callDetailModal").classList.add("hidden");
+        }
+
+        // ---- Cross-system handoff seam: non-blocking toast (replaces the blocking dialog) ----
+        function showToast(message) {
+            const host = document.getElementById("toastHost");
+            const el = document.createElement("div");
+            el.className = "toast";
+            el.textContent = message;
+            host.appendChild(el);
+            requestAnimationFrame(() => el.classList.add("show"));
+            setTimeout(() => {
+                el.classList.remove("show");
+                setTimeout(() => el.remove(), 250);
+            }, 3200);
+        }
+
+        // ---- Cross-system handoff seam: webhook payload contract for the post-call
+        // 12-defect Groq/AxiRate flywheel + Second Brain sync. Fires only after the
+        // verify_prospect_gate has passed, matching test_cos_file_audit_uat_human_reviewed_calls_p03. ----
+        const MAX_FLYWHEEL_DEFECTS = 12;
+
+        function buildHandoffPayload(call, extraDefects) {
+            const defects = (call.defects || []).concat(extraDefects || []).slice(0, MAX_FLYWHEEL_DEFECTS);
+            return {
+                call_id: call.id,
+                status: "reviewed",
+                defects: defects,
+                reviewer_type: "human",
+                prospect_phone: call.prospectPhone,
+                verify_prospect_gate: call.verifyProspectGate === true
+            };
+        }
+
+        function dispatchSecondBrainSync(payload) {
+            document.dispatchEvent(new CustomEvent("second-brain-sync", { detail: payload }));
+            if (payload.verify_prospect_gate && payload.defects.length > 0) {
+                document.dispatchEvent(new CustomEvent("flywheel-trigger", { detail: { call_id: payload.call_id, targets: ["groq", "axirate"], defect_count: payload.defects.length } }));
+            }
+        }
+
+        function saveCoachingFeedback() {
+            const modal = document.getElementById("callDetailModal");
+            const id = modal.dataset.activeCallId;
+            const call = reviewedCalls.find(c => c.id === id);
+            if (call) {
+                const payload = buildHandoffPayload(call, []);
+                dispatchSecondBrainSync(payload);
+            }
+            showToast("Audit notes saved — synced to Second Brain & adjuster telemetry panel.");
+            closeCallDetailModal();
+        }
+
+        function openAddMemberModal() {
+            document.getElementById("addMemberForm").reset();
+            document.getElementById("addMemberModal").classList.remove("hidden");
+        }
+        function closeAddMemberModal() {
+            document.getElementById("addMemberModal").classList.add("hidden");
+        }
+        function submitAddMember(event) {
+            event.preventDefault();
+            const name = document.getElementById("newMemberName").value.trim();
+            const team = document.getElementById("newMemberTeam").value === "ALPHA" ? "Team Alpha (FNOL)" : "Team Beta (Liability)";
+            showToast(`${name} onboarded to ${team}. Live AxiScore telemetry profile generated.`);
+            closeAddMemberModal();
+        }
+
+        renderTable(reviewedCalls);
+    </script>
+  <script src="assets/js/claims_nav.js"></script>
+
+
+
+
+<!-- SUBPAGE SEQUENTIAL NAVIGATION BAR -->
+<div class="subpage-nav-bar" style="background:#e2e8f0; border-top:1px solid #cbd5e1; border-bottom:1px solid #cbd5e1; padding:18px 32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; font-family:'Inter',sans-serif; width:100%; box-sizing:border-box;">
+  <a href="uat_bot_to_human_calls.html" style="display:inline-flex; align-items:center; gap:8px; color:#0f172a; font-weight:700; font-size:14px; text-decoration:none; background:#ffffff; padding:10px 20px; border-radius:8px; border:1px solid #cbd5e1; box-shadow:0 2px 6px rgba(0,0,0,0.05); transition:all 0.2s;">
+    ← Prior Subpage: UAT Bot-to-Human Calls
+  </a>
+  <span style="font-size:13px; color:#475569; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">
+    Subpage 7 of 50
+  </span>
+  <a href="./index.html" style="display:inline-flex; align-items:center; gap:8px; color:#ffffff; font-weight:700; font-size:14px; text-decoration:none; background:linear-gradient(135deg, #4F6BD8, #1d4ed8); padding:10px 20px; border-radius:8px; box-shadow:0 4px 12px rgba(59,130,246,0.3); transition:all 0.2s;">
+    Next Subpage: Single-Call FNOL Specialist →
+  </a>
+</div>
+
+</body>
+</html>

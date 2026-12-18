@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350" width="960" height="350" role="img" aria-label="Proportional Collision Scene Diagram (IV, CV1, NCV)">
+  <defs>
+    <linearGradient id="bgFnol" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#081029"/>
+      <stop offset="100%" stop-color="#0E1B42"/>
+    </linearGradient>
+    <marker id="dirArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#87F5B5"/>
+    </marker>
+  </defs>
+  <rect width="960" height="350" rx="16" fill="url(#bgFnol)" stroke="#29408A" stroke-width="1.5"/>
+  <text x="36" y="44" fill="#FFFFFF" font-family="Georgia, serif" font-size="21" font-weight="700">Proportional Intersection Loss Diagram — IV / CV1 / NCV Standard</text>
+  <text x="36" y="68" fill="#CFD8E8" font-family="Segoe UI, Arial, sans-serif" font-size="13">Time of Loss: 07:45 AM (07:45) · Left/Right Oriented from Forward Travel Direction</text>
+  <rect x="694" y="22" width="230" height="30" rx="15" fill="#15275E" stroke="#4F6BD8" stroke-width="1.2"/>
+  <text x="809" y="42" text-anchor="middle" fill="#87F5B5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700">TOL: 07:45 AM (07:45 24-HR)</text>
+
+  <!-- Intersection Canvas -->
+  <rect x="36" y="90" width="580" height="220" rx="12" fill="#0B1536" stroke="#243B82" stroke-width="1.5"/>
+  <!-- Roadway lanes -->
+  <rect x="36" y="164" width="580" height="76" fill="#132252"/>
+  <rect x="284" y="90" width="84" height="220" fill="#132252"/>
+  <line x1="36" y1="202" x2="284" y2="202" stroke="#4F6BD8" stroke-dasharray="8,6" stroke-width="1.5"/>
+  <line x1="368" y1="202" x2="616" y2="202" stroke="#4F6BD8" stroke-dasharray="8,6" stroke-width="1.5"/>
+  <line x1="326" y1="90" x2="326" y2="164" stroke="#4F6BD8" stroke-dasharray="8,6" stroke-width="1.5"/>
+  <line x1="326" y1="240" x2="326" y2="310" stroke="#4F6BD8" stroke-dasharray="8,6" stroke-width="1.5"/>
+
+  <!-- North Indicator -->
+  <circle cx="70" cy="122" r="16" fill="#15275E" stroke="#8EA4FF" stroke-width="1.2"/>
+  <text x="70" y="127" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">N↑</text>
+
+  <!-- Insured Vehicle (IV) traveling Eastbound: Front-Right corner touches CV1 Front-Left corner -->
+  <g id="vehicle-iv">
+    <rect x="216" y="208" width="92" height="42" rx="8" fill="#1B337A" stroke="#87F5B5" stroke-width="2"/>
+    <text x="262" y="233" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">IV</text>
+    <text x="224" y="203" fill="#87F5B5" font-family="Segoe UI, Arial, sans-serif" font-size="10">L (Driver)</text>
+    <text x="224" y="263" fill="#CFD8E8" font-family="Segoe UI, Arial, sans-serif" font-size="10">R (Pass.)</text>
+    <line x1="176" y1="229" x2="210" y2="229" stroke="#87F5B5" stroke-width="2" marker-end="url(#dirArrow)"/>
+  </g>
+
+  <!-- Claimant Vehicle 1 (CV1) traveling Northbound: Front-Left corner touches IV Front-Right corner -->
+  <g id="vehicle-cv1">
+    <rect x="308" y="226" width="42" height="76" rx="8" fill="#2A245E" stroke="#F59E0B" stroke-width="2"/>
+    <text x="329" y="268" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">CV1</text>
+    <line x1="329" y1="308" x2="329" y2="294" stroke="#87F5B5" stroke-width="2" marker-end="url(#dirArrow)"/>
+  </g>
+
+  <!-- Point of Impact (POI) strictly on touching corners (IV Front-Right / CV1 Front-Left) -->
+  <circle cx="308" cy="242" r="9" fill="#EF4444" fill-opacity="0.35" stroke="#FCA5A5" stroke-width="2"/>
+  <circle cx="308" cy="242" r="3.5" fill="#FFFFFF"/>
+  <text x="360" y="248" fill="#FCA5A5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700">← Corner POI</text>
+
+  <!-- Non-Contact Witness Vehicle (NCV) stopped Westbound -->
+  <g id="vehicle-ncv">
+    <rect x="424" y="169" width="88" height="38" rx="8" fill="#16244F" stroke="#94A3B8" stroke-dasharray="4,3" stroke-width="1.5"/>
+    <text x="468" y="193" text-anchor="middle" fill="#CFD8E8" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">NCV</text>
+  </g>
+
+  <!-- Legend Card -->
+  <rect x="636" y="90" width="288" height="220" rx="12" fill="#0F1E4A" stroke="#4F6BD8" stroke-width="1.5"/>
+  <text x="654" y="118" fill="#FFFFFF" font-family="Georgia, serif" font-size="15" font-weight="700">Verified Scene Legend</text>
+  <text x="654" y="146" fill="#87F5B5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">IV — Insured Vehicle</text>
+  <text x="654" y="164" fill="#CFD8E8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Eastbound · Front-right corner POI</text>
+  <text x="654" y="192" fill="#F59E0B" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">CV1 — Claimant Vehicle 1</text>
+  <text x="654" y="210" fill="#CFD8E8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Northbound · Front-left corner POI</text>
+  <text x="654" y="238" fill="#CFD8E8" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">NCV — Non-Contact Vehicle</text>
+  <text x="654" y="256" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">Stopped witness · Zero contact</text>
+  <text x="654" y="288" fill="#8EA4FF" font-family="Segoe UI, Arial, sans-serif" font-size="11">Stated facts only · Unverified speed omitted</text>
+
+  <text x="36" y="334" fill="#8EA4FF" font-family="Segoe UI, Arial, sans-serif" font-size="11.5">AI Agent Angel.com · Clerical Loss Scene Reconstruction · Human Adjuster Adjudicates Liability</text>
+  <text x="924" y="334" text-anchor="end" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Dub Hujar Ventures LLC</text>
+</svg>

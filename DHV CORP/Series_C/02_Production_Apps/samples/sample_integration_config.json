@@ -1,0 +1,25 @@
+{
+  "integrationName": "QuickBooks to AgentAngel Claims Sync",
+  "version": "1.0.0",
+  "sourceConnector": {
+    "type": "REST_API",
+    "endpoint": "/api/v1/invoices",
+    "authType": "API_KEY"
+  },
+  "targetConnector": {
+    "type": "WEBHOOK",
+    "endpoint": "/webhook/claims/intake",
+    "authType": "BEARER"
+  },
+  "mappingRules": [
+    { "sourceField": "cust_id", "targetField": "claimantId", "transform": "direct" },
+    { "sourceField": "full_name", "targetField": "claimantName", "transform": "trim" },
+    { "sourceField": "e_mail", "targetField": "claimantEmail", "transform": "lowercase" },
+    { "sourceField": "amt_loss", "targetField": "estimatedLossAmount", "transform": "to_number" },
+    { "sourceField": "ssn_tax_id", "targetField": "taxIdentifier", "transform": "mask_pii" }
+  ],
+  "validationRules": {
+    "requiredFields": ["claimantId", "claimantName", "estimatedLossAmount"]
+  },
+  "strictMode": true
+}

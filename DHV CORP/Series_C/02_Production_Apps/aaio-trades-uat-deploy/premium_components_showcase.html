@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Components Showcase | AgentAngel.io</title>
+  <link rel="icon" href="../aiagentangel-com/assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png">
+  <link rel="stylesheet" href="css/premium_primitives.css">
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body class="premium-showcase">
+  <header>
+    <h1 class="hero-title">AgentAngel Premium Components Showcase</h1>
+    <p class="text-muted">Reusable UI primitives powering the AgentAngel.io product suite.</p>
+  </header>
+
+  <nav aria-label="cross-journey navigation">
+    <a href="index.html">Home</a>
+    <a href="calls.html">Calls</a>
+    <a href="contact.html">Contact</a>
+    <a href="claims.html">Claims Auditor</a>
+  </nav>
+
+  <main>
+    <section class="premium-card" id="callback-widget" data-component="callback-widget">
+      <h2>Callback Widget</h2>
+      <p>Request a callback from an AgentAngel voice specialist.</p>
+      <a class="premium-btn" id="requestCallbackBtn" href="tel:+17543342877" data-cta-step="1">Request Callback</a>
+      <a class="premium-btn premium-btn-secondary" id="requestCallbackFormLink" href="contact.html#form" data-cta-step="2">Or send details &rarr;</a>
+      <div id="callbackStatus" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="premium-card" id="adversarial-persona-sim" data-component="adversarial-persona-sim">
+      <h2>Adversarial Persona &amp; Multi-Turn Stress Simulation</h2>
+      <p>Internal QA harness for interrupted speech, mid-sentence digit corrections, EN/ES code-switching,
+         noisy roadside audio, and SMB price objections. Mirrors the deterministic logic exercised in
+         <code>tests/test_cos_file_audit_premium_components_showcase_p04.js</code>.</p>
+      <ul id="simFindings" aria-label="simulation findings"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 AgentAngel. All rights reserved.</p>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      var MAX_INPUT = 2000;
+      var WORDS = {
+        zero: '0', oh: '0', one: '1', two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9',
+        cero: '0', uno: '1', una: '1', dos: '2', tres: '3', cuatro: '4', cinco: '5', seis: '6', siete: '7', ocho: '8', nueve: '9'
+      };
+      var CORRECTION = /\b(?:no wait|i mean|sorry|actually|perdon|digo|mejor dicho|quiero decir)\b/i;
+      var ES_HINTS = ['hola', 'necesito', 'grua', 'por', 'favor', 'gracias', 'estoy', 'carro', 'ayuda', 'numero', 'mi', 'el', 'la', 'una', 'cuesta', 'muy', 'caro', 'no', 'puedo', 'pagar'];
+      var EN_HINTS = ['the', 'i', 'my', 'need', 'tow', 'help', 'please', 'thanks', 'is', 'at', 'on', 'and', 'number', 'too', 'expensive', 'wait', 'am', 'highway'];
+      var OBJECTION = /too (?:expensive|much)|cant afford|cheaper|discount|a lot of money|muy caro|demasiado|no puedo pagar|mas barato|descuento|\bcaro\b/i;
+
+      function sanitizeInput(value) {
+        if (typeof value !== 'string') return '';
+        var s = value.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, ' ');
+        s = s.replace(/<[^>]*>/g, ' ').replace(/\[[^\]]*\]/g, ' ');
+        s = s.replace(/\b(?:uh+|um+|eh+|este|ehh)\b/gi, ' ');
+        return s.replace(/\s+/g, ' ').trim().slice(0, MAX_INPUT);
+      }
+
+      function detectPriceObjection(text) { return OBJECTION.test(sanitizeInput(text)); }
+
+      function detectLanguage(text) {
+        var tokens = sanitizeInput(text).toLowerCase().split(/[^a-z]+/).filter(Boolean);
+        var es = 0, en = 0, i;
+        for (i = 0; i < tokens.length; i++) {
+          if (ES_HINTS.indexOf(tokens[i]) !== -1) es++;
+          if (EN_HINTS.indexOf(tokens[i]) !== -1) en++;
+        }
+        if (!es && !en) return 'unknown';
+        if (es && en && Math.min(es, en) / Math.max(es, en) >= 0.34) return 'mixed';
+        return es > en ? 'es' : 'en';
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        var btn = document.getElementById('requestCallbackBtn');
+        var status = document.getElementById('callbackStatus');
+        if (btn && status) {
+          btn.addEventListener('click', function () {
+            status.textContent = 'Connecting you now. A specialist will pick up shortly.';
+          });
+        }
+
+        var findings = document.getElementById('simFindings');
+        if (findings) {
+          var samples = [
+            'That is too expensive for my small shop',
+            'hola necesito ayuda por favor, estoy en el carro',
+            'I need ayuda por favor, my carro is broken'
+          ];
+          samples.forEach(function (sample) {
+            var li = document.createElement('li');
+            li.textContent = sample + ' -> lang=' + detectLanguage(sample) + ', priceObjection=' + detectPriceObjection(sample);
+            findings.appendChild(li);
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

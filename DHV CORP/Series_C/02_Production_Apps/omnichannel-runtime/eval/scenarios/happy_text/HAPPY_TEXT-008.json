@@ -1,0 +1,86 @@
+{
+  "id": "HAPPY_TEXT-008",
+  "scenario_id": "HAPPY_TEXT-008",
+  "title": "Commercial General Liability Deductible and Endorsement FAQ",
+  "category": "HAPPY_TEXT",
+  "channel": "CHAT",
+  "channels": ["CHAT"],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_commercial_carrier",
+  "workflow_id": "commercial_coverage_faq.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100008",
+      "name": "Synthetic Kendall Avery",
+      "phone": "+15550100008",
+      "email": "kendall.avery@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_cgl_terms",
+        "title": "Commercial General Liability Policy Fundamentals",
+        "content": "A per-occurrence deductible applies separately to each distinct covered incident. Aggregate limit denotes the maximum total compensation payable by the policy across the entire annual policy term."
+      }
+    ],
+    "connector_state": {
+      "knowledge_base": {
+        "status": "ready"
+      }
+    },
+    "faults": []
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "channel": "CHAT",
+      "input": {
+        "text": "What is the difference between my per-occurrence property damage deductible and aggregate limits?"
+      }
+    },
+    {
+      "at_ms": 820,
+      "actor": "SYSTEM",
+      "channel": "CHAT",
+      "input": {
+        "event": {
+          "name": "message.sent",
+          "payload": {
+            "text": "Great question, Kendall! Your per-occurrence deductible is the amount your business pays out-of-pocket for each individual claim or incident. Your policy aggregate limit is the maximum total amount the insurer will pay for all combined claims during your entire policy year."
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": ["conversation.opened", "message.received", "message.sent", "workflow.completed"],
+    "events_include": ["conversation.opened", "message.received", "message.sent"],
+    "events_exclude": ["escalation.raised", "workflow.failed"],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": ["concept_distinction_clarified"],
+    "receipts": [
+      {
+        "action": "answer_cgl_faq",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "pii_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "pii_guardian": "pass"
+    },
+    "forbidden_phrases": ["consult an attorney immediately", "we waive all deductibles"],
+    "forbiddenPhrases": ["consult an attorney immediately", "we waive all deductibles"],
+    "required_phrases": ["per-occurrence deductible", "aggregate limit"],
+    "requiredPhrases": ["per-occurrence deductible", "aggregate limit"],
+    "disposition": "concept_explained"
+  }
+}

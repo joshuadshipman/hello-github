@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIAgentAngel.com — 3D Spatial Claims Workflow &amp; AxiRate Architecture Suite</title>
+<link rel="stylesheet" href="assets/fonts/dhv-type.css">
+<style>
+  :root {
+    --midnight-deep: #060D24;
+    --midnight: #0F1E4A;
+    --midnight-panel: #132357;
+    --periwinkle: #4F6BD8;
+    --periwinkle-soft: #93ADFF;
+    --sapphire: #2563EB;
+    --cool-slate: #CFD8E8;
+    --slate-soft: #DCE4F2;
+    --teal-positive: #0D9488;
+    --mint: #6EE7B7;
+    --crimson: #F59E0B;
+    --rose: #FCA5A5;
+    --amber: #F59E0B;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 42%, #15296B 0%, #0B163B 55%, #050A1F 100%);
+    font-family: 'Public Sans', system-ui;
+    color: #F8FAFC;
+    user-select: none;
+  }
+
+  /* 3D Spatial Environment Backdrop */
+  .spatial-ambient-floor {
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 50% 50%, rgba(79, 107, 216, 0.16) 0%, transparent 60%),
+      linear-gradient(rgba(147, 173, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(147, 173, 255, 0.05) 1px, transparent 1px);
+    background-size: 100% 100%, 96px 96px, 96px 96px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Minimal Floating Glass HUD Header (Directive E6 / F1) */
+  .spatial-hud-top {
+    position: fixed;
+    top: 14px;
+    left: 20px;
+    right: 20px;
+    height: 62px;
+    background: rgba(11, 22, 59, 0.86);
+    backdrop-filter: blur(16px);
+    border: 1.5px solid rgba(147, 173, 255, 0.35);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 2000;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  }
+  .hud-brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+  .hud-brand-lockup img {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.7));
+  }
+  .hud-wordmark {
+    font-family: 'Barlow', system-ui;
+    font-size: 23px;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+  }
+  .hud-wordmark .ai { color: #93ADFF; }
+  .hud-wordmark .pill {
+    font-family: 'Public Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 900;
+    background: #DCE4F2;
+    color: #0F1E4A;
+    padding: 2px 8px;
+    border-radius: 999px;
+    vertical-align: middle;
+    margin-left: 4px;
+  }
+  .hud-tagline {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #DCE4F2;
+    white-space: nowrap;
+  }
+  .hud-tagline span { color: #93ADFF; font-weight: 900; }
+
+  .hud-constellation-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-node-btn {
+    background: rgba(22, 43, 110, 0.75);
+    border: 1.5px solid rgba(147, 173, 255, 0.35);
+    color: #DCE4F2;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    white-space: nowrap;
+  }
+  .nav-node-btn:hover {
+    background: rgba(79, 107, 216, 0.45);
+    border-color: #FFFFFF;
+    color: #FFFFFF;
+  }
+  .nav-node-btn.active {
+    background: linear-gradient(135deg, #4F6BD8 0%, #2563EB 100%);
+    border-color: #A7F3D0;
+    color: #FFFFFF;
+    box-shadow: 0 0 16px rgba(79, 107, 216, 0.65);
+  }
+
+  .hud-flight-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .flight-btn {
+    background: #4F6BD8;
+    color: #FFFFFF;
+    border: 1.5px solid #93ADFF;
+    padding: 7px 15px;
+    border-radius: 999px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .flight-btn:hover { background: #2563EB; border-color: #FFFFFF; }
+  .flight-btn.ghost {
+    background: rgba(15, 30, 74, 0.85);
+    color: #93ADFF;
+  }
+
+  /* 3D Camera Viewport & World Matrix */
+  #spatial-viewport {
+    position: fixed;
+    inset: 0;
+    perspective: 1400px;
+    overflow: hidden;
+    z-index: 10;
+    cursor: grab;
+  }
+  #spatial-viewport:active { cursor: grabbing; }
+
+  #spatial-world {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 6400px;
+    height: 4200px;
+    margin-left: -3200px;
+    margin-top: -2100px;
+    transform-style: preserve-3d;
+    transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  /* AntV G6 Style Animated Spline Conduits */
+  .g6-conduit-layer {
+    position: absolute;
+    inset: 0;
+    width: 6400px;
+    height: 4200px;
+    pointer-events: none;
+    z-index: 1;
+  }
+  @keyframes pulseFlow {
+    to { stroke-dashoffset: -120; }
+  }
+  .conduit-glow {
+    stroke: rgba(79, 107, 216, 0.28);
+    stroke-width: 18;
+    fill: none;
+    stroke-linecap: round;
+  }
+  .conduit-core {
+    stroke: #93ADFF;
+    stroke-width: 4.5;
+    stroke-dasharray: 18 12;
+    fill: none;
+    animation: pulseFlow 3.2s linear infinite;
+  }
+  .conduit-branch {
+    stroke: rgba(147, 173, 255, 0.55);
+    stroke-width: 3;
+    stroke-dasharray: 10 8;
+    fill: none;
+    animation: pulseFlow 2.4s linear infinite;
+  }
+
+  /* Central 3D Headset + Halo Ecosystem Command Hub */
+  .central-angel-hub {
+    position: absolute;
+    left: 3200px;
+    top: 1120px;
+    width: 1120px;
+    height: 440px;
+    margin-left: -560px;
+    margin-top: -220px;
+    background: radial-gradient(circle at 50% 42%, rgba(25, 49, 120, 0.96) 0%, rgba(11, 22, 59, 0.98) 74%);
+    border: 3px solid #93ADFF;
+    border-radius: 220px;
+    box-shadow:
+      0 0 90px rgba(79, 107, 216, 0.55),
+      0 35px 80px rgba(0, 0, 0, 0.7),
+      inset 0 0 45px rgba(147, 173, 255, 0.25);
+    display: flex;
+    align-items: center;
+    padding: 32px 54px;
+    gap: 36px;
+    z-index: 5;
+    cursor: pointer;
+    transform: translateZ(40px);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  .central-angel-hub:hover {
+    box-shadow: 0 0 120px rgba(147, 173, 255, 0.8), 0 40px 90px rgba(0, 0, 0, 0.75);
+  }
+  .central-medallion-ring {
+    width: 270px;
+    height: 270px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(79, 107, 216, 0.38) 0%, rgba(9, 19, 48, 0.95) 72%);
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 0 48px rgba(255, 255, 255, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .central-medallion-ring img {
+    width: 236px;
+    height: 236px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 24px rgba(255, 255, 255, 0.85));
+  }
+
+  /* 3 PILLAR CONSTELLATION HUBS (Organic Circular / Orbital Spatial Anchors) */
+  .pillar-constellation-hub {
+    position: absolute;
+    width: 920px;
+    height: 580px;
+    margin-left: -460px;
+    margin-top: -290px;
+    background: linear-gradient(155deg, rgba(15, 30, 74, 0.96) 0%, rgba(9, 19, 50, 0.98) 100%);
+    border: 3px solid #93ADFF;
+    border-radius: 36px;
+    box-shadow: 0 30px 75px rgba(0, 0, 0, 0.68), 0 0 50px rgba(79, 107, 216, 0.35);
+    padding: 26px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 4;
+    cursor: pointer;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .pillar-constellation-hub:hover,
+  .pillar-constellation-hub.active-focus {
+    border-color: #A7F3D0;
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.35), 0 36px 90px rgba(0, 0, 0, 0.78);
+  }
+  .pillar-hero-plate {
+    width: 100%;
+    height: 310px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid rgba(147, 173, 255, 0.45);
+    background: #070F29;
+    position: relative;
+  }
+  .pillar-hero-plate img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .pillar-subnode-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .pillar-mini-chip {
+    background: rgba(22, 43, 110, 0.85);
+    border: 1.5px solid #4F6BD8;
+    border-radius: 12px;
+    padding: 8px 10px;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 800;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .pillar-mini-chip:hover {
+    background: #4F6BD8;
+    border-color: #FFFFFF;
+    transform: translateY(-2px);
+  }
+
+  /* 12 FRACTAL SUB-NODES (High-Resolution 980x620 Visual Infographic Frames Nested at Scale 0.44) */
+  .fractal-subnode {
+    position: absolute;
+    width: 980px;
+    height: 620px;
+    margin-left: -490px;
+    margin-top: -310px;
+    background: linear-gradient(155deg, #0F1E4A 0%, #13255C 60%, #0B163B 100%);
+    border: 3px solid #93ADFF;
+    border-radius: 28px;
+    box-shadow: 0 26px 64px rgba(0, 0, 0, 0.68), inset 0 0 32px rgba(79, 107, 216, 0.18);
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 6;
+    cursor: pointer;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .fractal-subnode.slate-theme {
+    background: linear-gradient(155deg, #DCE4F2 0%, #CFD8E8 100%);
+    color: #0F1E4A;
+    border-color: #4F6BD8;
+  }
+  .fractal-subnode:hover,
+  .fractal-subnode.active-focus {
+    border-color: #34D399;
+    box-shadow: 0 0 0 6px rgba(52, 211, 153, 0.35), 0 36px 88px rgba(0, 0, 0, 0.82);
+  }
+
+  .subnode-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    border-bottom: 1.5px solid rgba(147, 173, 255, 0.25);
+    padding-bottom: 12px;
+  }
+  .slate-theme .subnode-top {
+    border-bottom-color: rgba(15, 30, 74, 0.15);
+  }
+  .subnode-kicker {
+    display: inline-block;
+    background: #4F6BD8;
+    color: #FFFFFF;
+    font-family: 'Barlow', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    padding: 4px 12px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .slate-theme .subnode-kicker {
+    background: #0F1E4A;
+    color: #93ADFF;
+  }
+  .subnode-title {
+    font-family: 'Barlow', system-ui;
+    font-size: 27px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-top: 6px;
+    line-height: 1.15;
+  }
+  .slate-theme .subnode-title { color: #0F1E4A; }
+  .subnode-desc {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #CBD5E1;
+    margin-top: 3px;
+  }
+  .slate-theme .subnode-desc { color: #1E293B; }
+
+  .subnode-visual-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 18px;
+    flex: 1;
+    margin: 14px 0;
+    align-items: stretch;
+    min-height: 0;
+  }
+  .subnode-plate-box {
+    background: #070F29;
+    border: 2px solid rgba(147, 173, 255, 0.38);
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 12px;
+    position: relative;
+  }
+  .subnode-plate-box img {
+    width: 100%;
+    height: 245px;
+    object-fit: contain;
+    border-radius: 10px;
+    display: block;
+  }
+  .subnode-telemetry-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .subnode-kpi-card {
+    background: rgba(9, 19, 48, 0.9);
+    border: 1.5px solid rgba(147, 173, 255, 0.35);
+    border-radius: 14px;
+    padding: 12px 16px;
+  }
+  .slate-theme .subnode-kpi-card {
+    background: #0F1E4A;
+    color: #FFFFFF;
+    border-color: #4F6BD8;
+  }
+  .kpi-num {
+    font-family: 'Barlow', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.05;
+  }
+  .kpi-txt {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #E2E8F0;
+    margin-top: 3px;
+  }
+
+  .subnode-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(147, 173, 255, 0.24);
+    padding-top: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #93ADFF;
+  }
+  .slate-theme .subnode-bottom {
+    border-top-color: rgba(15, 30, 74, 0.15);
+    color: #0F1E4A;
+  }
+
+  /* Bottom Spatial Mini-Map & 16-Stop Timeline Dock */
+  .spatial-hud-bottom {
+    position: fixed;
+    bottom: 14px;
+    left: 20px;
+    right: 20px;
+    height: 54px;
+    background: rgba(11, 22, 59, 0.88);
+    backdrop-filter: blur(16px);
+    border: 1.5px solid rgba(147, 173, 255, 0.35);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    z-index: 2000;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  }
+  .dock-stop-strip {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    overflow-x: auto;
+  }
+  .dock-dot {
+    background: rgba(22, 43, 110, 0.8);
+    border: 1px solid rgba(147, 173, 255, 0.4);
+    color: #CBD5E1;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  .dock-dot:hover {
+    background: #4F6BD8;
+    color: #FFFFFF;
+  }
+  .dock-dot.active {
+    background: #0D9488;
+    color: #052E16;
+    border-color: #A7F3D0;
+    font-weight: 900;
+  }
+
+    /* CLAIMS-SUITE-2027-ENTERPRISE-FLIP-AND-3VIEWPORT-LOCK */
+    .m-cell10 { cursor: pointer; transition: transform 0.12s ease, box-shadow 0.12s ease; }
+    .m-cell10:hover, .m-cell:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(0,0,0,0.35); }
+    .m-cell10.cell-unheard, .m-cell10.unh, .m-cell.unh { background: rgba(15, 30, 74, 0.55); color: #94A3B8; border: 1px solid rgba(100, 116, 139, 0.32); }
+    .m-cell10.cell-audited-dull, .m-cell10.aud, .m-cell.aud { background: rgba(59, 130, 246, 0.22); color: #93C5FD; border: 1px dashed #60A5FA; }
+    .m-cell10.cell-unheard-coach, .m-cell.coach-miss { background: rgba(79, 107, 216, 0.22); color: #BFDBFE; border: 1px dashed #93ADFF; }
+    .m-cell10.cell-missed-flag, .m-cell10.miss { background: rgba(239, 68, 68, 0.24); color: #FCA5A5; border: 1px dashed #F59E0B; }
+    .m-cell10.cell-redflag, .m-cell10.flag, .m-cell.flag { background: rgba(239, 68, 68, 0.36); color: #FECACA; border: 1px solid #F87171; }
+    .m-cell10.cell-pass, .m-cell10.pass, .m-cell.pass { background: rgba(16, 185, 129, 0.26); color: #6EE7B7; border: 1px solid #34D399; }
+    .m-cell10.cell-coach, .m-cell10.coach, .m-cell.coach { background: rgba(79, 107, 216, 0.38); color: #E0E7FF; border: 1px solid #93C5FD; }
+
+    .enterprise-flip-grid6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 12px; }
+    .ent-flip-card { perspective: 1200px; cursor: pointer; min-height: 292px; outline: none; }
+    .ent-flip-inner { position: relative; width: 100%; height: 100%; min-height: 292px; display: grid; grid-template-columns: 1fr; transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; }
+    .ent-flip-card.is-flipped .ent-flip-inner { transform: rotateY(180deg); }
+    .ent-flip-front, .ent-flip-back { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; background: #091330; border: 1.5px solid rgba(147, 173, 255, 0.45); color: #FFFFFF; box-shadow: 0 10px 24px rgba(9, 19, 48, 0.28); }
+    .ent-flip-back { transform: rotateY(180deg); background: linear-gradient(145deg, #10204E, #091330); border-color: #34D399; }
+    .ent-flip-banner { width: 100%; height: auto; max-height: 128px; object-fit: contain; border-radius: 10px; background: #070F26; border: 1px solid rgba(147, 173, 255, 0.28); display: block; }
+    .ent-flip-kpi3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .ent-flip-kpi3 > div { background: #101E4A; border: 1px solid #2F498E; border-radius: 8px; padding: 5px 6px; text-align: center; }
+    .ent-flip-kpi3 strong { display: block; font-family: 'Barlow', sans-serif; font-size: 13.5px; font-weight: 900; color: #6EE7B7; line-height: 1.1; }
+    .ent-flip-kpi3 span { font-size: 10px; color: #CBD5E1; font-weight: 700; }
+    .ent-flip-hook { font-size: 12.5px; font-weight: 700; color: #F8FAFC; line-height: 1.35; }
+    .ent-flip-hint { font-family: 'Barlow', sans-serif; font-size: 11.5px; font-weight: 800; color: #93ADFF; text-align: right; }
+
+    html, body { max-width: 100vw !important; overflow-x: hidden !important; }
+    @media (max-width: 1180px) {
+      .enterprise-flip-grid6, .pomelli-4col-grid { grid-template-columns: repeat(2, 1fr) !important; }
+      #matrix-live-inspector { grid-template-columns: 1fr !important; }
+    }
+    @media (max-width: 960px) {
+      .lookbook-header, header, .locked-banner-dark, .top-nav, .top-navbar, .app-topbar, .site-header, .top-banner {
+        position: relative !important;
+        height: auto !important;
+        min-height: 56px !important;
+        flex-wrap: wrap !important;
+        padding: 8px 10px !important;
+        gap: 6px !important;
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
+      }
+      .lookbook-header > div, header > div, .header-inner, .nav-row, .nav-links, .demo-tabs-group, .topbar-right, .nav-bar {
+        flex-wrap: wrap !important;
+        max-width: 100% !important;
+        gap: 6px !important;
+      }
+      .lb-nav-pill, .lb-home-pill, .nav-pill-dark, .home-pill-dark, .nav-pill, .nav-tab-btn, .slide-tab {
+        height: auto !important;
+        min-height: 32px !important;
+        font-size: 0.72rem !important;
+        padding: 4px 8px !important;
+        white-space: normal !important;
+      }
+      .page-container, .page-wrap, .main-wrap, .container, .deck-shell, main {
+        padding: 10px 10px 32px !important;
+        max-width: 100vw !important;
+        width: 100% !important;
+        overflow-x: hidden !important;
+      }
+      .enterprise-flip-grid6, .enterprise-flip-grid4, .pomelli-4col-grid, .matrix-split-grid, .matrix-2col, .three-col-cards, .visual-cards-3, .cards-2col, .cards-4beat, .dev-tools-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .m-cell10, .m-cell {
+        font-size: 0.44rem !important;
+        padding: 2px 1px !important;
+        letter-spacing: -0.02em !important;
+        overflow: hidden !important;
+      }
+    }
+
+  
+    
+    /* CLAIMS-SUITE-2027-ENTERPRISE-FLIP-AND-3VIEWPORT-LOCK-V3 */
+    .matrix-2col, .matrix-split-grid { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: 12px !important; width: 100% !important; box-sizing: border-box !important; }
+    .matrix-panel { min-width: 0 !important; max-width: 100% !important; padding: 12px 12px !important; box-sizing: border-box !important; overflow: hidden !important; }
+    .grid-10x10 { display: grid !important; grid-template-columns: repeat(10, minmax(0, 1fr)) !important; gap: 3px !important; width: 100% !important; }
+    .m-cell10, .m-cell { font-size: 7.5px !important; letter-spacing: -0.02em !important; font-weight: 900; text-align: center; padding: 4px 1px !important; border-radius: 4px; white-space: nowrap; min-width: 0 !important; overflow: hidden !important; text-overflow: ellipsis !important; cursor: pointer; transition: transform 0.12s ease, box-shadow 0.12s ease; }
+    .m-cell10:hover, .m-cell:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(0,0,0,0.35); }
+    .m-cell10.cell-unheard, .m-cell10.unh, .m-cell.unh { background: rgba(15, 30, 74, 0.55); color: #94A3B8; border: 1px solid rgba(100, 116, 139, 0.32); }
+    .m-cell10.cell-audited-dull, .m-cell10.aud, .m-cell.aud { background: rgba(59, 130, 246, 0.22); color: #93C5FD; border: 1px dashed #60A5FA; }
+    .m-cell10.cell-unheard-coach, .m-cell.coach-miss { background: rgba(79, 107, 216, 0.22); color: #BFDBFE; border: 1px dashed #93ADFF; }
+    .m-cell10.cell-missed-flag, .m-cell10.miss { background: rgba(239, 68, 68, 0.24); color: #FCA5A5; border: 1px dashed #F59E0B; }
+    .m-cell10.cell-redflag, .m-cell10.flag, .m-cell.flag { background: rgba(239, 68, 68, 0.36); color: #FECACA; border: 1px solid #F87171; }
+    .m-cell10.cell-pass, .m-cell10.pass, .m-cell.pass { background: rgba(16, 185, 129, 0.26); color: #6EE7B7; border: 1px solid #34D399; }
+    .m-cell10.cell-coach, .m-cell10.coach, .m-cell.coach { background: rgba(79, 107, 216, 0.38); color: #E0E7FF; border: 1px solid #93C5FD; }
+
+    .enterprise-flip-grid6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 12px; }
+    .ent-flip-card { perspective: 1200px; cursor: pointer; min-height: 292px; outline: none; }
+    .ent-flip-inner { position: relative; width: 100%; height: 100%; min-height: 292px; display: grid; grid-template-columns: 1fr; transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; }
+    .ent-flip-card.is-flipped .ent-flip-inner { transform: rotateY(180deg); }
+    .ent-flip-front, .ent-flip-back { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; background: #091330; border: 1.5px solid rgba(147, 173, 255, 0.45); color: #FFFFFF; box-shadow: 0 10px 24px rgba(9, 19, 48, 0.28); }
+    .ent-flip-back { transform: rotateY(180deg); background: linear-gradient(145deg, #10204E, #091330); border-color: #34D399; }
+    .ent-flip-banner { width: 100%; height: auto; max-height: 128px; object-fit: contain; border-radius: 10px; background: #070F26; border: 1px solid rgba(147, 173, 255, 0.28); display: block; }
+    .ent-flip-kpi3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .ent-flip-kpi3 > div { background: #101E4A; border: 1px solid #2F498E; border-radius: 8px; padding: 5px 6px; text-align: center; }
+    .ent-flip-kpi3 strong { display: block; font-family: 'Barlow', sans-serif; font-size: 13.5px; font-weight: 900; color: #6EE7B7; line-height: 1.1; }
+    .ent-flip-kpi3 span { font-size: 10px; color: #CBD5E1; font-weight: 700; }
+    .ent-flip-hook { font-size: 12.5px; font-weight: 700; color: #F8FAFC; line-height: 1.35; }
+    .ent-flip-hint { font-family: 'Barlow', sans-serif; font-size: 11.5px; font-weight: 800; color: #93ADFF; text-align: right; }
+
+    html, body { max-width: 100vw !important; overflow-x: hidden !important; }
+    @media (max-width: 1180px) {
+      .enterprise-flip-grid6, .pomelli-4col-grid { grid-template-columns: repeat(2, 1fr) !important; }
+      #matrix-live-inspector { grid-template-columns: 1fr !important; }
+    }
+    @media (max-width: 960px) {
+      .lookbook-header, header, .locked-banner-dark, .top-nav, .top-navbar, .app-topbar, .site-header, .top-banner {
+        position: relative !important;
+        height: auto !important;
+        min-height: 56px !important;
+        flex-wrap: wrap !important;
+        padding: 8px 10px !important;
+        gap: 6px !important;
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
+      }
+      .lookbook-header > div, header > div, .header-inner, .nav-row, .nav-links, .demo-tabs-group, .topbar-right, .nav-bar {
+        flex-wrap: wrap !important;
+        max-width: 100% !important;
+        gap: 6px !important;
+      }
+      .lb-nav-pill, .lb-home-pill, .nav-pill-dark, .home-pill-dark, .nav-pill, .nav-tab-btn, .slide-tab {
+        height: auto !important;
+        min-height: 32px !important;
+        font-size: 0.72rem !important;
+        padding: 4px 8px !important;
+        white-space: normal !important;
+      }
+      .page-container, .page-wrap, .main-wrap, .container, .deck-shell, main {
+        padding: 10px 10px 32px !important;
+        max-width: 100vw !important;
+        width: 100% !important;
+        overflow-x: hidden !important;
+      }
+      .enterprise-flip-grid6, .enterprise-flip-grid4, .pomelli-4col-grid, .matrix-split-grid, .matrix-2col, .three-col-cards, .visual-cards-3, .cards-2col, .cards-4beat, .dev-tools-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .m-cell10, .m-cell {
+        font-size: 0.44rem !important;
+        padding: 2px 1px !important;
+        letter-spacing: -0.02em !important;
+        overflow: hidden !important;
+      }
+    }
+
+  
+  .brand-headset-cutout { width: 48px; height: 48px; object-fit: contain; flex-shrink: 0; }
+  .header-inner { flex-wrap: nowrap; }
+  .always-word { color: #93ADFF; font-weight: 800; }
+  .brand-sub { color: #DCE4F2; font-size: 11px; font-weight: 800; white-space: nowrap; }
+  .brand-sub span { color: #93ADFF; }
+</style>
+<style id="dhv-mobile-overflow-shield">html,body{width:100%!important;max-width:100%!important;overflow:clip!important;}header,nav,main,section,footer{max-width:100%!important;box-sizing:border-box!important;}#spatial-viewport{width:100%!important;height:100%!important;overflow:clip!important;contain:strict!important;}#spatial-world button{visibility:hidden!important;pointer-events:none!important;}.spatial-hud-bottom{max-width:calc(100vw - 24px)!important;padding-right:88px!important;box-sizing:border-box!important;}.dock-stop-strip{max-width:100%!important;overflow-x:auto!important;flex-wrap:wrap!important;}.dock-dot,.nav-node-btn,.flight-btn{white-space:nowrap!important;flex-shrink:0!important;}@media(max-width:1180px){.spatial-hud-top{height:auto!important;min-height:62px;flex-wrap:wrap!important;padding:10px 14px!important;gap:8px!important;left:10px!important;right:10px!important;top:10px!important;}.hud-constellation-nav,.hud-flight-controls{flex-wrap:wrap!important;gap:6px!important;}.spatial-hud-bottom{left:10px!important;right:10px!important;bottom:10px!important;height:auto!important;flex-wrap:wrap!important;padding:8px 88px 8px 12px!important;gap:6px!important;}#spatial-status-readout{white-space:normal!important;font-size:11.5px!important;}}</style><style id="dhv-img-aspect-shield">img[src*="POMELLI_SQUARE"],img[src*="INFOGRAPHIC"],img[src*="infographic"]{object-fit:contain!important;height:auto!important;max-height:540px!important;background:transparent!important;}</style><style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body><div id="top"></div>
+
+<div class="spatial-ambient-floor"></div>
+
+<!-- FLOATING TOP HUD -->
+<header class="spatial-hud-top">
+  <div class="hud-brand-lockup" onclick="flyToStop('overview')">
+    <img src="assets/MASTER_HEADSET_HEADER_MARK_512.png" class="brand-headset-cutout clean-headset-mark" width="48" height="48" alt="AIAgentAngel.com Canonical 3D Headset and Luminous White Halo">
+    <div>
+      <div class="hud-wordmark"><span class="ai">AI</span> Agent&#8201;Angel<span class="pill">.com</span></div>
+      <div class="hud-tagline"><span>Always</span> There &middot; <span>Always</span> Listening &middot; <span>Always</span> Helpful</div>
+    </div>
+  </div>
+
+  <nav class="hud-constellation-nav">
+    <button class="nav-node-btn active" id="top-btn-overview" onclick="flyToStop('overview')">Overview Canvas</button>
+    <button class="nav-node-btn" id="top-btn-hub1" onclick="flyToStop('hub1')">01 &middot; "Always There" (FNOL)</button>
+    <button class="nav-node-btn" id="top-btn-hub2" onclick="flyToStop('hub2')">02 &middot; "Always Listening" (AxiRate&trade;)</button>
+    <button class="nav-node-btn" id="top-btn-hub3" onclick="flyToStop('hub3')">03 &middot; "Always Helpful" (Claim Suite)</button>
+  </nav>
+
+  <div class="hud-flight-controls">
+    <button class="flight-btn ghost" onclick="flyToStop('overview')">&#8598; Overview Map</button>
+    <button class="flight-btn ghost" onclick="stepStop(-1)">&larr; Prev</button>
+    <button class="flight-btn" onclick="stepStop(1)">Next Stop &rarr;</button>
+  </div>
+</header>
+
+<!-- 3D SPATIAL CAMERA VIEWPORT -->
+<main id="spatial-viewport-frame" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:hidden;"></main>
+<div id="spatial-viewport">
+  <div id="spatial-world">
+
+    <!-- ANTV G6 STYLE ANIMATED BEZIER ENERGY CONDUITS CONNECTING THE ECOSYSTEM -->
+    <svg class="g6-conduit-layer" viewBox="0 0 6400 4200" xmlns="http://www.w3.org/2000/svg">
+      <!-- Central Command Hub (3200,1120) to Pillar 1 (1320,1680), Pillar 2 (3200,2850), Pillar 3 (5080,1680) -->
+      <path class="conduit-glow" d="M 2720 1200 C 2050 1220, 1580 1350, 1320 1680" />
+      <path class="conduit-core" d="M 2720 1200 C 2050 1220, 1580 1350, 1320 1680" />
+
+      <path class="conduit-glow" d="M 3200 1340 C 3200 1900, 3200 2300, 3200 2850" />
+      <path class="conduit-core" d="M 3200 1340 C 3200 1900, 3200 2300, 3200 2850" />
+
+      <path class="conduit-glow" d="M 3680 1200 C 4350 1220, 4820 1350, 5080 1680" />
+      <path class="conduit-core" d="M 3680 1200 C 4350 1220, 4820 1350, 5080 1680" />
+
+      <!-- Winding S-Curve Flow Arc connecting Pillar 1 -> Pillar 2 -> Pillar 3 -->
+      <path class="conduit-glow" d="M 1320 1680 C 1850 2650, 2450 2850, 3200 2850 C 3950 2850, 4550 2650, 5080 1680" />
+      <path class="conduit-core" d="M 1320 1680 C 1850 2650, 2450 2850, 3200 2850 C 3950 2850, 4550 2650, 5080 1680" />
+
+      <!-- Pillar 01 Orbital Satellite Branches (1320, 1680) -> 1A(560,1120), 1C(2080,1120), 1B(560,2240), 1D(2080,2240) -->
+      <path class="conduit-branch" d="M 1320 1680 Q 880 1350 560 1120" />
+      <path class="conduit-branch" d="M 1320 1680 Q 1760 1350 2080 1120" />
+      <path class="conduit-branch" d="M 1320 1680 Q 880 2010 560 2240" />
+      <path class="conduit-branch" d="M 1320 1680 Q 1760 2010 2080 2240" />
+
+      <!-- Pillar 02 Orbital Satellite Branches (3200, 2850) -> 2A(2440,2290), 2C(3960,2290), 2B(2440,3410), 2D(3960,3410) -->
+      <path class="conduit-branch" d="M 3200 2850 Q 2760 2520 2440 2290" />
+      <path class="conduit-branch" d="M 3200 2850 Q 3640 2520 3960 2290" />
+      <path class="conduit-branch" d="M 3200 2850 Q 2760 3180 2440 3410" />
+      <path class="conduit-branch" d="M 3200 2850 Q 3640 3180 3960 3410" />
+
+      <!-- Pillar 03 Orbital Satellite Branches (5080, 1680) -> 3A(4320,1120), 3C(5840,1120), 3B(4320,2240), 3D(5840,2240) -->
+      <path class="conduit-branch" d="M 5080 1680 Q 4640 1350 4320 1120" />
+      <path class="conduit-branch" d="M 5080 1680 Q 5520 1350 5840 1120" />
+      <path class="conduit-branch" d="M 5080 1680 Q 4640 2010 4320 2240" />
+      <path class="conduit-branch" d="M 5080 1680 Q 5520 2010 5840 2240" />
+    </svg>
+
+    <!-- ==================================================================== -->
+    <!-- CENTRAL 3D HEADSET + LUMINOUS WHITE HALO COMMAND HUB -->
+    <!-- ==================================================================== -->
+    <div class="central-angel-hub" id="node-overview" onclick="flyToStop('overview')">
+      <div class="central-medallion-ring">
+        <img src="assets/BANNER_HEADSET_2C_MIDNIGHT_GLOW.png" alt="Primary Canonical 3D Headset and Unclipped White Halo">
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:900;color:#93ADFF;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:8px;">
+          SPATIAL INTERACTIVE WORKFLOW ARCHITECTURE &middot; 3 CORE PILLARS &middot; 12 LIVE VISUAL CHARTS
+        </div>
+        <h1 style="font-family: 'Barlow', system-ui;font-size:52px;font-weight:700;color:#FFFFFF;line-height:1.05;">
+          <span style="color:#93ADFF;">AI</span> Agent&#8201;Angel <span style="font-family:'Public Sans',sans-serif;font-size:24px;font-weight:900;background:#DCE4F2;color:#0F1E4A;padding:4px 14px;border-radius:999px;vertical-align:middle;">.com</span>
+        </h1>
+        <div style="font-size:24px;font-weight:800;color:#DCE4F2;margin-top:10px;">
+          <span style="color:#93ADFF;font-weight:900;">Always</span> There &middot; <span style="color:#93ADFF;font-weight:900;">Always</span> Listening &middot; <span style="color:#93ADFF;font-weight:900;">Always</span> Helpful
+        </div>
+        <div style="display:flex;gap:12px;margin-top:18px;">
+          <button class="flight-btn" onclick="event.stopPropagation();flyToStop('hub1')">01 &middot; "Always There" (FNOL) &rarr;</button>
+          <button class="flight-btn" onclick="event.stopPropagation();flyToStop('hub2')">02 &middot; "Always Listening" (AxiRate&trade;) &rarr;</button>
+          <button class="flight-btn" onclick="event.stopPropagation();flyToStop('hub3')">03 &middot; "Always Helpful" (Claim Suite) &rarr;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================================================================== -->
+    <!-- PILLAR 01 CONSTELLATION HUB ("ALWAYS THERE" · 24/7 CLAIMS FNOL) -->
+    <!-- Center: x=1320, y=1680, tilted -3deg along left orbital wing -->
+    <!-- ==================================================================== -->
+    <div class="pillar-constellation-hub" id="node-hub1" style="left:1320px;top:1680px;transform:rotateZ(-3deg);" onclick="flyToStop('hub1')">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div style="width:62px;height:62px;border-radius:16px;background:linear-gradient(135deg,#2563EB,#1E3A8A);border:2px solid #93ADFF;display:flex;align-items:center;justify-content:center;font-family:'Barlow',sans-serif;font-size:28px;font-weight:900;color:#FFFFFF;">01</div>
+          <div>
+            <div style="font-size:12.5px;font-weight:900;color:#93ADFF;letter-spacing:0.08em;">STAGE 01 &middot; "ALWAYS THERE" &middot; 24/7 CLAIMS FNOL INTAKE</div>
+            <h2 style="font-family: 'Barlow', system-ui;font-size:30px;font-weight:700;color:#FFFFFF;">FNOL Voice &amp; Webchat Bot (0.0s Answer)</h2>
+          </div>
+        </div>
+        <span style="background:rgba(16,185,129,0.2);border:1.5px solid #34D399;color:#A7F3D0;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:900;">94.8% Stay vs 41% IVR Drop</span>
+      </div>
+
+      <div class="pillar-hero-plate">
+        <svg viewBox="0 0 640 210" style="width:100%;height:auto;border-radius:12px;background:#091336;border:1.5px solid rgba(147,173,255,0.32);margin:10px 0;" role="img" aria-label="24/7 Ring-1 FNOL Surge Telemetry Matrix">
+          <rect x="16" y="16" width="192" height="178" rx="10" fill="#102052" stroke="#4F6BD8" stroke-width="1.2"/>
+          <text x="30" y="42" fill="#93ADFF" font-family="Barlow" font-size="11" font-weight="800">RING-1 SURGE CAPACITY</text>
+          <text x="30" y="84" fill="#FFFFFF" font-family="Barlow" font-size="36" font-weight="800">0.0s</text>
+          <text x="30" y="106" fill="#DCE4F2" font-family="Public Sans" font-size="11" font-weight="700">Answer Latency (CAT Hail Surge)</text>
+          <rect x="30" y="124" width="164" height="24" rx="6" fill="#183075"/>
+          <text x="40" y="140" fill="#5EEAD4" font-family="Barlow" font-size="11" font-weight="800">EN / ES Parallel Voice + SMS</text>
+          <text x="30" y="172" fill="#CFD8E8" font-family="Public Sans" font-size="10">50-State Nationwide · TX Baseline</text>
+
+          <rect x="224" y="16" width="400" height="178" rx="10" fill="#0D1A45" stroke="#2563EB" stroke-width="1.2"/>
+          <text x="242" y="42" fill="#93ADFF" font-family="Barlow" font-size="11" font-weight="800">CALL #1 STRUCTURED CAPTURE PIPELINE (ACORD 1 / 2 / 3)</text>
+          <line x1="242" y1="146" x2="602" y2="146" stroke="#4F6BD8" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <polyline points="242,138 302,136 362,72 422,58 482,64 542,92 602,118" fill="none" stroke="#F59E0B" stroke-width="2.2"/>
+          <line x1="242" y1="142" x2="602" y2="142" stroke="#5EEAD4" stroke-width="3"/>
+          <circle cx="362" cy="72" r="4" fill="#F59E0B"/><circle cx="422" cy="58" r="4" fill="#F59E0B"/>
+          <circle cx="362" cy="142" r="4.5" fill="#5EEAD4"/><circle cx="422" cy="142" r="4.5" fill="#5EEAD4"/>
+          <text x="242" y="66" fill="#FCA5A5" font-family="Public Sans" font-size="10.5" font-weight="700">Legacy Queue Hold: 18m–47m Abandonment Spike</text>
+          <text x="242" y="168" fill="#5EEAD4" font-family="Public Sans" font-size="10.5" font-weight="700">AI Agent&#8201;Angel Ring-1 Flatline: 0.0s Hold + 5-Photo EXIF + 17-Digit VIN</text>
+        </svg>
+      </div>
+
+      <div style="font-size:14px;color:#DCE4F2;font-weight:700;">
+        Answers CAT storm &amp; surge calls in 0.0s (94.8% stay vs 41% IVR drop) + texts mid-call 5-photo link.
+      </div>
+
+      <div class="pillar-subnode-strip">
+        <div class="pillar-mini-chip" onclick="event.stopPropagation();flyToStop('node1a')">1A &middot; 3.5m Cycle Time</div>
+        <div class="pillar-mini-chip" onclick="event.stopPropagation();flyToStop('node1b')">1B &middot; 0.0s Surge Hold</div>
+        <div class="pillar-mini-chip" onclick="event.stopPropagation();flyToStop('node1c')">1C &middot; &lt;45s Safety &amp; ACORD</div>
+        <div class="pillar-mini-chip" onclick="event.stopPropagation();flyToStop('node1d')">1D &middot; Collision Vector</div>
+      </div>
+    </div>
+
+    <!-- SUB-NODE 1A (Nested at Scale 0.44, top-left of Pillar 01: x=560, y=1120) -->
+    <div class="fractal-subnode slate-theme" id="node-node1a" style="left:560px;top:1120px;transform:scale(0.44) rotateZ(-5deg);" onclick="flyToStop('node1a');event.stopPropagation();">
+      <div class="subnode-top">
+        <div>
+          <span class="subnode-kicker">CHART 1A &middot; MID-CALL SMS PHOTO &amp; VIN CYCLE TIME</span>
+          <h3 class="subnode-title">50%–80% Faster FNOL Intake Cycle Time</h3>
+          <p class="subnode-desc">Traditional Callback Chasing (4.2 Days) vs. AI Agent&#8201;Angel Mid-Call SMS Photo + VIN Link (3.5 Mins)</p>
+        </div>
+        <button class="flight-btn" onclick="event.stopPropagation();flyToStop('hub1')">&#8598; Stage 01</button>
+      </div>
+      <div class="subnode-visual-grid">
+        <div class="subnode-plate-box">
+          <svg viewBox="0 0 520 110" style="width:100%;height:105px;margin-top:6px;">
+            <text x="12" y="22" fill="#FCA5A5" font-size="13" font-weight="800">Traditional Callback Chasing (4.2 Days)</text>
+            <rect x="12" y="30" width="480" height="22" rx="6" fill="#F59E0B" />
+            <text x="24" y="45" fill="#FFFFFF" font-size="11.5" font-weight="800">4.2 Days Voicemail &amp; Adjuster Phone Tag</text>
+            <text x="12" y="74" fill="#93ADFF" font-size="13" font-weight="800">AI Agent&#8201;Angel Mid-Call SMS Photo + VIN Link (3.5 Mins)</text>
+            <rect x="12" y="82" width="82" height="22" rx="6" fill="#0D9488" />
+            <text x="106" y="98" fill="#6EE7B7" font-size="14" font-weight="900">50%–80% Faster (94.8% Stay on Line)</text>
+          </svg>
+        </div>
+        <div class="subnode-telemetry-col">
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#34D399;">3.5 Mins vs. 4.2 Days</div>
+            <div class="kpi-txt">Mid-Call SMS 5-Photo + Door-Jamb VIN Link vs. Callback Chasing</div>
+          </div>
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#93ADFF;">50%–80% Faster</div>
+            <div class="kpi-txt">End-to-End FNOL Cycle Time Compression on Call #1</div>
+          </div>
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#FDE68A;">94.8% Stay on Line</div>
+            <div class="kpi-txt">Callers Complete Photo &amp; VIN Capture Live Before Hangup</div>
+          </div>
+        </div>
+      </div>
+      <div class="subnode-bottom">
+        <span>J.D. Power / LexisNexis / McKinsey Digital FNOL</span>
+        <span onclick="event.stopPropagation();flyToStop('node1c')" style="cursor:pointer;">Next: Infographic 1C &rarr;</span>
+      </div>
+    </div>
+
+    <!-- SUB-NODE 1C (Nested at Scale 0.44, top-right of Pillar 01: x=2080, y=1120) -->
+    <div class="fractal-subnode" id="node-node1c" style="left:2080px;top:1120px;transform:scale(0.44) rotateZ(4deg);" onclick="flyToStop('node1c');event.stopPropagation();">
+      <div class="subnode-top">
+        <div>
+          <span class="subnode-kicker">INFOGRAPHIC 1C &middot; 45-SEC SAFETY &amp; ACORD COMPLETENESS</span>
+          <h3 class="subnode-title">100% Capture of Safety + ACORD 1/2/3 Fields on Call #1</h3>
+          <p class="subnode-desc">1. Caller Safety Verified in &lt;45 Seconds &middot; 2. Driver, VIN, Odometer &amp; 4 Corners &middot; 3. Impact Vectors &amp; Witness Statements</p>
+        </div>
+        <button class="flight-btn ghost" onclick="event.stopPropagation();flyToStop('hub1')">&#8598; Stage 01</button>
+      </div>
+      <div class="subnode-visual-grid">
+        <div class="subnode-plate-box">
+          <svg viewBox="0 0 520 110" style="width:100%;height:105px;margin-top:6px;">
+            <circle cx="62" cy="55" r="42" fill="none" stroke="#1E3A8A" stroke-width="11" />
+            <circle cx="62" cy="55" r="42" fill="none" stroke="#0D9488" stroke-width="11" stroke-dasharray="264" />
+            <text x="62" y="61" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="900">100%</text>
+            <rect x="126" y="10" width="378" height="26" rx="6" fill="#172B69" stroke="#4F6BD8" /><text x="138" y="27" fill="#6EE7B7" font-size="12.5" font-weight="800">1. Caller Safety Verified in &lt;45 Seconds</text>
+            <rect x="126" y="42" width="378" height="26" rx="6" fill="#172B69" stroke="#4F6BD8" /><text x="138" y="59" fill="#FFFFFF" font-size="12.5" font-weight="800">2. Driver, VIN, Odometer &amp; 4 Corners</text>
+            <rect x="126" y="74" width="378" height="26" rx="6" fill="#172B69" stroke="#4F6BD8" /><text x="138" y="91" fill="#93ADFF" font-size="12.5" font-weight="800">3. Impact Vectors &amp; Witness Statements</text>
+          </svg>
+        </div>
+        <div class="subnode-telemetry-col">
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#34D399;">&lt; 45 Seconds</div>
+            <div class="kpi-txt">1. Caller Safety Verified &amp; EMS Triage Completed First</div>
+          </div>
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#93ADFF;">100% ACORD 1/2/3</div>
+            <div class="kpi-txt">2. Driver, VIN, Odometer &amp; 4 Corners Logged on Call #1</div>
+          </div>
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#FDE68A;">Zero Missing Fields</div>
+            <div class="kpi-txt">3. Impact Vectors &amp; Witness Statements Attached Live</div>
+          </div>
+        </div>
+      </div>
+      <div class="subnode-bottom">
+        <span>Zero Missing Intake Fields</span>
+        <span onclick="event.stopPropagation();flyToStop('node1b')" style="cursor:pointer;">Next: Graph 1B &rarr;</span>
+      </div>
+    </div>
+
+    <!-- SUB-NODE 1B (Nested at Scale 0.44, bottom-left of Pillar 01: x=560, y=2240) -->
+    <div class="fractal-subnode" id="node-node1b" style="left:560px;top:2240px;transform:scale(0.44) rotateZ(4deg);" onclick="flyToStop('node1b');event.stopPropagation();">
+      <div class="subnode-top">
+        <div>
+          <span class="subnode-kicker">GRAPH 1B &middot; CAT STORM &amp; MONDAY 7–11 AM SURGE HOLD TIME</span>
+          <h3 class="subnode-title">0.0s Hold Time Across Simultaneous Surge Calls</h3>
+          <p class="subnode-desc">Legacy IVR Queue: 14m 20s Hold Spike (41% Drop) vs. AI Agent&#8201;Angel: 0.0s Ring-1 Answer (24/7 Overflow)</p>
+        </div>
+        <button class="flight-btn ghost" onclick="event.stopPropagation();flyToStop('hub1')">&#8598; Stage 01</button>
+      </div>
+      <div class="subnode-visual-grid">
+        <div class="subnode-plate-box">
+          <svg viewBox="0 0 520 110" style="width:100%;height:105px;margin-top:6px;">
+            <line x1="25" y1="88" x2="495" y2="88" stroke="#475569" stroke-width="2" />
+            <path d="M 25 82 Q 125 78 195 18 Q 265 12 335 48 Q 415 74 495 80" fill="none" stroke="#F59E0B" stroke-width="4" />
+            <text x="135" y="15" fill="#FCA5A5" font-size="12" font-weight="800">Legacy IVR Queue: 14m 20s Hold Spike (41% Drop)</text>
+            <line x1="25" y1="84" x2="495" y2="84" stroke="#0D9488" stroke-width="5" />
+            <text x="115" y="105" fill="#6EE7B7" font-size="12.5" font-weight="900">AI Agent&#8201;Angel: 0.0s Ring-1 Answer (24/7 Overflow)</text>
+          </svg>
+        </div>
+        <div class="subnode-telemetry-col">
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#34D399;">0.0s Ring-1 Answer</div>
+            <div class="kpi-txt">AI Agent&#8201;Angel 24/7/365 Unlimited Concurrent Overflow</div>
+          </div>
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#FCA5A5;">14m 20s Hold Spike</div>
+            <div class="kpi-txt">Legacy IVR Queue Bottleneck (41% Caller Abandonment)</div>
+          </div>
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#93ADFF;">Eliminates Abandonment</div>
+            <div class="kpi-txt">Absorbs Hail CAT Surges &amp; Monday 7–11 AM Peaks</div>
+          </div>
+        </div>
+      </div>
+      <div class="subnode-bottom">
+        <span>Eliminates Caller Abandonment</span>
+        <span onclick="event.stopPropagation();flyToStop('node1d')" style="cursor:pointer;">Next: Diagram 1D &rarr;</span>
+      </div>
+    </div>
+
+    <!-- SUB-NODE 1D (Nested at Scale 0.44, bottom-right of Pillar 01: x=2080, y=2240) -->
+    <div class="fractal-subnode slate-theme" id="node-node1d" style="left:2080px;top:2240px;transform:scale(0.44) rotateZ(-4deg);" onclick="flyToStop('node1d');event.stopPropagation();">
+      <div class="subnode-top">
+        <div>
+          <span class="subnode-kicker">DIAGRAM 1D &middot; AUTOMATED COLLISION VECTOR DIAGRAM</span>
+          <h3 class="subnode-title">Visual Impact Diagram Drawn Before Call Ends</h3>
+          <p class="subnode-desc">INSURED (Toyota RAV4 180.9&Prime;) vs. VEHICLE 2 (Ford Expedition 210.0&Prime;) &middot; Rear-End Impact Vector Plotted Live</p>
+        </div>
+        <button class="flight-btn" onclick="event.stopPropagation();flyToStop('hub2')">Next: Stage 2 (AxiRate&trade;) &rarr;</button>
+      </div>
+      <div class="subnode-visual-grid">
+        <div class="subnode-plate-box" style="padding:6px;">
+          <svg viewBox="0 0 680 390" style="width:100%;height:100%;background:#0B1536;border-radius:12px;border:1.5px solid rgba(79,107,216,0.45);box-shadow:inset 0 0 32px rgba(0,0,0,0.65);">
+            <defs>
+              <pattern id="cadGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(147,173,255,0.07)" stroke-width="1"/>
+              </pattern>
+              <pattern id="cadSubGrid" width="120" height="120" patternUnits="userSpaceOnUse">
+                <rect width="120" height="120" fill="url(#cadGrid)"/>
+                <path d="M 120 0 L 0 0 0 120" fill="none" stroke="rgba(147,173,255,0.15)" stroke-width="1.2"/>
+              </pattern>
+              <linearGradient id="roadSurface" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1E293B"/>
+                <stop offset="50%" stop-color="#0F172A"/>
+                <stop offset="100%" stop-color="#1E293B"/>
+              </linearGradient>
+              <linearGradient id="unit1Body" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#2563EB"/>
+                <stop offset="50%" stop-color="#4F6BD8"/>
+                <stop offset="100%" stop-color="#1E3A8A"/>
+              </linearGradient>
+              <linearGradient id="unit2Body" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#991B1B"/>
+                <stop offset="50%" stop-color="#F59E0B"/>
+                <stop offset="100%" stop-color="#F59E0B"/>
+              </linearGradient>
+              <linearGradient id="glassTint" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0F1E4A"/>
+                <stop offset="100%" stop-color="#1E3A8A"/>
+              </linearGradient>
+              <radialGradient id="poiGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(239,68,68,0.85)"/>
+                <stop offset="45%" stop-color="rgba(245,158,11,0.45)"/>
+                <stop offset="100%" stop-color="rgba(239,68,68,0)"/>
+              </radialGradient>
+              <marker id="vecBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#93ADFF"/>
+              </marker>
+              <marker id="vecRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#F87171"/>
+              </marker>
+            </defs>
+            <rect width="680" height="390" fill="url(#cadSubGrid)"/>
+            <rect x="12" y="10" width="656" height="30" rx="6" fill="rgba(15,30,74,0.92)" stroke="rgba(79,107,216,0.4)"/>
+            <text x="24" y="29" fill="#93ADFF" font-family="Barlow,sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.6">DIAGRAM 1D &middot; TRUE-SCALE COLLISION VECTOR ("AXI") SCHEMATIC &middot; RAV4 (180.9") VS. EXPEDITION (210.0")</text>
+            <text x="656" y="29" text-anchor="end" fill="#34D399" font-family="Barlow,sans-serif" font-size="10.5" font-weight="800">POI: 5–7 O'CLOCK REAR-QUARTER &middot; &theta; = 19&deg;</text>
+            <g transform="translate(0, 62)">
+              <rect x="16" y="18" width="648" height="224" rx="4" fill="url(#roadSurface)" stroke="#475569" stroke-width="2"/>
+              <line x1="20" y1="26" x2="660" y2="26" stroke="#F8FAFC" stroke-width="2.5" stroke-opacity="0.75"/>
+              <line x1="20" y1="234" x2="660" y2="234" stroke="#FACC15" stroke-width="2.5" stroke-opacity="0.85"/>
+              <line x1="24" y1="95" x2="656" y2="95" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="18 14" stroke-opacity="0.7"/>
+              <line x1="24" y1="165" x2="656" y2="165" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="18 14" stroke-opacity="0.7"/>
+              <text x="34" y="45" fill="#64748B" font-family="Barlow,sans-serif" font-size="10" font-weight="700" letter-spacing="1">LANE 1 (OUTER &middot; COMING FROM WESTBOUND MERGE)</text>
+              <text x="34" y="114" fill="#94A3B8" font-family="Barlow,sans-serif" font-size="10" font-weight="700" letter-spacing="1">LANE 2 (PRIMARY TRAVEL &middot; HEADED TO DOWNTOWN INTERCHANGE)</text>
+              <text x="365" y="224" fill="#64748B" font-family="Barlow,sans-serif" font-size="10" font-weight="700" letter-spacing="1">LANE 3 (AUXILIARY MERGE &middot; ADVERSE LANE INTRUSION)</text>
+              <path d="M 68 190 Q 152 178 232 152" fill="none" stroke="rgba(15,23,42,0.95)" stroke-width="5" stroke-dasharray="6 3"/>
+              <path d="M 75 218 Q 158 206 239 180" fill="none" stroke="rgba(15,23,42,0.95)" stroke-width="5" stroke-dasharray="6 3"/>
+              <path d="M 68 190 Q 152 178 232 152" fill="none" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="4 4" stroke-opacity="0.75"/>
+              <text x="72" y="228" fill="#FCA5A5" font-family="Public Sans,sans-serif" font-size="9.5" font-weight="700">Rear-End / 5–7 O'Clock Impact Vector Plotted Live</text>
+              <line x1="48" y1="198" x2="165" y2="170" stroke="#F87171" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#vecRed)"/>
+              <rect x="34" y="136" width="136" height="20" rx="4" fill="rgba(127,29,29,0.95)" stroke="#F87171" stroke-width="1.2"/>
+              <text x="102" y="150" text-anchor="middle" fill="#FEE2E2" font-family="Barlow,sans-serif" font-size="9.5" font-weight="800">VEH 2: 44 MPH (19&deg; MERGE)</text>
+              <line x1="468" y1="128" x2="572" y2="128" stroke="#93ADFF" stroke-width="2.5" stroke-dasharray="7 4" marker-end="url(#vecBlue)"/>
+              <rect x="468" y="66" width="154" height="20" rx="4" fill="rgba(30,58,138,0.95)" stroke="#93ADFF" stroke-width="1.2"/>
+              <text x="545" y="80" text-anchor="middle" fill="#DBEAFE" font-family="Barlow,sans-serif" font-size="9.5" font-weight="800">INSURED: STOPPED / 12 MPH</text>
+              <!-- INSURED: TOYOTA RAV4 COMPACT 2-ROW CROSSOVER (180.9" L x 73.0" W) -->
+              <g transform="translate(396, 128) rotate(-2)">
+                <rect x="-69" y="-29" width="138" height="58" rx="14" fill="rgba(0,0,0,0.55)" transform="translate(3,4)"/>
+                <rect x="-48" y="-31" width="22" height="6.5" rx="2" fill="#090D16" stroke="#475569" stroke-width="1"/>
+                <rect x="26" y="-31" width="22" height="6.5" rx="2" fill="#090D16" stroke="#475569" stroke-width="1"/>
+                <rect x="-48" y="24.5" width="22" height="6.5" rx="2" fill="#090D16" stroke="#475569" stroke-width="1"/>
+                <rect x="26" y="24.5" width="22" height="6.5" rx="2" fill="#090D16" stroke="#475569" stroke-width="1"/>
+                <path d="M -64 -21 Q -69 -21 -69 -13 L -69 13 Q -69 21 -64 21 L 48 22 Q 66 21 69 11 L 69 -11 Q 66 -21 48 -22 Z" fill="url(#unit1Body)" stroke="#93C5FD" stroke-width="1.8"/>
+                <path d="M 24 -17 L 8 -14 L 8 14 L 24 17 Q 30 0 24 -17 Z" fill="url(#glassTint)" stroke="#93C5FD" stroke-width="1.2"/>
+                <rect x="-36" y="-14" width="44" height="28" rx="4" fill="#1E3A8A" stroke="#93C5FD" stroke-width="1.2"/>
+                <line x1="-8" y1="-14" x2="-8" y2="14" stroke="#93ADFF" stroke-width="1.2"/>
+                <line x1="-24" y1="-14" x2="-28" y2="14" stroke="#93ADFF" stroke-width="1.2"/>
+                <path d="M -36 -14 L -54 -16 Q -60 0 -54 16 L -36 14 Z" fill="url(#glassTint)" stroke="#93C5FD" stroke-width="1.2"/>
+                <line x1="-69" y1="-37" x2="69" y2="-37" stroke="#93ADFF" stroke-width="1.2"/>
+                <text x="0" y="-41" text-anchor="middle" fill="#93ADFF" font-family="Barlow,sans-serif" font-size="8.5" font-weight="800">180.9" L &times; 73.0" W (3 WINDOW BAYS)</text>
+                <text x="-12" y="-2" text-anchor="middle" fill="#FFFFFF" font-family="Barlow,sans-serif" font-size="9" font-weight="900">INSURED &middot; RAV4</text>
+                <text x="-12" y="8" text-anchor="middle" fill="#DBEAFE" font-family="Public Sans,sans-serif" font-size="7.5" font-weight="700">2-ROW COMPACT SUV</text>
+              </g>
+              <!-- VEHICLE 2: FORD EXPEDITION FULL-SIZE 3-ROW SUV (210.0" L x 79.9" W) -->
+              <g transform="translate(236, 164) rotate(-19)">
+                <rect x="-86" y="-34" width="172" height="68" rx="8" fill="rgba(0,0,0,0.55)" transform="translate(3,4)"/>
+                <rect x="-62" y="-36" width="26" height="8" rx="2.5" fill="#090D16" stroke="#64748B" stroke-width="1"/>
+                <rect x="34" y="-36" width="26" height="8" rx="2.5" fill="#090D16" stroke="#64748B" stroke-width="1"/>
+                <rect x="-62" y="28" width="26" height="8" rx="2.5" fill="#090D16" stroke="#64748B" stroke-width="1"/>
+                <rect x="34" y="28" width="26" height="8" rx="2.5" fill="#090D16" stroke="#64748B" stroke-width="1"/>
+                <path d="M -82 -26 L -84 -24 L -84 24 L -82 26 L 64 26 Q 80 25 84 14 L 84 -14 Q 80 -25 64 -26 Z" fill="url(#unit2Body)" stroke="#FCA5A5" stroke-width="1.8"/>
+                <path d="M 36 -20 L 18 -18 L 18 18 L 36 20 Q 42 0 36 -20 Z" fill="#1E293B" stroke="#FCA5A5" stroke-width="1.2"/>
+                <rect x="-68" y="-18" width="86" height="36" rx="3" fill="#7F1D1D" stroke="#FCA5A5" stroke-width="1.2"/>
+                <line x1="-4" y1="-18" x2="-4" y2="18" stroke="#FCA5A5" stroke-width="1.2"/>
+                <line x1="-26" y1="-18" x2="-26" y2="18" stroke="#FCA5A5" stroke-width="1.2"/>
+                <line x1="-48" y1="-18" x2="-48" y2="18" stroke="#FCA5A5" stroke-width="1.2"/>
+                <rect x="-79" y="-18" width="11" height="36" rx="1.5" fill="#1E293B" stroke="#FCA5A5" stroke-width="1"/>
+                <line x1="-84" y1="-41" x2="84" y2="-41" stroke="#FCA5A5" stroke-width="1.2"/>
+                <text x="0" y="-45" text-anchor="middle" fill="#FCA5A5" font-family="Barlow,sans-serif" font-size="8.5" font-weight="800">210.0" L &times; 79.9" W (4 WINDOW BAYS &middot; SQUARED REAR)</text>
+                <text x="-25" y="-2" text-anchor="middle" fill="#FFFFFF" font-family="Barlow,sans-serif" font-size="9" font-weight="900">VEHICLE 2 &middot; EXPEDITION</text>
+                <text x="-25" y="8" text-anchor="middle" fill="#FECACA" font-family="Public Sans,sans-serif" font-size="7.5" font-weight="700">3-ROW FULL-SIZE SUV</text>
+              </g>
+              <g transform="translate(322, 142)">
+                <circle cx="0" cy="0" r="32" fill="url(#poiGlow)"/>
+                <circle cx="0" cy="0" r="22" fill="none" stroke="#FACC15" stroke-width="1.8" stroke-dasharray="4 3"/>
+                <circle cx="0" cy="0" r="12" fill="none" stroke="#F59E0B" stroke-width="2"/>
+                <line x1="-26" y1="0" x2="26" y2="0" stroke="#FEF08A" stroke-width="1.4"/>
+                <line x1="0" y1="-26" x2="0" y2="26" stroke="#FEF08A" stroke-width="1.4"/>
+                <circle cx="0" cy="0" r="4.5" fill="#FEF08A" stroke="#F59E0B" stroke-width="2"/>
+                <line x1="0" y1="-22" x2="-38" y2="-62" stroke="#FACC15" stroke-width="1.8"/>
+                <rect x="-158" y="-88" width="234" height="28" rx="6" fill="rgba(15,23,42,0.95)" stroke="#FACC15" stroke-width="1.5"/>
+                <text x="-41" y="-70" text-anchor="middle" fill="#FEF08A" font-family="Barlow,sans-serif" font-size="10" font-weight="800">POI: 5–7 O'CLOCK REAR-QUARTER IMPACT</text>
+              </g>
+            </g>
+            <g transform="translate(16, 314)">
+              <rect x="0" y="0" width="208" height="62" rx="8" fill="rgba(15,30,74,0.92)" stroke="rgba(79,107,216,0.45)"/>
+              <text x="12" y="19" fill="#93ADFF" font-family="Barlow,sans-serif" font-size="10" font-weight="800" letter-spacing="0.8">TRUE-SCALE AXI SILHOUETTES</text>
+              <text x="12" y="37" fill="#FFFFFF" font-family="Public Sans,sans-serif" font-size="11" font-weight="700">RAV4 (180.9") vs Expedition (210.0")</text>
+              <text x="12" y="53" fill="#CBD5E1" font-family="Public Sans,sans-serif" font-size="10">3 Window Bays vs 4 Window Bays</text>
+              <rect x="220" y="0" width="212" height="62" rx="8" fill="rgba(15,30,74,0.92)" stroke="rgba(79,107,216,0.45)"/>
+              <text x="232" y="19" fill="#34D399" font-family="Barlow,sans-serif" font-size="10" font-weight="800" letter-spacing="0.8">5–7 O'CLOCK IMPACT VECTOR</text>
+              <text x="232" y="37" fill="#FFFFFF" font-family="Public Sans,sans-serif" font-size="11" font-weight="700">Rear-End / Quarter Panel &middot; &theta; = 19&deg;</text>
+              <text x="232" y="53" fill="#CBD5E1" font-family="Public Sans,sans-serif" font-size="10">Plotted Live Before Call Ends</text>
+              <rect x="444" y="0" width="204" height="62" rx="8" fill="rgba(15,30,74,0.92)" stroke="rgba(52,211,153,0.5)"/>
+              <text x="456" y="19" fill="#FBBF24" font-family="Barlow,sans-serif" font-size="10" font-weight="800" letter-spacing="0.8">ATTACHED TO CLAIM SUMMARY</text>
+              <text x="456" y="37" fill="#FFFFFF" font-family="Public Sans,sans-serif" font-size="11" font-weight="700">ACORD 1/2/3 Trajectory Logged</text>
+              <text x="456" y="53" fill="#34D399" font-family="Public Sans,sans-serif" font-size="10" font-weight="700">50-State Nationwide · Record Type: Preliminary — TX Ins. Code §4101.002</text>
+            </g>
+          </svg>
+        </div>
+        <div class="subnode-telemetry-col">
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#34D399;">210&Prime; Expedition vs 180.9&Prime; RAV4</div>
+            <div class="kpi-txt">True-Scale 3-Row Full-Size SUV vs 2-Row Crossover Silhouettes</div>
+          </div>
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#93ADFF;">Rear-End / 5–7 O&rsquo;Clock</div>
+            <div class="kpi-txt">Rear-End Impact Vector Plotted Live Before Call Ends</div>
+          </div>
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#FDE68A;">Attached to Claim Summary</div>
+            <div class="kpi-txt">ACORD Headed To / Coming From Trajectory Logged</div>
+          </div>
+        </div>
+      </div>
+      <div class="subnode-bottom">
+        <span>Attached to Claim Summary &middot; True-Scale VIN Geometry</span>
+        <span onclick="event.stopPropagation();flyToStop('hub2')" style="cursor:pointer;">Next: Stage 2 (AxiRate&trade;) &rarr;</span>
+      </div>
+    </div>
+
+    <!-- ==================================================================== -->
+    <!-- PILLAR 02 CONSTELLATION HUB ("ALWAYS LISTENING" · AXIRATE 100% QA) -->
+    <!-- Center: x=3200, y=2850, bottom apex of spatial constellation -->
+    <!-- ==================================================================== -->
+    <div class="pillar-constellation-hub" id="node-hub2" style="left:3200px;top:2850px;transform:rotateZ(0deg);" onclick="flyToStop('hub2')">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div style="width:62px;height:62px;border-radius:16px;background:linear-gradient(135deg,#0D9488,#047857);border:2px solid #A7F3D0;display:flex;align-items:center;justify-content:center;font-family:'Barlow',sans-serif;font-size:28px;font-weight:900;color:#FFFFFF;">02</div>
+          <div>
+            <div style="font-size:12.5px;font-weight:900;color:#6EE7B7;letter-spacing:0.08em;">STAGE 02 &middot; "ALWAYS LISTENING" &middot; REAL-TIME CALL AUDITING</div>
+            <h2 style="font-family: 'Barlow', system-ui;font-size:30px;font-weight:700;color:#FFFFFF;">AxiRate&trade; 100% Call Audit (&lt;5s Scoring)</h2>
+          </div>
+        </div>
+        <span style="background:rgba(79,107,216,0.28);border:1.5px solid #93ADFF;color:#FFFFFF;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:900;">100% vs. 2%–6% Sample</span>
+      </div>
+
+      <div class="pillar-hero-plate">
+        <img src="assets/HERO_DESK_WORKING_CALL_STACK_2026.png" alt="Stage 02 Always Listening — AxiRate 100% Call Audit Desk with Completed Call Reports Stack">
+      </div>
+
+      <div style="font-size:14px;color:#DCE4F2;font-weight:700;">
+        Audits 100% of claims calls in under 5 seconds across 72 checks vs. the 2%–6% manual carrier sample.
+      </div>
+
+      <div class="pillar-subnode-strip">
+        <div class="pillar-mini-chip" onclick="event.stopPropagation();flyToStop('node2a')">2A &middot; 2%–6% vs 100% QA</div>
+        <div class="pillar-mini-chip" onclick="event.stopPropagation();flyToStop('node2b')">2B &middot; #CR Contradiction</div>
+        <div class="pillar-mini-chip" onclick="event.stopPropagation();flyToStop('node2c')">2C &middot; 72-Check Meter</div>
+        <div class="pillar-mini-chip" onclick="event.stopPropagation();flyToStop('node2d')">2D &middot; $0 Speech Fee</div>
+      </div>
+    </div>
+
+    <!-- SUB-NODE 2A (Nested at Scale 0.44, top-left of Pillar 02: x=2440, y=2290) -->
+    <div class="fractal-subnode" id="node-node2a" style="left:2440px;top:2290px;transform:scale(0.44) rotateZ(-4deg);" onclick="flyToStop('node2a');event.stopPropagation();">
+      <div class="subnode-top">
+        <div>
+          <span class="subnode-kicker">DONUT CHART 2A &middot; 2%–6% MANUAL QA VS. 100% AXIRATE&trade;</span>
+          <h3 class="subnode-title">Eliminate the 94%–98% Unheard Call Blind Spot</h3>
+          <p class="subnode-desc">2%–6% Manual Carrier Sample vs. 100% AxiRate&trade; Live (&lt;5 Secs) &middot; ICMI / SQM Group Industry Benchmark</p>
+        </div>
+        <button class="flight-btn ghost" onclick="event.stopPropagation();flyToStop('hub2')">&#8598; Stage 02</button>
+      </div>
+      <div class="subnode-visual-grid">
+        <div class="subnode-plate-box">
+          <img src="assets/INFOGRAPHIC_CLAIMS_100PCT_AUDIT_RADIAL_VS_2PCT.png" alt="2%-6% Manual Carrier Sample vs 100% AxiRate Live Call Audit Matrix">
+          <svg viewBox="0 0 520 110" style="width:100%;height:105px;margin-top:6px;">
+            <circle cx="120" cy="52" r="38" fill="none" stroke="#334155" stroke-width="12" />
+            <circle cx="120" cy="52" r="38" fill="none" stroke="#F59E0B" stroke-width="12" stroke-dasharray="14 238" />
+            <text x="120" y="57" text-anchor="middle" fill="#FCA5A5" font-size="14" font-weight="900">2%–6%</text>
+            <text x="120" y="105" text-anchor="middle" fill="#CBD5E1" font-size="11.5" font-weight="800">Manual Carrier Sample</text>
+            <circle cx="380" cy="52" r="38" fill="none" stroke="#0D9488" stroke-width="12" />
+            <text x="380" y="57" text-anchor="middle" fill="#6EE7B7" font-size="16" font-weight="900">100%</text>
+            <text x="380" y="105" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800">AxiRate&trade; Live (&lt;5 Secs)</text>
+          </svg>
+        </div>
+        <div class="subnode-telemetry-col">
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#34D399;">100% AxiRate&trade; Live</div>
+            <div class="kpi-txt">Every Inbound &amp; Outbound Call Audited in &lt;5 Seconds</div>
+          </div>
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#FCA5A5;">2%–6% Manual Sample</div>
+            <div class="kpi-txt">94%–98% of Carrier Calls Go Unheard Under Legacy QA</div>
+          </div>
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#93ADFF;">72 Live Checks (&lt;5s)</div>
+            <div class="kpi-txt">+ 36 Complete File Rules = 108 Total Audit Checkpoints</div>
+          </div>
+        </div>
+      </div>
+      <div class="subnode-bottom">
+        <span>ICMI / SQM Group Industry Benchmark</span>
+        <span onclick="event.stopPropagation();flyToStop('node2c')" style="cursor:pointer;">Next: Scorecard 2C &rarr;</span>
+      </div>
+    </div>
+
+    <!-- SUB-NODE 2C (Nested at Scale 0.44, top-right of Pillar 02: x=3960, y=2290) -->
+    <div class="fractal-subnode slate-theme" id="node-node2c" style="left:3960px;top:2290px;transform:scale(0.44) rotateZ(4deg);" onclick="flyToStop('node2c');event.stopPropagation();">
+      <div class="subnode-top">
+        <div>
+          <span class="subnode-kicker">SCORECARD 2C &middot; ACTIVE LISTENING &amp; 72-CHECK METER</span>
+          <h3 class="subnode-title">Grades Empathy, Coaching Needed &amp; Guardrails</h3>
+          <p class="subnode-desc">1. Active Listening &amp; De-Escalation (99%) &middot; 2. Coverage &amp; TX §4101 Guardrails (100%) &middot; 3. 1st Call Resolution — SMS + VIN Captured (100%)</p>
+        </div>
+        <button class="flight-btn" onclick="event.stopPropagation();flyToStop('hub2')">&#8598; Stage 02</button>
+      </div>
+      <div class="subnode-visual-grid">
+        <div class="subnode-plate-box">
+          <svg viewBox="0 0 520 110" style="width:100%;height:105px;margin-top:6px;">
+            <text x="12" y="18" fill="#93ADFF" font-size="11.5" font-weight="800">1. Active Listening &amp; De-Escalation (99%)</text>
+            <rect x="12" y="23" width="485" height="12" rx="6" fill="#4F6BD8" />
+            <text x="12" y="52" fill="#FFFFFF" font-size="11.5" font-weight="800">2. Coverage &amp; TX §4101 Guardrails (100%)</text>
+            <rect x="12" y="57" width="490" height="12" rx="6" fill="#0D9488" />
+            <text x="12" y="86" fill="#93ADFF" font-size="11.5" font-weight="800">3. 1st Call Resolution — SMS + VIN Captured (100%)</text>
+            <rect x="12" y="91" width="490" height="12" rx="6" fill="#2563EB" />
+          </svg>
+        </div>
+        <div class="subnode-telemetry-col">
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#34D399;">82% Pass (Auto-Cleared)</div>
+            <div class="kpi-txt">Zero Supervisor Hours Wasted Listening to Clean Calls</div>
+          </div>
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#93ADFF;">12% Coaching Needed</div>
+            <div class="kpi-txt">2-Minute Timestamped Audio Clips for Rep Development</div>
+          </div>
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#FCA5A5;">6% Red Flag Escalation</div>
+            <div class="kpi-txt">Instant Alert on Coverage, TX §542/§4101, or SIU Triggers</div>
+          </div>
+        </div>
+      </div>
+      <div class="subnode-bottom">
+        <span>82% Pass &middot; 12% Coaching Needed &middot; 6% Red Flag</span>
+        <span onclick="event.stopPropagation();flyToStop('node2b')" style="cursor:pointer;">Next: Infographic 2B &rarr;</span>
+      </div>
+    </div>
+
+    <!-- SUB-NODE 2B (Nested at Scale 0.44, bottom-left of Pillar 02: x=2440, y=3410) -->
+    <div class="fractal-subnode slate-theme" id="node-node2b" style="left:2440px;top:3410px;transform:scale(0.44) rotateZ(4deg);" onclick="flyToStop('node2b');event.stopPropagation();">
+      <div class="subnode-top">
+        <div>
+          <span class="subnode-kicker">INFOGRAPHIC 2B &middot; STATEMENT VS. POLICE #CR CONTRADICTION</span>
+          <h3 class="subnode-title">Catches Statement vs. Police Report &amp; Photo Red Flags</h3>
+          <p class="subnode-desc">Recorded Statement ("Stopped at red light") VS Police #CR Narrative ("Changing lanes at impact")</p>
+        </div>
+        <button class="flight-btn" onclick="event.stopPropagation();flyToStop('hub2')">&#8598; Stage 02</button>
+      </div>
+      <div class="subnode-visual-grid">
+        <div class="subnode-plate-box">
+          <svg viewBox="0 0 520 110" style="width:100%;height:105px;margin-top:6px;">
+            <rect x="12" y="10" width="210" height="58" rx="8" fill="#172B69" stroke="#4F6BD8" stroke-width="1.5" />
+            <text x="117" y="30" text-anchor="middle" fill="#93ADFF" font-size="11.5" font-weight="800">Recorded Statement</text>
+            <text x="117" y="52" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="900">"Stopped at red light"</text>
+            <circle cx="260" cy="39" r="18" fill="#F59E0B" /><text x="260" y="44" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="900">VS</text>
+            <rect x="298" y="10" width="210" height="58" rx="8" fill="#7F1D1D" stroke="#F59E0B" stroke-width="1.5" />
+            <text x="403" y="30" text-anchor="middle" fill="#FCA5A5" font-size="11.5" font-weight="800">Police #CR Narrative</text>
+            <text x="403" y="52" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="900">"Changing lanes at impact"</text>
+            <rect x="12" y="76" width="496" height="26" rx="6" fill="#F59E0B" />
+            <text x="260" y="93" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="900">Red Flag Alert: Statement Contradicts Police #CR + EXIF Metadata</text>
+          </svg>
+        </div>
+        <div class="subnode-telemetry-col">
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#93ADFF;">"Stopped at red light"</div>
+            <div class="kpi-txt">Caller Recorded Audio Statement Extracted &amp; Timestamped</div>
+          </div>
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#FCA5A5;">"Changing lanes at impact"</div>
+            <div class="kpi-txt">Officer Police #CR Narrative &amp; Diagram Cross-Checked</div>
+          </div>
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#F59E0B;">Instant Red-Flag Alert</div>
+            <div class="kpi-txt">Contradiction + EXIF GPS Metadata Routed to Adjuster Desk</div>
+          </div>
+        </div>
+      </div>
+      <div class="subnode-bottom">
+        <span>Instant Adjuster Red-Flag Alert</span>
+        <span onclick="event.stopPropagation();flyToStop('node2d')" style="cursor:pointer;">Next: Cost Chart 2D &rarr;</span>
+      </div>
+    </div>
+
+    <!-- SUB-NODE 2D (Nested at Scale 0.44, bottom-right of Pillar 02: x=3960, y=3410) -->
+    <div class="fractal-subnode" id="node-node2d" style="left:3960px;top:3410px;transform:scale(0.44) rotateZ(-4deg);" onclick="flyToStop('node2d');event.stopPropagation();">
+      <div class="subnode-top">
+        <div>
+          <span class="subnode-kicker">COST CHART 2D &middot; $0 SPEECH ANALYTICS ADD-ON FEE</span>
+          <h3 class="subnode-title">100% of Call Transcripts Stored on Your Server at $0 Extra</h3>
+          <p class="subnode-desc">Legacy CCaaS Speech Add-Ons ($30–$100/Seat/Mo or $0.03/Min) vs. AI Agent&#8201;Angel ($0/Min Add-On)</p>
+        </div>
+        <button class="flight-btn" onclick="event.stopPropagation();flyToStop('hub3')">Next: Stage 3 (Claim Suite) &rarr;</button>
+      </div>
+      <div class="subnode-visual-grid">
+        <div class="subnode-plate-box">
+          
+          <svg viewBox="0 0 520 110" style="width:100%;height:105px;margin-top:6px;">
+            <text x="12" y="22" fill="#FCA5A5" font-size="12.5" font-weight="800">Legacy CCaaS Speech Add-Ons ($30–$100/Seat/Mo or $0.03/Min)</text>
+            <rect x="12" y="30" width="480" height="22" rx="6" fill="#F59E0B" />
+            <text x="12" y="72" fill="#93ADFF" font-size="12.5" font-weight="800">AI Agent&#8201;Angel Transcripts on Your Server ($0/Min Add-On)</text>
+            <rect x="12" y="80" width="44" height="22" rx="6" fill="#0D9488" />
+            <text x="68" y="96" fill="#6EE7B7" font-size="13.5" font-weight="900">$0 Extra Transcript Fee &middot; 100% Data Sovereignty</text>
+          </svg>
+        </div>
+        <div class="subnode-telemetry-col">
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#34D399;">$0 / Min Add-On</div>
+            <div class="kpi-txt">100% of Call Transcripts &amp; Audit Packets Stored at $0 Extra</div>
+          </div>
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#FCA5A5;">$30–$100 / Seat / Mo</div>
+            <div class="kpi-txt">Zero Legacy CCaaS Speech Analytics Per-Seat Surcharges</div>
+          </div>
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#93ADFF;">100% Data Sovereignty</div>
+            <div class="kpi-txt">Stored Directly in Your Carrier / TPA Cloud Bucket &amp; DB</div>
+          </div>
+        </div>
+      </div>
+      <div class="subnode-bottom">
+        <span>Zero Per-Seat Surcharges &middot; 100% Data Sovereignty</span>
+        <span onclick="event.stopPropagation();flyToStop('hub3')" style="cursor:pointer;">Next: Stage 3 (Claim Suite) &rarr;</span>
+      </div>
+    </div>
+
+    <!-- ==================================================================== -->
+    <!-- PILLAR 03 CONSTELLATION HUB ("ALWAYS HELPFUL" · CLAIM SUPPORT SUITE) -->
+    <!-- Center: x=5080, y=1680, tilted +3deg along right orbital wing -->
+    <!-- ==================================================================== -->
+    <div class="pillar-constellation-hub" id="node-hub3" style="left:5080px;top:1680px;transform:rotateZ(3deg);" onclick="flyToStop('hub3')">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div style="width:62px;height:62px;border-radius:16px;background:linear-gradient(135deg,#4F6BD8,#1E3A8A);border:2px solid #93ADFF;display:flex;align-items:center;justify-content:center;font-family:'Barlow',sans-serif;font-size:28px;font-weight:900;color:#FFFFFF;">03</div>
+          <div>
+            <div style="font-size:12.5px;font-weight:900;color:#93ADFF;letter-spacing:0.08em;">STAGE 03 &middot; "ALWAYS HELPFUL" &middot; AUTOMATED FILE &amp; REPORT PREP</div>
+            <h2 style="font-family: 'Barlow', system-ui;font-size:30px;font-weight:700;color:#FFFFFF;">Claim Support Suite (4-Min Brief vs 6.5 Hrs)</h2>
+          </div>
+        </div>
+        <span style="background:rgba(16,185,129,0.2);border:1.5px solid #34D399;color:#A7F3D0;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:900;">90%+ Faster Prep</span>
+      </div>
+
+      <div class="pillar-hero-plate">
+        <img src="assets/HERO_DESK_10S_ANGEL_TURN_DEMO_2026.png" alt="Stage 03 Always Helpful — Claim Support Suite & Live Demo QR (469) 916-6767">
+      </div>
+
+      <div style="font-size:14px;color:#DCE4F2;font-weight:700;">
+        Every police report (#CR), 5-photo EXIF packet, demand summary, and TX §4101 stamp parsed and ready.
+      </div>
+
+      <div class="pillar-subnode-strip">
+        <div class="pillar-mini-chip" onclick="event.stopPropagation();flyToStop('node3a')">3A &middot; 38-Doc Parser (3.2s)</div>
+        <div class="pillar-mini-chip" onclick="event.stopPropagation();flyToStop('node3b')">3B &middot; 4-Min Demand Prep</div>
+        <div class="pillar-mini-chip" onclick="event.stopPropagation();flyToStop('node3c')">3C &middot; -78% QA Hrs Saved</div>
+        <div class="pillar-mini-chip" onclick="event.stopPropagation();flyToStop('node3d')">3D &middot; TX §4101 Stamp</div>
+      </div>
+    </div>
+
+    <!-- SUB-NODE 3A (Nested at Scale 0.44, top-left of Pillar 03: x=4320, y=1120) -->
+    <div class="fractal-subnode slate-theme" id="node-node3a" style="left:4320px;top:1120px;transform:scale(0.44) rotateZ(-4deg);" onclick="flyToStop('node3a');event.stopPropagation();">
+      <div class="subnode-top">
+        <div>
+          <span class="subnode-kicker">PIPELINE 3A &middot; 38-DOC HOLISTIC FILE &amp; POLICE #CR PARSING</span>
+          <h3 class="subnode-title">Automated Ingestion of Call Audio, Photos &amp; Police Reports</h3>
+          <p class="subnode-desc">Police #CR + Audio &amp; Photos &rarr; Angel Parser (3.2 Seconds) &rarr; Complete File Summary Ready</p>
+        </div>
+        <button class="flight-btn" onclick="event.stopPropagation();flyToStop('hub3')">&#8598; Stage 03</button>
+      </div>
+      <div class="subnode-visual-grid">
+        <div class="subnode-plate-box">
+          <svg viewBox="0 0 520 110" style="width:100%;height:105px;margin-top:6px;">
+            <rect x="12" y="16" width="142" height="76" rx="8" fill="#172B69" stroke="#93ADFF" stroke-width="1.5" />
+            <text x="83" y="48" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="900">Police #CR</text>
+            <text x="83" y="68" text-anchor="middle" fill="#93ADFF" font-size="11.5" font-weight="800">+ Audio &amp; Photos</text>
+            <line x1="158" y1="54" x2="186" y2="54" stroke="#93ADFF" stroke-width="3" />
+            <rect x="190" y="16" width="142" height="76" rx="8" fill="#4F6BD8" stroke="#FFFFFF" stroke-width="1.5" />
+            <text x="261" y="48" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="900">Angel Parser</text>
+            <text x="261" y="68" text-anchor="middle" fill="#A7F3D0" font-size="12" font-weight="900">3.2 Seconds</text>
+            <line x1="336" y1="54" x2="364" y2="54" stroke="#93ADFF" stroke-width="3" />
+            <rect x="368" y="16" width="140" height="76" rx="8" fill="#065F46" stroke="#34D399" stroke-width="1.5" />
+            <text x="438" y="48" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="900">Complete File</text>
+            <text x="438" y="68" text-anchor="middle" fill="#A7F3D0" font-size="11.5" font-weight="800">Summary Ready</text>
+          </svg>
+        </div>
+        <div class="subnode-telemetry-col">
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#34D399;">3.2 Seconds</div>
+            <div class="kpi-txt">Angel Parser Ingestion of Police #CR + Audio + 5 Photos</div>
+          </div>
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#93ADFF;">38-Doc Complete File</div>
+            <div class="kpi-txt">Cross-Checks Spoken Audio Against Written File &amp; Bordereau</div>
+          </div>
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#FDE68A;">Summary Ready</div>
+            <div class="kpi-txt">Instant Narrative &amp; Citation Extraction for Adjuster Desk</div>
+          </div>
+        </div>
+      </div>
+      <div class="subnode-bottom">
+        <span>Instant Narrative Extraction</span>
+        <span onclick="event.stopPropagation();flyToStop('node3c')" style="cursor:pointer;">Next: Bar Chart 3C &rarr;</span>
+      </div>
+    </div>
+
+    <!-- SUB-NODE 3C (Nested at Scale 0.44, top-right of Pillar 03: x=5840, y=1120) -->
+    <div class="fractal-subnode" id="node-node3c" style="left:5840px;top:1120px;transform:scale(0.44) rotateZ(5deg);" onclick="flyToStop('node3c');event.stopPropagation();">
+      <div class="subnode-top">
+        <div>
+          <span class="subnode-kicker">BAR CHART 3C &middot; -78% SUPERVISOR QA HOURS SAVED</span>
+          <h3 class="subnode-title">500 Hours/Week Saved (At 1,200 Claims Calls/Week)</h3>
+          <p class="subnode-desc">640 Hrs Manual QA &rarr; 140 Hrs (-78%) Targeted Flag Review &middot; Skip the 82% Clean Pass Calls</p>
+        </div>
+        <button class="flight-btn ghost" onclick="event.stopPropagation();flyToStop('hub3')">&#8598; Stage 03</button>
+      </div>
+      <div class="subnode-visual-grid">
+        <div class="subnode-plate-box">
+          <svg viewBox="0 0 520 110" style="width:100%;height:105px;margin-top:6px;">
+            <rect x="65" y="18" width="120" height="68" rx="6" fill="#F59E0B" />
+            <text x="125" y="56" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="900">640 Hrs</text>
+            <text x="125" y="102" text-anchor="middle" fill="#FCA5A5" font-size="12" font-weight="800">Manual QA</text>
+            <rect x="315" y="64" width="120" height="22" rx="6" fill="#0D9488" />
+            <text x="375" y="54" text-anchor="middle" fill="#6EE7B7" font-size="16" font-weight="900">140 Hrs (-78%)</text>
+            <text x="375" y="102" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">Targeted Flag Review</text>
+          </svg>
+        </div>
+        <div class="subnode-telemetry-col">
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#34D399;">500 Hours / Week Saved</div>
+            <div class="kpi-txt">Reclaimed Supervisor QA Capacity at 1,200 Calls/Week</div>
+          </div>
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#93ADFF;">640 Hrs &rarr; 140 Hrs (-78%)</div>
+            <div class="kpi-txt">Targeted Review of 12% Coaching Clips &amp; 6% Red Flags</div>
+          </div>
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#FDE68A;">Skip 82% Clean Calls</div>
+            <div class="kpi-txt">Auto-Cleared Calls Never Waste Supervisor Listening Time</div>
+          </div>
+        </div>
+      </div>
+      <div class="subnode-bottom">
+        <span>Skip the 82% Clean Pass Calls</span>
+        <span onclick="event.stopPropagation();flyToStop('node3b')" style="cursor:pointer;">Next: Timeline Chart 3B &rarr;</span>
+      </div>
+    </div>
+
+    <!-- SUB-NODE 3B (Nested at Scale 0.44, bottom-left of Pillar 03: x=4320, y=2240) -->
+    <div class="fractal-subnode" id="node-node3b" style="left:4320px;top:2240px;transform:scale(0.44) rotateZ(4deg);" onclick="flyToStop('node3b');event.stopPropagation();">
+      <div class="subnode-top">
+        <div>
+          <span class="subnode-kicker">TIMELINE CHART 3B &middot; 4-MIN DEMAND SUMMARY &amp; SUBRO PREP</span>
+          <h3 class="subnode-title">4 Mins vs. 6.5 Hours Manual Demand &amp; Subrogation Prep</h3>
+          <p class="subnode-desc">Manual Demand &amp; Subro File Assembly (6.5 Hours) vs. Angel Demand Summary + Subro Prep Packet (4 Mins)</p>
+        </div>
+        <button class="flight-btn ghost" onclick="event.stopPropagation();flyToStop('hub3')">&#8598; Stage 03</button>
+      </div>
+      <div class="subnode-visual-grid">
+        <div class="subnode-plate-box">
+          <svg viewBox="0 0 520 110" style="width:100%;height:105px;margin-top:6px;">
+            <text x="12" y="22" fill="#FCA5A5" font-size="12.5" font-weight="800">Manual Demand &amp; Subro File Assembly (6.5 Hours)</text>
+            <rect x="12" y="30" width="480" height="22" rx="6" fill="#F59E0B" />
+            <text x="12" y="72" fill="#93ADFF" font-size="12.5" font-weight="800">Angel Demand Summary + Subro Prep Packet (4 Mins)</text>
+            <rect x="12" y="80" width="58" height="22" rx="6" fill="#0D9488" />
+            <text x="82" y="96" fill="#6EE7B7" font-size="13.5" font-weight="900">90%+ Faster File Preparation</text>
+          </svg>
+        </div>
+        <div class="subnode-telemetry-col">
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#34D399;">4 Minutes vs. 6.5 Hours</div>
+            <div class="kpi-txt">Angel Demand Summary + Subrogation Recovery Packet</div>
+          </div>
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#93ADFF;">90%+ Faster Prep</div>
+            <div class="kpi-txt">Page/Line Citations, Police #CR Fault &amp; Tow Invoices Indexed</div>
+          </div>
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#FDE68A;">Adverse Evidence Indexed</div>
+            <div class="kpi-txt">USDOT, Plate, VIN &amp; Comparative Fault Triggers Packaged</div>
+          </div>
+        </div>
+      </div>
+      <div class="subnode-bottom">
+        <span>Adverse Carrier Evidence Indexed</span>
+        <span onclick="event.stopPropagation();flyToStop('node3d')" style="cursor:pointer;">Next: Infographic 3D &rarr;</span>
+      </div>
+    </div>
+
+    <!-- SUB-NODE 3D (Nested at Scale 0.44, bottom-right of Pillar 03: x=5840, y=2240) -->
+    <div class="fractal-subnode slate-theme" id="node-node3d" style="left:5840px;top:2240px;transform:scale(0.44) rotateZ(-4deg);" onclick="flyToStop('node3d');event.stopPropagation();">
+      <div class="subnode-top">
+        <div>
+          <span class="subnode-kicker">INFOGRAPHIC 3D &middot; TX §4101 PRELIMINARY STAMP FOR ADJUSTER</span>
+          <h3 class="subnode-title">100% Decision Authority Retained by Licensed Adjuster</h3>
+          <p class="subnode-desc">A: Transcript + B: 72-Check QA + C: Police/Subro &rarr; Licensed Adjuster &middot; 50-State Nationwide · Record Type: Preliminary — TX Ins. Code §4101.002</p>
+        </div>
+        <button class="flight-btn" onclick="event.stopPropagation();flyToStop('overview')">&#8598; Overview Map</button>
+      </div>
+      <div class="subnode-visual-grid">
+        <div class="subnode-plate-box">
+          
+          <svg viewBox="0 0 520 110" style="width:100%;height:105px;margin-top:6px;">
+            <rect x="12" y="16" width="112" height="78" rx="8" fill="#1E3A8A" stroke="#93ADFF" /><text x="68" y="59" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">A: Transcript</text>
+            <rect x="134" y="16" width="112" height="78" rx="8" fill="#1E3A8A" stroke="#93ADFF" /><text x="190" y="59" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">B: 72-Check QA</text>
+            <rect x="256" y="16" width="112" height="78" rx="8" fill="#1E3A8A" stroke="#93ADFF" /><text x="312" y="59" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">C: Police/Subro</text>
+            <rect x="378" y="16" width="130" height="78" rx="8" fill="#0D9488" stroke="#A7F3D0" /><text x="443" y="51" text-anchor="middle" fill="#052E16" font-size="13" font-weight="900">Licensed</text><text x="443" y="69" text-anchor="middle" fill="#052E16" font-size="13" font-weight="900">Adjuster</text>
+          </svg>
+        </div>
+        <div class="subnode-telemetry-col">
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#34D399;">Record Type: Preliminary</div>
+            <div class="kpi-txt">Stamped on Every ACORD 1/2/3 &amp; Summary Export (TX §4101)</div>
+          </div>
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#93ADFF;">A + B + C Pre-Packaged</div>
+            <div class="kpi-txt">Transcript + 72-Check QA + Police/Subro Delivered Together</div>
+          </div>
+          <div class="subnode-kpi-card">
+            <div class="kpi-num" style="color:#FDE68A;">100% Adjuster Authority</div>
+            <div class="kpi-txt">Formal Coverage, Fault &amp; Liability Decisions Retained</div>
+          </div>
+        </div>
+      </div>
+      <div class="subnode-bottom">
+        <span>50-State Nationwide · Record Type: Preliminary — TX Ins. Code §4101.002 &middot; Live Demo: (469) 916-6767</span>
+        <span onclick="event.stopPropagation();flyToStop('overview')" style="cursor:pointer;">&#8598; Return to Overview Canvas</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- BOTTOM DOCK: 16 SPATIAL CAMERA STOPS -->
+<footer class="spatial-hud-bottom">
+  <div id="spatial-status-readout" style="font-size:12.5px;font-weight:800;color:#A7F3D0;white-space:nowrap;margin-right:12px;">
+    Overview Canvas &middot; 3 Core Pillars &amp; 12 Live Visual Charts
+  </div>
+  <div class="dock-stop-strip" id="dock-stops">
+    <button class="dock-dot active" data-stop="overview" onclick="flyToStop('overview')">Overview</button>
+    <button class="dock-dot" data-stop="hub1" onclick="flyToStop('hub1')">Stage 01</button>
+    <button class="dock-dot" data-stop="node1a" onclick="flyToStop('node1a')">1A</button>
+    <button class="dock-dot" data-stop="node1c" onclick="flyToStop('node1c')">1C</button>
+    <button class="dock-dot" data-stop="node1b" onclick="flyToStop('node1b')">1B</button>
+    <button class="dock-dot" data-stop="node1d" onclick="flyToStop('node1d')">1D</button>
+    <button class="dock-dot" data-stop="hub2" onclick="flyToStop('hub2')">Stage 02</button>
+    <button class="dock-dot" data-stop="node2a" onclick="flyToStop('node2a')">2A</button>
+    <button class="dock-dot" data-stop="node2c" onclick="flyToStop('node2c')">2C</button>
+    <button class="dock-dot" data-stop="node2b" onclick="flyToStop('node2b')">2B</button>
+    <button class="dock-dot" data-stop="node2d" onclick="flyToStop('node2d')">2D</button>
+    <button class="dock-dot" data-stop="hub3" onclick="flyToStop('hub3')">Stage 03</button>
+    <button class="dock-dot" data-stop="node3a" onclick="flyToStop('node3a')">3A</button>
+    <button class="dock-dot" data-stop="node3c" onclick="flyToStop('node3c')">3C</button>
+    <button class="dock-dot" data-stop="node3b" onclick="flyToStop('node3b')">3B</button>
+    <button class="dock-dot" data-stop="node3d" onclick="flyToStop('node3d')">3D</button>
+  </div>
+</footer>
+
+<script src="assets/vendor/impress.min.js"></script>
+<script>
+  /**
+   * 3D Multi-Scale Spatial Camera Controller (impress.js Matrix3D Architecture)
+   * Every node lives on the single 6400x4200 3D canvas (#spatial-world).
+   * Sub-nodes are physically nested at scale(0.44) and rotated in 2.5D/3D space;
+   * when the camera dives into a sub-node, it applies the inverse rotation and
+   * magnifies the world (scale ~2.05) so the sub-node fills the viewport in
+   * crisp vector/HD detail without any flat modal popup.
+   */
+  const CAMERA_POSES = {
+    overview: { x: 3200, y: 2150, scale: 0.25, rx: 10, ry: 0,  rz: 0,  pillar: 'overview', label: 'Overview Canvas · 3 Core Pillars & 12 Live Visual Charts' },
+    hub1:     { x: 1320, y: 1680, scale: 0.62, rx: 4,  ry: 5,  rz: 3,  pillar: 'hub1',     label: 'Stage 01 · "Always There" · 24/7 Claims FNOL Intake (0.0s Answer)' },
+    node1a:   { x: 560,  y: 1120, scale: 2.05, rx: 0,  ry: 0,  rz: 5,  pillar: 'hub1',     label: 'Chart 1A · Mid-Call SMS Photo & VIN Cycle Time (50%–80% Faster)' },
+    node1c:   { x: 2080, y: 1120, scale: 2.05, rx: 0,  ry: 0,  rz: -4, pillar: 'hub1',     label: 'Infographic 1C · 45-Sec Safety & ACORD Completeness (100% Capture)' },
+    node1b:   { x: 560,  y: 2240, scale: 2.05, rx: 0,  ry: 0,  rz: -4, pillar: 'hub1',     label: 'Graph 1B · CAT Storm & Monday 7–11 AM Surge Hold Time (0.0s Answer)' },
+    node1d:   { x: 2080, y: 2240, scale: 2.05, rx: 0,  ry: 0,  rz: 4,  pillar: 'hub1',     label: 'Diagram 1D · True-Scale Collision Vector Diagram (Expedition vs RAV4)' },
+    hub2:     { x: 3200, y: 2850, scale: 0.62, rx: 5,  ry: 0,  rz: 0,  pillar: 'hub2',     label: 'Stage 02 · "Always Listening" · Real-Time Call Auditing (AxiRate™ 100%)' },
+    node2a:   { x: 2440, y: 2290, scale: 2.05, rx: 0,  ry: 0,  rz: 4,  pillar: 'hub2',     label: 'Donut Chart 2A · 2%–6% Manual QA vs. 100% AxiRate™ (<5s Scoring)' },
+    node2c:   { x: 3960, y: 2290, scale: 2.05, rx: 0,  ry: 0,  rz: -4, pillar: 'hub2',     label: 'Scorecard 2C · Active Listening & 72-Check Meter (82/12/6 Split)' },
+    node2b:   { x: 2440, y: 3410, scale: 2.05, rx: 0,  ry: 0,  rz: -4, pillar: 'hub2',     label: 'Infographic 2B · Statement vs. Police #CR Contradiction Alert' },
+    node2d:   { x: 3960, y: 3410, scale: 2.05, rx: 0,  ry: 0,  rz: 4,  pillar: 'hub2',     label: 'Cost Chart 2D · $0 Speech Analytics Add-On Fee (100% Data Sovereignty)' },
+    hub3:     { x: 5080, y: 1680, scale: 0.62, rx: 4,  ry: -5, rz: -3, pillar: 'hub3',     label: 'Stage 03 · "Always Helpful" · Automated File & Report Prep (Claim Suite)' },
+    node3a:   { x: 4320, y: 1120, scale: 2.05, rx: 0,  ry: 0,  rz: 4,  pillar: 'hub3',     label: 'Pipeline 3A · 38-Doc Complete File & Police #CR Parsing (3.2 Seconds)' },
+    node3c:   { x: 5840, y: 1120, scale: 2.05, rx: 0,  ry: 0,  rz: -5, pillar: 'hub3',     label: 'Bar Chart 3C · -78% Supervisor QA Hours Saved (500 Hours/Week)' },
+    node3b:   { x: 4320, y: 2240, scale: 2.05, rx: 0,  ry: 0,  rz: -4, pillar: 'hub3',     label: 'Timeline Chart 3B · 4-Min Demand Summary & Subro Prep (vs 6.5 Hours)' },
+    node3d:   { x: 5840, y: 2240, scale: 2.05, rx: 0,  ry: 0,  rz: 4,  pillar: 'hub3',     label: 'Infographic 3D · TX §4101 Preliminary Stamp for Licensed Adjuster' }
+  };
+
+  const STOP_ORDER = Object.keys(CAMERA_POSES);
+  let currentStopKey = 'overview';
+  let arcTimer = null;
+  const worldEl = document.getElementById('spatial-world');
+  const statusEl = document.getElementById('spatial-status-readout');
+
+  function setWorldMatrix(pose, durationMs) {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const fitScale = Math.min(vw / 1360, vh / 860);
+    const s = pose.scale * Math.max(0.72, Math.min(1.18, fitScale));
+    const dx = (3200 - pose.x) * s;
+    const dy = (2100 - pose.y) * s;
+    worldEl.style.transition = `transform ${durationMs || 1050}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+    worldEl.style.transform =
+      `translate3d(${dx}px, ${dy}px, 0px) ` +
+      `rotateX(${pose.rx}deg) rotateY(${pose.ry}deg) rotateZ(${pose.rz}deg) ` +
+      `scale3d(${s}, ${s}, 1)`;
+  }
+
+  function flyToStop(stopKey) {
+    const target = CAMERA_POSES[stopKey] || CAMERA_POSES.overview;
+    const prev = CAMERA_POSES[currentStopKey] || CAMERA_POSES.overview;
+    if (arcTimer) { clearTimeout(arcTimer); arcTimer = null; }
+
+    // Spatial Trajectory Signature Parabolic Pull-Back Arc when flying across distant nodes/pillars
+    const dist = Math.hypot(target.x - prev.x, target.y - prev.y);
+    if (currentStopKey !== stopKey && prev.scale > 1.2 && target.scale > 0.5 && dist > 1400) {
+      const midPose = {
+        x: (prev.x + target.x) / 2,
+        y: (prev.y + target.y) / 2,
+        scale: 0.44,
+        rx: 8,
+        ry: 0,
+        rz: 0
+      };
+      setWorldMatrix(midPose, 480);
+      arcTimer = setTimeout(() => {
+        setWorldMatrix(target, 760);
+      }, 430);
+    } else {
+      setWorldMatrix(target, 1020);
+    }
+
+    currentStopKey = stopKey;
+    if (statusEl) statusEl.textContent = target.label;
+
+    document.querySelectorAll('.pillar-constellation-hub, .fractal-subnode').forEach(el => {
+      el.classList.remove('active-focus');
+    });
+    const activeNode = document.getElementById('node-' + stopKey);
+    if (activeNode) activeNode.classList.add('active-focus');
+
+    document.querySelectorAll('#dock-stops .dock-dot').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-stop') === stopKey);
+    });
+    ['overview', 'hub1', 'hub2', 'hub3'].forEach(k => {
+      const b = document.getElementById('top-btn-' + k);
+      if (b) b.classList.toggle('active', target.pillar === k);
+    });
+  }
+
+  function stepStop(delta) {
+    const idx = STOP_ORDER.indexOf(currentStopKey);
+    const nextIdx = (idx + delta + STOP_ORDER.length) % STOP_ORDER.length;
+    flyToStop(STOP_ORDER[nextIdx]);
+  }
+
+  // Interactive Keyboard, Mouse-Wheel Zoom & Drag-to-Pan
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); stepStop(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); stepStop(-1); }
+    if (e.key === 'Escape') { e.preventDefault(); flyToStop('overview'); }
+  });
+
+  window.addEventListener('resize', () => {
+    setWorldMatrix(CAMERA_POSES[currentStopKey] || CAMERA_POSES.overview, 250);
+  });
+
+  // Click background canvas to pull back out one level (Sub-Node -> Pillar Hub -> Overview)
+  document.getElementById('spatial-viewport').addEventListener('click', (e) => {
+    if (e.target.id === 'spatial-viewport' || e.target.id === 'spatial-world' || e.target.classList.contains('g6-conduit-layer')) {
+      const cur = CAMERA_POSES[currentStopKey];
+      if (cur && cur.scale > 1.2) {
+        flyToStop(cur.pillar);
+      } else {
+        flyToStop('overview');
+      }
+    }
+  });
+
+  flyToStop('overview');
+</script>
+  <script src="assets/js/webchat_widget.js" defer></script>
+
+  <script id="matrix-live-call-inspector-script">
+    window.inspectMatrixCall = function(idx, kind) {
+      var callNo = String(idx + 1).padStart(3, '0');
+      var badge = document.getElementById('mli-badge');
+      var tr = document.getElementById('mli-transcript');
+      var rl = document.getElementById('mli-rule');
+      var k1 = document.getElementById('mli-kpi1'), s1 = document.getElementById('mli-sub1');
+      var k2 = document.getElementById('mli-kpi2'), s2 = document.getElementById('mli-sub2');
+      var k3 = document.getElementById('mli-kpi3'), s3 = document.getElementById('mli-sub3');
+      if (!badge || !tr || !rl) return;
+      if (kind === 'FLAG') {
+        badge.style.background = '#7F1D1D'; badge.style.color = '#FECACA';
+        badge.textContent = 'CALL #' + callNo + ' · CRITICAL RED FLAG CAUGHT IN 1.4s (MISSED BY 4% MANUAL QA)';
+        tr.textContent = '“Caller reported 2.0\" hail + cracked windshield or 35% shared-fault intersection impact; deterministic code flagged Day-1 Copart salvage & subrogation before tow bleed or file closure.”';
+        rl.innerHTML = '<strong>Rules Triggered:</strong> <code>AXIRATE-R058</code> (Stage 1 Live Call Rule #58 of 72 · Day-1 Copart &amp; &gt;20d Tow Cap) + <code>AXIRATE-R094</code> (Stage 2 Complete File EXIF vs. NOAA Swath).';
+        if (k1) { k1.textContent = '$1,150-$4,200'; s1.textContent = 'Tow & Subro Leakage Stopped'; }
+        if (k2) { k2.textContent = '1.4 Seconds'; s2.textContent = 'Immediate Supervisor Alert'; }
+        if (k3) { k3.textContent = 'Preliminary'; s3.textContent = 'Licensed Adjuster Queue'; }
+      } else if (kind === 'COACH') {
+        badge.style.background = '#1E3A8A'; badge.style.color = '#DBEAFE';
+        badge.textContent = 'CALL #' + callNo + ' · 2-MIN COACHING CLIP GENERATED IN 1.8s (UNHEARD BY 4% SAMPLING)';
+        tr.textContent = '“Rep used unexplained ‘UMPD’ acronym at 01:14 and closed with weak ‘feel free to call me if you have questions’ instead of setting proactive Call-1 rental & inspection timeline.”';
+        rl.innerHTML = '<strong>Rules Triggered:</strong> <code>AXIRATE-R024</code> &amp; <code>AXIRATE-R031</code> (Stage 1 Live Call Rules #24 &amp; #31 of 72 · Pillar 2 Plain-English &amp; True Call-1 FCR).';
+        if (k1) { k1.textContent = '-34% Callbacks'; s1.textContent = 'True Call-1 FCR Lift'; }
+        if (k2) { k2.textContent = '2-Min Clip'; s2.textContent = 'Timestamped 01:14 Audio'; }
+        if (k3) { k3.textContent = '+14.2 pt CSAT'; s3.textContent = 'Express KPI 40/20/10x4'; }
+      } else if (kind === 'AUDITED') {
+        badge.style.background = '#1E293B'; badge.style.color = '#93C5FD';
+        badge.textContent = 'CALL #' + callNo + ' · 4% MANUAL SAMPLE MATCHED 1:1 IN <5s (SAVES 22 MIN LISTENING)';
+        tr.textContent = '“Routine manual spot-check call (sampled 3 weeks late under standard QA) auto-graded identically by deterministic code in 1.1 seconds post-hangup.”';
+        rl.innerHTML = '<strong>Rules Verified:</strong> <code>72/72 Live Call Rules</code> + <code>36/36 Complete File Rules</code> (100% Calibration Match · Zero Hallucinations).';
+        if (k1) { k1.textContent = '22 Min Saved'; s1.textContent = 'Per Audited Call'; }
+        if (k2) { k2.textContent = '$0 Token Tax'; s2.textContent = 'Deterministic Code'; }
+        if (k3) { k3.textContent = '98.8% Score'; s3.textContent = 'Auto-Logged to Pod'; }
+      } else {
+        badge.style.background = '#064E3B'; badge.style.color = '#A7F3D0';
+        badge.textContent = 'CALL #' + callNo + ' · AUTO-CLEARED CLEAN IN 1.1s (82% AUTO-PASS · 110% KUDOS ELIGIBLE)';
+        tr.textContent = '“All statutory disclosures, safety checks, 5-Photo EXIF + 17-digit VIN capture, and Call-1 expectations verified clean across all 72 Live Call Rules.”';
+        rl.innerHTML = '<strong>Rules Verified:</strong> <code>72/72 Live Call Rules Passed (&lt;5s)</code> · Queued for Stage 2 (+36 Complete File &amp; 5 SLA Clocks).';
+        if (k1) { k1.textContent = '500+ Hrs/Mo'; s1.textContent = 'Supervisor Time Freed'; }
+        if (k2) { k2.textContent = '100% Audited'; s2.textContent = 'Zero Blind Spot'; }
+        if (k3) { k3.textContent = '★ 110% Kudos'; s3.textContent = 'Leaderboard Credited'; }
+      }
+    };
+  </script>
+<footer style="position:fixed;bottom:8px;left:20px;z-index:1900;font-size:10px;color:#CFD8E8;background:rgba(6,13,36,0.82);padding:4px 10px;border-radius:8px;border:1px solid rgba(147,173,255,0.22);pointer-events:none;">AIAgentAngel.com™ · AxiRate™ (152 Master Carrier Rules: 112 Live + 40 Complete File · 72+ TPA CS) · Record Type: Preliminary — TX Ins. Code §4101.002 · Dub Hujar Ventures LLC (Texas LLC Formation Pending)</footer>
+</body>
+</html>

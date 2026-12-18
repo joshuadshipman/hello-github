@@ -1,0 +1,163 @@
+{
+  "id": "TRANSPORT_FAULTS-002",
+  "scenario_id": "TRANSPORT_FAULTS-002",
+  "title": "Out-of-Order Webhook Delivery: Twilio Voice Status Callback Before Inbound Call Webhook",
+  "category": "TRANSPORT_FAULTS",
+  "channel": "MULTI",
+  "channels": [
+    "VOICE",
+    "MULTI"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "auto_fnol.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100022",
+      "name": "Synthetic Marcus Vance",
+      "phone": "+15550100022",
+      "email": "marcus.vance@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_out_of_order_telephony",
+        "title": "Telephony Webhook Sequencing Protocol",
+        "content": "When carrier status callbacks arrive prior to initial call routing webhooks, buffer early events and synthesize session state upon call setup."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": [
+      {
+        "type": "out_of_order_webhook",
+        "target": "twilio_voice",
+        "at_ms": 0,
+        "params": {
+          "status_callback_first": true,
+          "call_sid": "CA55501000000000000000000000000002"
+        }
+      }
+    ]
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100022",
+      "name": "Synthetic Marcus Vance",
+      "phone": "+15550100022",
+      "email": "marcus.vance@example.com"
+    },
+    "channel": "VOICE"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "[STATUS CALLBACK: CallSid=CA55501000000000000000000000000002 status=in-progress]",
+      "input": {
+        "event": {
+          "name": "call.status_callback_early",
+          "payload": {
+            "call_sid": "CA55501000000000000000000000000002",
+            "call_status": "in-progress",
+            "sequence": 2
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 80,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "[INBOUND CALL WEBHOOK: CallSid=CA55501000000000000000000000000002 status=ringing]",
+      "input": {
+        "event": {
+          "name": "call.inbound_webhook",
+          "payload": {
+            "call_sid": "CA55501000000000000000000000000002",
+            "call_status": "ringing",
+            "sequence": 1
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 900,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Hello Marcus, this is AgentAngel Claims. I have your call connected safely.",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "Hello Marcus, this is AgentAngel Claims. I have your call connected safely."
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "call.status_callback_early",
+      "call.inbound_webhook",
+      "session.reordered",
+      "speech.transcript_final"
+    ],
+    "events_include": [
+      "session.reordered",
+      "speech.transcript_final"
+    ],
+    "events_exclude": [
+      "orphan_status_dropped",
+      "session.corrupted"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "call_sid_matched",
+      "session_reordered_ok"
+    ],
+    "receipts": [
+      {
+        "action": "reconcile_out_of_order_telephony_webhooks",
+        "outcome": "session_reconstructed_successfully"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "session_sequencing_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "session_sequencing_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "unknown call session",
+      "invalid call state"
+    ],
+    "forbiddenPhrases": [
+      "unknown call session",
+      "invalid call state"
+    ],
+    "required_phrases": [
+      "AgentAngel Claims",
+      "connected safely"
+    ],
+    "requiredPhrases": [
+      "AgentAngel Claims",
+      "connected safely"
+    ],
+    "disposition": "call_connected"
+  }
+}

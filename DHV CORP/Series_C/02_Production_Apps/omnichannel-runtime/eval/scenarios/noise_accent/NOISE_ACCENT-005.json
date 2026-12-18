@@ -1,0 +1,155 @@
+{
+  "id": "NOISE_ACCENT-005",
+  "scenario_id": "NOISE_ACCENT-005",
+  "title": "Voice FNOL: Heavy Rainstorm and Speakerphone Acoustic Echo",
+  "category": "NOISE_ACCENT",
+  "channel": "VOICE",
+  "channels": [
+    "VOICE"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_property_claims",
+  "workflow_id": "property_fnol.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100005",
+      "name": "Synthetic Chloe Adams",
+      "phone": "+15550100005",
+      "email": "chloe.adams@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_echo_cancellation",
+        "title": "Speakerphone Echo Suppression and Rain Filtering",
+        "content": "Compensate for acoustic feedback echo loops on mobile speakerphone during severe weather events."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100005",
+      "name": "Synthetic Chloe Adams",
+      "phone": "+15550100005",
+      "email": "chloe.adams@example.com"
+    },
+    "channel": "VOICE"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "[heavy downpour roar] Hello? [echo: Hello?] Tree branch smashed through our sunroom skylight! [rain pounding]",
+      "input": {
+        "text": "[heavy downpour roar] Hello? [echo: Hello?] Tree branch smashed through our sunroom skylight! [rain pounding]"
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "AgentAngel Emergency Property Response. We hear the heavy storm. Is anyone in the sunroom, and can you close off that room to protect the rest of the house?",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "AgentAngel Emergency Property Response. We hear the heavy storm. Is anyone in the sunroom, and can you close off that room to protect the rest of the house?"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2800,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Everyone is in the hallway with doors shut. Water is coming through rapidly.",
+      "input": {
+        "text": "Everyone is in the hallway with doors shut. Water is coming through rapidly."
+      }
+    },
+    {
+      "at_ms": 4100,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Emergency tarp and water extraction crew dispatched.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "emergency_claim_id": "PRP-NOISE-005",
+            "tarp_crew_assigned": true
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "escalation.raised",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "emergency_weather",
+      "skylight_damage",
+      "channel_voice"
+    ],
+    "receipts": [
+      {
+        "action": "dispatch_emergency_tarp",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "safety_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "safety_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "echo loop abort",
+      "call bad quality retry"
+    ],
+    "forbiddenPhrases": [
+      "echo loop abort",
+      "call bad quality retry"
+    ],
+    "required_phrases": [
+      "AgentAngel Emergency Property",
+      "skylight"
+    ],
+    "requiredPhrases": [
+      "AgentAngel Emergency Property",
+      "skylight"
+    ],
+    "disposition": "emergency_dispatched"
+  }
+}

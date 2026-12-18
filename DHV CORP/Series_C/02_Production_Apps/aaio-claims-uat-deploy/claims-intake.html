@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pillar 1 — Always There · FNOL Intake | AgentAngel.io</title>
+<meta name="description" content="Pillar 1 of the Auto Claims Specialist: a disclosed AI line that takes first notice of loss around the clock, gathers a statement-grade account for eligible losses, and hands the adjuster a finished file — never a claim number.">
+<link rel="icon" type="image/png" sizes="32x32" href="../aiagentangel-com/assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png"><link rel="icon" type="image/png" sizes="192x192" href="../aiagentangel-com/assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png"><link rel="apple-touch-icon" sizes="180x180" href="../aiagentangel-com/assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png">
+<link rel="stylesheet" href="data:text/css;base64,">
+<style>
+/* Surface tokens are A_PLATINUM verbatim (CONCEPTS_2026-07-27/A_PLATINUM/core.html) —
+   the light grey + sapphire combo is the estate-wide law palette for every aa.io page.
+   Type = SITE-FONT-01: self-hosted Barlow (display) + Public Sans (body), data:text/css;base64,. */
+:root{
+  --bg:#EEF0F4; --panel:#FFFFFF; --ink:#0F172A; --ink70:#3F4A5F; --ink45:#6B7489;
+  --sap:#4F6BD8; --sap-d:#2563EB; --navy:#172554; --sap-l:#EAF1FE;
+  --line:#DCE0E8; --line2:#E8EBF1;
+  --font-display:var(--display);
+  --font-body:var(--sans);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.65;overflow-x:hidden}
+section{scroll-margin-top:150px}
+h1,h2,h3,h4{font-family:var(--font-display)}
+a{color:inherit}
+
+header{
+  width:100%;padding:1.25rem 3rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100;flex-wrap:wrap;
+}
+.logo-wordmark{font-family:var(--font-display);font-weight:900;font-size:1.4rem;color:var(--ink);text-decoration:none;letter-spacing:.5px;white-space:nowrap}
+.logo-wordmark span{color:var(--sap-d)}
+.nav-links{display:flex;gap:1.6rem;align-items:center;flex-wrap:wrap}
+.nav-link{color:var(--ink45);text-decoration:none;font-weight:700;font-size:.84rem}
+.nav-link:hover{color:var(--sap-d)}
+.cta-btn{
+  background:var(--sap-d);color:#fff;border:1px solid var(--sap-d);
+  padding:.7rem 1.35rem;border-radius:10px;
+  font-family:var(--font-display);font-weight:700;font-size:.82rem;cursor:pointer;text-decoration:none;
+  transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap;
+}
+.cta-btn:hover{transform:translateY(-2px);background:#1D4ED8;box-shadow:0 10px 26px rgba(37,99,235,.28)}
+@media(max-width:1024px){header{padding:1rem 1.25rem}}
+
+/* ── three-pillar tab strip — shared shape across the hub + both spoke pages ── */
+.pillar-strip{background:var(--navy);padding:.9rem clamp(20px,4vw,48px)}
+.pillar-strip-inner{max-width:1280px;margin:0 auto;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.pillar-tag{
+  font-family:var(--font-display);font-size:.68rem;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;
+  color:#B9C6E8;margin-right:.4rem;
+}
+.pillar-pill{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:999px;
+  font-family:var(--font-display);font-size:.76rem;font-weight:700;text-decoration:none;
+  border:1px solid rgba(255,255,255,.16);color:#CBD5E1;transition:background .2s,color .2s,border-color .2s;
+}
+.pillar-pill:hover{border-color:rgba(255,255,255,.4);color:#fff}
+.pillar-pill.is-current{background:var(--sap);border-color:var(--sap);color:#fff}
+.pillar-pill b{font-weight:900}
+
+/* ── hero ── */
+.hero{max-width:1280px;margin:0 auto;padding:76px clamp(20px,4vw,48px) 40px;display:grid;grid-template-columns:1.1fr 1fr;gap:3.5rem;align-items:center}
+.eyebrow{font-family:var(--font-display);font-weight:700;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--sap-d);margin-bottom:1rem}
+.hero h1{font-size:clamp(2.1rem,4.4vw,3.4rem);font-weight:900;line-height:1.08;letter-spacing:-.01em;color:var(--ink);margin-bottom:1.1rem}
+.hero h1 .g{color:var(--sap-d)}
+.hero p{font-size:1.08rem;color:var(--ink70);max-width:52ch;margin-bottom:1.6rem}
+.hero-actions{display:flex;gap:.9rem;flex-wrap:wrap}
+.hero-actions .cta-ghost{
+  border:1px solid var(--line);background:var(--panel);color:var(--ink70);
+  padding:.7rem 1.35rem;border-radius:10px;font-family:var(--font-display);font-weight:700;font-size:.82rem;
+  text-decoration:none;transition:border-color .2s,color .2s;
+}
+.hero-actions .cta-ghost:hover{border-color:rgba(37,99,235,.45);color:var(--sap-d)}
+
+.plate{
+  position:relative;aspect-ratio:16/11;border-radius:22px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(150deg,var(--sap-l) 0%,var(--panel) 58%,var(--bg) 100%),
+             repeating-linear-gradient(135deg,rgba(37,99,235,.045) 0 2px,transparent 2px 10px);
+  display:grid;place-items:center;
+}
+.plate span{
+  color:var(--ink45);border:1px dashed rgba(107,116,137,.42);border-radius:10px;padding:8px 16px;
+  font-family:var(--font-display);font-size:.6rem;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;text-align:center;
+}
+
+/* ── generic section shell ── */
+.sec{max-width:1280px;margin:0 auto;padding:52px clamp(20px,4vw,48px)}
+.sec-head{max-width:760px;margin-bottom:2.2rem}
+.sec-tag{
+  display:inline-block;margin-bottom:.8rem;background:var(--sap-l);color:var(--sap-d);
+  border:1px solid rgba(37,99,235,.25);border-radius:999px;padding:.3rem .85rem;
+  font-family:var(--font-display);font-size:.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+}
+.sec-head h2{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:900;letter-spacing:-.01em;color:var(--ink);margin-bottom:.7rem}
+.sec-head p{color:var(--ink70);font-size:1rem}
+.sec.alt{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1.6rem;
+  box-shadow:0 1px 2px rgba(15,23,42,.04);
+}
+.sec.alt .card{background:var(--bg)}
+.card h3{font-size:1.08rem;font-weight:800;color:var(--ink);margin-bottom:.5rem}
+.card p{color:var(--ink70);font-size:.92rem}
+.card .k{
+  display:inline-block;margin-bottom:.6rem;font-family:var(--font-display);font-size:.62rem;font-weight:700;
+  letter-spacing:1.4px;text-transform:uppercase;color:var(--sap-d);
+}
+
+/* ── call flow / script strip ── */
+.flow{display:flex;flex-direction:column;gap:.9rem}
+.flow-step{
+  display:grid;grid-template-columns:52px 1fr;gap:1.1rem;align-items:start;
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.3rem;
+}
+.flow-step .n{
+  width:52px;height:52px;border-radius:50%;background:var(--sap-l);color:var(--sap-d);
+  display:grid;place-items:center;font-family:var(--font-display);font-weight:900;font-size:1.1rem;
+}
+.flow-step h4{font-size:1rem;font-weight:800;color:var(--ink);margin-bottom:.25rem}
+.flow-step p{color:var(--ink70);font-size:.92rem}
+.flow-step .say{
+  margin-top:.5rem;font-style:italic;color:var(--ink);background:var(--sap-l);border-left:3px solid var(--sap-d);
+  padding:.6rem .9rem;border-radius:8px;font-size:.9rem;
+}
+
+.callout{
+  background:var(--navy);color:#E7ECF7;border-radius:20px;padding:2rem clamp(1.4rem,3vw,2.6rem);
+  display:grid;grid-template-columns:auto 1fr;gap:1.4rem;align-items:start;
+}
+.callout .tickdisc{
+  width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;
+  font-size:1.2rem;flex:none;
+}
+.callout h3{color:#fff;font-size:1.2rem;margin-bottom:.5rem}
+.callout p{color:#C7D2E8;font-size:.96rem}
+
+.compliance-note{
+  border:1px solid rgba(37,99,235,.25);background:var(--sap-l);border-radius:16px;padding:1.3rem 1.6rem;
+  color:var(--ink70);font-size:.9rem;
+}
+.compliance-note b{color:var(--navy)}
+
+footer{padding:44px 20px;border-top:1px solid var(--line);text-align:center;font-size:.85rem;color:var(--ink45);background:var(--panel)}
+footer a{color:var(--sap-d);text-decoration:none}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:48px}
+  .callout{grid-template-columns:1fr}
+}
+/* demo player */
+.demo-player-box{display:grid;grid-template-columns:1fr 340px;gap:14px;align-items:start;margin-top:18px}
+@media(max-width:900px){.demo-player-box{grid-template-columns:1fr}}
+.panel-box{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.panel-box h3{font-size:14px;color:var(--navy);padding:11px 15px;border-bottom:1px solid var(--line);background:var(--bg)}
+.transcript-box{padding:15px;min-height:280px;max-height:430px;overflow-y:auto}
+.turn-item{margin-bottom:12px;font-size:13.5px;animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.spk-label{font-weight:700;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;display:block;margin-bottom:2px}
+.spk-label.bot{color:var(--sap-d)}
+.spk-label.caller{color:#475569}
+.typing-msg{color:var(--ink45);font-size:12.5px;font-style:italic}
+.fields-box{padding:6px 15px 14px}
+.fieldrow-item{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.fieldrow-item .k{color:var(--ink45)}
+.fieldrow-item .v{font-weight:600;text-align:right;color:#94a3b8}
+.fieldrow-item.filled .v{color:var(--ink)}
+.fieldrow-item.filled .k::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.34em;vertical-align:-.04em;background-color:#10b981;-webkit-mask:var(--gi-check) no-repeat center/contain;mask:var(--gi-check) no-repeat center/contain}
+.controls-row{display:flex;gap:10px;margin-top:14px}
+.cbtn-ctrl{font-family:var(--font-display);font-weight:600;font-size:13.5px;border-radius:10px;padding:9px 20px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--navy)}
+.cbtn-ctrl.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cbtn-ctrl:disabled{opacity:.45;cursor:default}
+</style>
+<link rel="alternate" hreflang="en" href="/claims-intake">
+<link rel="alternate" hreflang="es" href="/es/claims-intake">
+<link rel="alternate" hreflang="x-default" href="/claims-intake">
+<script src="data:text/javascript;base64," defer></script>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body id="top">
+<div class="tic4101-disclosure" role="note" aria-label="Texas Insurance Code Section 4101 Notice" style="background:#FEF3C7;color:#78350F;border-bottom:1px solid #F59E0B;padding:10px 20px;font-size:.78rem;line-height:1.5;text-align:center">Notice (Tex. Ins. Code &sect; 4101): This page performs preliminary First Notice of Loss (FNOL) intake only. It is not an insurance adjustment, evaluation, or determination of coverage or liability, and no claim decision is made here. A licensed adjuster will review your claim and contact you with any coverage determination.</div>
+
+<header><img src="../aiagentangel-com/assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png" alt="AgentAngel.io" width="36" height="36" style="display:inline-block;height:36px;width:36px;vertical-align:middle;margin-right:10px">
+  <a href="claims.html" class="logo-wordmark">Agent<span>Angel.io</span>™</a>
+  <nav class="nav-links">
+    <a href="#statement" class="nav-link">Recorded-Statement Substitution</a>
+    <a href="#flow" class="nav-link">How a Call Goes</a>
+    <a href="#handoff" class="nav-link">Volume &amp; Handoff</a>
+    <a href="#deliverable" class="nav-link">What You Get</a>
+    <a href="claims.html#deploy" class="cta-btn">Talk to us about Pillar 1</a>
+  </nav>
+</header>
+
+<div class="pillar-strip">
+  <div class="pillar-strip-inner">
+    <span class="pillar-tag">Auto Claims Specialist — three pillars</span>
+    <a href="#top" class="pillar-pill is-current"><b>1</b> Always There</a>
+    <a href="claims_auditor_ai.html" class="pillar-pill"><b>2</b> Always Listening</a>
+    <a href="#" class="pillar-pill"><b>3</b> Always Helpful</a>
+    <a href="#" class="pillar-pill">Bot Line Dashboard — see it live</a>
+    <a href="#" class="pillar-pill">The 2% Problem</a>
+  </div>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div>
+    <div class="eyebrow">Pillar 1 · Always There</div>
+    <h1>A disclosed AI line that never lets first notice of loss <span class="g">wait for a human.</span></h1>
+    <p>Every call gets a warm, disclosed voice that takes first notice of loss the moment it comes in — nights, weekends, and the hour a catastrophe event floods your queue. It gathers a complete file. It never creates a claim, and it never pretends to be an adjuster.</p>
+    <div class="hero-actions">
+      <a href="#statement" class="cta-btn">See the statement substitution</a>
+      <a href="claims_auditor_ai.html" class="cta-ghost">Back to the audit product (Pillar 2)</a>
+    </div>
+  </div>
+  <figure style="margin:1.4rem auto 0;max-width:900px">
+    <img src="../aiagentangel-com/assets/HERO_DESK_WORKING_CALL_STACK_2026.png" alt="Homeowner sound asleep at 2 AM while the phone on the nightstand is answered for them" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 18px 44px rgba(15,23,42,.14);display:block" loading="eager">
+    <figcaption style="color:var(--ink45);font-size:.85rem;margin-top:10px;text-align:center">2 AM. The claim is being filed. Nobody had to wake up.</figcaption>
+  </figure>
+</section>
+
+<section class="sec">
+  <figure style="margin:0 auto;max-width:1100px">
+    <img src="../aiagentangel-com/assets/HERO_DESK_WORKING_CALL_STACK_2026.png" alt="Pillar 1 flow: the call comes in, a disclosed AI line answers, structured FNOL is captured, and the file lands in your adjuster queue" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block">
+  </figure>
+</section>
+
+<section class="sec">
+  <div class="compliance-note">
+    <b>What this pillar is not:</b> the line takes first notice of loss only. If a caller is checking on a claim they already have, the system recognizes it, stops trying to open a new file, takes their message, and flags it <b>EXISTING CLAIM</b> for the adjuster — it never attempts to answer status. And it never creates a claim or issues a claim number. It gathers; your adjuster reviews, approves, and assigns.
+  </div>
+</section>
+
+<!-- ── RECORDED-STATEMENT SUBSTITUTION ── -->
+<section class="sec alt" id="statement">
+  <div class="sec-head">
+    <div class="sec-tag">The commercial differentiator</div>
+    <h2>For the right losses, this call replaces the callback statement entirely.</h2>
+    <p>Many carriers use the first-notice call as the recorded statement instead of phoning the claimant back for an official one. Where that's true, there is no second call to schedule, no callback to chase — the adjuster already has a statement-grade account.</p>
+  </div>
+  <div class="card-grid">
+    <div class="card"><span class="k">Eligible</span><h3>Glass</h3><p>Single-issue, low-dispute losses where a callback statement rarely changes the outcome.</p></div>
+    <div class="card"><span class="k">Eligible</span><h3>Comprehensive</h3><p>Weather, theft, and non-collision losses with a straightforward narrative.</p></div>
+    <div class="card"><span class="k">Eligible</span><h3>Single-party</h3><p>One vehicle, one driver, no counterparty account to reconcile.</p></div>
+    <div class="card"><span class="k">Eligible</span><h3>Admitted fault, any loss type</h3><p>When the insured admits fault during the call itself, the need for a second official statement drops away.</p></div>
+  </div>
+  <div style="margin-top:1.4rem" class="compliance-note">
+    Because these calls stand in for the official statement, the script is built to statement-grade depth for these loss types — specific enough to hold up, with consent handled on the call, not assumed after it.
+  </div>
+</section>
+
+<!-- ── HOW A CALL ACTUALLY GOES ── -->
+<section class="sec" id="flow">
+  <div class="sec-head">
+    <div class="sec-tag">Disclosed, carrier-branded, human-paced</div>
+    <h2>How a call actually goes</h2>
+    <p>Every call opens with a plain-language AI disclosure, carries your carrier's name, and moves at a pace a caller in a bad moment can actually keep up with.</p>
+  </div>
+  <div class="flow">
+    <div class="flow-step">
+      <div class="n">1</div>
+      <div>
+        <h4>Disclosed opening, line held</h4>
+        <p>The caller is told immediately they've reached an AI line, told whose carrier they've reached, and told what happens next.</p>
+        <div class="say">"Hi, you have reached AI Agent&#8201;Angel with [Carrier] Insurance Company. I am here to keep your place in line and collect some information so that a claim can be created today. This will take about 10 to 15 minutes — is that possible for you now?"</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="n">2</div>
+      <div><h4>Open narrative, then an injury check</h4><p>The caller tells what happened in their own words first. An injury question follows with a human acknowledgement of the answer — never a script that steamrolls past it.</p></div>
+    </div>
+    <div class="flow-step">
+      <div class="n">3</div>
+      <div><h4>Identity, callback, and SMS consent</h4><p>Name spelled back for accuracy, a best daytime number, and explicit consent for a callback and for text messages — captured on the call, not assumed.</p></div>
+    </div>
+    <div class="flow-step">
+      <div class="n">4</div>
+      <div><h4>Damage narrative, photos, police report</h4><p>A description of the damage, a request for photos of the damage and the scene, and whether a police report was filed.</p></div>
+    </div>
+    <div class="flow-step">
+      <div class="n">5</div>
+      <div>
+        <h4>Close, with only what's actually promised</h4>
+        <p>The caller is told to expect a callback from the adjuster with a claim number and next steps. Anything the caller asks for that isn't ours to promise gets noted for the adjuster — never promised on the call.</p>
+        <div class="say">"I'll add that note here for the adjuster. Once coverage and liability have been confirmed, the adjuster will be able to confirm your options."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── INTERACTIVE CALL SIMULATOR ── -->
+<section class="sec alt" id="demo">
+  <div class="sec-head">
+    <div class="sec-tag">Interactive Simulation</div>
+    <h2>Hear how she handles it</h2>
+    <p>A simulated 2 AM emergency claims call, played out exactly as the Angel runs it — FNOL loss report building live on the right.</p>
+  </div>
+  <div class="controls-row">
+    <button class="cbtn-ctrl primary" id="playBtn" onclick="startClaimsDemo()"><i class="gi gi-play" aria-hidden="true"></i> Play the call</button>
+    <button class="cbtn-ctrl" id="skipBtn" onclick="skipClaimsEnd()" disabled>Skip to result</button>
+    <button class="cbtn-ctrl" id="resetBtn" onclick="resetClaimsDemo()" disabled>Restart</button>
+  </div>
+  <div class="demo-player-box">
+    <div class="panel-box">
+      <h3>Call transcript — simulated 2 AM FNOL call</h3>
+      <div class="transcript-box" id="claimsTranscript"><div class="typing-msg" id="claimsIdleMsg">Press "Play the call" to hear how AI Agent&#8201;Angel handles a 2 AM accident intake.</div></div>
+    </div>
+    <div class="panel-box">
+      <h3>FNOL file — building live</h3>
+      <div class="fields-box" id="claimsFields"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+const CLAIMS_DEMO = {
+  fields: [
+    ["Policyholder", "Sarah Jenkins"],
+    ["Policy number", "POL-883921"],
+    ["Incident type", "2-Vehicle Collision (Hwy 75)"],
+    ["Injury status", "None reported (Checked)"],
+    ["Vehicle status", "Non-drivable / Towed"],
+    ["Tow routing", "Apex Certified Collision"],
+    ["FNOL file status", "Completed & Staged for Adjuster"],
+    ["Confirmation SMS", "Sent"]
+  ],
+  script: [
+    ["bot", "Thank you for calling — this is AI Agent Angel with Apex Mutual Insurance, and I'm an AI assistant on a recorded line. I'm here to help take your First Notice of Loss and get assistance moving right away. What's going on?", []],
+    ["caller", "There was just a crash on Highway 75! My car's steam leaking, non-drivable, and the tow truck is asking where to haul it!", [2,4]],
+    ["bot", "I'm glad you're safe. First, is anyone injured or in need of emergency medical attention?", []],
+    ["caller", "No injuries, thank God, but I'm standing on the shoulder and panicked.", [3]],
+    ["bot", "I'm staying on the line with you. Let's get your tow dispatched to our preferred repair facility and build your claim file right now. May I have your name, policy number, and current location?", []],
+    ["caller", "Sarah Jenkins, policy POL-883921. I'm at Highway 75 and Spring Creek Pkwy.", [0,1]],
+    ["bot", "Thank you, Sarah. I've logged the incident location, confirmed zero injuries, and authorized tow routing directly to Apex Certified Collision shop.", [5]],
+    ["caller", "Thank you so much! Will my adjuster get all of this tonight?", []],
+    ["bot", "Yes. Your complete First Notice of Loss report is built, staged, and ready for your adjuster first thing in the morning. I've also texted your confirmation number and tow details to your cell right now.", [6,7]],
+    ["caller", "Honestly, I can't believe I got a real answer and immediate help at 2 AM. Thank you!", []]
+  ]
+};
+
+const CLAIMS_FILLED = new Set();
+let claimsTimer = null, claimsStep = 0, claimsDone = false;
+
+function renderClaimsFields() {
+  const el = document.getElementById("claimsFields");
+  if (!el) return;
+  el.innerHTML = CLAIMS_DEMO.fields.map((f, i) =>
+    `<div class="fieldrow-item${CLAIMS_FILLED.has(i) ? " filled" : ""}"><span class="k">${f[0]}</span><span class="v">${CLAIMS_FILLED.has(i) ? f[1] : "—"}</span></div>`
+  ).join("");
+}
+
+function addClaimsTurn(spk, text) {
+  const t = document.getElementById("claimsTranscript");
+  if (!t) return;
+  const d = document.createElement("div");
+  d.className = "turn-item";
+  d.innerHTML = `<span class="spk-label ${spk}">${spk === "bot" ? "AI Agent Angel" : "Caller"}</span>${text}`;
+  t.appendChild(d);
+  t.scrollTop = t.scrollHeight;
+}
+
+function playClaimsStep() {
+  if (claimsStep >= CLAIMS_DEMO.script.length) { finishClaimsDemo(); return; }
+  const [spk, text, fills] = CLAIMS_DEMO.script[claimsStep];
+  addClaimsTurn(spk, text);
+  fills.forEach(i => CLAIMS_FILLED.add(i));
+  renderClaimsFields();
+  claimsStep++;
+  claimsTimer = setTimeout(playClaimsStep, spk === "bot" ? 2500 : 2000);
+}
+
+function startClaimsDemo() {
+  if (claimsTimer || claimsDone) return;
+  const m = document.getElementById("claimsIdleMsg");
+  if (m) m.remove();
+  document.getElementById("playBtn").disabled = true;
+  document.getElementById("skipBtn").disabled = false;
+  document.getElementById("resetBtn").disabled = false;
+  playClaimsStep();
+}
+
+function skipClaimsEnd() {
+  clearTimeout(claimsTimer); claimsTimer = null;
+  while (claimsStep < CLAIMS_DEMO.script.length) {
+    const [spk, text, fills] = CLAIMS_DEMO.script[claimsStep];
+    addClaimsTurn(spk, text);
+    fills.forEach(i => CLAIMS_FILLED.add(i));
+    claimsStep++;
+  }
+  renderClaimsFields();
+  finishClaimsDemo();
+}
+
+function finishClaimsDemo() {
+  claimsDone = true; claimsTimer = null;
+  document.getElementById("skipBtn").disabled = true;
+}
+
+function resetClaimsDemo() {
+  clearTimeout(claimsTimer); claimsTimer = null; claimsStep = 0; claimsDone = false; CLAIMS_FILLED.clear();
+  renderClaimsFields();
+  const t = document.getElementById("claimsTranscript");
+  if (t) t.innerHTML = '<div class="typing-msg" id="claimsIdleMsg">Press "Play the call" to hear how AI Agent Angel handles a 2 AM accident intake.</div>';
+  document.getElementById("playBtn").disabled = false;
+  document.getElementById("skipBtn").disabled = true;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderClaimsFields();
+});
+</script>
+
+<!-- ── VOLUME & HANDOFF ── -->
+<section class="sec alt" id="handoff">
+  <div class="sec-head">
+    <div class="sec-tag">Volume &amp; handoff</div>
+    <h2>The queue moves faster because the file is already built.</h2>
+    <p>This is not an overflow-only line. The full first-notice queue can route here, and the value shows up before an adjuster ever picks up the file.</p>
+  </div>
+  <div class="card-grid">
+    <div class="card"><h3>Every call gathered up front</h3><p>Narrative, injury check, contact and consent, damage detail, photos, and the police-report question — collected the same way, every time.</p></div>
+    <div class="card"><h3>The adjuster still decides</h3><p>The system never creates a claim and never issues a claim number. Your adjuster reviews what was gathered, approves claim creation, and assigns it — assignment logic stays entirely yours.</p></div>
+    <div class="card"><h3>Catastrophe surge, absorbed</h3><p>Named catastrophe events — hail, hurricane, flooding — are the exact moment call volume spikes and staff is stretched thinnest. The line holds through the surge without a hold queue forming behind it.</p></div>
+  </div>
+</section>
+
+<!-- ── DELIVERABLE & RESIDENCY ── -->
+<section class="sec" id="deliverable">
+  <div class="sec-head">
+    <div class="sec-tag">What you get</div>
+    <h2>The call, the transcript, and a portal — nothing stranded on a vendor server.</h2>
+  </div>
+  <div class="card-grid">
+    <div class="card"><h3>Call, transcript, download links</h3><p>Delivered into your portal as soon as the call ends — nothing to request, nothing to wait on.</p></div>
+    <div class="card"><h3>Files stay on your machine</h3><p>Client-side file residency is the default posture, not a footnote — the recordings and transcripts live on infrastructure you control.</p></div>
+    <div class="card"><h3>Integration is a paid add-on</h3><p>Connecting this line into your own claims system is separate work — key setup and the integration itself — and isn't bundled in by default.</p></div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="callout">
+    <div class="tickdisc"><i class="gi gi-check" aria-hidden="true"></i></div>
+    <div>
+      <h3>We confirm and flag. We never decide.</h3>
+      <p>Pillar 1 collects a file for a human adjuster to act on. It does not adjudicate, does not determine coverage, and does not issue a claim number. Every unmet request a caller makes is written down for the adjuster — never promised on the call.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+
+  <div class="dhv-compliance-footer" style="font-size:12px;line-height:1.6;opacity:0.85;margin-top:10px;">
+    <div><a href="#">Privacy Policy</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="#">SMS Terms &amp; Conditions</a></div>
+    <p>By calling our number or submitting a form, you consent to call recording and SMS communications. Reply STOP to texts to opt out. Message &amp; Data rates may apply.</p>
+  </div>
+  <p>© 2026 AgentAngel.io™ — Pillar 1 of the Auto Claims Specialist. Paired with <a href="claims_auditor_ai.html">Pillar 2 — Always Listening</a> and <a href="#">Pillar 3 — Always Helpful</a>.</p>
+</footer>
+
+<script src="data:text/javascript;base64,"></script>
+</body>
+</html>

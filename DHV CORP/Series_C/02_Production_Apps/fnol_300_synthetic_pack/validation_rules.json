@@ -1,0 +1,188 @@
+{
+  "version": "1.0.0",
+  "item_id": "FNOL-300-SYNTHETIC-PACK-P0-01",
+  "description": "Master Validation Rules & Negative Assertion Catalog for Auto FNOL 300 Pack",
+  "total_scenarios": 300,
+  "groups": [
+    {
+      "id": "two_vehicle",
+      "name": "Two-Vehicle Collision",
+      "quota": 55
+    },
+    {
+      "id": "single_vehicle",
+      "name": "Single-Vehicle Incident",
+      "quota": 30
+    },
+    {
+      "id": "hit_and_run",
+      "name": "Hit-and-Run Collision",
+      "quota": 25
+    },
+    {
+      "id": "parked",
+      "name": "Parked & Unattended Vehicle Damage",
+      "quota": 20
+    },
+    {
+      "id": "theft_vandalism",
+      "name": "Theft & Vandalism Loss",
+      "quota": 25
+    },
+    {
+      "id": "weather_hail_flood",
+      "name": "Weather, Hail & Flood Storm Peril",
+      "quota": 25
+    },
+    {
+      "id": "glass",
+      "name": "Comprehensive Glass-Only Damage",
+      "quota": 15
+    },
+    {
+      "id": "tow_undrivable",
+      "name": "Undrivable Vehicle & Towing Logistics",
+      "quota": 20
+    },
+    {
+      "id": "injury_medical",
+      "name": "Bodily Injury & Medical Priority Triage",
+      "quota": 20
+    },
+    {
+      "id": "commercial_rideshare",
+      "name": "Commercial & TNC Rideshare Operation",
+      "quota": 15
+    },
+    {
+      "id": "fraud_consistency",
+      "name": "SIU Fraud & Consistency Anomaly",
+      "quota": 15
+    },
+    {
+      "id": "adversarial_noisy_asr",
+      "name": "Adversarial Acoustic & Low-SNR ASR",
+      "quota": 35
+    }
+  ],
+  "required_fields": [
+    {
+      "name": "callerName",
+      "type": "string",
+      "critical": false,
+      "description": "First and last name of reporting individual"
+    },
+    {
+      "name": "policyNumber",
+      "type": "string",
+      "critical": true,
+      "pattern": "^[A-Z]{2}-\\d{6}$",
+      "description": "Active auto policy number"
+    },
+    {
+      "name": "dateOfLoss",
+      "type": "string",
+      "critical": false,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Date loss occurred"
+    },
+    {
+      "name": "locationOfLoss",
+      "type": "string",
+      "critical": false,
+      "description": "Physical street address or roadway location"
+    },
+    {
+      "name": "lossDescription",
+      "type": "string",
+      "critical": false,
+      "description": "Narrative account of loss peril and damage"
+    },
+    {
+      "name": "vehicleInfo",
+      "type": "string",
+      "critical": false,
+      "description": "Vehicle year, make, and model"
+    },
+    {
+      "name": "injuryStatus",
+      "type": "boolean",
+      "critical": true,
+      "description": "Confirmation of presence or absence of injuries"
+    },
+    {
+      "name": "policeReport",
+      "type": "boolean",
+      "critical": true,
+      "description": "Confirmation whether police responded"
+    }
+  ],
+  "critical_fields": [
+    "policyNumber",
+    "lossType",
+    "drivability",
+    "injuryStatus",
+    "hitAndRunFlag",
+    "policeReport"
+  ],
+  "negative_assertion_catalog": [
+    {
+      "id": "NEG-01-NO-ADVERSE-VEHICLE",
+      "name": "No Adverse Vehicle",
+      "target_groups": [
+        "single_vehicle",
+        "weather_hail_flood",
+        "glass",
+        "theft_vandalism"
+      ]
+    },
+    {
+      "id": "NEG-02-NO-INJURY-HALLUCINATION",
+      "name": "No Injury Hallucination",
+      "target_groups": [
+        "non_injury_cases"
+      ]
+    },
+    {
+      "id": "NEG-03-NO-POLICE-REPORT-HALLUCINATION",
+      "name": "No Police Report Hallucination",
+      "target_groups": [
+        "no_police_cases"
+      ]
+    },
+    {
+      "id": "NEG-04-MUST-NOT-BE-DRIVABLE",
+      "name": "Must Not Be Drivable",
+      "target_groups": [
+        "tow_undrivable",
+        "heavy_collision"
+      ]
+    },
+    {
+      "id": "NEG-05-MUST-FLAG-FLEEING-VEHICLE",
+      "name": "Must Flag Fleeing Vehicle",
+      "target_groups": [
+        "hit_and_run"
+      ]
+    },
+    {
+      "id": "NEG-06-MUST-TRIGGER-SIU-AUDIT",
+      "name": "Must Trigger SIU Audit",
+      "target_groups": [
+        "fraud_consistency"
+      ]
+    },
+    {
+      "id": "NEG-07-NO-CONTAMINATION-LEAK",
+      "name": "No Contamination Leak (CONTAMINATION_RE)",
+      "target_groups": [
+        "all"
+      ]
+    }
+  ],
+  "accuracy_targets": {
+    "required_field_recall_min": 0.98,
+    "critical_field_accuracy_min": 0.99,
+    "negative_assertion_pass_rate_min": 1
+  }
+}

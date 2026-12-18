@@ -1,0 +1,51 @@
+{
+  "review_id": "REVIEW-TESTCALL1790365803850",
+  "call_sid": "TESTCALL1790365803850",
+  "mode": "composite",
+  "from": "+17549990710",
+  "reviewed_at": "2026-09-25T19:50:04.385Z",
+  "verdict": "FAIL_DEFECTS",
+  "defects": {
+    "p0": 0,
+    "p1": 2,
+    "p2": 2,
+    "total": 4
+  },
+  "local_findings": [
+    {
+      "defect_id": "DR-04",
+      "name": "Early Hangup — Missing Mandatory Fields",
+      "severity": "P1",
+      "description": "Call ended without capturing required fields (name, loss type, or location).",
+      "recommendation": "Completeness gate added before FNOL close — offers SMS link if >=1 required field missing.",
+      "triggered_at": "2026-09-25T19:50:04.367Z"
+    },
+    {
+      "defect_id": "DR-09",
+      "name": "Dashboard Not Shown",
+      "severity": "P2",
+      "description": "Live call walk-through with dashboard display was not demonstrated during the call.",
+      "recommendation": "DEMO-TOUR-01 build required — sequenced dashboard tour triggerable from bot.",
+      "triggered_at": "2026-09-25T19:50:04.370Z"
+    },
+    {
+      "defect_id": "DR-17",
+      "name": "Missing Full Summary Confirmation",
+      "severity": "P1",
+      "description": "Bot completed or wrapped intake without reciting a structured facts-of-loss summary and asking caller to confirm accuracy.",
+      "recommendation": "Enforce summaryConfirm slot across all loss type flows before final close/photo dispatch.",
+      "triggered_at": "2026-09-25T19:50:04.375Z"
+    },
+    {
+      "defect_id": "DR-19",
+      "name": "Unexpanded Telephony Acronym (FNOL Pronunciation)",
+      "severity": "P2",
+      "description": "Bot text or SSML used unexpanded FNOL acronym without <sub alias=\"First Notice of Loss\">.",
+      "recommendation": "Wrap FNOL acronym in SSML sub alias tag: <sub alias=\"First Notice of Loss\">FNOL</sub>.",
+      "triggered_at": "2026-09-25T19:50:04.384Z"
+    }
+  ],
+  "mirofish_llm_audit": null,
+  "transcript_path": "C:\\Users\\17549\\data\\tenant_default\\Claim_Demo-FNOL-DEMO-72041_Transcript.txt",
+  "acord_path": "C:\\Users\\17549\\data\\tenant_default\\Claim_Demo-FNOL-DEMO-72041_ACORD.json"
+}

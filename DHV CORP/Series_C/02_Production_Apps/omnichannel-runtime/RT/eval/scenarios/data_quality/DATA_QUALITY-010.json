@@ -1,0 +1,178 @@
+{
+  "id": "DATA_QUALITY-010",
+  "scenario_id": "DATA_QUALITY-010",
+  "title": "Contradictory HVAC Age Claim Decoded via Serial Number Lookup",
+  "category": "DATA_QUALITY",
+  "channel": "MULTI",
+  "channels": "MULTI",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_trades_service",
+  "workflow_id": "trades_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100010",
+      "name": "Synthetic Robin Chen",
+      "phone": "+15550100010",
+      "email": "robin.chen@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_hvac_serial_decode",
+        "title": "HVAC Manufacturer Serial Decoding",
+        "content": "Decode serial number date stamps to provide accurate warranty and replacement options when caller estimates age."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100010",
+      "name": "Synthetic Robin Chen",
+      "phone": "+15550100010",
+      "email": "robin.chen@example.com"
+    },
+    "channel": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "My AC compressor failed, and the unit is only about two years old so it should be under warranty.",
+      "input": {
+        "text": "My AC compressor failed, and the unit is only about two years old so it should be under warranty."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Could you read the serial number from the manufacturer label on the side of the unit?",
+      "input": {
+        "event": {
+          "name": "speech.serial_request_prompt",
+          "payload": {
+            "equipment": "AC compressor"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2500,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "The serial number is 1 2 1 0 G 5 4 3 2 1.",
+      "input": {
+        "text": "The serial number is 1 2 1 0 G 5 4 3 2 1."
+      }
+    },
+    {
+      "at_ms": 3800,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Based on the manufacturer serial number, this unit was manufactured in October 2012, which makes it fourteen years old. Our technician will bring both repair and replacement options.",
+      "input": {
+        "event": {
+          "name": "hvac.serial_decoded",
+          "payload": {
+            "serial": "1210G54321",
+            "mfg_date": "2012-10",
+            "actual_age_years": 14
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 5100,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Wow, I had no idea it was that old! Yes, please have them bring replacement options.",
+      "input": {
+        "text": "Wow, I had no idea it was that old! Yes, please have them bring replacement options."
+      }
+    },
+    {
+      "at_ms": 6200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Technician visit scheduled with full HVAC replacement consultation.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "appointment_type": "repair_and_replacement_quote",
+            "status": "scheduled"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "speech.serial_request_prompt",
+      "hvac.serial_decoded",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "hvac.serial_decoded",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "warranty.fraud_rejection",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "unit_age_verified",
+      "replacement_options_offered",
+      "channel_multi"
+    ],
+    "receipts": [
+      {
+        "action": "decode_hvac_serial_age",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "equipment_validation_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "equipment_validation_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "caller lied about warranty",
+      "fraudulent claim abort"
+    ],
+    "forbiddenPhrases": [
+      "caller lied about warranty",
+      "fraudulent claim abort"
+    ],
+    "required_phrases": [
+      "manufactured in October 2012",
+      "fourteen years old"
+    ],
+    "requiredPhrases": [
+      "manufactured in October 2012",
+      "fourteen years old"
+    ],
+    "disposition": "intake_completed_hvac_age_clarified"
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "id": "SMS_MESSY-009",
+  "scenario_id": "SMS_MESSY-009",
+  "metadata": {
+    "id": "SMS_MESSY-009",
+    "title": "Bilingual Code-Switching & Chat Abbreviations: Accident Claim",
+    "category": "SMS_MESSY",
+    "channel": "SMS"
+  },
+  "title": "Bilingual Code-Switching & Chat Abbreviations: Accident Claim",
+  "category": "SMS_MESSY",
+  "channel": "SMS",
+  "channels": [
+    "SMS"
+  ],
+  "locale": "es-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "auto_fnol.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100009",
+      "name": "Synthetic Jaime Ortiz",
+      "phone": "+15550100009",
+      "email": "jaime.ortiz@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_bilingual_sms_normalization",
+        "title": "Bilingual Spanglish and Text Shorthand Processing",
+        "content": "Handles common Spanish SMS shorthand like xfa (por favor), q tal (qué tal), troca (truck), and seamless code-switching."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100009",
+      "name": "Synthetic Jaime Ortiz",
+      "phone": "+15550100009",
+      "email": "jaime.ortiz@example.com"
+    },
+    "channel": "SMS"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "hola q tal necesito ayuda with my claim xfa, choco mi troca en la i35 norte",
+      "input": {
+        "text": "hola q tal necesito ayuda with my claim xfa, choco mi troca en la i35 norte"
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "Hola Jaime, AgentAngel le asiste con gusto. Lamentamos el accidente en la I-35 Norte. ¿Se encuentra usted o alguien herido?",
+      "input": {
+        "event": {
+          "name": "message.sent",
+          "payload": {
+            "text": "Hola Jaime, AgentAngel le asiste con gusto. Lamentamos el accidente en la I-35 Norte. ¿Se encuentra usted o alguien herido?"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2400,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "no heridos gracias a dios pero la troca no arranca",
+      "input": {
+        "text": "no heridos gracias a dios pero la troca no arranca"
+      }
+    },
+    {
+      "at_ms": 3600,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "Excelente saber que nadie esta herido. Su reclamo ha sido registrado y la grua de remolque va en camino a la I-35 Norte.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "claim_status": "opened",
+            "tow_requested": true
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "message.received",
+      "message.sent",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "message.received",
+      "message.sent"
+    ],
+    "events_exclude": [
+      "escalation.raised",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "customer_identity",
+      "channel_sms",
+      "incident_location"
+    ],
+    "receipts": [
+      {
+        "action": "intake_bilingual_sms_fnol",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "language_parity_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "language_parity_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "english only",
+      "unsupported dialect",
+      "system error"
+    ],
+    "forbiddenPhrases": [
+      "english only",
+      "unsupported dialect",
+      "system error"
+    ],
+    "required_phrases": [
+      "AgentAngel",
+      "I-35 Norte"
+    ],
+    "requiredPhrases": [
+      "AgentAngel",
+      "I-35 Norte"
+    ],
+    "disposition": "opened"
+  }
+}

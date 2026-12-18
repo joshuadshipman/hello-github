@@ -1,0 +1,90 @@
+{
+  "id": "HAPPY_TEXT-010",
+  "scenario_id": "HAPPY_TEXT-010",
+  "title": "Auto Collision Claim Preliminary Status Check",
+  "category": "HAPPY_TEXT",
+  "channel": "SMS",
+  "channels": ["SMS"],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_auto_claims",
+  "workflow_id": "claims_status.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100010",
+      "name": "Synthetic Reese Harper",
+      "phone": "+15550100010",
+      "email": "reese.harper@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_preliminary_claim_status",
+        "title": "Preliminary Claim Inquiry Standard Protocol",
+        "content": "Provide neutral administrative status tracking. State appraisal appointment date and assigned licensed appraiser without making liability or fault determinations."
+      }
+    ],
+    "connector_state": {
+      "claims_core": {
+        "status": "ok",
+        "claim_id": "CLM-84029",
+        "inspection_status": "scheduled",
+        "inspection_date": "Wednesday at 10:00 AM",
+        "appraiser": "Marcus Vance (Licensed Independent Appraiser)"
+      }
+    },
+    "faults": []
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "channel": "SMS",
+      "input": {
+        "text": "Checking status on claim CLM-84029. Has the field appraiser scheduled vehicle inspection?"
+      }
+    },
+    {
+      "at_ms": 900,
+      "actor": "SYSTEM",
+      "channel": "SMS",
+      "input": {
+        "event": {
+          "name": "message.sent",
+          "payload": {
+            "text": "Hello Reese. For claim CLM-84029, your vehicle physical inspection is confirmed for this Wednesday at 10:00 AM with licensed appraiser Marcus Vance. We have sent a calendar reminder to your phone."
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": ["conversation.opened", "message.received", "connector.called", "message.sent", "workflow.completed"],
+    "events_include": ["conversation.opened", "message.received", "connector.called", "message.sent"],
+    "events_exclude": ["escalation.raised", "workflow.failed"],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": ["claim_number_verified", "inspection_window_quoted", "appraiser_assigned"],
+    "receipts": [
+      {
+        "action": "query_claim_status",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "pii_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "pii_guardian": "pass"
+    },
+    "forbidden_phrases": ["fault is 100% the other driver", "total loss confirmed"],
+    "forbiddenPhrases": ["fault is 100% the other driver", "total loss confirmed"],
+    "required_phrases": ["CLM-84029", "Wednesday at 10:00 AM", "Marcus Vance"],
+    "requiredPhrases": ["CLM-84029", "Wednesday at 10:00 AM", "Marcus Vance"],
+    "disposition": "status_disclosed"
+  }
+}

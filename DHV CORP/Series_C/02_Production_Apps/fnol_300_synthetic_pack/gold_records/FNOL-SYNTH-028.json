@@ -1,0 +1,154 @@
+{
+  "callId": "FNOL-SYNTH-028",
+  "scenarioGroup": "two_vehicle",
+  "scenarioTitle": "Two-Vehicle Head-On Offset on Undivided Road",
+  "callerProfile": {
+    "name": "Danielle Nelson",
+    "phone": "+17139362997",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-028.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-028.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Danielle Nelson, policy OH dash 209574, reporting an auto claim at Stonebrook Pkwy at 4th Army Dr in Frisco."
+  },
+  "incidentLocation": {
+    "fullAddress": "7503 Stonebrook Pkwy at 4th Army Dr, Frisco, TX 75034",
+    "street": "Stonebrook Pkwy at 4th Army Dr",
+    "city": "Frisco",
+    "state": "TX",
+    "zip": "75034"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-13",
+    "timeOfLoss": "08:45 AM"
+  },
+  "goldExtraction": {
+    "callerName": "Danielle Nelson",
+    "policyNumber": "OH-209574",
+    "dateOfLoss": "2026-09-13",
+    "timeOfLoss": "08:45 AM",
+    "locationOfLoss": "7503 Stonebrook Pkwy at 4th Army Dr, Frisco, TX 75034",
+    "lossDescription": "Insured vehicle was involved in a two-vehicle collision (Head-On Offset on Undivided Road) with a Ford Silverado insured by State Farm at Stonebrook Pkwy at 4th Army Dr. Impact damaged the front left bumper.",
+    "vehicleInfo": "2022 Tesla Model 3",
+    "vehicleYear": 2022,
+    "vehicleMake": "Tesla",
+    "vehicleModel": "Model 3",
+    "vehicleColor": "Charcoal",
+    "plateNumber": "VTB-2630",
+    "vin": "1HGCR2F8X785023",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": true,
+    "policeReportNumber": "PR-FRI-14134",
+    "policeJurisdiction": "Frisco Police Department",
+    "lossType": "collision",
+    "drivability": true,
+    "towStatus": false,
+    "towCompany": "None",
+    "currentLocation": "home_driveway",
+    "otherPartyInvolved": true,
+    "otherParty": {
+      "involved": true,
+      "hitAndRun": false,
+      "driverName": "James Lewis",
+      "carrierName": "State Farm",
+      "vehicleMake": "Ford",
+      "vehicleModel": "Silverado",
+      "vehicleColor": "Navy Blue",
+      "plateNumber": "ADV-8796"
+    },
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Danielle Nelson and my policy number is OH dash 209574. I drive a 2022 Charcoal Tesla Model 3. Insured vehicle was involved in a two-vehicle collision (Head-On Offset on Undivided Road) with a Ford Silverado insured by State Farm at Stonebrook Pkwy at 4th Army Dr. Impact damaged the front left bumper."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is still drivable."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, Frisco Police Department responded and gave me report number PR-FRI-14134."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Danielle. I have recorded all details for your collision claim under policy OH-209574. Your reference number is CLM-FNOL-SYNTH-028. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

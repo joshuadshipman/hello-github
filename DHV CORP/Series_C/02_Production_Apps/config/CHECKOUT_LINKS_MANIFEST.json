@@ -1,0 +1,94 @@
+{
+  "manifest_id": "DHV-UNIFIED-CHECKOUT-LINKS-MANIFEST-V3",
+  "schema_version": "3.0.0",
+  "updated_at": "2026-11-28T06:00:00.000Z",
+  "segregation_policy": "Strict isolation between Series C recurring Stripe subscriptions ($199/$299/$499/mo + 14d trial) and Series D one-time digital ZIP payment links. Client priceCents overrides are strictly prohibited.",
+  "series_c_subscriptions": {
+    "solo_199": {
+      "tier_id": "solo_199",
+      "series": "Series_C",
+      "mode": "subscription",
+      "stripe_price_id": "price_series_c_solo_199_monthly",
+      "amount_cents": 19900,
+      "currency": "usd",
+      "interval": "month",
+      "trial_days": 14,
+      "label": "AgentAngel.io Solo & Small Shop Plan (1-5 Techs)",
+      "required_consents": ["tos", "b2b_msa", "rosca_auto_renew", "two_party_recording"]
+    },
+    "growth_299": {
+      "tier_id": "growth_299",
+      "series": "Series_C",
+      "mode": "subscription",
+      "stripe_price_id": "price_series_c_growth_299_monthly",
+      "amount_cents": 29900,
+      "currency": "usd",
+      "interval": "month",
+      "trial_days": 14,
+      "label": "AgentAngel.io Growing Fleet Plan (3-8 Vans)",
+      "required_consents": ["tos", "b2b_msa", "rosca_auto_renew", "two_party_recording"]
+    },
+    "fleet_499": {
+      "tier_id": "fleet_499",
+      "series": "Series_C",
+      "mode": "subscription",
+      "stripe_price_id": "price_series_c_fleet_499_monthly",
+      "amount_cents": 49900,
+      "currency": "usd",
+      "interval": "month",
+      "trial_days": 14,
+      "label": "AgentAngel.io Call Center Pro + AxiRate QA (10-25+)",
+      "required_consents": ["tos", "b2b_msa", "rosca_auto_renew", "two_party_recording"]
+    },
+    "plumbing_missed_call_kit": {
+      "tier_id": "plumbing_missed_call_kit",
+      "series": "Series_C",
+      "mode": "payment",
+      "stripe_price_id": "price_series_c_plumbing_kit_49",
+      "amount_cents": 4900,
+      "currency": "usd",
+      "interval": null,
+      "trial_days": 0,
+      "label": "Plumbing Missed-Call & Margin Diagnostic Kit",
+      "required_consents": ["tos", "b2b_msa"]
+    }
+  },
+  "series_d_one_time_links": {
+    "saas_starter": {
+      "sku_id": "saas_starter",
+      "alias": "SERIESD-LIVE-01",
+      "series": "Series_D",
+      "mode": "payment",
+      "amount_cents": 4900,
+      "currency": "usd",
+      "stripe_product_id": "prod_V1twkdTv0oci34",
+      "payment_link": "https://buy.stripe.com/dRmdRb0BZgu030I8xd8IW3w",
+      "gumroad_url": "https://agentangel.gumroad.com/l/myahia",
+      "deliverable_zip": "micro_saas_starter_kit.zip"
+    },
+    "rate_limiter": {
+      "sku_id": "rate_limiter",
+      "alias": "SERIESD-LIVE-02",
+      "series": "Series_D",
+      "mode": "payment",
+      "amount_cents": 2900,
+      "currency": "usd",
+      "stripe_product_id": "prod_V1twaKXOiKpghg",
+      "payment_link": "https://buy.stripe.com/00w14pfwT91y58QfZF8IW3z",
+      "gumroad_url": "https://agentangel.gumroad.com/l/xgfon",
+      "deliverable_zip": "api_rate_limiter_middleware.zip"
+    },
+    "prompt_mastery": {
+      "sku_id": "prompt_mastery",
+      "alias": "SERIESD-LIVE-04",
+      "series": "Series_D",
+      "mode": "payment",
+      "amount_cents": 4900,
+      "currency": "usd",
+      "stripe_product_id": "prod_V1twmEGLnd83xs",
+      "payment_link": "https://buy.stripe.com/14AdRb1G37Xuata6p58IW3x",
+      "gumroad_url": "https://agentangel.gumroad.com/l/ofowjv",
+      "deliverable_zip": "prompt_engineering_mastery_pack.zip"
+    }
+  }
+}

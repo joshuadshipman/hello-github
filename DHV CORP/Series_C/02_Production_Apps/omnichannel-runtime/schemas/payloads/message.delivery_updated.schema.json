@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/payloads/message.delivery_updated.schema.json",
+  "title": "MessageDeliveryUpdatedPayload",
+  "description": "Payload schema for message.delivery_updated event",
+  "type": "object",
+  "properties": {
+    "message_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Message identifier"
+    },
+    "delivery_state": {
+      "type": "string",
+      "enum": [
+        "QUEUED",
+        "SENT",
+        "DELIVERED",
+        "UNDELIVERED",
+        "FAILED"
+      ],
+      "description": "Carrier delivery state"
+    },
+    "provider_error_code": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "null" }
+      ],
+      "description": "Downstream provider error code or null"
+    }
+  },
+  "required": [
+    "message_id",
+    "delivery_state",
+    "provider_error_code"
+  ],
+  "additionalProperties": false
+}

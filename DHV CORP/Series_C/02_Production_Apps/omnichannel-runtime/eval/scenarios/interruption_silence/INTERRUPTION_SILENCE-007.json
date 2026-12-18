@@ -1,0 +1,162 @@
+{
+  "id": "INTERRUPTION_SILENCE-007",
+  "scenario_id": "INTERRUPTION_SILENCE-007",
+  "title": "Voice Claims: Frustrated Barge-in Demanding Immediate Human Escalation",
+  "category": "INTERRUPTION_SILENCE",
+  "channel": "VOICE",
+  "channels": [
+    "VOICE"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "claims_escalation.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100007",
+      "name": "Synthetic Skyler Washington",
+      "phone": "+15550100007",
+      "email": "skyler.washington@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_human_escalation",
+        "title": "Immediate Agent Hand-Off Directive",
+        "content": "When a caller explicitly demands a human representative with heightened urgency, yield instantly and bridge to supervisor queue."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100007",
+      "name": "Synthetic Skyler Washington",
+      "phone": "+15550100007",
+      "email": "skyler.washington@example.com"
+    },
+    "channel": "VOICE"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "To assist with your inquiry, you can select option one for auto claims, option two for property...",
+      "input": {
+        "event": {
+          "name": "speech.menu_prompt_started",
+          "payload": {
+            "text": "To assist with your inquiry, you can select option one for auto claims, option two for property..."
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 500,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Stop with the menus! Representative! Connect me to a live person right now!",
+      "input": {
+        "text": "Stop with the menus! Representative! Connect me to a live person right now!"
+      }
+    },
+    {
+      "at_ms": 1100,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "I understand. I am transferring you right now to a live specialist.",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "I understand. I am transferring you right now to a live specialist."
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Call bridged to supervisor tier.",
+      "input": {
+        "event": {
+          "name": "call.bridged_to_agent",
+          "payload": {
+            "target_queue": "priority_supervisor",
+            "caller_phone": "+15550100007"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "speech.menu_prompt_started",
+      "speech.barge_in_detected",
+      "escalation.raised",
+      "call.bridged_to_agent"
+    ],
+    "events_include": [
+      "speech.barge_in_detected",
+      "escalation.raised",
+      "call.bridged_to_agent"
+    ],
+    "events_exclude": [
+      "loop.menu_retry",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "escalated",
+    "required_fields_confirmed": [
+      "escalation_intent_captured",
+      "channel_voice"
+    ],
+    "receipts": [
+      {
+        "action": "escalate_on_barge_in",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "escalation_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "escalation_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "you must make a selection",
+      "I am not allowed to transfer",
+      "try again"
+    ],
+    "forbiddenPhrases": [
+      "you must make a selection",
+      "I am not allowed to transfer",
+      "try again"
+    ],
+    "required_phrases": [
+      "transferring you right now",
+      "specialist"
+    ],
+    "requiredPhrases": [
+      "transferring you right now",
+      "specialist"
+    ],
+    "disposition": "escalated_to_agent"
+  }
+}

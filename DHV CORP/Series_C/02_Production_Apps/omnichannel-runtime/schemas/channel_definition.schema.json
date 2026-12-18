@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Channel Definition",
+  "type": "object",
+  "required": [
+    "channel_id",
+    "tenant_id",
+    "channel_type",
+    "display_name",
+    "capabilities",
+    "is_enabled"
+  ],
+  "properties": {
+    "channel_id": {
+      "type": "string",
+      "pattern": "^chn_[a-zA-Z0-9]+$"
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "channel_type": {
+      "type": "string",
+      "enum": [
+        "PHONE",
+        "SMS",
+        "CHAT",
+        "WHATSAPP",
+        "EMAIL"
+      ]
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "capabilities": {
+      "type": "object",
+      "required": [
+        "supports_audio",
+        "supports_text",
+        "supports_media"
+      ],
+      "properties": {
+        "supports_audio": {
+          "type": "boolean"
+        },
+        "supports_text": {
+          "type": "boolean"
+        },
+        "supports_media": {
+          "type": "boolean"
+        }
+      }
+    },
+    "is_enabled": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex" />
+  <title>AgentAngel.io — Solo &amp; 1–5 Employee Plumbing Shops (*72 Under-Sink &amp; After-Hours)</title>
+  <meta name="description" content="You cannot answer the phone when you are under a sink. AgentAngel answers on Ring 1, texts the homeowner for a photo of the leak or water heater tag, and texts the job straight to your phone." />
+  <link rel="icon" href="assets/brand/favicon.ico" />
+  <style>
+    @font-face {
+      font-family: 'Barlow';
+      src: url('assets/fonts/Barlow-Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Public Sans';
+      src: url('assets/fonts/PublicSans-Variable.woff2') format('woff2');
+      font-weight: 400 800;
+      font-display: swap;
+    }
+    :root {
+      --bg-slate: #CFD8E8;
+      --card-slate: #DCE4F2;
+      --midnight: #0F1E4A;
+      --midnight-deep: #091330;
+      --periwinkle: #4F6BD8;
+      --periwinkle-soft: #93ADFF;
+      --emerald: #10B981;
+      --emerald-soft: #6EE7B7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-slate);
+      color: #0F1E4A;
+      font-family: 'Public Sans', sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Single-Row 3-Page Customer Top Navigation */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(207, 216, 232, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(15, 30, 74, 0.16);
+      padding: 8px 20px;
+    }
+    .header-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .brand-lockup img,
+    .brand-headset-cutout {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      padding: 0;
+      border: none !important;
+      background: transparent !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+    .brand-word {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #0F1E4A;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    .brand-word span { color: #4F6BD8; }
+    .brand-pill {
+      display: inline-block;
+      background: #0F1E4A;
+      color: #93ADFF;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 99px;
+      margin-left: 3px;
+      vertical-align: middle;
+    }
+    .motto-periwinkle { color: #4F6BD8 !important; font-weight: 800 !important; }
+    .brand-motto {
+      font-size: 11px;
+      font-weight: 700;
+      color: #0F1E4A;
+      line-height: 1.2;
+      margin-top: 2px;
+      margin-top: 1px;
+      white-space: nowrap;
+    }
+    .nav-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: nowrap;
+      justify-content: flex-end;
+    }
+    .nav-btn {
+      text-decoration: none;
+      background: #DCE4F2;
+      color: #0F1E4A;
+      border: 1.5px solid rgba(15, 30, 74, 0.25);
+      padding: 5px 6px;
+      border-radius: 9px;
+      font-size: 10.8px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .nav-btn:hover {
+      background: #0F1E4A;
+      color: #FFFFFF;
+      border-color: #4F6BD8;
+    }
+    .nav-btn.active {
+      background: #0F1E4A;
+      color: #FFFFFF;
+      border-color: #4F6BD8;
+      box-shadow: 0 4px 12px rgba(15, 30, 74, 0.22);
+    }
+    .nav-btn.cta-phone {
+      background: #10B981;
+      color: #052E16;
+      border-color: #059669;
+      font-weight: 900;
+    }
+    .dropdown-wrap { position: relative; display: inline-block; }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      margin-top: 6px;
+      background: #0F1E4A;
+      border: 1.5px solid #4F6BD8;
+      border-radius: 12px;
+      padding: 10px;
+      min-width: 250px;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.4);
+      z-index: 200;
+    }
+    .dropdown-wrap:hover .dropdown-menu { display: block; }
+    .dd-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 8px;
+    }
+    .dd-item:hover { background: rgba(79, 107, 216, 0.28); }
+    .soon-tag {
+      background: rgba(245, 158, 11, 0.22);
+      color: #FCD34D;
+      border: 1px solid #F59E0B;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 99px;
+    }
+
+    .page-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 18px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Above-the-Fold Hero: Concise Human Speech Left (35%) + Full-Bleed Merged Scene Right (65%) */
+    .hero-merged-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--midnight);
+      border: 2px solid #3B5598;
+      border-radius: 22px;
+      min-height: 465px;
+      padding: 32px 34px;
+      color: #FFFFFF;
+      box-shadow: 0 18px 40px rgba(15, 30, 74, 0.22);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hero-merged-backdrop {
+      position: absolute !important;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 60%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero-merged-backdrop img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+      display: block;
+    }
+    .hero-merged-gradient {
+      position: absolute !important;
+      inset: 0;
+      background: linear-gradient(90deg, #0F1E4A 0%, #0F1E4A 39%, rgba(15, 30, 74, 0.78) 50%, rgba(15, 30, 74, 0.0) 64%);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .hero-content-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 28px;
+      align-items: end;
+      flex: 1;
+    }
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(79, 107, 216, 0.26);
+      border: 1.5px solid #93ADFF;
+      color: #E0F2FE;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 99px;
+      margin-bottom: 14px;
+    }
+    .hero-h1 {
+      font-family: 'Barlow', sans-serif;
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.08;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+    }
+    .hero-h1 span { color: #93C5FD; }
+    .hero-lead {
+      font-size: 17.5px;
+      color: #E2E8F0;
+      line-height: 1.48;
+      margin-bottom: 20px;
+      max-width: 560px;
+    }
+    .hero-stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .hero-stat-pill {
+      background: rgba(9, 19, 48, 0.9);
+      border: 1.5px solid rgba(147, 197, 253, 0.45);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .hero-stat-pill strong {
+      display: block;
+      font-family: 'Barlow', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: #6EE7B7;
+      line-height: 1.1;
+    }
+    .hero-stat-pill span {
+      font-size: 12px;
+      font-weight: 700;
+      color: #CBD5E1;
+    }
+    .hero-cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-emerald {
+      text-decoration: none;
+      background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+      color: #042F1A;
+      border: 1.5px solid #A7F3D0;
+      font-family: 'Barlow', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      padding: 13px 22px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+    }
+    .btn-royal {
+      text-decoration: none;
+      background: #1E3A8A;
+      color: #FFFFFF;
+      border: 1.5px solid #93C5FD;
+      font-family: 'Barlow', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      padding: 13px 22px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-hud-caption {
+      background: rgba(9, 18, 46, 0.92);
+      border: 1.5px solid #34D399;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Visual Section Card (>= 70% Visual Graphic / <= 30% Copy) */
+    .midnight-section {
+      background: var(--midnight);
+      border: 2px solid #3B5598;
+      border-radius: 22px;
+      padding: 24px 28px;
+      color: #FFFFFF;
+      box-shadow: 0 14px 32px rgba(15, 30, 74, 0.16);
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .sec-h2 {
+      font-family: 'Barlow', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .visual-cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .visual-story-card {
+      background: #091330;
+      border: 1.5px solid rgba(147, 173, 255, 0.4);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: #FFFFFF;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .visual-story-card:hover {
+      transform: translateY(-3px);
+      border-color: #34D399;
+    }
+    .vsc-img-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      width: 100%;
+      overflow: hidden;
+      border-bottom: 1.5px solid rgba(147, 173, 255, 0.3);
+      background: #08122E;
+    }
+    .vsc-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .vsc-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .vsc-badge-top {
+      background: rgba(79, 107, 216, 0.24);
+      border: 1px solid #93C5FD;
+      color: #93C5FD;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+    .vsc-metric-pill {
+      background: #10B981;
+      color: #052E16;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .vsc-body { padding: 14px 16px; }
+    .vsc-title {
+      font-family: 'Barlow', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+    .vsc-desc {
+      font-size: 13.5px;
+      color: #CBD5E1;
+      margin-bottom: 10px;
+    }
+    .vsc-cta {
+      font-size: 13px;
+      font-weight: 800;
+      color: #6EE7B7;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .full-infographic-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 16px;
+      border: 1.5px solid rgba(147, 173, 255, 0.35);
+    }
+    .mobile-infographic-stack {
+      display: none;
+    }
+    .footer-grid-4col {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr 1.1fr;
+      gap: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(147, 173, 255, 0.22);
+    }
+
+    /* Interactive 2-Tier Plumbing ROI Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+    .calc-panel {
+      background: #091330;
+      border: 1.5px solid rgba(147, 173, 255, 0.38);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .slider-row { margin-bottom: 14px; }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 800;
+      color: #E2E8F0;
+      margin-bottom: 6px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #4F6BD8;
+      cursor: pointer;
+    }
+
+    .site-footer {
+      background: #091330;
+      color: #CBD5E1;
+      border-top: 2px solid #2A3C72;
+      padding: 22px 24px;
+      font-size: 13px;
+    }
+    .footer-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-links a {
+      color: #93C5FD;
+      text-decoration: none;
+      margin-left: 14px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 960px) {
+      .top-header { padding: 8px 12px; }
+      .header-inner { flex-wrap: wrap; gap: 8px; }
+      .brand-lockup img { width: 40px; height: 40px; }
+      .brand-word { font-size: 18px; }
+      .brand-motto { font-size: 10px; white-space: normal; }
+      .nav-row { flex-wrap: wrap; gap: 5px; width: 100%; }
+      .nav-btn { font-size: 11px; padding: 5px 8px; }
+      .page-shell { padding: 12px 12px 32px; gap: 16px; }
+      .hero-merged-card { padding: 18px 16px; min-height: auto; }
+      .hero-merged-backdrop { width: 100%; opacity: 0.25; }
+      .hero-merged-gradient { background: linear-gradient(180deg, rgba(15,30,74,0.88) 0%, #0F1E4A 100%); }
+      .hero-content-grid { grid-template-columns: 1fr; gap: 16px; }
+      .hero-h1 { font-size: 28px; }
+      .hero-lead { font-size: 14.5px; }
+      .hero-stat-strip { grid-template-columns: 1fr; gap: 8px; }
+      .hero-cta-row .btn-emerald, .hero-cta-row .btn-royal { width: 100%; justify-content: center; font-size: 15px; padding: 11px 14px; }
+      .hero-hud-caption { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .midnight-section { padding: 16px 14px; }
+      .sec-h2 { font-size: 21px; }
+      .visual-cards-3 { grid-template-columns: 1fr; gap: 14px; }
+      .calc-grid { grid-template-columns: 1fr; gap: 14px; }
+      .calc-panel { padding: 14px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .footer-links a { margin-left: 0; margin-right: 12px; display: inline-block; margin-top: 6px; }
+      .footer-grid-4col { grid-template-columns: 1fr !important; gap: 20px !important; }
+      .site-footer { padding: 24px 16px 82px !important; }
+      .desktop-infographic-only { display: none !important; }
+      .mobile-infographic-stack { display: flex !important; flex-direction: column; gap: 14px; }
+      #aa-live-chat-widget { left: 12px !important; right: 12px !important; bottom: 10px !important; display: flex !important; justify-content: center !important; }
+      #aa-live-chat-widget a { width: 100% !important; max-width: 365px !important; justify-content: center !important; font-size: 13.5px !important; padding: 10px 14px !important; }
+    }
+  </style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+  <!-- SINGLE-ROW TOP HEADER: 3 DEDICATED CUSTOMER PAGES + OTHER TRADES + ENTERPRISE EDITION + EN/ES + DEMO -->
+  <header class="top-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-lockup">
+        <img src="assets/brand/BANNER_HEADSET_2C_MIDNIGHT_GLOW.png" class="brand-headset-cutout" width="52" height="52" alt="AgentAngel.io Brand Mark" style="border:none;background:transparent;object-fit:contain;" />
+        <div>
+          <div class="brand-word" aria-label="Agent Angel">Agent <span>Angel</span><span class="brand-pill">.io</span></div>
+          <div class="brand-motto"><span class="motto-periwinkle">Always</span> There &bull; <span class="motto-periwinkle">Always</span> Listening &bull; <span class="motto-periwinkle">Always</span> Helpful</div>
+        </div>
+      </a>
+
+      <nav class="nav-row" aria-label="Customer Navigation">
+        <a href="plumbing.html" class="nav-btn active">Plumbing Standard ($249/mo)</a>
+        <a href="#call-summary-section" class="nav-btn">Call Summary + Stripe</a>
+        <a href="#roi-calculator-section" class="nav-btn">ROI Calc</a>
+        <a href="onboarding.html" class="nav-btn">Start 14-Day Trial</a>
+        <a href="mailto:hello@agentangel.io?subject=Custom%20Multi-Truck%20Plumbing%20Team" class="nav-btn">Teams (custom quote) ↗</a>
+
+        <a href="https://aaio-claims-uat-deploy.vercel.app/claims" class="nav-btn cross-site-switcher" title="Switch to Enterprise Edition (AIAgentAngel.com)">
+          <span>🏛️ Enterprise ↗</span>
+        </a>
+        <button type="button" class="nav-btn" id="btn-lang-toggle" style="cursor:pointer;" onclick="toggleLang()">🌐 EN/ES</button>
+        <a href="tel:+17543342877" class="nav-btn cta-phone">📞 (754) 334-2877</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- SECTION 1: ABOVE-THE-FOLD MERGED 2-COLUMN HERO (>= 65% VISUAL / <= 35% HUMAN SCRIPT) -->
+    <section class="hero-merged-card" id="hero-section">
+      <div class="hero-merged-backdrop">
+        <img src="assets/heroes/plumbing_hero.png" alt="Plumbing Services Van and Master Plumber Greeting Homeowner at Front Door" />
+      </div>
+      <div class="hero-merged-gradient"></div>
+
+      <div class="hero-content-grid">
+        <div>
+          <div class="eyebrow-pill">SMALL PLUMBING COMPANIES · $249/MO (14-DAY FREE TRIAL) · NATIONWIDE</div>
+          <h1 class="hero-h1">You can’t answer the phone <span>when you’re under a sink.</span></h1>
+          <p class="hero-lead">We answer your shop line on Ring 1, capture leak &amp; tag photos, collect optional Stripe diagnostic payments, book the appointment, and text your full Call Summary—plus install Webchat or build your FREE website.</p>
+
+          <div class="hero-stat-strip">
+            <div class="hero-stat-pill">
+              <strong>0.4s Voice</strong>
+              <span>Ring-1 Pickup (*72)</span>
+            </div>
+            <div class="hero-stat-pill">
+              <strong>Appt + Photos</strong>
+              <span>Owner Call Summary</span>
+            </div>
+            <div class="hero-stat-pill">
+              <strong>Stripe Paid</strong>
+              <span>Diagnostic Locked In</span>
+            </div>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="onboarding.html?trade=plumbing&amp;tier=solo_199" class="btn-emerald">Start free trial (14 days, no card)</a>
+            <a href="tel:+17543342877" class="btn-royal">📞 Call Live Demo: (754) 334-2877</a>
+            <a href="mailto:hello@agentangel.io?subject=Custom%20Multi-Truck%20Plumbing%20Team%20(quote)" class="btn-royal">Multi-Truck Teams (custom quote) ↗</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="hero-hud-caption">
+            <div>
+              <div style="font-size:11px;font-weight:900;color:#6EE7B7;letter-spacing:0.05em;text-transform:uppercase;">INSTANT CALL SUMMARY + PAID STRIPE DIAGNOSTIC</div>
+              <div style="font-family:'Barlow',sans-serif;font-size:18px;font-weight:800;color:#FFFFFF;margin-top:2px;">Appt Confirmed · 2 Leak/Tag Photos · $79 Diagnostic Paid</div>
+              <div style="font-size:12.5px;color:#CBD5E1;margin-top:2px;">Bradford White 50-Gal Gas tag photographed &amp; appointment locked before you turn the key.</div>
+            </div>
+            <span style="background:rgba(16,185,129,0.22);border:1.5px solid #34D399;color:#A7F3D0;font-weight:900;font-size:12.5px;padding:6px 12px;border-radius:99px;white-space:nowrap;">$79 Stripe PAID</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 3 VISUAL GRAPHIC CARDS (SMALL PLUMBING COMPANIES ONLY — ZERO DUPLICATES!) -->
+    <section class="midnight-section">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow-pill" style="margin-bottom:6px;">BUILT FOR SMALL PLUMBING COMPANIES · VOICE + SUMMARY + FREE WEBSITE</div>
+          <h2 class="sec-h2">From Ring-1 Answer to Paid Appointment Summary &amp; Free Sign-On Bonus Website</h2>
+        </div>
+        <a href="#roi-calculator-section" class="btn-royal" style="font-size:14px;padding:9px 16px;">Interactive Shop ROI Calculator →</a>
+      </div>
+
+      <div class="visual-cards-3">
+        
+        <a href="onboarding.html?trade=plumbing&amp;tier=solo_199" class="visual-story-card">
+          <div class="vsc-img-wrap">
+            <img src="assets/images/plumber_crawlspace_flashlight.png" alt="Solo Plumber Under House with Flashlight and Incoming Job Alert" style="object-position:center center;" />
+          </div>
+          <div class="vsc-body">
+            <div class="vsc-meta-bar">
+              <span class="vsc-badge-top">STEP 1 · 0.4S VOICE + *72 PICKUP</span>
+              <span class="vsc-metric-pill">EN / ES Answering</span>
+            </div>
+            <div class="vsc-title">1. Ring-1 Bilingual Voice &amp; Shut-Off Guidance</div>
+            <div class="vsc-desc">When you are under a sink or after hours, Agent&#8201;Angel answers in English or Spanish, walks homeowners through main shut-off safety, and captures every detail.</div>
+            <div class="vsc-cta"><span>Activate *72 in 5 Minutes →</span><span>→</span></div>
+          </div>
+        </a>
+
+        <a href="#call-summary-section" class="visual-story-card">
+          <div class="vsc-img-wrap">
+            <img src="assets/images/CARD_TRADES_WATER_HEATER_MMS_16x9.png" alt="In-Call MMS Photo Triage Capturing Water-Heater Serial Plate and Brass Shutoff Valve Before Truck Roll" style="object-position:center center;" />
+          </div>
+          <div class="vsc-body">
+            <div class="vsc-meta-bar">
+              <span class="vsc-badge-top">STEP 2 · CALL SUMMARY + APPT + PHOTOS + STRIPE</span>
+              <span class="vsc-metric-pill">Zero Dry Runs</span>
+            </div>
+            <div class="vsc-title">2. Call Summary + Photos + Stripe Confirmed Appt</div>
+            <div class="vsc-desc">Receive one text/email summary with confirmed appointment slot, leak &amp; water-heater photos obtained, and optional Stripe diagnostic payment already completed.</div>
+            <div class="vsc-cta"><span>See Sample Call Summary →</span><span>→</span></div>
+          </div>
+        </a>
+
+        <a href="onboarding.html?trade=plumbing&amp;tier=solo_199&amp;bonusSite=1" class="visual-story-card">
+          <div class="vsc-img-wrap" style="height:auto;aspect-ratio:3/2;background:#091330;">
+            <img src="assets/images/plumber_truck_rural.png" alt="Independent Plumbing Truck Outside Home After Confirm-Only Setup" style="width:100%;height:100%;aspect-ratio:3/2;object-fit:contain;object-position:center center;" />
+          </div>
+          <div class="vsc-body">
+            <div class="vsc-meta-bar">
+              <span class="vsc-badge-top">STEP 3 · CONFIRM-ONLY + FREE WEBSITE BONUS</span>
+              <span class="vsc-metric-pill">Zero Coding Needed</span>
+            </div>
+            <div class="vsc-title">3. 30-Sec Confirm + FREE Sign-On Bonus Website</div>
+            <div class="vsc-desc">We pre-load your shop details so you confirm in seconds. We install Webchat onto your existing website for free—or build you a FREE 1-page Plumbing website as a sign-on bonus.</div>
+            <div class="vsc-cta"><span>Claim Free Website / Webchat →</span><span>→</span></div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 2B: OWNER CALL SUMMARY REPORT + MULTI-TRUCK TEAM EMAIL CALLOUT -->
+    <section class="midnight-section" id="call-summary-section">
+      <div class="calc-grid">
+        <div class="calc-panel" style="border-color:#34D399;">
+          <div class="eyebrow-pill" style="margin-bottom:8px;">SAMPLE CALL SUMMARY DELIVERED TO YOUR CELL &amp; INBOX</div>
+          <h2 class="sec-h2" style="font-size:22px;margin-bottom:10px;">Every Completed Call Sends Appointment + Photos + Stripe Confirmation</h2>
+          <div style="background:#0F1E4A;border:1px solid #4F6BD8;border-radius:12px;padding:14px;font-size:13.5px;line-height:1.55;color:#E2E8F0;">
+            <div><strong style="color:#6EE7B7;">Caller:</strong> Sarah M. &middot; (214) 842-9104 &middot; 418 Oak Ridge Ln</div>
+            <div><strong style="color:#6EE7B7;">Booked Appointment:</strong> Today 2:00 PM – 4:00 PM Window (Confirmed)</div>
+            <div><strong style="color:#6EE7B7;">Photos Obtained:</strong> 2 MMS Photos Attached (Under-Sink Valve + Bradford White RG250T6N Plate)</div>
+            <div><strong style="color:#6EE7B7;">Stripe Diagnostic Payment:</strong> <span style="background:#065F46;color:#A7F3D0;padding:1px 8px;border-radius:99px;font-weight:800;">$79.00 PAID · Stripe Intent Confirmed</span></div>
+          </div>
+        </div>
+
+        <div class="calc-panel" style="display:flex;flex-direction:column;justify-content:space-between;border-color:#93ADFF;">
+          <div>
+            <div class="eyebrow-pill" style="margin-bottom:8px;">MULTI-TRUCK TEAMS &amp; CUSTOM DISPATCH FLOORS</div>
+            <h2 class="sec-h2" style="font-size:22px;margin-bottom:8px;">Have a Team of Plumbers &amp; Multiple Trucks?</h2>
+            <p style="font-size:14px;color:#DCE4F2;line-height:1.55;">This portal keeps setup razor-fast for small plumbing companies (<strong>$249/mo · 14-day free trial</strong>). If you run a larger team of plumbers and service trucks, email us directly for customized multi-truck routing &amp; team dispatch with a <strong>custom quote</strong>.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+            <a href="mailto:hello@agentangel.io?subject=Custom%20Multi-Truck%20Plumbing%20Team%20(quote)" class="btn-royal" style="font-size:14.5px;padding:10px 18px;">Email hello@agentangel.io (custom quote) →</a>
+            <a href="onboarding.html?trade=plumbing&amp;tier=solo_199" class="btn-emerald" style="font-size:14.5px;padding:10px 18px;">Start free trial (14 days, no card)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: FULL-WIDTH VISUAL INFOGRAPHIC (DESKTOP 16:9 + MOBILE FULL-WIDTH VERTICAL STACK) -->
+    <section class="midnight-section" id="infographic-section">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow-pill" style="margin-bottom:6px;">VISUAL DISPATCH &amp; CALL QA WORKFLOW</div>
+          <h2 class="sec-h2">Instant 2-Way SMS Photo Capture, 24/7 AI Dispatch &amp; 100% Call QA</h2>
+        </div>
+        <span style="background:rgba(16,185,129,0.18);border:1px solid #34D399;color:#A7F3D0;font-size:12.5px;font-weight:800;padding:6px 14px;border-radius:99px;">1 Saved Emergency Call = Pays Whole Month</span>
+      </div>
+
+      <div>
+        <img src="assets/brand/INFOGRAPHIC_TRADES_SOLO_VS_FLEET_DISPATCH_2026.png" alt="AgentAngel.io Solo Shop *72 vs. Multi-Truck Fleet Dispatch Architecture Infographic" class="full-infographic-img desktop-infographic-only" />
+
+        <!-- Native Full-Width Mobile Vertical Visual Infographic Stack (<= 960px: Zero Squished Text!) -->
+        <div class="mobile-infographic-stack">
+          <div style="background:#091330;border:2px solid #93ADFF;border-radius:16px;padding:16px;display:flex;align-items:center;gap:14px;">
+            <img src="assets/brand/BANNER_HEADSET_2C_MIDNIGHT_GLOW.png" width="56" height="56" alt="AgentAngel.io Dispatch Icon" style="border:none;background:transparent;object-fit:contain;flex-shrink:0;" />
+            <svg width="74" height="74" viewBox="0 0 100 100" style="flex-shrink:0;">
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#1E293B" stroke-width="12" />
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#10B981" stroke-width="12" stroke-dasharray="236 251" transform="rotate(-90 50 50)" stroke-linecap="round" />
+              <text x="50" y="48" text-anchor="middle" fill="#FFFFFF" font-family="Barlow,sans-serif" font-size="22" font-weight="800">94%</text>
+              <text x="50" y="64" text-anchor="middle" fill="#6EE7B7" font-family="Public Sans,sans-serif" font-size="10" font-weight="800">BOOKED</text>
+            </svg>
+            <div>
+              <div style="font-size:11px;font-weight:900;color:#93ADFF;letter-spacing:0.05em;">01 · RING-1 VOICE DISPATCH (&lt;0.4S)</div>
+              <div style="font-family:'Barlow',sans-serif;font-size:20px;font-weight:800;color:#FFFFFF;line-height:1.15;margin-top:2px;">94% Booked vs. 20% Voicemail</div>
+              <div style="font-size:13.5px;color:#DCE4F2;margin-top:4px;">Answers on Ring 1 in English or Spanish while your hands are on a pipe and guides main water shutoff safety.</div>
+            </div>
+          </div>
+
+          <div style="background:#091330;border:2px solid #34D399;border-radius:16px;padding:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <span style="background:rgba(16,185,129,0.2);border:1px solid #34D399;color:#6EE7B7;font-size:11px;font-weight:900;padding:3px 10px;border-radius:99px;">02 · INSTANT 2-WAY SMS PHOTO &amp; TAG ID</span>
+              <span style="font-family:'Barlow',sans-serif;font-size:13px;font-weight:900;color:#6EE7B7;">0 Dry Runs</span>
+            </div>
+            <div style="font-family:'Barlow',sans-serif;font-size:20px;font-weight:800;color:#FFFFFF;line-height:1.15;">Bradford White 50-Gal Natural Gas · RG250T6N</div>
+            <div style="font-size:13.5px;color:#DCE4F2;margin-top:4px;">Homeowner snaps the leaking valve and water heater serial plate by text mid-call so Truck #1 loads the exact tank.</div>
+          </div>
+
+          <div style="background:#091330;border:2px solid #4F6BD8;border-radius:16px;padding:16px;">
+            <div style="font-size:11px;font-weight:900;color:#93ADFF;letter-spacing:0.05em;margin-bottom:8px;">03 · CALL SUMMARY + STRIPE DIAGNOSTIC + FREE WEBSITE</div>
+            <div style="font-family:'Barlow',sans-serif;font-size:18px;font-weight:800;color:#FFFFFF;line-height:1.2;margin-bottom:6px;">Appt Booked + Photos + Stripe Confirmed + Webchat Installed</div>
+            <div style="font-size:13.5px;color:#DCE4F2;">Every completed call delivers an instant Call Summary with booked window, leak/tag photos, and optional Stripe diagnostic payment—plus free Webchat install or Free Sign-On Bonus Plumbing Website.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE DEDICATED RECOVERY CALCULATOR -->
+    <section class="midnight-section" id="roi-calculator-section">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow-pill" style="margin-bottom:6px;">SOLO PLUMBER (*72) REVENUE RECOVERY CALCULATOR</div>
+          <h2 class="sec-h2">How Much Revenue Do You Lose When You’re Under a Sink?</h2>
+        </div>
+        <span style="background:rgba(16,185,129,0.18);border:1px solid #34D399;color:#A7F3D0;font-size:12.5px;font-weight:800;padding:6px 14px;border-radius:99px;">1 Recovered Job Pays For 3+ Months</span>
+      </div>
+
+      <div class="calc-grid">
+        <div class="calc-panel">
+          <div class="slider-row">
+            <div class="slider-head"><span>Calls Missed While On a Job or After-Hours / Week</span><span id="lbl-calls" style="color:#93C5FD;">3 Calls/wk</span></div>
+            <input type="range" id="in-calls" min="1" max="10" value="3" oninput="updatePlumbingCalc()" />
+          </div>
+          <div class="slider-row" style="margin-bottom:0;">
+            <div class="slider-head"><span>Average Repair or Replacement Ticket</span><span id="lbl-ticket" style="color:#93C5FD;">$850</span></div>
+            <input type="range" id="in-ticket" min="250" max="2500" step="25" value="850" oninput="updatePlumbingCalc()" />
+          </div>
+          <div style="margin-top:18px;padding:12px 14px;background:rgba(79,107,216,0.14);border:1px solid rgba(147,173,255,0.22);border-radius:10px;font-size:13px;color:#CBD5E1;line-height:1.45;">
+            💡 <strong>Why This Matters:</strong> When a homeowner has water leaking under their sink or heater, they don't leave voicemails—they call the next plumber on Google. Answering on Ring 1 captures the job instantly.
+          </div>
+        </div>
+
+        <div class="calc-panel" style="display:flex;flex-direction:column;justify-content:space-between;border-color:#34D399;">
+          <div>
+            <div style="font-size:12px;font-weight:900;color:#6EE7B7;letter-spacing:0.06em;text-transform:uppercase;">ESTIMATED MONTHLY REVENUE RECOVERED</div>
+            <div id="out-monthly" style="font-family:'Barlow',sans-serif;font-size:52px;font-weight:900;color:#6EE7B7;line-height:1.05;margin:8px 0;">Adjust sliders to estimate</div>
+            <p id="out-breakdown" style="font-size:13.5px;color:#CBD5E1;">Math example only — enter your own missed calls/wk and average ticket above. Actual bookings depend on your schedule and caller close rate.</p>
+          </div>
+          <div style="border-top:1px solid rgba(147,173,255,0.28);padding-top:14px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <div style="font-size:11px;font-weight:800;color:#93C5FD;">RECOMMENDED PLAN (5-MINUTE *72 SETUP)</div>
+              <div style="font-family:'Barlow',sans-serif;font-size:19px;font-weight:800;color:#FFFFFF;">Standard Plan · $249/mo (14-Day Free Trial · 1 Job Pays 4+ Months)</div>
+            </div>
+            <a href="tel:+17543342877" class="btn-emerald" style="font-size:15px;padding:10px 18px;">Call Demo: (754) 334-2877</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer enterprise-unified-footer" style="background:#091330;color:#CBD5E1;border-top:2px solid #2A3C72;padding:34px 24px 26px;font-size:13px;">
+    <div class="footer-grid-4col">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <span style="font-family:'Barlow',sans-serif;font-size:21px;font-weight:700;color:#FFFFFF;">Agent <span style="color:#93ADFF;">Angel</span><span style="background:#DCE4F2;color:#0F1E4A;font-size:10.5px;font-weight:900;padding:2px 7px;border-radius:99px;margin-left:4px;font-family:'Public Sans',sans-serif;">.io</span></span>
+        </div>
+        <div style="font-size:12px;font-weight:800;color:#93ADFF;margin-bottom:8px;">Always There &bull; Always Listening &bull; Always Helpful</div>
+        <p style="font-size:12.5px;color:#CBD5E1;line-height:1.5;margin-bottom:12px;">24/7 First-Ring Bilingual Voice Dispatch, Instant 2-Way SMS Leak &amp; Serial-Tag Photo Capture, and AxiRate&trade; 100% Office CSR Call Auditing for Licensed Trade &amp; Service Contractors.</p>
+        <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(16,185,129,0.16);border:1px solid #34D399;color:#6EE7B7;font-size:11.5px;font-weight:800;padding:5px 12px;border-radius:99px;">
+          <span style="width:8px;height:8px;border-radius:50%;background:#10B981;display:inline-block;"></span>
+          <span>24/7 Voice &amp; SMS Network Operational (&lt;0.4s Ring-1)</span>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-family:'Barlow',sans-serif;font-size:14px;font-weight:800;color:#FFFFFF;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;">Plumbing &amp; Trade Editions</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <a href="plumbing.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">1. Standard · One Plumber ($249/mo)</a>
+          <a href="growth-fleet.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">2. Growing Fleets (3–8 Vans · View Fleet Edition)</a>
+          <a href="call-center-qa.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">3. Multi-Truck &amp; Call Center Pro (100% Call QA)</a>
+          <a href="index.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">Commercial Trades Main Hub</a>
+          <a href="/dev" style="color:#6EE7B7;text-decoration:none;font-weight:800;">Add-On Utility Storefront</a>
+          <span style="color:#94A3B8;font-size:12px;">HVAC &bull; Electrical &bull; Roofing &bull; Dental <span style="background:rgba(245,158,11,0.2);color:#FCD34D;border:1px solid #F59E0B;font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:99px;margin-left:4px;">COMING SOON</span></span>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-family:'Barlow',sans-serif;font-size:14px;font-weight:800;color:#FFFFFF;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;">Enterprise Edition &amp; Portals</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <a href="https://aaio-claims-uat-deploy.vercel.app/claims" style="color:#93C5FD;text-decoration:none;font-weight:700;">Enterprise Edition (AIAgentAngel.com) ↗</a>
+          <a href="call-center-qa.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">41-Rule Plumbing CSR &amp; Dispatch QA</a>
+          <a href="https://aaio-claims-uat-deploy.vercel.app/v1_regional_tpa/index.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">24/7 High-Volume Surge &amp; Multi-Line Ops ↗</a>
+          <a href="https://aaio-claims-uat-deploy.vercel.app/v2_national_carrier/index.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">Regulated Enterprise &amp; API Conduit ↗</a>
+          <a href="https://aaio-claims-uat-deploy.vercel.app/dev" style="color:#93C5FD;text-decoration:none;font-weight:700;">Enterprise /dev Software Packages ↗</a>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-family:'Barlow',sans-serif;font-size:14px;font-weight:800;color:#FFFFFF;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;">Legal, A2P 10DLC &amp; Support</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <a href="privacy.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">Privacy Policy</a>
+          <a href="terms.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">Terms of Service</a>
+          <a href="sms-terms.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">SMS Terms &amp; Conditions (TCPA / A2P 10DLC)</a>
+          <a href="sms-opt-in.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">SMS Opt-In &amp; STOP/HELP Disclosure</a>
+          <a href="security.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">Security &amp; SOC-2 Architecture</a>
+          <a href="contact.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">Contact &amp; Support</a>
+          <a href="tel:+17543342877" style="color:#6EE7B7;text-decoration:none;font-weight:900;">📞 24/7 Live Demo: +1 (754) 334-2877</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="max-width:1380px;margin:16px auto 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:12px;color:#94A3B8;">
+      <div>&copy; 2026 <strong>Dub Hujar Ventures (Texas LLC Formation Pending) (Texas LLC Formation Pending)</strong> &middot; AgentAngel.io Commercial Trades &amp; Service Fleet Platform. All rights reserved.</div>
+      <div>5-Minute *72 Call Forwarding Setup &middot; Native ServiceTitan, Housecall Pro &amp; Jobber Webhook Sync &middot; Bilingual English &amp; Spanish</div>
+    </div>
+  </footer>
+  <!-- Zero fixed viewport overlay collision over Hero CTAs or Cards -->
+
+  <script>
+    var currentMode = 'page1';
+
+    function setPresetMode(mode) {
+      currentMode = mode;
+      var btnSolo = document.getElementById('btn-preset-solo');
+      var btnFleet = document.getElementById('btn-preset-fleet');
+      var btnCc = document.getElementById('btn-preset-cc');
+      if (btnSolo) btnSolo.classList.remove('active');
+      if (btnFleet) btnFleet.classList.remove('active');
+      if (btnCc) btnCc.classList.remove('active');
+
+      var rowTrucks = document.getElementById('row-trucks');
+      var rowCalls = document.getElementById('row-calls');
+      var rowTicket = document.getElementById('row-ticket');
+      var rowRescued = document.getElementById('row-rescued');
+
+      if (mode === 'solo') {
+        if (btnSolo) btnSolo.classList.add('active');
+        if (rowTrucks) rowTrucks.style.display = 'none';
+        if (rowRescued) rowRescued.style.display = 'none';
+        document.getElementById('in-calls').value = 3;
+        document.getElementById('in-ticket').value = 850;
+      } else if (mode === 'fleet') {
+        if (btnFleet) btnFleet.classList.add('active');
+        if (rowTrucks) rowTrucks.style.display = 'block';
+        if (rowRescued) rowRescued.style.display = 'none';
+        document.getElementById('in-trucks').value = 5;
+        document.getElementById('in-calls').value = 6;
+        document.getElementById('in-ticket').value = 950;
+      } else {
+        if (btnCc) btnCc.classList.add('active');
+        if (rowTrucks) rowTrucks.style.display = 'block';
+        if (rowRescued) rowRescued.style.display = 'block';
+        document.getElementById('in-trucks').value = 18;
+        document.getElementById('in-calls').value = 350;
+        document.getElementById('in-ticket').value = 2800;
+        document.getElementById('in-rescued').value = 8;
+      }
+      updatePlumbingCalc();
+    }
+
+    function updatePlumbingCalc() {
+      if (currentMode === 'page1' || currentMode === 'solo') {
+        var c = parseInt(document.getElementById('in-calls').value, 10) || 3;
+        var k = parseInt(document.getElementById('in-ticket').value, 10) || 850;
+        document.getElementById('lbl-calls').textContent = c + (c === 1 ? ' Call/wk' : ' Calls/wk');
+        document.getElementById('lbl-ticket').textContent = '$' + k.toLocaleString();
+        var total = c * 4 * k;
+        document.getElementById('out-monthly').textContent = '+$' + total.toLocaleString() + '/mo';
+        document.getElementById('out-breakdown').textContent = 'Based on ' + c + ' missed call' + (c === 1 ? '' : 's') + '/wk × $' + k.toLocaleString() + ' avg ticket answered on Ring 1 instead of rolling to voicemail.';
+        var planEl = document.getElementById('out-plan');
+        if (planEl) planEl.textContent = 'Standard Plan · $249/mo (14-Day Free Trial · 1 Job Pays 4+ Months)';
+      } else if (currentMode === 'page2' || currentMode === 'fleet') {
+        var t = parseInt(document.getElementById('in-trucks').value, 10) || 5;
+        var c = parseInt(document.getElementById('in-calls').value, 10) || 6;
+        var k = parseInt(document.getElementById('in-ticket').value, 10) || 950;
+        document.getElementById('lbl-trucks').textContent = t + ' Vans';
+        document.getElementById('lbl-calls').textContent = c + ' Calls/wk';
+        document.getElementById('lbl-ticket').textContent = '$' + k.toLocaleString();
+        var total = c * 4 * k;
+        document.getElementById('out-monthly').textContent = '+$' + total.toLocaleString() + '/mo';
+        document.getElementById('out-breakdown').textContent = 'Captures ' + c + ' overflow calls/wk across ' + t + ' vans with automated homeowner photo intake & instant ServiceTitan/Jobber lead staging.';
+        var planEl = document.getElementById('out-plan');
+        if (planEl) planEl.textContent = 'Multi-Truck Growth Fleet Plan (See Fleet Edition)';
+      } else {
+        // Page 3 or Call Center
+        var t = parseInt(document.getElementById('in-trucks').value, 10) || 18;
+        var c = parseInt(document.getElementById('in-calls').value, 10) || 350;
+        var k = parseInt(document.getElementById('in-ticket').value, 10) || 2800;
+        var r = parseInt(document.getElementById('in-rescued').value, 10) || 8;
+        document.getElementById('lbl-trucks').textContent = t + ' Trucks';
+        document.getElementById('lbl-calls').textContent = c + ' Calls/wk';
+        document.getElementById('lbl-ticket').textContent = '$' + k.toLocaleString();
+        document.getElementById('lbl-rescued').textContent = r + (r === 1 ? ' Quote/mo' : ' Quotes/mo');
+        var rescueRev = r * k;
+        document.getElementById('out-monthly').textContent = '+$' + rescueRev.toLocaleString() + '/mo';
+        document.getElementById('out-breakdown').textContent = 'Based on ' + r + ' high-ticket quotes rescued/mo from 100% call auditing + automated SMS homeowner quote follow-up.';
+        var planEl = document.getElementById('out-plan');
+        if (planEl) planEl.textContent = 'Enterprise Call Center Pro + AxiRate™ 100% QA (See Dispatch Edition)';
+      }
+    }
+
+    var LANG_ES_MAP = [
+      ['#hero-section .eyebrow-pill', 'PLOMEROS INDEPENDIENTES Y TALLERES DE 1–5 EMPLEADOS ($249/MES · PRUEBA GRATIS DE 14 DÍAS)', false],
+      ['.hero-h1', 'No puedes contestar el teléfono <span>cuando estás debajo de un fregadero.</span>', true],
+      ['.hero-lead', 'Cuando estás soldando cobre o debajo de una casa, contestamos al primer timbre, le enviamos un SMS al cliente para que mande foto de la fuga o la etiqueta del calentador y te mandamos el trabajo reservado directo a tu celular.', false],
+      ['.hero-stat-pill:nth-of-type(1) span', 'Respuesta al 1er Timbre (*72)', false],
+      ['.hero-stat-pill:nth-of-type(2) strong', 'Cita + Fotos', false],
+      ['.hero-stat-pill:nth-of-type(2) span', 'Resumen al Dueño', false],
+      ['.hero-stat-pill:nth-of-type(3) strong', 'Stripe Pagado', false],
+      ['.hero-stat-pill:nth-of-type(3) span', 'Diagnóstico Confirmado', false],
+      ['.hero-cta-row a:nth-of-type(1)', 'Iniciar Prueba de 14 Días ($249/mes) →', false],
+      ['.hero-cta-row a:nth-of-type(2)', '📞 Llama al Demo de Plomería 24/7: (754) 334-2877', false],
+      ['.hero-cta-row a:nth-of-type(3)', 'Equipos con Camiones (cotización) ↗', false],
+      ['.hero-hud-caption > div > div:nth-child(1)', 'RESUMEN DE LLAMADA + DIAGNÓSTICO STRIPE', false],
+      ['.hero-hud-caption > div > div:nth-child(3)', 'El cliente envía foto y paga diagnóstico Stripe antes de que enciendas tu camioneta.', false],
+      ['.hero-hud-caption > span', '$79 Stripe PAGADO', false],
+      ['#call-summary-section .sec-h2', 'Cada Llamada Envía Cita Agendada + Fotos Obtenidas + Confirmación Stripe', false],
+      ['#infographic-section .sec-h2', 'Resumen de Llamada, Fotos SMS y Cobro Stripe de Diagnóstico', false],
+      ['#roi-calculator-section .sec-h2', '¿Cuánto Dinero Pierdes Cuando Estás Debajo de un Fregadero?', false]
+    ];
+    var LANG_EN_CACHE = {};
+
+    function toggleLang() {
+      var isEs = document.body.classList.toggle('lang-es');
+      document.documentElement.lang = isEs ? 'es' : 'en';
+      var btn = document.getElementById('btn-lang-toggle');
+      if (btn) {
+        btn.classList.toggle('active', isEs);
+        btn.textContent = isEs ? '🌐 ES / EN' : '🌐 EN/ES';
+      }
+      LANG_ES_MAP.forEach(function (entry, idx) {
+        var el = document.querySelector(entry[0]);
+        if (!el) return;
+        if (!(idx in LANG_EN_CACHE)) LANG_EN_CACHE[idx] = entry[2] ? el.innerHTML : el.textContent;
+        if (entry[2]) el.innerHTML = isEs ? entry[1] : LANG_EN_CACHE[idx];
+        else el.textContent = isEs ? entry[1] : LANG_EN_CACHE[idx];
+      });
+    }
+
+    if (currentMode === 'hub') {
+      setPresetMode('solo');
+    } else {
+      updatePlumbingCalc();
+    }
+  </script>
+<script src="assets/js/webchat_widget.js" defer></script>
+</body>
+</html>

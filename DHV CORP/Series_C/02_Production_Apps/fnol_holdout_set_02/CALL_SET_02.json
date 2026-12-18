@@ -1,0 +1,231 @@
+{
+  "setId": "FNOL-HOLDOUT-SET-02",
+  "sourceChat": "11ca6633-bf76-4c22-96f0-19e0ab6e691a",
+  "description": "2nd realistic human sales/FNOL demo call holdout suite for the Second Brain / claims_intake_engine.js Claim Summary Report Zero-Error Parsing Gate. Independent of fnol_300_synthetic_pack; exercises every detectable loss type plus a third-party claimant call and a sales/exec inquiry call.",
+  "calls": [
+    {
+      "callId": "HOLD2-01-COLLISION",
+      "scenarioGroup": "collision_injury",
+      "narrative": "My name is Maria Gonzalez, under policy TX-552031. I drive a 2022 Honda Civic. Someone ran a red light and hit me at the intersection of Main Street and 5th Avenue in Austin, TX.",
+      "answers": {
+        "otherParty": "The other driver had a blue Ford pickup and gave me his insurance info for State Farm.",
+        "injury": "Yes, I had a sore neck, paramedics checked me at the scene.",
+        "police": "Yes, officers came and gave me report #PR-AUS-77214.",
+        "lossDetail": "Yes, another car hit me."
+      },
+      "goldExtraction": {
+        "callerName": "Maria Gonzalez",
+        "policyNumber": "TX-552031",
+        "vehicleInfo": "2022 Honda Civic",
+        "lossType": "collision",
+        "injuryStatus": true,
+        "policeReport": "Filed (Yes)",
+        "policeReportNumber": "PR-AUS-77214",
+        "otherVehicleInvolved": true
+      },
+      "requiredFields": ["callerName", "policyNumber", "vehicleInfo", "lossType", "injuryStatus", "policeReport"],
+      "criticalFields": ["policyNumber", "lossType", "injuryStatus", "otherVehicleInvolved", "policeReport"]
+    },
+    {
+      "callId": "HOLD2-02-HAIL",
+      "scenarioGroup": "hail_catastrophe",
+      "narrative": "My name is David Chen, under policy CA-884210. I have a 2020 Toyota Camry. A hailstorm came through while it was parked on Oak Street in Denver, CO, and now there are dents all over the hood and roof.",
+      "answers": {
+        "lossDetail": "The hood, roof and trim got dented by the hail."
+      },
+      "goldExtraction": {
+        "callerName": "David Chen",
+        "policyNumber": "CA-884210",
+        "vehicleInfo": "2020 Toyota Camry",
+        "lossType": "hail"
+      },
+      "requiredFields": ["callerName", "policyNumber", "vehicleInfo", "lossType"],
+      "criticalFields": ["policyNumber", "lossType"]
+    },
+    {
+      "callId": "HOLD2-03-THEFT",
+      "scenarioGroup": "theft",
+      "narrative": "My name is Angela Price, under policy FL-119887. My 2019 Ford F150 was stolen from the parking lot on Bay Street in Miami, FL overnight.",
+      "answers": {
+        "lossDetail": "No, it has not been recovered yet, it is still missing.",
+        "police": "Yes, officers came and gave me report #PR-MIA-30221."
+      },
+      "goldExtraction": {
+        "callerName": "Angela Price",
+        "policyNumber": "FL-119887",
+        "vehicleInfo": "2019 Ford F150",
+        "lossType": "theft",
+        "policeReport": "Filed (Yes)",
+        "policeReportNumber": "PR-MIA-30221"
+      },
+      "requiredFields": ["callerName", "policyNumber", "vehicleInfo", "lossType", "policeReport"],
+      "criticalFields": ["policyNumber", "lossType", "policeReport"]
+    },
+    {
+      "callId": "HOLD2-04-FLOOD",
+      "scenarioGroup": "flood",
+      "narrative": "My name is Robert Kim, under policy LA-227744. My 2021 Jeep Wrangler got flooded when a storm drain backed up near Canal Street in New Orleans, LA.",
+      "answers": {
+        "injury": "No, everyone is fine, no injuries.",
+        "lossDetail": "The water reached up to the dashboard."
+      },
+      "goldExtraction": {
+        "callerName": "Robert Kim",
+        "policyNumber": "LA-227744",
+        "vehicleInfo": "2021 Jeep Wrangler",
+        "lossType": "flood",
+        "injuryStatus": false
+      },
+      "requiredFields": ["callerName", "policyNumber", "vehicleInfo", "lossType", "injuryStatus"],
+      "criticalFields": ["policyNumber", "lossType", "injuryStatus"]
+    },
+    {
+      "callId": "HOLD2-05-GLASS",
+      "scenarioGroup": "glass",
+      "narrative": "My name is Linda Park, under policy AZ-330156. I have a 2018 Subaru Outback. A rock flew up on the highway and cracked my windshield near Scottsdale Road in Scottsdale, AZ.",
+      "answers": {
+        "lossDetail": "It was the windshield that got cracked."
+      },
+      "goldExtraction": {
+        "callerName": "Linda Park",
+        "policyNumber": "AZ-330156",
+        "vehicleInfo": "2018 Subaru Outback",
+        "lossType": "glass"
+      },
+      "requiredFields": ["callerName", "policyNumber", "vehicleInfo", "lossType"],
+      "criticalFields": ["policyNumber", "lossType"]
+    },
+    {
+      "callId": "HOLD2-06-VANDALISM",
+      "scenarioGroup": "vandalism",
+      "narrative": "My name is Carlos Mendez, under policy NV-445223. I have a 2017 Nissan Altima. Someone keyed my car and spray-painted graffiti on it while it was parked on Fremont Street in Las Vegas, NV.",
+      "answers": {
+        "lossDetail": "They keyed the paint on both doors and smashed a tail light.",
+        "police": "Yes, officers came and gave me report #PR-LAS-55102."
+      },
+      "goldExtraction": {
+        "callerName": "Carlos Mendez",
+        "policyNumber": "NV-445223",
+        "vehicleInfo": "2017 Nissan Altima",
+        "lossType": "vandalism",
+        "policeReport": "Filed (Yes)",
+        "policeReportNumber": "PR-LAS-55102"
+      },
+      "requiredFields": ["callerName", "policyNumber", "vehicleInfo", "lossType", "policeReport"],
+      "criticalFields": ["policyNumber", "lossType", "policeReport"]
+    },
+    {
+      "callId": "HOLD2-07-FIRE",
+      "scenarioGroup": "fire",
+      "narrative": "My name is Patricia Wells, under policy GA-556234. My 2016 Chevy Silverado caught fire in the engine bay while parked at a gas station on Peachtree Street in Atlanta, GA.",
+      "answers": {
+        "injury": "No, I was not near it when it started, no injuries.",
+        "lossDetail": "The fire started near the engine bay under the hood."
+      },
+      "goldExtraction": {
+        "callerName": "Patricia Wells",
+        "policyNumber": "GA-556234",
+        "vehicleInfo": "2016 Chevy Silverado",
+        "lossType": "fire",
+        "injuryStatus": false
+      },
+      "requiredFields": ["callerName", "policyNumber", "vehicleInfo", "lossType", "injuryStatus"],
+      "criticalFields": ["policyNumber", "lossType", "injuryStatus"]
+    },
+    {
+      "callId": "HOLD2-08-FALLINGOBJECT",
+      "scenarioGroup": "fallingobject",
+      "narrative": "My name is Brian Foster, under policy OR-667345. My 2015 Mazda CX-5 was parked on Burnside Street in Portland, OR when a large tree branch fell on the roof during the storm.",
+      "answers": {
+        "injury": "No injuries, I was inside the house.",
+        "lossDetail": "A large oak tree branch fell on the roof and hood."
+      },
+      "goldExtraction": {
+        "callerName": "Brian Foster",
+        "policyNumber": "OR-667345",
+        "vehicleInfo": "2015 Mazda CX-5",
+        "lossType": "fallingobject",
+        "injuryStatus": false
+      },
+      "requiredFields": ["callerName", "policyNumber", "vehicleInfo", "lossType", "injuryStatus"],
+      "criticalFields": ["policyNumber", "lossType", "injuryStatus"]
+    },
+    {
+      "callId": "HOLD2-09-CLAIMANT",
+      "scenarioGroup": "third_party_claimant",
+      "narrative": "Not my policy — reporting as a third-party claimant. Your insured rear-ended my vehicle at the corner of Elm Street and 2nd Avenue in Columbus, OH.",
+      "isClaimantFlow": true,
+      "answers": {
+        "injuryAndDrivability": "No injuries, thank you for asking, and I can still drive it.",
+        "claimantContact": "My name is Jennifer Hale, and you can reach me at 614-555-0199.",
+        "insuredInfo": "Your driver's name was Mark Studebaker, license plate ABC 1234.",
+        "police": "No, nobody called the police."
+      },
+      "goldExtraction": {
+        "callerName": "Jennifer Hale",
+        "lossType": "collision",
+        "injuryStatus": false,
+        "otherVehicleInvolved": true,
+        "policeReport": "None (No)"
+      },
+      "requiredFields": ["callerName", "lossType", "injuryStatus", "policeReport"],
+      "criticalFields": ["lossType", "injuryStatus", "otherVehicleInvolved", "policeReport"]
+    },
+    {
+      "callId": "HOLD2-10-SALES-INQUIRY",
+      "scenarioGroup": "sales_demo_non_fnol",
+      "narrative": "Hi, I'm the VP of Claims Operations and we're evaluating this demo for our catastrophe surge backlog and for our 100 percent QA auditing and compliance needs.",
+      "isSalesOnly": true,
+      "goldExtraction": {
+        "callerRole": "VP_CLAIMS",
+        "painPointsInclude": ["CATASTROPHE_SURGE_BACKLOG", "100_PERCENT_QA_AUDITING"]
+      },
+      "requiredFields": [],
+      "criticalFields": []
+    },
+    {
+      "callId": "HOLD2-11-SPANISH-COLLISION",
+      "scenarioGroup": "collision_injury_es",
+      "narrative": "Hola, mi nombre es Carlos Ramirez, con la poliza NM-773042. Manejo un 2021 Toyota Corolla. Tuve un accidente: otro conductor se paso el semaforo en rojo y me golpeo en la interseccion de Main Street y 5th Avenue en Santa Fe, NM.",
+      "answers": {
+        "otherParty": "The other driver had a blue Ford pickup and gave me his insurance info for State Farm.",
+        "injury": "Si, tuve una lesion leve en el cuello, los paramedicos me revisaron en el lugar.",
+        "police": "Yes, officers came and gave me report #PR-SF-88213.",
+        "lossDetail": "Yes, another car hit me."
+      },
+      "goldExtraction": {
+        "callerName": "Carlos Ramirez",
+        "policyNumber": "NM-773042",
+        "vehicleInfo": "2021 Toyota Corolla",
+        "lossType": "collision",
+        "injuryStatus": true,
+        "policeReport": "Filed (Yes)",
+        "policeReportNumber": "PR-SF-88213",
+        "otherVehicleInvolved": true
+      },
+      "requiredFields": ["callerName", "policyNumber", "vehicleInfo", "lossType", "injuryStatus", "policeReport"],
+      "criticalFields": ["policyNumber", "lossType", "injuryStatus", "otherVehicleInvolved", "policeReport"]
+    },
+    {
+      "callId": "HOLD2-12-ANIMAL-STRIKE-SINGLEVEHICLE",
+      "scenarioGroup": "collision_single_vehicle",
+      "narrative": "My name is Kevin Brooks, under policy WA-990112. I have a 2019 Subaru Forester. A deer ran into the road and I hit it on Highway 20 near Winthrop, WA.",
+      "answers": {
+        "lossDetail": "No other car, it was just me, a deer ran out and I hit it.",
+        "injury": "No, I'm fine, no injuries.",
+        "police": "No, nobody came out, I never called the police."
+      },
+      "goldExtraction": {
+        "callerName": "Kevin Brooks",
+        "policyNumber": "WA-990112",
+        "vehicleInfo": "2019 Subaru Forester",
+        "lossType": "collision",
+        "injuryStatus": false,
+        "otherVehicleInvolved": false,
+        "policeReport": "None (No)"
+      },
+      "requiredFields": ["callerName", "policyNumber", "vehicleInfo", "lossType", "injuryStatus", "policeReport"],
+      "criticalFields": ["policyNumber", "lossType", "injuryStatus", "otherVehicleInvolved", "policeReport"]
+    }
+  ]
+}

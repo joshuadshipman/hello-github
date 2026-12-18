@@ -1,0 +1,145 @@
+{
+  "callId": "FNOL-SYNTH-247",
+  "scenarioGroup": "commercial_rideshare",
+  "scenarioTitle": "TNC Rideshare Active Period Operation Collision",
+  "callerProfile": {
+    "name": "Robert Thomas",
+    "phone": "+18322157479",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-247.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-247.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Robert Thomas, policy IL dash 303279, reporting an auto claim at Preston Rd at Belt Line Rd in Dallas."
+  },
+  "incidentLocation": {
+    "fullAddress": "5537 Preston Rd at Belt Line Rd, Dallas, TX 75201",
+    "street": "Preston Rd at Belt Line Rd",
+    "city": "Dallas",
+    "state": "TX",
+    "zip": "75201"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-13",
+    "timeOfLoss": "08:30 AM"
+  },
+  "goldExtraction": {
+    "callerName": "Robert Thomas",
+    "policyNumber": "IL-303279",
+    "dateOfLoss": "2026-09-13",
+    "timeOfLoss": "08:30 AM",
+    "locationOfLoss": "5537 Preston Rd at Belt Line Rd, Dallas, TX 75201",
+    "lossDescription": "Insured was operating vehicle for Lyft during Period 2 (En Route to Pickup) on Preston Rd at Belt Line Rd when rear-ended in stop-and-go traffic. TNC commercial certificate active.",
+    "vehicleInfo": "2022 Ford Edge",
+    "vehicleYear": 2022,
+    "vehicleMake": "Ford",
+    "vehicleModel": "Edge",
+    "vehicleColor": "Navy Blue",
+    "plateNumber": "ADF-5220",
+    "vin": "1HGCR2F8F686313",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": true,
+    "policeReportNumber": "PR-DAL-56319",
+    "policeJurisdiction": "Dallas Police Department",
+    "lossType": "collision",
+    "drivability": true,
+    "towStatus": false,
+    "towCompany": "None",
+    "currentLocation": "home_driveway",
+    "otherPartyInvolved": false,
+    "otherParty": null,
+    "commercialRideshare": {
+      "isCommercial": true,
+      "platform": "Lyft",
+      "period": "Period 2 (En Route to Pickup)",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Robert Thomas and my policy number is IL dash 303279. I drive a 2022 Navy Blue Ford Edge. Insured was operating vehicle for Lyft during Period 2 (En Route to Pickup) on Preston Rd at Belt Line Rd when rear-ended in stop-and-go traffic. TNC commercial certificate active."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is still drivable."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, Dallas Police Department responded and gave me report number PR-DAL-56319."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Robert. I have recorded all details for your collision claim under policy IL-303279. Your reference number is CLM-FNOL-SYNTH-247. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

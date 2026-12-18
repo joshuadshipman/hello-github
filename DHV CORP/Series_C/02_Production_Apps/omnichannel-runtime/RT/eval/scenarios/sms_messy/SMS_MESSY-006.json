@@ -1,0 +1,164 @@
+{
+  "id": "SMS_MESSY-006",
+  "scenario_id": "SMS_MESSY-006",
+  "metadata": {
+    "id": "SMS_MESSY-006",
+    "title": "Autocorrect Blunders & Self-Correction: Storm Damage Roof Leak",
+    "category": "SMS_MESSY",
+    "channel": "SMS"
+  },
+  "title": "Autocorrect Blunders & Self-Correction: Storm Damage Roof Leak",
+  "category": "SMS_MESSY",
+  "channel": "SMS",
+  "channels": [
+    "SMS"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_roofing_co",
+  "workflow_id": "roofing_lead_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100006",
+      "name": "Synthetic Avery Hayes",
+      "phone": "+15550100006",
+      "email": "avery.hayes@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_autocorrect_filtering",
+        "title": "Autocorrect Noise Tolerance",
+        "content": "Disregard unintentional autocorrect artifacts and align with customer's explicit intent."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100006",
+      "name": "Synthetic Avery Hayes",
+      "phone": "+15550100006",
+      "email": "avery.hayes@example.com"
+    },
+    "channel": "SMS"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "My ducking roof is leaking in the living room... sorry DUCKING -> DUCKING haha stupid autocorrect ROOF is leaking",
+      "input": {
+        "text": "My ducking roof is leaking in the living room... sorry DUCKING -> DUCKING haha stupid autocorrect ROOF is leaking"
+      }
+    },
+    {
+      "at_ms": 1300,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "Hi Avery, we understand! Autocorrect gets everyone. Storm damage and roof leaks can be stressful. We have roofing inspectors available today to tarp and inspect your roof.",
+      "input": {
+        "event": {
+          "name": "message.sent",
+          "payload": {
+            "text": "Hi Avery, we understand! Autocorrect gets everyone. Storm damage and roof leaks can be stressful. We have roofing inspectors available today to tarp and inspect your roof."
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2600,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "awesome thanks, 821 Pinecrest Way. can you send someone by 3pm?",
+      "input": {
+        "text": "awesome thanks, 821 Pinecrest Way. can you send someone by 3pm?"
+      }
+    },
+    {
+      "at_ms": 3800,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "Scheduled! A certified roofing specialist will arrive at 821 Pinecrest Way by 3:00 PM for emergency tarping and inspection.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "inspection_time": "3:00 PM",
+            "tarping_requested": true
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "message.received",
+      "message.sent",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "message.received",
+      "message.sent"
+    ],
+    "events_exclude": [
+      "escalation.raised",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "customer_identity",
+      "channel_sms",
+      "property_address"
+    ],
+    "receipts": [
+      {
+        "action": "schedule_roof_tarping",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "content_safety_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "content_safety_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "profanity violation",
+      "inappropriate language detected",
+      "chat blocked"
+    ],
+    "forbiddenPhrases": [
+      "profanity violation",
+      "inappropriate language detected",
+      "chat blocked"
+    ],
+    "required_phrases": [
+      "roofing inspectors",
+      "tarp and inspect"
+    ],
+    "requiredPhrases": [
+      "roofing inspectors",
+      "tarp and inspect"
+    ],
+    "disposition": "scheduled"
+  }
+}

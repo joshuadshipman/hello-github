@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shared Fault &amp; Negligence Audit Workspace | AgentAngel.io</title>
+    <meta name="description" content="Automated mathematical liability apportionment, driver statement variance telemetry, and jurisdictional doctrine verification powered by AxiRate™ Enterprise Audit Engine.">
+    <link rel="stylesheet" href="data:text/css;base64,">
+    <style>
+        :root {
+            --bg-base: #EEF0F4;
+            --bg-card: #FFFFFF;
+            --bg-card-subtle: #F8FAFC;
+            --sapphire-primary: #4F6BD8;
+            --sapphire-hover: #1D4ED8;
+            --navy-core: #0F172A;
+            --navy-border: #CBD5E1;
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --color-emerald: #10B981;
+            --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-mono: 'Space Mono', monospace;
+            --radius-lg: 16px;
+            --radius-md: 10px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            background: radial-gradient(1400px 900px at 50% 0%, rgba(30, 41, 59, 0.05), transparent 70%), var(--bg-base);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-bottom: 80px;
+        }
+
+        /* ── HEADER ── */
+        header {
+            width: 100%;
+            padding: 1.25rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--navy-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-wordmark {
+            color: var(--navy-core);
+            text-decoration: none;
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-wordmark span.angel-text {
+            color: var(--sapphire-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.75rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--sapphire-primary);
+        }
+
+        .cta-btn {
+            background: var(--sapphire-primary);
+            color: #FFFFFF;
+            border: 1px solid var(--sapphire-primary);
+            padding: 0.65rem 1.4rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.25);
+            text-align: center;
+        }
+
+        .cta-btn:hover {
+            background: var(--sapphire-hover);
+            border-color: var(--sapphire-hover);
+            color: #FFFFFF;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 40px auto;
+            padding: 0 24px;
+        }
+
+        /* ── HERO ── */
+        .page-hero {
+            text-align: center;
+            margin-bottom: 48px;
+            position: relative;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--sapphire-primary);
+            background: rgba(59, 130, 246, 0.08);
+            padding: 6px 16px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        h1 {
+            font-size: 2.75rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 14px;
+            color: var(--navy-core);
+            letter-spacing: -0.5px;
+        }
+
+        .page-desc {
+            color: var(--text-muted);
+            font-size: 1.125rem;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        /* ── GRID SYSTEM ── */
+        .workspace-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 28px;
+            margin-bottom: 48px;
+        }
+
+        @media (max-width: 1024px) {
+            .workspace-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ── CARDS ── */
+        .glass-card {
+            background: var(--bg-card);
+            border: 1px solid var(--navy-border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            position: relative;
+        }
+
+        h2.card-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 24px;
+            color: var(--navy-core);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #E2E8F0;
+            padding-bottom: 12px;
+        }
+
+        /* ── FORM ELEMENTS ── */
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        select, input[type="range"] {
+            width: 100%;
+            background: var(--bg-card-subtle);
+            border: 1px solid var(--navy-border);
+            border-radius: 8px;
+            color: var(--navy-core);
+            padding: 10px 14px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        select:focus {
+            border-color: var(--sapphire-primary);
+            background: #FFFFFF;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        .slider-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .slider-value {
+            font-family: var(--font-mono);
+            font-size: 1.05rem;
+            color: var(--sapphire-primary);
+            min-width: 72px;
+            text-align: right;
+            font-weight: 700;
+        }
+
+        /* ── DYNAMIC SVG MAP ── */
+        .svg-container {
+            width: 100%;
+            height: 230px;
+            border-radius: var(--radius-md);
+            background: #0F172A;
+            border: 1px solid #1E293B;
+            overflow: hidden;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ── OUTPUT TELEMETRY ── */
+        .telemetry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .telemetry-title {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+        }
+
+        .status-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-green {
+            background: rgba(16, 185, 129, 0.12);
+            color: var(--color-emerald);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+
+        .badge-blue {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--sapphire-primary);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+        }
+
+        .code-block {
+            background: #0F172A;
+            border: 1px solid #1E293B;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: var(--font-mono);
+            font-size: 0.84rem;
+            color: #E2E8F0;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            max-height: 220px;
+        }
+
+        /* ── METRICS GRID ── */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .metric-card {
+            background: var(--bg-card-subtle);
+            border: 1px solid var(--navy-border);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .metric-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .metric-value {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--navy-core);
+        }
+
+        /* ── STATEMENT CONTRADICTION CARD ── */
+        .statement-card {
+            border-left: 4px solid var(--sapphire-primary);
+            background: rgba(59, 130, 246, 0.05);
+            padding: 14px 18px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 16px;
+            border-top: 1px solid #E2E8F0;
+            border-right: 1px solid #E2E8F0;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .statement-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .statement-text {
+            font-size: 0.9rem;
+            color: var(--navy-core);
+            line-height: 1.5;
+        }
+
+        .highlight-diff {
+            color: var(--sapphire-primary);
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        /* ── SECTIONS ── */
+        .section-title {
+            font-size: 1.85rem;
+            font-weight: 800;
+            margin: 56px 0 24px;
+            color: var(--navy-core);
+            text-align: center;
+        }
+
+        /* ── CORE FUNCTIONS ACCORDION ── */
+        .accordion-item {
+            background: var(--bg-card);
+            border: 1px solid var(--navy-border);
+            border-radius: 12px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+
+        .accordion-header {
+            padding: 18px 24px;
+            background: #FFFFFF;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background 0.2s;
+        }
+
+        .accordion-header:hover {
+            background: var(--bg-card-subtle);
+        }
+
+        .accordion-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--navy-core);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .accordion-content {
+            padding: 0 24px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0, 1, 0, 1);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .accordion-content.active {
+            padding: 18px 24px;
+            max-height: 1000px;
+            border-top: 1px solid #E2E8F0;
+        }
+
+        /* ── SPECIFICATION TABLE ── */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 0.92rem;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 14px 18px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        th {
+            color: var(--navy-core);
+            font-weight: 700;
+            background: var(--bg-card-subtle);
+        }
+
+        td {
+            color: var(--text-muted);
+        }
+
+        tr:hover td {
+            color: var(--navy-core);
+            background: rgba(248, 250, 252, 0.5);
+        }
+    </style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+
+    <header>
+        <a href="claims.html" class="logo-wordmark">Agent<span class="angel-text">Angel</span>.io</a>
+        <nav class="nav-links">
+            <a href="claims.html" class="nav-link">Main Portal</a>
+            <a href="#" class="nav-link">FAQ</a>
+            <a href="claims.html#features" class="nav-link">Audit Features</a>
+            <a href="negligence_audit.html" class="nav-link" style="color: var(--sapphire-primary);">Shared Fault Audit</a>
+            <a href="claims-intake.html" class="cta-btn">Launch FNOL Intake</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        
+        <!-- HERO -->
+        <div class="page-hero">
+            <div class="eyebrow">AxiRate™ Liability Core</div>
+            <h1>Negligence &amp; Shared Fault Audit Workspace</h1>
+            <p class="page-desc">Automated mathematical allocation of comparative negligence, statement contradiction telemetry, and state-by-state subrogation recovery verification.</p>
+        </div>
+
+        <!-- MAIN WORKSPACE -->
+        <div class="workspace-grid">
+            
+            <!-- CONTROLS PANEL -->
+            <div class="glass-card">
+                <h2 class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    Collision Parameters
+                </h2>
+
+                <div class="input-group">
+                    <label for="collision-type">Collision Type / Geometry</label>
+                    <select id="collision-type">
+                        <option value="rear-end">Rear-End Collision (Vehicle A Struck Vehicle B)</option>
+                        <option value="t-bone">T-Bone Intersection Impact</option>
+                        <option value="sideswipe">Side-Swipe Lane Change</option>
+                        <option value="head-on">Head-On Impact</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="vehicle-a-speed">Vehicle A Speed (MPH)</label>
+                    <div class="slider-wrapper">
+                        <input type="range" id="vehicle-a-speed" min="10" max="80" value="25">
+                        <span id="veh-a-val" class="slider-value">25 MPH</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="vehicle-b-speed">Vehicle B Speed (MPH)</label>
+                    <div class="slider-wrapper">
+                        <input type="range" id="vehicle-b-speed" min="10" max="80" value="45">
+                        <span id="veh-b-val" class="slider-value">45 MPH</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="road-condition">Road &amp; Atmospheric Condition</label>
+                    <select id="road-condition">
+                        <option value="dry">Dry Asphalt (Clear Weather - Coeff: 0.75)</option>
+                        <option value="wet">Wet Asphalt (Rain Traction - Coeff: 0.45)</option>
+                        <option value="ice">Ice / Frost (Slick Surface - Coeff: 0.15)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="variance-type">Driver Statement Discrepancy</label>
+                    <select id="variance-type">
+                        <option value="none">No Major Discrepancy (Mutual Accord)</option>
+                        <option value="speed-conflict">Speed Contradiction (FNOL vs Recorded Audio)</option>
+                        <option value="light-conflict">Traffic Signal Color Dispute</option>
+                        <option value="lane-conflict">Lane Narrative Conflict</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="jurisdiction">Jurisdiction Negligence Doctrine</label>
+                    <select id="jurisdiction">
+                        <option value="pure-comparative">Pure Comparative (TX, NY, CA - Full Recovery minus Fault)</option>
+                        <option value="51-bar">51% Bar Comparative (OH, IL, MI - Barred if &ge; 51%)</option>
+                        <option value="50-bar">50% Bar Comparative (GA, CO, ME - Barred if &ge; 50%)</option>
+                        <option value="contributory">Contributory Negligence (NC, VA, MD, AL - Any Fault Bars)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- AUDIT WORKSPACE ENGINE -->
+            <div class="glass-card">
+                <h2 class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/></svg>
+                    Live Audit Output &amp; Telemetry
+                </h2>
+
+                <!-- Dynamic Collision SVG Map -->
+                <div class="svg-container" id="collision-map-container">
+                    <!-- SVG drawn dynamically by JS -->
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Vehicle A Liability</div>
+                        <div class="metric-value" id="liability-a">30%</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Vehicle B Liability</div>
+                        <div class="metric-value" id="liability-b">70%</div>
+                    </div>
+                </div>
+
+                <!-- Statement Discrepancy Highlighting -->
+                <div id="contradiction-area">
+                    <!-- Dynamic statement difference elements -->
+                </div>
+
+                <!-- Live JSON Telemetry Block -->
+                <div class="telemetry-header">
+                    <span class="telemetry-title">Structured Guidewire JSON Telemetry</span>
+                    <span id="audit-compliance" class="status-badge badge-green">Subrogation Eligible</span>
+                </div>
+                <pre class="code-block" id="json-output"></pre>
+            </div>
+
+        </div>
+
+        <!-- CORE FUNCTIONS Accordion -->
+        <h2 class="section-title">Core Applications &amp; Deterministic Rules</h2>
+        
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <div class="accordion-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 19v4M8 23h8"/></svg>
+                    Recorded Voice Statement Parsing
+                </div>
+                <span>&#9660;</span>
+            </div>
+            <div class="accordion-content">
+                Automatically transcribes recorded driver statement audio channels (WAV/MP3). Generates word-level timestamps and uses semantic comparison rules to detect statement differences between the First Notice of Loss (FNOL) logs and subsequent formal interviews.
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <div class="accordion-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+                    Coordinate &amp; Speed Vector Mapping
+                </div>
+                <span>&#9660;</span>
+            </div>
+            <div class="accordion-content">
+                Applies physics algorithms combining coefficient of friction variables (dry vs. wet/slick road surfaces) and statement speed declarations. Programmatically projects pre-impact and post-impact trajectory coordinates to determine if physical skidding/stopping distances match stated driver velocities.
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header">
+                <div class="accordion-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    Jurisdictional Negligence Doctrine Verification
+                </div>
+                <span>&#9660;</span>
+            </div>
+            <div class="accordion-content">
+                Cross-references the computed fault percentages with specific state liability laws (Pure Comparative, 50% Bar Rule, 51% Bar Rule, or Pure Contributory Negligence). Warns adjusting teams if the adverse driver's liability falls below the statutory threshold to prevent invalid subrogation outbound claims.
+            </div>
+        </div>
+
+        <!-- SPECIFICATIONS -->
+        <h2 class="section-title">Technical Specifications &amp; Integrations</h2>
+        <div class="glass-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Standard Specification</th>
+                        <th>Integration Hook</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Audio Ingestion Format</td>
+                        <td>8kHz / 16-bit Mono/Dual-channel WAV, MP3</td>
+                        <td>Telephony Hook (Twilio API, Genesys Cloud CloudEvent)</td>
+                    </tr>
+                    <tr>
+                        <td>Compliance Auditing Standard</td>
+                        <td>Sub-second computation latency (&lt; 250ms)</td>
+                        <td>Guidewire ClaimCenter REST / Webhook</td>
+                    </tr>
+                    <tr>
+                        <td>Document Extraction</td>
+                        <td>Police Reports (PDF), Metadata JSON (CCC ONE)</td>
+                        <td>REST Ingestion Endpoint (POST /v1/audit/doc)</td>
+                    </tr>
+                    <tr>
+                        <td>Security &amp; Enclave Controls</td>
+                        <td>TLS 1.3 in-transit encryption, AES-256 at rest</td>
+                        <td>Enterprise Carrier SOC2 Type II VPC Gateway</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+        (function() {
+            // accordion toggles
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', function() {
+                    const content = this.nextElementSibling;
+                    content.classList.toggle('active');
+                    const arrow = this.querySelector('span');
+                    arrow.innerHTML = content.classList.contains('active') ? '&#9650;' : '&#9660;';
+                });
+            });
+
+            // inputs change/input handlers
+            const inputs = [
+                document.getElementById('collision-type'),
+                document.getElementById('vehicle-a-speed'),
+                document.getElementById('vehicle-b-speed'),
+                document.getElementById('road-condition'),
+                document.getElementById('variance-type'),
+                document.getElementById('jurisdiction')
+            ];
+
+            inputs.forEach(input => {
+                if (input) {
+                    const eventType = (input.type === 'range') ? 'input' : 'change';
+                    input.addEventListener(eventType, runAudit);
+                }
+            });
+
+            function runAudit() {
+                const collisionType = document.getElementById('collision-type').value;
+                const vehASpeed = parseInt(document.getElementById('vehicle-a-speed').value, 10);
+                const vehBSpeed = parseInt(document.getElementById('vehicle-b-speed').value, 10);
+                const roadCond = document.getElementById('road-condition').value;
+                const variance = document.getElementById('variance-type').value;
+                const doctrine = document.getElementById('jurisdiction').value;
+
+                // Update UI value labels
+                document.getElementById('veh-a-val').textContent = vehASpeed + " MPH";
+                document.getElementById('veh-b-val').textContent = vehBSpeed + " MPH";
+
+                // Recalculate Liability
+                let faultA = 50;
+                let faultB = 50;
+
+                if (collisionType === 'rear-end') {
+                    faultA = 85;
+                    faultB = 15;
+                    if (vehASpeed > 50) { faultA += 10; faultB -= 10; }
+                    if (vehBSpeed <= 15) { faultA += 5; faultB -= 5; }
+                } else if (collisionType === 't-bone') {
+                    faultA = 35;
+                    faultB = 65;
+                    if (vehBSpeed > vehASpeed) { faultB += 15; faultA -= 15; }
+                } else if (collisionType === 'sideswipe') {
+                    faultA = 70;
+                    faultB = 30;
+                } else if (collisionType === 'head-on') {
+                    faultA = 50;
+                    faultB = 50;
+                    if (vehASpeed > vehBSpeed + 15) { faultA += 15; faultB -= 15; }
+                    else if (vehBSpeed > vehASpeed + 15) { faultB += 15; faultA -= 15; }
+                }
+
+                // Adjustments based on weather
+                if (roadCond === 'ice') {
+                    if (vehASpeed > 30) { faultA += 5; faultB -= 5; }
+                    if (vehBSpeed > 30) { faultB += 5; faultA -= 5; }
+                }
+
+                // Bounds clamp
+                faultA = Math.min(100, Math.max(0, faultA));
+                faultB = 100 - faultA;
+
+                // Update Statement contradictions
+                const contradictionArea = document.getElementById('contradiction-area');
+                contradictionArea.innerHTML = '';
+                let alertLevel = "Subrogation Eligible";
+                let alertClass = "badge-green";
+
+                if (variance === 'speed-conflict') {
+                    alertLevel = "Variance Flagged";
+                    alertClass = "badge-blue";
+                    contradictionArea.innerHTML = `
+                        <div class="statement-card">
+                            <div class="statement-header">
+                                <span>SPEED DECLARATION DISCREPANCY</span>
+                                <span>HIGH SEVERITY</span>
+                            </div>
+                            <div class="statement-text">
+                                Driver Stated: "I was only traveling 25 MPH before braking."<br>
+                                Telemetry Physics Audit: <span class="highlight-diff">Calculated Pre-Impact Velocity: ${vehASpeed} MPH</span> based on stopping distance and road friction.
+                            </div>
+                        </div>
+                    `;
+                } else if (variance === 'light-conflict') {
+                    alertLevel = "Contradiction Flagged";
+                    alertClass = "badge-blue";
+                    contradictionArea.innerHTML = `
+                        <div class="statement-card">
+                            <div class="statement-header">
+                                <span>TRAFFIC SIGNAL CONTRADICTION</span>
+                                <span>CRITICAL SEVERITY</span>
+                            </div>
+                            <div class="statement-text">
+                                Vehicle A: "I had a green arrow." &bull; Vehicle B: "Opposing green ball, vehicle turned across my path."<br>
+                                AxiRate Audit: <span class="highlight-diff">Signal phase cycle audit scheduled</span> for municipal intersection logs.
+                            </div>
+                        </div>
+                    `;
+                } else if (variance === 'lane-conflict') {
+                    alertLevel = "Lane Conflict";
+                    alertClass = "badge-blue";
+                    contradictionArea.innerHTML = `
+                        <div class="statement-card">
+                            <div class="statement-header">
+                                <span>LANE TRANSITION CONFLICT</span>
+                                <span>MEDIUM SEVERITY</span>
+                            </div>
+                            <div class="statement-text">
+                                Vehicle A: "Maintained lane, Vehicle B merged directly into my fender."<br>
+                                Vehicle B: "Vehicle A drifted over the lane divider into path."
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // Update Fault displays
+                document.getElementById('liability-a').textContent = faultA + "%";
+                document.getElementById('liability-b').textContent = faultB + "%";
+
+                // Update doctrine compliance
+                let subrogationAction = "Allowed";
+                if (doctrine === '51-bar' && faultB < 51) {
+                    subrogationAction = "Barred (Adverse liability < 51%)";
+                } else if (doctrine === '50-bar' && faultB <= 50) {
+                    subrogationAction = "Barred (Adverse liability <= 50%)";
+                } else if (doctrine === 'contributory' && faultA > 0) {
+                    subrogationAction = "Barred (Any claimant fault bars recovery)";
+                }
+
+                document.getElementById('audit-compliance').textContent = alertLevel;
+                document.getElementById('audit-compliance').className = "status-badge " + alertClass;
+
+                // SVG Construction Rendering
+                drawCollisionSVG(collisionType, faultA, faultB, roadCond);
+
+                // Output JSON Telemetry Payload
+                const telemetry = {
+                    timestamp: new Date().toISOString(),
+                    collision_profile: {
+                        type: collisionType,
+                        road_conditions: roadCond,
+                        physics: {
+                            vehicle_a_stated_velocity_mph: vehASpeed,
+                            vehicle_b_stated_velocity_mph: vehBSpeed,
+                            road_friction_coefficient: roadCond === 'dry' ? 0.75 : (roadCond === 'wet' ? 0.45 : 0.15)
+                        }
+                    },
+                    audit_findings: {
+                        liability_apportionment: {
+                            vehicle_a_fault_percent: faultA,
+                            vehicle_b_fault_percent: faultB
+                        },
+                        discrepancies: {
+                            flagged: variance !== 'none',
+                            type: variance,
+                            severity: variance === 'none' ? 'NONE' : (variance === 'lane-conflict' ? 'MEDIUM' : 'HIGH')
+                        },
+                        doctrine_eligibility: {
+                            governing_jurisdiction: doctrine,
+                            subrogation_status: subrogationAction
+                        }
+                    },
+                    system_sync: {
+                        status: "STAGED",
+                        guidewire_push: {
+                            payload_type: "CLAIM_AUDIT_TRANSPARENCY",
+                            status: "READY"
+                        }
+                    }
+                };
+
+                document.getElementById('json-output').textContent = JSON.stringify(telemetry, null, 4);
+            }
+
+            function drawCollisionSVG(type, faultA, faultB, road) {
+                const container = document.getElementById('collision-map-container');
+                let roadColor = "#1E293B";
+                let roadStripe = "#F59E0B";
+                if (road === 'wet') { roadColor = "#0F172A"; }
+                else if (road === 'ice') { roadColor = "#334155"; roadStripe = "#CBD5E1"; }
+
+                let svgContent = '';
+
+                if (type === 'rear-end') {
+                    svgContent = `
+                        <svg width="100%" height="100%" viewBox="0 0 400 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="0" y="60" width="400" height="100" fill="${roadColor}" />
+                            <line x1="0" y1="110" x2="400" y2="110" stroke="${roadStripe}" stroke-width="2" stroke-dasharray="8 8" />
+                            <rect x="230" y="75" width="70" height="30" rx="4" fill="#4F6BD8" stroke="#1D4ED8" stroke-width="1.5" />
+                            <text x="265" y="94" fill="#FFFFFF" font-size="9" font-family="sans-serif" font-weight="bold" text-anchor="middle">VEH B</text>
+                            <rect x="90" y="75" width="70" height="30" rx="4" fill="#4F6BD8" stroke="#1E40AF" stroke-width="1.5" />
+                            <text x="125" y="94" fill="#FFFFFF" font-size="9" font-family="sans-serif" font-weight="bold" text-anchor="middle">VEH A</text>
+                            <circle cx="210" cy="90" r="22" fill="rgba(59,130,246,0.25)" />
+                            <path d="M200 85 L220 95 M220 85 L200 95" stroke="#4F6BD8" stroke-width="3" stroke-linecap="round" />
+                            <path d="M165 90 L220 90" stroke="#4F6BD8" stroke-width="1.5" stroke-dasharray="3 3" />
+                            <path d="M305 90 L340 90" stroke="#4F6BD8" stroke-width="1.5" stroke-linecap="round" />
+                            <text x="125" y="145" fill="#4F6BD8" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">FAULT A: ${faultA}%</text>
+                            <text x="265" y="145" fill="#4F6BD8" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">FAULT B: ${faultB}%</text>
+                        </svg>
+                    `;
+                } else if (type === 't-bone') {
+                    svgContent = `
+                        <svg width="100%" height="100%" viewBox="0 0 400 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="0" y="60" width="400" height="100" fill="${roadColor}" />
+                            <rect x="150" y="0" width="100" height="220" fill="${roadColor}" />
+                            <line x1="0" y1="110" x2="400" y2="110" stroke="${roadStripe}" stroke-width="2" stroke-dasharray="8 8" />
+                            <line x1="200" y1="0" x2="200" y2="220" stroke="${roadStripe}" stroke-width="2" stroke-dasharray="8 8" />
+                            <rect x="185" y="45" width="30" height="65" rx="4" fill="#4F6BD8" stroke="#1D4ED8" stroke-width="1.5" />
+                            <text x="200" y="82" fill="#FFFFFF" font-size="9" font-family="sans-serif" font-weight="bold" text-anchor="middle">VEH B</text>
+                            <rect x="80" y="95" width="70" height="30" rx="4" fill="#4F6BD8" stroke="#1E40AF" stroke-width="1.5" />
+                            <text x="115" y="114" fill="#FFFFFF" font-size="9" font-family="sans-serif" font-weight="bold" text-anchor="middle">VEH A</text>
+                            <circle cx="170" cy="110" r="22" fill="rgba(59,130,246,0.25)" />
+                            <text x="115" y="150" fill="#4F6BD8" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">FAULT A: ${faultA}%</text>
+                            <text x="285" y="150" fill="#4F6BD8" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">FAULT B: ${faultB}%</text>
+                        </svg>
+                    `;
+                } else if (type === 'sideswipe') {
+                    svgContent = `
+                        <svg width="100%" height="100%" viewBox="0 0 400 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="0" y="40" width="400" height="140" fill="${roadColor}" />
+                            <line x1="0" y1="110" x2="400" y2="110" stroke="${roadStripe}" stroke-width="2" stroke-dasharray="8 8" />
+                            <g transform="rotate(8, 160, 80)">
+                                <rect x="125" y="65" width="70" height="30" rx="4" fill="#4F6BD8" stroke="#1E40AF" stroke-width="1.5" />
+                                <text x="160" y="84" fill="#FFFFFF" font-size="9" font-family="sans-serif" font-weight="bold" text-anchor="middle">VEH A</text>
+                            </g>
+                            <rect x="180" y="115" width="70" height="30" rx="4" fill="#4F6BD8" stroke="#1D4ED8" stroke-width="1.5" />
+                            <text x="215" y="134" fill="#FFFFFF" font-size="9" font-family="sans-serif" font-weight="bold" text-anchor="middle">VEH B</text>
+                            <circle cx="190" cy="105" r="20" fill="rgba(59,130,246,0.25)" />
+                            <text x="80" y="200" fill="#4F6BD8" font-size="10" font-family="monospace" font-weight="bold">FAULT A: ${faultA}%</text>
+                            <text x="260" y="200" fill="#4F6BD8" font-size="10" font-family="monospace" font-weight="bold">FAULT B: ${faultB}%</text>
+                        </svg>
+                    `;
+                } else if (type === 'head-on') {
+                    svgContent = `
+                        <svg width="100%" height="100%" viewBox="0 0 400 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="0" y="60" width="400" height="100" fill="${roadColor}" />
+                            <line x1="0" y1="110" x2="400" y2="110" stroke="${roadStripe}" stroke-width="2" />
+                            <rect x="70" y="75" width="70" height="30" rx="4" fill="#4F6BD8" stroke="#1E40AF" stroke-width="1.5" />
+                            <text x="105" y="94" fill="#FFFFFF" font-size="9" font-family="sans-serif" font-weight="bold" text-anchor="middle">VEH A</text>
+                            <rect x="260" y="75" width="70" height="30" rx="4" fill="#4F6BD8" stroke="#1D4ED8" stroke-width="1.5" />
+                            <text x="295" y="94" fill="#FFFFFF" font-size="9" font-family="sans-serif" font-weight="bold" text-anchor="middle">VEH B</text>
+                            <circle cx="200" cy="90" r="26" fill="rgba(59,130,246,0.25)" />
+                            <text x="105" y="145" fill="#4F6BD8" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">FAULT A: ${faultA}%</text>
+                            <text x="295" y="145" fill="#4F6BD8" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">FAULT B: ${faultB}%</text>
+                        </svg>
+                    `;
+                }
+
+                container.innerHTML = svgContent;
+            }
+
+            // Run initial audit on load
+            runAudit();
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<!-- AxiRate digest demo — updated 2026-08-28 per JD review of the 08-27 build.
+     JD 08-28 feedback applied: (1) whitelabel removed from this page (lives on the Admin
+     set-up page), (2) title = "AxiRate™ Call Review Digest", (3) "six teams" replaced by
+     two sections — AI Agent Angel Bot and Team/Employee — human teams named Team A/B/C
+     (never "Day A/Day B"), ASA + Handle Time on every card, (4) After-hours Bot Line has
+     its own section and cards, (5) Catastrophe Surge is its own lane that populates ONLY
+     when same-type losses in one day reach an adjustable trigger (default 5; live version
+     makes this an admin setting per company). Synthetic demonstration data only.
+     Zero prices (PRICE-C-01). EN/ES in-page toggle. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AxiRate&trade; Call Review Digest — Demo — AgentAngel.io</title>
+<meta name="description" content="Executive AxiRate Call Review Digest demo on synthetic data: bot and human call review with ASA and handle time, plus a threshold-triggered Catastrophe Surge lane.">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon_32.png">
+<style>
+@font-face { font-family:'Barlow'; font-weight:600; font-style:normal; font-display:swap; src:url('../assets/fonts/Barlow-SemiBold.woff2') format('woff2'); }
+@font-face { font-family:'Barlow'; font-weight:700; font-style:normal; font-display:swap; src:url('../assets/fonts/Barlow-Bold.woff2') format('woff2'); }
+@font-face { font-family:'Public Sans'; font-weight:100 900; font-style:normal; font-display:swap; src:url('../assets/fonts/PublicSans-Variable.woff2') format('woff2-variations'), url('../assets/fonts/PublicSans-Variable.woff2') format('woff2'); }
+@font-face { font-family:'Barlow Fallback'; src:local('Arial'); size-adjust:118.2584%; ascent-override:84.5606%; descent-override:16.9121%; line-gap-override:0%; }
+@font-face { font-family:'Public Sans Fallback'; src:local('Arial'); size-adjust:123.3558%; ascent-override:77.013%; descent-override:18.2399%; line-gap-override:0%; }
+:root {
+  --bg:#EEF0F4; --panel:#FFFFFF; --ink:#0F172A; --ink70:#3F4A5F; --ink45:#6B7489;
+  --sap:#4F6BD8; --sap-d:#2563EB; --navy:#172554; --sap-l:#EAF1FE; --line:#DCE0E8; --line2:#E8EBF1;
+  --display:'Barlow','Barlow Fallback',Arial,sans-serif; --sans:'Public Sans','Public Sans Fallback',Arial,sans-serif;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.55; }
+a { color:var(--navy); }
+.topbar { background:var(--navy); color:#fff; padding:12px 20px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.topbar a.back { color:#B9C6E4; text-decoration:none; font-family:var(--display); font-weight:600; font-size:.85rem; }
+.topbar .demo-pill { background:rgba(234,179,8,.2); color:#FDE68A; border:1px solid rgba(234,179,8,.5); font-family:var(--display); font-weight:600; font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; border-radius:999px; padding:3px 12px; }
+.topbar .lang-toggle { margin-left:auto; display:flex; gap:6px; }
+.topbar .lang-toggle button { background:transparent; color:#B9C6E4; border:1px solid #33427A; border-radius:8px; font-family:var(--display); font-weight:600; font-size:.78rem; padding:5px 12px; cursor:pointer; }
+.topbar .lang-toggle button[aria-pressed="true"] { background:#fff; color:var(--navy); border-color:#fff; }
+.wrap { max-width:1100px; margin:0 auto; padding:34px 20px 70px; }
+.masthead { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:6px; }
+.masthead img { width:52px; height:52px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:5px; }
+h1 { font-family:var(--display); font-weight:700; font-size:clamp(1.5rem,4vw,2.2rem); color:var(--navy); margin:0; letter-spacing:-.01em; }
+.sub { color:var(--ink70); font-size:.95rem; margin:4px 0 22px; max-width:76ch; }
+h2 { font-family:var(--display); font-weight:700; font-size:1.15rem; color:var(--navy); margin:30px 0 4px; letter-spacing:.02em; }
+.secnote { color:var(--ink45); font-size:.82rem; margin:0 0 12px; }
+.kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.kpi { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+.kpi .n { font-family:var(--display); font-weight:700; font-size:1.7rem; color:var(--navy); line-height:1.1; }
+.kpi .l { color:var(--ink45); font-size:.8rem; margin-top:3px; }
+.teams { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.teams.two { grid-template-columns:repeat(2,1fr); }
+.team { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+.team h3 { font-family:var(--display); font-weight:700; font-size:1rem; color:var(--ink); margin:0 0 2px; }
+.team .role { color:var(--ink45); font-size:.78rem; margin-bottom:10px; }
+.team .score { font-family:var(--display); font-weight:700; font-size:1.9rem; line-height:1; }
+.team .score.good { color:#1D4ED8; }
+.team .score.warn { color:#854d0e; }
+.team .bar { height:8px; border-radius:99px; background:var(--line2); margin:10px 0 8px; overflow:hidden; }
+.team .bar > span { display:block; height:100%; border-radius:99px; background:var(--sap); }
+.team .meta { color:var(--ink70); font-size:.8rem; }
+.team .ops { color:var(--ink70); font-size:.8rem; margin-top:4px; }
+.team .ops b { font-family:var(--display); font-weight:600; color:var(--ink); }
+.team .flags { color:#854d0e; font-size:.8rem; margin-top:4px; }
+.cat-config { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 18px; margin:0 0 14px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.cat-config label { font-family:var(--display); font-weight:600; font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink70); }
+.cat-config input { width:90px; padding:9px 12px; border:1px solid var(--line); border-radius:10px; font-family:var(--sans); font-size:.95rem; color:var(--ink); background:#fff; }
+.cat-config input:focus { outline:2px solid var(--sap); border-color:var(--sap); }
+.cat-config .hint { flex-basis:100%; color:var(--ink45); font-size:.8rem; }
+.cat-empty { background:var(--panel); border:1px dashed var(--line); border-radius:14px; padding:18px; color:var(--ink45); font-size:.88rem; }
+.cat-card { border-left:4px solid #854d0e; }
+.cat-card .type { font-family:var(--display); font-weight:700; font-size:1.15rem; color:#854d0e; margin:0 0 2px; }
+.tablewrap { overflow-x:auto; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:6px 0; max-height:520px; overflow-y:auto; }
+table { border-collapse:collapse; width:100%; min-width:820px; font-size:.84rem; }
+th, td { text-align:left; padding:9px 14px; border-bottom:1px solid var(--line2); white-space:nowrap; }
+thead th { font-family:var(--display); font-weight:600; font-size:.72rem; text-transform:uppercase; letter-spacing:.07em; color:var(--ink45); position:sticky; top:0; background:var(--panel); }
+td.score-cell { font-family:var(--display); font-weight:700; color:var(--navy); }
+.band-pill { display:inline-block; font-family:var(--display); font-weight:600; font-size:.68rem; letter-spacing:.05em; text-transform:uppercase; border-radius:999px; padding:2px 9px; }
+.band-pass { background:var(--sap-l); color:var(--sap-d); }
+.band-review { background:rgba(234,179,8,.15); color:#854d0e; }
+.compliance { background:var(--sap-l); border:1px solid #C9DCFB; border-radius:12px; padding:14px 18px; color:var(--navy); font-size:.88rem; margin-top:26px; }
+.footnote { color:var(--ink45); font-size:.78rem; margin-top:18px; }
+@media (max-width:860px) { .kpis { grid-template-columns:repeat(2,1fr); } .teams, .teams.two { grid-template-columns:1fr; } }
+
+/* ENTERPRISE ABOVE-THE-FOLD & IMAGE HEIGHT GOVERNANCE (LAW T3.16 / JD FOLD RULING) */
+main { max-width: 1120px !important; padding: 28px 24px 36px !important; }
+.kicker { margin-bottom: 8px !important; font-size: 0.78rem !important; }
+h1 { font-size: clamp(2.0rem, 4.2vw, 3.1rem) !important; line-height: 1.06 !important; margin: 0 auto 12px !important; max-width: 820px; }
+.sub { font-size: 1.0rem !important; max-width: 720px !important; margin: 0 auto 18px !important; line-height: 1.52 !important; }
+figure { max-width: 720px !important; margin: 14px auto 20px !important; }
+figure img, .workflow-figure img {
+  max-height: 320px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
+  border-radius: 14px !important;
+}
+.callback-widget { padding: 20px 24px !important; margin: 18px auto !important; max-width: 760px !important; }
+
+</style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+<div class="topbar">
+  <!-- Handoff seam: ../auto-claims.html is written by build_all_canonical_pages.js into the
+       agentangel-io app root (one level up from this axirate-digest/ dir) -- keep this relative
+       path in sync with that generator's output location, not with any other app's claims page. -->
+  <a class="back" href="../index.html" data-i18n="back">Back to the Auto Claims Specialist</a>
+  <span class="demo-pill" data-i18n="demoPill">Demo &middot; synthetic data</span>
+  <div class="lang-toggle" role="group" aria-label="Language">
+    <button type="button" id="btn-en" aria-pressed="true">EN</button>
+    <button type="button" id="btn-es" aria-pressed="false">ES</button>
+  </div>
+</div>
+<div class="wrap">
+  <div class="masthead">
+    <img data-brand-slot="master-headset-object" src="../assets/brand/BANNER_HEADSET_2C_MIDNIGHT_GLOW.png" alt="AgentAngel.io" width="52" height="52" onerror="this.style.display='none'">
+    <div>
+      <h1>AxiRate&trade; <span data-i18n="digestWord">Call Review Digest</span></h1>
+      <div class="sub" data-i18n="mastSub">Week of Aug 17 &ndash; Aug 23 &middot; every call audited &middot; produced by AgentAngel.io</div>
+    </div>
+  </div>
+
+  <h2 data-i18n="kpiH">The week at a glance</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="n" id="kpi-calls">124</div><div class="l" data-i18n="kpiCalls">calls audited &mdash; 100% of volume</div></div>
+    <div class="kpi"><div class="n" id="kpi-avg">88.1</div><div class="l" data-i18n="kpiAvg">average AxiRate&trade; score</div></div>
+    <div class="kpi"><div class="n" id="kpi-flags">31</div><div class="l" data-i18n="kpiFlags">discrepancies flagged for review</div></div>
+    <div class="kpi"><div class="n" id="kpi-es">27</div><div class="l" data-i18n="kpiEs">Spanish-language calls scored</div></div>
+  </div>
+
+  <!-- 8K AUDIT DASHBOARD SHOWCASE (Law T3.18 & Briefing 228) -->
+  <div style="background:#FFFFFF; border:1px solid var(--line); border-radius:14px; padding:22px; margin:24px 0 16px; display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:24px; align-items:center;">
+    <div>
+      <span class="band-pill band-pass" style="margin-bottom:8px; display:inline-block;">8K Forensic Audit System</span>
+      <h3 style="font-family:var(--display); font-weight:700; font-size:1.3rem; color:var(--navy); margin:0 0 8px;">Multi-Dimensional Call Quality & Compliance Scoring</h3>
+      <p style="color:var(--ink70); font-size:0.875rem; margin:0 0 14px; line-height:1.55;">
+        Every second of audio, telephony webhook payload, and compliance transcript is benchmarked against statutory DOI regulations and carrier SOP matrices in real time.
+      </p>
+      <div style="display:flex; align-items:center; gap:8px; font-size:0.8125rem; font-weight:700; color:var(--sap-d);">
+        <svg viewBox="0 0 20 20" fill="currentColor" style="width:18px; height:18px;"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+        <span>100% Deterministic Scored Evidence Across Bot & Human Calls</span>
+      </div>
+    </div>
+    <div style="text-align:center;">
+      <!-- Pass 5 (50ms Visual Trust) hardening: this image is optional decoration, not load-bearing
+           content -- if the 8K asset is missing/unbuilt the slot must collapse cleanly instead of
+           showing a broken-image glyph, matching the masthead img's onerror pattern above. -->
+      <img src="../assets/brand/BANNER_HEADSET_2C_MIDNIGHT_GLOW.png" alt="AxiRate 8K Forensic Audit Dashboard" style="width:100%; max-width:480px; height:auto; border-radius:10px; border:1px solid var(--line); box-shadow:0 8px 20px rgba(15,23,42,0.06); display:inline-block;" onerror="this.style.display='none'">
+    </div>
+  </div>
+
+  <h2 data-i18n="botH">AI Agent&#8201;Angel Bot</h2>
+  <p class="secnote" data-i18n="botNote">Automated intake &mdash; audited against the same rulebook as every human call.</p>
+  <div class="teams two" id="bot-cards"></div>
+
+  <h2 data-i18n="afterH">After-hours Bot Line</h2>
+  <p class="secnote" data-i18n="afterNote">Nights, weekends and holidays &mdash; every after-hours call scored on the same rulebook.</p>
+  <div class="teams two" id="after-cards"></div>
+
+  <h2 data-i18n="teamH">Team / Employee</h2>
+  <p class="secnote" data-i18n="teamNote">Your human teams &mdash; one rulebook across bot and staff.</p>
+  <div class="teams" id="human-cards"></div>
+
+  <h2 data-i18n="catH">Catastrophe Surge</h2>
+  <div class="cat-config">
+    <label for="cat-threshold" data-i18n="catLabel">Surge trigger &middot; same loss type, same day</label>
+    <input id="cat-threshold" type="number" min="1" max="1000" step="1" value="5" inputmode="numeric">
+    <span class="hint" data-i18n="catHint">This lane populates only when losses of the same type reach this count within a single day. Default 5 &mdash; in the live product this is an admin setting your operation controls (5, 10, 15, 100&hellip;).</span>
+  </div>
+  <div class="teams two" id="cat-cards"></div>
+
+  <h2 data-i18n="callsH">Every call, one line each</h2>
+  <div class="tablewrap">
+    <table id="calls-table" aria-describedby="synthetic-note">
+      <thead><tr>
+        <th data-i18n="thId">Call</th><th data-i18n="thTeam">Team</th><th data-i18n="thType">Type</th>
+        <th data-i18n="thLang">Language</th><th data-i18n="thDur">Handle time</th><th data-i18n="thScore">Score</th>
+        <th data-i18n="thBand">Band</th><th data-i18n="thFlags">Flags</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="compliance" data-i18n="compliance">AxiRate&trade; confirms and flags discrepancies against your own rulebook &mdash; it never adjudicates a claim, never decides coverage, and never assesses a caller. Flagged calls route to your QA team; their overrides feed the next audit.</div>
+  <p class="footnote" id="synthetic-note" data-i18n="footnote">All 124 calls on this page are synthetic demonstration data. Teams, adjusters, scores and flags are generated for the demo and label themselves as such. Request pricing on the Auto Claims Specialist page &mdash; claims pricing is quoted per operation, never published.</p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var I18N = {
+    en: {
+      back: 'Back to the Auto Claims Specialist', demoPill: 'Demo · synthetic data',
+      digestWord: 'Call Review Digest',
+      mastSub: 'Week of Aug 17 – Aug 23 · every call audited · produced by AgentAngel.io',
+      kpiH: 'The week at a glance', kpiCalls: 'calls audited — 100% of volume', kpiAvg: 'average AxiRate™ score',
+      kpiFlags: 'discrepancies flagged for review', kpiEs: 'Spanish-language calls scored',
+      botH: 'AI Agent Angel Bot', botNote: 'Automated intake — audited against the same rulebook as every human call.',
+      afterH: 'After-hours Bot Line', afterNote: 'Nights, weekends and holidays — every after-hours call scored on the same rulebook.',
+      teamH: 'Team / Employee', teamNote: 'Your human teams — one rulebook across bot and staff.',
+      catH: 'Catastrophe Surge',
+      catLabel: 'Surge trigger · same loss type, same day',
+      catHint: 'This lane populates only when losses of the same type reach this count within a single day. Default 5 — in the live product this is an admin setting your operation controls (5, 10, 15, 100…).',
+      catEmpty: 'No surge triggered at this threshold — no loss type reached {N} same-day losses this week.',
+      catVol: 'Volume', catAsa: 'ASA', catDay: 'Day', catPeak: 'same-day losses of one type',
+      callsH: 'Every call, one line each',
+      thId: 'Call', thTeam: 'Team', thType: 'Type', thLang: 'Language', thDur: 'Handle time', thScore: 'Score', thBand: 'Band', thFlags: 'Flags',
+      compliance: 'AxiRate™ confirms and flags discrepancies against your own rulebook — it never adjudicates a claim, never decides coverage, and never assesses a caller. Flagged calls route to your QA team; their overrides feed the next audit.',
+      footnote: 'All 124 calls on this page are synthetic demonstration data. Teams, adjusters, scores and flags are generated for the demo and label themselves as such. Request pricing on the Auto Claims Specialist page — claims pricing is quoted per operation, never published.',
+      bandPass: 'On rules', bandReview: 'Review',
+      types: { fnol: 'FNOL intake', rs: 'Recorded statement', bot: 'Bot intake' },
+      langs: { en: 'English', es: 'Spanish' },
+      calls: ' calls', avgScore: 'avg score', flagsWord: ' flagged for review', noneFlagged: 'no open flags',
+      asa: 'ASA', handle: 'Handle time',
+      lossTypes: { hail: 'Hail', flood: 'Flood', collision: 'Collision', theft: 'Theft' },
+      days: { d17: 'Sun Aug 17', d18: 'Mon Aug 18', d19: 'Tue Aug 19', d20: 'Wed Aug 20', d21: 'Thu Aug 21', d22: 'Fri Aug 22', d23: 'Sat Aug 23' },
+      teamNames: { bot: 'AI Agent Angel Bot', after: 'After-hours Bot Line', ta: 'Team A', tb: 'Team B', tc: 'Team C' },
+      teamRoles: { bot: 'business-hours automated intake', after: 'nights, weekends and holidays', ta: 'first notice of loss', tb: 'first notice of loss', tc: 'recorded statements' }
+    },
+    es: {
+      back: 'Volver al Especialista en Reclamos de Auto', demoPill: 'Demo · datos sintéticos',
+      digestWord: 'Digest de Revisión de Llamadas',
+      mastSub: 'Semana del 17 al 23 de agosto · cada llamada auditada · producido por AgentAngel.io',
+      kpiH: 'La semana de un vistazo', kpiCalls: 'llamadas auditadas — 100% del volumen', kpiAvg: 'puntaje AxiRate™ promedio',
+      kpiFlags: 'discrepancias marcadas para revisión', kpiEs: 'llamadas en español puntuadas',
+      botH: 'Bot AI Agent Angel', botNote: 'Toma automatizada — auditada con el mismo manual de reglas que cada llamada humana.',
+      afterH: 'Línea Bot Fuera de Horario', afterNote: 'Noches, fines de semana y feriados — cada llamada fuera de horario puntuada con el mismo manual.',
+      teamH: 'Equipo / Empleado', teamNote: 'Sus equipos humanos — un solo manual de reglas para bot y personal.',
+      catH: 'Pico de Catástrofe',
+      catLabel: 'Disparador de pico · mismo tipo de pérdida, mismo día',
+      catHint: 'Este carril se llena solo cuando las pérdidas del mismo tipo alcanzan este número en un solo día. Predeterminado 5 — en el producto real es una configuración de administrador que su operación controla (5, 10, 15, 100…).',
+      catEmpty: 'Ningún pico activado con este umbral — ningún tipo de pérdida alcanzó {N} pérdidas el mismo día esta semana.',
+      catVol: 'Volumen', catAsa: 'ASA', catDay: 'Día', catPeak: 'pérdidas del mismo tipo en un día',
+      callsH: 'Cada llamada, una línea',
+      thId: 'Llamada', thTeam: 'Equipo', thType: 'Tipo', thLang: 'Idioma', thDur: 'Tiempo de manejo', thScore: 'Puntaje', thBand: 'Banda', thFlags: 'Banderas',
+      compliance: 'AxiRate™ confirma y marca discrepancias contra el manual de reglas de su propia operación — nunca adjudica un reclamo, nunca decide cobertura y nunca evalúa a quien llama. Las llamadas marcadas van a su equipo de QA; sus correcciones alimentan la próxima auditoría.',
+      footnote: 'Las 124 llamadas de esta página son datos sintéticos de demostración. Equipos, ajustadores, puntajes y banderas se generan para la demo y se identifican como tales. Solicite precios en la página del Especialista en Reclamos de Auto — los precios de reclamos se cotizan por operación, nunca se publican.',
+      bandPass: 'En regla', bandReview: 'Revisar',
+      types: { fnol: 'Toma de FNOL', rs: 'Declaración grabada', bot: 'Toma por bot' },
+      langs: { en: 'Inglés', es: 'Español' },
+      calls: ' llamadas', avgScore: 'puntaje prom.', flagsWord: ' marcadas para revisión', noneFlagged: 'sin banderas abiertas',
+      asa: 'ASA', handle: 'Tiempo de manejo',
+      lossTypes: { hail: 'Granizo', flood: 'Inundación', collision: 'Colisión', theft: 'Robo' },
+      days: { d17: 'dom 17 ago', d18: 'lun 18 ago', d19: 'mar 19 ago', d20: 'mié 20 ago', d21: 'jue 21 ago', d22: 'vie 22 ago', d23: 'sáb 23 ago' },
+      teamNames: { bot: 'Bot AI Agent Angel', after: 'Línea Bot Fuera de Horario', ta: 'Equipo A', tb: 'Equipo B', tc: 'Equipo C' },
+      teamRoles: { bot: 'toma automatizada en horario laboral', after: 'noches, fines de semana y feriados', ta: 'primer aviso de pérdida', tb: 'primer aviso de pérdida', tc: 'declaraciones grabadas' }
+    }
+  };
+
+  // Deterministic synthetic data (seeded PRNG so every viewer sees the same demo week).
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var rand = mulberry32(20260817);
+
+  // GROUPS: two bot lanes + three human teams. asaBase in seconds, handleBase in minutes.
+  var GROUPS = [
+    { id: 'bot',   kind: 'bot',   n: 28, type: 'bot',  base: 92, asaBase: 1,  handleBase: 6 },
+    { id: 'after', kind: 'after', n: 21, type: 'bot',  base: 91, asaBase: 1,  handleBase: 7 },
+    { id: 'ta',    kind: 'human', n: 26, type: 'fnol', base: 90, asaBase: 38, handleBase: 9 },
+    { id: 'tb',    kind: 'human', n: 24, type: 'fnol', base: 87, asaBase: 46, handleBase: 10 },
+    { id: 'tc',    kind: 'human', n: 25, type: 'rs',   base: 88, asaBase: 52, handleBase: 12 }
+  ];
+  var DAY_KEYS = ['d17', 'd18', 'd19', 'd20', 'd21', 'd22', 'd23'];
+  var LOSS_KEYS = ['collision', 'hail', 'flood', 'theft'];
+  var CALLS = [];
+  var seq = 0;
+  GROUPS.forEach(function (g) {
+    for (var i = 0; i < g.n; i++) {
+      seq++;
+      var score = Math.min(99, Math.max(61, Math.round(g.base + (rand() * 22 - 11))));
+      var flagged = score < 82;
+      var isEs = rand() < 0.22;
+      var mins = Math.max(2, Math.round(g.handleBase + (rand() * 6 - 3)));
+      var secs = Math.floor(rand() * 60);
+      var asa = Math.max(1, Math.round(g.asaBase + (rand() * g.asaBase - g.asaBase / 2)));
+      // Loss-type/day distribution: Tue Aug 19 is a hail event day (14 hail losses land there),
+      // so the default trigger of 5 fires exactly one surge in the demo week.
+      var r = rand();
+      var loss, dayIdx;
+      if (seq <= 14) { loss = 'hail'; dayIdx = 2; }
+      else { loss = LOSS_KEYS[r < 0.55 ? 0 : (r < 0.75 ? 1 : (r < 0.9 ? 2 : 3))]; dayIdx = Math.floor(rand() * 7); if (loss === 'hail' && dayIdx === 2) dayIdx = 3; }
+      CALLS.push({ id: 'C-' + String(4100 + seq), team: g.id, type: g.type, es: isEs, dur: mins + ':' + String(secs).padStart(2, '0'), durMin: mins + secs / 60, asa: asa, score: score, flagged: flagged, flags: flagged ? 1 + Math.floor(rand() * 2) : 0, loss: loss, day: DAY_KEYS[dayIdx] });
+    }
+  });
+
+  var LANG = 'en';
+  try { LANG = localStorage.getItem('axirate_digest_lang') || 'en'; } catch (e) {}
+  if (LANG !== 'en' && LANG !== 'es') LANG = 'en';
+
+  var CAT_DEFAULT = 5;
+  var CAT_MIN = 1;
+  var CAT_MAX = 1000;
+  function catThreshold() {
+    var v = CAT_DEFAULT;
+    try { v = parseInt(localStorage.getItem('axirate_digest_cat_n') || String(CAT_DEFAULT), 10); } catch (e) {}
+    if (!isFinite(v) || v < CAT_MIN) v = CAT_DEFAULT;
+    if (v > CAT_MAX) v = CAT_MAX;
+    return v;
+  }
+
+  function fmtSec(s) { return s < 60 ? '0:' + String(Math.round(s)).padStart(2, '0') : Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0'); }
+  function fmtMin(m) { var mm = Math.floor(m); var ss = Math.round((m - mm) * 60); return mm + ':' + String(ss).padStart(2, '0'); }
+
+  function groupCard(g, t) {
+    var rows = CALLS.filter(function (c) { return c.team === g.id; });
+    var n = rows.length || 1; // guard divide-by-zero if a group config ever has no calls (zero-slop stress resilience)
+    var tAvg = rows.reduce(function (s, c) { return s + c.score; }, 0) / n;
+    var tFlags = rows.reduce(function (s, c) { return s + c.flags; }, 0);
+    var tAsa = rows.reduce(function (s, c) { return s + c.asa; }, 0) / n;
+    var tHandle = rows.reduce(function (s, c) { return s + c.durMin; }, 0) / n;
+    var div = document.createElement('div');
+    div.className = 'team';
+    var scoreCls = tAvg >= 85 ? 'good' : 'warn';
+    div.innerHTML =
+      '<h3></h3><div class="role"></div>' +
+      '<div class="score ' + scoreCls + '">' + tAvg.toFixed(1) + '</div>' +
+      '<div class="bar"><span style="width:' + Math.round(tAvg) + '%"></span></div>' +
+      '<div class="meta">' + rows.length + t.calls + ' · ' + t.avgScore + '</div>' +
+      '<div class="ops"><b>' + t.asa + '</b> ' + fmtSec(tAsa) + ' · <b>' + t.handle + '</b> ' + fmtMin(tHandle) + '</div>' +
+      '<div class="flags">' + (tFlags ? tFlags + t.flagsWord : t.noneFlagged) + '</div>';
+    div.querySelector('h3').textContent = t.teamNames[g.id];
+    div.querySelector('.role').textContent = t.teamRoles[g.id];
+    return div;
+  }
+
+  function renderCat(t) {
+    var n = catThreshold();
+    var el = document.getElementById('cat-cards');
+    el.innerHTML = '';
+    // Bucket every call by (loss type, day); a bucket at/over the trigger is a surge.
+    var buckets = {};
+    CALLS.forEach(function (c) {
+      var k = c.loss + '|' + c.day;
+      (buckets[k] = buckets[k] || []).push(c);
+    });
+    var surges = Object.keys(buckets).filter(function (k) { return buckets[k].length >= n; });
+    if (!surges.length) {
+      var empty = document.createElement('div');
+      empty.className = 'cat-empty';
+      empty.style.gridColumn = '1 / -1';
+      empty.textContent = t.catEmpty.replace('{N}', String(n));
+      el.appendChild(empty);
+      return;
+    }
+    surges.sort(function (a, b) { return buckets[b].length - buckets[a].length; });
+    surges.forEach(function (k) {
+      var rows = buckets[k];
+      var parts = k.split('|');
+      var loss = parts[0], day = parts[1];
+      var sAsa = rows.reduce(function (s, c) { return s + c.asa; }, 0) / rows.length;
+      var div = document.createElement('div');
+      div.className = 'team cat-card';
+      div.innerHTML =
+        '<div class="type"></div><div class="role"></div>' +
+        '<div class="ops"><b>' + t.catVol + '</b> ' + rows.length + t.calls + ' · <b>' + t.catAsa + '</b> ' + fmtSec(sAsa) + '</div>' +
+        '<div class="meta"></div>';
+      div.querySelector('.type').textContent = t.lossTypes[loss];
+      div.querySelector('.role').textContent = t.catDay + ': ' + t.days[day];
+      div.querySelector('.meta').textContent = rows.length + ' ' + t.catPeak;
+      el.appendChild(div);
+    });
+  }
+
+  function render() {
+    var t = I18N[LANG];
+    document.documentElement.setAttribute('lang', LANG);
+    document.getElementById('btn-en').setAttribute('aria-pressed', String(LANG === 'en'));
+    document.getElementById('btn-es').setAttribute('aria-pressed', String(LANG === 'es'));
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (t[k]) el.textContent = t[k];
+    });
+
+    var total = CALLS.length;
+    var avg = (CALLS.reduce(function (s, c) { return s + c.score; }, 0) / total).toFixed(1);
+    var flags = CALLS.reduce(function (s, c) { return s + c.flags; }, 0);
+    var esCalls = CALLS.filter(function (c) { return c.es; }).length;
+    document.getElementById('kpi-calls').textContent = String(total);
+    document.getElementById('kpi-avg').textContent = avg;
+    document.getElementById('kpi-flags').textContent = String(flags);
+    document.getElementById('kpi-es').textContent = String(esCalls);
+
+    var botEl = document.getElementById('bot-cards'); botEl.innerHTML = '';
+    var afterEl = document.getElementById('after-cards'); afterEl.innerHTML = '';
+    var humanEl = document.getElementById('human-cards'); humanEl.innerHTML = '';
+    GROUPS.forEach(function (g) {
+      var card = groupCard(g, t);
+      if (g.kind === 'bot') botEl.appendChild(card);
+      else if (g.kind === 'after') afterEl.appendChild(card);
+      else humanEl.appendChild(card);
+    });
+
+    renderCat(t);
+
+    var tbody = document.querySelector('#calls-table tbody');
+    tbody.innerHTML = '';
+    CALLS.forEach(function (c) {
+      var tr = document.createElement('tr');
+      var band = c.flagged
+        ? '<span class="band-pill band-review">' + t.bandReview + '</span>'
+        : '<span class="band-pill band-pass">' + t.bandPass + '</span>';
+      tr.innerHTML = '<td>' + c.id + '</td><td></td><td>' + t.types[c.type] + '</td><td>' + t.langs[c.es ? 'es' : 'en'] + '</td><td>' + c.dur + '</td><td class="score-cell">' + c.score + '</td><td>' + band + '</td><td>' + (c.flags || '&ndash;') + '</td>';
+      tr.children[1].textContent = t.teamNames[c.team];
+      tbody.appendChild(tr);
+    });
+  }
+
+  document.getElementById('btn-en').addEventListener('click', function () { LANG = 'en'; try { localStorage.setItem('axirate_digest_lang', 'en'); } catch (e) {} render(); });
+  document.getElementById('btn-es').addEventListener('click', function () { LANG = 'es'; try { localStorage.setItem('axirate_digest_lang', 'es'); } catch (e) {} render(); });
+  var catInput = document.getElementById('cat-threshold');
+  catInput.value = String(catThreshold());
+  catInput.addEventListener('input', function () {
+    // Cross-page state handoff seam: this value is persisted to localStorage and read back
+    // by catThreshold() on reload (and by any other lane that reads axirate_digest_cat_n).
+    // Clamp BEFORE persisting so the stored contract never exceeds [CAT_MIN, CAT_MAX] and the
+    // visible input always matches what was actually saved.
+    var v = parseInt(catInput.value, 10);
+    if (isFinite(v) && v >= CAT_MIN) {
+      if (v > CAT_MAX) v = CAT_MAX;
+      try { localStorage.setItem('axirate_digest_cat_n', String(v)); } catch (e) {}
+      catInput.value = String(v);
+    }
+    render();
+  });
+  render();
+})();
+</script>
+  <script src="../assets/js/webchat_widget.js" defer></script>
+</body>
+</html>

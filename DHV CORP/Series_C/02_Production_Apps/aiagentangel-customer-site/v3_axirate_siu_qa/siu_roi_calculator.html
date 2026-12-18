@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AxiRate™ 100% Call Review & SIU Leakage Recovery Calculator — AIAgentAngel.com</title>
+  
+  <meta name="author" content="Joshua D. Shipman — Founder &amp; Licensed Claims Operations Executive, Dub Hujar Ventures LLC" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://aiagentangel.com/#author-jd-shipman",
+        "name": "Joshua D. Shipman",
+        "jobTitle": "Founder, Managing Member & Licensed Insurance Claims Executive",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Dub Hujar Ventures LLC dba AIAgentAngel.com",
+          "url": "https://aiagentangel.com"
+        },
+        "knowsAbout": [
+          "Texas Insurance Code Chapter 542 & Chapter 4101 Compliance",
+          "100% Claims Call Quality Assurance & AxiRate 108-Rule Auditing",
+          "ACORD 1, ACORD 2, ACORD 125 & ACORD 126 Claims Telemetry",
+          "CAT Hail FNOL Surge Triage & True-Scale Vehicle Collision Reconstruction"
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "AxiRate™ 100% Call Review & SIU Leakage Recovery Calculator — AIAgentAngel.com",
+        "author": { "@id": "https://aiagentangel.com/#author-jd-shipman" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Dub Hujar Ventures LLC dba AIAgentAngel.com"
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --canvas-slate: #CFD8E8;
+      --canvas-soft: #DCE4F2;
+      --midnight: #0F1E4A;
+      --midnight-header: #131F47;
+      --midnight-deep: #172554;
+      --periwinkle: #4F6BD8;
+      --periwinkle-soft: #93ADFF;
+      --platinum: #E5E7EB;
+      --emerald: #22C55E;
+      --amber: #F59E0B;
+      --crimson: #F59E0B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--canvas-slate);
+      color: var(--midnight);
+      font-family: 'Public Sans', 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    /* Responsive Enterprise Header — adapts cleanly to wide desktop, split-screen (600-1240px), and mobile */
+    .top-nav {
+      background: var(--midnight-header);
+      border-bottom: 2px solid var(--periwinkle);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      box-shadow: 0 8px 24px rgba(15, 30, 74, 0.35);
+    }
+    .top-nav-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .brand-headset-icon {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.55));
+      flex-shrink: 0;
+    }
+    .brand-title-line {
+      font-family: 'Barlow', 'Segoe UI', sans-serif;
+      font-weight: 800;
+      font-size: 1.22rem;
+      color: #F8FAFC;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .dotcom-pill {
+      font-size: 0.72rem;
+      background: var(--periwinkle);
+      color: #F8FAFC;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+    .brand-domain-sub {
+      font-size: 0.78rem;
+      color: var(--periwinkle-soft);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .tagline-single-line {
+      white-space: nowrap;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #F8FAFC;
+      margin-top: 1px;
+    }
+    .tagline-single-line .always-word {
+      color: var(--periwinkle-soft);
+      font-weight: 800;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-pill {
+      text-decoration: none;
+      color: var(--platinum);
+      background: rgba(79, 107, 216, 0.16);
+      border: 1px solid rgba(147, 173, 255, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+    .nav-pill:hover, .nav-pill.active {
+      background: var(--periwinkle);
+      color: #F8FAFC;
+      border-color: var(--periwinkle-soft);
+    }
+    .cta-phone-btn {
+      text-decoration: none;
+      background: var(--emerald);
+      color: #052E16;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 8px 14px;
+      border-radius: 9px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.35);
+    }
+    /* Split-screen / Narrow Desktop (<= 1320px): keep header sleek 2-row horizontal bar, NEVER stack pills vertically or clip right edge */
+    @media (max-width: 1320px) {
+      .brand-domain-sub { display: none; }
+      .top-nav {
+        flex-wrap: wrap;
+        padding: 8px 14px;
+        gap: 6px;
+      }
+      .top-nav-main {
+        width: 100%;
+        order: 1;
+      }
+      .cta-phone-btn {
+        order: 2;
+        font-size: 0.75rem;
+        padding: 6px 11px;
+      }
+      .nav-links {
+        order: 3;
+        width: 100%;
+        padding-top: 6px;
+        border-top: 1px solid rgba(147, 173, 255, 0.2);
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      .nav-pill {
+        padding: 4px 9px;
+        font-size: 0.72rem;
+      }
+    }
+    @media (max-width: 640px) {
+      .tagline-single-line { font-size: 0.7rem; }
+      .brand-title-line { font-size: 1.05rem; }
+      .brand-headset-icon { width: 36px; height: 36px; }
+    }
+    .page-wrap {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 24px 48px;
+    }
+    .midnight-card {
+      background: linear-gradient(145deg, var(--midnight), var(--midnight-header));
+      color: var(--platinum);
+      border-radius: 16px;
+      border: 1px solid rgba(147, 173, 255, 0.35);
+      padding: 20px 22px;
+      box-shadow: 0 14px 32px rgba(15, 30, 74, 0.22);
+      margin-bottom: 20px;
+    }
+    .hero-fold-card {
+      min-height: auto;
+      padding: 16px 22px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .slate-card {
+      background: var(--canvas-soft);
+      color: var(--midnight);
+      border-radius: 16px;
+      border: 1px solid rgba(15, 30, 74, 0.18);
+      padding: 24px;
+      box-shadow: 0 8px 20px rgba(15, 30, 74, 0.08);
+      margin-bottom: 24px;
+    }
+    .eyebrow-badge {
+      display: inline-block;
+      background: rgba(79, 107, 216, 0.25);
+      border: 1px solid var(--periwinkle-soft);
+      color: var(--periwinkle-soft);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero-2col {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 980px) {
+      .hero-2col { grid-template-columns: 1fr; }
+      .hero-fold-card { min-height: auto; }
+    }
+    .hero-headline {
+      font-family: 'Barlow', 'Segoe UI', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #F8FAFC;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 980px) {
+      .hero-headline { font-size: 1.75rem; }
+    }
+    .hero-sub {
+      font-size: 0.98rem;
+      color: var(--platinum);
+      margin-bottom: 18px;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    @media (max-width: 900px) {
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    .kpi-box {
+      background: rgba(19, 31, 71, 0.85);
+      border: 1px solid rgba(147, 173, 255, 0.32);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .kpi-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--periwinkle-soft);
+    }
+    .kpi-lbl {
+      font-size: 0.76rem;
+      color: var(--platinum);
+      margin-top: 4px;
+    }
+    .matrix-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 16px;
+    }
+    @media (max-width: 980px) {
+      .matrix-split-grid { grid-template-columns: 1fr; }
+    }
+    .matrix-panel {
+      background: var(--midnight);
+      border: 1px solid rgba(147, 173, 255, 0.38);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .matrix-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(147, 173, 255, 0.22);
+    }
+    .cells-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .m-cell {
+      height: 34px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 2px 4px;
+      letter-spacing: 0.02em;
+    }
+    .m-cell10 {
+      height: 23px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.50rem;
+      font-weight: 800;
+      padding: 1px 1px;
+      letter-spacing: 0em;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .cell-unheard {
+      background: rgba(15, 23, 42, 0.75);
+      color: #64748B;
+      border: 1px solid rgba(100, 116, 139, 0.3);
+    }
+    .cell-audited-dull {
+      background: rgba(79, 107, 216, 0.22);
+      color: #93ADFF;
+      border: 1px solid rgba(147, 173, 255, 0.4);
+    }
+    .cell-unheard-coach {
+      background: rgba(79, 107, 216, 0.18);
+      color: #CBD5E1;
+      border: 1px dashed #93ADFF;
+    }
+    .cell-missed-flag {
+      background: rgba(185, 28, 28, 0.45);
+      color: #FECACA;
+      border: 1px solid #F59E0B;
+    }
+    .cell-pass {
+      background: rgba(21, 128, 61, 0.42);
+      color: #A7F3D0;
+      border: 1px solid #22C55E;
+    }
+    .cell-coach {
+      background: rgba(79, 107, 216, 0.48);
+      color: #F8FAFC;
+      border: 1px solid #93ADFF;
+    }
+    .cell-redflag {
+      background: rgba(220, 38, 38, 0.68);
+      color: #FEF2F2;
+      border: 1px solid #F87171;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--periwinkle);
+      color: #F8FAFC;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      border: 1px solid var(--periwinkle-soft);
+      cursor: pointer;
+    }
+    .btn-outline {
+      display: inline-block;
+      background: var(--midnight-header);
+      color: var(--periwinkle-soft);
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 1px solid var(--periwinkle);
+      cursor: pointer;
+    }
+    .rules-filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 16px 0;
+      align-items: center;
+    }
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 1024px) {
+      .rules-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .rules-grid { grid-template-columns: 1fr; }
+    }
+    .three-col-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 980px) {
+      .three-col-cards { grid-template-columns: 1fr; }
+    }
+    .rule-card {
+      background: var(--midnight);
+      color: var(--platinum);
+      border: 1px solid rgba(147, 173, 255, 0.3);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .rule-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .sev-red { color: #FCA5A5; background: rgba(185,28,28,0.35); padding: 2px 8px; border-radius: 6px; border: 1px solid #F59E0B; }
+    .sev-blue { color: #93ADFF; background: rgba(79,107,216,0.3); padding: 2px 8px; border-radius: 6px; border: 1px solid #93ADFF; }
+    .flag-total-loss {
+      background: linear-gradient(135deg, #991B1B, #F59E0B);
+      color: #FEF2F2;
+      border: 2px solid #FCA5A5;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.4);
+    }
+    .coming-soon-badge {
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid #F59E0B;
+      color: #FDE68A;
+      font-weight: 800;
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      display: inline-block;
+    }
+    /* 3D Flip Card Architecture for the 6 Executive Rule Groups (IP Protected, Auto-Height Grid Stacking) */
+    .flip-groups-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 1120px) {
+      .flip-groups-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .flip-groups-grid { grid-template-columns: 1fr; }
+    }
+    .flip-card {
+      perspective: 1200px;
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+    }
+    .flip-card-inner, .flip-inner {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner,
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face, .flip-front, .flip-back {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 12px 28px rgba(15, 30, 74, 0.28);
+    }
+    .flip-front {
+      background: linear-gradient(155deg, var(--midnight), var(--midnight-header));
+      border: 1.5px solid rgba(147, 173, 255, 0.42);
+      color: var(--platinum);
+    }
+    .flip-card:hover .flip-front {
+      border-color: var(--periwinkle-soft);
+      box-shadow: 0 14px 34px rgba(79, 107, 216, 0.35);
+    }
+    .flip-back {
+      background: linear-gradient(155deg, #132357, #0B163B);
+      border: 2px solid var(--periwinkle-soft);
+      color: #F8FAFC;
+      transform: rotateY(180deg);
+    }
+    .concept-pill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 10px 0;
+    }
+    .concept-pill {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(147, 173, 255, 0.28);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      color: #E2E8F0;
+      line-height: 1.38;
+    }
+    .concept-pill strong {
+      color: var(--periwinkle-soft);
+    }
+    .flip-action-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid rgba(147, 173, 255, 0.24);
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--periwinkle-soft);
+    }
+    .ip-shield-banner {
+      background: rgba(19, 31, 71, 0.92);
+      border: 1px solid rgba(147, 173, 255, 0.4);
+      border-left: 4px solid var(--emerald);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.83rem;
+      color: var(--platinum);
+    }
+
+    /* Locked Single-Row Customer-Facing Midnight Header (68px fixed height, 38px uniform 2-line pills, zero bubble wrap) */
+    .locked-banner-dark {
+      background: linear-gradient(90deg, #0D183B 0%, #131F47 55%, #172554 100%);
+      border-bottom: 2px solid #4F6BD8;
+      padding: 0 22px;
+      height: 68px !important;
+      min-height: 68px !important;
+      max-height: 68px !important;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: nowrap !important;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      box-shadow: 0 8px 24px rgba(15, 30, 74, 0.38);
+    }
+    .lb-brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .lb-medallion {
+      width: 52px;
+      height: 52px;
+      border-radius: 0;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: none;
+    }
+    .lb-medallion img {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 7px rgba(255,255,255,0.65));
+    }
+    .lb-wordmark-row {
+      display: flex;
+      align-items: flex-end;
+      line-height: 0.88;
+      white-space: nowrap;
+    }
+    .lb-wm-ai {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #93ADFF;
+      line-height: 0.86;
+      letter-spacing: -0.015em;
+    }
+    .lb-wm-agent {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 30px;
+      font-weight: 400;
+      color: #FFFFFF;
+      line-height: 0.86;
+      letter-spacing: -0.015em;
+      margin-left: 5px;
+    }
+    .lb-dotcom-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 5px;
+      margin-bottom: -1px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1.5px solid #FFFFFF;
+      background: #DCE4F2;
+      color: #0F1E4A;
+      font-family: 'Public Sans', 'Inter', sans-serif;
+      font-size: 11.5px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .lb-tagline-row {
+      font-size: 11px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-top: 4px;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .lb-tagline-row .alw {
+      color: #93ADFF;
+      font-weight: 900;
+    }
+    .lb-nav-cluster {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap !important;
+      flex-shrink: 0;
+    }
+    .lb-nav-pill {
+      background: #E5ECF7;
+      border: 1.5px solid #FFFFFF;
+      border-radius: 8px;
+      padding: 2px 10px;
+      height: 38px !important;
+      min-height: 38px !important;
+      max-height: 38px !important;
+      text-align: center;
+      text-decoration: none;
+      color: #0F1E4A;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+      transition: all 0.16s ease;
+    }
+    .lb-nav-pill .np-t { font-size: 10.8px; font-weight: 900; color: #0F1E4A; line-height: 1.1; white-space: nowrap !important; }
+    .lb-nav-pill .np-s { font-size: 9.2px; font-weight: 800; color: #4F6BD8; line-height: 1.1; white-space: nowrap !important; }
+    .lb-nav-pill.active, .lb-nav-pill:hover {
+      background: linear-gradient(180deg, #4F6BD8 0%, #2B4491 100%);
+      border-color: #93ADFF;
+      box-shadow: 0 0 12px rgba(147, 173, 255, 0.45);
+    }
+    .lb-nav-pill.active .np-t, .lb-nav-pill:hover .np-t { color: #FFFFFF; }
+    .lb-nav-pill.active .np-s, .lb-nav-pill:hover .np-s { color: #DBEAFE; }
+    .lb-home-pill {
+      background: #1B2C62;
+      border: 1.5px solid #93ADFF;
+      color: #FFFFFF;
+      border-radius: 8px;
+      padding: 0 11px;
+      height: 38px !important;
+      min-height: 38px !important;
+      max-height: 38px !important;
+      font-size: 11px;
+      font-weight: 900;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+    .lb-home-pill:hover { background: #4F6BD8; }
+    .lb-lang-pill {
+      background: #09132E;
+      border: 1.5px solid #93ADFF;
+      border-radius: 8px;
+      padding: 0 10px;
+      height: 38px !important;
+      min-height: 38px !important;
+      max-height: 38px !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+      color: #FFFFFF;
+    }
+    .lb-lang-pill .act { color: #93ADFF; }
+    .lb-lang-pill .sep { color: rgba(229,231,235,0.45); }
+    .lb-cta-demo {
+      background: #4F6BD8;
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      border-radius: 8px;
+      padding: 2px 12px;
+      height: 38px !important;
+      min-height: 38px !important;
+      max-height: 38px !important;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+    .lb-cta-demo .cd-top { font-size: 10px; font-weight: 800; color: #E5ECF7; line-height: 1.1; white-space: nowrap !important; }
+    .lb-cta-demo .cd-bot { font-size: 11.5px; font-weight: 900; color: #FFFFFF; line-height: 1.1; white-space: nowrap !important; }
+
+    /* Single-Pillar Full-Width Expanded Mode (Eliminates 100% of Right-Side Dead Space) */
+    .flip-groups-grid.single-pillar-mode {
+      grid-template-columns: 1fr 1fr !important;
+    }
+    .btn-filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #131F47;
+      color: #CBD5E1;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 0.83rem;
+      border: 1.5px solid rgba(147, 173, 255, 0.38);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-filter-pill:hover {
+      border-color: #93ADFF;
+      color: #FFFFFF;
+    }
+    .btn-filter-pill.active-filter {
+      background: linear-gradient(180deg, #4F6BD8 0%, #2D47A8 100%) !important;
+      color: #FFFFFF !important;
+      border: 2px solid #A7F3D0 !important;
+      box-shadow: 0 0 14px rgba(79, 107, 216, 0.6) !important;
+    }
+</style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+  
+  <header class="locked-banner-dark">
+    <a href="../CLAIMS_SUITE_MASTER_VIEWER.html" class="lb-brand-lockup">
+      <div class="lb-medallion">
+        <img src="../assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png" alt="AI Agent Angel" />
+      </div>
+      <div>
+        <div class="lb-wordmark-row">
+          <span class="lb-wm-ai">AI</span>
+          <span class="lb-wm-agent">Agent&#8201;Angel</span>
+          <span class="lb-dotcom-pill">.com</span>
+        </div>
+        <div class="lb-tagline-row">
+          <span class="alw">Always</span> There &middot; <span class="alw">Always</span> Listening &middot; <span class="alw">Always</span> Helpful
+        </div>
+      </div>
+    </a>
+    <nav class="lb-nav-cluster">
+      <a href="../v1_regional_tpa/cat_fnol_surge.html" class="lb-nav-pill">
+        <span class="np-t">FNOL Voice/Webchat Bot</span>
+        <span class="np-s">24/7 Claims Intake</span>
+      </a>
+      <a href="../CLAIMS_SUITE_MASTER_VIEWER.html" class="lb-nav-pill">
+        <span class="np-t">AxiRate&trade;</span>
+        <span class="np-s">100% Call Auditing</span>
+      </a>
+      <a href="../v3_axirate_siu_qa/siu_fraud_radar.html" class="lb-nav-pill active">
+        <span class="np-t">Claim Support Suite</span>
+        <span class="np-s">File &amp; Report Prep</span>
+      </a>
+      <a href="../index.html" class="lb-home-pill">&#127968; Home</a>
+      <a href="../v2_national_carrier/bilingual_parity_intake.html" class="lb-lang-pill">
+        <span class="act">EN</span><span class="sep">|</span><span>ES</span>
+      </a>
+      <a href="tel:+14699166767" class="lb-cta-demo">
+        <span class="cd-top">Live Demo</span>
+        <span class="cd-bot">(469) 916-6767</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <section class="midnight-card hero-fold-card" style="padding:22px 24px; min-height:572px; margin-bottom:118px;">
+      <div class="hero-2col" style="grid-template-columns:0.96fr 1.04fr; align-items:center; gap:20px;">
+        <div style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+          <div>
+            <div class="eyebrow-badge" style="margin-bottom:6px; font-size:0.68rem; padding:3px 10px;">HARD-DOLLAR LEAKAGE RECOVERY & AXIRATE™ ROI</div>
+            <h1 class="hero-headline" style="font-size:1.65rem; line-height:1.15; margin-bottom:8px;">See Every Dollar Hidden Inside the 94%–98% of Calls You Currently Never Hear.</h1>
+            <p class="hero-sub" style="font-size:0.86rem; line-height:1.42; margin-bottom:10px;">Quantifies annual savings from catching missed subrogation, preventing TX Ins. Code §542 penalties, and flagging likely total losses on Day 1.</p>
+            <div class="kpi-strip" style="margin-top:8px; gap:8px;">
+              
+                <div class="kpi-box" style="padding:8px 6px;">
+                  <div class="kpi-val" style="font-size:1.1rem;">100%</div>
+                  <div class="kpi-lbl" style="font-size:0.7rem;">Calls Scored vs. 2%–6%</div>
+                </div>
+                <div class="kpi-box" style="padding:8px 6px;">
+                  <div class="kpi-val" style="font-size:1.1rem;">18% Avg</div>
+                  <div class="kpi-lbl" style="font-size:0.7rem;">Penalty Interest Avoided (§542)</div>
+                </div>
+                <div class="kpi-box" style="padding:8px 6px;">
+                  <div class="kpi-val" style="font-size:1.1rem;">Day 1</div>
+                  <div class="kpi-lbl" style="font-size:0.7rem;">Likely Total Loss Flagged</div>
+                </div>
+                <div class="kpi-box" style="padding:8px 6px;">
+                  <div class="kpi-val" style="font-size:1.1rem;">12x–28x</div>
+                  <div class="kpi-lbl" style="font-size:0.7rem;">First-Year Carrier ROI</div>
+                </div>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:8px; margin-top:6px;">
+            <a href="tel:+14699166767" class="btn-primary" style="background:var(--emerald); color:#052E16; border-color:#86EFAC; padding:8px 12px; font-size:0.78rem;">&#128222; Call (469) 916-6767 Live Demo</a>
+            <a href="#specialist-flip-cards" class="btn-primary" style="padding:8px 12px; font-size:0.78rem;">&darr; Interactive Module Cards</a>
+            <a href="#how-it-works-flip-section" class="btn-outline" style="padding:8px 11px; font-size:0.76rem;">&darr; How It Works (5 Flip Cards)</a>
+            <a href="#axirate-comparison" class="btn-outline" style="padding:8px 11px; font-size:0.76rem;">&darr; 100% vs. 2%&ndash;6% Matrix</a>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div style="background:#091330; border-radius:12px; border:2px solid var(--periwinkle); overflow:hidden; box-shadow:0 10px 24px rgba(0,0,0,0.45); display:flex; align-items:center; justify-content:center;">
+            <img src="../assets/HERO_DESK_WORKING_CALL_STACK_2026.png" alt="AxiRate™ 100% Call Review & SIU Leakage Recovery Calculator" style="width:100%; max-height:390px; height:auto; object-fit:contain; display:block;" />
+          </div>
+          <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; background:rgba(19,31,71,0.92); padding:6px 10px; border-radius:9px; border:1px solid rgba(147,173,255,0.35); font-size:0.75rem;">
+            <span style="color:#A7F3D0; font-weight:800;">● 100% Calls Audited (&lt;5s) &middot; Preliminary &sect;4101 Conduit</span>
+            <a href="../v3_axirate_siu_qa/axirate_108_rules_matrix.html" style="color:var(--periwinkle-soft); font-weight:800; text-decoration:none;">Explore All 108 Rules &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slate-card" id="specialist-flip-cards" style="scroll-margin-top:80px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <h2 style="font-size:1.45rem; color:var(--midnight); font-family:'Barlow',sans-serif; margin-bottom:0;">
+          How AxiRate™ Pays for Itself in Week 1 (Interactive Flip-Cards &mdash; Click Any Card for Technical &amp; Statutory Details)
+        </h2>
+        <span class="eyebrow-badge" style="background:var(--midnight); color:var(--periwinkle-soft); margin-bottom:0;">CLICK CARDS TO FLIP 180&deg;</span>
+      </div>
+      <div class="three-col-cards">
+        
+          <div class="flip-card" style="height:240px;" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front" style="justify-content:space-between;">
+                <div>
+                  <div class="eyebrow-badge">MISSED RED FLAGS CAUGHT</div>
+                  <h3 style="font-size:1.12rem; color:#F8FAFC; margin-bottom:8px;">6% of Calls Contain High-Cost Red Flags</h3>
+                  <p style="font-size:0.88rem; color:var(--platinum);">Under 2%–6% random sampling, 94% of red-flag calls go unheard. AxiRate™ catches 100% of them in under 5 seconds.</p>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(147,173,255,0.28); padding-top:8px; font-size:0.76rem; font-weight:800; color:var(--periwinkle-soft);">
+                  <span>Pillar Module 01</span>
+                  <span>Flip for Execution Details &rarr;</span>
+                </div>
+              </div>
+              <div class="flip-back" style="justify-content:space-between;">
+                <div>
+                  <div class="eyebrow-badge" style="border-color:#22C55E; color:#A7F3D0;">MISSED RED FLAGS CAUGHT &middot; LIVE TELEMETRY SPEC</div>
+                  <h4 style="font-size:1.02rem; color:#F8FAFC; margin-bottom:6px;">6% of Calls Contain High-Cost Red Flags &mdash; Verified Output</h4>
+                  <p style="font-size:0.82rem; color:var(--platinum); margin-bottom:6px;">Under 2%–6% random sampling, 94% of red-flag calls go unheard. AxiRate™ catches 100% of them in under 5 seconds.</p>
+                  <div style="background:rgba(9,17,44,0.85); border:1px solid rgba(147,173,255,0.35); border-radius:8px; padding:8px; font-size:0.76rem; color:#A7F3D0;">
+                    &bull; Audited across 72 Live Call + 36 Holistic File Rules (108 Total)<br/>
+                    &bull; Stamped <code>Record Type: Preliminary</code> (TX Ins. Code &sect;4101)
+                  </div>
+                </div>
+                <div style="text-align:right; font-size:0.75rem; font-weight:800; color:var(--periwinkle-soft);">&larr; Flip Back</div>
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" style="height:240px;" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front" style="justify-content:space-between;">
+                <div>
+                  <div class="eyebrow-badge">TARGETED 2-MIN COACHING</div>
+                  <h3 style="font-size:1.12rem; color:#F8FAFC; margin-bottom:8px;">12% Coaching Clips Without Full-Call Listening</h3>
+                  <p style="font-size:0.88rem; color:var(--platinum);">QA managers jump straight to the exact timestamp where an adjuster missed a subrogation or total-loss question.</p>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(147,173,255,0.28); padding-top:8px; font-size:0.76rem; font-weight:800; color:var(--periwinkle-soft);">
+                  <span>Pillar Module 02</span>
+                  <span>Flip for Execution Details &rarr;</span>
+                </div>
+              </div>
+              <div class="flip-back" style="justify-content:space-between;">
+                <div>
+                  <div class="eyebrow-badge" style="border-color:#22C55E; color:#A7F3D0;">TARGETED 2-MIN COACHING &middot; LIVE TELEMETRY SPEC</div>
+                  <h4 style="font-size:1.02rem; color:#F8FAFC; margin-bottom:6px;">12% Coaching Clips Without Full-Call Listening &mdash; Verified Output</h4>
+                  <p style="font-size:0.82rem; color:var(--platinum); margin-bottom:6px;">QA managers jump straight to the exact timestamp where an adjuster missed a subrogation or total-loss question.</p>
+                  <div style="background:rgba(9,17,44,0.85); border:1px solid rgba(147,173,255,0.35); border-radius:8px; padding:8px; font-size:0.76rem; color:#A7F3D0;">
+                    &bull; Audited across 72 Live Call + 36 Holistic File Rules (108 Total)<br/>
+                    &bull; Stamped <code>Record Type: Preliminary</code> (TX Ins. Code &sect;4101)
+                  </div>
+                </div>
+                <div style="text-align:right; font-size:0.75rem; font-weight:800; color:var(--periwinkle-soft);">&larr; Flip Back</div>
+              </div>
+            </div>
+          </div>
+          <div class="flip-card" style="height:240px;" onclick="this.classList.toggle('flipped')">
+            <div class="flip-inner">
+              <div class="flip-front" style="justify-content:space-between;">
+                <div>
+                  <div class="eyebrow-badge">TOTAL LOSS & TOW SAVINGS</div>
+                  <h3 style="font-size:1.12rem; color:#F8FAFC; margin-bottom:8px;">Day-1 Total Loss Flag + Automated Tow Dispatch</h3>
+                  <p style="font-size:0.88rem; color:var(--platinum);">Eliminates weeks of unnecessary tow storage charges while enforcing the >20-day policy limit adjuster review.</p>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(147,173,255,0.28); padding-top:8px; font-size:0.76rem; font-weight:800; color:var(--periwinkle-soft);">
+                  <span>Pillar Module 03</span>
+                  <span>Flip for Execution Details &rarr;</span>
+                </div>
+              </div>
+              <div class="flip-back" style="justify-content:space-between;">
+                <div>
+                  <div class="eyebrow-badge" style="border-color:#22C55E; color:#A7F3D0;">TOTAL LOSS & TOW SAVINGS &middot; LIVE TELEMETRY SPEC</div>
+                  <h4 style="font-size:1.02rem; color:#F8FAFC; margin-bottom:6px;">Day-1 Total Loss Flag + Automated Tow Dispatch &mdash; Verified Output</h4>
+                  <p style="font-size:0.82rem; color:var(--platinum); margin-bottom:6px;">Eliminates weeks of unnecessary tow storage charges while enforcing the >20-day policy limit adjuster review.</p>
+                  <div style="background:rgba(9,17,44,0.85); border:1px solid rgba(147,173,255,0.35); border-radius:8px; padding:8px; font-size:0.76rem; color:#A7F3D0;">
+                    &bull; Audited across 72 Live Call + 36 Holistic File Rules (108 Total)<br/>
+                    &bull; Stamped <code>Record Type: Preliminary</code> (TX Ins. Code &sect;4101)
+                  </div>
+                </div>
+                <div style="text-align:right; font-size:0.75rem; font-weight:800; color:var(--periwinkle-soft);">&larr; Flip Back</div>
+              </div>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    
+    <!-- DIRECTIVE F12: INTERACTIVE 3D "HOW IT WORKS" FLIP-CARDS (3 ON TOP / 2 CENTERED ON BOTTOM — FLIP FOR DETAILS) -->
+    <section class="slate-card" id="how-it-works-flip-section">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+        <div>
+          <div class="eyebrow-badge" style="background:var(--midnight); color:var(--periwinkle-soft);">INTERACTIVE 3D HOW IT WORKS &middot; CLICK ANY CARD TO FLIP FOR DETAILS</div>
+          <h2 style="font-size:1.5rem; color:var(--midnight); font-family:'Barlow',sans-serif; font-weight:800; margin-top:4px;">
+            How AIAgentAngel.com &amp; AxiRate&trade; Work From Ring 1 to 108-Point File Audit (3-Top / 2-Bottom Flip Matrix)
+          </h2>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn-primary" style="padding:8px 14px; font-size:0.8rem;" onclick="document.querySelectorAll('.hiw-flip-card').forEach(c=>c.classList.add('flipped'))">Flip All Cards to Details &rarr;</button>
+          <button type="button" class="btn-outline" style="padding:8px 14px; font-size:0.8rem; background:var(--midnight); color:#FFF;" onclick="document.querySelectorAll('.hiw-flip-card').forEach(c=>c.classList.remove('flipped'))">Reset Front Views</button>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(6, 1fr); gap:16px;">
+        
+        <div class="flip-card hiw-flip-card" style="height:265px; grid-column: span 2;" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front" style="justify-content:space-between;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                  <span class="eyebrow-badge" style="margin-bottom:0;">STEP 01 · RING-1 VOICE & WEBCHAT</span>
+                  <span style="background:rgba(34,197,94,0.18); border:1px solid #22C55E; color:#A7F3D0; font-size:0.72rem; font-weight:800; padding:3px 9px; border-radius:999px;">< 350ms Latency</span>
+                </div>
+                <h3 style="font-size:1.15rem; color:#F8FAFC; font-family:'Barlow',sans-serif; font-weight:800; margin-bottom:8px;">0.0s Ring-1 Pickup & Loss-Type Triage</h3>
+                <p style="font-size:0.86rem; color:var(--platinum); line-height:1.45;">Answers 100% of FNOL calls on the 1st ring in English or Spanish with zero hold queue.</p>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(147,173,255,0.28); padding-top:10px; font-size:0.78rem; font-weight:800; color:var(--periwinkle-soft);">
+                <span>Visual Stage 1 of 5</span>
+                <span>Click to Flip for Details &rarr;</span>
+              </div>
+            </div>
+            <div class="flip-back" style="justify-content:space-between;">
+              <div>
+                <div style="font-size:0.72rem; font-weight:900; color:#A7F3D0; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4px;">STEP 01 · RING-1 VOICE & WEBCHAT &middot; DETAILED EXECUTION</div>
+                <h4 style="font-size:1.02rem; color:#F8FAFC; margin-bottom:8px;">Spoken Triage & Statutory Firewall (TX §4101)</h4>
+                <ul style="padding-left:16px; font-size:0.8rem; color:var(--platinum); line-height:1.42; display:flex; flex-direction:column; gap:5px;">
+                  <li>Identifies AI Agent&#8201;Angel immediately and stamps Record Type: Preliminary.</li><li>Separates parked/catastrophe weather losses (Hail/Wind/Flood exact location) from moving collisions (AX Headed To / Coming From).</li><li>Coaches True 1st Call Resolution (FCR) so adjusters never play phone tag.</li>
+                </ul>
+              </div>
+              <div style="text-align:right; font-size:0.75rem; font-weight:800; color:var(--periwinkle-soft);">
+                &larr; Click to Flip Back
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card hiw-flip-card" style="height:265px; grid-column: span 2;" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front" style="justify-content:space-between;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                  <span class="eyebrow-badge" style="margin-bottom:0;">STEP 02 · IN-CALL 2-WAY SMS & EXIF</span>
+                  <span style="background:rgba(34,197,94,0.18); border:1px solid #22C55E; color:#A7F3D0; font-size:0.72rem; font-weight:800; padding:3px 9px; border-radius:999px;">3.5 Min vs. 4.2 Days</span>
+                </div>
+                <h3 style="font-size:1.15rem; color:#F8FAFC; font-family:'Barlow',sans-serif; font-weight:800; margin-bottom:8px;">5-Photo EXIF & Door-Jamb VIN Barcode</h3>
+                <p style="font-size:0.86rem; color:var(--platinum); line-height:1.45;">Texts a 1-tap camera link while the caller is on the line to lock all 5 verified photos.</p>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(147,173,255,0.28); padding-top:10px; font-size:0.78rem; font-weight:800; color:var(--periwinkle-soft);">
+                <span>Visual Stage 2 of 5</span>
+                <span>Click to Flip for Details &rarr;</span>
+              </div>
+            </div>
+            <div class="flip-back" style="justify-content:space-between;">
+              <div>
+                <div style="font-size:0.72rem; font-weight:900; color:#A7F3D0; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4px;">STEP 02 · IN-CALL 2-WAY SMS & EXIF &middot; DETAILED EXECUTION</div>
+                <h4 style="font-size:1.02rem; color:#F8FAFC; margin-bottom:8px;">5-Photo Forensic Sequence & Total-Loss Flag</h4>
+                <ul style="padding-left:16px; font-size:0.8rem; color:var(--platinum); line-height:1.42; display:flex; flex-direction:column; gap:5px;">
+                  <li>1. Door-Jamb VIN Barcode (decodes exact year, make, model, trim & body dimensions).</li><li>2. Odometer Mileage (grouped with VIN for ACV threshold calculation).</li><li>3. 4-Corners Exterior + 4. Damage Close-Ups + 5. Police Report Card (#CR) / Tow Receipt.</li>
+                </ul>
+              </div>
+              <div style="text-align:right; font-size:0.75rem; font-weight:800; color:var(--periwinkle-soft);">
+                &larr; Click to Flip Back
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card hiw-flip-card" style="height:265px; grid-column: span 2;" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front" style="justify-content:space-between;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                  <span class="eyebrow-badge" style="margin-bottom:0;">STEP 03 · TRUE-SCALE AXI DIAGRAM</span>
+                  <span style="background:rgba(34,197,94,0.18); border:1px solid #22C55E; color:#A7F3D0; font-size:0.72rem; font-weight:800; padding:3px 9px; border-radius:999px;">Expedition vs. RAV4</span>
+                </div>
+                <h3 style="font-size:1.15rem; color:#F8FAFC; font-family:'Barlow',sans-serif; font-weight:800; margin-bottom:8px;">True-Scale Vehicle Collision Vector</h3>
+                <p style="font-size:0.86rem; color:var(--platinum); line-height:1.45;">Draws proportional vehicle body silhouettes and rear-quarter-panel impact vectors live.</p>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(147,173,255,0.28); padding-top:10px; font-size:0.78rem; font-weight:800; color:var(--periwinkle-soft);">
+                <span>Visual Stage 3 of 5</span>
+                <span>Click to Flip for Details &rarr;</span>
+              </div>
+            </div>
+            <div class="flip-back" style="justify-content:space-between;">
+              <div>
+                <div style="font-size:0.72rem; font-weight:900; color:#A7F3D0; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4px;">STEP 03 · TRUE-SCALE AXI DIAGRAM &middot; DETAILED EXECUTION</div>
+                <h4 style="font-size:1.02rem; color:#F8FAFC; margin-bottom:8px;">1:1 VIN-Decoded Body Outlines (Directive F11)</h4>
+                <ul style="padding-left:16px; font-size:0.8rem; color:var(--platinum); line-height:1.42; display:flex; flex-direction:column; gap:5px;">
+                  <li>Distinguishes a 210.0" L x 79.9" W Ford Expedition (3-Row SUV) from a 180.9" L x 73.0" W Toyota RAV4 (2-Row Crossover).</li><li>Plots 5 o'clock / 7 o'clock rear-quarter-panel impact angles and crush height.</li><li>Attaches vector SVG/PNG directly to the ACORD 2 Auto Loss summary.</li>
+                </ul>
+              </div>
+              <div style="text-align:right; font-size:0.75rem; font-weight:800; color:var(--periwinkle-soft);">
+                &larr; Click to Flip Back
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card hiw-flip-card" style="height:265px; grid-column: 2 / span 2;" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front" style="justify-content:space-between;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                  <span class="eyebrow-badge" style="margin-bottom:0;">STEP 04 · AXIRATE™ 72 LIVE CALL QA</span>
+                  <span style="background:rgba(34,197,94,0.18); border:1px solid #22C55E; color:#A7F3D0; font-size:0.72rem; font-weight:800; padding:3px 9px; border-radius:999px;">72 Live Aspects</span>
+                </div>
+                <h3 style="font-size:1.15rem; color:#F8FAFC; font-family:'Barlow',sans-serif; font-weight:800; margin-bottom:8px;">100% Live Call Audit (<5 Seconds)</h3>
+                <p style="font-size:0.86rem; color:var(--platinum); line-height:1.45;">Grades 100% of human CSR and AI calls across 72 live aspects within 5 seconds of hangup.</p>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(147,173,255,0.28); padding-top:10px; font-size:0.78rem; font-weight:800; color:var(--periwinkle-soft);">
+                <span>Visual Stage 4 of 5</span>
+                <span>Click to Flip for Details &rarr;</span>
+              </div>
+            </div>
+            <div class="flip-back" style="justify-content:space-between;">
+              <div>
+                <div style="font-size:0.72rem; font-weight:900; color:#A7F3D0; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4px;">STEP 04 · AXIRATE™ 72 LIVE CALL QA &middot; DETAILED EXECUTION</div>
+                <h4 style="font-size:1.02rem; color:#F8FAFC; margin-bottom:8px;">Isolates 6% Red Flags & 12% Coaching Clips</h4>
+                <ul style="padding-left:16px; font-size:0.8rem; color:var(--platinum); line-height:1.42; display:flex; flex-direction:column; gap:5px;">
+                  <li>Auto-clears the 82% of calls that pass so supervisors stop listening to routine audio.</li><li>Generates 2-minute timestamped coaching slips for the 12% needing expectation/FCR coaching.</li><li>Escalates the 6% statutory (§542), unlicensed promise (§4101), or SIU red flags immediately.</li>
+                </ul>
+              </div>
+              <div style="text-align:right; font-size:0.75rem; font-weight:800; color:var(--periwinkle-soft);">
+                &larr; Click to Flip Back
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card hiw-flip-card" style="height:265px; grid-column: 4 / span 2;" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front" style="justify-content:space-between;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                  <span class="eyebrow-badge" style="margin-bottom:0;">STEP 05 · HOLISTIC FILE & CMS SYNC</span>
+                  <span style="background:rgba(34,197,94,0.18); border:1px solid #22C55E; color:#A7F3D0; font-size:0.72rem; font-weight:800; padding:3px 9px; border-radius:999px;">108 Total Rules</span>
+                </div>
+                <h3 style="font-size:1.15rem; color:#F8FAFC; font-family:'Barlow',sans-serif; font-weight:800; margin-bottom:8px;">+36 Holistic File Audit & Guidewire Sync</h3>
+                <p style="font-size:0.86rem; color:var(--platinum); line-height:1.45;">Cross-checks spoken audio against written ACORD forms, EXIF GPS, and >20-day tow clocks.</p>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(147,173,255,0.28); padding-top:10px; font-size:0.78rem; font-weight:800; color:var(--periwinkle-soft);">
+                <span>Visual Stage 5 of 5</span>
+                <span>Click to Flip for Details &rarr;</span>
+              </div>
+            </div>
+            <div class="flip-back" style="justify-content:space-between;">
+              <div>
+                <div style="font-size:0.72rem; font-weight:900; color:#A7F3D0; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4px;">STEP 05 · HOLISTIC FILE & CMS SYNC &middot; DETAILED EXECUTION</div>
+                <h4 style="font-size:1.02rem; color:#F8FAFC; margin-bottom:8px;">Core Claim System Webhook (<1.8s REST/XML)</h4>
+                <ul style="padding-left:16px; font-size:0.8rem; color:var(--platinum); line-height:1.42; display:flex; flex-direction:column; gap:5px;">
+                  <li>Audits all 36 holistic file rules (spoken vs. written ACORD 1/2/125/126, NOAA hail swath, TPA Bordereau).</li><li>Enforces the >20-day tow storage adjuster escalation before Copart / Shop-of-Choice dispatch.</li><li>Pushes structured JSON/XML via Guidewire ClaimCenter & Core Carrier REST/XML webhooks in <1.8s.</li>
+                </ul>
+              </div>
+              <div style="text-align:right; font-size:0.75rem; font-weight:800; color:var(--periwinkle-soft);">
+                &larr; Click to Flip Back
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIRECTIVE F11 & F12: EMBEDDED AXIRATE™ LIVE DASHBOARD CONSOLE + TRUE-SCALE VEHICLE COLLISION ("AXI") DIAGRAM -->
+    <section class="midnight-card" id="subpage-axirate-dashboard-and-axi-diagram">
+      <div style="display:grid; grid-template-columns:1.05fr 0.95fr; gap:20px; align-items:stretch;">
+        <!-- LEFT: EMBEDDED AXIRATE™ LIVE DASHBOARD CONSOLE -->
+        <div class="matrix-panel" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <span class="eyebrow-badge" style="margin-bottom:0;">AXIRATE™ LIVE QA DASHBOARD CONSOLE (EMBEDDED SUBPAGE VIEW)</span>
+              <span style="font-size:0.74rem; font-weight:800; color:#A7F3D0;">● 100% CALLS AUDITED IN &lt;5 SEC</span>
+            </div>
+            <h3 style="font-size:1.25rem; color:#F8FAFC; font-family:'Barlow',sans-serif; font-weight:800; margin-bottom:6px;">
+              AxiRate&trade; 100% Call &amp; Holistic File Command Console
+            </h3>
+            <p style="font-size:0.84rem; color:var(--platinum); margin-bottom:12px;">
+              Supervisors never waste hours listening to routine calls from 0:00. AxiRate&trade; auto-clears the <strong>82% Clean Calls</strong> and routes only the <strong>12% Coaching Clips (2-min timestamp jumps)</strong> and <strong>6% Critical Red Flags</strong>.
+            </p>
+
+            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-bottom:12px;">
+              <div style="background:rgba(34,197,94,0.16); border:1.5px solid #22C55E; border-radius:10px; padding:10px; text-align:center;">
+                <div style="font-size:1.35rem; font-weight:900; color:#A7F3D0;">82%</div>
+                <div style="font-size:0.74rem; font-weight:800; color:#F8FAFC;">Auto-Cleared Pass</div>
+                <div style="font-size:0.68rem; color:var(--platinum);">Zero supervisor time wasted</div>
+              </div>
+              <div style="background:rgba(59,130,246,0.18); border:1.5px solid #60A5FA; border-radius:10px; padding:10px; text-align:center;">
+                <div style="font-size:1.35rem; font-weight:900; color:#93ADFF;">12%</div>
+                <div style="font-size:0.74rem; font-weight:800; color:#F8FAFC;">2-Min Coaching Clips</div>
+                <div style="font-size:0.68rem; color:var(--platinum);">True FCR &amp; empathy jumps</div>
+              </div>
+              <div style="background:rgba(239,68,68,0.2); border:1.5px solid #F59E0B; border-radius:10px; padding:10px; text-align:center;">
+                <div style="font-size:1.35rem; font-weight:900; color:#FCA5A5;">6%</div>
+                <div style="font-size:0.74rem; font-weight:800; color:#F8FAFC;">Critical Red Flags</div>
+                <div style="font-size:0.68rem; color:var(--platinum);">&sect;542 / &sect;4101 / SIU / &gt;20d Tow</div>
+              </div>
+            </div>
+
+            <div style="background:rgba(9,17,44,0.9); border:1px solid rgba(147,173,255,0.35); border-radius:10px; padding:10px 12px; font-size:0.8rem;">
+              <div style="display:flex; justify-content:space-between; color:var(--periwinkle-soft); font-weight:800; margin-bottom:6px;">
+                <span>LIVE STREAMED AUDIT SLIPS (72 LIVE + 36 HOLISTIC = 108 RULES)</span>
+                <span>Guidewire Webhook: &lt;1.8s</span>
+              </div>
+              <div style="padding:6px 8px; border-left:3px solid #F59E0B; background:rgba(239,68,68,0.12); border-radius:4px; margin-bottom:6px; color:#F8FAFC;">
+                <strong style="color:#FCA5A5;">[RED FLAG &middot; AXI-019 / &sect;4101]</strong> Unverified coverage promise blocked + &gt;20-Day Tow Storage (24 days) escalated to licensed adjuster.
+              </div>
+              <div style="padding:6px 8px; border-left:3px solid #60A5FA; background:rgba(59,130,246,0.12); border-radius:4px; color:#F8FAFC;">
+                <strong style="color:#93ADFF;">[COACHING &middot; TRUE CALL-1 FCR]</strong> Rep coached out of weak closer (<em>&ldquo;call me if you have questions&rdquo;</em>) &rarr; replaced with proactive rental &amp; inspection timeline.
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:12px;">
+            <a href="../v3_axirate_siu_qa/axirate_108_rules_matrix.html" class="btn-primary" style="padding:9px 14px; font-size:0.8rem;">Explore All 108 AxiRate&trade; Rules &rarr;</a>
+            <a href="tel:+14699166767" class="btn-outline" style="padding:9px 14px; font-size:0.8rem;">&#128222; Call (469) 916-6767 Live Demo &rarr;</a>
+          </div>
+        </div>
+
+        <!-- RIGHT: TRUE-SCALE VEHICLE STYLE & SIZE COLLISION ("AXI") DIAGRAM (FORD EXPEDITION VS. TOYOTA RAV4) -->
+        <div class="matrix-panel" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+              <span class="eyebrow-badge" style="margin-bottom:0;">DIRECTIVE F11 &middot; DIAGRAM 1D TRUE-SCALE VEHICLE SILHOUETTES</span>
+              <span style="font-size:0.74rem; font-weight:800; color:var(--periwinkle-soft);">1:1 VIN-Decoded Body Geometry</span>
+            </div>
+            <h3 style="font-size:1.18rem; color:#F8FAFC; font-family:'Barlow',sans-serif; font-weight:800; margin-bottom:6px;">
+              Ford Expedition (210.0&Prime; 3-Row SUV) vs. Toyota RAV4 (180.9&Prime; 2-Row Crossover)
+            </h3>
+            <p style="font-size:0.82rem; color:var(--platinum); margin-bottom:10px;">
+              Axi diagrams never use generic boxes: door-jamb VIN barcode scan renders true-to-scale vehicle body outlines (+29.1&Prime; length delta, 4 vs. 3 window bays) and plots the <strong>5 o&rsquo;clock Rear-Quarter-Panel Impact Vector</strong>.
+            </p>
+            <img src="../../aiagentangel-com/assets/HERO_DESK_WORKING_CALL_STACK_2026.png" alt="True-Scale Vehicle Collision Diagram comparing a 210-inch Ford Expedition 3-Row SUV and a 180.9-inch Toyota RAV4 2-Row Crossover in a Rear-Quarter-Panel Impact" style="width:100%; height:auto; border-radius:10px; border:1.5px solid var(--periwinkle-soft); display:block;" />
+          </div>
+          <div style="margin-top:10px; font-size:0.76rem; color:var(--platinum); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+            <span><strong>V1 Insured:</strong> 2024 Ford Expedition (210.0&Prime;L &times; 79.9&Prime;W)</span>
+            <span><strong>V2 Claimant:</strong> 2024 Toyota RAV4 (180.9&Prime;L &times; 73.0&Prime;W)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="midnight-card single-scroll-section" id="axirate-comparison" style="padding:18px 22px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+        <div>
+          <h2 style="font-size:1.52rem; color:#F8FAFC; font-family:'Barlow',sans-serif; font-weight:800; margin-bottom:3px; line-height:1.15;">
+            AxiRate™ 100% Live Call &amp; Holistic File Audits vs. Normal Carrier 2%&ndash;6% Random Sampling
+          </h2>
+          <p style="color:var(--platinum); font-size:0.84rem; margin:0; line-height:1.35;">
+            Manual QA samples only 2%&ndash;6% of calls (leaving 94%&ndash;98% unheard). AxiRate™ scores <strong>100% of calls in &lt;5s across 72 Live Rules + 36 Holistic File Rules (108 Total: 65 CS Coaching &amp; 43 Critical Red Flags)</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="matrix-split-grid" style="margin-top:8px; gap:14px;">
+        <!-- LEFT 10x10 (100 CALLS): STANDARD CARRIER 2%-6% RANDOM SAMPLING -->
+        <div class="matrix-panel" style="padding:12px;">
+          <div class="matrix-panel-header" style="margin-bottom:8px; padding-bottom:6px;">
+            <div>
+              <div style="font-size:0.78rem; font-weight:900; color:#F8FAFC; letter-spacing:0.01em;">STANDARD CARRIER QA: 2%&ndash;6% OF CALLS AUDITED (10&times;10)</div>
+              <div style="font-size:0.71rem; color:#FCA5A5; font-weight:700;">94%&ndash;98% of Calls Go Completely Unheard &mdash; Red Flags &amp; Coaching Needs Missed</div>
+            </div>
+            <span style="background:rgba(185,28,28,0.35); border:1px solid #F59E0B; color:#FECACA; font-size:0.68rem; font-weight:900; padding:3px 8px; border-radius:6px; white-space:nowrap;">96% UNHEARD</span>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(10, 1fr); gap:4px;">
+            <div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard-coach">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-missed-flag">MISSED FLAG</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-audited-dull">AUDITED</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard-coach">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-missed-flag">MISSED FLAG</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard-coach">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-missed-flag">MISSED FLAG</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-audited-dull">AUDITED</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard-coach">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-missed-flag">MISSED FLAG</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard-coach">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-audited-dull">AUDITED</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-missed-flag">MISSED FLAG</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard-coach">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-audited-dull">AUDITED</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-missed-flag">MISSED FLAG</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div><div class="m-cell10 cell-unheard">UNHEARD</div>
+          </div>
+        </div>
+
+        <!-- RIGHT 10x10 (100 CALLS): AIAGENTANGEL.COM 100% AUDITED LIVE -->
+        <div class="matrix-panel" style="padding:12px;">
+          <div class="matrix-panel-header" style="margin-bottom:8px; padding-bottom:6px;">
+            <div>
+              <div style="font-size:0.78rem; font-weight:900; color:#F8FAFC; letter-spacing:0.01em;">AIAGENTANGEL.COM: 100% OF CALLS AUDITED LIVE (10&times;10)</div>
+              <div style="font-size:0.71rem; color:#A7F3D0; font-weight:700;">Every Inbound Call Scored in &lt;5s &mdash; Every Coaching Opportunity &amp; Red Flag Caught</div>
+            </div>
+            <span style="background:rgba(21,128,61,0.42); border:1px solid #22C55E; color:#A7F3D0; font-size:0.68rem; font-weight:900; padding:3px 8px; border-radius:6px; white-space:nowrap;">100% AUDITED (&lt;5S)</span>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(10, 1fr); gap:4px;">
+            <div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-coach">COACHING</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-redflag">RED FLAG</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-coach">COACHING</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-coach">COACHING</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-redflag">RED FLAG</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-coach">COACHING</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-coach">COACHING</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-redflag">RED FLAG</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-coach">COACHING</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-coach">COACHING</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-redflag">RED FLAG</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-coach">COACHING</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-coach">COACHING</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-coach">COACHING</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-redflag">RED FLAG</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-coach">COACHING</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-coach">COACHING</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-redflag">RED FLAG</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div><div class="m-cell10 cell-pass">PASS</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; margin-top:10px;">
+        <div class="kpi-box" style="padding:8px 10px; display:flex; align-items:center; justify-content:space-between; text-align:left;">
+          <span style="font-size:1.15rem; font-weight:900; color:#A7F3D0;">82 / 100</span>
+          <span style="font-size:0.7rem; color:var(--platinum); line-height:1.2;"><strong>Auto-Cleared (PASS)</strong><br/>0 Min Supervisor Waste</span>
+        </div>
+        <div class="kpi-box" style="padding:8px 10px; display:flex; align-items:center; justify-content:space-between; text-align:left;">
+          <span style="font-size:1.15rem; font-weight:900; color:#93ADFF;">12 / 100</span>
+          <span style="font-size:0.7rem; color:var(--platinum); line-height:1.2;"><strong>Coaching Needed</strong><br/>2-Min Timestamped Clips</span>
+        </div>
+        <div class="kpi-box" style="padding:8px 10px; display:flex; align-items:center; justify-content:space-between; text-align:left;">
+          <span style="font-size:1.15rem; font-weight:900; color:#FCA5A5;">6 / 100</span>
+          <span style="font-size:0.7rem; color:var(--platinum); line-height:1.2;"><strong>Red Flag Caught</strong><br/>SIU, DOI &amp; TIC §542/§4101</span>
+        </div>
+        <div class="kpi-box" style="padding:8px 10px; display:flex; align-items:center; justify-content:space-between; text-align:left;">
+          <span style="font-size:1.05rem; font-weight:900; color:#F8FAFC;">2%&ndash;6% &rarr; 100%</span>
+          <span style="font-size:0.7rem; color:var(--platinum); line-height:1.2;"><strong>Full Book Audited</strong><br/>72 Live + 36 File Rules</span>
+        </div>
+      </div>
+
+      <div style="margin-top:8px; padding-top:8px; border-top:1px solid rgba(147,173,255,0.22); font-size:0.72rem; color:#CBD5E1; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+        <span><strong>Regulatory Notice:</strong> <code>Record Type: Preliminary</code> &mdash; Texas Insurance Code §4101.001(a)(1)(G) Administrative Communications &amp; Intake Conduit.</span>
+        <span>All formal coverage, fault, liability, and policy storage limit decisions belong exclusively to licensed insurer adjusters.</span>
+      </div>
+    </section>
+  </main>
+
+  <div id="aa-live-demo-modal" onclick="if(event.target===this)closeLiveDemoModal()" style="display:none; position:fixed; inset:0; z-index:99999; background:rgba(7,14,38,0.88); backdrop-filter:blur(6px); align-items:center; justify-content:center; padding:20px;">
+    <div style="background:linear-gradient(155deg, #0F1E4A, #131F47); border:2px solid #93ADFF; border-radius:18px; max-width:680px; width:100%; padding:22px 24px; box-shadow:0 24px 60px rgba(0,0,0,0.75); color:#F8FAFC; position:relative;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(147,173,255,0.3); padding-bottom:12px; margin-bottom:14px;">
+        <div>
+          <span style="background:rgba(34,197,94,0.2); border:1px solid #22C55E; color:#A7F3D0; font-size:0.72rem; font-weight:900; padding:3px 10px; border-radius:999px; letter-spacing:0.05em;">LIVE FNOL 24/7 VOICE &amp; QR DEMO</span>
+          <h3 style="font-family:'Barlow',sans-serif; font-size:1.35rem; font-weight:800; color:#FFFFFF; margin-top:6px;">&ldquo;I&rsquo;m Agent&#8201;Angel, your always there and listening Claims Specialist&rdquo;</h3>
+        </div>
+        <button type="button" onclick="closeLiveDemoModal()" style="background:#1B2C62; border:1.5px solid #93ADFF; color:#FFFFFF; border-radius:8px; padding:6px 12px; font-weight:900; cursor:pointer;">&#10005; Close</button>
+      </div>
+      <div style="border-radius:12px; overflow:hidden; border:1.5px solid #4F6BD8; margin-bottom:14px; background:#091330;">
+        <img src="../assets/HERO_DESK_10S_ANGEL_TURN_DEMO_2026.png" alt="Demo Me Now — Scan QR or Call (469) 916-6767" style="width:100%; max-height:310px; object-fit:contain; display:block;" />
+      </div>
+      <div style="display:grid; grid-template-columns:1.15fr 0.85fr; gap:12px; align-items:center;">
+        <div style="background:rgba(9,19,48,0.9); border:1.5px solid #22C55E; border-radius:12px; padding:12px 14px;">
+          <div style="font-size:0.74rem; font-weight:800; color:#A7F3D0; letter-spacing:0.04em;">CALL OR SCAN FROM YOUR SMARTPHONE (24/7 LIVE FNOL)</div>
+          <div style="font-family:'Barlow',sans-serif; font-size:1.55rem; font-weight:900; color:#FFFFFF; margin:2px 0 4px;">(469) 916-6767</div>
+          <div style="font-size:0.76rem; color:#CBD5E1;">Point your phone camera at the QR code above or dial <strong>+1 (469) 916-6767</strong> to test live multi-turn FNOL intake &amp; 2-way SMS photo capture.</div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button type="button" id="aa-modal-speak-btn" onclick="playAgentAngelVoiceGreeting()" style="background:linear-gradient(180deg, #10B981, #059669); color:#FFFFFF; border:2px solid #A7F3D0; border-radius:10px; padding:10px 14px; font-weight:900; font-size:0.84rem; cursor:pointer; box-shadow:0 6px 16px rgba(16,185,129,0.35);">&#128266; Hear Agent&#8201;Angel Speak Live</button>
+          <button type="button" id="aa-modal-copy-btn" onclick="copyLiveDemoPhone()" style="background:#1B2C62; color:#F8FAFC; border:1.5px solid #93ADFF; border-radius:10px; padding:9px 14px; font-weight:800; font-size:0.82rem; cursor:pointer;">&#128203; Copy (469) 916-6767</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    function openLiveDemoModal(ev) {
+      if (ev) ev.preventDefault();
+      if (typeof setHeroMediaMode === 'function') {
+        setHeroMediaMode('turn');
+      }
+      var m = document.getElementById('aa-live-demo-modal');
+      if (m) m.style.display = 'flex';
+      playAgentAngelVoiceGreeting();
+    }
+    function closeLiveDemoModal() {
+      var m = document.getElementById('aa-live-demo-modal');
+      if (m) m.style.display = 'none';
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+    }
+    function copyLiveDemoPhone() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText('+14699166767').catch(function(){});
+      }
+      var btn = document.getElementById('aa-modal-copy-btn');
+      if (btn) {
+        btn.textContent = 'Copied +1 (469) 916-6767!';
+        setTimeout(function(){ btn.textContent = 'Copy (469) 916-6767'; }, 2400);
+      }
+    }
+    function playAgentAngelVoiceGreeting() {
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance("I'm Agent Angel, your always there and listening Claims Specialist. Call me at 4 6 9, 9 1 6, 6 7 6 7, or scan the QR code on screen to demo live 24 7 FNOL claims intake right now.");
+        u.rate = 1.0;
+        u.pitch = 1.05;
+        var voices = window.speechSynthesis.getVoices() || [];
+        var preferred = voices.find(function(v){ return /Zira|Samantha|Aria|Jenny|Google US English|Female/i.test(v.name); });
+        if (preferred) u.voice = preferred;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+      if (!isMobile) {
+        document.querySelectorAll('a[href^="tel:"]').forEach(function(a) {
+          a.addEventListener('click', openLiveDemoModal);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

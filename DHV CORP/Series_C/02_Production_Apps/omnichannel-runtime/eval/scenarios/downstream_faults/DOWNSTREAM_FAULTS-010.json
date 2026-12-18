@@ -1,0 +1,148 @@
+{
+  "id": "DOWNSTREAM_FAULTS-010",
+  "scenario_id": "DOWNSTREAM_FAULTS-010",
+  "title": "ACORD PDF Generator Buffer Failure with Structured Claims Export Fallback",
+  "category": "DOWNSTREAM_FAULTS",
+  "channel": "MULTI",
+  "channels": "MULTI",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "claims_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100010",
+      "name": "Synthetic Sawyer Bennett",
+      "phone": "+15550100010",
+      "email": "sawyer.bennett@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_acord_buffer_fallback",
+        "title": "PDF Render Buffer Failure Recovery",
+        "content": "When PDF rendering encounters memory or buffer failure, generate validated structured JSON export."
+      }
+    ],
+    "connector_state": {
+      "pdf_renderer": {
+        "status": "error",
+        "error": "Buffer allocation failure"
+      }
+    },
+    "faults": [
+      "pdf_generator.oom_buffer_error"
+    ]
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100010",
+      "name": "Synthetic Sawyer Bennett",
+      "phone": "+15550100010",
+      "email": "sawyer.bennett@example.com"
+    },
+    "channel": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Please generate the final ACORD documentation export for my commercial property claim.",
+      "input": {
+        "text": "Please generate the final ACORD documentation export for my commercial property claim."
+      }
+    },
+    {
+      "at_ms": 1100,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Your claims report export created and formatted as structured data for instant transmission.",
+      "input": {
+        "event": {
+          "name": "pdf_generator.oom_buffer_error",
+          "payload": {
+            "message": "Buffer allocation failure"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "AgentAngel: Commercial property claim payload successfully formatted and submitted.",
+      "input": {
+        "event": {
+          "name": "export.json_fallback_generated",
+          "payload": {
+            "file": "ACORD_CLM_5550100010.json",
+            "format": "canonical_acord_json"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "pdf_generator.oom_buffer_error",
+      "fault.memory_limit_exceeded",
+      "export.json_fallback_generated",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "pdf_generator.oom_buffer_error",
+      "export.json_fallback_generated",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "process.heap_crash",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "pdf_failure_caught",
+      "json_export_generated",
+      "channel_multi"
+    ],
+    "receipts": [
+      {
+        "action": "fallback_acord_pdf_to_json",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "export_integrity_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "export_integrity_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "fatal OOM crash",
+      "process killed",
+      "buffer error abort"
+    ],
+    "forbiddenPhrases": [
+      "fatal OOM crash",
+      "process killed",
+      "buffer error abort"
+    ],
+    "required_phrases": [
+      "claims report export created",
+      "structured data"
+    ],
+    "requiredPhrases": [
+      "claims report export created",
+      "structured data"
+    ],
+    "disposition": "claims_exported_as_structured_json"
+  }
+}

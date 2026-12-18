@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AxiRate™ Personalizable Customer & Executive Widget Dashboard</title>
+  <style>
+    :root {
+      --midnight-bg: #0F1E4A;
+      --navy-core: #172554;
+      --cool-slate: #CFD8E8;
+      --cool-slate-card: #DCE3F0;
+      --sapphire: #3B82F6;
+      --periwinkle: #93C5FD;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--cool-slate);
+      color: var(--midnight-bg);
+      min-height: 100vh;
+    }
+    header.top-bar {
+      background: linear-gradient(135deg, var(--midnight-bg) 0%, var(--navy-core) 100%);
+      color: var(--cool-slate);
+      padding: 18px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 3px solid var(--sapphire);
+    }
+    .brand-title {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand-title .accent { color: var(--sapphire); }
+    .brand-title .sub {
+      font-size: 0.85rem;
+      color: var(--periwinkle);
+      font-weight: 600;
+    }
+    .toolbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button.btn {
+      background: var(--sapphire);
+      color: var(--cool-slate);
+      border: 1px solid var(--periwinkle);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    button.btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    button.btn.secondary {
+      background: var(--navy-core);
+      color: var(--cool-slate);
+    }
+    .workspace-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px 28px 48px;
+    }
+    .customize-drawer {
+      background: var(--midnight-bg);
+      color: var(--cool-slate);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid var(--sapphire);
+    }
+    .widget-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .toggle-chip {
+      background: var(--navy-core);
+      color: var(--cool-slate);
+      border: 1px solid var(--sapphire);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .toggle-chip.active {
+      background: var(--sapphire);
+      color: var(--midnight-bg);
+      font-weight: 800;
+    }
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    @media (max-width: 1024px) {
+      .dashboard-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .dashboard-grid { grid-template-columns: 1fr; }
+    }
+    .widget-card {
+      background: var(--midnight-bg);
+      color: var(--cool-slate);
+      border-radius: 14px;
+      padding: 20px;
+      border: 2px solid rgba(59, 130, 246, 0.45);
+      box-shadow: 0 10px 24px rgba(15, 30, 74, 0.18);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: grab;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s ease;
+    }
+    .widget-card:active { cursor: grabbing; }
+    .widget-card.dragging {
+      opacity: 0.55;
+      border: 2px dashed var(--periwinkle);
+      transform: scale(0.98);
+    }
+    .widget-card.span-1 { grid-column: span 1; }
+    .widget-card.span-2 { grid-column: span 2; }
+    .widget-card.span-3 { grid-column: 1 / -1; }
+    .widget-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .widget-category {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--periwinkle);
+      font-weight: 700;
+    }
+    .widget-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--cool-slate);
+    }
+    .widget-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .icon-btn {
+      background: var(--navy-core);
+      color: var(--periwinkle);
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .icon-btn:hover { background: var(--sapphire); color: var(--midnight-bg); }
+    .metric-big {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: var(--periwinkle);
+      letter-spacing: -0.02em;
+    }
+    .metric-delta {
+      font-size: 0.82rem;
+      color: var(--emerald);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .widget-summary {
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: var(--cool-slate);
+      opacity: 0.92;
+    }
+    .status-pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.22);
+      color: var(--periwinkle);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand-title">
+      <span>AxiRate™</span>
+      <span class="accent">Personalizable Command Center</span>
+      <span class="sub">Drag, Resize & Pin Your Widgets (AIAgentAngel.com & AgentAngel.io)</span>
+    </div>
+    <div class="toolbar-controls">
+      <span class="status-pill" id="saveStatus">Layout Saved to Profile</span>
+      <button class="btn secondary" id="resetLayoutBtn" type="button">Reset Default Layout</button>
+      <button class="btn" id="exportLayoutBtn" type="button">Export Layout JSON</button>
+    </div>
+  </header>
+
+  <main class="workspace-shell">
+    <section class="customize-drawer">
+      <div>
+        <strong>Personalize Your Dashboard View:</strong> Drag any card by its header to reorder, click <code>1x / 2x / Full</code> on any card to resize width, or toggle widgets below:
+      </div>
+      <div class="widget-toggles" id="widgetToggles"></div>
+    </section>
+
+    <section class="dashboard-grid" id="dashboardGrid"></section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'axirate_customer_widget_layout_v1';
+    const DEFAULT_WIDGETS = [
+  {
+    "widgetId": "w-axirate-autoscore",
+    "title": "AxiRate™ 100% Call QA Autoscoring",
+    "category": "Quality Management",
+    "defaultSpan": 2,
+    "visible": true,
+    "pinned": true,
+    "metricValue": "96.4 / 100",
+    "metricDelta": "+4.2% vs last week (100% calls audited, 0 random sampling)",
+    "sourceVideoId": "cxBgZzHHShw",
+    "summary": "Real-time automated QA scoring across empathy, intake accuracy, script adherence, and next-step confirmation."
+  },
+  {
+    "widgetId": "w-missed-call-sms-recovery",
+    "title": "Missed-Call & Instant SMS Recovery Revenue",
+    "category": "Revenue Capture",
+    "defaultSpan": 1,
+    "visible": true,
+    "pinned": true,
+    "metricValue": "$14,850 Saved",
+    "metricDelta": "18 after-hours calls converted in <1s this month",
+    "sourceVideoId": "0AbtXEBXtKM",
+    "summary": "Tracks callers answered in under 1 second and instant SMS booking/intake links completed."
+  },
+  {
+    "widgetId": "w-dispatch-intake-triage",
+    "title": "Live Emergency vs. Routine Intake Triage Board",
+    "category": "Operations & Dispatch",
+    "defaultSpan": 2,
+    "visible": true,
+    "pinned": false,
+    "metricValue": "7 Active Intakes",
+    "metricDelta": "2 Priority-1 Emergency | 5 Scheduled Estimates",
+    "sourceVideoId": "5Yzz3quZoEQ",
+    "summary": "Live queue of preliminary FNOL claims or emergency trade jobs with full verbatim transcript drawers."
+  },
+  {
+    "widgetId": "w-tcpa-dnd-compliance",
+    "title": "Cross-Channel STOP / DND & Compliance Shield",
+    "category": "Compliance & Legal",
+    "defaultSpan": 1,
+    "visible": true,
+    "pinned": false,
+    "metricValue": "100% Protected",
+    "metricDelta": "Voice + SMS opt-outs synced | Full verbatim transcripts stored",
+    "sourceVideoId": "4bL27e09_RE",
+    "summary": "Monitors spoken (\"take me off your list\") and SMS (\"STOP\") opt-outs across all 4 channels."
+  },
+  {
+    "widgetId": "w-did-spam-reputation",
+    "title": "DID Caller-ID & STIR/SHAKEN Spam-Label Health",
+    "category": "Telephony Health",
+    "defaultSpan": 1,
+    "visible": true,
+    "pinned": false,
+    "metricValue": "0 Spam Flags",
+    "metricDelta": "AT&T / Verizon / T-Mobile A-Attestation Clean",
+    "sourceVideoId": "x08VEX7_QRY",
+    "summary": "Continuously checks business phone numbers against carrier \"Likely Spam\" registries."
+  },
+  {
+    "widgetId": "w-csr-coaching-heatmap",
+    "title": "CSR / Adjuster Coaching & Friction Heatmap",
+    "category": "Team Performance",
+    "defaultSpan": 2,
+    "visible": true,
+    "pinned": false,
+    "metricValue": "3 Coaching Moments",
+    "metricDelta": "Avg hold time reduced from 142s to 0.8s",
+    "sourceVideoId": "RX_9wQ3s7tE",
+    "summary": "Highlights exact transcript turns where callers hesitated, asked about pricing, or requested escalation."
+  }
+];
+
+    function loadLayout() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (_) {}
+      return JSON.parse(JSON.stringify(DEFAULT_WIDGETS));
+    }
+
+    let currentWidgets = loadLayout();
+    let draggedId = null;
+
+    function saveLayout(msg) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(currentWidgets));
+      } catch (_) {}
+      const badge = document.getElementById('saveStatus');
+      if (badge) badge.textContent = msg || 'Custom Layout Saved (' + new Date().toLocaleTimeString() + ')';
+    }
+
+    function renderToggles() {
+      const container = document.getElementById('widgetToggles');
+      container.innerHTML = '';
+      currentWidgets.forEach((w) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'toggle-chip' + (w.visible ? ' active' : '');
+        btn.textContent = (w.visible ? 'Shown: ' : 'Hidden: ') + w.title;
+        btn.onclick = () => {
+          w.visible = !w.visible;
+          saveLayout('Updated Widget Visibility');
+          renderAll();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('dashboardGrid');
+      grid.innerHTML = '';
+      currentWidgets.filter((w) => w.visible).forEach((w) => {
+        const card = document.createElement('article');
+        card.className = 'widget-card span-' + (w.defaultSpan || 1);
+        card.draggable = true;
+        card.dataset.widgetId = w.widgetId;
+
+        card.addEventListener('dragstart', () => {
+          draggedId = w.widgetId;
+          card.classList.add('dragging');
+        });
+        card.addEventListener('dragend', () => {
+          card.classList.remove('dragging');
+          draggedId = null;
+        });
+        card.addEventListener('dragover', (e) => {
+          e.preventDefault();
+        });
+        card.addEventListener('drop', (e) => {
+          e.preventDefault();
+          if (!draggedId || draggedId === w.widgetId) return;
+          const fromIdx = currentWidgets.findIndex((item) => item.widgetId === draggedId);
+          const toIdx = currentWidgets.findIndex((item) => item.widgetId === w.widgetId);
+          if (fromIdx === -1 || toIdx === -1) return;
+          const [moved] = currentWidgets.splice(fromIdx, 1);
+          currentWidgets.splice(toIdx, 0, moved);
+          saveLayout('Moved "' + moved.title + '"');
+          renderAll();
+        });
+
+        card.innerHTML = `
+          <div class="widget-header">
+            <div>
+              <div class="widget-category">${w.category}</div>
+              <h2 class="widget-title">${w.title}</h2>
+            </div>
+            <div class="widget-actions">
+              <button type="button" class="icon-btn resize-btn" title="Cycle Widget Width (1x / 2x / Full)">${w.defaultSpan === 3 ? 'Full' : w.defaultSpan + 'x'}</button>
+              <button type="button" class="icon-btn move-up-btn" title="Move Left / Up">◀</button>
+              <button type="button" class="icon-btn move-down-btn" title="Move Right / Down">▶</button>
+              <button type="button" class="icon-btn hide-btn" title="Hide Widget">✕</button>
+            </div>
+          </div>
+          <div>
+            <div class="metric-big">${w.metricValue}</div>
+            <div class="metric-delta">${w.metricDelta}</div>
+          </div>
+          <p class="widget-summary">${w.summary}</p>
+        `;
+
+        card.querySelector('.resize-btn').onclick = () => {
+          w.defaultSpan = w.defaultSpan === 1 ? 2 : w.defaultSpan === 2 ? 3 : 1;
+          saveLayout('Resized "' + w.title + '"');
+          renderAll();
+        };
+        card.querySelector('.move-up-btn').onclick = () => {
+          const idx = currentWidgets.findIndex((item) => item.widgetId === w.widgetId);
+          if (idx > 0) {
+            const tmp = currentWidgets[idx - 1];
+            currentWidgets[idx - 1] = currentWidgets[idx];
+            currentWidgets[idx] = tmp;
+            saveLayout('Reordered "' + w.title + '"');
+            renderAll();
+          }
+        };
+        card.querySelector('.move-down-btn').onclick = () => {
+          const idx = currentWidgets.findIndex((item) => item.widgetId === w.widgetId);
+          if (idx < currentWidgets.length - 1) {
+            const tmp = currentWidgets[idx + 1];
+            currentWidgets[idx + 1] = currentWidgets[idx];
+            currentWidgets[idx] = tmp;
+            saveLayout('Reordered "' + w.title + '"');
+            renderAll();
+          }
+        };
+        card.querySelector('.hide-btn').onclick = () => {
+          w.visible = false;
+          saveLayout('Hidden "' + w.title + '"');
+          renderAll();
+        };
+
+        grid.appendChild(card);
+      });
+    }
+
+    function renderAll() {
+      renderToggles();
+      renderGrid();
+    }
+
+    document.getElementById('resetLayoutBtn').onclick = () => {
+      currentWidgets = JSON.parse(JSON.stringify(DEFAULT_WIDGETS));
+      saveLayout('Reset to Default Layout');
+      renderAll();
+    };
+
+    document.getElementById('exportLayoutBtn').onclick = () => {
+      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(currentWidgets, null, 2));
+      const a = document.createElement('a');
+      a.href = dataStr;
+      a.download = 'axirate_custom_widget_layout.json';
+      a.click();
+    };
+
+    renderAll();
+  </script>
+</body>
+</html>

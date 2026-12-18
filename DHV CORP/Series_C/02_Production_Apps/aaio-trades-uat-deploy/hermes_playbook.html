@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hermes AI Agent Playbook & Calculator | AgentAngel.io</title>
+    <meta name="description" content="Deploy the $50M AI Agent Business Playbook for Hermes specialists. Featuring the Opportunity Scorecard, Offer Builder, ARR Pricing Calculator, 6-Layer Delivery Architecture, and Prompt Repository.">
+    <meta property="og:title" content="Hermes AI Agent Playbook & Calculator | AgentAngel.io">
+    <meta property="og:description" content="Framework, calculator models, and delivery architectures for enterprise-grade AI specialist contracts.">
+    <meta property="og:type" content="website">
+    <meta name="robots" content="noindex, nofollow">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Hammersmith+One&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-obsidian: #0b0b0f;
+            --color-sapphire: #0020C2;
+            --color-sapphire-light: #4F6BD8;
+            --color-chrome: #0F172A;
+            --color-dark-glass: #FFFFFF;
+            --brand-navy: #172554;
+            --brand-blue: #4F6BD8;
+            --brand-light: #EEF0F4;
+            --color-border-glass: rgba(255, 255, 255, 0.08);
+            --chrome-gradient: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #2563EB 100%);
+            --font-display: 'Orbitron', sans-serif;
+            --font-vertical-heading: 'Hammersmith One', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --glass-blur: blur(30px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--color-obsidian);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 32, 194, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(37, 99, 235, 0.1) 0%, transparent 40%);
+            color: var(--brand-light);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-bottom: 80px;
+        }
+
+        /* Sticky Header */
+        header {
+            width: 100%;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(2, 8, 6, 0.85);
+            backdrop-filter: var(--glass-blur);
+            border-bottom: 1px solid var(--color-border-glass);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        @media (max-width: 1024px) {
+            header {
+                padding: 1rem 1.5rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        .logo-wordmark { color: var(--brand-light);
+            text-decoration: none;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-wordmark span {
+            color: #60a5fa;
+            text-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link { color: #475569;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover, .nav-link.active { color: var(--brand-blue);
+        }
+
+        .cta-btn {
+            background: linear-gradient(135deg, var(--color-sapphire), var(--color-sapphire-light));
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.75rem 1.75rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(0, 32, 194, 0.3);
+            text-align: center;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 32, 194, 0.5);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Hero */
+        .playbook-hero {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-family: var(--font-display);
+            font-size: 0.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #60a5fa;
+            background: rgba(59, 130, 246, 0.1);
+            padding: 8px 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(59, 130, 246, 0.25);
+        }
+
+        .playbook-hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: var(--chrome-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .playbook-hero p {
+            color: #94A3B8;
+            font-size: 1.15rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Playbook Grid */
+        .playbook-sections-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .section-tab {
+            background: var(--color-dark-glass);
+            border: 1px solid var(--color-border-glass);
+            color: #94a3b8;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: var(--font-display);
+        }
+
+        .section-tab:hover, .section-tab.active {
+            background: var(--color-sapphire);
+            color: white;
+            border-color: var(--color-sapphire-light);
+            box-shadow: 0 4px 15px rgba(0, 32, 194, 0.4);
+        }
+
+        /* Content Card */
+        .playbook-card {
+            background: var(--color-dark-glass);
+            border: 1px solid var(--color-border-glass);
+            border-radius: 24px;
+            padding: 40px;
+            backdrop-filter: var(--glass-blur);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            display: none;
+        }
+
+        .playbook-card.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-title-group {
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 20px;
+        }
+
+        .card-title {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .card-subtitle {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        /* 1. Scorecard Styles */
+        .scorecard-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 900px) {
+            .scorecard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .score-sliders {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .slider-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .slider-label {
+            font-weight: 600;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
+        .slider-val {
+            font-family: var(--font-display);
+            font-weight: 700;
+            color: #60a5fa;
+        }
+
+        .slider-desc {
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #60a5fa;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .score-display-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            height: 100%;
+            min-height: 350px;
+        }
+
+        .score-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 4px solid #64748b;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 25px;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .score-num {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 900;
+            color: white;
+            line-height: 1;
+        }
+
+        .score-max {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .score-status {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .score-advice {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            max-width: 250px;
+        }
+
+        /* Score colors states */
+        .state-red .score-circle { border-color: #F59E0B; box-shadow: 0 0 25px rgba(239, 68, 68, 0.3); }
+        .state-red .score-status { color: #F59E0B; }
+        .state-yellow .score-circle { border-color: #f59e0b; box-shadow: 0 0 25px rgba(245, 158, 11, 0.3); }
+        .state-yellow .score-status { color: #f59e0b; }
+        .state-green .score-circle { border-color: #4F6BD8; box-shadow: 0 0 35px rgba(59, 130, 246, 0.4); }
+        .state-green .score-status { color: #4F6BD8; }
+
+        /* 2. Offer Builder Styles */
+        .builder-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 900px) {
+            .builder-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-label {
+            font-weight: 600;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
+        .text-input {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--color-border-glass);
+            border-radius: 10px;
+            padding: 12px 16px;
+            color: white;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .text-input:focus {
+            border-color: #4F6BD8;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .builder-output {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px dashed rgba(59, 130, 246, 0.3);
+            border-radius: 20px;
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 300px;
+            height: 100%;
+        }
+
+        .formula-preview {
+            font-family: var(--font-vertical-heading);
+            font-size: 1.4rem;
+            line-height: 1.5;
+            color: white;
+        }
+
+        .formula-preview span.highlight {
+            color: #60a5fa;
+            border-bottom: 2px solid rgba(96, 165, 250, 0.2);
+            padding-bottom: 2px;
+        }
+
+        .builder-actions {
+            margin-top: 30px;
+        }
+
+        /* 3. Calculator Styles */
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 900px) {
+            .calc-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .metric-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .metric-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--color-border-glass);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .metric-title {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .metric-value {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: white;
+        }
+
+        .calc-progress-container {
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--color-border-glass);
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 7px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-sapphire), var(--color-sapphire-light));
+            width: 0%;
+            border-radius: 7px;
+            transition: width 0.3s;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        .tier-details-card {
+            background: rgba(0, 32, 194, 0.05);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .tier-badge {
+            display: inline-block;
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            font-weight: 900;
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+            padding: 4px 12px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .tier-details-title {
+            font-family: var(--font-vertical-heading);
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .tier-details-desc {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        /* 4. Map Styles */
+        .map-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 900px) {
+            .map-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .map-layers {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .map-layer {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--color-border-glass);
+            border-radius: 12px;
+            padding: 16px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .map-layer:hover, .map-layer.active {
+            background: rgba(59, 130, 246, 0.08);
+            border-color: rgba(59, 130, 246, 0.4);
+            transform: translateX(5px);
+        }
+
+        .layer-num {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border-glass);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-weight: 700;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .map-layer.active .layer-num {
+            background: #0020C2;
+            border-color: #4F6BD8;
+            color: white;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+
+        .layer-name {
+            font-weight: 700;
+            font-family: var(--font-vertical-heading);
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            transition: color 0.3s;
+        }
+
+        .map-layer.active .layer-name {
+            color: white;
+        }
+
+        .layer-detail-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--color-border-glass);
+            border-radius: 20px;
+            padding: 35px;
+            height: 100%;
+        }
+
+        .detail-badge {
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            color: #60a5fa;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .detail-title {
+            font-family: var(--font-vertical-heading);
+            font-size: 1.6rem;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .detail-content {
+            color: #cbd5e1;
+            font-size: 0.98rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .detail-rules {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 3px solid #4F6BD8;
+        }
+
+        .detail-rules h5 {
+            color: white;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .detail-rules ul {
+            list-style: none;
+        }
+
+        .detail-rules li {
+            font-size: 0.88rem;
+            color: #94a3b8;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .detail-rules li::before {
+            content: '•';
+            color: #4F6BD8;
+            font-weight: bold;
+        }
+
+        /* 5. Prompt Exporter Styles */
+        .exporter-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 900px) {
+            .exporter-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .prompt-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .prompt-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--color-border-glass);
+            border-radius: 12px;
+            padding: 16px 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .prompt-item:hover, .prompt-item.active {
+            background: rgba(59, 130, 246, 0.08);
+            border-color: rgba(59, 130, 246, 0.4);
+        }
+
+        .prompt-item-title {
+            font-weight: 700;
+            font-family: var(--font-vertical-heading);
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            margin-bottom: 4px;
+        }
+
+        .prompt-item-desc {
+            font-size: 0.82rem;
+            color: #64748b;
+        }
+
+        .prompt-item.active .prompt-item-title {
+            color: white;
+        }
+
+        .prompt-display-box {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid var(--color-border-glass);
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .prompt-code-wrap {
+            position: relative;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            margin-bottom: 20px;
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        .prompt-code {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            white-space: pre-wrap;
+            line-height: 1.5;
+        }
+
+        /* 6. Onboarding Styles */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: rgba(255, 255, 255, 0.05);
+            top: 0;
+            bottom: 0;
+            left: 40px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+            padding-left: 80px;
+        }
+
+        .timeline-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #0b0b0f;
+            border: 2px solid #64748b;
+            position: absolute;
+            left: 21px;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-family: var(--font-display);
+            color: #94a3b8;
+            transition: all 0.3s;
+        }
+
+        .timeline-item:hover .timeline-badge {
+            border-color: #4F6BD8;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+            color: white;
+        }
+
+        .timeline-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--color-border-glass);
+            border-radius: 16px;
+            padding: 25px;
+            transition: all 0.3s;
+        }
+
+        .timeline-card:hover {
+            border-color: rgba(59, 130, 246, 0.25);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .timeline-time {
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            color: #60a5fa;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .timeline-title {
+            font-family: var(--font-vertical-heading);
+            font-size: 1.25rem;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .timeline-desc {
+            color: #cbd5e1;
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+
+        /* Utilities */
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #cbd5e1;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+        }
+
+        .copy-btn:hover {
+            background: var(--color-sapphire);
+            color: white;
+            border-color: var(--color-sapphire-light);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #4F6BD8;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s;
+            pointer-events: none;
+            z-index: 99999;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            margin-top: 80px;
+            padding: 40px 20px;
+            border-top: 1px solid var(--color-border-glass);
+            text-align: center;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+    
+        /* Accessibility & Responsive Enhancements */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 20px;
+            background: #4F6BD8;
+            color: #ffffff;
+            padding: 8px 16px;
+            z-index: 1000;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 4px;
+            transition: top 0.2s ease;
+        }
+        .skip-link:focus {
+            top: 20px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.25rem;
+        }
+
+        .footer-nav a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        .footer-nav a:hover {
+            color: #60a5fa;
+        }
+    
+/* ENTERPRISE ABOVE-THE-FOLD & IMAGE HEIGHT GOVERNANCE (LAW T3.16 / JD FOLD RULING) */
+main { max-width: 1120px !important; padding: 28px 24px 36px !important; }
+.kicker { margin-bottom: 8px !important; font-size: 0.78rem !important; }
+h1 { font-size: clamp(2.0rem, 4.2vw, 3.1rem) !important; line-height: 1.06 !important; margin: 0 auto 12px !important; max-width: 820px; }
+.sub { font-size: 1.0rem !important; max-width: 720px !important; margin: 0 auto 18px !important; line-height: 1.52 !important; }
+figure { max-width: 720px !important; margin: 14px auto 20px !important; }
+figure img, .workflow-figure img {
+  max-height: 320px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
+  border-radius: 14px !important;
+}
+.callback-widget { padding: 20px 24px !important; margin: 18px auto !important; max-width: 760px !important; }
+
+</style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Header -->
+    <header>
+        <a href="index.html" class="logo-wordmark">
+            Agent<span>Angel.io</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Main Portal</a>
+            <a href="index.html#specialists" class="nav-link">Specialists</a>
+            <a href="aeo_authority_hub.html" class="nav-link" style="color: #60a5fa;">AI Search Visibility Hub</a>
+            <a href="#" class="nav-link active">Hermes Playbook</a>
+        </div>
+        <a href="index.html" class="cta-btn">Back to Portal</a>
+    </header>
+
+    <main id="main-content" class="container">
+        <!-- Hero -->
+        <section class="playbook-hero">
+            <div class="eyebrow">The Operator Framework</div>
+            <h1>$1M AI Agent Business Playbook</h1>
+            <p>Deploy the high-converting templates, calculator models, and delivery architectures utilized by internal teams to structure enterprise-grade AI specialist contracts.</p>
+        </section>
+
+        <!-- Navigation Tabs -->
+        <div class="playbook-sections-nav" role="tablist" aria-label="Playbook Sections">
+            <button class="section-tab active" id="tab-scorecard" role="tab" aria-selected="true" aria-controls="card-scorecard" onclick="switchTab('scorecard')">1. Opportunity Scorecard</button>
+            <button class="section-tab" id="tab-builder" role="tab" aria-selected="false" aria-controls="card-builder" onclick="switchTab('builder')">2. Offer Builder</button>
+            <button class="section-tab" id="tab-calculator" role="tab" aria-selected="false" aria-controls="card-calculator" onclick="switchTab('calculator')">3. ARR Pricing Model</button>
+            <button class="section-tab" id="tab-map" role="tab" aria-selected="false" aria-controls="card-map" onclick="switchTab('map')">4. 6-Layer Delivery Map</button>
+            <button class="section-tab" id="tab-exporter" role="tab" aria-selected="false" aria-controls="card-exporter" onclick="switchTab('exporter')">5. Prompt Repository</button>
+            <button class="section-tab" id="tab-onboarding" role="tab" aria-selected="false" aria-controls="card-onboarding" onclick="switchTab('onboarding')">6. 30-Day Onboarding</button>
+        </div>
+
+        <!-- 1. Scorecard Card -->
+        <div id="card-scorecard" class="playbook-card active" role="tabpanel" aria-labelledby="tab-scorecard">
+            <div class="card-title-group">
+                <h2 class="card-title">AI Agent Business Opportunity Scorecard</h2>
+                <p class="card-subtitle">Score your business idea from 1 to 5 across critical operational dimensions. Prioritize ideas scoring 31 or higher.</p>
+            </div>
+            <div class="scorecard-grid">
+                <div class="score-sliders">
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">Pain Intensity</span>
+                            <span id="label-pain" class="slider-val">3</span>
+                        </div>
+                        <input type="range" id="val-pain" min="1" max="5" value="3" oninput="updateScorecard()">
+                        <span class="slider-desc">Is the workflow highly annoying, repeated, expensive, or currently ignored?</span>
+                    </div>
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">Revenue Impact</span>
+                            <span id="label-revenue" class="slider-val">3</span>
+                        </div>
+                        <input type="range" id="val-revenue" min="1" max="5" value="3" oninput="updateScorecard()">
+                        <span class="slider-desc">Does fixing it directly create revenue, save hours, improve retention, or capture missed leads?</span>
+                    </div>
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">Manual Labor Today</span>
+                            <span id="label-labor" class="slider-val">3</span>
+                        </div>
+                        <input type="range" id="val-labor" min="1" max="5" value="3" oninput="updateScorecard()">
+                        <span class="slider-desc">Is someone currently paid to do this manually, or failing to keep up with it?</span>
+                    </div>
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">Tool & API Access</span>
+                            <span id="label-access" class="slider-val">3</span>
+                        </div>
+                        <input type="range" id="val-access" min="1" max="5" value="3" oninput="updateScorecard()">
+                        <span class="slider-desc">Can the agent easily connect to calendars, inboxes, CRM suites, or target systems?</span>
+                    </div>
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">Repeatability</span>
+                            <span id="label-repeat" class="slider-val">3</span>
+                        </div>
+                        <input type="range" id="val-repeat" min="1" max="5" value="3" oninput="updateScorecard()">
+                        <span class="slider-desc">Can you deploy this exact agent model to 10 or more similar SMB customers?</span>
+                    </div>
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">Speed to First Result</span>
+                            <span id="label-speed" class="slider-val">3</span>
+                        </div>
+                        <input type="range" id="val-speed" min="1" max="5" value="3" oninput="updateScorecard()">
+                        <span class="slider-desc">Can you configure a visible, value-adding victory for the client within 24 hours?</span>
+                    </div>
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">Willingness to Pay</span>
+                            <span id="label-pay" class="slider-val">3</span>
+                        </div>
+                        <input type="range" id="val-pay" min="1" max="5" value="3" oninput="updateScorecard()">
+                        <span class="slider-desc">Can the client justify spending $2,000 to $10,000/mo if the agent functions perfectly?</span> <!-- pricing-class: calculator -->
+                    </div>
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">Risk & Compliance Profile</span>
+                            <span id="label-risk" class="slider-val">3</span>
+                        </div>
+                        <input type="range" id="val-risk" min="1" max="5" value="3" oninput="updateScorecard()">
+                        <span class="slider-desc">Is the risk low regarding compliance, brand reputation, or physical safety?</span>
+                    </div>
+                </div>
+                <div>
+                    <div id="scorecard-display" class="score-display-box state-yellow">
+                        <div class="score-circle">
+                            <span id="score-total" class="score-num">24</span>
+                            <span class="score-max">/ 40 total</span>
+                        </div>
+                        <h4 id="score-status" class="score-status">TEST CAREFULLY</h4>
+                        <p id="score-advice" class="score-advice">This idea has merit but lacks high urgency or easy tool access. Refine parameters before validating.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Offer Builder Card -->
+        <div id="card-builder" class="playbook-card" role="tabpanel" aria-labelledby="tab-builder">
+            <div class="card-title-group">
+                <h2 class="card-title">Managed Agent Offer Formulator</h2>
+                <p class="card-subtitle">Formulate high-converting offer hooks that sell performance and outcomes instead of software.</p>
+            </div>
+            <div class="builder-grid">
+                <div class="input-fields">
+                    <div class="input-group">
+                        <label class="input-label" for="inp-customer">Target Customer (ICP)</label>
+                        <input type="text" id="inp-customer" class="text-input" placeholder="e.g. B2B Founders, Personal Injury Lawyers, MedSpa Owners" oninput="updateOfferBuilder()">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label" for="inp-outcome">Primary Business Outcome</label>
+                        <input type="text" id="inp-outcome" class="text-input" placeholder="e.g. recover 15+ missed sales calls every month" oninput="updateOfferBuilder()">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label" for="inp-pain">The Manual Pain Points They Hate</label>
+                        <input type="text" id="inp-pain" class="text-input" placeholder="e.g. hiring expensive SDRs or handling complex Zapier setups" oninput="updateOfferBuilder()">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label" for="inp-system">Your Managed System Brand</label>
+                        <input type="text" id="inp-system" class="text-input" value="AgentAngel.io Managed Specialist" oninput="updateOfferBuilder()">
+                    </div>
+                </div>
+                <div class="builder-output">
+                    <div>
+                        <span class="detail-badge">THE PRIMARY STATEMENT</span>
+                        <p class="formula-preview" id="formula-preview">
+                            We help <span class="highlight" id="lbl-customer">B2B Founders</span> get <span class="highlight" id="lbl-outcome">specific business outcomes</span> without <span class="highlight" id="lbl-pain">painful manual labor</span> using a managed <span class="highlight" id="lbl-system">AgentAngel.io Managed Specialist</span>.
+                        </p>
+                    </div>
+                    <div class="builder-actions">
+                        <button class="copy-btn" onclick="copyOfferText()">Copy Primary Offer</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. ARR Pricing Model Card -->
+        <div id="card-calculator" class="playbook-card" role="tabpanel" aria-labelledby="tab-calculator">
+            <div class="card-title-group">
+                <h2 class="card-title">$1M ARR Pricing Calculator</h2>
+                <p class="card-subtitle">Scale your revenue projection by adjusting target client volume and package tiers.</p>
+            </div>
+            <div class="calc-grid">
+                <div class="score-sliders">
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">Monthly Contract Price (USD)</span>
+                            <span id="label-price" class="slider-val">$3,500</span>
+                        </div>
+                        <input type="range" id="val-price" min="1000" max="10000" step="500" value="3500" oninput="updateCalculator()">
+                        <span class="slider-desc">Starter ($1K-$2K) | Managed ($3K-$5K) | Premium ($8K-$10K)</span>
+                    </div>
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <span class="slider-label">Active Clients (Firms)</span>
+                            <span id="label-clients" class="slider-val">10</span>
+                        </div>
+                        <input type="range" id="val-clients" min="1" max="50" value="10" oninput="updateCalculator()">
+                        <span class="slider-desc">Number of active accounts running your specialist fleet.</span>
+                    </div>
+
+                    <div class="metric-cards">
+                        <div class="metric-card">
+                            <div class="metric-title">MRR (Monthly)</div>
+                            <div id="calc-mrr" class="metric-value">$35,000</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-title">ARR (Annual)</div>
+                            <div id="calc-arr" class="metric-value">$420,000</div>
+                        </div>
+                    </div>
+
+                    <div class="calc-progress-container">
+                        <div class="slider-header" style="margin-bottom: 8px;">
+                            <span class="slider-label">Progress to $1M ARR Target</span>
+                            <span id="calc-pct" class="slider-val" style="color: #4F6BD8;">42%</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div id="progress-fill" class="progress-bar-fill" style="width: 42%;"></div>
+                        </div>
+                        <div class="progress-labels">
+                            <span>$0 ARR</span>
+                            <span>$500K</span>
+                            <span>$1.0M ARR Target</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="tier-details-card">
+                        <div>
+                            <span class="tier-badge" id="calc-tier-badge">MANAGED SOLUTION</span>
+                            <h3 class="tier-details-title" id="calc-tier-title">Standard Managed Specialist</h3>
+                            <p class="tier-details-desc" id="calc-tier-desc">Features 1 to 3 distinct agency workflows, daily system logging, continuous prompt tuning, a dedicated operational dashboard, human-in-the-loop review, and weekly strategy reports.</p>
+                        </div>
+                        <div style="background: rgba(255,255,255,0.02); padding: 15px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); font-size: 0.85rem; color: #94a3b8;">
+                            <strong>Strategic Recommendation:</strong> <span id="calc-recommendation">With a target contract size of $3,500/mo, you need exactly 24 active clients to hit a $1,000,000 annual run rate.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. 6-Layer Delivery Map Card -->
+        <div id="card-map" class="playbook-card" role="tabpanel" aria-labelledby="tab-map">
+            <div class="card-title-group">
+                <h2 class="card-title">Hermes 6-Layer Delivery System Map</h2>
+                <p class="card-subtitle">Every custom specialist is built on a structured architecture of containment, context, and validation.</p>
+            </div>
+            <div class="map-grid">
+                <div class="map-layers">
+                    <div class="map-layer active" onclick="showLayer(1)" id="layer-tab-1">
+                        <div class="layer-num">1</div>
+                        <span class="layer-name">Intake & Setup Ledger</span>
+                    </div>
+                    <div class="map-layer" onclick="showLayer(2)" id="layer-tab-2">
+                        <div class="layer-num">2</div>
+                        <span class="layer-name">Context & Brand Constraints</span>
+                    </div>
+                    <div class="map-layer" onclick="showLayer(3)" id="layer-tab-3">
+                        <div class="layer-num">3</div>
+                        <span class="layer-name">Specialist Skill Bundles</span>
+                    </div>
+                    <div class="map-layer" onclick="showLayer(4)" id="layer-tab-4">
+                        <div class="layer-num">4</div>
+                        <span class="layer-name">Scheduled Routines</span>
+                    </div>
+                    <div class="map-layer" onclick="showLayer(5)" id="layer-tab-5">
+                        <div class="layer-num">5</div>
+                        <span class="layer-name">Approval Guardrails</span>
+                    </div>
+                    <div class="map-layer" onclick="showLayer(6)" id="layer-tab-6">
+                        <div class="layer-num">6</div>
+                        <span class="layer-name">Telemetry & Reports</span>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="layer-detail-box">
+                        <span class="detail-badge" id="layer-detail-badge">LAYER 01</span>
+                        <h3 class="detail-title" id="layer-detail-title">Intake & Setup Ledger</h3>
+                        <p class="detail-content" id="layer-detail-content">This layer establishes what the client sells, who their customer is, the exact parameters of the targeted workflow, and what represents a successful output. It gathers raw assets before configuring the LLM engine.</p>
+                        <div class="detail-rules">
+                            <h5 id="layer-rules-title">Required Deliverables:</h5>
+                            <ul id="layer-rules-list">
+                                <li>Client Intake Form completion</li>
+                                <li>Definition of the primary success metrics</li>
+                                <li>Mapping of current manual software tools</li>
+                                <li>Isolation of a rapid 48-hour win scenario</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Prompt Repository Card -->
+        <div id="card-exporter" class="playbook-card" role="tabpanel" aria-labelledby="tab-exporter">
+            <div class="card-title-group">
+                <h2 class="card-title">Hermes Prompt Repository</h2>
+                <p class="card-subtitle">Export copy-paste prompts designed for intake, lead sourcing, content production, and client reporting.</p>
+            </div>
+            <div class="exporter-grid">
+                <div class="prompt-list">
+                    <div class="prompt-item active" onclick="showPrompt(1)" id="prompt-tab-1">
+                        <h4 class="prompt-item-title">Asset 09: Workflow Discovery</h4>
+                        <span class="prompt-item-desc">Interview prompt to map and design a custom client setup.</span>
+                    </div>
+                    <div class="prompt-item" onclick="showPrompt(2)" id="prompt-tab-2">
+                        <h4 class="prompt-item-title">Asset 10: Lead Discovery</h4>
+                        <span class="prompt-item-desc">Structured prompts to source ideal target profiles.</span>
+                    </div>
+                    <div class="prompt-item" onclick="showPrompt(3)" id="prompt-tab-3">
+                        <h4 class="prompt-item-title">Asset 11: Content Engine</h4>
+                        <span class="prompt-item-desc">Turns raw founder call transcriptions into outbound assets.</span>
+                    </div>
+                    <div class="prompt-item" onclick="showPrompt(4)" id="prompt-tab-4">
+                        <h4 class="prompt-item-title">Asset 12: Sales Diagnostics</h4>
+                        <span class="prompt-item-desc">Targeted questions to ask prospects on intake calls.</span>
+                    </div>
+                    <div class="prompt-item" onclick="showPrompt(5)" id="prompt-tab-5">
+                        <h4 class="prompt-item-title">Asset 14: Weekly report SOT</h4>
+                        <span class="prompt-item-desc">Structured client update format explaining telemetry metrics.</span>
+                    </div>
+                </div>
+
+                <div class="prompt-display-box">
+                    <div>
+                        <span class="detail-badge" id="prompt-detail-badge">PROMPT ASSET 09</span>
+                        <h3 class="detail-title" id="prompt-detail-title" style="margin-bottom: 15px;">Workflow Discovery</h3>
+                        <div class="prompt-code-wrap">
+                            <pre class="prompt-code" id="prompt-code-content">I want to design a managed AI agent workflow for this client. 
+
+Ask me one question at a time to understand:
+- their business
+- their customer
+- the painful repeated workflow
+- the current manual process
+- what success looks like
+- what data and tools the agent needs
+- what the agent should never do without approval
+- what a visible 48-hour win would be
+
+After the interview, create:
+1. a workflow map
+2. required access list
+3. risk and approval rules
+4. first 48-hour win
+5. weekly reporting template
+6. recommended Hermes skills and scheduled jobs</pre>
+                        </div>
+                    </div>
+                    <div>
+                        <button class="copy-btn" onclick="copyPromptText()">Copy Prompt Template</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Onboarding Card -->
+        <div id="card-onboarding" class="playbook-card" role="tabpanel" aria-labelledby="tab-onboarding">
+            <div class="card-title-group">
+                <h2 class="card-title">30-Day Client Onboarding Timeline</h2>
+                <p class="card-subtitle">A rigid rollout protocol designed to protect the 48-hour first win metric and prevent client churn.</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-badge">1</div>
+                    <div class="timeline-card">
+                        <div class="timeline-time">Days 0 - 2</div>
+                        <h3 class="timeline-title">Audit and Access Clearance</h3>
+                        <p class="timeline-desc">Gather client positioning documents, map target CRM fields, set explicit approval guardrails (draft vs. send), and isolate the first 48-hour win.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-badge">2</div>
+                    <div class="timeline-card">
+                        <div class="timeline-time">Days 3 - 7</div>
+                        <h3 class="timeline-title">First Active Workflow Live</h3>
+                        <p class="timeline-desc">Assemble and deploy the initial specialist skill bundle. Deliver the first quick win (e.g. audit report, 25 leads, draft emails) to prove performance.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-badge">3</div>
+                    <div class="timeline-card">
+                        <div class="timeline-time">Week 2</div>
+                        <h3 class="timeline-title">Process Automation</h3>
+                        <p class="timeline-desc">Hook scheduled routines, sync API connections (Clio, Jobber, QuickBooks), and establish automatic lead/data intake rules.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-badge">4</div>
+                    <div class="timeline-card">
+                        <div class="timeline-time">Week 3</div>
+                        <h3 class="timeline-title">Advanced Monitoring & QA</h3>
+                        <p class="timeline-desc">Configure automated heartbeat tracking, alert loops for dead runs, and refine prompt formatting based on real operational logs.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-badge">5</div>
+                    <div class="timeline-card">
+                        <div class="timeline-time">Week 4</div>
+                        <h3 class="timeline-title">ROI Verification & Expansion</h3>
+                        <p class="timeline-desc">Present a monthly performance telemetry report (hours saved, opportunities booked). Propose and design the client's next workflow vertical.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast -->
+    <div id="toast" class="toast">Copied successfully!</div>
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- SUBPAGE SEQUENTIAL NAVIGATION BAR -->
+<div class="subpage-nav-bar" style="background:#e2e8f0; border-top:1px solid #cbd5e1; border-bottom:1px solid #cbd5e1; padding:18px 32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; font-family:'Inter',sans-serif; width:100%; box-sizing:border-box;">
+  <a href="aeo_authority_hub.html" style="display:inline-flex; align-items:center; gap:8px; color:#0f172a; font-weight:700; font-size:14px; text-decoration:none; background:#ffffff; padding:10px 20px; border-radius:8px; border:1px solid #cbd5e1; box-shadow:0 2px 6px rgba(0,0,0,0.05); transition:all 0.2s;">
+    ← Prior Subpage: AEO Authority Hub
+  </a>
+  <span style="font-size:13px; color:#475569; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">
+    Subpage 45 of 50
+  </span>
+  <a href="personal_os_engine.html" style="display:inline-flex; align-items:center; gap:8px; color:#ffffff; font-weight:700; font-size:14px; text-decoration:none; background:linear-gradient(135deg, #4F6BD8, #1d4ed8); padding:10px 20px; border-radius:8px; box-shadow:0 4px 12px rgba(59,130,246,0.3); transition:all 0.2s;">
+    Next Subpage: Personal OS Engine →
+  </a>
+</div>
+
+<footer>
+        <nav class="footer-nav" aria-label="Footer Navigation">
+            <a href="index.html">AgentAngel Portal</a>
+            <a href="aeo_authority_hub.html">AI Search Visibility</a>
+            <a href="contact.html">Enterprise Intake</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="sms-terms.html">SMS Terms</a>
+        </nav>
+        <p>&copy; 2026 AgentAngel.io. All rights reserved. Zero-Slop Telephony Systems & Enterprise Specialist Playbook.</p>
+    </footer>
+
+            <script>
+(function() {
+    'use strict';
+
+    // XSS Sanitization helper
+    function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    // Tab switching with programmatic and event fallback + ARIA state sync
+    function switchTab(tabId) {
+        if (!tabId) return;
+
+        // Sync tab buttons
+        const allTabs = document.querySelectorAll('.section-tab');
+        allTabs.forEach(function(btn) {
+            btn.classList.remove('active');
+            btn.setAttribute('aria-selected', 'false');
+        });
+
+        // Sync panels
+        const allCards = document.querySelectorAll('.playbook-card');
+        allCards.forEach(function(card) {
+            card.classList.remove('active');
+        });
+
+        // Activate matching tab button
+        const activeTabBtn = document.getElementById('tab-' + tabId) ||
+            Array.from(allTabs).find(function(b) {
+                const oc = b.getAttribute('onclick') || '';
+                return oc.includes("'" + tabId + "'") || oc.includes('"' + tabId + '"');
+            });
+        if (activeTabBtn) {
+            activeTabBtn.classList.add('active');
+            activeTabBtn.setAttribute('aria-selected', 'true');
+        } else if (typeof event !== 'undefined' && event && event.target && event.target.classList) {
+            event.target.classList.add('active');
+            event.target.setAttribute('aria-selected', 'true');
+        }
+
+        // Activate target panel
+        const targetCard = document.getElementById('card-' + tabId);
+        if (targetCard) {
+            targetCard.classList.add('active');
+        }
+    }
+
+    // 1. Scorecard Logic
+    const adviceList = {
+        red: "This idea does not meet our minimum threshold. The manual pain is too low, tool access is too complex, or compliance risks are too high. Skip or completely redesign.",
+        yellow: "This idea has merit but lacks high urgency or easy tool access. Test carefully. Validate the 48-hour win scenario before building complex integrations.",
+        green: "This is a prime candidate for an enterprise contract. High pain, direct revenue impact, easy tool access, and highly repeatable. Worth immediate validation."
+    };
+
+    function updateScorecard() {
+        const categories = ['pain', 'revenue', 'labor', 'access', 'repeat', 'speed', 'pay', 'risk'];
+        let total = 0;
+        
+        categories.forEach(function(cat) {
+            const inputEl = document.getElementById('val-' + cat);
+            const labelEl = document.getElementById('label-' + cat);
+            const val = inputEl ? (parseInt(inputEl.value, 10) || 0) : 0;
+            if (labelEl) labelEl.innerText = val;
+            total += val;
+        });
+        
+        const totalLabel = document.getElementById('score-total');
+        const statusLabel = document.getElementById('score-status');
+        const adviceLabel = document.getElementById('score-advice');
+        const displayBox = document.getElementById('scorecard-display');
+        
+        if (totalLabel) totalLabel.innerText = total;
+        
+        if (displayBox) {
+            displayBox.classList.remove('state-red', 'state-yellow', 'state-green');
+            
+            if (total < 25) {
+                displayBox.classList.add('state-red');
+                if (statusLabel) statusLabel.innerText = "SKIP OR REFINE";
+                if (adviceLabel) adviceLabel.innerText = adviceList.red;
+            } else if (total <= 30) {
+                displayBox.classList.add('state-yellow');
+                if (statusLabel) statusLabel.innerText = "TEST CAREFULLY";
+                if (adviceLabel) adviceLabel.innerText = adviceList.yellow;
+            } else {
+                displayBox.classList.add('state-green');
+                if (statusLabel) statusLabel.innerText = "WORTH VALIDATING";
+                if (adviceLabel) adviceLabel.innerText = adviceList.green;
+            }
+        }
+    }
+
+    // 2. Offer Builder Logic
+    function updateOfferBuilder() {
+        const inpCust = document.getElementById('inp-customer');
+        const inpOut = document.getElementById('inp-outcome');
+        const inpPain = document.getElementById('inp-pain');
+        const inpSys = document.getElementById('inp-system');
+
+        const customer = (inpCust && inpCust.value.trim()) || "[Target Customer]";
+        const outcome = (inpOut && inpOut.value.trim()) || "[specific business outcome]";
+        const pain = (inpPain && inpPain.value.trim()) || "[painful manual labor]";
+        const system = (inpSys && inpSys.value.trim()) || "AgentAngel Specialist";
+        
+        const lblCust = document.getElementById('lbl-customer');
+        const lblOut = document.getElementById('lbl-outcome');
+        const lblPain = document.getElementById('lbl-pain');
+        const lblSys = document.getElementById('lbl-system');
+
+        if (lblCust) lblCust.innerText = customer;
+        if (lblOut) lblOut.innerText = outcome;
+        if (lblPain) lblPain.innerText = pain;
+        if (lblSys) lblSys.innerText = system;
+    }
+
+    function getOfferText() {
+        const lblCust = document.getElementById('lbl-customer');
+        const lblOut = document.getElementById('lbl-outcome');
+        const lblPain = document.getElementById('lbl-pain');
+        const lblSys = document.getElementById('lbl-system');
+
+        const customer = (lblCust && lblCust.innerText) || "[Target Customer]";
+        const outcome = (lblOut && lblOut.innerText) || "[specific business outcome]";
+        const pain = (lblPain && lblPain.innerText) || "[painful manual labor]";
+        const system = (lblSys && lblSys.innerText) || "AgentAngel Specialist";
+
+        return 'We help ' + customer + ' get ' + outcome + ' without ' + pain + ' using a managed ' + system + '.';
+    }
+
+    function copyOfferText() {
+        const text = getOfferText();
+        copyToClipboard(text);
+    }
+
+    // 3. Calculator Logic
+    const tierSpecs = {
+        starter: {
+            badge: "STARTER DEPLOYMENT",
+            title: "Starter Specialist Pilot",
+            desc: "Focuses on a single client workflow, limited external integrations, a weekly email report, approval-only actions, and a basic read-only status dashboard.",
+            range: [1000, 2000]
+        },
+        managed: {
+            badge: "MANAGED SOLUTION",
+            title: "Standard Managed Specialist",
+            desc: "Features 1 to 3 distinct agency workflows, daily system logging, continuous prompt tuning, a dedicated operational dashboard, human-in-the-loop review, and weekly strategy reports.",
+            range: [2000, 5000]
+        },
+        premium: {
+            badge: "ENTERPRISE PREMIUM",
+            title: "Premium Specialist Fleet",
+            desc: "Custom multi-workflow automation, deep CRM integrations (Salesforce, Litify, Clio), daily monitoring, dedicated support, custom data metrics, and high-frequency scheduled runs.",
+            range: [5000, 100000]
+        }
+    };
+
+    function updateCalculator() {
+        const priceEl = document.getElementById('val-price');
+        const clientsEl = document.getElementById('val-clients');
+
+        const price = Math.max(0, priceEl ? (parseInt(priceEl.value, 10) || 0) : 0);
+        const clients = Math.max(0, clientsEl ? (parseInt(clientsEl.value, 10) || 0) : 0);
+        
+        const lblPrice = document.getElementById('label-price');
+        const lblClients = document.getElementById('label-clients');
+        if (lblPrice) lblPrice.innerText = "$" + price.toLocaleString();
+        if (lblClients) lblClients.innerText = clients;
+        
+        const mrr = price * clients;
+        const arr = mrr * 12;
+        
+        const calcMrr = document.getElementById('calc-mrr');
+        const calcArr = document.getElementById('calc-arr');
+        if (calcMrr) calcMrr.innerText = "$" + mrr.toLocaleString();
+        if (calcArr) calcArr.innerText = "$" + arr.toLocaleString();
+        
+        // Progress Bar
+        const target = 1000000;
+        const pct = Math.min(Math.max(0, Math.round((arr / target) * 100)), 100);
+        const progFill = document.getElementById('progress-fill');
+        const calcPct = document.getElementById('calc-pct');
+        if (progFill) progFill.style.width = pct + "%";
+        if (calcPct) calcPct.innerText = pct + "%";
+        
+        // Determine tier
+        let selectedTier = "managed";
+        if (price < 2000) selectedTier = "starter";
+        else if (price >= 5000) selectedTier = "premium";
+        
+        const spec = tierSpecs[selectedTier] || tierSpecs.managed;
+        const tierBadge = document.getElementById('calc-tier-badge');
+        const tierTitle = document.getElementById('calc-tier-title');
+        const tierDesc = document.getElementById('calc-tier-desc');
+        if (tierBadge) tierBadge.innerText = spec.badge;
+        if (tierTitle) tierTitle.innerText = spec.title;
+        if (tierDesc) tierDesc.innerText = spec.desc;
+        
+        const recEl = document.getElementById('calc-recommendation');
+        if (recEl) {
+            if (price <= 0) {
+                recEl.innerText = "Please specify a monthly retainer contract size greater than $0 to calculate required client count.";
+            } else {
+                const clientsRequired = Math.ceil(target / (price * 12));
+                recEl.innerText = 'With a target contract size of $' + price.toLocaleString() + '/mo, you need exactly ' + clientsRequired + ' active clients to hit a $1,000,000 annual run rate.';
+            }
+        }
+    }
+
+    // 4. Map Layer Details
+    const layers = {
+        1: {
+            badge: "LAYER 01",
+            title: "Intake & Setup Ledger",
+            content: "This layer establishes what the client sells, who their customer is, the exact parameters of the targeted workflow, and what represents a successful output. It gathers raw assets before configuring the LLM engine.",
+            rules: [
+                "Client Intake Form completion",
+                "Definition of the primary success metrics",
+                "Mapping of current manual software tools",
+                "Isolation of a rapid 48-hour win scenario"
+            ]
+        },
+        2: {
+            badge: "LAYER 02",
+            title: "Context & Brand Constraints",
+            content: "The context layer acts as the safety fence. It feeds the agent client preferences, approved language guidelines, pricing sheets, past examples, and a strict list of banned topics or words to avoid.",
+            rules: [
+                "Strict alignment with brand vocabulary rules",
+                "A list of 'NEVER say' phrases to block hallucinations",
+                "Loading client specific business catalogs",
+                "Verification of readability and tone"
+            ]
+        },
+        3: {
+            badge: "LAYER 03",
+            title: "Specialist Skill Bundles",
+            content: "The skills layer defines the core capabilities. This maps to code files and specialist profiles, detailing how the agent tages emergency leads, extracts parameters, or formats replies.",
+            rules: [
+                "10-Tier urgent triage setup",
+                "Mandatory CRM integrations linked in UAT",
+                "Readability tested under 6th grade levels",
+                "Verification of intent routing parameters"
+            ]
+        },
+        4: {
+            badge: "LAYER 04",
+            title: "Scheduled Routines",
+            content: "Scheduled jobs represent the automation heartbeat. This layer runs loops (every 5 mins, daily, or weekly) scanning inboxes, checking follow-ups, and compiling metrics for client reporting.",
+            rules: [
+                "Windows Task Scheduler silent registration",
+                "PM2 auto-restart for active services",
+                "Unattended task queue processor runs",
+                "Silent VBS-wrapper execution only"
+            ]
+        },
+        5: {
+            badge: "LAYER 05",
+            title: "Approval Guardrails",
+            content: "We enforce managed systems rather than full autonomy. This layer ensures agents drafts replies, compiles candidates, or recommends pricing, but halts for human validation before sending.",
+            rules: [
+                "Draft-only permission flags for customer outreach",
+                "Preview-before-post content controls",
+                "Risk-threshold limits for financial updates",
+                "One-click approval queues for supervisors"
+            ]
+        },
+        6: {
+            badge: "LAYER 06",
+            title: "Telemetry & Reports",
+            content: "Reporting proves the value. This layer automatically aggregates metrics—total leads caught, follow-ups sent, manual hours saved—and drafts the weekly update for the client dashboard.",
+            rules: [
+                "Structured weekly performance summaries",
+                "Heartbeat monitoring freshness checks",
+                "Verification of CRM write successes",
+                "Error log audits automatically parsed"
+            ]
+        }
+    };
+
+    function showLayer(id) {
+        const spec = layers[id];
+        if (!spec) return;
+
+        const allLayers = document.querySelectorAll('.map-layer');
+        allLayers.forEach(function(btn) { btn.classList.remove('active'); });
+
+        const activeTab = document.getElementById('layer-tab-' + id);
+        if (activeTab) activeTab.classList.add('active');
+        
+        const badgeEl = document.getElementById('layer-detail-badge');
+        const titleEl = document.getElementById('layer-detail-title');
+        const contentEl = document.getElementById('layer-detail-content');
+        
+        if (badgeEl) badgeEl.innerText = spec.badge;
+        if (titleEl) titleEl.innerText = spec.title;
+        if (contentEl) contentEl.innerText = spec.content;
+        
+        const list = document.getElementById('layer-rules-list');
+        if (list) {
+            list.innerHTML = '';
+            if (Array.isArray(spec.rules)) {
+                spec.rules.forEach(function(rule) {
+                    const li = document.createElement('li');
+                    li.innerText = rule;
+                    list.appendChild(li);
+                });
+            }
+        }
+    }
+
+    // 5. Prompt Exporter
+    const prompts = {
+        1: {
+            badge: "PROMPT ASSET 09",
+            title: "Workflow Discovery Interview",
+            code: "I want to design a managed AI agent workflow for this client.\n\nAsk me one question at a time to understand:\n- their business\n- their customer\n- the painful repeated workflow\n- the current manual process\n- what success looks like\n- what data and tools the agent needs\n- what the agent should never do without approval\n- what a visible 48-hour win would be\n\nAfter the interview, create:\n1. a workflow map\n2. required access list\n3. risk and approval rules\n4. first 48-hour win\n5. weekly reporting template\n6. recommended Hermes skills and scheduled jobs"
+        },
+        2: {
+            badge: "PROMPT ASSET 10",
+            title: "Hermes Lead Sourcing Specialist",
+            code: "Find 50 target accounts for [offer] in [niche].\nFor each account, return:\n- company name\n- website\n- decision maker if visible\n- why they match the ICP\n- likely pain point\n- recent signal or trigger\n- personalized first-line angle\n- suggested outreach message\n- confidence score from 1 to 5\n\nDo not invent facts. If something is not visible, mark it unknown."
+        },
+        3: {
+            badge: "PROMPT ASSET 11",
+            title: "FounderFunnel Content Engine",
+            code: "Help turn this founder's expertise into a weekly content engine.\nInputs:\n- founder background\n- target audience\n- offer\n- top customer pains\n- proof points\n- recent calls or notes\n- topics to avoid\n\nCreate:\n1. positioning summary\n2. 10 content angles\n3. 5 founder-led post drafts\n4. 3 lead magnet ideas\n5. 5 outbound angles connected to the content\n6. weekly publishing plan\n7. follow-up questions before finalizing\n\nWrite in a specific, operator-first voice. Avoid generic AI content."
+        },
+        4: {
+            badge: "PROMPT ASSET 12",
+            title: "Sales Diagnosis Questions",
+            code: "Use these diagnostic questions during client intake:\n1. Where are opportunities currently falling through the cracks?\n2. What do you repeat every single week that should probably be systemized?\n3. What do you know you should be doing, but keep putting off?\n4. What happens immediately when a lead goes cold in your CRM?\n5. How much is a single new client worth to your business?\n6. Who owns this specific operational workflow today?\n7. What would it be worth if this happened 24/7 without you managing it?\n8. What specific tools does this workflow touch?\n9. What should an AI agent NEVER do without your manual approval?\n10. What would make this a clear victory in the first 30 days?"
+        },
+        5: {
+            badge: "PROMPT ASSET 14",
+            title: "Weekly Client Report Template",
+            code: "Subject: Weekly AI Agent Report | [Client Name] | [Date]\n\nSummary\n- Biggest Win This Week: [Details]\n- Main Blocker: [Details]\n- Next Recommendation: [Details]\n\nWork Completed\n- [Item 1] - [Workflow supported]\n- [Item 2] - [Workflow supported]\n\nOpportunities Sourced\n- [New leads, content angles, or missed follow-ups found]\n\nPending Approvals\n- [Drafts, reports, or actions waiting for client sign-off]\n\nIssues Resolved\n- [What broke, why it broke, and how recurrence is monitored]\n\nOperational Metrics\n- Hours Saved: [Number]\n- Leads Found: [Number]\n- Actions Taken: [Number]\n- Revenue Opportunities Influenced: [USD Amount]"
+        }
+    };
+
+    function showPrompt(id) {
+        const p = prompts[id];
+        if (!p) return;
+
+        const allItems = document.querySelectorAll('.prompt-item');
+        allItems.forEach(function(btn) { btn.classList.remove('active'); });
+
+        const activeTab = document.getElementById('prompt-tab-' + id);
+        if (activeTab) activeTab.classList.add('active');
+        
+        const badgeEl = document.getElementById('prompt-detail-badge');
+        const titleEl = document.getElementById('prompt-detail-title');
+        const codeEl = document.getElementById('prompt-code-content');
+
+        if (badgeEl) badgeEl.innerText = p.badge;
+        if (titleEl) titleEl.innerText = p.title;
+        if (codeEl) codeEl.innerText = p.code;
+    }
+
+    function copyPromptText() {
+        const codeEl = document.getElementById('prompt-code-content');
+        const text = codeEl ? codeEl.innerText : '';
+        copyToClipboard(text);
+    }
+
+    // Shared Copy Utilities with fallback
+    function copyToClipboard(text) {
+        if (!text) return Promise.resolve(false);
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            if (toast) {
+                toast.classList.add('show');
+                setTimeout(function() {
+                    toast.classList.remove('show');
+                }, 2000);
+            }
+        }
+
+        if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            return navigator.clipboard.writeText(text)
+                .then(function() {
+                    showToast();
+                    return true;
+                })
+                .catch(function() {
+                    return fallbackCopy(text, showToast);
+                });
+        } else {
+            return Promise.resolve(fallbackCopy(text, showToast));
+        }
+    }
+
+    function fallbackCopy(text, onSuccess) {
+        try {
+            if (typeof document === 'undefined') return false;
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            const success = document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (success && onSuccess) onSuccess();
+            return success;
+        } catch (e) {
+            return false;
+        }
+    }
+    
+    // Expose globally
+    if (typeof window !== 'undefined') {
+        window.escapeHtml = escapeHtml;
+        window.switchTab = switchTab;
+        window.updateScorecard = updateScorecard;
+        window.updateOfferBuilder = updateOfferBuilder;
+        window.getOfferText = getOfferText;
+        window.copyOfferText = copyOfferText;
+        window.updateCalculator = updateCalculator;
+        window.showLayer = showLayer;
+        window.showPrompt = showPrompt;
+        window.copyPromptText = copyPromptText;
+        window.copyToClipboard = copyToClipboard;
+        window.fallbackCopy = fallbackCopy;
+        window.tierSpecs = tierSpecs;
+        window.layers = layers;
+        window.prompts = prompts;
+        window.adviceList = adviceList;
+    }
+
+    if (typeof module !== 'undefined' && module.exports) {
+        module.exports = {
+            escapeHtml: escapeHtml,
+            switchTab: switchTab,
+            updateScorecard: updateScorecard,
+            updateOfferBuilder: updateOfferBuilder,
+            getOfferText: getOfferText,
+            copyOfferText: copyOfferText,
+            updateCalculator: updateCalculator,
+            showLayer: showLayer,
+            showPrompt: showPrompt,
+            copyPromptText: copyPromptText,
+            copyToClipboard: copyToClipboard,
+            fallbackCopy: fallbackCopy,
+            tierSpecs: tierSpecs,
+            layers: layers,
+            prompts: prompts,
+            adviceList: adviceList
+        };
+    }
+    
+    // Safe auto-initialization when running in browser
+    if (typeof document !== 'undefined') {
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', function() {
+                updateScorecard();
+                updateOfferBuilder();
+                updateCalculator();
+                showLayer(1);
+                showPrompt(1);
+            });
+        } else {
+            updateScorecard();
+            updateOfferBuilder();
+            updateCalculator();
+            showLayer(1);
+            showPrompt(1);
+        }
+    }
+})();
+
+    </script>
+</body>
+</html>

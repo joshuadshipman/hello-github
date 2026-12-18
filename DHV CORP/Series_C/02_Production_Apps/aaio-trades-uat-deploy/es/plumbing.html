@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plomería | AgentAngel.io: contestamos cuando usted está debajo de un fregadero</title>
+  <link rel="alternate" hreflang="en" href="/plumbing" />
+  <link rel="alternate" hreflang="es" href="/es/plumbing" />
+  <meta name="description" content="AgentAngel.io contesta la línea de su taller de plomería al primer timbre, en español o inglés, pide fotos por mensaje de texto con permiso del cliente y le envía un resumen. Fundador $99/mes, Estándar $249/mes (sin AxiRate), Equipo + AxiRate $449/mes." />
+  <link rel="icon" type="image/png" href="../assets/brand/favicon_512.png" />
+  <style>
+    @font-face {
+      font-family: 'Barlow';
+      src: url('../assets/fonts/Barlow-Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Public Sans';
+      src: url('../assets/fonts/PublicSans-Variable.woff2') format('woff2');
+      font-weight: 400 800;
+      font-display: swap;
+    }
+    :root {
+      --bg-slate: #CFD8E8;
+      --card-slate: #DCE4F2;
+      --midnight: #0F1E4A;
+      --midnight-deep: #091330;
+      --periwinkle: #4F6BD8;
+      --periwinkle-soft: #93ADFF;
+      --emerald: #10B981;
+      --emerald-soft: #6EE7B7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-slate);
+      color: #0F1E4A;
+      font-family: 'Public Sans', sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mobile-quick-links {
+      display: none;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .mobile-quick-links a {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #F8FAFC;
+      text-decoration: none;
+      border: 1px solid rgba(147, 173, 255, 0.35);
+    }
+
+    .page-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 18px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .hero-merged-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--midnight);
+      border: 2px solid #3B5598;
+      border-radius: 22px;
+      min-height: 465px;
+      padding: 32px 34px;
+      color: #FFFFFF;
+      box-shadow: 0 18px 40px rgba(15, 30, 74, 0.22);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hero-merged-backdrop {
+      position: absolute !important;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 60%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero-merged-backdrop img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+      display: block;
+    }
+    .hero-merged-gradient {
+      position: absolute !important;
+      inset: 0;
+      background: linear-gradient(90deg, #0F1E4A 0%, #0F1E4A 39%, rgba(15, 30, 74, 0.78) 50%, rgba(15, 30, 74, 0.0) 64%);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .hero-content-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 28px;
+      align-items: end;
+      flex: 1;
+    }
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(79, 107, 216, 0.26);
+      border: 1.5px solid #93ADFF;
+      color: #E0F2FE;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 99px;
+      margin-bottom: 14px;
+    }
+    .hero-h1 {
+      font-family: 'Barlow', sans-serif;
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.08;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+    }
+    .hero-h1 span { color: #93C5FD; }
+    .hero-lead {
+      font-size: 17.5px;
+      color: #E2E8F0;
+      line-height: 1.48;
+      margin-bottom: 20px;
+      max-width: 560px;
+    }
+    .hero-stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .hero-stat-pill {
+      background: rgba(9, 19, 48, 0.9);
+      border: 1.5px solid rgba(147, 197, 253, 0.45);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+    .hero-stat-pill strong {
+      display: block;
+      font-family: 'Barlow', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: #6EE7B7;
+      line-height: 1.1;
+    }
+    .hero-stat-pill span {
+      font-size: 12px;
+      font-weight: 700;
+      color: #CBD5E1;
+    }
+    .hero-cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-emerald {
+      text-decoration: none;
+      background: linear-gradient(180deg, #047857 0%, #065F46 100%);
+      color: #FFFFFF;
+      border: 1.5px solid #6EE7B7;
+      font-family: 'Barlow', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      padding: 13px 22px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(4, 120, 87, 0.34);
+    }
+    .btn-emerald:hover { background: linear-gradient(180deg, #059669 0%, #047857 100%); color: #FFFFFF; }
+    .btn-royal {
+      text-decoration: none;
+      background: #1E3A8A;
+      color: #FFFFFF;
+      border: 1.5px solid #93C5FD;
+      font-family: 'Barlow', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      padding: 13px 22px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-pip-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-end;
+    }
+    .hero-pip-card {
+      width: 100%;
+      max-width: 390px;
+      background: rgba(9, 18, 46, 0.94);
+      border: 2px solid #93ADFF;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 14px 30px rgba(4, 10, 28, 0.55);
+      backdrop-filter: blur(8px);
+    }
+    .hero-pip-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      background: #131F47;
+      border-bottom: 1px solid rgba(147, 173, 255, 0.35);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #93ADFF;
+      text-transform: uppercase;
+    }
+    .hero-pip-badge {
+      background: #065F46;
+      color: #ECFDF5;
+      border: 1px solid #34D399;
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .hero-pip-media {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      background: #091330;
+      overflow: hidden;
+    }
+    .hero-pip-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-hud-caption {
+      width: 100%;
+      background: rgba(9, 18, 46, 0.94);
+      border: 1.5px solid #34D399;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      backdrop-filter: blur(8px);
+    }
+
+    .midnight-section {
+      background: var(--midnight);
+      border: 2px solid #3B5598;
+      border-radius: 22px;
+      padding: 24px 28px;
+      color: #FFFFFF;
+      box-shadow: 0 14px 32px rgba(15, 30, 74, 0.16);
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .sec-h2 {
+      font-family: 'Barlow', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .visual-cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .visual-story-card {
+      background: #091330;
+      border: 1.5px solid rgba(147, 173, 255, 0.4);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: #FFFFFF;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .visual-story-card:hover {
+      transform: translateY(-3px);
+      border-color: #34D399;
+    }
+    .vsc-img-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      width: 100%;
+      overflow: hidden;
+      border-bottom: 1.5px solid rgba(147, 173, 255, 0.3);
+      background: #08122E;
+    }
+    .vsc-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .vsc-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .vsc-badge-top {
+      background: rgba(79, 107, 216, 0.24);
+      border: 1px solid #93C5FD;
+      color: #93C5FD;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+    .vsc-metric-pill {
+      background: #065F46;
+      color: #ECFDF5;
+      border: 1px solid #34D399;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .vsc-body { padding: 14px 16px; }
+    .vsc-title {
+      font-family: 'Barlow', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+    .vsc-desc {
+      font-size: 13.5px;
+      color: #CBD5E1;
+      margin-bottom: 10px;
+    }
+    .vsc-cta {
+      font-size: 13px;
+      font-weight: 800;
+      color: #6EE7B7;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+    .calc-panel {
+      background: #091330;
+      border: 1.5px solid rgba(147, 173, 255, 0.38);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .slider-row { margin-bottom: 14px; }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 800;
+      color: #E2E8F0;
+      margin-bottom: 6px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #4F6BD8;
+      cursor: pointer;
+    }
+
+    .es-table{width:100%;border-collapse:collapse;font-size:13.5px;color:#E2E8F0;margin-top:14px}
+    .es-table th,.es-table td{border:1px solid #2A3C72;padding:9px 10px;text-align:left}
+    .es-table th{background:#15285E;color:#FFFFFF;font-family:'Barlow',sans-serif}
+    .es-sb{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+    .es-sb article{background:#15285E;border:1px solid #2A3C72;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+    .es-sb .st{font-size:12px;font-weight:800;letter-spacing:.06em;color:#93ADFF}
+    .es-sb h3{font-family:'Barlow',sans-serif;font-size:19px;color:#fff;margin:0}
+    .es-sb .bub{background:#1E3A8A;color:#fff;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5}
+
+    @media (max-width: 960px) {
+      .mobile-quick-links { display: flex !important; }
+      .page-shell { padding: 12px 12px 32px; gap: 16px; }
+      .hero-merged-card { padding: 16px 14px; min-height: auto; }
+      .hero-merged-backdrop { width: 100%; opacity: 0.22; }
+      .hero-merged-gradient { background: linear-gradient(180deg, rgba(15,30,74,0.88) 0%, #0F1E4A 100%); }
+      .hero-content-grid { grid-template-columns: 1fr; gap: 14px; }
+      .eyebrow-pill { border-radius: 12px; font-size: 10.5px; padding: 6px 10px; line-height: 1.3; }
+      .hero-h1 { font-size: 27px; }
+      .hero-lead { font-size: 14px; margin-bottom: 14px; }
+      .hero-stat-strip { grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; }
+      .hero-stat-pill { padding: 8px 6px; }
+      .hero-stat-pill strong { font-size: 13.5px; }
+      .hero-stat-pill span { font-size: 10.5px; }
+      .hero-cta-row .btn-emerald, .hero-cta-row .btn-royal { width: 100%; justify-content: center; font-size: 14.5px; padding: 11px 14px; }
+      .hero-pip-stack { align-items: stretch; }
+      .hero-pip-card { max-width: 100%; }
+      .hero-hud-caption { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .midnight-section { padding: 16px 14px; }
+      .sec-h2 { font-size: 21px; }
+      .visual-cards-3 { grid-template-columns: 1fr; gap: 14px; }
+      .calc-grid { grid-template-columns: 1fr; gap: 14px; }
+      .calc-panel { padding: 14px; }
+    }
+  </style>
+  <link rel="stylesheet" href="../aaio-shared.css" />
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+<header class="aa-hdr" id="aa-site-header">
+  <div class="aa-hdr-in">
+    <a class="aa-lockup" href="../index.html" aria-label="Inicio de AgentAngel.io">
+      <img class="aa-mark" src="../assets/brand/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png" width="512" height="512" alt="Marca de audífonos y halo de AgentAngel.io" />
+      <span class="aa-lockup-text">
+        <span class="aa-word">Agent&#8201;Angel<span class="aa-pill">.io</span></span>
+        <span class="aa-tag"><b>Siempre</b> Presente &bull; <b>Siempre</b> Escuchando &bull; <b>Siempre</b> Ayudando</span>
+      </span>
+    </a>
+    <nav class="aa-nav" aria-label="Navegación principal"><a href="plumbing.html" class="aa-active" aria-current="page">Plomería</a><a href="../plumbing-team.html">Equipo + AxiRate ($449)</a><a href="../plumbing-team.html#multi-truck-quote">Cotización personalizada</a><a href="plumbing-webchat.html">Chat Web Demo</a><a href="../dev/index.html">Complementos</a><a href="../contact.html">Contacto</a><a class="aa-lang" id="aa-lang-toggle" href="../plumbing.html" hreflang="en" lang="en" title="View in English">🌐 ES<b>|</b>EN</a><a class="aa-cta" href="../onboarding.html?trade=plumbing&amp;tier=standard_249">Prueba gratis 14 días</a></nav>
+  </div>
+</header>
+  <main class="page-shell">
+    <section class="hero-merged-card" id="hero-section">
+      <div class="hero-merged-backdrop">
+        <img id="hero-img" src="../assets/heroes/plumbing_hero.png" alt="Camioneta de plomería y plomero saludando a un cliente en la puerta de su casa" />
+      </div>
+      <div class="hero-merged-gradient"></div>
+      <div class="hero-content-grid">
+        <div>
+          <div class="eyebrow-pill">TALLERES PEQUEÑOS DE PLOMERÍA &middot; FUNDADOR $99 &middot; ESTÁNDAR $249 &middot; EQUIPO + AXIRATE $449</div>
+          <h1 class="hero-h1">No puede contestar el teléfono <span>cuando está debajo de un fregadero.</span></h1>
+          <p class="hero-lead">Contestamos la línea de su negocio al primer timbre, en español o en inglés. Si el cliente lo permite, le pedimos fotos por mensaje de texto, apartamos su horario y le enviamos un resumen de la llamada. Incluye 14 días de prueba gratis (sin tarjeta) y garantía de devolución de dinero de 30 días.</p>
+          <div class="hero-stat-strip">
+            <div class="hero-stat-pill"><strong>Primer timbre</strong><span>Español e inglés (*72)</span></div>
+            <div class="hero-stat-pill"><strong>Cita + fotos</strong><span>Resumen para el dueño</span></div>
+            <div class="hero-stat-pill"><strong>$99 / $249 / $449</strong><span>Estándar sin AxiRate</span></div>
+          </div>
+          <div class="hero-cta-row">
+            <a href="../onboarding.html?trade=plumbing&amp;tier=standard_249" class="btn-emerald" style="font-size:15px;padding:12px 18px;">$249/mes después de 14 días gratis</a>
+            <a href="tel:+17543342877" class="btn-royal" style="font-size:15px;padding:12px 18px;">📞 Demostración: (754) 334-2877</a>
+            <a href="plumbing-webchat.html" class="btn-royal" style="font-size:15px;padding:12px 18px;">💬 Demo de Chat Web en Español</a>
+            <a href="../plumbing-team.html" class="btn-royal" style="font-size:15px;padding:12px 18px;">Equipo + AxiRate ($449) &#8599;</a>
+          </div>
+          <div class="mobile-quick-links">
+            <a href="plumbing-webchat.html">💬 Chat Web Demo</a>
+            <a href="../plumbing.html" hreflang="en" lang="en">🌐 English</a>
+            <a href="../plumbing-team.html">Equipo + AxiRate ($449)</a>
+            <a href="../dev/index.html">Complementos</a>
+            <a href="tel:+17543342877">📞 (754) 334-2877</a>
+          </div>
+        </div>
+        <div class="hero-pip-stack">
+          <div class="hero-pip-card">
+            <div class="hero-pip-bar"><span>Fotos por mensaje de texto, en ambos sentidos</span><span class="hero-pip-badge">Flujo en vivo</span></div>
+            <div class="hero-pip-media"><img src="../assets/images/CARD_TRADES_WATER_HEATER_MMS_16x9.png" alt="Foto enviada por mensaje de texto de la placa de un calentador de agua y su válvula de cierre" /></div>
+          </div>
+          <div class="hero-hud-caption">
+            <div>
+              <div style="font-size:11px;font-weight:900;color:#6EE7B7;letter-spacing:0.05em;text-transform:uppercase;">EJEMPLO DE RESUMEN DE LLAMADA (SOLO ILUSTRACIÓN)</div>
+              <div style="font-family:'Barlow',sans-serif;font-size:18px;font-weight:800;color:#FFFFFF;margin-top:2px;">Cita apartada &middot; Fotos de la placa del calentador &middot; Llave de paso revisada</div>
+              <div style="font-size:12.5px;color:#CBD5E1;margin-top:2px;">Ilustración del resumen que recibe el plomero por mensaje de texto después de una llamada de emergencia.</div>
+            </div>
+            <span style="background:rgba(79,107,216,0.28);border:1.5px solid #93ADFF;color:#E2E8F0;font-weight:900;font-size:12.5px;padding:6px 12px;border-radius:99px;white-space:nowrap;">Resumen de ejemplo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="midnight-section">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow-pill" style="margin-bottom:6px;">PARA TALLERES DE PLOMERÍA DE 1 A 5 EMPLEADOS</div>
+          <h2 class="sec-h2">De la llamada al primer timbre al resumen, con fotos por mensaje y complementos opcionales</h2>
+        </div>
+        <a href="#roi-calculator-section" class="btn-royal" style="font-size:14px;padding:9px 16px;">Calculadora interactiva &rarr;</a>
+      </div>
+      <div class="visual-cards-3">
+        <a href="../onboarding.html?trade=plumbing&amp;tier=standard_249" class="visual-story-card">
+          <div class="vsc-img-wrap" style="background:#091330;"><img src="../assets/images/MASTER_HEADSET_FRONT_MIDNIGHT_16x9.png" alt="Audífonos de AgentAngel.io con halo de luz blanca sobre fondo azul medianoche" style="object-fit:contain;object-position:center center;background:#091330;" /></div>
+          <div class="vsc-body">
+            <div class="vsc-meta-bar"><span class="vsc-badge-top">PASO 1 &middot; VOZ AL PRIMER TIMBRE + *72</span><span class="vsc-metric-pill">Español e inglés</span></div>
+            <div class="vsc-title">1. Contestamos en español o inglés y guiamos el cierre del agua</div>
+            <div class="vsc-desc">Cuando usted está debajo de un fregadero o fuera de horario, Agent&#8201;Angel contesta en español o inglés, pregunta si ya cerraron la llave de paso principal y anota todos los detalles.</div>
+            <div class="vsc-cta"><span>Active el *72 en 5 minutos &rarr;</span><span>&rarr;</span></div>
+          </div>
+        </a>
+        <a href="#call-summary-section" class="visual-story-card">
+          <div class="vsc-img-wrap" style="background:#091330;"><img id="dispatch-img" src="../assets/images/plumber_missed_call_lead.png" alt="Ilustración de ejemplo de despacho de plomería y vista de oficina Equipo + AxiRate ($449/mes)" style="object-fit:contain;object-position:center center;background:#091330;" /></div>
+          <div class="vsc-body">
+            <div class="vsc-meta-bar"><span class="vsc-badge-top">PASO 2 &middot; RESUMEN PARA EL DUEÑO + FOTOS</span><span class="vsc-metric-pill">Piezas a tiempo</span></div>
+            <div class="vsc-title">2. Resumen de la llamada con fotos de la fuga y del calentador</div>
+            <div class="vsc-desc">Recibe un solo mensaje o correo con la ventana de llegada, las fotos que el cliente aceptó enviar y, si usted lo activa, un enlace de depósito opcional (la vista de auditoría AxiRate arriba corresponde al plan Equipo + AxiRate de $449/mes).</div>
+            <div class="vsc-cta"><span>Ver un resumen de ejemplo &rarr;</span><span>&rarr;</span></div>
+          </div>
+        </a>
+        <a href="../onboarding.html?trade=plumbing&amp;tier=founding_99&amp;bonusSite=1" class="visual-story-card">
+          <div class="vsc-img-wrap" style="height:auto;aspect-ratio:3/2;background:#091330;"><img src="../assets/images/plumber_truck_rural.png" alt="Camioneta de servicio con herramientas sobre una lona junto a una casa en el campo" style="width:100%;height:100%;aspect-ratio:3/2;object-fit:contain;object-position:center center;" /></div>
+          <div class="vsc-body">
+            <div class="vsc-meta-bar"><span class="vsc-badge-top">PASO 3 &middot; PRECIO FUNDADOR + COMPLEMENTOS</span><span class="vsc-metric-pill">Reembolso 30 días</span></div>
+            <div class="vsc-title">3. Fundador $99/mes con complementos para cerrar la venta</div>
+            <div class="vsc-desc">Empiece con el precio especial Fundador ($99/mes después de 14 días gratis) o con el plan Estándar ($249/mes, sin AxiRate), con garantía de devolución de dinero de 30 días.</div>
+            <div class="vsc-cta"><span>Probar Fundador $99/mes &rarr;</span><span>&rarr;</span></div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="midnight-section" id="founding-offer">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow-pill" style="margin-bottom:6px;">PRECIOS CLAROS &middot; 14 DÍAS GRATIS &middot; GARANTÍA DE 30 DÍAS</div>
+          <h2 class="sec-h2">Fundador $99/mes &middot; Estándar $249/mes (sin AxiRate) &middot; Equipo + AxiRate $449/mes</h2>
+        </div>
+        <a href="../plumbing-team.html#multi-truck-quote" class="btn-royal" style="font-size:14px;padding:9px 16px;">¿Varios camiones? Cotización personalizada &rarr;</a>
+      </div>
+      <div class="visual-cards-3">
+        <div class="calc-panel" id="founding-offer-card" style="border-color:#34D399;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div class="vsc-meta-bar"><span class="vsc-badge-top" style="color:#6EE7B7;">FUNDADOR / ESPECIAL</span><span class="vsc-metric-pill">Lanzamiento</span></div>
+            <div id="founding-offer-price" style="font-family:'Barlow',sans-serif;font-size:32px;font-weight:800;color:#6EE7B7;margin:4px 0;">$99<span style="font-size:15px;color:#CBD5E1;font-weight:600;">/mes</span></div>
+            <div style="font-size:13px;color:#DCE4F2;line-height:1.5;"><strong>Precio especial de fundador para plomeros independientes y talleres pequeños.</strong> Incluye contestar al primer timbre en español e inglés, ayuda con el *72, resumen por mensaje para el dueño, enlaces para fotos con permiso del cliente y complementos (CRM de plomería y calculadora) según se necesite. <strong>14 días gratis (sin tarjeta).</strong></div>
+          </div>
+          <a href="../onboarding.html?trade=plumbing&amp;tier=founding_99" class="btn-emerald" style="margin-top:14px;font-size:14px;padding:10px 14px;">$99/mes después de 14 días gratis &rarr;</a>
+        </div>
+        <div class="calc-panel" style="border-color:#93ADFF;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div class="vsc-meta-bar"><span class="vsc-badge-top">ESTÁNDAR &middot; UN SOLO PLOMERO</span><span class="vsc-metric-pill" style="background:rgba(147,173,255,0.16);border-color:#93ADFF;color:#DCE4F2;">Sin AxiRate</span></div>
+            <div style="font-family:'Barlow',sans-serif;font-size:32px;font-weight:800;color:#FFFFFF;margin:4px 0;">$249<span style="font-size:15px;color:#CBD5E1;font-weight:600;">/mes</span></div>
+            <div style="font-size:13px;color:#DCE4F2;line-height:1.5;"><strong>Línea completa de voz y mensajes de texto</strong> para un plomero independiente sin evaluación de oficina AxiRate. <strong>El plan de $249 NO incluye AxiRate (sin AxiRate; AxiRate viene en Equipo + AxiRate por $449).</strong> Incluye contestar al primer timbre, preguntas sobre el cierre del agua, citas y resúmenes por mensaje de texto. <strong>14 días gratis (sin tarjeta).</strong></div>
+          </div>
+          <a href="../onboarding.html?trade=plumbing&amp;tier=standard_249" class="btn-royal" style="margin-top:14px;font-size:14px;padding:10px 14px;">$249/mes después de 14 días gratis &rarr;</a>
+        </div>
+        <div class="calc-panel" style="border-color:#F59E0B;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div class="vsc-meta-bar"><span class="vsc-badge-top" style="color:#FCD34D;">EQUIPO + AXIRATE&trade;</span><span class="vsc-metric-pill" style="background:rgba(245,158,11,0.18);border-color:#F59E0B;color:#FDE68A;">Plomero + oficina</span></div>
+            <div style="font-family:'Barlow',sans-serif;font-size:32px;font-weight:800;color:#FCD34D;margin:4px 0;">$449<span style="font-size:15px;color:#CBD5E1;font-weight:600;">/mes</span></div>
+            <div style="font-size:13px;color:#DCE4F2;line-height:1.5;"><strong>Todo lo del plan Estándar MÁS AxiRate&trade;:</strong> revisión y capacitación de las llamadas que contesta su personal de oficina durante el día, junto con la atención automática cuando la línea está ocupada. ¿Tiene más de 2 camiones? Solicite una <strong>cotización personalizada</strong>.</div>
+          </div>
+          <a href="../onboarding.html?trade=plumbing&amp;tier=team_axirate_449" class="btn-royal" style="margin-top:14px;font-size:14px;padding:10px 14px;border-color:#F59E0B;">$449/mes después de 14 días gratis &rarr;</a>
+        </div>
+      </div>
+      <div class="calc-panel" style="margin-top:14px;border-color:#93ADFF;">
+        <div class="vsc-meta-bar"><span class="vsc-badge-top">VARIOS CAMIONES (MÁS DE 2 CAMIONES)</span><span class="vsc-metric-pill">Cotización personalizada</span></div>
+        <div style="font-family:'Barlow',sans-serif;font-size:24px;font-weight:800;color:#FFFFFF;margin:4px 0;">Cotización personalizada (sin precio fijo)</div>
+        <div style="font-size:13px;color:#DCE4F2;line-height:1.5;">Si tiene más de 2 camiones o más de un puesto de oficina, le preparamos una cotización personalizada según su número de camiones y el volumen de llamadas.</div>
+        <a href="../plumbing-team.html#multi-truck-quote" class="btn-royal" style="margin-top:12px;font-size:14px;padding:10px 14px;">Solicitar cotización personalizada &rarr;</a>
+      </div>
+      <table class="es-table" aria-label="Comparación de planes">
+        <thead><tr><th>Plan</th><th>Precio</th><th>¿Incluye AxiRate?</th></tr></thead>
+        <tbody>
+          <tr><td>Fundador / especial</td><td>$99/mes</td><td>No</td></tr>
+          <tr><td>Estándar (un plomero)</td><td>$249/mes</td><td><strong>No (sin AxiRate en $249)</strong></td></tr>
+          <tr><td>Equipo + AxiRate</td><td>$449/mes</td><td><strong>Sí</strong></td></tr>
+          <tr><td>Varios camiones (más de 2 camiones)</td><td>Cotización personalizada</td><td>Se define en la cotización</td></tr>
+        </tbody>
+      </table>
+      <div id="founding-rosca-terms" class="rosca-terms" style="margin-top:14px;padding:12px 14px;border-radius:12px;background:#091330;border:1px solid rgba(110,231,183,0.45);font-size:13px;color:#DCE4F2;line-height:1.55;">
+        <strong style="color:#6EE7B7;">Términos de Prueba y Renovación Automática (ROSCA):</strong> Su prueba gratis de 14 días comienza hoy sin tarjeta de crédito. Enviamos un recordatorio automático el día 12 antes de que termine su prueba. Si activa la facturación, su suscripción se renueva automáticamente cada mes a la tarifa del plan elegido ($99/mes Fundador, $249/mes Estándar o $449/mes Equipo + AxiRate) a menos que cancele antes de la fecha de renovación. Puede cancelar en cualquier momento con un solo clic en su portal o escribiendo a <a href="mailto:hello@agentangel.io" style="color:#93C5FD;font-weight:700;">hello@agentangel.io</a>, con garantía de devolución de dinero de 30 días.
+      </div>
+    </section>
+
+    <section class="midnight-section" id="demo-audio-player" aria-label="Reproductor de demostración grabada de plomería">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow-pill" style="margin-bottom:6px;">DEMOSTRACIÓN GRABADA &middot; GRABACIÓN INTERNA CON CONSENTIMIENTO &middot; CERO AUDIO DE CLIENTES REALES</div>
+          <h2 class="sec-h2">Escuche cómo Agent&#8201;Angel contesta la línea de su taller al primer timbre</h2>
+        </div>
+        <a href="tel:+17543342877" class="btn-royal" style="font-size:14px;padding:9px 16px;">&#128222; Llamar a la demo: (754) 334-2877</a>
+      </div>
+      <div class="calc-panel" style="border-color:#34D399;display:flex;flex-direction:column;gap:12px;">
+        <div id="demo-audio-consent-note" style="font-size:13px;color:#A7F3D0;background:rgba(16,185,129,0.14);border:1px solid rgba(52,211,153,0.45);border-radius:10px;padding:9px 12px;line-height:1.45;">
+          <strong>Aviso de Grabación y Consentimiento:</strong> Grabación interna autorizada de demostración de plomería de Agent&#8201;Angel (recorrido aprobado del sistema; no contiene audio de clientes reales ni datos personales).
+        </div>
+        <audio id="plumbing-demo-audio" controls preload="none" src="../assets/audio/angel_trades_greeting_human.wav" style="width:100%;max-width:680px;height:42px;">
+          <track kind="captions" src="../assets/audio/angel_trades_greeting_human.es.vtt" srclang="es" label="Subtítulos en español" default />
+          <track kind="captions" src="../assets/audio/angel_trades_greeting_human.vtt" srclang="en" label="English captions" />
+          Su navegador no admite audio HTML5. Lea la transcripción abajo o llame al +1 (754) 334-2877.
+        </audio>
+        <div id="demo-audio-transcript" style="background:#0F1E4A;border:1px solid #4F6BD8;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#E2E8F0;line-height:1.55;">
+          <div style="font-size:11.5px;font-weight:800;color:#93ADFF;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:4px;">Transcripción completa de la demostración (0:24 &middot; Subtítulos incluidos)</div>
+          <p style="margin:0;">&ldquo;Hola, soy Agent&#8201;Angel. Cuando usted está debajo de un fregadero, atendiendo una fuga en losa o fuera de horario por la noche, contesto la línea de su taller al primer timbre, guío al dueño de casa para cerrar la llave de paso principal del agua, le pido por mensaje una foto rápida de la fuga o de la placa del calentador y envío el trabajo reservado directo a su celular. Llámeme en cualquier momento al 754-334-2877 para probarme.&rdquo;</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="midnight-section" id="call-summary-section">
+      <div class="calc-grid">
+        <div class="calc-panel" style="border-color:#34D399;">
+          <div class="eyebrow-pill" style="margin-bottom:8px;">RESUMEN DE EJEMPLO (ILUSTRACIÓN &middot; NO SON DATOS DE UN CLIENTE REAL)</div>
+          <h2 class="sec-h2" style="font-size:22px;margin-bottom:10px;">Ejemplo: lo que le llega al celular después de cada llamada</h2>
+          <div style="background:#0F1E4A;border:1px solid #4F6BD8;border-radius:12px;padding:14px;font-size:13.5px;line-height:1.55;color:#E2E8F0;">
+            <div><strong style="color:#6EE7B7;">Quien llama (ilustración):</strong> dueño de casa &middot; calle Oak Ridge (permiso registrado)</div>
+            <div><strong style="color:#6EE7B7;">Ventana reservada:</strong> hoy de 2:00 a 4:00 p. m.</div>
+            <div><strong style="color:#6EE7B7;">Fotos con permiso:</strong> llave de paso bajo el fregadero y placa del calentador de agua</div>
+            <div><strong style="color:#6EE7B7;">Depósito opcional:</strong> usted decide si cobra depósito o ninguno al configurar su cuenta</div>
+          </div>
+        </div>
+        <div class="calc-panel" style="display:flex;flex-direction:column;justify-content:space-between;border-color:#93ADFF;">
+          <div>
+            <div class="eyebrow-pill" style="margin-bottom:8px;">EQUIPO + AXIRATE ($449/MES) Y COTIZACIÓN PERSONALIZADA</div>
+            <h2 class="sec-h2" style="font-size:22px;margin-bottom:8px;">¿Tiene personal de oficina o varios camiones?</h2>
+            <p style="font-size:14px;color:#DCE4F2;line-height:1.55;">Los talleres pequeños eligen <strong>Fundador ($99/mes)</strong> o <strong>Estándar ($249/mes, sin AxiRate)</strong>. Si tiene personal de oficina y quiere revisar esas llamadas con <strong>AxiRate&trade;</strong>, elija <strong>Equipo + AxiRate ($449/mes)</strong>. Con más de 2 camiones o más de un puesto de oficina, solicite una <strong>cotización personalizada</strong>.</p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+            <a href="../plumbing-team.html#multi-truck-quote" class="btn-royal" style="font-size:14.5px;padding:10px 18px;">Cotización personalizada &rarr;</a>
+            <a href="plumbing-webchat.html" class="btn-royal" style="font-size:14.5px;padding:10px 18px;">Probar Chat Web en Español &rarr;</a>
+            <a href="../onboarding.html?trade=plumbing&amp;tier=standard_249" class="btn-emerald" style="font-size:14.5px;padding:10px 18px;">$249/mes después de 14 días gratis</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sms-storyboard" aria-label="Ejemplo: de llamada perdida a trabajo reservado" style="max-width:1080px;margin:36px auto;padding:24px 18px;background:#0F1E4A;border:1px solid #4F6BD8;border-radius:18px;color:#E2E8F0;font-family:'Public Sans',sans-serif;">
+      <span class="aa-example-tag" style="display:inline-block;background:#1E3A8A;color:#DCE4F2;font-weight:800;font-size:12px;letter-spacing:.08em;padding:4px 10px;border-radius:99px;">Ejemplo &middot; ilustración, no son datos de un cliente real</span>
+      <h2 style="font-family:Barlow,sans-serif;font-size:26px;color:#fff;margin:10px 0 6px;">Ejemplo: cómo una llamada perdida se vuelve un trabajo reservado</h2>
+      <p style="font-size:14.5px;line-height:1.55;margin:0 0 16px;">Todos los nombres y mensajes de esta sección son ejemplos escritos para explicar el proceso.</p>
+      <div class="es-sb" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;">
+        <article class="sb-panel" style="background:#15285E;border:1px solid #2A3C72;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;">
+          <div class="st" style="font-size:12px;font-weight:800;letter-spacing:.06em;color:#93ADFF;">Ejemplo &middot; Paso 1 de 4</div>
+          <div class="sb-time" style="font-family:Barlow,sans-serif;font-size:20px;font-weight:700;color:#fff;">10:24 AM &middot; Primer timbre</div>
+          <div><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#93ADFF" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/><line x1="15" y1="2" x2="21" y2="8" stroke="#F87171"/><line x1="21" y1="2" x2="15" y2="8" stroke="#F87171"/></svg></div>
+          <h3 style="font-family:Barlow,sans-serif;font-size:18px;color:#fff;margin:0;">Llamada perdida</h3>
+          <div class="bub" style="background:#1E3A8A;color:#fff;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5;">Entra una llamada de un dueño de casa de ejemplo. Nadie contestó: el equipo estaba debajo de un fregadero.</div>
+        </article>
+        <article class="sb-panel" style="background:#15285E;border:1px solid #2A3C72;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;">
+          <div class="st" style="font-size:12px;font-weight:800;letter-spacing:.06em;color:#93ADFF;">Ejemplo &middot; Paso 2 de 4</div>
+          <div class="sb-time" style="font-family:Barlow,sans-serif;font-size:20px;font-weight:700;color:#fff;">10:24 AM &middot; Mensaje inmediato</div>
+          <div><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#93ADFF" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <h3 style="font-family:Barlow,sans-serif;font-size:18px;color:#fff;margin:0;">Mensaje automático</h3>
+          <div class="bub" style="background:#1E3A8A;color:#fff;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5;">Hola, le habla Plomería Ejemplo. Perdimos su llamada. ¿Es por una fuga? Responda aquí o envíe una foto de la fuga o de la etiqueta del calentador.</div>
+        </article>
+        <article class="sb-panel" style="background:#15285E;border:1px solid #2A3C72;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;">
+          <div class="st" style="font-size:12px;font-weight:800;letter-spacing:.06em;color:#93ADFF;">Ejemplo &middot; Paso 3 de 4</div>
+          <div class="sb-time" style="font-family:Barlow,sans-serif;font-size:19px;font-weight:700;color:#6EE7B7;">10:25 AM &middot; Fotos por SMS</div>
+          <div><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <h3 style="font-family:Barlow,sans-serif;font-size:18px;color:#fff;margin:0;">Respuesta del cliente</h3>
+          <div class="bub" style="background:#065F46;color:#fff;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5;">Sí, hay agua debajo del fregadero de la cocina. ¿Pueden venir hoy?</div>
+        </article>
+        <article class="sb-panel" style="background:#15285E;border:1px solid #2A3C72;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;">
+          <div class="st" style="font-size:12px;font-weight:800;letter-spacing:.06em;color:#93ADFF;">Ejemplo &middot; Paso 4 de 4</div>
+          <div class="sb-time" style="font-family:Barlow,sans-serif;font-size:20px;font-weight:700;color:#fff;">10:26 AM &middot; Cita confirmada</div>
+          <div><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 11 18 15 14"/></svg></div>
+          <h3 style="font-family:Barlow,sans-serif;font-size:18px;color:#fff;margin:0;">Trabajo reservado</h3>
+          <div class="bub" style="background:#065F46;color:#fff;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5;">Reservado (ejemplo): llegada hoy entre las 2:00 y las 4:00 p. m. El resumen se envió al celular del dueño.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="midnight-section" id="roi-calculator-section">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow-pill" style="margin-bottom:6px;">CALCULADORA DE ESCENARIOS (SOLO MATEMÁTICA DE EJEMPLO)</div>
+          <h2 class="sec-h2">Ponga sus propias llamadas perdidas y su ticket promedio</h2>
+        </div>
+        <span style="background:rgba(16,185,129,0.18);border:1px solid #34D399;color:#A7F3D0;font-size:12.5px;font-weight:800;padding:6px 14px;border-radius:99px;">Usted controla cada número</span>
+      </div>
+      <div class="calc-grid">
+        <div class="calc-panel">
+          <div class="slider-row">
+            <div class="slider-head"><span>Llamadas perdidas por semana (en un trabajo o fuera de horario)</span><span id="lbl-calls" style="color:#93C5FD;">3 llamadas/sem</span></div>
+            <input type="range" id="in-calls" min="1" max="20" value="3" oninput="calcLive=true;updateEs()" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Su ticket promedio de reparación o reemplazo (USD)</span><span id="lbl-ticket" style="color:#93C5FD;">850 USD</span></div>
+            <input type="range" id="in-ticket" min="250" max="2500" step="25" value="850" oninput="calcLive=true;updateEs()" />
+          </div>
+          <div style="margin-top:18px;padding:12px 14px;background:rgba(79,107,216,0.14);border:1px solid rgba(147,173,255,0.22);border-radius:10px;font-size:13px;color:#CBD5E1;line-height:1.45;">
+            🧮 <strong>Fórmula sencilla:</strong> llamadas perdidas por semana &times; 4 semanas &times; su ticket promedio (USD). Es solo una cuenta de ejemplo y no promete resultados.
+          </div>
+        </div>
+        <div class="calc-panel" style="display:flex;flex-direction:column;justify-content:space-between;border-color:#34D399;">
+          <div>
+            <div style="font-size:12px;font-weight:900;color:#6EE7B7;letter-spacing:0.06em;text-transform:uppercase;">EJEMPLO SEGÚN SUS NÚMEROS (NO ES UN PRECIO)</div>
+            <div id="out-monthly" style="font-family:'Barlow',sans-serif;font-size:32px;font-weight:900;color:#6EE7B7;line-height:1.15;margin:10px 0;">Mueva un control para ver un ejemplo</div>
+            <p id="out-breakdown" style="font-size:13.5px;color:#CBD5E1;">Cuenta de ejemplo: use sus propias llamadas por semana y su ticket promedio. Las citas reales dependen de su agenda y de cuántos clientes acepten.</p>
+          </div>
+          <div style="border-top:1px solid rgba(147,173,255,0.28);padding-top:14px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <div style="font-size:11px;font-weight:800;color:#93C5FD;">PRECIOS CLAROS (14 DÍAS GRATIS)</div>
+              <div style="font-family:'Barlow',sans-serif;font-size:18px;font-weight:800;color:#FFFFFF;">Fundador $99/mes &middot; Estándar $249/mes (sin AxiRate) &middot; Equipo + AxiRate $449/mes</div>
+            </div>
+            <a href="tel:+17543342877" class="btn-emerald" style="font-size:15px;padding:10px 18px;">Llame a la demostración: (754) 334-2877</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+<footer class="aa-ftr" id="aa-site-footer">
+  <div class="aa-ftr-grid">
+    <div>
+      <div class="aa-ftr-word">Agent&#8201;Angel<span class="aa-pill">.io</span></div>
+      <div class="aa-ftr-tag"><b>Siempre</b> Presente &bull; <b>Siempre</b> Escuchando &bull; <b>Siempre</b> Ayudando</div>
+      <p>Atención de llamadas bilingüe al primer timbre, fotos por mensaje de texto con permiso del cliente y auditoría opcional de llamadas Equipo + AxiRate&trade; para contratistas con licencia.</p>
+    </div>
+    <div><h3>Planes de plomería</h3><ul><li><a href="../onboarding.html?trade=plumbing&amp;tier=founding_99">Fundador / especial: $99/mes (14 días gratis)</a></li><li><a href="../onboarding.html?trade=plumbing&amp;tier=standard_249">Estándar: $249/mes (sin AxiRate)</a></li><li><a href="../onboarding.html?trade=plumbing&amp;tier=team_axirate_449">Equipo + AxiRate: $449/mes</a></li><li><a href="../plumbing-team.html#multi-truck-quote">Varios camiones: cotización personalizada</a></li><li><a href="../dev/index.html">Complementos para su taller</a></li></ul></div>
+    <div><h3>Empresa</h3><ul><li><a href="../index.html">Inicio (oficios)</a></li><li><a href="plumbing.html">Plomería en español</a></li><li><a href="plumbing-webchat.html">Demo de chat web en español</a></li><li><a href="../plumbing.html" hreflang="en" lang="en">Plumbing in English (EN)</a></li><li><a href="../plumbing-team.html">Equipo + AxiRate</a></li><li><a href="../contact.html">Contacto y soporte</a></li><li><a href="https://aiaa-claims-preview-2026.vercel.app/enterprise.html" data-aaio-crosslink="claims-preview">Edición Empresarial de Reclamos (vista previa) &#8599;</a></li></ul></div>
+    <div><h3>Legal y mensajes de texto</h3><ul><li><a href="privacy/index.html">Política de Privacidad</a></li><li><a href="terms.html">Términos de Servicio</a></li><li><a href="sms-terms/index.html">Términos de mensajes SMS (TCPA / A2P 10DLC)</a></li><li><a href="sms-opt-in/index.html">Consentimiento SMS y STOP/HELP</a></li><li><a href="security.html">Seguridad</a></li><li><a href="../ai-disclosure.html">Aviso de IA y grabación</a></li><li><a href="tel:+17543342877">Línea de demostración de plomería: +1 (754) 334-2877</a></li></ul></div>
+  </div>
+  <div class="aa-ftr-bottom"><div>&copy; 2026 <strong>Dub Hujar Ventures LLC (Texas LLC Formation Pending &mdash; constitución en trámite en Texas)</strong> &middot; AgentAngel.io para oficios. Todos los derechos reservados.</div><div>14 días gratis (sin tarjeta) &middot; garantía de devolución de 30 días &middot; Español e inglés</div></div>
+</footer>
+  <script>
+    var calcLive = false;
+    function updateEs() {
+      var c = parseInt(document.getElementById('in-calls').value, 10) || 3;
+      var k = parseInt(document.getElementById('in-ticket').value, 10) || 850;
+      document.getElementById('lbl-calls').textContent = c + (c === 1 ? ' llamada/sem' : ' llamadas/sem');
+      document.getElementById('lbl-ticket').textContent = k.toLocaleString('en-US') + ' USD';
+      if (!calcLive) return;
+      document.getElementById('out-monthly').textContent = 'Ejemplo: ' + (c * 4 * k).toLocaleString('en-US') + ' USD/mes';
+      document.getElementById('out-breakdown').textContent = 'Cuenta de ejemplo: ' + c + (c === 1 ? ' llamada' : ' llamadas') + ' por semana \u00d7 4 semanas \u00d7 ' + k.toLocaleString('en-US') + ' USD de ticket. Las citas reales dependen de su agenda y de cu\u00e1ntos clientes acepten.';
+    }
+  </script>
+  <script src="../assets/js/webchat_widget.js" defer></script>
+</body>
+</html>

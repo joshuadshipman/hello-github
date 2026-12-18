@@ -1,0 +1,51 @@
+{
+  "review_id": "REVIEW-MOCK-COMPOSITE-EN-1790356485590",
+  "call_sid": "MOCK-COMPOSITE-EN-1790356485590",
+  "mode": "sales",
+  "from": "+19725552529",
+  "reviewed_at": "2026-09-25T17:14:48.076Z",
+  "verdict": "FAIL_DEFECTS",
+  "defects": {
+    "p0": 0,
+    "p1": 2,
+    "p2": 2,
+    "total": 4
+  },
+  "local_findings": [
+    {
+      "defect_id": "DR-07",
+      "name": "Post-Close Sales Pivot",
+      "severity": "P1",
+      "description": "Sales question was injected after the FNOL goodbye closing, confusing the caller.",
+      "recommendation": "Sales close is now terminal — isFinal: true, no post-close pivot.",
+      "triggered_at": "2026-09-25T17:14:48.059Z"
+    },
+    {
+      "defect_id": "DR-09",
+      "name": "Dashboard Not Shown",
+      "severity": "P2",
+      "description": "Live call walk-through with dashboard display was not demonstrated during the call.",
+      "recommendation": "DEMO-TOUR-01 build required — sequenced dashboard tour triggerable from bot.",
+      "triggered_at": "2026-09-25T17:14:48.070Z"
+    },
+    {
+      "defect_id": "DR-16",
+      "name": "Vehicle Location Laundry List",
+      "severity": "P1",
+      "description": "Bot asked a multiple-choice laundry list of parking options instead of an open-ended question.",
+      "recommendation": "Replace multiple-choice laundry lists with direct, natural questions like \"Where is the vehicle located right now?\".",
+      "triggered_at": "2026-09-25T17:14:48.073Z"
+    },
+    {
+      "defect_id": "DR-19",
+      "name": "Unexpanded Telephony Acronym (FNOL Pronunciation)",
+      "severity": "P2",
+      "description": "Bot text or SSML used unexpanded FNOL acronym without <sub alias=\"First Notice of Loss\">.",
+      "recommendation": "Wrap FNOL acronym in SSML sub alias tag: <sub alias=\"First Notice of Loss\">FNOL</sub>.",
+      "triggered_at": "2026-09-25T17:14:48.075Z"
+    }
+  ],
+  "mirofish_llm_audit": null,
+  "transcript_path": "C:\\Users\\17549\\data\\tenant_default\\Claim_Demo-FNOL-DEMO-51352_Transcript.txt",
+  "acord_path": "C:\\Users\\17549\\data\\tenant_default\\Claim_Demo-FNOL-DEMO-51352_ACORD.json"
+}

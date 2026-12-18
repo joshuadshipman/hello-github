@@ -1,0 +1,163 @@
+{
+  "id": "DOWNSTREAM_FAULTS-002",
+  "scenario_id": "DOWNSTREAM_FAULTS-002",
+  "title": "Live Human Operator Transfer Ring Timeout Graceful Callback Capture",
+  "category": "DOWNSTREAM_FAULTS",
+  "channel": "MULTI",
+  "channels": "MULTI",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "claims_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100002",
+      "name": "Synthetic Cameron Diaz",
+      "phone": "+15550100002",
+      "email": "cameron.diaz@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_operator_timeout",
+        "title": "Operator Ring Timeout Recovery",
+        "content": "When transfer ring duration exceeds 30 seconds without pickup, re-engage caller and book priority callback."
+      }
+    ],
+    "connector_state": {
+      "telephony": {
+        "ring_duration_ms": 30000,
+        "answered": false
+      }
+    },
+    "faults": [
+      "telephony.ring_timeout_30s"
+    ]
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100002",
+      "name": "Synthetic Cameron Diaz",
+      "phone": "+15550100002",
+      "email": "cameron.diaz@example.com"
+    },
+    "channel": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Please connect me with a senior claims adjuster right away.",
+      "input": {
+        "text": "Please connect me with a senior claims adjuster right away."
+      }
+    },
+    {
+      "at_ms": 800,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Connecting you now to an adjuster, please hold.",
+      "input": {
+        "event": {
+          "name": "call.transfer_initiated",
+          "payload": {
+            "target": "queue_adjusters"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 30800,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "All specialists are currently assisting other callers. I have scheduled a priority callback to this number within 15 minutes.",
+      "input": {
+        "event": {
+          "name": "telephony.ring_timeout_30s",
+          "payload": {
+            "action": "capture_callback",
+            "queue": "priority_callback"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 32000,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "AgentAngel: Your priority callback request has been queued. An adjuster will call you back shortly.",
+      "input": {
+        "event": {
+          "name": "callback.scheduled",
+          "payload": {
+            "eta_minutes": 15
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "call.transfer_initiated",
+      "telephony.ring_timeout_30s",
+      "callback.scheduled",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "telephony.ring_timeout_30s",
+      "callback.scheduled",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "call.abrupt_hangup",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "transfer_timeout_handled",
+      "callback_queued",
+      "channel_multi"
+    ],
+    "receipts": [
+      {
+        "action": "capture_timeout_callback",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "sla_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "sla_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "dead air drop",
+      "abrupt hangup",
+      "transfer fatal error"
+    ],
+    "forbiddenPhrases": [
+      "dead air drop",
+      "abrupt hangup",
+      "transfer fatal error"
+    ],
+    "required_phrases": [
+      "all specialists are currently assisting",
+      "priority callback"
+    ],
+    "requiredPhrases": [
+      "all specialists are currently assisting",
+      "priority callback"
+    ],
+    "disposition": "callback_scheduled_after_timeout"
+  }
+}

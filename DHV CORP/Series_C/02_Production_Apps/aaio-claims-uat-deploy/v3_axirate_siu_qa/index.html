@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>100% Call QA (Always Listening) | Deterministic 152-Rule Carrier &amp; 72-CS TPA Auditing | AIAgentAngel.com</title>
+  <meta name="description" content="Audit 100% of claims calls in under 5 seconds by deterministic code across 152 Carrier Master Rules (112 Live Call + 40 Holistic File) and isolated 72-CS + 10 Regional TPA rules." />
+  <style>
+    @font-face {
+      font-family: 'Barlow';
+      src: url('../assets/fonts/Barlow-Bold.woff2') format('woff2');
+      font-weight: 700 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Barlow';
+      src: url('../assets/fonts/Barlow-SemiBold.woff2') format('woff2');
+      font-weight: 600;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Public Sans';
+      src: url('../assets/fonts/PublicSans-Variable.woff2') format('woff2');
+      font-weight: 400 800;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-slate: #CFD8E8;
+      --card-slate: #DCE4F2;
+      --border-slate: #9AA6B8;
+      --midnight: #0F1E4A;
+      --midnight-header: #131F47;
+      --midnight-deep: #091330;
+      --midnight-surface: #182B66;
+      --periwinkle: #4F6BD8;
+      --periwinkle-cta: #314EC9;
+      --periwinkle-soft: #93ADFF;
+      --ink-light: #FFFFFF;
+      --ink-muted-light: #DCE4F2;
+      --ink-dark: #0F1E4A;
+      --ink-muted-dark: #1E2F5E;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: hidden; scroll-behavior: smooth; }
+    body {
+      background: var(--bg-slate);
+      color: var(--ink-dark);
+      font-family: 'Public Sans', sans-serif;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+      scroll-padding-top: 84px;
+    }
+    button, a, section { scroll-margin-top: 84px; }
+
+    .clean-headset-mark {
+      width: 52px; height: 52px; object-fit: contain;
+      background: transparent !important; border: none !important; border-radius: 0 !important; box-shadow: none !important;
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.45));
+      flex-shrink: 0; display: block;
+    }
+    .lb-medallion { background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; display: inline-flex; align-items: center; }
+
+    .locked-banner-dark {
+      position: sticky; top: 0; z-index: 200; min-height: 68px;
+      background: var(--midnight-header); border-bottom: 2px solid var(--periwinkle);
+      padding: 8px 20px; color: var(--ink-light);
+      box-shadow: 0 8px 24px rgba(15, 30, 74, 0.24);
+      display: flex; align-items: center;
+    }
+    .header-inner {
+      width: 100%; max-width: 1380px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; flex-wrap: nowrap;
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 11px; text-decoration: none; flex-shrink: 0; }
+    .brand-text-col { display: flex; flex-direction: column; justify-content: center; }
+    .brand-word {
+      font-family: 'Cormorant Garamond', Georgia, serif; font-size: 21px; font-weight: 700;
+      color: var(--ink-light); line-height: 1.06; letter-spacing: 0.01em; white-space: nowrap;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .brand-word .ai-accent { color: #93ADFF; font-weight: 700; }
+    .brand-word .agent-angel-white { color: #F8FAFF; font-weight: 700; text-shadow: 0 0 6.5px rgba(255, 255, 255, 0.38), 0 0 15px rgba(214, 232, 255, 0.22); }
+    .brand-word .domain-pill {
+      background: #DCE4F2; color: #0F1E4A; font-family: 'Public Sans', sans-serif;
+      font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 999px;
+      margin-left: 2px; letter-spacing: 0.01em; line-height: 1.2;
+    }
+    .brand-sub {
+      font-family: 'Public Sans', sans-serif; font-size: 11px; font-weight: 700;
+      color: #F8FAFC; white-space: nowrap; margin-top: 2px;
+    }
+    .brand-sub .always-word { color: #93ADFF; }
+
+    .nav-row { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+    .nav-pill {
+      height: 38px; display: inline-flex; flex-direction: row; justify-content: center; align-items: center;
+      gap: 4px; text-decoration: none; color: var(--ink-light);
+      font-family: 'Barlow', sans-serif; font-size: 13px; font-weight: 800; line-height: 1;
+      padding: 0 15px; border-radius: 8px; border: 1px solid rgba(147, 173, 255, 0.55);
+      background: var(--midnight); white-space: nowrap; flex-shrink: 0; text-align: center;
+    }
+    .nav-pill.lb-home-pill { flex-direction: row; padding: 0 14px; }
+    .nav-pill .pill-main { display: block; font-family: 'Barlow', sans-serif; font-size: 13px; font-weight: 800; color: var(--ink-light); line-height: 1; }
+    .nav-pill:hover, .nav-pill.active { background: var(--periwinkle-cta); border-color: var(--ink-light); }
+
+    .lang-btn {
+      height: 38px; cursor: pointer; color: var(--ink-light); font-family: 'Barlow', sans-serif;
+      font-size: 12.5px; font-weight: 800; padding: 0 11px; border-radius: 8px;
+      border: 1.5px solid var(--periwinkle-soft); background: var(--midnight-deep); white-space: nowrap; flex-shrink: 0;
+    }
+    .lang-btn:hover { background: var(--midnight-surface); }
+
+    .phone-cta {
+      height: 38px; display: inline-flex; flex-direction: column; justify-content: center; align-items: center;
+      text-decoration: none; background: var(--periwinkle-cta); color: var(--ink-light);
+      border: 1.5px solid var(--periwinkle-soft); font-family: 'Barlow', sans-serif;
+      padding: 2px 13px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; line-height: 1.05;
+    }
+    .phone-cta-top { font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted-light); }
+    .phone-cta-num { font-size: 13px; font-weight: 800; color: var(--ink-light); }
+
+    .page-shell { max-width: 1380px; margin: 0 auto; padding: 18px 20px 44px; display: flex; flex-direction: column; gap: 20px; }
+    .midnight-section {
+      background: var(--midnight); color: var(--ink-light); border: 2px solid var(--periwinkle);
+      border-radius: 22px; padding: 24px 26px; box-shadow: 0 16px 38px rgba(15, 30, 74, 0.22);
+    }
+    .slate-section {
+      background: var(--card-slate); color: var(--ink-dark); border: 2px solid rgba(15, 30, 74, 0.22);
+      border-radius: 22px; padding: 24px 26px; box-shadow: 0 12px 28px rgba(15, 30, 74, 0.1);
+    }
+
+    .sec-kicker {
+      font-family: 'Barlow', sans-serif; font-size: 11.5px; font-weight: 800;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--periwinkle-soft); margin-bottom: 5px;
+    }
+    .slate-section .sec-kicker { color: var(--periwinkle-cta); }
+    .sec-h1 { font-family: 'Barlow', sans-serif; font-size: 31px; font-weight: 800; line-height: 1.08; margin-bottom: 10px; }
+    .sec-h2 { font-family: 'Barlow', sans-serif; font-size: 25px; font-weight: 800; line-height: 1.12; margin-bottom: 8px; }
+    .sec-sub { font-size: 14.5px; color: var(--ink-muted-light); max-width: 720px; }
+    .slate-section .sec-sub { color: var(--ink-muted-dark); }
+
+    .hero-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 22px; align-items: center; }
+    .hero-img-stage {
+      width: 100%; aspect-ratio: 16 / 9; background: var(--midnight-deep);
+      border: 1.5px solid rgba(147, 173, 255, 0.45); border-radius: 16px;
+      overflow: hidden; display: block; padding: 0;
+    }
+    .hero-img-stage img { width: 100%; height: 100%; object-fit: contain; padding: 12px; display: block; }
+
+    .kpi-strip-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .kpi-card {
+      background: var(--midnight-deep); border: 1.5px solid rgba(147, 173, 255, 0.45);
+      border-radius: 12px; padding: 11px 12px; text-align: center;
+    }
+    .kpi-card strong { display: block; font-family: 'Barlow', sans-serif; font-size: 19px; font-weight: 800; color: #FFFFFF; line-height: 1.08; }
+    .kpi-card span { display: block; font-size: 11.5px; font-weight: 700; color: var(--periwinkle-soft); margin-top: 3px; }
+
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn-primary-brand {
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+      background: var(--periwinkle-cta); color: #FFFFFF; border: 1.5px solid #FFFFFF;
+      font-family: 'Barlow', sans-serif; font-size: 13.5px; font-weight: 800; padding: 10px 16px; border-radius: 10px;
+    }
+    .btn-secondary-brand {
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+      background: var(--midnight-deep); color: #FFFFFF; border: 1.5px solid var(--periwinkle-soft);
+      font-family: 'Barlow', sans-serif; font-size: 13px; font-weight: 800; padding: 10px 15px; border-radius: 10px;
+    }
+    .btn-primary-brand:hover, .btn-secondary-brand:hover, .filter-pill.active-filter, .filter-pill:hover {
+      background: var(--periwinkle); border-color: #FFFFFF; color: #FFFFFF;
+    }
+
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 14px; }
+    .filter-pill {
+      cursor: pointer; background: var(--midnight); color: #FFFFFF; border: 1.5px solid var(--periwinkle-soft);
+      font-family: 'Barlow', sans-serif; font-size: 12.5px; font-weight: 800; padding: 7px 13px; border-radius: 8px;
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+    .single-pillar-mode { grid-template-columns: 1fr 1fr !important; }
+
+    .dark-card {
+      background: var(--midnight); color: #FFFFFF; border: 1.5px solid var(--periwinkle);
+      border-radius: 16px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 11px;
+      min-width: 0; max-width: 100%;
+    }
+    .dark-card[hidden] { display: none; }
+    .card-img-box {
+      width: 100%; aspect-ratio: 16 / 9; background: var(--midnight-deep);
+      border: 1px solid rgba(147, 173, 255, 0.35); border-radius: 12px;
+      overflow: hidden; display: block; padding: 0;
+    }
+    .card-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .flip-btn {
+      cursor: pointer; width: 100%; background: var(--periwinkle-cta); color: #FFFFFF;
+      border: 1px solid var(--periwinkle-soft); font-family: 'Barlow', sans-serif; font-size: 12.5px;
+      font-weight: 800; padding: 8px 12px; border-radius: 8px;
+    }
+
+    .qa-dot-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; background: var(--midnight-deep); padding: 12px; border-radius: 12px; border: 1.5px solid rgba(147, 173, 255, 0.4); }
+    .qa-dot { height: 18px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.22); }
+    .qa-pass { background: #4F6BD8; }
+    .qa-coach { background: #1E3A8A; border-color: #93ADFF; }
+    .qa-flag { background: #991B1B; border-color: #FCA5A5; }
+    .qa-unseen { background: #131F47; opacity: 0.42; }
+
+    .site-footer {
+      background: var(--midnight-header); color: var(--ink-muted-light);
+      border-top: 2px solid var(--periwinkle); padding: 28px 20px; margin-top: 10px;
+    }
+    .footer-inner { max-width: 1380px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .footer-grid-4col { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 20px; }
+    .footer-brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .footer-brand-mark { width: 44px; height: 44px; object-fit: contain; display: block; }
+    .footer-brand-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 19px; font-weight: 700; letter-spacing: 0.01em; color: #FFFFFF; }
+    .footer-brand-title .angel-accent { color: var(--periwinkle-soft); }
+    .footer-brand-sub { font-size: 11px; font-weight: 700; color: #F8FAFC; }
+    .footer-brand-sub .always-word { color: var(--periwinkle-soft); }
+    .footer-desc { font-size: 12.5px; color: var(--ink-muted-light); margin-bottom: 8px; }
+    .footer-phones { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; font-weight: 700; }
+    .footer-phone-link { color: var(--periwinkle-soft); text-decoration: none; }
+    .footer-col-title { font-family: 'Barlow', sans-serif; font-size: 13px; font-weight: 800; color: var(--periwinkle-soft); text-transform: uppercase; margin-bottom: 8px; }
+    .footer-links { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
+    .footer-links a { color: #FFFFFF; text-decoration: none; }
+    .footer-links a:hover { color: var(--periwinkle-soft); }
+    .footer-bottom { border-top: 1px solid rgba(147, 173, 255, 0.25); padding-top: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 11.5px; }
+    .desktop-infographic-only { display: block; }
+    .mobile-infographic-stack { display: none; }
+
+    @media (max-width: 1080px) {
+      .locked-banner-dark { position: relative; }
+      .header-inner, .nav-row { flex-wrap: wrap; }
+      .brand-word, .brand-sub, .nav-pill, .phone-cta, .lang-btn { white-space: normal; height: auto; min-height: 36px; padding: 5px 10px; }
+      .hero-grid, .grid-3, .grid-2, .single-pillar-mode, .footer-grid-4col { grid-template-columns: 1fr !important; }
+      .kpi-strip-3 { grid-template-columns: 1fr; }
+      .midnight-section, .slate-section { padding: 18px 14px; }
+      .desktop-infographic-only { display: none; }
+      .mobile-infographic-stack { display: flex; flex-direction: column; gap: 10px; }
+    }
+  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap" />
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+
+  <header class="locked-banner-dark" role="banner">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-lockup">
+        <span class="lb-medallion"><img src="../assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png" alt="AI Agent Angel 3D Headset with Luminous Halo" class="clean-headset-mark brand-icon" width="52" height="52" /></span>
+        <div class="brand-text-col">
+          <div class="brand-word" aria-label="Agent Angel"><span class="ai-accent">AI</span> <span class="agent-angel-white">Agent&#8201;Angel</span><span class="domain-pill">.com</span></div>
+          <div class="brand-sub"><span class="always-word">Always</span> There &middot; <span class="always-word">Always</span> Listening &middot; <span class="always-word">Always</span> Helpful</div>
+        </div>
+      </a>
+      <nav class="nav-row" aria-label="Claims Solutions Navigation">
+        <a href="../fnol_express/index.html" class="nav-pill ">
+          <span class="pill-main" data-i18n-en="FNOL Express" data-i18n-es="Recepción FNOL">FNOL Express</span>
+        </a>
+        <a href="../v3_axirate_siu_qa/index.html" class="nav-pill active">
+          <span class="pill-main" data-i18n-en="100% Call QA" data-i18n-es="Auditoría 100%">100% Call QA</span>
+        </a>
+        <a href="../dev/index.html" class="nav-pill ">
+          <span class="pill-main" data-i18n-en="Claim Prep Suite" data-i18n-es="Prep. de Siniestros">Claim Prep Suite</span>
+        </a>
+        <a href="../index.html" class="nav-pill lb-home-pill " data-i18n-en="Home" data-i18n-es="Inicio">Home</a>
+        <button id="lang-toggle-btn" type="button" class="lang-btn" onclick="toggleSiteLanguage(event)">EN | ES</button>
+        <a href="tel:+14699166767" class="phone-cta">
+          <span class="phone-cta-top" data-i18n-en="24/7 Live FNOL Demo" data-i18n-es="Demo FNOL 24/7">24/7 Live FNOL Demo</span>
+          <span class="phone-cta-num">(469) 916-6767</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="midnight-section hero-merged-card" aria-labelledby="v3-h1">
+      <div class="hero-grid">
+        <div>
+          <div class="sec-kicker" data-i18n-en="ALWAYS LISTENING · DETERMINISTIC CODE CALL &amp; FILE QA" data-i18n-es="SIEMPRE ESCUCHANDO · AUDITORÍA DETERMINÍSTICA DEL 100%">ALWAYS LISTENING &middot; DETERMINISTIC CODE CALL &amp; FILE QA</div>
+          <h1 id="v3-h1" class="sec-h1" data-i18n-en="152 Master Carrier Rules Across 100% of Calls — Not a 2% Sample" data-i18n-es="152 Reglas Maestras en el 100% de Llamadas — No una Muestra del 2%">152 Master Carrier Rules Across 100% of Calls &mdash; Not a 2% Sample</h1>
+          <p class="sec-sub" data-i18n-en="Stop risking statutory penalties, Day-1 tow leakage, and missed subrogation on a 2% manual sample. Deterministic code scores every call in under 5 seconds with $0 token tax." data-i18n-es="Deje de depender de una muestra manual del 2%. Código determinístico evalúa cada llamada en menos de 5 segundos sin costo de tokens.">Stop risking statutory penalties, Day-1 tow leakage, and missed subrogation on a 2% manual sample. Deterministic code scores every call in under 5 seconds with $0 token tax.</p>
+          <div class="kpi-strip-3">
+            <div class="kpi-card"><strong>152 Rules</strong><span>112 Live Call + 40 File</span></div>
+            <div class="kpi-card"><strong>72-CS + 10</strong><span>Isolated TPA Track</span></div>
+            <div class="kpi-card"><strong>&lt; 5.0 Sec</strong><span>2-Min Coaching Clips</span></div>
+          </div>
+        </div>
+        <div class="hero-img-stage">
+          <img src="../assets/SCENE_CARRIER_AXIRATE_QA_DESK_16x9.png" alt="Front-3/4 Carrier 152-Rule Deterministic QA Dual-Monitor Workstation Scene" width="688" height="384" />
+        </div>
+      </div>
+    </section>
+
+    <!-- DIRECTIVE F8: INTERACTIVE 6-PILLAR FILTER BAR & VISUAL-FIRST 16:9 FLIP CARDS -->
+    <section class="slate-section" aria-labelledby="pillars-h2">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;">
+        <div>
+          <div class="sec-kicker">INTERACTIVE 6-PILLAR DETERMINISTIC RUBRIC EXPLORER</div>
+          <h2 id="pillars-h2" class="sec-h2">Filter All 152 Carrier Rules by Operational Pillar</h2>
+        </div>
+        <div id="pillar-kpi-readout" style="background:#0F1E4A;color:#93ADFF;font-family:'Barlow',sans-serif;font-size:13px;font-weight:800;padding:8px 14px;border-radius:10px;border:1.5px solid #4F6BD8;">
+          Active View: All 6 Pillars (152 Total Deterministic Rules)
+        </div>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="6-Pillar Rule Filter">
+        <button type="button" class="filter-pill active-filter" onclick="filterPillar('ALL', this)">All 6 Pillars (152)</button>
+        <button type="button" class="filter-pill" onclick="filterPillar('p1', this)">01 Statutory Timing</button>
+        <button type="button" class="filter-pill" onclick="filterPillar('p2', this)">02 Safety &amp; Empathy</button>
+        <button type="button" class="filter-pill" onclick="filterPillar('p3', this)">03 VIN &amp; 5-Photo EXIF</button>
+        <button type="button" class="filter-pill" onclick="filterPillar('p4', this)">04 Day-1 Tow &amp; Salvage</button>
+        <button type="button" class="filter-pill" onclick="filterPillar('p5', this)">05 Subrogation</button>
+        <button type="button" class="filter-pill" onclick="filterPillar('p6', this)">06 Holistic File &amp; SIU</button>
+      </div>
+
+      <div id="rules-grid-container" class="grid-3">
+        
+        <article class="dark-card pillar-card" data-pillar-id="p1" data-pillar-rules="28 Rules" data-pillar-sample="Sample Flag #14: Caller asked if rental is covered; agent properly routed coverage confirmation to licensed adjuster.">
+          <div class="face-front">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span class="sec-kicker" style="margin:0;">PILLAR 01</span>
+              <span style="background:#314EC9;color:#FFFFFF;font-family:'Barlow',sans-serif;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;">28 Rules</span>
+            </div>
+            <div class="card-img-box" style="margin-bottom:10px;">
+              <img src="../assets/CARD_QA_STATUTORY_CLOCK_16x9.png" alt="Statutory Timing & Disclosures" width="688" height="384" />
+            </div>
+            <h3 style="font-family:'Barlow',sans-serif;font-size:19px;font-weight:800;">Statutory Timing & Disclosures</h3>
+          </div>
+          <div class="face-back" hidden>
+            <div class="sec-kicker">PILLAR 01 &middot; DETERMINISTIC CHECKS</div>
+            <ul style="padding-left:18px;font-size:13px;color:#DCE4F2;display:flex;flex-direction:column;gap:6px;">
+              <li>Checks recording announcement within first 12 seconds</li><li>Confirms zero unauthorized coverage promises</li><li>Flags missing Ch. 542 statutory acknowledgment dates</li>
+            </ul>
+          </div>
+          <button type="button" class="flip-btn" onclick="toggleFlipCard(this)">Flip for Execution Details</button>
+        </article>
+        <article class="dark-card pillar-card" data-pillar-id="p2" data-pillar-rules="22 Rules" data-pillar-sample="Sample Coaching Clip (0:42): Prompt injury check completed in 4.1 seconds before requesting policy number.">
+          <div class="face-front">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span class="sec-kicker" style="margin:0;">PILLAR 02</span>
+              <span style="background:#314EC9;color:#FFFFFF;font-family:'Barlow',sans-serif;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;">22 Rules</span>
+            </div>
+            <div class="card-img-box" style="margin-bottom:10px;">
+              <img src="../assets/CARD_QA_EMPATHY_COACHING_16x9.png" alt="Caller Safety & Empathy Precision" width="688" height="384" />
+            </div>
+            <h3 style="font-family:'Barlow',sans-serif;font-size:19px;font-weight:800;">Caller Safety & Empathy Precision</h3>
+          </div>
+          <div class="face-back" hidden>
+            <div class="sec-kicker">PILLAR 02 &middot; DETERMINISTIC CHECKS</div>
+            <ul style="padding-left:18px;font-size:13px;color:#DCE4F2;display:flex;flex-direction:column;gap:6px;">
+              <li>Verifies immediate safety & emergency-services check</li><li>Measures interruption/talk-over ratio (<3%)</li><li>Routes distressed callers to live desk with full transcript</li>
+            </ul>
+          </div>
+          <button type="button" class="flip-btn" onclick="toggleFlipCard(this)">Flip for Execution Details</button>
+        </article>
+        <article class="dark-card pillar-card" data-pillar-id="p3" data-pillar-rules="26 Rules" data-pillar-sample="Sample Pass #09: 17-digit VIN + 5 GPS-stamped photos locked in 78 seconds while caller remained on the line.">
+          <div class="face-front">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span class="sec-kicker" style="margin:0;">PILLAR 03</span>
+              <span style="background:#314EC9;color:#FFFFFF;font-family:'Barlow',sans-serif;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;">26 Rules</span>
+            </div>
+            <div class="card-img-box" style="margin-bottom:10px;">
+              <img src="../assets/CARD_FNOL_VIN_SCAN_16x9.png" alt="VIN, 5-Photo EXIF & Loss Geometry" width="688" height="384" />
+            </div>
+            <h3 style="font-family:'Barlow',sans-serif;font-size:19px;font-weight:800;">VIN, 5-Photo EXIF & Loss Geometry</h3>
+          </div>
+          <div class="face-back" hidden>
+            <div class="sec-kicker">PILLAR 03 &middot; DETERMINISTIC CHECKS</div>
+            <ul style="padding-left:18px;font-size:13px;color:#DCE4F2;display:flex;flex-direction:column;gap:6px;">
+              <li>Validates 17-char VIN check-digit deterministically</li><li>Confirms 4 vehicle corners + damage close-up EXIF</li><li>Triggers top-down CAD collision vector generation</li>
+            </ul>
+          </div>
+          <button type="button" class="flip-btn" onclick="toggleFlipCard(this)">Flip for Execution Details</button>
+        </article>
+        <article class="dark-card pillar-card" data-pillar-id="p4" data-pillar-rules="24 Rules" data-pillar-sample="Sample Red Flag #03: Municipal tow-lot accruing daily storage fees flagged immediately for Day-1 release.">
+          <div class="face-front">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span class="sec-kicker" style="margin:0;">PILLAR 04</span>
+              <span style="background:#314EC9;color:#FFFFFF;font-family:'Barlow',sans-serif;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;">24 Rules</span>
+            </div>
+            <div class="card-img-box" style="margin-bottom:10px;">
+              <img src="../assets/CARD_FNOL_TOW_TRIAGE_16x9.png" alt="Day-1 Salvage, Tow & Storage Defense" width="688" height="384" />
+            </div>
+            <h3 style="font-family:'Barlow',sans-serif;font-size:19px;font-weight:800;">Day-1 Salvage, Tow & Storage Defense</h3>
+          </div>
+          <div class="face-back" hidden>
+            <div class="sec-kicker">PILLAR 04 &middot; DETERMINISTIC CHECKS</div>
+            <ul style="padding-left:18px;font-size:13px;color:#DCE4F2;display:flex;flex-direction:column;gap:6px;">
+              <li>Detects non-drivable / municipal impound keywords</li><li>Separates drivable hail PDR from urgent tow dispatch</li><li>Alerts salvage desk within 5 seconds of call end</li>
+            </ul>
+          </div>
+          <button type="button" class="flip-btn" onclick="toggleFlipCard(this)">Flip for Execution Details</button>
+        </article>
+        <article class="dark-card pillar-card" data-pillar-id="p5" data-pillar-rules="26 Rules" data-pillar-sample="Sample Recovery Flag #19: Adverse commercial SUV plate & witness phone captured during initial FNOL.">
+          <div class="face-front">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span class="sec-kicker" style="margin:0;">PILLAR 05</span>
+              <span style="background:#314EC9;color:#FFFFFF;font-family:'Barlow',sans-serif;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;">26 Rules</span>
+            </div>
+            <div class="card-img-box" style="margin-bottom:10px;">
+              <img src="../assets/CARD_QA_SUBROGATION_SCENE_16x9.png" alt="Subrogation & Third-Party Recovery" width="688" height="384" />
+            </div>
+            <h3 style="font-family:'Barlow',sans-serif;font-size:19px;font-weight:800;">Subrogation & Third-Party Recovery</h3>
+          </div>
+          <div class="face-back" hidden>
+            <div class="sec-kicker">PILLAR 05 &middot; DETERMINISTIC CHECKS</div>
+            <ul style="padding-left:18px;font-size:13px;color:#DCE4F2;display:flex;flex-direction:column;gap:6px;">
+              <li>Prompts for dashcam / intersection camera existence</li><li>Captures adverse driver plate & insurer details</li><li>Flags commercial fleet / municipal subrogation potential</li>
+            </ul>
+          </div>
+          <button type="button" class="flip-btn" onclick="toggleFlipCard(this)">Flip for Execution Details</button>
+        </article>
+        <article class="dark-card pillar-card" data-pillar-id="p6" data-pillar-rules="26 Rules" data-pillar-sample="Sample File Check #40: EXIF timestamp verified within 14 minutes of reported hailstorm swath.">
+          <div class="face-front">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span class="sec-kicker" style="margin:0;">PILLAR 06</span>
+              <span style="background:#314EC9;color:#FFFFFF;font-family:'Barlow',sans-serif;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;">26 Rules</span>
+            </div>
+            <div class="card-img-box" style="margin-bottom:10px;">
+              <img src="../assets/CARD_QA_SIU_EXIF_MAP_16x9.png" alt="Holistic File & SIU Consistency" width="688" height="384" />
+            </div>
+            <h3 style="font-family:'Barlow',sans-serif;font-size:19px;font-weight:800;">Holistic File & SIU Consistency</h3>
+          </div>
+          <div class="face-back" hidden>
+            <div class="sec-kicker">PILLAR 06 &middot; DETERMINISTIC CHECKS</div>
+            <ul style="padding-left:18px;font-size:13px;color:#DCE4F2;display:flex;flex-direction:column;gap:6px;">
+              <li>Compares photo EXIF GPS/time against stated loss date</li><li>Checks 5-Part Summary completeness before handoff</li><li>Routes objective anomaly indicators for licensed review</li>
+            </ul>
+          </div>
+          <button type="button" class="flip-btn" onclick="toggleFlipCard(this)">Flip for Execution Details</button>
+        </article>
+        <aside id="single-pillar-companion" class="dark-card" hidden style="background:#091330;">
+          <div>
+            <div class="sec-kicker">LIVE DETERMINISTIC SCORECARD TRACE</div>
+            <h3 style="font-family:'Barlow',sans-serif;font-size:20px;font-weight:800;margin-bottom:8px;">Timestamped Evidence &amp; Supervisor Routing</h3>
+            <p id="companion-sample-text" style="font-size:13.5px;color:#DCE4F2;margin-bottom:12px;">Select any pillar to inspect live deterministic rule trace output.</p>
+          </div>
+          <div style="border-top:1px solid rgba(147,173,255,0.3);padding-top:10px;font-size:12.5px;color:#93ADFF;font-weight:700;">
+            Preliminary flag conduit only &mdash; licensed adjusters and QA supervisors make all final determinations.
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="midnight-section" aria-labelledby="isolation-h2">
+      <div class="hero-grid">
+        <div>
+          <div class="sec-kicker">STRICT VERTICAL RULEPACK ISOLATION</div>
+          <h2 id="isolation-h2" class="sec-h2">Right-Sized Rulepacks for P&amp;C Carriers vs. Regional TPAs</h2>
+          <p class="sec-sub" style="margin-bottom:14px;">National carriers run the full 152 Master Rule architecture (112 live call + 40 multi-touch file rules), while Regional TPAs run their own isolated 72-CS + 10 single-call flag rubric.</p>
+          <div class="kpi-strip-3">
+            <div class="kpi-card"><strong>112 Live</strong><span>Carrier Call Checks</span></div>
+            <div class="kpi-card"><strong>40 File</strong><span>Holistic Multi-Touch</span></div>
+            <div class="kpi-card"><strong>72-CS + 10</strong><span>Dedicated TPA Suite</span></div>
+          </div>
+          <div class="cta-row">
+            <a href="../v1_regional_tpa/index.html" class="btn-secondary-brand">Open Dedicated TPA Specialist Page</a>
+          </div>
+        </div>
+        <div class="hero-img-stage">
+          <img src="../assets/SCENE_TPA_SPECIALIST_72CS_DESK_16x9.png" alt="Dedicated Regional TPA 72-CS Workstation Contrasted With Carrier 152-Rule Architecture" width="688" height="384" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="site-footer enterprise-unified-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-grid-4col">
+        <div>
+          <div class="footer-brand-row">
+            <img src="../assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png" alt="AI Agent Angel 3D Headset Emblem" class="footer-brand-mark footer-logo brand-icon" width="44" height="44" />
+            <div>
+              <div class="footer-brand-title">AI Agent <span class="angel-accent">Angel</span>.com</div>
+              <div class="footer-brand-sub"><span class="always-word">Always</span> There &middot; <span class="always-word">Always</span> Listening &middot; <span class="always-word">Always</span> Helpful</div>
+            </div>
+          </div>
+          <p class="footer-desc">Nationwide 50-State Carrier FNOL Express Intake, Deterministic Code Call Auditing &amp; Claim Prep Suite by <strong>Dub Hujar Ventures LLC (Texas LLC Formation Pending)</strong>. Preliminary clerical intake conduit; licensed adjusters retain all claim decisions.</p>
+          <div class="footer-phones">
+            <span>24/7 Live FNOL Demo: <a href="tel:+14699166767" class="footer-phone-link">+1 (469) 916-6767</a></span>
+            <span>Customer Support: <a href="tel:+19723099156" class="footer-phone-link">+1 (972) 309-9156</a></span>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Carrier &amp; TPA Suites</div>
+          <div class="footer-links">
+            <a href="../fnol_express/index.html">Carrier FNOL Express (Always There)</a>
+            <a href="../v3_axirate_siu_qa/index.html">100% Call QA (Always Listening)</a>
+            <a href="../dev/index.html">Claim Prep Suite (Always Helpful)</a>
+            <a href="../v1_regional_tpa/index.html">Regional TPA Specialist (72-CS + 10)</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Reports &amp; Workspace</div>
+          <div class="footer-links">
+            <a href="../webchat_summary_report.html">5-Part Summary &amp; Vehicle Diagram</a>
+            <a href="../v1_regional_tpa/cat_fnol_surge.html">CAT Storm Surge Playbook</a>
+            <a href="../claims_dashboard.html">Carrier &amp; TPA Admin Workspace</a>
+            <a href="../contact.html">Executive Claims Consulting</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Legal, Security &amp; SMS Terms</div>
+          <div class="footer-links">
+            <a href="../privacy.html">Privacy Policy (CCPA / GDPR)</a>
+            <a href="../terms.html">Terms of Service &amp; SLA</a>
+            <a href="../sms-terms.html">SMS / MMS TCPA Terms</a>
+            <a href="../sms-opt-in.html">SMS Opt-In &amp; STOP/HELP Notice</a>
+            <a href="../security.html">Security &amp; Enclave Architecture</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 Joshua D. Shipman d/b/a AIAgentAngel.com &middot; <strong>Dub Hujar Ventures LLC (Texas LLC Formation Pending)</strong>.</div>
+        <div>TCPA SMS Opt-Out Notice: Reply <strong>STOP</strong> to opt out of SMS photo links at any time, or <strong>HELP</strong> for support. Message &amp; data rates may apply.</div>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.currentLang = 'EN';
+    window.CLAIMS_PAGE_ES_MAP = {
+      'Home': 'Inicio',
+      'Open Live Queue': 'Abrir Cola Activa',
+      'Lock Session': 'Bloquear Sesión',
+      '01 · Tenant Sign-In': '01 · Inicio de Sesión',
+      '02 · Priority Claim Queue': '02 · Cola Prioritaria',
+      '03 · Opened Claim Packet': '03 · Expediente Abierto',
+      'Enter Carrier Pod (152 Rules)': 'Entrar a Pod Aseguradora (152 Reglas)',
+      'Enter TPA Pod (72-CS + 10)': 'Entrar a Pod TPA (72-CS + 10)',
+      'Select Carrier (152) or Regional TPA (72-CS + 10) Tenant': 'Seleccione Aseguradora (152) o TPA Regional (72-CS + 10)',
+      'STAGE 01 · SSO & RBAC ENCLAVE ENTRY': 'ETAPA 01 · ACCESO SSO Y RBAC AL ENCLAVE',
+      'STAGE 02 · PRIORITY TRIAGE QUEUE': 'ETAPA 02 · COLA DE TRIAJE PRIORITARIO',
+      'Flagged Calls & 4-Minute Preliminary Packets Ready on Your Desk': 'Llamadas Marcadas y Paquetes Preliminares de 4 Minutos Listos',
+      'Inspect Claim #CLM-2026-0194': 'Inspeccionar Siniestro #CLM-2026-0194',
+      'Open Full 5-Part Summary': 'Abrir Resumen de 5 Partes',
+      'Close Claim Tab': 'Cerrar Pestaña',
+      'All 6 Pillars': 'Los 6 Pilares',
+      'All 6 Modules': 'Los 6 Módulos',
+      '1. Event': '1. Evento',
+      '2. Coverage': '2. Cobertura',
+      '3. Liability': '3. Responsabilidad',
+      '4. Damages': '4. Daños',
+      '5. Next Steps': '5. Siguientes Pasos'
+    };
+    window.toggleSiteLanguage = function (e) {
+      if (e && e.preventDefault) e.preventDefault();
+      window.currentLang = window.currentLang === 'EN' ? 'ES' : 'EN';
+      var isEs = window.currentLang === 'ES';
+      document.documentElement.setAttribute('lang', isEs ? 'es' : 'en');
+      var btn = document.getElementById('lang-toggle-btn');
+      if (btn) btn.textContent = isEs ? 'ES | EN' : 'EN | ES';
+      Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-en]'), function (el) {
+        var t = isEs ? el.getAttribute('data-i18n-es') : el.getAttribute('data-i18n-en');
+        if (t) el.textContent = t;
+      });
+      var map = window.CLAIMS_PAGE_ES_MAP || {};
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      var n;
+      while ((n = walker.nextNode())) {
+        var p = n.parentElement;
+        if (!p || p.tagName === 'SCRIPT' || p.tagName === 'STYLE' || p.hasAttribute('data-i18n-en')) continue;
+        var raw = n.nodeValue;
+        if (!raw || !raw.trim()) continue;
+        if (n.__origEn === undefined) n.__origEn = raw;
+        if (!isEs) {
+          if (n.nodeValue !== n.__origEn) n.nodeValue = n.__origEn;
+        } else {
+          var tr = n.__origEn.trim().replace(/s+/g, ' ');
+          if (map[tr]) n.nodeValue = n.__origEn.replace(n.__origEn.trim(), map[tr]);
+        }
+      }
+      Array.prototype.forEach.call(document.querySelectorAll('.flip-btn'), function (fb) {
+        var card = fb.closest('.dark-card');
+        var back = card && card.querySelector('.face-back');
+        var open = back && !back.hidden;
+        fb.textContent = open
+          ? (isEs ? 'Volver a Tarjeta Visual' : 'Back to Visual Card')
+          : (isEs ? 'Ver Detalles de Ejecución' : 'Flip for Execution Details');
+      });
+    };
+    window.toggleFlipCard = function (btn) {
+      var card = btn.closest('.dark-card');
+      if (!card) return;
+      var f = card.querySelector('.face-front');
+      var b = card.querySelector('.face-back');
+      if (!f || !b) return;
+      var showingBack = !b.hidden;
+      f.hidden = !showingBack;
+      b.hidden = showingBack;
+      var isEs = window.currentLang === 'ES';
+      btn.textContent = showingBack
+        ? (isEs ? 'Ver Detalles de Ejecución' : 'Flip for Execution Details')
+        : (isEs ? 'Volver a Tarjeta Visual' : 'Back to Visual Card');
+    };
+  </script>
+  <script src="../assets/js/webchat_widget.js" defer></script>
+  <script>
+    window.filterPillar = function (pid, btn) {
+      if (btn && btn.parentElement) {
+        Array.prototype.forEach.call(btn.parentElement.querySelectorAll('.filter-pill'), function (b) { b.classList.remove('active-filter'); });
+        btn.classList.add('active-filter');
+      }
+      var grid = document.getElementById('rules-grid-container');
+      var comp = document.getElementById('single-pillar-companion');
+      var compTxt = document.getElementById('companion-sample-text');
+      var readout = document.getElementById('pillar-kpi-readout');
+      var cards = document.querySelectorAll('.pillar-card');
+      var activeSample = '';
+      var activeRules = '';
+      Array.prototype.forEach.call(cards, function (c) {
+        var match = (pid === 'ALL' || c.getAttribute('data-pillar-id') === pid);
+        c.hidden = !match;
+        if (match && pid !== 'ALL') {
+          activeSample = c.getAttribute('data-pillar-sample') || '';
+          activeRules = c.getAttribute('data-pillar-rules') || '';
+        }
+      });
+      if (grid) grid.classList.toggle('single-pillar-mode', pid !== 'ALL');
+      if (comp) comp.hidden = (pid === 'ALL');
+      if (compTxt && activeSample) compTxt.textContent = activeSample;
+      if (readout) {
+        readout.textContent = pid === 'ALL'
+          ? 'Active View: All 6 Pillars (152 Total Deterministic Rules)'
+          : ('Focused Pillar View: ' + activeRules + ' + Live Scorecard Companion');
+      }
+    };
+  </script>
+</body>
+</html>

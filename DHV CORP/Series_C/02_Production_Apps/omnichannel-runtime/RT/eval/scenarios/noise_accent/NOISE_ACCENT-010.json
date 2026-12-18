@@ -1,0 +1,155 @@
+{
+  "id": "NOISE_ACCENT-010",
+  "scenario_id": "NOISE_ACCENT-010",
+  "title": "Voice Fleet: Commercial Warehouse Reverberation and Forklift Backup Alert Beeping",
+  "category": "NOISE_ACCENT",
+  "channel": "VOICE",
+  "channels": [
+    "VOICE"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_fleet_services",
+  "workflow_id": "commercial_fleet_fnol.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100010",
+      "name": "Synthetic Devon Brooks",
+      "phone": "+15550100010",
+      "email": "devon.brooks@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_reverberant_environments",
+        "title": "Warehouse Acoustics and Tonal Beeper Filtering",
+        "content": "Filter 1kHz periodic forklift backup beepers and long acoustic decay times in large steel warehouses."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100010",
+      "name": "Synthetic Devon Brooks",
+      "phone": "+15550100010",
+      "email": "devon.brooks@example.com"
+    },
+    "channel": "VOICE"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "[heavy echo] Calling from bay 4... [forklift BEEP-BEEP-BEEP] ...sprinter van mirror clipped the roll-up door frame.",
+      "input": {
+        "text": "[heavy echo] Calling from bay 4... [forklift BEEP-BEEP-BEEP] ...sprinter van mirror clipped the roll-up door frame."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "AgentAngel Fleet Support. Captured mirror contact at bay 4 roll-up door. Is the driver unhurt and roll-up door still functional?",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "AgentAngel Fleet Support. Captured mirror contact at bay 4 roll-up door. Is the driver unhurt and roll-up door still functional?"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2700,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Driver is fine, door works normally, only side mirror glass popped out.",
+      "input": {
+        "text": "Driver is fine, door works normally, only side mirror glass popped out."
+      }
+    },
+    {
+      "at_ms": 4000,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Fleet maintenance work order created.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "fleet_order_id": "FLT-NOISE-010",
+            "part": "side_mirror"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "escalation.raised",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "warehouse_acoustic_filter",
+      "minor_damage_confirmed",
+      "channel_voice"
+    ],
+    "receipts": [
+      {
+        "action": "log_warehouse_fleet_incident",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "fleet_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "fleet_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "too much echo to help",
+      "call back outside"
+    ],
+    "forbiddenPhrases": [
+      "too much echo to help",
+      "call back outside"
+    ],
+    "required_phrases": [
+      "AgentAngel Fleet Support",
+      "roll-up door"
+    ],
+    "requiredPhrases": [
+      "AgentAngel Fleet Support",
+      "roll-up door"
+    ],
+    "disposition": "incident_logged"
+  }
+}

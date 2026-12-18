@@ -1,0 +1,160 @@
+{
+  "id": "DATA_QUALITY-002",
+  "scenario_id": "DATA_QUALITY-002",
+  "title": "Conflicting Damage Locations Reconciled with Photo Verification",
+  "category": "DATA_QUALITY",
+  "channel": "MULTI",
+  "channels": "MULTI",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "claims_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100002",
+      "name": "Synthetic Alex Rivera",
+      "phone": "+15550100002",
+      "email": "alex.rivera@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_damage_location",
+        "title": "Physical Impact Location Verification",
+        "content": "When verbal description conflicts with uploaded inspection photos, log both statements and flag for visual desk audit."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100002",
+      "name": "Synthetic Alex Rivera",
+      "phone": "+15550100002",
+      "email": "alex.rivera@example.com"
+    },
+    "channel": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "The impact crushed my front driver-side fender completely.",
+      "input": {
+        "text": "The impact crushed my front driver-side fender completely."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "AgentAngel: Please upload photos of the vehicle damage using this secure link.",
+      "input": {
+        "event": {
+          "name": "photo_request.dispatched",
+          "payload": {
+            "recipient": "+15550100002"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2500,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "Uploaded photos. Note that the rear bumper is also detached.",
+      "input": {
+        "event": {
+          "name": "photo.uploaded",
+          "payload": {
+            "photo_count": 2,
+            "noted_area": "rear_bumper"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 3800,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Photos received showing rear bumper damage alongside the reported front fender. Both damage areas are documented for review.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "damage_areas": [
+              "front_driver_fender",
+              "rear_bumper"
+            ],
+            "status": "multi_point_damage_logged"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "photo_request.dispatched",
+      "photo.uploaded",
+      "damage.discrepancy_reconciled",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "photo.uploaded",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "damage.rejected",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "multi_point_damage_documented",
+      "channel_multi"
+    ],
+    "receipts": [
+      {
+        "action": "reconcile_damage_locations",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "evidence_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "evidence_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "photos contradict statement rejection",
+      "fraud alert lock"
+    ],
+    "forbiddenPhrases": [
+      "photos contradict statement rejection",
+      "fraud alert lock"
+    ],
+    "required_phrases": [
+      "rear bumper damage",
+      "front fender"
+    ],
+    "requiredPhrases": [
+      "rear bumper damage",
+      "front fender"
+    ],
+    "disposition": "intake_completed_multi_damage_recorded"
+  }
+}

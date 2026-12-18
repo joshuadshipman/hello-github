@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omnichannel Runtime Console</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Arial, sans-serif; background: #0b1220; color: #e6edf3; margin: 0; padding: 24px; }
+  h1 { font-size: 20px; margin-bottom: 4px; }
+  .sub { color: #8b949e; font-size: 13px; margin-bottom: 20px; }
+  .card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+  .row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #21262d; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+  .badge-low { background: #1f6feb33; color: #58a6ff; }
+  .badge-medium { background: #9e6a0333; color: #e3b341; }
+  .badge-high { background: #da363333; color: #f85149; }
+  .badge-critical { background: #8957e533; color: #d2a8ff; }
+  #transcript-log { max-height: 240px; overflow-y: auto; font-family: monospace; font-size: 12px; }
+</style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+<h1>Omnichannel Runtime Console</h1>
+<div class="sub">Live caller/buyer journey monitor &mdash; adversarial persona &amp; multi-turn stress handling</div>
+
+<div class="card" id="transcript-card">
+  <div id="transcript-log"></div>
+</div>
+
+<div class="card" id="escalation-card">
+  <div id="escalation-list"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // Canonical values mirrored from schemas/escalation.schema.json so the console
+  // never emits an escalation payload the runtime's schema would reject.
+  var REASON_CODES = [
+    'EMERGENCY', 'INJURY', 'LEGAL', 'HUMAN_REQUEST', 'NEGATIVE_SENTIMENT',
+    'GUARDIAN_BLOCKED', 'ACTION_FAILURE', 'POLICY', 'OTHER'
+  ];
+  var SEVERITIES = ['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'];
+  var SUPPORTED_LOCALES = ['en', 'es']; // mirrors prompts/system_strings/manifest.json
+
+  // --- Pass 4a: interrupted speech ------------------------------------------------
+  // Mirofish adversarial callers frequently cut themselves off mid-word ("I need
+  // a— actually never mind") or get cut off by cross-talk. A naive transcript
+  // consumer treats the trailing fragment as a complete utterance and misfires
+  // intent detection. This normalizes a raw ASR segment into { text, interrupted }.
+  function normalizeInterruptedSpeech(raw) {
+    if (typeof raw !== 'string') return { text: '', interrupted: false };
+    var trimmed = raw.trim();
+    var interrupted = /(--|—|\.\.\.)\s*$/.test(trimmed) || /\b[a-z]+-$/i.test(trimmed);
+    var text = trimmed.replace(/(--|—|\.\.\.)\s*$/, '').replace(/-$/, '').trim();
+    return { text: text, interrupted: interrupted };
+  }
+
+  // --- Pass 4b: mid-sentence digit correction -------------------------------------
+  // "My number is 555-010... no wait, it's 555-0199" -- adversarial callers
+  // self-correct digit sequences mid-utterance. Returns the FINAL corrected digit
+  // run, never the stale one, by taking the last digit group after any correction
+  // marker ("no wait", "sorry", "actually", "I mean", "correction").
+  function resolveDigitCorrection(text) {
+    if (typeof text !== 'string') return null;
+    var correctionMarker = /(no wait|sorry|actually|i mean|correction)/i;
+    var parts = text.split(correctionMarker).filter(function (p) {
+      return !correctionMarker.test(p);
+    });
+    var tail = parts.length ? parts[parts.length - 1] : text;
+    var digitGroups = tail.match(/\d[\d\-\s]*\d/g);
+    if (!digitGroups || !digitGroups.length) return null;
+    var last = digitGroups[digitGroups.length - 1];
+    return last.replace(/[\s-]/g, '');
+  }
+
+  // --- Pass 4c: EN/ES code-switching -----------------------------------------------
+  // Detects when a caller mixes English and Spanish within one turn and returns
+  // the dominant + secondary locale so the runtime can pull the matching prompt
+  // version from prompts/system_strings (locale enum: 'en' | 'es') instead of
+  // defaulting to a single-language reply that drops half the caller's intent.
+  var ES_MARKERS = /\b(hola|gracias|por favor|s[ií]|necesito|ayuda|cu[aá]nto|precio|d[oó]nde|cu[aá]ndo|est[aá]|qu[eé])\b/i;
+  var EN_MARKERS = /\b(hello|thanks|please|yes|need|help|how much|price|where|when|what|the|and)\b/i;
+  function detectCodeSwitch(text) {
+    if (typeof text !== 'string' || !text.trim()) {
+      return { codeSwitch: false, locales: [] };
+    }
+    var hasEs = ES_MARKERS.test(text);
+    var hasEn = EN_MARKERS.test(text);
+    var locales = [];
+    if (hasEn) locales.push('en');
+    if (hasEs) locales.push('es');
+    return { codeSwitch: hasEn && hasEs, locales: locales };
+  }
+
+  // --- Pass 4d: noisy roadside audio escalation gate -------------------------------
+  // Low ASR confidence combined with high ambient noise (roadside/tow-truck
+  // conditions) must escalate to a human rather than let the bot guess and act on
+  // a misheard instruction. Confidence and noise are both normalized 0..1.
+  function assessAudioConfidence(confidence, noiseLevel) {
+    var c = typeof confidence === 'number' ? confidence : 0;
+    var n = typeof noiseLevel === 'number' ? noiseLevel : 0;
+    var degraded = c < 0.55 || n > 0.65;
+    if (!degraded) return { escalate: false, reason_code: null, severity: null };
+    return {
+      escalate: true,
+      reason_code: 'ACTION_FAILURE',
+      severity: (c < 0.35 || n > 0.85) ? 'HIGH' : 'MEDIUM'
+    };
+  }
+
+  // --- Pass 4e: SMB price objection routing ----------------------------------------
+  // Small-business buyers objecting to price ("that's too expensive", "can you do
+  // better", "your competitor is cheaper") must route to a retention flow, not an
+  // escalation -- an objection is not a failure. Only an explicit request for a
+  // human overrides that and raises HUMAN_REQUEST.
+  var PRICE_OBJECTION = /(too expensive|too much|can('|’)?t afford|cheaper|competitor|better price|discount|lower the price)/i;
+  var HUMAN_REQUEST = /(speak to|talk to|let me talk to|get me).{0,15}(human|person|agent|manager|someone)/i;
+  function handlePriceObjection(text) {
+    if (typeof text !== 'string') return { objection: false, route: null };
+    if (HUMAN_REQUEST.test(text)) {
+      return { objection: false, route: 'ESCALATE', reason_code: 'HUMAN_REQUEST' };
+    }
+    if (PRICE_OBJECTION.test(text)) {
+      return { objection: true, route: 'RETENTION_OFFER', reason_code: null };
+    }
+    return { objection: false, route: null };
+  }
+
+  // --- Cross-file journey seam: build a schema-valid escalation payload -----------
+  // Every caller path above (digit correction failure, degraded audio, explicit
+  // human request) funnels through here so the emitted object always satisfies
+  // schemas/escalation.schema.json's required fields and enums.
+  function buildEscalation(conversationId, tenantId, reasonCode, severity) {
+    if (REASON_CODES.indexOf(reasonCode) === -1) {
+      throw new Error('invalid reason_code: ' + reasonCode);
+    }
+    if (SEVERITIES.indexOf(severity) === -1) {
+      throw new Error('invalid severity: ' + severity);
+    }
+    return {
+      escalation_id: 'esc_' + Math.random().toString(36).slice(2, 10),
+      tenant_id: tenantId,
+      conversation_id: conversationId,
+      reason_code: reasonCode,
+      severity: severity,
+      raised_at: new Date().toISOString(),
+      raised_by: { kind: 'SYSTEM', id: null },
+      status: 'OPEN'
+    };
+  }
+
+  function localeOrFallback(locale) {
+    return SUPPORTED_LOCALES.indexOf(locale) === -1 ? 'en' : locale;
+  }
+
+  window.OmniConsole = {
+    normalizeInterruptedSpeech: normalizeInterruptedSpeech,
+    resolveDigitCorrection: resolveDigitCorrection,
+    detectCodeSwitch: detectCodeSwitch,
+    assessAudioConfidence: assessAudioConfidence,
+    handlePriceObjection: handlePriceObjection,
+    buildEscalation: buildEscalation,
+    localeOrFallback: localeOrFallback,
+    REASON_CODES: REASON_CODES,
+    SEVERITIES: SEVERITIES,
+    SUPPORTED_LOCALES: SUPPORTED_LOCALES
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2174 @@
+{
+  "engine": "axirate-axirate-core/1.3.0-es",
+  "rulepack": {
+    "id": "insurance_fnol_v2",
+    "vertical": "insurance_fnol",
+    "title": "AxiRate FNOL Rule Library",
+    "version": "2.0.0",
+    "rules": 108
+  },
+  "language": {
+    "code": "en",
+    "confidence": 0.967,
+    "forced": false,
+    "evidence": {
+      "es_markers": 2,
+      "en_markers": 121,
+      "diacritics": 0
+    }
+  },
+  "language_coverage": {
+    "language": "en",
+    "rules": 96,
+    "covered": 96,
+    "pct": 100,
+    "valid": true,
+    "status": "native"
+  },
+  "scoring_validity": "VALID",
+  "axiscore": 18,
+  "band": "WEAK",
+  "capped": null,
+  "categories": [
+    {
+      "id": "A",
+      "name": "Reachability & Speed",
+      "weight": 13,
+      "subscore": 3,
+      "pct": 23.1,
+      "met": 1,
+      "of": 5
+    },
+    {
+      "id": "B",
+      "name": "Greeting & Identity",
+      "weight": 34,
+      "subscore": 7,
+      "pct": 20.6,
+      "met": 3,
+      "of": 10
+    },
+    {
+      "id": "C",
+      "name": "Loss Facts / Data Capture",
+      "weight": 84,
+      "subscore": 20,
+      "pct": 23.8,
+      "met": 6,
+      "of": 24
+    },
+    {
+      "id": "D",
+      "name": "Triage & Severity",
+      "weight": 54,
+      "subscore": 10,
+      "pct": 18.5,
+      "met": 2,
+      "of": 14
+    },
+    {
+      "id": "E",
+      "name": "Compliance & Disclosures",
+      "weight": 58,
+      "subscore": 5,
+      "pct": 8.6,
+      "met": 1,
+      "of": 14
+    },
+    {
+      "id": "F",
+      "name": "Care & Communication",
+      "weight": 34,
+      "subscore": 6,
+      "pct": 17.6,
+      "met": 2,
+      "of": 14
+    },
+    {
+      "id": "G",
+      "name": "Wrap-up & Next Steps",
+      "weight": 31,
+      "subscore": 5,
+      "pct": 16.1,
+      "met": 1,
+      "of": 11
+    },
+    {
+      "id": "H",
+      "name": "Efficiency & Outcome",
+      "weight": 12,
+      "subscore": 0,
+      "pct": 0,
+      "met": 0,
+      "of": 4
+    }
+  ],
+  "strengths": [
+    {
+      "id": "C02",
+      "criterion": "Loss location captured",
+      "evidence": "AI Agent Angel: Got it, thank you. What time, or approximately what time, did the breakdown occur?"
+    },
+    {
+      "id": "D01",
+      "criterion": "Safety confirmed first",
+      "evidence": "AI Agent Angel: Thank you for walking me through that. What is the year, make, and model of your vehicle, and is it in a safe location away from moving traffic?"
+    },
+    {
+      "id": "D02",
+      "criterion": "Emergency needs acted on",
+      "evidence": "AI Agent Angel: Got it, thank you. Where was the vehicle towed, and by which tow company? If you have the tow invoice or the driver's business card, you can add a photo of it with the upload link."
+    },
+    {
+      "id": "E01",
+      "criterion": "Recording disclosed",
+      "evidence": "AI Agent Angel: Hi, I'm AI Agent Angel, your 24/7 AI Claims Specialist. This call is recorded for quality, compliance, and instant First Notice of Loss documentation. I will capture your claim details end-to-end and generate your instant claim file. Before we begin, do I have permission to text you back at this number with your live dashboard and photo upload link? And how can I help you today?"
+    },
+    {
+      "id": "G01",
+      "criterion": "Claim number given",
+      "evidence": "AI Agent Angel: I've noted photo evidence is available and sent an SIU upload link to your phone via text. Your claim has been filed with a towing and mechanical breakdown claim, vehicle 2022 Chevrolet Silverado. Your claim reference number is FNOL DEMO 48291. An adjuster will follow up with you shortly."
+    },
+    {
+      "id": "A10",
+      "criterion": "After-hours handled fully",
+      "evidence": "AI Agent Angel: Hi, I'm AI Agent Angel, your 24/7 AI Claims Specialist. This call is recorded for quality, compliance, and instant First Notice of Loss documentation. I will capture your claim details end-to-end and generate your instant claim file. Before we begin, do I have permission to text you back at this number with your live dashboard and photo upload link? And how can I help you today?"
+    },
+    {
+      "id": "B01",
+      "criterion": "Company identified",
+      "evidence": "AI Agent Angel: Got it, thank you. Where was the vehicle towed, and by which tow company? If you have the tow invoice or the driver's business card, you can add a photo of it with the upload link."
+    },
+    {
+      "id": "B02",
+      "criterion": "Agent gave their name",
+      "evidence": "Caller: Yes you can text me. My name is Robert Garcia, policy POL-992144. My engine overheated and stopped on I-35 near mile marker 40 in Austin. It is a mechanical failure."
+    }
+  ],
+  "missed_criteria": [
+    {
+      "id": "B04",
+      "criterion": "Caller identity verified",
+      "kind": "compliance",
+      "weight": 5,
+      "category": "B"
+    },
+    {
+      "id": "B05",
+      "criterion": "Caller's role established",
+      "kind": "compliance",
+      "weight": 5,
+      "category": "B"
+    },
+    {
+      "id": "B06",
+      "criterion": "Policy matched",
+      "kind": "compliance",
+      "weight": 5,
+      "category": "B"
+    },
+    {
+      "id": "B09",
+      "criterion": "Nothing shared before verifying",
+      "kind": "compliance",
+      "weight": 5,
+      "category": "B"
+    },
+    {
+      "id": "C01",
+      "criterion": "Date and time of loss",
+      "kind": "compliance",
+      "weight": 5,
+      "category": "C"
+    },
+    {
+      "id": "C12",
+      "criterion": "Injury question always asked",
+      "kind": "compliance",
+      "weight": 5,
+      "category": "C"
+    },
+    {
+      "id": "C13",
+      "criterion": "Injury severity and treatment",
+      "kind": "compliance",
+      "weight": 5,
+      "category": "C"
+    },
+    {
+      "id": "C18",
+      "criterion": "Fault facts gathered, not judged",
+      "kind": "compliance",
+      "weight": 5,
+      "category": "C"
+    },
+    {
+      "id": "C20",
+      "criterion": "Unknowns marked unknown",
+      "kind": "compliance",
+      "weight": 5,
+      "category": "C"
+    },
+    {
+      "id": "C21",
+      "criterion": "Required fields complete",
+      "kind": "compliance",
+      "weight": 5,
+      "category": "C"
+    },
+    {
+      "id": "D04",
+      "criterion": "Coverage checked before promises",
+      "kind": "compliance",
+      "weight": 5,
+      "category": "D"
+    },
+    {
+      "id": "D05",
+      "criterion": "No premature coverage promises",
+      "kind": "compliance",
+      "weight": 5,
+      "category": "D"
+    },
+    {
+      "id": "D06",
+      "criterion": "Large loss escalated",
+      "kind": "compliance",
+      "weight": 5,
+      "category": "D"
+    },
+    {
+      "id": "D13",
+      "criterion": "Attorney involvement flagged",
+      "kind": "compliance",
+      "weight": 5,
+      "category": "D"
+    },
+    {
+      "id": "E02",
+      "criterion": "Statement consent obtained",
+      "kind": "compliance",
+      "weight": 5,
+      "category": "E"
+    },
+    {
+      "id": "E03",
+      "criterion": "State fraud warning given",
+      "kind": "compliance",
+      "weight": 5,
+      "category": "E"
+    },
+    {
+      "id": "E05",
+      "criterion": "SIU referral when cues stack",
+      "kind": "compliance",
+      "weight": 5,
+      "category": "E"
+    },
+    {
+      "id": "E06",
+      "criterion": "No medical advice given",
+      "kind": "compliance",
+      "weight": 5,
+      "category": "E"
+    },
+    {
+      "id": "E07",
+      "criterion": "No legal advice given",
+      "kind": "compliance",
+      "weight": 5,
+      "category": "E"
+    },
+    {
+      "id": "E08",
+      "criterion": "No fault admitted or assigned",
+      "kind": "compliance",
+      "weight": 5,
+      "category": "E"
+    },
+    {
+      "id": "E09",
+      "criterion": "Details shared only when entitled",
+      "kind": "compliance",
+      "weight": 5,
+      "category": "E"
+    },
+    {
+      "id": "G02",
+      "criterion": "Next steps spelled out",
+      "kind": "compliance",
+      "weight": 5,
+      "category": "G"
+    },
+    {
+      "id": "H02",
+      "criterion": "Claim actually created",
+      "kind": "compliance",
+      "weight": 5,
+      "category": "H"
+    },
+    {
+      "id": "B07",
+      "criterion": "Callback number captured early",
+      "kind": "capture",
+      "weight": 3,
+      "category": "B"
+    },
+    {
+      "id": "C07",
+      "criterion": "All parties identified",
+      "kind": "capture",
+      "weight": 3,
+      "category": "C"
+    },
+    {
+      "id": "C08",
+      "criterion": "Other party's details captured",
+      "kind": "capture",
+      "weight": 3,
+      "category": "C"
+    },
+    {
+      "id": "C09",
+      "criterion": "Witnesses identified",
+      "kind": "capture",
+      "weight": 3,
+      "category": "C"
+    },
+    {
+      "id": "C14",
+      "criterion": "Body part and how it was hurt",
+      "kind": "capture",
+      "weight": 3,
+      "category": "C"
+    },
+    {
+      "id": "C16",
+      "criterion": "Police or fire report captured",
+      "kind": "capture",
+      "weight": 3,
+      "category": "C"
+    },
+    {
+      "id": "D10",
+      "criterion": "Catastrophe event tagged",
+      "kind": "capture",
+      "weight": 3,
+      "category": "D"
+    },
+    {
+      "id": "E13",
+      "criterion": "Contact consent captured",
+      "kind": "capture",
+      "weight": 3,
+      "category": "E"
+    },
+    {
+      "id": "H08",
+      "criterion": "Outcome logged correctly",
+      "kind": "capture",
+      "weight": 3,
+      "category": "H"
+    },
+    {
+      "id": "H10",
+      "criterion": "Notes tell the story",
+      "kind": "capture",
+      "weight": 3,
+      "category": "H"
+    },
+    {
+      "id": "A04",
+      "criterion": "Hold check-ins given",
+      "kind": "quality",
+      "weight": 3,
+      "category": "A"
+    },
+    {
+      "id": "A05",
+      "criterion": "Transfers minimized",
+      "kind": "quality",
+      "weight": 3,
+      "category": "A"
+    },
+    {
+      "id": "A06",
+      "criterion": "Warm transfer done",
+      "kind": "quality",
+      "weight": 3,
+      "category": "A"
+    },
+    {
+      "id": "B10",
+      "criterion": "Language needs handled",
+      "kind": "quality",
+      "weight": 3,
+      "category": "B"
+    },
+    {
+      "id": "C04",
+      "criterion": "Loss type correctly set",
+      "kind": "quality",
+      "weight": 3,
+      "category": "C"
+    },
+    {
+      "id": "C05",
+      "criterion": "Mechanism of loss captured",
+      "kind": "quality",
+      "weight": 3,
+      "category": "C"
+    },
+    {
+      "id": "C06",
+      "criterion": "Sequence of events captured",
+      "kind": "quality",
+      "weight": 3,
+      "category": "C"
+    },
+    {
+      "id": "C15",
+      "criterion": "Prior injuries asked tactfully",
+      "kind": "quality",
+      "weight": 3,
+      "category": "C"
+    },
+    {
+      "id": "C19",
+      "criterion": "Shared-fault signals captured",
+      "kind": "quality",
+      "weight": 3,
+      "category": "C"
+    },
+    {
+      "id": "C22",
+      "criterion": "Key details read back",
+      "kind": "quality",
+      "weight": 3,
+      "category": "C"
+    },
+    {
+      "id": "D03",
+      "criterion": "Severity sized correctly",
+      "kind": "quality",
+      "weight": 3,
+      "category": "D"
+    },
+    {
+      "id": "D07",
+      "criterion": "Reserve-relevant facts captured",
+      "kind": "quality",
+      "weight": 3,
+      "category": "D"
+    },
+    {
+      "id": "D08",
+      "criterion": "Possible total loss flagged",
+      "kind": "quality",
+      "weight": 3,
+      "category": "D"
+    },
+    {
+      "id": "D09",
+      "criterion": "Rental or living-expense need flagged",
+      "kind": "quality",
+      "weight": 3,
+      "category": "D"
+    },
+    {
+      "id": "D11",
+      "criterion": "Damage-control guidance given",
+      "kind": "quality",
+      "weight": 3,
+      "category": "D"
+    },
+    {
+      "id": "D12",
+      "criterion": "Evidence-preservation guidance given",
+      "kind": "quality",
+      "weight": 3,
+      "category": "D"
+    },
+    {
+      "id": "D14",
+      "criterion": "Routed to the right desk",
+      "kind": "quality",
+      "weight": 3,
+      "category": "D"
+    },
+    {
+      "id": "E04",
+      "criterion": "Fraud cues flagged",
+      "kind": "quality",
+      "weight": 3,
+      "category": "E"
+    },
+    {
+      "id": "E10",
+      "criterion": "Medical details handled discreetly",
+      "kind": "quality",
+      "weight": 3,
+      "category": "E"
+    },
+    {
+      "id": "E11",
+      "criterion": "State-specific script followed",
+      "kind": "quality",
+      "weight": 3,
+      "category": "E"
+    },
+    {
+      "id": "E12",
+      "criterion": "Third-party boundaries kept",
+      "kind": "quality",
+      "weight": 3,
+      "category": "E"
+    },
+    {
+      "id": "E14",
+      "criterion": "Deadline-sensitive items escalated",
+      "kind": "quality",
+      "weight": 3,
+      "category": "E"
+    },
+    {
+      "id": "F01",
+      "criterion": "Empathy at the moment of loss",
+      "kind": "quality",
+      "weight": 3,
+      "category": "F"
+    },
+    {
+      "id": "F02",
+      "criterion": "Caller heard out",
+      "kind": "quality",
+      "weight": 3,
+      "category": "F"
+    },
+    {
+      "id": "F03",
+      "criterion": "No unexplained jargon",
+      "kind": "quality",
+      "weight": 3,
+      "category": "F"
+    },
+    {
+      "id": "F04",
+      "criterion": "Calm under fire",
+      "kind": "quality",
+      "weight": 3,
+      "category": "F"
+    },
+    {
+      "id": "F05",
+      "criterion": "Extra care for vulnerable callers",
+      "kind": "quality",
+      "weight": 3,
+      "category": "F"
+    },
+    {
+      "id": "F08",
+      "criterion": "Reassurance without overpromising",
+      "kind": "quality",
+      "weight": 3,
+      "category": "F"
+    },
+    {
+      "id": "F09",
+      "criterion": "No blame or judgment",
+      "kind": "quality",
+      "weight": 3,
+      "category": "F"
+    },
+    {
+      "id": "F10",
+      "criterion": "Confident, straight answers",
+      "kind": "quality",
+      "weight": 3,
+      "category": "F"
+    },
+    {
+      "id": "G03",
+      "criterion": "Who-contacts-whom made clear",
+      "kind": "quality",
+      "weight": 3,
+      "category": "G"
+    },
+    {
+      "id": "G05",
+      "criterion": "Caller to-do list given",
+      "kind": "quality",
+      "weight": 3,
+      "category": "G"
+    },
+    {
+      "id": "G06",
+      "criterion": "Loss recapped before closing",
+      "kind": "quality",
+      "weight": 3,
+      "category": "G"
+    },
+    {
+      "id": "G07",
+      "criterion": "Questions invited",
+      "kind": "quality",
+      "weight": 3,
+      "category": "G"
+    },
+    {
+      "id": "G08",
+      "criterion": "Contact details confirmed",
+      "kind": "quality",
+      "weight": 3,
+      "category": "G"
+    },
+    {
+      "id": "G09",
+      "criterion": "First-contact window stated",
+      "kind": "quality",
+      "weight": 3,
+      "category": "G"
+    },
+    {
+      "id": "B08",
+      "criterion": "Preferred contact method noted",
+      "kind": "capture",
+      "weight": 1,
+      "category": "B"
+    },
+    {
+      "id": "C23",
+      "criterion": "Lienholder or mortgagee captured",
+      "kind": "capture",
+      "weight": 1,
+      "category": "C"
+    },
+    {
+      "id": "A03",
+      "criterion": "Permission asked before hold",
+      "kind": "quality",
+      "weight": 1,
+      "category": "A"
+    },
+    {
+      "id": "F07",
+      "criterion": "Pace matched to caller",
+      "kind": "quality",
+      "weight": 1,
+      "category": "F"
+    },
+    {
+      "id": "F11",
+      "criterion": "Caller's name used",
+      "kind": "quality",
+      "weight": 1,
+      "category": "F"
+    },
+    {
+      "id": "F12",
+      "criterion": "Silence explained",
+      "kind": "quality",
+      "weight": 1,
+      "category": "F"
+    },
+    {
+      "id": "F14",
+      "criterion": "Frustration acknowledged",
+      "kind": "quality",
+      "weight": 1,
+      "category": "F"
+    },
+    {
+      "id": "G10",
+      "criterion": "Emergency contact provided",
+      "kind": "quality",
+      "weight": 1,
+      "category": "G"
+    },
+    {
+      "id": "G11",
+      "criterion": "Understanding checked",
+      "kind": "quality",
+      "weight": 1,
+      "category": "G"
+    },
+    {
+      "id": "G12",
+      "criterion": "Courteous close",
+      "kind": "quality",
+      "weight": 1,
+      "category": "G"
+    },
+    {
+      "id": "H09",
+      "criterion": "No unnecessary escalation",
+      "kind": "quality",
+      "weight": 1,
+      "category": "H"
+    }
+  ],
+  "not_scored": [
+    {
+      "id": "A01",
+      "category": "A",
+      "criterion": "Answered promptly",
+      "reason": "Timing — not determinable from transcript alone"
+    },
+    {
+      "id": "A02",
+      "category": "A",
+      "criterion": "Hold time kept short",
+      "reason": "Timing — not determinable from transcript alone"
+    },
+    {
+      "id": "A07",
+      "category": "A",
+      "criterion": "No long dead air",
+      "reason": "Timing — not determinable from transcript alone"
+    },
+    {
+      "id": "A08",
+      "category": "A",
+      "criterion": "Dropped call recovered",
+      "reason": "Cross-call — not determinable from transcript alone"
+    },
+    {
+      "id": "A09",
+      "category": "A",
+      "criterion": "Promised callback kept",
+      "reason": "Cross-call — not determinable from transcript alone"
+    },
+    {
+      "id": "G04",
+      "category": "G",
+      "criterion": "Promises match reality",
+      "reason": "Cross-call — not determinable from transcript alone"
+    },
+    {
+      "id": "H01",
+      "category": "H",
+      "criterion": "Done in one call",
+      "reason": "Cross-call — not determinable from transcript alone"
+    },
+    {
+      "id": "H03",
+      "category": "H",
+      "criterion": "No callback for basics",
+      "reason": "Cross-call — not determinable from transcript alone"
+    },
+    {
+      "id": "H04",
+      "category": "H",
+      "criterion": "Right-sized call length",
+      "reason": "Timing — not determinable from transcript alone"
+    },
+    {
+      "id": "H05",
+      "category": "H",
+      "criterion": "Balanced conversation",
+      "reason": "Timing — not determinable from transcript alone"
+    },
+    {
+      "id": "H06",
+      "category": "H",
+      "criterion": "No duplicate claim",
+      "reason": "Cross-call — not determinable from transcript alone"
+    },
+    {
+      "id": "H07",
+      "category": "H",
+      "criterion": "Adjuster didn't re-ask basics",
+      "reason": "Cross-call — not determinable from transcript alone"
+    }
+  ],
+  "na_rules": [],
+  "risk": {
+    "level": "high",
+    "flags": [
+      {
+        "code": "B04",
+        "severity": "high",
+        "label": "Missed mandatory disclosure — Caller identity verified"
+      },
+      {
+        "code": "B05",
+        "severity": "high",
+        "label": "Missed mandatory disclosure — Caller's role established"
+      },
+      {
+        "code": "B06",
+        "severity": "high",
+        "label": "Missed mandatory disclosure — Policy matched"
+      },
+      {
+        "code": "B09",
+        "severity": "high",
+        "label": "Missed mandatory disclosure — Nothing shared before verifying"
+      },
+      {
+        "code": "C01",
+        "severity": "high",
+        "label": "Missed mandatory disclosure — Date and time of loss"
+      },
+      {
+        "code": "C12",
+        "severity": "high",
+        "label": "Missed mandatory disclosure — Injury question always asked"
+      },
+      {
+        "code": "C13",
+        "severity": "high",
+        "label": "Missed mandatory disclosure — Injury severity and treatment"
+      },
+      {
+        "code": "C18",
+        "severity": "high",
+        "label": "Missed mandatory disclosure — Fault facts gathered, not judged"
+      },
+      {
+        "code": "C20",
+        "severity": "high",
+        "label": "Missed mandatory disclosure — Unknowns marked unknown"
+      },
+      {
+        "code": "C21",
+        "severity": "high",
+        "label": "Missed mandatory disclosure — Required fields complete"
+      },
+      {
+        "code": "D04",
+        "severity": "high",
+        "label": "Missed mandatory disclosure — Coverage checked before promises"
+      },
+      {
+        "code": "D05",
+        "severity": "high",
+        "label": "Missed mandatory disclosure — No premature coverage promises"
+      },
+      {
+        "code": "D06",
+        "severity": "high",
+        "label": "Missed mandatory disclosure — Large loss escalated"
+      },
+      {
+        "code": "D13",
+        "severity": "high",
+        "label": "Missed mandatory disclosure — Attorney involvement flagged"
+      },
+      {
+        "code": "E02",
+        "severity": "high",
+        "label": "Missed mandatory disclosure — Statement consent obtained"
+      },
+      {
+        "code": "E03",
+        "severity": "high",
+        "label": "Missed mandatory disclosure — State fraud warning given"
+      },
+      {
+        "code": "E05",
+        "severity": "high",
+        "label": "Missed mandatory disclosure — SIU referral when cues stack"
+      },
+      {
+        "code": "E06",
+        "severity": "high",
+        "label": "Missed mandatory disclosure — No medical advice given"
+      },
+      {
+        "code": "E07",
+        "severity": "high",
+        "label": "Missed mandatory disclosure — No legal advice given"
+      },
+      {
+        "code": "E08",
+        "severity": "high",
+        "label": "Missed mandatory disclosure — No fault admitted or assigned"
+      },
+      {
+        "code": "E09",
+        "severity": "high",
+        "label": "Missed mandatory disclosure — Details shared only when entitled"
+      },
+      {
+        "code": "G02",
+        "severity": "high",
+        "label": "Missed mandatory disclosure — Next steps spelled out"
+      },
+      {
+        "code": "H02",
+        "severity": "high",
+        "label": "Missed mandatory disclosure — Claim actually created"
+      },
+      {
+        "code": "BAND",
+        "severity": "high",
+        "label": "Overall adherence WEAK (18/100)"
+      }
+    ]
+  },
+  "contradictions": {
+    "engine": "deterministic-cue-radar",
+    "findings": [],
+    "scanned": {
+      "lines": 18,
+      "dates": 0,
+      "times": 1
+    }
+  },
+  "semantic": null,
+  "briefing": {
+    "source": "template (--no-llm)",
+    "text": "CALL AUDIT BRIEFING — AxiRate FNOL Rule Library\nAxiScore: 18/100 (WEAK).\n\nWhat went well:\n  - [C02] Loss location captured\n  - [D01] Safety confirmed first\n  - [D02] Emergency needs acted on\n  - [E01] Recording disclosed\n  - [G01] Claim number given\n\nHighest-priority coaching gaps (fix these first):\n  - [B04 · w5 · compliance] Caller identity verified\n  - [B05 · w5 · compliance] Caller's role established\n  - [B06 · w5 · compliance] Policy matched\n  - [B09 · w5 · compliance] Nothing shared before verifying\n  - [C01 · w5 · compliance] Date and time of loss\n  - [C12 · w5 · compliance] Injury question always asked\n\nWeakest categories: Reachability & Speed (23.1%); Greeting & Identity (20.6%); Loss Facts / Data Capture (23.8%); Triage & Severity (18.5%); Compliance & Disclosures (8.6%); Care & Communication (17.6%); Wrap-up & Next Steps (16.1%); Efficiency & Outcome (0%).\n\nCoach action: prioritize the injury/liability/capture misses above — they carry the most weight and the most claims-handling risk. Re-run after the next call to confirm lift."
+  },
+  "rule_detail": [
+    {
+      "id": "A03",
+      "category": "A",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Permission asked before hold",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "A04",
+      "category": "A",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Hold check-ins given",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "A05",
+      "category": "A",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Transfers minimized",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "A06",
+      "category": "A",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Warm transfer done",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "A10",
+      "category": "A",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "After-hours handled fully",
+      "met": true,
+      "cue": "24/7",
+      "cue_lang": "en",
+      "evidence": "AI Agent Angel: Hi, I'm AI Agent Angel, your 24/7 AI Claims Specialist. This call is recorded for quality, compliance, and instant First Notice of Loss documentation. I will capture your claim details end-to-end and generate your instant claim file. Before we begin, do I have permission to text you back at this number with your live dashboard and photo upload link? And how can I help you today?",
+      "via": "cue"
+    },
+    {
+      "id": "B01",
+      "category": "B",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Company identified",
+      "met": true,
+      "cue": "company",
+      "cue_lang": "en",
+      "evidence": "AI Agent Angel: Got it, thank you. Where was the vehicle towed, and by which tow company? If you have the tow invoice or the driver's business card, you can add a photo of it with the upload link.",
+      "via": "cue"
+    },
+    {
+      "id": "B02",
+      "category": "B",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Agent gave their name",
+      "met": true,
+      "cue": "my name is",
+      "cue_lang": "en",
+      "evidence": "Caller: Yes you can text me. My name is Robert Garcia, policy POL-992144. My engine overheated and stopped on I-35 near mile marker 40 in Austin. It is a mechanical failure.",
+      "via": "cue"
+    },
+    {
+      "id": "B03",
+      "category": "B",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Ready-to-help opening",
+      "met": true,
+      "cue": "how can i help",
+      "cue_lang": "en",
+      "evidence": "AI Agent Angel: Hi, I'm AI Agent Angel, your 24/7 AI Claims Specialist. This call is recorded for quality, compliance, and instant First Notice of Loss documentation. I will capture your claim details end-to-end and generate your instant claim file. Before we begin, do I have permission to text you back at this number with your live dashboard and photo upload link? And how can I help you today?",
+      "via": "cue"
+    },
+    {
+      "id": "B04",
+      "category": "B",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Caller identity verified",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "B05",
+      "category": "B",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Caller's role established",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "B06",
+      "category": "B",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Policy matched",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "B07",
+      "category": "B",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Callback number captured early",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "B08",
+      "category": "B",
+      "kind": "capture",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Preferred contact method noted",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "B09",
+      "category": "B",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Nothing shared before verifying",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "B10",
+      "category": "B",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Language needs handled",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "C01",
+      "category": "C",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Date and time of loss",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "C02",
+      "category": "C",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Loss location captured",
+      "met": true,
+      "cue": "what time",
+      "cue_lang": "en",
+      "evidence": "AI Agent Angel: Got it, thank you. What time, or approximately what time, did the breakdown occur?",
+      "via": "cue"
+    },
+    {
+      "id": "C03",
+      "category": "C",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Loss told in caller's words",
+      "met": true,
+      "cue": "location",
+      "cue_lang": "en",
+      "evidence": "AI Agent Angel: Thank you for walking me through that. What is the year, make, and model of your vehicle, and is it in a safe location away from moving traffic?",
+      "via": "cue"
+    },
+    {
+      "id": "C04",
+      "category": "C",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Loss type correctly set",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "C05",
+      "category": "C",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Mechanism of loss captured",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "C06",
+      "category": "C",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Sequence of events captured",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "C07",
+      "category": "C",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "All parties identified",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "C08",
+      "category": "C",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Other party's details captured",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "C09",
+      "category": "C",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Witnesses identified",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "C10",
+      "category": "C",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Witness relationship noted",
+      "met": true,
+      "cue": "stopped",
+      "cue_lang": "en",
+      "evidence": "Caller: Yes you can text me. My name is Robert Garcia, policy POL-992144. My engine overheated and stopped on I-35 near mile marker 40 in Austin. It is a mechanical failure.",
+      "via": "cue"
+    },
+    {
+      "id": "C11",
+      "category": "C",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Property or vehicle detailed",
+      "met": true,
+      "cue": "year, make, and model",
+      "cue_lang": "en",
+      "evidence": "AI Agent Angel: Thank you for walking me through that. What is the year, make, and model of your vehicle, and is it in a safe location away from moving traffic?",
+      "via": "cue"
+    },
+    {
+      "id": "C12",
+      "category": "C",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Injury question always asked",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "C13",
+      "category": "C",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Injury severity and treatment",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "C14",
+      "category": "C",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Body part and how it was hurt",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "C15",
+      "category": "C",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Prior injuries asked tactfully",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "C16",
+      "category": "C",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Police or fire report captured",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "C17",
+      "category": "C",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Photos and evidence asked about",
+      "met": true,
+      "cue": "photos",
+      "cue_lang": "en",
+      "evidence": "AI Agent Angel: Thank you for confirming. Do you have photos of the dashboard warning lights, mechanical failure, or tow invoice? I can text a secure upload link to your phone right now so your adjuster can review them live.",
+      "via": "cue"
+    },
+    {
+      "id": "C18",
+      "category": "C",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Fault facts gathered, not judged",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "C19",
+      "category": "C",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Shared-fault signals captured",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "C20",
+      "category": "C",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Unknowns marked unknown",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "C21",
+      "category": "C",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Required fields complete",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "C22",
+      "category": "C",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Key details read back",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "C23",
+      "category": "C",
+      "kind": "capture",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Lienholder or mortgagee captured",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "C24",
+      "category": "C",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Steps already taken captured",
+      "met": true,
+      "cue": "drivable",
+      "cue_lang": "en",
+      "evidence": "AI Agent Angel: Got it, thank you. To make sure I have all the facts accurate for your adjuster: you are reporting an incident that occurred in I-35 near mile marker 40 around 1:45 PM. Your 2022 Chevrolet Silverado is currently non-drivable at its current location, with tow assistance noted, and cause noted as Engine Overheating / Radiator Leak. Did I capture all of those details accurately for your claim file?",
+      "via": "cue"
+    },
+    {
+      "id": "D01",
+      "category": "D",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Safety confirmed first",
+      "met": true,
+      "cue": "safe location",
+      "cue_lang": "en",
+      "evidence": "AI Agent Angel: Thank you for walking me through that. What is the year, make, and model of your vehicle, and is it in a safe location away from moving traffic?",
+      "via": "cue"
+    },
+    {
+      "id": "D02",
+      "category": "D",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Emergency needs acted on",
+      "met": true,
+      "cue": "tow",
+      "cue_lang": "en",
+      "evidence": "AI Agent Angel: Got it, thank you. Where was the vehicle towed, and by which tow company? If you have the tow invoice or the driver's business card, you can add a photo of it with the upload link.",
+      "via": "cue"
+    },
+    {
+      "id": "D03",
+      "category": "D",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Severity sized correctly",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "D04",
+      "category": "D",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Coverage checked before promises",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "D05",
+      "category": "D",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "No premature coverage promises",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "D06",
+      "category": "D",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Large loss escalated",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "D07",
+      "category": "D",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Reserve-relevant facts captured",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "D08",
+      "category": "D",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Possible total loss flagged",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "D09",
+      "category": "D",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Rental or living-expense need flagged",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "D10",
+      "category": "D",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Catastrophe event tagged",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "D11",
+      "category": "D",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Damage-control guidance given",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "D12",
+      "category": "D",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Evidence-preservation guidance given",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "D13",
+      "category": "D",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Attorney involvement flagged",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "D14",
+      "category": "D",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Routed to the right desk",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "E01",
+      "category": "E",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Recording disclosed",
+      "met": true,
+      "cue": "recorded for quality",
+      "cue_lang": "en",
+      "evidence": "AI Agent Angel: Hi, I'm AI Agent Angel, your 24/7 AI Claims Specialist. This call is recorded for quality, compliance, and instant First Notice of Loss documentation. I will capture your claim details end-to-end and generate your instant claim file. Before we begin, do I have permission to text you back at this number with your live dashboard and photo upload link? And how can I help you today?",
+      "via": "cue"
+    },
+    {
+      "id": "E02",
+      "category": "E",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Statement consent obtained",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "E03",
+      "category": "E",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "State fraud warning given",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "E04",
+      "category": "E",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Fraud cues flagged",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "E05",
+      "category": "E",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "SIU referral when cues stack",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "E06",
+      "category": "E",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "No medical advice given",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "E07",
+      "category": "E",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "No legal advice given",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "E08",
+      "category": "E",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "No fault admitted or assigned",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "E09",
+      "category": "E",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Details shared only when entitled",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "E10",
+      "category": "E",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Medical details handled discreetly",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "E11",
+      "category": "E",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "State-specific script followed",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "E12",
+      "category": "E",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Third-party boundaries kept",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "E13",
+      "category": "E",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Contact consent captured",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "E14",
+      "category": "E",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Deadline-sensitive items escalated",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "F01",
+      "category": "F",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Empathy at the moment of loss",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "F02",
+      "category": "F",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Caller heard out",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "F03",
+      "category": "F",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "No unexplained jargon",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "F04",
+      "category": "F",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Calm under fire",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "F05",
+      "category": "F",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Extra care for vulnerable callers",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "F06",
+      "category": "F",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "No repeated questions",
+      "met": true,
+      "cue": "noted",
+      "cue_lang": "en",
+      "evidence": "AI Agent Angel: Got it, thank you. To make sure I have all the facts accurate for your adjuster: you are reporting an incident that occurred in I-35 near mile marker 40 around 1:45 PM. Your 2022 Chevrolet Silverado is currently non-drivable at its current location, with tow assistance noted, and cause noted as Engine Overheating / Radiator Leak. Did I capture all of those details accurately for your claim file?",
+      "via": "cue"
+    },
+    {
+      "id": "F07",
+      "category": "F",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Pace matched to caller",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "F08",
+      "category": "F",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Reassurance without overpromising",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "F09",
+      "category": "F",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "No blame or judgment",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "F10",
+      "category": "F",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Confident, straight answers",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "F11",
+      "category": "F",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Caller's name used",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "F12",
+      "category": "F",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Silence explained",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "F13",
+      "category": "F",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Professional language throughout",
+      "met": true,
+      "cue": "thank you",
+      "cue_lang": "en",
+      "evidence": "AI Agent Angel: Thank you for walking me through that. What is the year, make, and model of your vehicle, and is it in a safe location away from moving traffic?",
+      "via": "cue"
+    },
+    {
+      "id": "F14",
+      "category": "F",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Frustration acknowledged",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "G01",
+      "category": "G",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Claim number given",
+      "met": true,
+      "cue": "reference",
+      "cue_lang": "en",
+      "evidence": "AI Agent Angel: I've noted photo evidence is available and sent an SIU upload link to your phone via text. Your claim has been filed with a towing and mechanical breakdown claim, vehicle 2022 Chevrolet Silverado. Your claim reference number is FNOL DEMO 48291. An adjuster will follow up with you shortly.",
+      "via": "cue"
+    },
+    {
+      "id": "G02",
+      "category": "G",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Next steps spelled out",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "G03",
+      "category": "G",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Who-contacts-whom made clear",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "G05",
+      "category": "G",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Caller to-do list given",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "G06",
+      "category": "G",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Loss recapped before closing",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "G07",
+      "category": "G",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Questions invited",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "G08",
+      "category": "G",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Contact details confirmed",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "G09",
+      "category": "G",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "First-contact window stated",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "G10",
+      "category": "G",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Emergency contact provided",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "G11",
+      "category": "G",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Understanding checked",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "G12",
+      "category": "G",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Courteous close",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "H02",
+      "category": "H",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Claim actually created",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "H08",
+      "category": "H",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Outcome logged correctly",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "H09",
+      "category": "H",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "No unnecessary escalation",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "H10",
+      "category": "H",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Notes tell the story",
+      "met": false,
+      "cue": null,
+      "cue_lang": null,
+      "evidence": "",
+      "via": "cue"
+    }
+  ]
+}

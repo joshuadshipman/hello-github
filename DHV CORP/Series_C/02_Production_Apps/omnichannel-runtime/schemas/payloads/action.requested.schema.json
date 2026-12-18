@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/payloads/action.requested.schema.json",
+  "title": "ActionRequestedPayload",
+  "description": "Payload schema for action.requested event",
+  "type": "object",
+  "properties": {
+    "action_id": {
+      "type": "string",
+      "pattern": "^act_[a-zA-Z0-9]+$",
+      "description": "Action instance identifier prefixed with act_"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Action definition name"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Action definition version"
+    }
+  },
+  "required": [
+    "action_id",
+    "name",
+    "version"
+  ],
+  "additionalProperties": false
+}

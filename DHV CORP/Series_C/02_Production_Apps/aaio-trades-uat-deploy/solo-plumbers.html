@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentAngel.io — Solo &amp; Small-Town Plumbers ($99 Founding · 1st-Ring Live Answer &amp; Leak Photo SMS)</title>
+  <style>
+    :root {
+      --midnight: #0B1636;
+      --royal: #0F1E4A;
+      --slate-bg: #CFD8E8;
+      --periwinkle: #4F6BD8;
+      --platinum: #F4F7FB;
+      --mint: #87F5B5;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--midnight);
+      color: var(--platinum);
+      font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.5;
+    }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+    .wordmark { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; }
+    .by-agent-pill {
+      display: inline-block;
+      background: #DCE4F2;
+      color: #0B1636;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+    .topbar {
+      background: #08112B;
+      border-bottom: 1px solid #243A7A;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill-btn {
+      background: #152860;
+      color: var(--platinum);
+      border: 1px solid var(--periwinkle);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .hero { padding: 34px 0 38px; border-bottom: 1px solid #223670; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 26px; align-items: center; }
+    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+    .kicker {
+      display: inline-block;
+      background: #162B66;
+      border: 1px solid #5B78E5;
+      color: var(--mint);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+    h1 { font-family: 'Barlow', sans-serif; font-size: 38px; line-height: 1.1; margin-bottom: 12px; color: #FFFFFF; }
+    .lead { font-size: 16.5px; color: #DCE6F7; margin-bottom: 16px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .btn-main {
+      background: #FFFFFF;
+      color: #0B1636;
+      border: 2px solid #FFFFFF;
+      border-radius: 10px;
+      padding: 13px 20px;
+      font-weight: 800;
+      font-size: 15px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-alt {
+      background: #152860;
+      color: #FFFFFF;
+      border: 1.5px solid #6B86EC;
+      border-radius: 10px;
+      padding: 13px 20px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .sec { padding: 30px 0; border-bottom: 1px solid #223670; }
+    .sec-light { background: var(--slate-bg); color: #0B1636; padding: 30px 0; border-bottom: 1px solid #9FB0CE; }
+    .gate-card {
+      background: #FFFFFF;
+      color: #0B1636;
+      border: 2px solid var(--periwinkle);
+      border-radius: 16px;
+      padding: 22px;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .q-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    @media (max-width: 720px) { .q-grid { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; color: #0F1E4A; }
+    select, input[type="text"], input[type="email"], input[type="tel"] {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid #9FB0CE;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #0B1636;
+      background: #F8FAFE;
+    }
+    .tcpa-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #ECF1FA;
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: #1E3163;
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+    .result-banner {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      display: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    footer { padding: 22px 20px; text-align: center; font-size: 12.5px; color: #CFD8E8; background: #08112B; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <span class="wordmark" style="font-size:26px;color:#FFFFFF;">Agent Angel.io™</span>
+      <span style="margin-left:10px;font-size:12.5px;color:#CFD8E8;">AxiRate™<span class="by-agent-pill">by Agent Angel</span></span>
+    </div>
+    <div class="nav-right">
+      <button type="button" class="pill-btn" id="langToggleBtn" onclick="toggleLang()">Español (es-US)</button>
+      <a class="pill-btn" href="tel:+17543342877">Live Demo: (754) 334-2877</a>
+      <a class="pill-btn" href="https://aiagentangel.com">Enterprise Version →</a>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="kicker" id="heroKicker">SOLO &amp; 1–5 CREW SMALL-TOWN PLUMBERS (&lt; 50K POP)</span>
+        <div class="wordmark" style="font-size:56px;line-height:1.03;margin-bottom:8px;color:#FFFFFF;">AgentAngel.io</div>
+        <h1 id="heroTitle">Under a Sink? Never Miss a $1,200 Call.</h1>
+        <p class="lead" id="heroLead">Answered live on the 1st ring 24/7. Homeowners snap a photo of the leak &amp; water-heater tag mid-call, texted straight to your cell with their address. 1 saved job pays for your whole year.</p>
+        <div class="cta-row">
+          <a class="btn-main" href="tel:+17543342877" id="ctaCallBtn">Call (754) 334-2877 &amp; Pretend Your Pipe Burst</a>
+          <a class="btn-alt" href="#proofGate" id="ctaTrialBtn">Start 7-Day Done-For-You Proof Trial</a>
+        </div>
+        <div style="font-size:13px;color:#CFD8E8;">Test it live in 30 seconds from your truck · Zero setup homework.</div>
+      </div>
+      <div data-3d-dropin-slot="headset-halo-only" style="padding:10px;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" style="width:100%;max-width:390px;height:auto;display:block;margin:0 auto;" role="img" aria-label="Reserved Approved v5.5.19 3D Headset and Cool-Ice Halo Hero Slot">
+  <defs>
+    <radialGradient id="haloGlow" cx="50%" cy="32%" r="54%">
+      <stop offset="0%" stop-color="#DCE8FF" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#4F6BD8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0B1636" stop-opacity="0.96"/>
+    </radialGradient>
+  </defs>
+  <rect x="6" y="6" width="408" height="248" rx="18" fill="url(#haloGlow)" stroke="#8CB4FF" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <ellipse cx="210" cy="68" rx="112" ry="26" fill="none" stroke="#F5FCFF" stroke-width="4"/>
+  <ellipse cx="210" cy="68" rx="104" ry="21" fill="none" stroke="#CCE0F4" stroke-width="2"/>
+  <path d="M 122 178 C 122 106 298 106 298 178" fill="none" stroke="#12214B" stroke-width="18" stroke-linecap="round"/>
+  <path d="M 122 178 C 122 106 298 106 298 178" fill="none" stroke="#4F6BD8" stroke-width="2" stroke-linecap="round"/>
+  <rect x="102" y="156" width="36" height="62" rx="16" fill="#12214B" stroke="#4F6BD8" stroke-width="2"/>
+  <rect x="282" y="156" width="36" height="62" rx="16" fill="#12214B" stroke="#4F6BD8" stroke-width="2"/>
+  <text x="210" y="234" text-anchor="middle" fill="#DCE8FF" font-family="Barlow, Arial, sans-serif" font-size="11.5" font-weight="700">APPROVED v5.5.19 / v6.3.0 3D RGBA HERO SLOT</text>
+</svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec"><div class="container"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" style="width:100%;height:auto;display:block;" role="img" aria-label="Under the Sink Ring-1 Live Rescue and Leak Photo SMS Flow">
+  <defs>
+    <linearGradient id="hBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1636"/>
+      <stop offset="100%" stop-color="#132559"/>
+    </linearGradient>
+    <linearGradient id="smsCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECF1FA"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="872" height="492" rx="18" fill="url(#hBg)" stroke="#4F6BD8" stroke-width="2"/>
+  <rect x="28" y="24" width="330" height="30" rx="15" fill="#162B66" stroke="#5B78E5" stroke-width="1.2"/>
+  <text x="46" y="44" fill="#87F5B5" font-family="Barlow, Arial, sans-serif" font-size="12.5" font-weight="700">LIVE SOLO PLUMBER RESCUE · &lt; 3s 1ST RING</text>
+
+  <rect x="28" y="74" width="256" height="270" rx="14" fill="#0F1E4A" stroke="#4F6BD8" stroke-width="1.5"/>
+  <circle cx="62" cy="108" r="16" fill="#4F6BD8"/>
+  <text x="57" y="113" fill="#FFFFFF" font-family="Barlow, Arial, sans-serif" font-size="14" font-weight="700">1</text>
+  <text x="88" y="113" fill="#FFFFFF" font-family="Barlow, Arial, sans-serif" font-size="16" font-weight="700">Hands Under Sink</text>
+  <rect x="52" y="134" width="208" height="114" rx="10" fill="#0B1636" stroke="#28428C" stroke-width="1.2"/>
+  <path d="M 88 152 L 88 196 Q 88 220 112 220 L 146 220 Q 170 220 170 196 L 170 174 L 226 174" fill="none" stroke="#9FB0CE" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="129" cy="233" r="5" fill="#8CB4FF"/>
+  <circle cx="129" cy="243" r="3.5" fill="#8CB4FF"/>
+  <rect x="176" y="204" width="64" height="32" rx="6" fill="#162B66" stroke="#87F5B5" stroke-width="1.4"/>
+  <text x="190" y="224" fill="#87F5B5" font-family="Barlow, Arial, sans-serif" font-size="11" font-weight="700">RING 1</text>
+  <text x="48" y="274" fill="#F4F7FB" font-family="Public Sans, Arial, sans-serif" font-size="13">80%+ of leak callers hang</text>
+  <text x="48" y="294" fill="#F4F7FB" font-family="Public Sans, Arial, sans-serif" font-size="13">up on voicemail and call</text>
+  <text x="48" y="314" fill="#87F5B5" font-family="Public Sans, Arial, sans-serif" font-size="13" font-weight="700">the next plumber in town.</text>
+
+  <rect x="312" y="74" width="256" height="270" rx="14" fill="#0F1E4A" stroke="#4F6BD8" stroke-width="1.5"/>
+  <circle cx="346" cy="108" r="16" fill="#4F6BD8"/>
+  <text x="341" y="113" fill="#FFFFFF" font-family="Barlow, Arial, sans-serif" font-size="14" font-weight="700">2</text>
+  <text x="372" y="113" fill="#FFFFFF" font-family="Barlow, Arial, sans-serif" font-size="16" font-weight="700">1st-Ring Live Pickup</text>
+  <rect x="336" y="134" width="208" height="114" rx="10" fill="#0B1636" stroke="#28428C" stroke-width="1.2"/>
+  <rect x="358" y="182" width="6" height="20" rx="3" fill="#4F6BD8"/>
+  <rect x="372" y="168" width="6" height="48" rx="3" fill="#87F5B5"/>
+  <rect x="386" y="156" width="6" height="72" rx="3" fill="#FFFFFF"/>
+  <rect x="400" y="172" width="6" height="40" rx="3" fill="#87F5B5"/>
+  <rect x="414" y="160" width="6" height="64" rx="3" fill="#8CB4FF"/>
+  <rect x="428" y="176" width="6" height="32" rx="3" fill="#4F6BD8"/>
+  <rect x="442" y="164" width="6" height="56" rx="3" fill="#87F5B5"/>
+  <rect x="456" y="154" width="6" height="76" rx="3" fill="#FFFFFF"/>
+  <rect x="470" y="170" width="6" height="44" rx="3" fill="#8CB4FF"/>
+  <rect x="484" y="180" width="6" height="24" rx="3" fill="#4F6BD8"/>
+  <rect x="498" y="174" width="6" height="36" rx="3" fill="#87F5B5"/>
+  <text x="332" y="274" fill="#F4F7FB" font-family="Public Sans, Arial, sans-serif" font-size="13">Calms the homeowner,</text>
+  <text x="332" y="294" fill="#F4F7FB" font-family="Public Sans, Arial, sans-serif" font-size="13">guides main-valve shutoff,</text>
+  <text x="332" y="314" fill="#87F5B5" font-family="Public Sans, Arial, sans-serif" font-size="13" font-weight="700">&amp; texts photo camera link.</text>
+
+  <rect x="596" y="74" width="256" height="270" rx="14" fill="url(#smsCard)" stroke="#4F6BD8" stroke-width="2"/>
+  <circle cx="630" cy="108" r="16" fill="#0B1636"/>
+  <text x="625" y="113" fill="#FFFFFF" font-family="Barlow, Arial, sans-serif" font-size="14" font-weight="700">3</text>
+  <text x="656" y="113" fill="#0B1636" font-family="Barlow, Arial, sans-serif" font-size="16" font-weight="700">SMS Leak + Tag Card</text>
+  <rect x="616" y="134" width="216" height="122" rx="10" fill="#0B1636"/>
+  <text x="630" y="158" fill="#87F5B5" font-family="Barlow, Arial, sans-serif" font-size="11" font-weight="700">URGENT · $1,250+ TANK LEAK</text>
+  <text x="632" y="180" fill="#FFFFFF" font-family="Public Sans, Arial, sans-serif" font-size="12.5" font-weight="700">412 Oak St · [County] TX</text>
+  <text x="632" y="200" fill="#CFD8E8" font-family="Public Sans, Arial, sans-serif" font-size="11.5">50-Gal Rheem · Serial Plate Attached</text>
+  <text x="632" y="220" fill="#CFD8E8" font-family="Public Sans, Arial, sans-serif" font-size="11.5">Shutoff Valve Turned Off: YES</text>
+  <rect x="632" y="230" width="144" height="18" rx="9" fill="#14532D"/>
+  <text x="644" y="243" fill="#DCFCE7" font-family="Barlow, Arial, sans-serif" font-size="10.5" font-weight="700">2 LEAK PHOTOS VERIFIED</text>
+  <text x="616" y="282" fill="#0B1636" font-family="Public Sans, Arial, sans-serif" font-size="13" font-weight="700">Load the right parts on</text>
+  <text x="616" y="302" fill="#0F1E4A" font-family="Public Sans, Arial, sans-serif" font-size="13">Trip #1 before driving 20</text>
+  <text x="616" y="322" fill="#0F1E4A" font-family="Public Sans, Arial, sans-serif" font-size="13">miles across the county.</text>
+
+  <rect x="28" y="366" width="824" height="106" rx="14" fill="#0B1636" stroke="#5B78E5" stroke-width="1.6"/>
+  <text x="52" y="402" fill="#FFFFFF" font-family="Georgia, serif" font-size="23" font-weight="700">1 Rescued Water-Heater or Main-Line Job Pays for Your Entire Year.</text>
+  <text x="52" y="432" fill="#CFD8E8" font-family="Public Sans, Arial, sans-serif" font-size="14">Founding Solo 1-Truck Seat: $99/mo after your 7-Day Done-For-You Proof Trial · We set everything up in 10 minutes.</text>
+  <text x="52" y="454" fill="#87F5B5" font-family="Barlow, Arial, sans-serif" font-size="13" font-weight="700">Zero Voicemail Hang-Ups · Zero Evening Spouse Dispatch · Live Test Line: (754) 334-2877</text>
+</svg></div></section>
+  <section class="sec"><div class="container"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 330" style="width:100%;height:auto;display:block;" role="img" aria-label="Dare to Call Live 30-Second Plumbing Triage Challenge">
+  <defs>
+    <linearGradient id="dareBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0B1636"/>
+      <stop offset="55%" stop-color="#132559"/>
+      <stop offset="100%" stop-color="#0F1E4A"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="1112" height="322" rx="18" fill="url(#dareBg)" stroke="#87F5B5" stroke-width="2"/>
+  <rect x="40" y="28" width="268" height="28" rx="14" fill="#14532D"/>
+  <text x="58" y="47" fill="#DCFCE7" font-family="Barlow, Arial, sans-serif" font-size="12" font-weight="700">LIVE 30-SECOND TRUCK CHALLENGE</text>
+  <text x="40" y="92" fill="#FFFFFF" font-family="Georgia, serif" font-size="27" font-weight="700">Think Answering Services Sound Like Robots? Dare to Call (754) 334-2877.</text>
+  <text x="40" y="122" fill="#CFD8E8" font-family="Public Sans, Arial, sans-serif" font-size="14.5">Dial from your work truck right now and say: &quot;Water is pouring out of the bottom of my 50-gallon water heater in the garage.&quot;</text>
+
+  <rect x="40" y="148" width="504" height="146" rx="14" fill="#0B1636" stroke="#4F6BD8" stroke-width="1.5"/>
+  <text x="64" y="180" fill="#87F5B5" font-family="Barlow, Arial, sans-serif" font-size="14" font-weight="700">WHAT YOU WILL HEAR IN REAL TIME (&lt; 3s PICKUP):</text>
+  <text x="64" y="208" fill="#F4F7FB" font-family="Public Sans, Arial, sans-serif" font-size="13.5">1. Natural, calm local voice—zero phone-tree &quot;Press 1&quot; menus.</text>
+  <text x="64" y="234" fill="#F4F7FB" font-family="Public Sans, Arial, sans-serif" font-size="13.5">2. Immediate cold-water inlet shutoff guidance to protect floors.</text>
+  <text x="64" y="260" fill="#F4F7FB" font-family="Public Sans, Arial, sans-serif" font-size="13.5">3. Instant SMS camera link to snap the leak &amp; tank rating sticker.</text>
+
+  <rect x="572" y="148" width="508" height="146" rx="14" fill="#0B1636" stroke="#4F6BD8" stroke-width="1.5"/>
+  <text x="596" y="180" fill="#8CB4FF" font-family="Barlow, Arial, sans-serif" font-size="14" font-weight="700">LIVE VOICE WAVEFORM · NATURAL SPOKEN EN &amp; ES-US:</text>
+  <rect x="596" y="218" width="8" height="24" rx="4" fill="#4F6BD8"/>
+  <rect x="614" y="202" width="8" height="56" rx="4" fill="#87F5B5"/>
+  <rect x="632" y="194" width="8" height="72" rx="4" fill="#FFFFFF"/>
+  <rect x="650" y="210" width="8" height="40" rx="4" fill="#8CB4FF"/>
+  <rect x="668" y="198" width="8" height="64" rx="4" fill="#87F5B5"/>
+  <rect x="686" y="214" width="8" height="32" rx="4" fill="#4F6BD8"/>
+  <rect x="704" y="192" width="8" height="76" rx="4" fill="#FFFFFF"/>
+  <rect x="722" y="206" width="8" height="48" rx="4" fill="#87F5B5"/>
+  <rect x="740" y="216" width="8" height="28" rx="4" fill="#8CB4FF"/>
+  <rect x="758" y="196" width="8" height="68" rx="4" fill="#87F5B5"/>
+  <rect x="776" y="208" width="8" height="44" rx="4" fill="#FFFFFF"/>
+  <rect x="794" y="220" width="8" height="20" rx="4" fill="#4F6BD8"/>
+  <rect x="826" y="202" width="230" height="56" rx="12" fill="#FFFFFF"/>
+  <text x="848" y="228" fill="#0B1636" font-family="Barlow, Arial, sans-serif" font-size="13" font-weight="700">24/7 LIVE DEMO LINE</text>
+  <text x="848" y="248" fill="#0F1E4A" font-family="Barlow, Arial, sans-serif" font-size="18" font-weight="700">(754) 334-2877</text>
+</svg></div></section>
+  <section class="sec"><div class="container"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" style="width:100%;height:auto;display:block;" role="img" aria-label="Evening Dinner and 11 PM Sleep Shield Triage Diagram">
+  <rect x="4" y="4" width="1112" height="412" rx="18" fill="#0F1E4A" stroke="#4F6BD8" stroke-width="2"/>
+  <text x="40" y="48" fill="#FFFFFF" font-family="Georgia, serif" font-size="26" font-weight="700">The After-Hours &amp; Family Dinner Shield: Sleep Through Spam, Wake Up Only for Real Emergencies</text>
+  <text x="40" y="76" fill="#CFD8E8" font-family="Public Sans, Arial, sans-serif" font-size="14">Keep answering your own daytime calls whenever you want — let AgentAngel.io guard 6:00 PM dinner, weekends, and 11:00 PM winter freezes.</text>
+
+  <rect x="40" y="106" width="296" height="276" rx="14" fill="#0B1636" stroke="#4F6BD8" stroke-width="1.6"/>
+  <rect x="60" y="126" width="168" height="26" rx="13" fill="#162B66"/>
+  <text x="74" y="144" fill="#87F5B5" font-family="Barlow, Arial, sans-serif" font-size="12" font-weight="700">INCOMING · 11:12 PM</text>
+  <text x="60" y="182" fill="#FFFFFF" font-family="Barlow, Arial, sans-serif" font-size="19" font-weight="700">Every Call Answered</text>
+  <text x="60" y="206" fill="#FFFFFF" font-family="Barlow, Arial, sans-serif" font-size="19" font-weight="700">Live on Ring 1 (EN / ES)</text>
+  <text x="60" y="240" fill="#CFD8E8" font-family="Public Sans, Arial, sans-serif" font-size="13.5">Checks active water flow,</text>
+  <text x="60" y="262" fill="#CFD8E8" font-family="Public Sans, Arial, sans-serif" font-size="13.5">gas smell, slab leak severity,</text>
+  <text x="60" y="284" fill="#CFD8E8" font-family="Public Sans, Arial, sans-serif" font-size="13.5">service town radius, and</text>
+  <text x="60" y="306" fill="#CFD8E8" font-family="Public Sans, Arial, sans-serif" font-size="13.5">requests a live leak photo.</text>
+  <text x="60" y="346" fill="#8CB4FF" font-family="Barlow, Arial, sans-serif" font-size="13" font-weight="700">Your phone stays silent while sorting.</text>
+
+  <rect x="376" y="106" width="344" height="276" rx="14" fill="#DCE4F2" stroke="#4F6BD8" stroke-width="1.6"/>
+  <rect x="396" y="126" width="218" height="26" rx="13" fill="#0F1E4A"/>
+  <text x="412" y="144" fill="#F4F7FB" font-family="Barlow, Arial, sans-serif" font-size="12" font-weight="700">QUIET HOLD · 8:00 AM DIGEST</text>
+  <text x="396" y="182" fill="#0B1636" font-family="Barlow, Arial, sans-serif" font-size="19" font-weight="700">Routine Quotes &amp; Spam</text>
+  <text x="396" y="214" fill="#0F1E4A" font-family="Public Sans, Arial, sans-serif" font-size="13.5">• Dripping outdoor hose bibb</text>
+  <text x="396" y="238" fill="#0F1E4A" font-family="Public Sans, Arial, sans-serif" font-size="13.5">• Next-week remodel price shoppers</text>
+  <text x="396" y="262" fill="#0F1E4A" font-family="Public Sans, Arial, sans-serif" font-size="13.5">• Out-of-county or solicitor robo-calls</text>
+  <text x="396" y="286" fill="#0F1E4A" font-family="Public Sans, Arial, sans-serif" font-size="13.5">• Captures photo &amp; morning callback slot</text>
+  <rect x="396" y="316" width="304" height="44" rx="10" fill="#FFFFFF" stroke="#9FB0CE" stroke-width="1.2"/>
+  <text x="414" y="343" fill="#14532D" font-family="Barlow, Arial, sans-serif" font-size="13.5" font-weight="700">Result: You &amp; Your Family Sleep Uninterrupted</text>
+
+  <rect x="756" y="106" width="324" height="276" rx="14" fill="#132559" stroke="#87F5B5" stroke-width="2"/>
+  <rect x="776" y="126" width="234" height="26" rx="13" fill="#14532D"/>
+  <text x="792" y="144" fill="#DCFCE7" font-family="Barlow, Arial, sans-serif" font-size="12" font-weight="700">INSTANT ALERT · $1,200+ EMERGENCY</text>
+  <text x="776" y="182" fill="#FFFFFF" font-family="Barlow, Arial, sans-serif" font-size="19" font-weight="700">High-Ticket Burst or Backup</text>
+  <text x="776" y="214" fill="#F4F7FB" font-family="Public Sans, Arial, sans-serif" font-size="13.5">• Active burst pipe or slab water intrusion</text>
+  <text x="776" y="238" fill="#F4F7FB" font-family="Public Sans, Arial, sans-serif" font-size="13.5">• Ruptured 40/50-gal water heater tank</text>
+  <text x="776" y="262" fill="#F4F7FB" font-family="Public Sans, Arial, sans-serif" font-size="13.5">• Main sewer line backing into house</text>
+  <text x="776" y="286" fill="#F4F7FB" font-family="Public Sans, Arial, sans-serif" font-size="13.5">• Leak photo + street address attached</text>
+  <rect x="776" y="316" width="284" height="44" rx="10" fill="#0B1636" stroke="#87F5B5" stroke-width="1.2"/>
+  <text x="792" y="343" fill="#87F5B5" font-family="Barlow, Arial, sans-serif" font-size="13.5" font-weight="700">1-Tap Owner Review Queue (You Decide)</text>
+</svg></div></section>
+  <section class="sec-light"><div class="container"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 390" style="width:100%;height:auto;display:block;" role="img" aria-label="Rural County 20-Mile Trip 1 Parts and Rating Plate OCR Visual">
+  <rect x="4" y="4" width="1112" height="382" rx="18" fill="#ECF1FA" stroke="#9FB0CE" stroke-width="2"/>
+  <text x="40" y="48" fill="#0B1636" font-family="Georgia, serif" font-size="26" font-weight="700">Built for Rural County Miles: See the Leak &amp; Rating Plate Before You Drive 20 Miles</text>
+  <text x="40" y="76" fill="#1E3163" font-family="Public Sans, Arial, sans-serif" font-size="14">In small towns under 25k to 50k population, an unprepared 25-mile drive to a ranch or county road costs 2 hours of billable wrench time.</text>
+
+  <rect x="40" y="104" width="330" height="250" rx="14" fill="#FFFFFF" stroke="#9FB0CE" stroke-width="1.5"/>
+  <text x="64" y="140" fill="#0B1636" font-family="Barlow, Arial, sans-serif" font-size="18" font-weight="700">01 · Homeowner Camera Link</text>
+  <text x="64" y="170" fill="#1E3163" font-family="Public Sans, Arial, sans-serif" font-size="13.5">While still on the call, AgentAngel.io</text>
+  <text x="64" y="192" fill="#1E3163" font-family="Public Sans, Arial, sans-serif" font-size="13.5">sends a 1-tap photo link—no app</text>
+  <text x="64" y="214" fill="#1E3163" font-family="Public Sans, Arial, sans-serif" font-size="13.5">install required for rural callers.</text>
+  <rect x="64" y="242" width="282" height="84" rx="10" fill="#0B1636"/>
+  <text x="82" y="272" fill="#87F5B5" font-family="Barlow, Arial, sans-serif" font-size="13" font-weight="700">CAPTURED IN &lt; 15 SECONDS:</text>
+  <text x="82" y="296" fill="#F4F7FB" font-family="Public Sans, Arial, sans-serif" font-size="12.5">Wide leak shot + Brand/BTU/Gallon sticker</text>
+
+  <rect x="395" y="104" width="330" height="250" rx="14" fill="#FFFFFF" stroke="#9FB0CE" stroke-width="1.5"/>
+  <text x="419" y="140" fill="#0B1636" font-family="Barlow, Arial, sans-serif" font-size="18" font-weight="700">02 · Exact Parts on Your Truck</text>
+  <text x="419" y="170" fill="#1E3163" font-family="Public Sans, Arial, sans-serif" font-size="13.5">Know immediately if it is PEX, copper,</text>
+  <text x="419" y="192" fill="#1E3163" font-family="Public Sans, Arial, sans-serif" font-size="13.5">galvanized, LP propane vs. electric,</text>
+  <text x="419" y="214" fill="#1E3163" font-family="Public Sans, Arial, sans-serif" font-size="13.5">or needs a supply-house pickup first.</text>
+  <rect x="419" y="242" width="282" height="84" rx="10" fill="#DCE4F2" stroke="#4F6BD8" stroke-width="1.2"/>
+  <text x="437" y="272" fill="#0B1636" font-family="Barlow, Arial, sans-serif" font-size="13" font-weight="700">ZERO WASTED SUPPLY RUNS:</text>
+  <text x="437" y="296" fill="#0F1E4A" font-family="Public Sans, Arial, sans-serif" font-size="12.5">Quote diagnostic fee upfront before rolling</text>
+
+  <rect x="750" y="104" width="330" height="250" rx="14" fill="#0B1636" stroke="#4F6BD8" stroke-width="1.8"/>
+  <text x="774" y="140" fill="#FFFFFF" font-family="Barlow, Arial, sans-serif" font-size="18" font-weight="700">03 · 10-Min Concierge Setup</text>
+  <text x="774" y="170" fill="#CFD8E8" font-family="Public Sans, Arial, sans-serif" font-size="13.5">You never touch complex software.</text>
+  <text x="774" y="192" fill="#CFD8E8" font-family="Public Sans, Arial, sans-serif" font-size="13.5">Tell us your county towns, hours, and</text>
+  <text x="774" y="214" fill="#CFD8E8" font-family="Public Sans, Arial, sans-serif" font-size="13.5">emergency callout rate—we build it.</text>
+  <rect x="774" y="242" width="282" height="84" rx="10" fill="#132559" stroke="#87F5B5" stroke-width="1.4"/>
+  <text x="792" y="272" fill="#87F5B5" font-family="Barlow, Arial, sans-serif" font-size="13" font-weight="700">7-DAY PROOF GUARANTEE:</text>
+  <text x="792" y="296" fill="#FFFFFF" font-family="Public Sans, Arial, sans-serif" font-size="12.5">Day-12 reminder before any $99/mo billing</text>
+</svg></div></section>
+  <section class="sec"><div class="container"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 370" style="width:100%;height:auto;display:block;" role="img" aria-label="AgentAngel.io Solo and Small Plumbing Shop Pricing Visual">
+  <rect x="4" y="4" width="1112" height="362" rx="18" fill="#0B1636" stroke="#4F6BD8" stroke-width="2"/>
+  <text x="40" y="48" fill="#FFFFFF" font-family="Georgia, serif" font-size="25" font-weight="700">Straightforward Plumbing Plans — 1 Saved Call Covers Your Whole Year</text>
+  <text x="40" y="74" fill="#CFD8E8" font-family="Public Sans, Arial, sans-serif" font-size="13.5">Every seat starts with our 7-Day Done-For-You Proof Trial and includes a transparent Day-12 renewal check-in before billing.</text>
+
+  <rect x="40" y="98" width="332" height="244" rx="14" fill="#132559" stroke="#87F5B5" stroke-width="2"/>
+  <rect x="62" y="116" width="194" height="24" rx="12" fill="#14532D"/>
+  <text x="76" y="133" fill="#DCFCE7" font-family="Barlow, Arial, sans-serif" font-size="11.5" font-weight="700">PHASE 1 RURAL SPEARHEAD</text>
+  <text x="62" y="170" fill="#FFFFFF" font-family="Barlow, Arial, sans-serif" font-size="22" font-weight="700">Founding Solo · $99/mo</text>
+  <text x="62" y="198" fill="#CFD8E8" font-family="Public Sans, Arial, sans-serif" font-size="13">• Strictly Solo / 1-Truck Plumbing Owner</text>
+  <text x="62" y="222" fill="#CFD8E8" font-family="Public Sans, Arial, sans-serif" font-size="13">• 24/7 Ring-1 Live Answer (EN &amp; ES)</text>
+  <text x="62" y="246" fill="#CFD8E8" font-family="Public Sans, Arial, sans-serif" font-size="13">• Mid-Call Leak &amp; Water-Heater Tag SMS</text>
+  <text x="62" y="270" fill="#CFD8E8" font-family="Public Sans, Arial, sans-serif" font-size="13">• Evening Dinner &amp; 11 PM Emergency Filter</text>
+  <text x="62" y="310" fill="#87F5B5" font-family="Barlow, Arial, sans-serif" font-size="13" font-weight="700">Limited Rural County Founding Seats</text>
+
+  <rect x="394" y="98" width="332" height="244" rx="14" fill="#0F1E4A" stroke="#4F6BD8" stroke-width="1.6"/>
+  <rect x="416" y="116" width="186" height="24" rx="12" fill="#162B66"/>
+  <text x="430" y="133" fill="#DCE8FF" font-family="Barlow, Arial, sans-serif" font-size="11.5" font-weight="700">2-5 EMPLOYEE SHOPS</text>
+  <text x="416" y="170" fill="#FFFFFF" font-family="Barlow, Arial, sans-serif" font-size="22" font-weight="700">Standard · $249/mo</text>
+  <text x="416" y="198" fill="#CFD8E8" font-family="Public Sans, Arial, sans-serif" font-size="13">• Up to 3 Plumbing Techs / Office Line</text>
+  <text x="416" y="222" fill="#CFD8E8" font-family="Public Sans, Arial, sans-serif" font-size="13">• On-Call Tech Rotation &amp; County Zones</text>
+  <text x="416" y="246" fill="#CFD8E8" font-family="Public Sans, Arial, sans-serif" font-size="13">• Jobber / Housecall Pro / SMS Summary</text>
+  <text x="416" y="270" fill="#87F5B5" font-family="Public Sans, Arial, sans-serif" font-size="12.5" font-weight="700">• Bonus: 3-Mo Free AxiRate™ (Up to 3 Staff)</text>
+  <text x="416" y="310" fill="#8CB4FF" font-family="Barlow, Arial, sans-serif" font-size="13" font-weight="700">Firm Rate + Full Call Recording Log</text>
+
+  <rect x="748" y="98" width="332" height="244" rx="14" fill="#0F1E4A" stroke="#4F6BD8" stroke-width="1.6"/>
+  <rect x="770" y="116" width="214" height="24" rx="12" fill="#162B66"/>
+  <text x="784" y="133" fill="#DCE8FF" font-family="Barlow, Arial, sans-serif" font-size="11.5" font-weight="700">5+ STAFF · FULL QA SUITE</text>
+  <text x="770" y="170" fill="#FFFFFF" font-family="Barlow, Arial, sans-serif" font-size="22" font-weight="700">Team + AxiRate™ · $449/mo</text>
+  <text x="770" y="198" fill="#CFD8E8" font-family="Public Sans, Arial, sans-serif" font-size="13">• 5+ Staff Multi-Zone Plumbing Dispatch</text>
+  <text x="770" y="222" fill="#CFD8E8" font-family="Public Sans, Arial, sans-serif" font-size="13">• Permanent AxiRate™ by Agent Angel QA</text>
+  <text x="770" y="246" fill="#CFD8E8" font-family="Public Sans, Arial, sans-serif" font-size="13">• 100% Call Scoring &amp; Booking Coaching</text>
+  <text x="770" y="270" fill="#CFD8E8" font-family="Public Sans, Arial, sans-serif" font-size="13">• Multi-Trade HVAC Waitlist Priority</text>
+  <text x="770" y="310" fill="#8CB4FF" font-family="Barlow, Arial, sans-serif" font-size="13" font-weight="700">Natural Graduation Path at 5 Staff</text>
+</svg></div></section>
+  <section class="sec"><div class="container"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 340" style="width:100%;height:auto;display:block;" role="img" aria-label="7-Day Done-For-You Proof Trial Timeline">
+  <rect x="4" y="4" width="1112" height="332" rx="18" fill="#12214B" stroke="#4F6BD8" stroke-width="2"/>
+  <text x="40" y="46" fill="#FFFFFF" font-family="Georgia, serif" font-size="24" font-weight="700">How Your 7-Day Done-For-You Proof Trial Works (10 Minutes From Your Truck)</text>
+  <rect x="40" y="76" width="248" height="224" rx="12" fill="#0B1636" stroke="#4F6BD8" stroke-width="1.4"/>
+  <text x="60" y="110" fill="#87F5B5" font-family="Barlow, Arial, sans-serif" font-size="15" font-weight="700">DAY 0 · 30-SEC TEST</text>
+  <text x="60" y="140" fill="#F4F7FB" font-family="Public Sans, Arial, sans-serif" font-size="13">Call (754) 334-2877 right</text>
+  <text x="60" y="162" fill="#F4F7FB" font-family="Public Sans, Arial, sans-serif" font-size="13">now and pretend your</text>
+  <text x="60" y="184" fill="#F4F7FB" font-family="Public Sans, Arial, sans-serif" font-size="13">water heater burst. Hear</text>
+  <text x="60" y="206" fill="#F4F7FB" font-family="Public Sans, Arial, sans-serif" font-size="13">the calm local voice &amp;</text>
+  <text x="60" y="228" fill="#87F5B5" font-family="Public Sans, Arial, sans-serif" font-size="13" font-weight="700">get the live photo link.</text>
+
+  <rect x="308" y="76" width="248" height="224" rx="12" fill="#0B1636" stroke="#4F6BD8" stroke-width="1.4"/>
+  <text x="328" y="110" fill="#87F5B5" font-family="Barlow, Arial, sans-serif" font-size="15" font-weight="700">DAY 1 · 10-MIN BUILD</text>
+  <text x="328" y="140" fill="#F4F7FB" font-family="Public Sans, Arial, sans-serif" font-size="13">We load your rural towns,</text>
+  <text x="328" y="162" fill="#F4F7FB" font-family="Public Sans, Arial, sans-serif" font-size="13">callout fee, and after-hours</text>
+  <text x="328" y="184" fill="#F4F7FB" font-family="Public Sans, Arial, sans-serif" font-size="13">emergency rules for you.</text>
+  <text x="328" y="206" fill="#F4F7FB" font-family="Public Sans, Arial, sans-serif" font-size="13">Day 3 quick text check-in</text>
+  <text x="328" y="228" fill="#87F5B5" font-family="Public Sans, Arial, sans-serif" font-size="13" font-weight="700">zero tech headaches.</text>
+
+  <rect x="576" y="76" width="248" height="224" rx="12" fill="#0B1636" stroke="#4F6BD8" stroke-width="1.4"/>
+  <text x="596" y="110" fill="#87F5B5" font-family="Barlow, Arial, sans-serif" font-size="15" font-weight="700">DAY 7 · PROOF REPORT</text>
+  <text x="596" y="140" fill="#F4F7FB" font-family="Public Sans, Arial, sans-serif" font-size="13">See every missed under-sink</text>
+  <text x="596" y="162" fill="#F4F7FB" font-family="Public Sans, Arial, sans-serif" font-size="13">&amp; evening call answered,</text>
+  <text x="596" y="184" fill="#F4F7FB" font-family="Public Sans, Arial, sans-serif" font-size="13">every leak photo captured,</text>
+  <text x="596" y="206" fill="#F4F7FB" font-family="Public Sans, Arial, sans-serif" font-size="13">and exact rescued job</text>
+  <text x="596" y="228" fill="#87F5B5" font-family="Public Sans, Arial, sans-serif" font-size="13" font-weight="700">dollars in your pocket.</text>
+
+  <rect x="844" y="76" width="236" height="224" rx="12" fill="#132559" stroke="#87F5B5" stroke-width="1.8"/>
+  <text x="864" y="110" fill="#FFFFFF" font-family="Barlow, Arial, sans-serif" font-size="15" font-weight="700">DAY 12 · YOUR CHOICE</text>
+  <text x="864" y="140" fill="#CFD8E8" font-family="Public Sans, Arial, sans-serif" font-size="13">Clear reminder before any</text>
+  <text x="864" y="162" fill="#CFD8E8" font-family="Public Sans, Arial, sans-serif" font-size="13">charge. Keep your $99/mo</text>
+  <text x="864" y="184" fill="#CFD8E8" font-family="Public Sans, Arial, sans-serif" font-size="13">Founding Solo seat or</text>
+  <text x="864" y="206" fill="#CFD8E8" font-family="Public Sans, Arial, sans-serif" font-size="13">turn it off in 1 tap with</text>
+  <text x="864" y="228" fill="#87F5B5" font-family="Public Sans, Arial, sans-serif" font-size="13" font-weight="700">zero hard feelings.</text>
+</svg></div></section>
+
+  <section class="sec-light" id="proofGate">
+    <div class="container">
+      <div class="gate-card">
+        <h2 style="font-family:'Barlow',sans-serif;font-size:25px;margin-bottom:6px;" id="gateHeading">3-Question Rural County Proof Trial &amp; Trade Check</h2>
+        <p style="font-size:13.5px;color:#1E3163;">We build your custom answering setup in 10 minutes. Multi-trade Plumbing + Heating/Air shops get priority town reservation for our dedicated HVAC Specialist.</p>
+        <form id="intakeForm" onsubmit="handleIntake(event)">
+          <div class="q-grid">
+            <div>
+              <label for="qCrew">1. Plumbing Shop Size</label>
+              <select id="qCrew" required>
+                <option value="solo">Solo Owner / 1-Truck ($99/mo Founding after 7-Day Proof)</option>
+                <option value="small_crew">2–5 Employees ($249/mo Standard + 3-Mo Free AxiRate™)</option>
+                <option value="team">5+ Staff ($449/mo Team + AxiRate™ by Agent Angel)</option>
+              </select>
+            </div>
+            <div>
+              <label for="qTrade">2. Trade Focus (Critical Filter)</label>
+              <select id="qTrade" required>
+                <option value="plumbing_only">100% Plumbing Only (Immediate 7-Day Proof Trial)</option>
+                <option value="plumbing_hvac">Plumbing + Heating &amp; Air / Multi-Trade Handyman (HVAC Waitlist)</option>
+              </select>
+            </div>
+            <div>
+              <label for="qTownPop">3. Primary Town Population</label>
+              <select id="qTownPop" required>
+                <option value="under_25k">Rural / Small Town Under 25,000 (Phase 1 Priority)</option>
+                <option value="25k_50k">Community 25,000 – 50,000 (Phase 1 Priority)</option>
+                <option value="over_50k">Metro Over 50,000 (Expansion Queue)</option>
+              </select>
+            </div>
+            <div>
+              <label for="shopName">Business Name &amp; County</label>
+              <input type="text" id="shopName" placeholder="e.g. Oak Creek Plumbing LLC (Navarro County)" required>
+            </div>
+            <div>
+              <label for="ownerEmail">Owner Email (For 7-Day Proof Summary)</label>
+              <input type="email" id="ownerEmail" placeholder="owner@yourplumbing.com" required>
+            </div>
+            <div>
+              <label for="ownerCell">Cell Number (Optional — Sample Leak Text)</label>
+              <input type="tel" id="ownerCell" placeholder="(555) 234-5678">
+            </div>
+          </div>
+          <div class="tcpa-box">
+            <input type="checkbox" id="tcpaOptIn" style="margin-top:3px;">
+            <span>Optional SMS Consent: By checking this box, I agree to receive sample leak-photo alerts and onboarding texts from AgentAngel.io (Dub Hujar Ventures LLC). Reply STOP anytime. Zero cold automated texts are sent without opt-in.</span>
+          </div>
+          <div style="margin-top:14px;">
+            <button type="submit" class="btn-main" style="background:#0F1E4A;color:#FFFFFF;border-color:#0F1E4A;width:100%;">Check My Town Availability &amp; Route My Setup</button>
+          </div>
+        </form>
+        <div id="routeResult" class="result-banner" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div><span class="wordmark">Agent Angel.io™</span> &amp; <span class="wordmark">AxiRate™</span><span class="by-agent-pill">by Agent Angel</span> · 24/7 Plumbing Demo: (754) 334-2877</div>
+    <div style="margin-top:6px;">© 2026 Dub Hujar Ventures LLC · Transparent Day-12 ROSCA Trial Reminder · Built for Local Licensed Plumbers</div>
+  </footer>
+
+  <script>
+    var currentLang = 'en';
+    function toggleLang() {
+      currentLang = (currentLang === 'en') ? 'es' : 'en';
+      var btn = document.getElementById('langToggleBtn');
+      if (currentLang === 'es') {
+        btn.textContent = 'English (EN)';
+        document.getElementById('heroKicker').textContent = 'PLOMEROS INDEPENDIENTES Y EQUIPOS DE 1 A 5 EN PUEBLOS (< 50K HAB.)';
+        document.getElementById('heroTitle').textContent = '¿Debajo de un Fregadero? No Pierda una Llamada de $1,200.';
+        document.getElementById('heroLead').textContent = 'Contestamos en vivo al primer timbre 24/7 en inglés y español. El cliente envía foto de la fuga y etiqueta del calentador con su dirección directo a su celular.';
+        document.getElementById('ctaCallBtn').textContent = 'Llame al (754) 334-2877 y Simule una Fuga';
+        document.getElementById('ctaTrialBtn').textContent = 'Prueba de 7 Días Lista en 10 Minutos';
+        document.getElementById('gateHeading').textContent = 'Filtro Rápido de 3 Preguntas para Su Pueblo';
+      } else {
+        btn.textContent = 'Español (es-US)';
+        document.getElementById('heroKicker').textContent = 'SOLO & 1–5 CREW SMALL-TOWN PLUMBERS (< 50K POP)';
+        document.getElementById('heroTitle').textContent = 'Under a Sink? Never Miss a $1,200 Call.';
+        document.getElementById('heroLead').textContent = 'Answered live on the 1st ring 24/7. Homeowners snap a photo of the leak & water-heater tag mid-call, texted straight to your cell with their address. 1 saved job pays for your whole year.';
+        document.getElementById('ctaCallBtn').textContent = 'Call (754) 334-2877 & Pretend Your Pipe Burst';
+        document.getElementById('ctaTrialBtn').textContent = 'Start 7-Day Done-For-You Proof Trial';
+        document.getElementById('gateHeading').textContent = '3-Question Rural County Proof Trial & Trade Check';
+      }
+    }
+
+    function handleIntake(ev) {
+      ev.preventDefault();
+      var trade = document.getElementById('qTrade').value;
+      var crew = document.getElementById('qCrew').value;
+      var pop = document.getElementById('qTownPop').value;
+      var shop = document.getElementById('shopName').value.trim();
+      var smsOk = document.getElementById('tcpaOptIn').checked;
+      var box = document.getElementById('routeResult');
+      box.style.display = 'block';
+
+      if (trade === 'plumbing_hvac') {
+        box.style.background = '#FEF3C7';
+        box.style.border = '1.5px solid #78350F';
+        box.style.color = '#78350F';
+        box.textContent = 'ROUTE: WAITLIST_HVAC_SPECIALIST — Town slot reserved for ' + shop + '. Because you handle both Plumbing and Heating & Air, we hold your launch until our dedicated HVAC Specialist goes live so heating/cooling callers never hit a plumbing-only agent (see /hvac-waitlist.html).';
+        return;
+      }
+
+      var planNote = (crew === 'solo')
+        ? '$99/mo Founding Solo seat (after 7-Day Proof + Day-12 reminder)'
+        : (crew === 'small_crew'
+          ? '$249/mo Standard seat (includes 3 months of AxiRate™ by Agent Angel free for up to 3 staff)'
+          : '$449/mo Team + AxiRate™ by Agent Angel seat');
+      var smsNote = smsOk ? ' · Live SMS sample alert enabled (TCPA opt-in recorded).' : ' · Email-only concierge setup (SMS disabled until opted in).';
+
+      box.style.background = '#DCFCE7';
+      box.style.border = '1.5px solid #14532D';
+      box.style.color = '#14532D';
+      box.textContent = 'QUALIFIED: 10-MINUTE CONCIERGE 7-DAY PROOF TRIAL (' + pop.toUpperCase() + ') — ' + shop + ' matched to ' + planNote + smsNote + ' Test live right now at (754) 334-2877.';
+    }
+  </script>
+</body>
+</html>

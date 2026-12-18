@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Omnichannel Telemetry Metric",
+  "type": "object",
+  "required": [
+    "metric_id",
+    "metric_name",
+    "value",
+    "unit",
+    "timestamp",
+    "tags"
+  ],
+  "properties": {
+    "metric_id": {
+      "type": "string",
+      "pattern": "^met_[a-zA-Z0-9]+$"
+    },
+    "metric_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "value": {
+      "type": "number"
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "MILLISECONDS",
+        "COUNT",
+        "PERCENT",
+        "BYTES"
+      ]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "tags": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

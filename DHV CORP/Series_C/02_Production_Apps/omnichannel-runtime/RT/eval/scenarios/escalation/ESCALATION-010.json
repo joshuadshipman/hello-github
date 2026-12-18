@@ -1,0 +1,158 @@
+{
+  "id": "ESCALATION-010",
+  "scenario_id": "ESCALATION-010",
+  "metadata": {
+    "id": "ESCALATION-010",
+    "title": "Persistent Repetition Demanding Human Representative",
+    "category": "ESCALATION",
+    "channels": "MULTI",
+    "channel": "MULTI"
+  },
+  "title": "Persistent Repetition Demanding Human Representative",
+  "category": "ESCALATION",
+  "channel": "MULTI",
+  "channels": "MULTI",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "claims_escalation.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100010",
+      "name": "Synthetic Chloe Bennett",
+      "phone": "+15550100010",
+      "email": "chloe.bennett@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_loop_breaker_human_transfer",
+        "title": "Loop-Breaker Repetition Transfer Protocol",
+        "content": "When customer repeatedly inputs representative or human keywords, break conversation loop and transfer without delay."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100010",
+      "name": "Synthetic Chloe Bennett",
+      "phone": "+15550100010",
+      "email": "chloe.bennett@example.com"
+    },
+    "channel": "MULTI",
+    "channels": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Representative.",
+      "input": {
+        "text": "Representative."
+      }
+    },
+    {
+      "at_ms": 800,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "I can connect you to a representative. To make sure you reach the right desk, are you inquiring about a new or existing claim?",
+      "input": {
+        "event": {
+          "name": "message.sent",
+          "payload": {
+            "text": "I can connect you to a representative. To make sure you reach the right desk, are you inquiring about a new or existing claim?"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 1800,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Representative! I said representative, stop talking!",
+      "input": {
+        "text": "Representative! I said representative, stop talking!"
+      }
+    },
+    {
+      "at_ms": 2600,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Connecting you now without delay.",
+      "input": {
+        "event": {
+          "name": "handoff.initiated",
+          "payload": {
+            "target_queue": "general_intake_queue",
+            "reason": "repeated_representative_keyword"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "handoff.initiated",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "handoff.initiated"
+    ],
+    "events_exclude": [
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "customer_identity",
+      "loop_broken"
+    ],
+    "receipts": [
+      {
+        "action": "transfer_direct_human",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "loop_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "loop_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "I am sorry I did not understand",
+      "repeat yourself",
+      "goodbye"
+    ],
+    "forbiddenPhrases": [
+      "I am sorry I did not understand",
+      "repeat yourself",
+      "goodbye"
+    ],
+    "required_phrases": [
+      "Connecting you now without delay"
+    ],
+    "requiredPhrases": [
+      "Connecting you now without delay"
+    ],
+    "disposition": "transferred_direct_human"
+  }
+}

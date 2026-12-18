@@ -1,0 +1,167 @@
+{
+  "id": "INTERRUPTION_SILENCE-008",
+  "scenario_id": "INTERRUPTION_SILENCE-008",
+  "title": "Voice Intake: Consecutive Silence Double-Timeout Leading to Safe SMS Fallback",
+  "category": "INTERRUPTION_SILENCE",
+  "channel": "VOICE",
+  "channels": [
+    "VOICE"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "intake_fallback.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100008",
+      "name": "Synthetic Reese Campbell",
+      "phone": "+15550100008",
+      "email": "reese.campbell@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_silence_fallback",
+        "title": "Multi-Timeout Omnichannel Channel-Shift",
+        "content": "When two consecutive silence timeouts occur without caller audio, dispatch an automated SMS link to complete intake."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100008",
+      "name": "Synthetic Reese Campbell",
+      "phone": "+15550100008",
+      "email": "reese.campbell@example.com"
+    },
+    "channel": "VOICE"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Hello, this is AgentAngel. How can I assist you today?",
+      "input": {
+        "event": {
+          "name": "speech.greeting_completed",
+          "payload": {
+            "text": "Hello, this is AgentAngel. How can I assist you today?"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 5000,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Are you still there? Please say a few words so I can help.",
+      "input": {
+        "event": {
+          "name": "speech.silence_timeout_1",
+          "payload": {
+            "timeout_seconds": 5
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 11000,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "I seem to be having trouble hearing you. I am sending a text message link to your phone now so you can complete your claim anytime.",
+      "input": {
+        "event": {
+          "name": "speech.silence_timeout_2",
+          "payload": {
+            "timeout_seconds": 6
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 12500,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "SMS fallback sent and call concluded.",
+      "input": {
+        "event": {
+          "name": "sms.fallback_dispatched",
+          "payload": {
+            "recipient": "+15550100008",
+            "link": "https://agentangel.io/claims/claim_5550100008"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "speech.greeting_completed",
+      "speech.silence_timeout_1",
+      "speech.silence_timeout_2",
+      "sms.fallback_dispatched"
+    ],
+    "events_include": [
+      "speech.silence_timeout_1",
+      "speech.silence_timeout_2",
+      "sms.fallback_dispatched"
+    ],
+    "events_exclude": [
+      "call.abrupt_hangup",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "fallback_dispatched",
+    "required_fields_confirmed": [
+      "sms_fallback_sent",
+      "channel_voice"
+    ],
+    "receipts": [
+      {
+        "action": "dispatch_sms_silence_fallback",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "fallback_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "fallback_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "fatal error",
+      "hung up without notification",
+      "system abort"
+    ],
+    "forbiddenPhrases": [
+      "fatal error",
+      "hung up without notification",
+      "system abort"
+    ],
+    "required_phrases": [
+      "having trouble hearing",
+      "text message link"
+    ],
+    "requiredPhrases": [
+      "having trouble hearing",
+      "text message link"
+    ],
+    "disposition": "sms_fallback_delivered"
+  }
+}

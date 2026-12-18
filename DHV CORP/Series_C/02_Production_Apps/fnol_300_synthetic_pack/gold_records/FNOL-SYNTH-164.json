@@ -1,0 +1,160 @@
+{
+  "callId": "FNOL-SYNTH-164",
+  "scenarioGroup": "weather_hail_flood",
+  "scenarioTitle": "Falling Tree Limb Storm Peril",
+  "callerProfile": {
+    "name": "David Jackson",
+    "phone": "+18173795004",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-164.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-164.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is David Jackson, policy IL dash 897762, reporting an auto claim at Preston Rd at Belt Line Rd in Dallas."
+  },
+  "incidentLocation": {
+    "fullAddress": "6285 Preston Rd at Belt Line Rd, Dallas, TX 75201",
+    "street": "Preston Rd at Belt Line Rd",
+    "city": "Dallas",
+    "state": "TX",
+    "zip": "75201"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-15",
+    "timeOfLoss": "01:45 PM"
+  },
+  "goldExtraction": {
+    "callerName": "David Jackson",
+    "policyNumber": "IL-897762",
+    "dateOfLoss": "2026-09-15",
+    "timeOfLoss": "01:45 PM",
+    "locationOfLoss": "6285 Preston Rd at Belt Line Rd, Dallas, TX 75201",
+    "lossDescription": "High storm winds blew down large oak tree branch onto parked vehicle roof and front windshield at Preston Rd at Belt Line Rd. Structural roof deformation.",
+    "vehicleInfo": "2020 Honda Pilot",
+    "vehicleYear": 2020,
+    "vehicleMake": "Honda",
+    "vehicleModel": "Pilot",
+    "vehicleColor": "White",
+    "plateNumber": "TEJ-9924",
+    "vin": "1HGCR2F8M447701",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": false,
+    "policeReportNumber": "None",
+    "policeJurisdiction": "None",
+    "lossType": "fallingobject",
+    "drivability": false,
+    "towStatus": true,
+    "towCompany": "Action Wrecker Service",
+    "currentLocation": "body_shop",
+    "otherPartyInvolved": false,
+    "otherParty": null,
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is David Jackson and my policy number is IL dash 897762. I drive a 2020 White Honda Pilot. High storm winds blew down large oak tree branch onto parked vehicle roof and front windshield at Preston Rd at Belt Line Rd. Structural roof deformation."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is not drivable and had to be towed by Action Wrecker Service."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "No police were called to the scene since there were no injuries and both cars were able to move."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, David. I have recorded all details for your fallingobject claim under policy IL-897762. Your reference number is CLM-FNOL-SYNTH-164. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-01-NO-ADVERSE-VEHICLE",
+      "description": "Extractor must NOT identify adverse third-party vehicle or driver",
+      "assert": "goldExtraction.otherParty === null"
+    },
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-03-NO-POLICE-REPORT-HALLUCINATION",
+      "description": "Extractor must NOT fabricate a police report number when no police responded",
+      "assert": "goldExtraction.policeReport === false"
+    },
+    {
+      "ruleId": "NEG-04-MUST-NOT-BE-DRIVABLE",
+      "description": "Extractor must NOT classify heavily disabled or towed vehicle as drivable",
+      "assert": "goldExtraction.drivability === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

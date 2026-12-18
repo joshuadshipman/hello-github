@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Conversation Event Envelope Schema",
+  "type": "object",
+  "required": [
+    "event_id",
+    "schema_version",
+    "tenant_id",
+    "conversation_id",
+    "type",
+    "recorded_at",
+    "idempotency_key",
+    "payload"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^evt_[a-zA-Z0-9_.-]+$"
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "conversation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "session_id": {
+      "type": ["string", "null"]
+    },
+    "channel_session_id": {
+      "type": ["string", "null"]
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "conversation.opened",
+        "conversation.closed",
+        "session.started",
+        "session.ended",
+        "message.received",
+        "message.sent",
+        "message.delivery_updated",
+        "attachment.received",
+        "speech.transcript_final",
+        "speech.barge_in",
+        "dtmf.received",
+        "workflow.state_changed",
+        "action.requested",
+        "action.succeeded",
+        "action.failed",
+        "guardian.evaluated",
+        "escalation.raised",
+        "handoff.requested",
+        "handoff.accepted",
+        "handoff.completed",
+        "consent.granted",
+        "consent.revoked",
+        "model.invoked",
+        "csat.recorded",
+        "locale.changed"
+      ]
+    },
+    "channel": {
+      "type": "string",
+      "enum": ["VOICE", "SMS", "CHAT", "EMAIL", "SYSTEM"]
+    },
+    "actor": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["CUSTOMER", "AGENT_AI", "AGENT_HUMAN", "SYSTEM"]
+        },
+        "id": {
+          "type": ["string", "null"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "occurred_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlation_id": {
+      "type": ["string", "null"]
+    },
+    "causation_id": {
+      "type": ["string", "null"]
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

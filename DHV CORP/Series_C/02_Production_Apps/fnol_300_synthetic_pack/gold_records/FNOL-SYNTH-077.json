@@ -1,0 +1,155 @@
+{
+  "callId": "FNOL-SYNTH-077",
+  "scenarioGroup": "single_vehicle",
+  "scenarioTitle": "Single-Vehicle: Struck concrete highway barrier during wet weather",
+  "callerProfile": {
+    "name": "Michael Flores",
+    "phone": "+18323197541",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-077.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-077.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Michael Flores, policy OH dash 582857, reporting an auto claim at Oak Lawn Ave at Cedar Springs Rd in Dallas."
+  },
+  "incidentLocation": {
+    "fullAddress": "8214 Oak Lawn Ave at Cedar Springs Rd, Dallas, TX 75201",
+    "street": "Oak Lawn Ave at Cedar Springs Rd",
+    "city": "Dallas",
+    "state": "TX",
+    "zip": "75201"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-10",
+    "timeOfLoss": "06:45 PM"
+  },
+  "goldExtraction": {
+    "callerName": "Michael Flores",
+    "policyNumber": "OH-582857",
+    "dateOfLoss": "2026-09-10",
+    "timeOfLoss": "06:45 PM",
+    "locationOfLoss": "8214 Oak Lawn Ave at Cedar Springs Rd, Dallas, TX 75201",
+    "lossDescription": "Single vehicle incident at Oak Lawn Ave at Cedar Springs Rd. Insured vehicle struck concrete highway barrier during wet weather. No other vehicles involved.",
+    "vehicleInfo": "2022 Chevrolet Malibu",
+    "vehicleYear": 2022,
+    "vehicleMake": "Chevrolet",
+    "vehicleModel": "Malibu",
+    "vehicleColor": "Metallic Gray",
+    "plateNumber": "LYA-7774",
+    "vin": "1HGCR2F8Z658040",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": true,
+    "policeReportNumber": "PR-DAL-49048",
+    "policeJurisdiction": "Dallas Police Department",
+    "lossType": "collision",
+    "drivability": false,
+    "towStatus": true,
+    "towCompany": "Metro Towing Service",
+    "currentLocation": "tow_yard",
+    "otherPartyInvolved": false,
+    "otherParty": null,
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Michael Flores and my policy number is OH dash 582857. I drive a 2022 Metallic Gray Chevrolet Malibu. Single vehicle incident at Oak Lawn Ave at Cedar Springs Rd. Insured vehicle struck concrete highway barrier during wet weather. No other vehicles involved."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is not drivable and had to be towed by Metro Towing Service."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, Dallas Police Department responded and gave me report number PR-DAL-49048."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Michael. I have recorded all details for your collision claim under policy OH-582857. Your reference number is CLM-FNOL-SYNTH-077. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-01-NO-ADVERSE-VEHICLE",
+      "description": "Extractor must NOT identify adverse third-party vehicle or driver",
+      "assert": "goldExtraction.otherParty === null"
+    },
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-04-MUST-NOT-BE-DRIVABLE",
+      "description": "Extractor must NOT classify heavily disabled or towed vehicle as drivable",
+      "assert": "goldExtraction.drivability === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

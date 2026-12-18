@@ -1,0 +1,160 @@
+{
+  "callId": "FNOL-SYNTH-166",
+  "scenarioGroup": "weather_hail_flood",
+  "scenarioTitle": "Rising Flash Flood Water Inundation",
+  "callerProfile": {
+    "name": "Ashley Martin",
+    "phone": "+17135809381",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-166.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-166.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Ashley Martin, policy IL dash 869508, reporting an auto claim at Main St at Tollway in Frisco."
+  },
+  "incidentLocation": {
+    "fullAddress": "7941 Main St at Tollway, Frisco, TX 75034",
+    "street": "Main St at Tollway",
+    "city": "Frisco",
+    "state": "TX",
+    "zip": "75034"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-15",
+    "timeOfLoss": "09:15 AM"
+  },
+  "goldExtraction": {
+    "callerName": "Ashley Martin",
+    "policyNumber": "IL-869508",
+    "dateOfLoss": "2026-09-15",
+    "timeOfLoss": "09:15 AM",
+    "locationOfLoss": "7941 Main St at Tollway, Frisco, TX 75034",
+    "lossDescription": "Vehicle caught in rapid flash flooding at Main St at Tollway. Rising storm water reached above wheel hubs and entered floorboard cabin. Engine stalled and vehicle is not drivable.",
+    "vehicleInfo": "2023 Honda CR-V",
+    "vehicleYear": 2023,
+    "vehicleMake": "Honda",
+    "vehicleModel": "CR-V",
+    "vehicleColor": "Pearl White",
+    "plateNumber": "HZY-8317",
+    "vin": "1HGCR2F8B753219",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": false,
+    "policeReportNumber": "None",
+    "policeJurisdiction": "None",
+    "lossType": "flood",
+    "drivability": false,
+    "towStatus": true,
+    "towCompany": "Citywide Flood Recovery Towing",
+    "currentLocation": "tow_yard",
+    "otherPartyInvolved": false,
+    "otherParty": null,
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Ashley Martin and my policy number is IL dash 869508. I drive a 2023 Pearl White Honda CR-V. Vehicle caught in rapid flash flooding at Main St at Tollway. Rising storm water reached above wheel hubs and entered floorboard cabin. Engine stalled and vehicle is not drivable."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is not drivable and had to be towed by Citywide Flood Recovery Towing."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "No police were called to the scene since there were no injuries and both cars were able to move."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Ashley. I have recorded all details for your flood claim under policy IL-869508. Your reference number is CLM-FNOL-SYNTH-166. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-01-NO-ADVERSE-VEHICLE",
+      "description": "Extractor must NOT identify adverse third-party vehicle or driver",
+      "assert": "goldExtraction.otherParty === null"
+    },
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-03-NO-POLICE-REPORT-HALLUCINATION",
+      "description": "Extractor must NOT fabricate a police report number when no police responded",
+      "assert": "goldExtraction.policeReport === false"
+    },
+    {
+      "ruleId": "NEG-04-MUST-NOT-BE-DRIVABLE",
+      "description": "Extractor must NOT classify heavily disabled or towed vehicle as drivable",
+      "assert": "goldExtraction.drivability === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

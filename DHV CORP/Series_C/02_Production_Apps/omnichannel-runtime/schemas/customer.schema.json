@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/customer.schema.json",
+  "title": "Customer",
+  "description": "Canonical schema definition for customer record in omnichannel runtime",
+  "type": "object",
+  "required": [
+    "customer_id",
+    "tenant_id",
+    "verification_state",
+    "legal_hold",
+    "created_at",
+    "updated_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "customer_id": {
+      "type": "string",
+      "pattern": "^cus_[a-zA-Z0-9]+$",
+      "description": "Unique customer identifier prefixed with cus_"
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Owning tenant identifier"
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional human display name; empty string is invalid"
+    },
+    "verification_state": {
+      "type": "string",
+      "enum": [
+        "UNVERIFIED",
+        "PARTIAL",
+        "VERIFIED"
+      ],
+      "description": "Identity verification status"
+    },
+    "legal_hold": {
+      "type": "boolean",
+      "description": "Whether customer records are under legal hold"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

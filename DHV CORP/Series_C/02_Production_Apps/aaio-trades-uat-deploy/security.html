@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security &amp; Architecture | AxiRate™ Call Audit | AgentAngel.io</title>
+<meta name="description" content="How AxiRate™ handles carrier call data: pilot with no integration, closed-enclave production on your infrastructure, carrier-hosted offline option, retention you set, paper signed first.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/brand/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png"><link rel="apple-touch-icon" sizes="180x180" href="assets/brand/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png">
+<link rel="stylesheet" href="assets/fonts/dhv-type.css">
+<style>
+/* Surface tokens are A_PLATINUM verbatim — estate-wide law palette. Type = SITE-FONT-01 self-hosted. */
+:root{
+  --bg:#EEF0F4; --panel:#FFFFFF; --ink:#0F172A; --ink70:#3F4A5F; --ink45:#6B7489;
+  --sap:#4F6BD8; --sap-d:#2563EB; --navy:#172554; --sap-l:#EAF1FE;
+  --line:#DCE0E8; --line2:#E8EBF1;
+  --font-display:var(--display, 'Barlow', Arial, sans-serif);
+  --font-body:var(--sans, 'Public Sans', Arial, sans-serif);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.65;overflow-x:hidden}
+section{scroll-margin-top:150px}
+h1,h2,h3,h4{font-family:var(--font-display)}
+a{color:inherit}
+
+/* Language toggle: exactly one language tree visible at a time. */
+body[data-lang="en"] .l-es{display:none !important}
+body[data-lang="es"] .l-en{display:none !important}
+
+header{
+  width:100%;padding:1.25rem 3rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100;flex-wrap:wrap;
+}
+.logo-wordmark{font-family:var(--font-display);font-weight:900;font-size:1.4rem;color:var(--ink);text-decoration:none;letter-spacing:.5px;white-space:nowrap}
+.logo-wordmark span{color:var(--sap-d)}
+.nav-links{display:flex;gap:1.6rem;align-items:center;flex-wrap:wrap}
+.nav-link{color:var(--ink45);text-decoration:none;font-weight:700;font-size:.84rem}
+.nav-link:hover{color:var(--sap-d)}
+.cta-btn{
+  background:var(--sap-d);color:#fff;border:1px solid var(--sap-d);
+  padding:.7rem 1.35rem;border-radius:10px;
+  font-family:var(--font-display);font-weight:700;font-size:.82rem;cursor:pointer;text-decoration:none;
+  transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap;
+}
+.cta-btn:hover{transform:translateY(-2px);background:#1D4ED8;box-shadow:0 10px 26px rgba(37,99,235,.28)}
+.lang-btn{
+  border:1px solid var(--line);background:var(--panel);color:var(--ink70);border-radius:10px;
+  padding:.65rem 1rem;font-family:var(--font-display);font-weight:700;font-size:.8rem;cursor:pointer;
+}
+.lang-btn:hover{color:var(--sap-d);border-color:var(--sap-d)}
+@media(max-width:1024px){header{padding:1rem 1.25rem}}
+@media(max-width:390px){header{padding:.85rem 1rem}.logo-wordmark{font-size:1.2rem}.nav-link{display:none}}
+
+.pillar-strip{background:var(--navy);padding:.9rem clamp(20px,4vw,48px)}
+.pillar-strip-inner{max-width:1280px;margin:0 auto;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+@media(max-width:390px){.pillar-strip-inner{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.pillar-strip-inner::-webkit-scrollbar{display:none}.pillar-pill{flex:none}}
+@media(min-width:1920px){.hero,.sec{max-width:1100px}}
+.pillar-tag{font-family:var(--font-display);font-size:.68rem;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#B9C6E8;margin-right:.4rem}
+.pillar-pill{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:999px;
+  font-family:var(--font-display);font-size:.76rem;font-weight:700;text-decoration:none;
+  border:1px solid rgba(255,255,255,.16);color:#CBD5E1;transition:background .2s,color .2s,border-color .2s;
+}
+.pillar-pill:hover{border-color:rgba(255,255,255,.4);color:#fff}
+.pillar-pill.is-current{background:var(--sap);border-color:var(--sap);color:#fff}
+.pillar-pill b{font-weight:900}
+
+.hero{max-width:900px;margin:0 auto;padding:64px clamp(20px,4vw,48px) 20px;text-align:center}
+.eyebrow{font-family:var(--font-display);font-weight:700;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--sap-d);margin-bottom:1rem}
+.hero h1{font-size:clamp(2rem,4.2vw,3rem);font-weight:900;line-height:1.1;letter-spacing:-.01em;color:var(--ink);margin-bottom:1rem}
+.hero p{font-size:1.08rem;color:var(--ink70);max-width:62ch;margin:0 auto}
+
+.sec{max-width:900px;margin:0 auto;padding:36px clamp(20px,4vw,48px)}
+.sec-tag{
+  display:inline-block;margin-bottom:.8rem;background:var(--sap-l);color:var(--sap-d);
+  border:1px solid rgba(37,99,235,.25);border-radius:999px;padding:.3rem .85rem;
+  font-family:var(--font-display);font-size:.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+}
+.sec h2{font-size:clamp(1.3rem,2.4vw,1.7rem);font-weight:900;letter-spacing:-.01em;color:var(--ink);margin:.6rem 0 1.4rem}
+.sec p.lede{color:var(--ink70);max-width:70ch;margin-bottom:1.2rem}
+
+.model-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+.model-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.4rem 1.5rem;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.model-card .stage{font-family:var(--font-display);font-size:.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--sap-d);margin-bottom:.5rem}
+.model-card h3{font-size:1.05rem;font-weight:800;color:var(--ink);margin-bottom:.55rem}
+.model-card p{color:var(--ink70);font-size:.92rem}
+.model-card p+p{margin-top:.6rem}
+.model-card b{color:var(--ink)}
+
+.fact-list{display:flex;flex-direction:column;gap:.9rem}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.2rem 1.5rem;display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.fact .disc{flex:none;width:34px;height:34px;border-radius:50%;background:var(--sap-l);color:var(--sap-d);display:grid;place-items:center;margin-top:.1rem}
+.fact h3{font-size:1rem;font-weight:800;color:var(--ink);margin-bottom:.3rem}
+.fact p{color:var(--ink70);font-size:.93rem}
+.fact b{color:var(--ink)}
+
+.flow{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.flow-row{display:grid;grid-template-columns:180px 1fr;gap:1rem;padding:1.05rem 1.5rem;border-top:1px solid var(--line2)}
+.flow-row:first-child{border-top:0}
+.flow-row .k{font-family:var(--font-display);font-weight:800;font-size:.82rem;color:var(--navy)}
+.flow-row .v{color:var(--ink70);font-size:.93rem}
+.flow-row .v b{color:var(--ink)}
+@media(max-width:640px){.flow-row{grid-template-columns:1fr;gap:.25rem}}
+
+.compliance-note{
+  border:1px solid rgba(37,99,235,.25);background:var(--sap-l);border-radius:16px;padding:1.3rem 1.6rem;
+  color:var(--ink70);font-size:.9rem;margin:1.6rem 0;
+}
+.compliance-note b{color:var(--navy)}
+
+.callout{
+  background:var(--navy);color:#E7ECF7;border-radius:20px;padding:2rem clamp(1.4rem,3vw,2.6rem);
+  display:grid;grid-template-columns:auto 1fr;gap:1.4rem;align-items:start;
+}
+.callout .tickdisc{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:1.2rem;flex:none}
+.callout h3{color:#fff;font-size:1.15rem;margin-bottom:.5rem}
+.callout p{color:#C7D2E8;font-size:.95rem}
+.callout .cta-btn{margin-top:1rem;display:inline-block}
+.callout .num{font-family:var(--font-display);font-weight:800;color:#fff;white-space:nowrap}
+
+footer{padding:44px 20px;border-top:1px solid var(--line);text-align:center;font-size:.85rem;color:var(--ink45);background:var(--panel)}
+footer a{color:var(--sap-d);text-decoration:none}
+</style>
+<link rel="alternate" hreflang="en" href="./security.html">
+<link rel="alternate" hreflang="x-default" href="./security.html">
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body id="top" data-lang="en">
+
+<header><img data-brand-slot="master-headset-object" src="assets/brand/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png" alt="AgentAngel.io" width="36" height="36" style="display:inline-block;height:36px;width:36px;vertical-align:middle;margin-right:10px" onerror="this.style.display='none'">
+  <a href="index.html" class="logo-wordmark">Agent<span>Angel.io</span>™</a>
+  <nav class="nav-links">
+    <a href="#models" class="nav-link"><span class="l-en">Deployment</span><span class="l-es">Implementación</span></a>
+    <a href="#data" class="nav-link"><span class="l-en">Data Handling</span><span class="l-es">Manejo de datos</span></a>
+    <a href="#robustness" class="nav-link"><span class="l-en">Call Robustness</span><span class="l-es">Solidez de llamadas</span></a>
+    <a href="#paper" class="nav-link"><span class="l-en">Paper First</span><span class="l-es">Primero el contrato</span></a>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Cambiar idioma / Switch language">ES</button>
+    <a href="contact.html" class="cta-btn"><span class="l-en">Talk to Us</span><span class="l-es">Hablemos</span></a>
+  </nav>
+</header>
+
+<div class="pillar-strip">
+  <div class="pillar-strip-inner">
+    <span class="pillar-tag"><span class="l-en">Commercial Trades &amp; Enterprise QA</span><span class="l-es">Oficios Comerciales y Control de Calidad</span></span>
+    <a href="plumbing.html" class="pillar-pill"><b>1</b> <span class="l-en">Always There</span><span class="l-es">Siempre Presente</span></a>
+    <a href="call-center-qa.html" class="pillar-pill"><b>2</b> <span class="l-en">Always Listening</span><span class="l-es">Siempre Escuchando</span></a>
+    <a href="growth-fleet.html" class="pillar-pill"><b>3</b> <span class="l-en">Always Helpful</span><span class="l-es">Siempre Útil</span></a>
+    <a href="index.html" class="pillar-pill">FAQ</a>
+    <a href="call-center-qa.html" class="pillar-pill"><span class="l-en">100% Call QA</span><span class="l-es">100% Auditoría</span></a>
+    <a href="security.html" class="pillar-pill is-current"><span class="l-en">Security</span><span class="l-es">Seguridad</span></a>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="eyebrow"><span class="l-en">Security &amp; Architecture</span><span class="l-es">Seguridad y Arquitectura</span></div>
+  <h1><span class="l-en">Built so your call audio never has to leave your control.</span><span class="l-es">Diseñado para que el audio de sus llamadas nunca salga de su control.</span></h1>
+  <p><span class="l-en">This page is written for the review your InfoSec team runs before a single file moves. It states how AxiRate™ receives call data, where scoring runs, what we will never do with your calls, and what gets signed first.</span><span class="l-es">Esta página está escrita para la revisión que su equipo de seguridad informática realiza antes de que se mueva un solo archivo. Explica cómo AxiRate™ recibe los datos de llamadas, dónde se ejecuta la evaluación, lo que nunca haremos con sus llamadas y qué se firma primero.</span></p>
+</section>
+
+<!-- ── DEPLOYMENT MODELS ── -->
+<section class="sec" id="models">
+  <span class="sec-tag"><span class="l-en">Deployment models</span><span class="l-es">Modelos de implementación</span></span>
+  <h2><span class="l-en">Three ways to run it — matched to how locked-down your environment is</span><span class="l-es">Tres formas de ejecutarlo — según el nivel de restricción de su entorno</span></h2>
+  <div class="model-grid">
+    <div class="model-card">
+      <div class="stage"><span class="l-en">The pilot</span><span class="l-es">El piloto</span></div>
+      <h3><span class="l-en">Your export, your controls</span><span class="l-es">Su exportación, sus controles</span></h3>
+      <p><span class="l-en"><b>The pilot doesn't touch your systems.</b> No integration, no API connection, no vendor onboarding. You export ten calls yourself, under your own existing controls, with the retention window you set — we send back a report.</span><span class="l-es"><b>El piloto no toca sus sistemas.</b> Sin integración, sin conexión API, sin alta de proveedor. Usted mismo exporta diez llamadas, bajo sus propios controles existentes, con el período de retención que usted define — y le devolvemos un informe.</span></p>
+      <p><span class="l-en">If audio itself can't move: <b>send transcripts instead.</b></span><span class="l-es">Si el audio no puede salir: <b>envíe transcripciones.</b></span></p>
+    </div>
+    <div class="model-card">
+      <div class="stage"><span class="l-en">Production</span><span class="l-es">Producción</span></div>
+      <h3><span class="l-en">Closed enclave on your infrastructure</span><span class="l-es">Enclave cerrado en su infraestructura</span></h3>
+      <p><span class="l-en">Transcription and scoring can run <b>inside a closed enclave on your infrastructure</b> — no call audio and no transcript transits a third party.</span><span class="l-es">La transcripción y la evaluación pueden ejecutarse <b>dentro de un enclave cerrado en su propia infraestructura</b> — ni el audio de la llamada ni la transcripción pasan por un tercero.</span></p>
+    </div>
+    <div class="model-card">
+      <div class="stage"><span class="l-en">Maximum isolation</span><span class="l-es">Aislamiento máximo</span></div>
+      <h3><span class="l-en">Carrier-hosted offline option</span><span class="l-es">Opción sin conexión alojada por la aseguradora</span></h3>
+      <p><span class="l-en">For environments where nothing crosses the boundary at all, a <b>carrier-hosted offline option</b> keeps every stage inside your walls.</span><span class="l-es">Para entornos donde nada cruza el perímetro, una <b>opción sin conexión alojada por la aseguradora</b> mantiene cada etapa dentro de sus muros.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ── DATA HANDLING ── -->
+<section class="sec" id="data" style="background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <span class="sec-tag"><span class="l-en">Data handling</span><span class="l-es">Manejo de datos</span></span>
+  <h2><span class="l-en">What happens to the call data you send</span><span class="l-es">Qué pasa con los datos de llamadas que usted envía</span></h2>
+  <div class="fact-list">
+    <div class="fact">
+      <div class="disc"><i class="gi gi-check" aria-hidden="true"></i></div>
+      <div>
+        <h3><span class="l-en">Used solely for the scoring you requested</span><span class="l-es">Se usan únicamente para la evaluación que usted solicitó</span></h3>
+        <p><span class="l-en">Nothing is pulled from your systems without your export. The data runs the scoring your team asked for — nothing else.</span><span class="l-es">Nada se extrae de sus sistemas sin su exportación. Los datos ejecutan la evaluación que su equipo solicitó — nada más.</span></p>
+      </div>
+    </div>
+    <div class="fact">
+      <div class="disc"><i class="gi gi-check" aria-hidden="true"></i></div>
+      <div>
+        <h3><span class="l-en">Never used to train any public model</span><span class="l-es">Nunca se usan para entrenar ningún modelo público</span></h3>
+        <p><span class="l-en">Your calls are your calls. They are <b>never used to train any public model.</b></span><span class="l-es">Sus llamadas son suyas. <b>Nunca se usan para entrenar ningún modelo público.</b></span></p>
+      </div>
+    </div>
+    <div class="fact">
+      <div class="disc"><i class="gi gi-check" aria-hidden="true"></i></div>
+      <div>
+        <h3><span class="l-en">Retention and destruction — in writing, on your terms</span><span class="l-es">Retención y destrucción — por escrito, en sus términos</span></h3>
+        <p><span class="l-en">Retention and destruction terms go <b>in writing before you send a single file</b>, and <b>you set the retention window.</b></span><span class="l-es">Los términos de retención y destrucción quedan <b>por escrito antes de que usted envíe un solo archivo</b>, y <b>usted define el período de retención.</b></span></p>
+      </div>
+    </div>
+    <div class="fact">
+      <div class="disc"><i class="gi gi-check" aria-hidden="true"></i></div>
+      <div>
+        <h3><span class="l-en">Consent stays your practice — we audit it, we don't change it</span><span class="l-es">El consentimiento sigue siendo su práctica — lo auditamos, no lo cambiamos</span></h3>
+        <p><span class="l-en">You provide calls already recorded under your own existing consent practice. Nothing changes about how or when your team captures consent — recording-consent capture is one of the compliance-sensitive checks the audit itself scores.</span><span class="l-es">Usted proporciona llamadas ya grabadas bajo su propia práctica de consentimiento existente. Nada cambia en cómo o cuándo su equipo captura el consentimiento — la captura del consentimiento de grabación es una de las verificaciones sensibles de cumplimiento que la propia auditoría evalúa.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── INGESTION & OUTPUTS ── -->
+<section class="sec" id="flow">
+  <span class="sec-tag"><span class="l-en">Ingestion &amp; outputs</span><span class="l-es">Ingesta y resultados</span></span>
+  <h2><span class="l-en">Where recordings are read, and where results land</span><span class="l-es">Dónde se leen las grabaciones y dónde llegan los resultados</span></h2>
+  <div class="flow">
+    <div class="flow-row">
+      <div class="k"><span class="l-en">Recordings in</span><span class="l-es">Entrada de grabaciones</span></div>
+      <div class="v"><span class="l-en">The audit consumes recordings <b>where they already live</b> — Genesys, Avaya, or Five9. For the pilot, none of that integration is needed: you export the calls yourself.</span><span class="l-es">La auditoría consume las grabaciones <b>donde ya residen</b> — Genesys, Avaya o Five9. Para el piloto no se necesita ninguna de esas integraciones: usted mismo exporta las llamadas.</span></div>
+    </div>
+    <div class="flow-row">
+      <div class="k"><span class="l-en">Results out</span><span class="l-es">Salida de resultados</span></div>
+      <div class="v"><span class="l-en">The finished call brief posts back to <b>Guidewire, Duck Creek, or your TPA platform under your claim number</b> — on the file, not in another dashboard nobody opens.</span><span class="l-es">El informe terminado de la llamada se registra en <b>Guidewire, Duck Creek o su plataforma TPA bajo su número de siniestro</b> — en el expediente, no en otro panel que nadie abre.</span></div>
+    </div>
+    <div class="flow-row">
+      <div class="k"><span class="l-en">FNOL add-on fields</span><span class="l-es">Campos del complemento FNOL</span></div>
+      <div class="v"><span class="l-en">If you run the after-hours FNOL add-on, captured fields post as a <b>standardized ACORD-format payload directly into your existing claims system</b> — the claim is created in your software, with your claim number. No new system for your adjusters to log into.</span><span class="l-es">Si utiliza el complemento FNOL fuera de horario, los campos capturados se registran como una <b>carga estandarizada en formato ACORD directamente en su sistema de siniestros existente</b> — el siniestro se crea en su software, con su número de siniestro. Ningún sistema nuevo donde sus ajustadores deban iniciar sesión.</span></div>
+    </div>
+    <div class="flow-row">
+      <div class="k"><span class="l-en">TPA program walls</span><span class="l-es">Muros entre programas TPA</span></div>
+      <div class="v"><span class="l-en">TPAs run the audit layer under their own program name, and <b>multi-carrier programs are walled from each other.</b></span><span class="l-es">Las TPA operan la capa de auditoría bajo su propio nombre de programa, y <b>los programas de múltiples aseguradoras están aislados entre sí.</b></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMPLIANCE BOUNDARY ── -->
+<section class="sec">
+  <div class="compliance-note">
+    <span class="l-en"><b>The boundary, stated once, plainly:</b> AxiRate™ confirms or flags possible discrepancies — it never adjudicates. No decision authority is transferred at any point; your adjusters and claims leadership stay the decision-makers. The system learns from your team's feedback on what's acceptable and keeps those rules active and remembered.</span>
+    <span class="l-es"><b>El límite, dicho una vez y con claridad:</b> AxiRate™ confirma o señala posibles discrepancias — nunca adjudica. En ningún momento se transfiere autoridad de decisión; sus ajustadores y su liderazgo de siniestros siguen siendo quienes deciden. El sistema aprende de los comentarios de su equipo sobre lo que es aceptable y mantiene esas reglas activas y recordadas.</span>
+  </div>
+</section>
+
+<!-- ── CALL-HANDLING ROBUSTNESS (adversarial / multi-turn) ── -->
+<section class="sec" id="robustness" style="background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <span class="sec-tag"><span class="l-en">Call-handling robustness</span><span class="l-es">Solidez en el manejo de llamadas</span></span>
+  <h2><span class="l-en">What the audit is built to survive mid-call</span><span class="l-es">Lo que la auditoría está diseñada para soportar durante la llamada</span></h2>
+  <p class="lede"><span class="l-en">Real calls are not clean calls. The scoring pipeline is tested against the same messy conditions your adjusters hear every day, not just scripted demo audio.</span><span class="l-es">Las llamadas reales no son llamadas limpias. El flujo de evaluación se pone a prueba con las mismas condiciones imperfectas que sus ajustadores escuchan todos los días, no solo con audio de demostración guionado.</span></p>
+  <div class="fact-list">
+    <div class="fact">
+      <div class="disc"><i class="gi gi-check" aria-hidden="true"></i></div>
+      <div>
+        <h3><span class="l-en">Interrupted speech and talk-over</span><span class="l-es">Habla interrumpida y superposición de voces</span></h3>
+        <p><span class="l-en">Multi-turn exchanges where the caller or agent talks over the other are reconstructed turn-by-turn, not dropped.</span><span class="l-es">Los intercambios de varios turnos donde el llamante o el agente hablan al mismo tiempo se reconstruyen turno por turno, no se descartan.</span></p>
+      </div>
+    </div>
+    <div class="fact">
+      <div class="disc"><i class="gi gi-check" aria-hidden="true"></i></div>
+      <div>
+        <h3><span class="l-en">Mid-sentence digit corrections</span><span class="l-es">Correcciones de dígitos a mitad de frase</span></h3>
+        <p><span class="l-en">When a caller restates a policy, claim, or phone number mid-sentence, the audit carries forward the corrected value — not the first digits spoken.</span><span class="l-es">Cuando un llamante repite una póliza, un siniestro o un número de teléfono a mitad de frase, la auditoría conserva el valor corregido — no los primeros dígitos pronunciados.</span></p>
+      </div>
+    </div>
+    <div class="fact">
+      <div class="disc"><i class="gi gi-check" aria-hidden="true"></i></div>
+      <div>
+        <h3><span class="l-en">EN/ES code-switching</span><span class="l-es">Alternancia de código EN/ES</span></h3>
+        <p><span class="l-en">Callers who switch between English and Spanish mid-call, including within a single sentence, are scored without losing context across the switch.</span><span class="l-es">Los llamantes que alternan entre inglés y español durante la llamada, incluso dentro de una misma frase, se evalúan sin perder el contexto en el cambio.</span></p>
+      </div>
+    </div>
+    <div class="fact">
+      <div class="disc"><i class="gi gi-check" aria-hidden="true"></i></div>
+      <div>
+        <h3><span class="l-en">Noisy roadside audio</span><span class="l-es">Audio ruidoso al costado de la carretera</span></h3>
+        <p><span class="l-en">First-notice calls placed from a roadside with traffic, wind, or hands-free echo are scored on the same compliance checks as a quiet line.</span><span class="l-es">Las llamadas de primer aviso realizadas al costado de la carretera con tráfico, viento o eco de manos libres se evalúan con las mismas verificaciones de cumplimiento que una línea silenciosa.</span></p>
+      </div>
+    </div>
+    <div class="fact">
+      <div class="disc"><i class="gi gi-check" aria-hidden="true"></i></div>
+      <div>
+        <h3><span class="l-en">Price-objection turns</span><span class="l-es">Turnos de objeción de precio</span></h3>
+        <p><span class="l-en">SMB price-objection exchanges are tracked as their own conversational turn so the audit evaluates how the objection was handled, not just whether it happened.</span><span class="l-es">Los intercambios de objeción de precio para pymes se registran como un turno conversacional propio, de modo que la auditoría evalúa cómo se manejó la objeción, no solo si ocurrió.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PAPER FIRST ── -->
+<section class="sec" id="paper">
+  <span class="sec-tag"><span class="l-en">Paper first</span><span class="l-es">Primero el contrato</span></span>
+  <h2><span class="l-en">What gets signed before a single file moves</span><span class="l-es">Qué se firma antes de que se mueva un solo archivo</span></h2>
+  <p class="lede"><span class="l-en">If your team requires a signed data-handling addendum or NDA first, <b>we sign it first.</b> Retention and destruction terms go in writing before anything is sent. And your InfoSec team's questions get answered before a single file moves — that review is a designed step of the pilot, not friction we route around.</span><span class="l-es">Si su equipo requiere primero un acuerdo de manejo de datos o un NDA firmado, <b>lo firmamos primero.</b> Los términos de retención y destrucción quedan por escrito antes de enviar cualquier cosa. Y las preguntas de su equipo de seguridad informática se responden antes de que se mueva un solo archivo — esa revisión es un paso diseñado del piloto, no una fricción que evitamos.</span></p>
+  <div class="callout">
+    <div class="tickdisc"><i class="gi gi-check" aria-hidden="true"></i></div>
+    <div>
+      <h3><span class="l-en">Put this page in front of your InfoSec team.</span><span class="l-es">Ponga esta página frente a su equipo de seguridad informática.</span></h3>
+      <p><span class="l-en">Then bring us their questions. Or hear the product first: the demo line is live right now at <a href="tel:+17543342877" class="num" style="color:#fff;text-decoration:underline">(754) 334-2877</a>.</span><span class="l-es">Luego tráiganos sus preguntas. O escuche primero el producto: la línea de demostración está activa ahora mismo en <a href="tel:+17543342877" class="num" style="color:#fff;text-decoration:underline">(754) 334-2877</a>.</span></p>
+      <a href="contact.html" class="cta-btn"><span class="l-en">Talk to Us</span><span class="l-es">Hablemos</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+
+  <div class="dhv-compliance-footer" style="font-size:12px;line-height:1.6;opacity:0.85;margin-top:10px;">
+    <div><a href="privacy.html">Privacy Policy</a> &middot; <a href="sms-terms.html">SMS Terms &amp; Conditions</a></div>
+    <p>By calling our number or submitting a form, you consent to call recording and SMS communications. Reply STOP to texts to opt out. Message &amp; Data rates may apply.</p>
+  </div>
+  <p><span class="l-en">© 2026 AgentAngel.io™ — Security &amp; architecture overview for the Auto Claims Specialist. See the <a href="index.html">product overview</a>.</span><span class="l-es">© 2026 AgentAngel.io™ — Resumen de seguridad y arquitectura del Especialista en Siniestros de Auto. Vea el <a href="index.html">resumen del producto</a>.</span></p>
+</footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('langBtn');
+  function setLang(l){
+    document.body.setAttribute('data-lang',l);
+    document.documentElement.setAttribute('lang',l);
+    btn.textContent=(l==='en')?'ES':'EN';
+    try{localStorage.setItem('aaio-lang',l);}catch(e){}
+  }
+  var q=new URLSearchParams(location.search).get('lang');
+  var saved=null; try{saved=localStorage.getItem('aaio-lang');}catch(e){}
+  var l=(q==='es'||q==='en')?q:((saved==='es'||saved==='en')?saved:'en');
+  setLang(l);
+  btn.addEventListener('click',function(){setLang(document.body.getAttribute('data-lang')==='en'?'es':'en');});
+})();
+</script>
+<script src="assets/js/webchat_widget.js"></script>
+</body>
+</html>

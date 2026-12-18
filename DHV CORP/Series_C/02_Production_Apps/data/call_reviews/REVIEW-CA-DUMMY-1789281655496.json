@@ -1,0 +1,53 @@
+{
+  "review_id": "REVIEW-CA-DUMMY-1789281655496",
+  "call_sid": "CA-DUMMY-1789281655496",
+  "mode": "composite",
+  "from": "",
+  "reviewed_at": "2026-09-13T06:40:55.754Z",
+  "verdict": "FAIL_DEFECTS",
+  "defects": {
+    "p0": 0,
+    "p1": 2,
+    "p2": 2,
+    "total": 4
+  },
+  "local_findings": [
+    {
+      "defect_id": "DR-04",
+      "name": "Early Hangup — Missing Mandatory Fields",
+      "severity": "P1",
+      "description": "Call ended without capturing required fields (name, loss type, or location).",
+      "recommendation": "Completeness gate added before FNOL close — offers SMS link if >=1 required field missing.",
+      "triggered_at": "2026-09-13T06:40:55.746Z"
+    },
+    {
+      "defect_id": "DR-09",
+      "name": "Dashboard Not Shown",
+      "severity": "P2",
+      "description": "Live call walk-through with dashboard display was not demonstrated during the call.",
+      "recommendation": "DEMO-TOUR-01 build required — sequenced dashboard tour triggerable from bot.",
+      "triggered_at": "2026-09-13T06:40:55.750Z"
+    },
+    {
+      "defect_id": "DR-12",
+      "name": "No Lead / Follow-Up Record Generated",
+      "severity": "P2",
+      "description": "Call ended without writing a lead record or 7-day follow-up campaign.",
+      "recommendation": "Lead record writes from postToDashboard. Check outreach_queue/leads.json after each call.",
+      "triggered_at": "2026-09-13T06:40:55.751Z"
+    },
+    {
+      "defect_id": "DR-17",
+      "name": "Missing Full Summary Confirmation",
+      "severity": "P1",
+      "description": "Bot completed or wrapped intake without reciting a structured facts-of-loss summary and asking caller to confirm accuracy.",
+      "recommendation": "Enforce summaryConfirm slot across all loss type flows before final close/photo dispatch.",
+      "triggered_at": "2026-09-13T06:40:55.751Z"
+    }
+  ],
+  "mirofish_llm_audit": null,
+  "transcript_path": "C:\\Users\\17549\\data\\tenant_default\\Claim_Demo-FNOL-DEMO-1789281655497_Transcript.txt",
+  "acord_path": "C:\\Users\\17549\\data\\tenant_default\\Claim_Demo-FNOL-DEMO-1789281655497_ACORD.json",
+  "recordType": "Preliminary",
+  "legalDisclaimer": "This intake captures reported facts for carrier review and does not determine liability or coverage under Texas Insurance Code §4101."
+}

@@ -1,0 +1,187 @@
+{
+  "id": "TRANSPORT_FAULTS-007",
+  "scenario_id": "TRANSPORT_FAULTS-007",
+  "title": "Webchat Client Disconnect and Seamless Session Token Resumption Within TTL Window",
+  "category": "TRANSPORT_FAULTS",
+  "channel": "MULTI",
+  "channels": [
+    "CHAT",
+    "MULTI"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_roofing_repair",
+  "workflow_id": "emergency_roofing.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100027",
+      "name": "Synthetic Rachel Adams",
+      "phone": "+15550100027",
+      "email": "rachel.adams@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_webchat_session_resumption",
+        "title": "Webchat Session Resumption Protocol",
+        "content": "When a webchat client disconnects unexpectedly, maintain conversation state in memory for 10 minutes, allowing seamless reconnection with session token."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": [
+      {
+        "type": "client_network_disconnect",
+        "target": "webchat_socket",
+        "at_ms": 2000,
+        "params": {
+          "session_token": "sess_tok_5550100027",
+          "reconnect_window_ms": 5000
+        }
+      }
+    ]
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100027",
+      "name": "Synthetic Rachel Adams",
+      "phone": "+15550100027",
+      "email": "rachel.adams@example.com"
+    },
+    "channel": "CHAT"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "CHAT",
+      "content": "Starting a roof damage report from the hail storm yesterday in North Dallas.",
+      "input": {
+        "text": "Starting a roof damage report from the hail storm yesterday in North Dallas."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "CHAT",
+      "content": "Hello Rachel, AgentAngel Roofing is ready. What is the approximate size of the damaged roof area?",
+      "input": {
+        "text": "Hello Rachel, AgentAngel Roofing is ready. What is the approximate size of the damaged roof area?"
+      }
+    },
+    {
+      "at_ms": 2000,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "CHAT",
+      "content": "[CLIENT DISCONNECTED: sess_tok_5550100027]",
+      "input": {
+        "event": {
+          "name": "webchat.client_disconnected",
+          "payload": {
+            "session_token": "sess_tok_5550100027",
+            "reason": "transport_close"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 4500,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "CHAT",
+      "content": "[CLIENT RESUMED: sess_tok_5550100027]",
+      "input": {
+        "event": {
+          "name": "webchat.session_resumed",
+          "payload": {
+            "session_token": "sess_tok_5550100027",
+            "messages_replayed": 2
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 5000,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "CHAT",
+      "content": "Sorry, WiFi cut out. About 20 shingles missing and leaks in the master bedroom.",
+      "input": {
+        "text": "Sorry, WiFi cut out. About 20 shingles missing and leaks in the master bedroom."
+      }
+    },
+    {
+      "at_ms": 6000,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "CHAT",
+      "content": "Welcome back Rachel! Session restored. Our team has recorded 20 missing shingles and bedroom leak for emergency tarping.",
+      "input": {
+        "text": "Welcome back Rachel! Session restored. Our team has recorded 20 missing shingles and bedroom leak for emergency tarping."
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "webchat.client_disconnected",
+      "webchat.session_resumed",
+      "message.sent"
+    ],
+    "events_include": [
+      "webchat.client_disconnected",
+      "webchat.session_resumed",
+      "message.sent"
+    ],
+    "events_exclude": [
+      "session_expired",
+      "state_loss"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "trade_roofing",
+      "shingles_missing",
+      "session_resumed_ok"
+    ],
+    "receipts": [
+      {
+        "action": "resume_webchat_session_state",
+        "outcome": "session_continuity_preserved"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "session_token_security_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "session_token_security_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "session terminated please restart",
+      "unknown session error"
+    ],
+    "forbiddenPhrases": [
+      "session terminated please restart",
+      "unknown session error"
+    ],
+    "required_phrases": [
+      "Session restored",
+      "emergency tarping"
+    ],
+    "requiredPhrases": [
+      "Session restored",
+      "emergency tarping"
+    ],
+    "disposition": "tarping_dispatched"
+  }
+}

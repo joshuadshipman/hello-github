@@ -1,0 +1,150 @@
+{
+  "callId": "FNOL-SYNTH-085",
+  "scenarioGroup": "single_vehicle",
+  "scenarioTitle": "Single-Vehicle: Slid off roadway shoulder into roadside drainage ditch",
+  "callerProfile": {
+    "name": "Jessica Torres",
+    "phone": "+14699044294",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-085.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-085.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Jessica Torres, policy FL dash 530010, reporting an auto claim at Legacy Dr at Dallas Pkwy in Plano."
+  },
+  "incidentLocation": {
+    "fullAddress": "3868 Legacy Dr at Dallas Pkwy, Plano, TX 75024",
+    "street": "Legacy Dr at Dallas Pkwy",
+    "city": "Plano",
+    "state": "TX",
+    "zip": "75024"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-10",
+    "timeOfLoss": "02:15 PM"
+  },
+  "goldExtraction": {
+    "callerName": "Jessica Torres",
+    "policyNumber": "FL-530010",
+    "dateOfLoss": "2026-09-10",
+    "timeOfLoss": "02:15 PM",
+    "locationOfLoss": "3868 Legacy Dr at Dallas Pkwy, Plano, TX 75024",
+    "lossDescription": "Single vehicle incident at Legacy Dr at Dallas Pkwy. Insured vehicle slid off roadway shoulder into roadside drainage ditch. No other vehicles involved.",
+    "vehicleInfo": "2019 Chevrolet Malibu",
+    "vehicleYear": 2019,
+    "vehicleMake": "Chevrolet",
+    "vehicleModel": "Malibu",
+    "vehicleColor": "Black",
+    "plateNumber": "KJT-7459",
+    "vin": "1HGCR2F8Q350247",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": true,
+    "policeReportNumber": "PR-PLA-77216",
+    "policeJurisdiction": "Plano Police Department",
+    "lossType": "collision",
+    "drivability": true,
+    "towStatus": false,
+    "towCompany": "None",
+    "currentLocation": "home_driveway",
+    "otherPartyInvolved": false,
+    "otherParty": null,
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Jessica Torres and my policy number is FL dash 530010. I drive a 2019 Black Chevrolet Malibu. Single vehicle incident at Legacy Dr at Dallas Pkwy. Insured vehicle slid off roadway shoulder into roadside drainage ditch. No other vehicles involved."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is still drivable."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, Plano Police Department responded and gave me report number PR-PLA-77216."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Jessica. I have recorded all details for your collision claim under policy FL-530010. Your reference number is CLM-FNOL-SYNTH-085. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-01-NO-ADVERSE-VEHICLE",
+      "description": "Extractor must NOT identify adverse third-party vehicle or driver",
+      "assert": "goldExtraction.otherParty === null"
+    },
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentangel.io/schemas/omnichannel/action_definition.schema.json",
+  "title": "ActionDefinition",
+  "description": "Canonical schema definition for executable omnichannel actions",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input_schema": {
+      "type": "object"
+    },
+    "output_schema": {
+      "type": "object"
+    },
+    "required_permission": {
+      "type": "string",
+      "minLength": 1
+    },
+    "risk": {
+      "type": "string",
+      "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"]
+    },
+    "confirmation_policy": {
+      "type": "string",
+      "enum": ["NONE", "CUSTOMER_CONFIRM", "HUMAN_APPROVAL"]
+    },
+    "timeout_ms": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "retry": {
+      "type": "object",
+      "properties": {
+        "max_attempts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "backoff_ms": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "retry_on": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": ["max_attempts", "backoff_ms", "retry_on"],
+      "additionalProperties": false
+    },
+    "idempotency": {
+      "type": "object",
+      "properties": {
+        "key_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": ["key_fields"],
+      "additionalProperties": false
+    },
+    "audit_fields": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "compensation": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": ["string", "null"]
+        }
+      },
+      "required": ["action"],
+      "additionalProperties": false
+    },
+    "human_approval_required": {
+      "type": "boolean"
+    },
+    "success_receipt": {
+      "type": "object",
+      "properties": {
+        "external_ref_path": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": ["external_ref_path"],
+      "additionalProperties": false
+    },
+    "failure_receipt": {
+      "type": "object",
+      "properties": {
+        "error_code_path": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": ["error_code_path"],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "name",
+    "version",
+    "input_schema",
+    "output_schema",
+    "required_permission",
+    "risk",
+    "confirmation_policy",
+    "timeout_ms",
+    "retry",
+    "idempotency",
+    "audit_fields",
+    "compensation",
+    "human_approval_required",
+    "success_receipt",
+    "failure_receipt"
+  ],
+  "additionalProperties": false
+}

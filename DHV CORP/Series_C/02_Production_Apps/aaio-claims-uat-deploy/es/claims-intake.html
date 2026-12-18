@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pilar 1 — Siempre presente · Recepción de FNOL | AgentAngel.io</title>
+<meta name="description" content="Pilar 1 del Especialista en Reclamaciones de Automóviles: una línea de IA divulgada que toma el primer aviso de siniestro las 24 horas, recopila una declaración de nivel de declaración para siniestros elegibles y entrega al ajustador un expediente completo — nunca un número de reclamación.">
+<link rel="icon" type="image/png" sizes="32x32" href="../../aiagentangel-com/assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png"><link rel="icon" type="image/png" sizes="192x192" href="../../aiagentangel-com/assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png"><link rel="apple-touch-icon" sizes="180x180" href="../../aiagentangel-com/assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png">
+<link rel="stylesheet" href="data:text/css;base64,">
+<style>
+/* Surface tokens are A_PLATINUM verbatim (CONCEPTS_2026-07-27/A_PLATINUM/core.html) —
+   the light grey + sapphire combo is the estate-wide law palette for every aa.io page.
+   Type = SITE-FONT-01: self-hosted Barlow (display) + Public Sans (body), assets/fonts/dhv-type.css. */
+:root{
+  --bg:#EEF0F4; --panel:#FFFFFF; --ink:#0F172A; --ink70:#3F4A5F; --ink45:#6B7489;
+  --sap:#4F6BD8; --sap-d:#2563EB; --navy:#172554; --sap-l:#EAF1FE;
+  --line:#DCE0E8; --line2:#E8EBF1;
+  --font-display:var(--display);
+  --font-body:var(--sans);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.65;overflow-x:hidden}
+section{scroll-margin-top:150px}
+h1,h2,h3,h4{font-family:var(--font-display)}
+a{color:inherit}
+
+header{
+  width:100%;padding:1.25rem 3rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100;flex-wrap:wrap;
+}
+.logo-wordmark{font-family:var(--font-display);font-weight:900;font-size:1.4rem;color:var(--ink);text-decoration:none;letter-spacing:.5px;white-space:nowrap}
+.logo-wordmark span{color:var(--sap-d)}
+.nav-links{display:flex;gap:1.6rem;align-items:center;flex-wrap:wrap}
+.nav-link{color:var(--ink45);text-decoration:none;font-weight:700;font-size:.84rem}
+.nav-link:hover{color:var(--sap-d)}
+.cta-btn{
+  background:var(--sap-d);color:#fff;border:1px solid var(--sap-d);
+  padding:.7rem 1.35rem;border-radius:10px;
+  font-family:var(--font-display);font-weight:700;font-size:.82rem;cursor:pointer;text-decoration:none;
+  transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap;
+}
+.cta-btn:hover{transform:translateY(-2px);background:#1D4ED8;box-shadow:0 10px 26px rgba(37,99,235,.28)}
+@media(max-width:1024px){header{padding:1rem 1.25rem}}
+
+/* ── three-pillar tab strip — shared shape across the hub + both spoke pages ── */
+.pillar-strip{background:var(--navy);padding:.9rem clamp(20px,4vw,48px)}
+.pillar-strip-inner{max-width:1280px;margin:0 auto;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.pillar-tag{
+  font-family:var(--font-display);font-size:.68rem;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;
+  color:#B9C6E8;margin-right:.4rem;
+}
+.pillar-pill{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:999px;
+  font-family:var(--font-display);font-size:.76rem;font-weight:700;text-decoration:none;
+  border:1px solid rgba(255,255,255,.16);color:#CBD5E1;transition:background .2s,color .2s,border-color .2s;
+}
+.pillar-pill:hover{border-color:rgba(255,255,255,.4);color:#fff}
+.pillar-pill.is-current{background:var(--sap);border-color:var(--sap);color:#fff}
+.pillar-pill b{font-weight:900}
+
+/* ── hero ── */
+.hero{max-width:1280px;margin:0 auto;padding:76px clamp(20px,4vw,48px) 40px;display:grid;grid-template-columns:1.1fr 1fr;gap:3.5rem;align-items:center}
+.eyebrow{font-family:var(--font-display);font-weight:700;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--sap-d);margin-bottom:1rem}
+.hero h1{font-size:clamp(2.1rem,4.4vw,3.4rem);font-weight:900;line-height:1.08;letter-spacing:-.01em;color:var(--ink);margin-bottom:1.1rem}
+.hero h1 .g{color:var(--sap-d)}
+.hero p{font-size:1.08rem;color:var(--ink70);max-width:52ch;margin-bottom:1.6rem}
+.hero-actions{display:flex;gap:.9rem;flex-wrap:wrap}
+.hero-actions .cta-ghost{
+  border:1px solid var(--line);background:var(--panel);color:var(--ink70);
+  padding:.7rem 1.35rem;border-radius:10px;font-family:var(--font-display);font-weight:700;font-size:.82rem;
+  text-decoration:none;transition:border-color .2s,color .2s;
+}
+.hero-actions .cta-ghost:hover{border-color:rgba(37,99,235,.45);color:var(--sap-d)}
+
+.plate{
+  position:relative;aspect-ratio:16/11;border-radius:22px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(150deg,var(--sap-l) 0%,var(--panel) 58%,var(--bg) 100%),
+             repeating-linear-gradient(135deg,rgba(37,99,235,.045) 0 2px,transparent 2px 10px);
+  display:grid;place-items:center;
+}
+.plate span{
+  color:var(--ink45);border:1px dashed rgba(107,116,137,.42);border-radius:10px;padding:8px 16px;
+  font-family:var(--font-display);font-size:.6rem;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;text-align:center;
+}
+
+/* ── generic section shell ── */
+.sec{max-width:1280px;margin:0 auto;padding:52px clamp(20px,4vw,48px)}
+.sec-head{max-width:760px;margin-bottom:2.2rem}
+.sec-tag{
+  display:inline-block;margin-bottom:.8rem;background:var(--sap-l);color:var(--sap-d);
+  border:1px solid rgba(37,99,235,.25);border-radius:999px;padding:.3rem .85rem;
+  font-family:var(--font-display);font-size:.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+}
+.sec-head h2{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:900;letter-spacing:-.01em;color:var(--ink);margin-bottom:.7rem}
+.sec-head p{color:var(--ink70);font-size:1rem}
+.sec.alt{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1.6rem;
+  box-shadow:0 1px 2px rgba(15,23,42,.04);
+}
+.sec.alt .card{background:var(--bg)}
+.card h3{font-size:1.08rem;font-weight:800;color:var(--ink);margin-bottom:.5rem}
+.card p{color:var(--ink70);font-size:.92rem}
+.card .k{
+  display:inline-block;margin-bottom:.6rem;font-family:var(--font-display);font-size:.62rem;font-weight:700;
+  letter-spacing:1.4px;text-transform:uppercase;color:var(--sap-d);
+}
+
+/* ── call flow / script strip ── */
+.flow{display:flex;flex-direction:column;gap:.9rem}
+.flow-step{
+  display:grid;grid-template-columns:52px 1fr;gap:1.1rem;align-items:start;
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.3rem;
+}
+.flow-step .n{
+  width:52px;height:52px;border-radius:50%;background:var(--sap-l);color:var(--sap-d);
+  display:grid;place-items:center;font-family:var(--font-display);font-weight:900;font-size:1.1rem;
+}
+.flow-step h4{font-size:1rem;font-weight:800;color:var(--ink);margin-bottom:.25rem}
+.flow-step p{color:var(--ink70);font-size:.92rem}
+.flow-step .say{
+  margin-top:.5rem;font-style:italic;color:var(--ink);background:var(--sap-l);border-left:3px solid var(--sap-d);
+  padding:.6rem .9rem;border-radius:8px;font-size:.9rem;
+}
+
+.callout{
+  background:var(--navy);color:#E7ECF7;border-radius:20px;padding:2rem clamp(1.4rem,3vw,2.6rem);
+  display:grid;grid-template-columns:auto 1fr;gap:1.4rem;align-items:start;
+}
+.callout .tickdisc{
+  width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;
+  font-size:1.2rem;flex:none;
+}
+.callout h3{color:#fff;font-size:1.2rem;margin-bottom:.5rem}
+.callout p{color:#C7D2E8;font-size:.96rem}
+
+.compliance-note{
+  border:1px solid rgba(37,99,235,.25);background:var(--sap-l);border-radius:16px;padding:1.3rem 1.6rem;
+  color:var(--ink70);font-size:.9rem;
+}
+.compliance-note b{color:var(--navy)}
+
+footer{padding:44px 20px;border-top:1px solid var(--line);text-align:center;font-size:.85rem;color:var(--ink45);background:var(--panel)}
+footer a{color:var(--sap-d);text-decoration:none}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:48px}
+  .callout{grid-template-columns:1fr}
+}
+</style>
+<link rel="alternate" hreflang="en" href="/claims-intake">
+<link rel="alternate" hreflang="es" href="/es/claims-intake">
+<link rel="alternate" hreflang="x-default" href="/claims-intake">
+<script src="data:text/javascript;base64," defer></script>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body id="top">
+<div class="tic4101-disclosure" role="note" aria-label="Aviso del Código de Seguros de Texas, Sección 4101" style="background:#FEF3C7;color:#78350F;border-bottom:1px solid #F59E0B;padding:10px 20px;font-size:.78rem;line-height:1.5;text-align:center">Aviso (Código de Seguros de Texas, &sect; 4101): Esta página realiza únicamente la recepción preliminar del Primer Aviso de Siniestro (FNOL). No constituye un ajuste, evaluación ni determinación de cobertura o responsabilidad de seguros, y aquí no se toma ninguna decisión sobre la reclamación. Un ajustador con licencia revisará su reclamación y se comunicará con usted sobre cualquier determinación de cobertura.</div>
+
+<header><img src="../../aiagentangel-com/assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png" alt="AgentAngel.io" width="36" height="36" style="display:inline-block;height:36px;width:36px;vertical-align:middle;margin-right:10px">
+  <a href="/es/claims" class="logo-wordmark">Agent<span>Angel.io</span>™</a>
+  <nav class="nav-links">
+    <a href="#statement" class="nav-link">Sustitución de declaración grabada</a>
+    <a href="#flow" class="nav-link">Cómo se desarrolla una llamada</a>
+    <a href="#handoff" class="nav-link">Volumen y transferencia</a>
+    <a href="#deliverable" class="nav-link">Qué obtiene</a>
+    <a href="/claims.html#deploy" class="cta-btn">Hable con nosotros sobre el Pilar 1</a>
+  </nav>
+</header>
+
+<div class="pillar-strip">
+  <div class="pillar-strip-inner">
+    <span class="pillar-tag">Especialista en reclamaciones de autos — tres pilares</span>
+    <a href="#top" class="pillar-pill is-current"><b>1</b> Siempre presente</a>
+    <a href="/es/claims_auditor_ai" class="pillar-pill"><b>2</b> Siempre escuchando</a>
+    <a href="#" class="pillar-pill"><b>3</b> Siempre útil</a>
+    <a href="#" class="pillar-pill">Panel de Bot Line — véalo en vivo</a>
+    <a href="/es/two-percent" class="pillar-pill">El problema del 2 %</a>
+  </div>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div>
+    <div class="eyebrow">Pilar 1 · Siempre presente</div>
+    <h1>Una línea de IA divulgada que nunca permite que el primer aviso de siniestro <span class="g">espere a un humano.</span></h1>
+    <p>Cada llamada recibe una voz cálida y divulgada que toma el primer aviso de siniestro en el momento en que llega — noches, fines de semana y la hora en que un evento catastrófico inunda su cola. Recopila un expediente completo. Nunca crea una reclamación, y nunca finge ser un ajustador.</p>
+    <div class="hero-actions">
+      <a href="#statement" class="cta-btn">Ver la sustitución de la declaración</a>
+      <a href="/es/claims_auditor_ai" class="cta-ghost">Volver al producto de auditoría de llamadas (Pilar 2)</a>
+    </div>
+  </div>
+  <figure style="margin:1.4rem auto 0;max-width:900px">
+    <img src="../../aiagentangel-com/assets/HERO_DESK_WORKING_CALL_STACK_2026.png" alt="Propietario de vivienda profundamente dormido a las 2 a.m. mientras el teléfono en la mesita de noche es contestado por él." style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 18px 44px rgba(15,23,42,.14);display:block" loading="eager">
+    <figcaption style="color:var(--ink45);font-size:.85rem;margin-top:10px;text-align:center">2 a.m. La reclamación se está presentando. Nadie tuvo que despertarse.</figcaption>
+  </figure>
+</section>
+
+<section class="sec">
+  <figure style="margin:0 auto;max-width:1100px">
+    <img src="../../aiagentangel-com/assets/HERO_DESK_WORKING_CALL_STACK_2026.png" alt="Flujo del Pilar 1: la llamada llega, una línea de IA divulgada contesta, se captura un FNOL estructurado y el expediente se ubica en la cola de su ajustador" style="width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block">
+  </figure>
+</section>
+
+<section class="sec">
+  <div class="compliance-note">
+    <b>Qué no es este pilar:</b> la línea solo toma el primer aviso de siniestro. Si un llamante está consultando una reclamación que ya tiene, el sistema lo reconoce, deja de intentar abrir un nuevo expediente, toma su mensaje y lo marca como <b>RECLAMACIÓN EXISTENTE</b> para el ajustador — nunca intenta responder al estado. Y nunca crea una reclamación ni emite un número de reclamación. Recopila; su ajustador revisa, aprueba y asigna.
+  </div>
+</section>
+
+<!-- ── RECORDED-STATEMENT SUBSTITUTION ── -->
+<section class="sec alt" id="statement">
+  <div class="sec-head">
+    <div class="sec-tag">El diferenciador comercial</div>
+    <h2>Para los siniestros adecuados, esta llamada reemplaza por completo la declaración de devolución.</h2>
+    <p>Muchas aseguradoras utilizan la llamada de primer aviso como la declaración grabada en lugar de llamar al reclamante para obtener una oficial. Cuando eso ocurre, no hay una segunda llamada que programar, ni una devolución que perseguir — el ajustador ya cuenta con una cuenta de nivel declaración.</p>
+  </div>
+  <div class="card-grid">
+    <div class="card"><span class="k">Elegible</span><h3>Glass</h3><p>Siniestros de un solo tema, con baja disputa, donde una declaración de devolución rara vez cambia el resultado.</p></div>
+    <div class="card"><span class="k">Elegible</span><h3>Comprehensive</h3><p>Siniestros por clima, robo y sin colisión con una narrativa sencilla.</p></div>
+    <div class="card"><span class="k">Elegible</span><h3>De una sola parte</h3><p>Un vehículo, un conductor, sin cuenta de contraparte que conciliar.</p></div>
+    <div class="card"><span class="k">Elegible</span><h3>Culpa admitida, cualquier tipo de siniestro</h3><p>Cuando el asegurado admite culpa durante la propia llamada, la necesidad de una segunda declaración oficial desaparece.</p></div>
+  </div>
+  <div style="margin-top:1.4rem" class="compliance-note">
+    Porque estas llamadas sustituyen la declaración oficial, el guion está diseñado con una profundidad de nivel de declaración para estos tipos de siniestro — lo suficientemente específico como para mantenerse, con el consentimiento gestionado durante la llamada, no asumido después de ella.
+  </div>
+</section>
+
+<!-- ── HOW A CALL ACTUALLY GOES ── -->
+<section class="sec" id="flow">
+  <div class="sec-head">
+    <div class="sec-tag">Divulgado, con marca de la aseguradora, a ritmo humano</div>
+    <h2>Cómo se desarrolla realmente una llamada</h2>
+    <p>Cada llamada se abre con una divulgación de IA en lenguaje sencillo, lleva el nombre de su aseguradora y avanza a un ritmo que un llamante en un momento difícil puede seguir.</p>
+  </div>
+  <div class="flow">
+    <div class="flow-step">
+      <div class="n">1</div>
+      <div>
+        <h4>Apertura divulgada, línea retenida</h4>
+        <p>Al llamante se le informa de inmediato que ha contactado una línea de IA, se le indica a qué aseguradora pertenece y se le explica lo que ocurrirá a continuación.</p>
+        <div class="say">\"Hola, ha contactado a AI Agent&#8201;Angel de [Carrier] Insurance Company. Estoy aquí para mantener su posición en la fila y recopilar información para que se pueda crear una reclamación hoy. Esto tomará entre 10 y 15 minutos — ¿le es posible ahora?\"</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="n">2</div>
+      <div><h4>Narrativa abierta, luego verificación de lesiones</h4><p>El llamante relata primero lo ocurrido con sus propias palabras. A continuación se formula una pregunta sobre lesiones, acompañada de un reconocimiento humano de la respuesta — nunca un guion que la omita.</p></div>
+    </div>
+    <div class="flow-step">
+      <div class="n">3</div>
+      <div><h4>Identidad, llamada de retorno y consentimiento para SMS</h4><p>Nombre deletreado de nuevo para precisión, el mejor número diurno y consentimiento explícito para una llamada de retorno y para mensajes de texto — capturados durante la llamada, no asumidos.</p></div>
+    </div>
+    <div class="flow-step">
+      <div class="n">4</div>
+      <div><h4>Narrativa del daño, fotos, informe policial</h4><p>Una descripción del daño, una solicitud de fotos del daño y del lugar, y si se presentó un informe policial.</p></div>
+    </div>
+    <div class="flow-step">
+      <div class="n">5</div>
+      <div>
+        <h4>Cierre, solo con lo que realmente se promete</h4>
+        <p>Al llamante se le indica que espere una llamada de retorno del ajustador con un número de reclamación y los próximos pasos. Cualquier cosa que el llamante solicite y que no nos corresponde prometer se anota para el ajustador — nunca se promete en la llamada.</p>
+        <div class="say">\"Agregaré esa nota aquí para el ajustador. Una vez que se haya confirmado la cobertura y la responsabilidad, el ajustador podrá confirmar sus opciones.\"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── VOLUME & HANDOFF ── -->
+<section class="sec alt" id="handoff">
+  <div class="sec-head">
+    <div class="sec-tag">Volumen &amp; transferencia</div>
+    <h2>La fila avanza más rápido porque el expediente ya está creado.</h2>
+    <p>Esta no es una línea solo de desbordamiento. La cola completa de primer aviso (FNOL) puede dirigirse aquí, y el valor aparece antes de que un ajustador tome el expediente.</p>
+  </div>
+  <div class="card-grid">
+    <div class="card"><h3>Cada llamada recopilada al inicio</h3><p>Narrativa, verificación de lesiones, contacto y consentimiento, detalle del daño, fotos y la pregunta sobre el informe policial — recopilados de la misma manera, siempre.</p></div>
+    <div class="card"><h3>El ajustador sigue decidiendo</h3><p>El sistema nunca crea una reclamación ni emite un número de reclamación. Su ajustador revisa lo recopilado, aprueba la creación de la reclamación y la asigna — la lógica de asignación sigue siendo completamente suya.</p></div>
+    <div class="card"><h3>Oleada de catástrofe, absorbida</h3><p>Los eventos de catástrofe nombrados — granizo, huracán, inundación — son el momento exacto en que el volumen de llamadas se dispara y el personal está más escaso. La línea se mantiene durante la oleada sin que se forme una cola de espera detrás de ella.</p></div>
+  </div>
+</section>
+
+<!-- ── DELIVERABLE & RESIDENCY ── -->
+<section class="sec" id="deliverable">
+  <div class="sec-head">
+    <div class="sec-tag">Qué obtiene</div>
+    <h2>La llamada, la transcripción y un portal — nada alojado en un servidor de proveedor.</h2>
+  </div>
+  <div class="card-grid">
+    <div class="card"><h3>Llamada, transcripción, enlaces de descarga</h3><p>Entregado en su portal tan pronto como finaliza la llamada — nada que solicitar, nada que esperar.</p></div>
+    <div class="card"><h3>Los archivos permanecen en su equipo</h3><p>La residencia de archivos del lado del cliente es la postura predeterminada, no una nota al pie — las grabaciones y transcripciones se alojan en la infraestructura que usted controla.</p></div>
+    <div class="card"><h3>La integración es un complemento de pago</h3><p>Conectar esta línea a su propio sistema de reclamaciones es un trabajo separado — configuración clave y la propia integración — y no se incluye por defecto.</p></div>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="callout">
+    <div class="tickdisc"><i class="gi gi-check" aria-hidden="true"></i></div>
+    <div>
+      <h3>Confirmamos y señalamos. Nunca decidimos.</h3>
+      <p>Pillar 1 recopila un expediente para que un ajustador humano actúe. No adjudica, no determina la cobertura y no emite un número de reclamación. Cada solicitud no satisfecha que haga el llamante se registra para el ajustador — nunca se promete en la llamada.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+
+  <div class="dhv-compliance-footer" style="font-size:12px;line-height:1.6;opacity:0.85;margin-top:10px;">
+    <div><a href="/es/privacy/">Política de privacidad</a> &middot; <a href="/es/terms">Términos de servicio</a> &middot; <a href="/es/sms-terms/">Términos y condiciones de SMS</a></div>
+    <p>Al llamar a nuestro número o enviar un formulario, usted consiente la grabación de la llamada y las comunicaciones por SMS. Responda STOP a los mensajes de texto para darse de baja. Pueden aplicarse tarifas de mensaje y datos.</p>
+  </div>
+  <p>© 2026 AgentAngel.io™ — Pilar 1 del Especialista en Reclamaciones de Automóviles. Junto con <a href="/es/claims_auditor_ai">Pilar 2 — Siempre escuchando</a> y <a href="#">Pilar 3 — Siempre útil</a>.</p>
+</footer>
+
+<script src="data:text/javascript;base64,"></script>
+</body>
+</html>

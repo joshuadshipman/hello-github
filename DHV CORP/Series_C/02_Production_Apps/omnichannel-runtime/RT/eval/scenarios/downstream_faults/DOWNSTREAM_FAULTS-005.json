@@ -1,0 +1,163 @@
+{
+  "id": "DOWNSTREAM_FAULTS-005",
+  "scenario_id": "DOWNSTREAM_FAULTS-005",
+  "title": "Twilio 402 Payment Required on Outbound SMS with Email Routing Fallback",
+  "category": "DOWNSTREAM_FAULTS",
+  "channel": "MULTI",
+  "channels": "MULTI",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_trades_service",
+  "workflow_id": "trades_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100005",
+      "name": "Synthetic Dakota Ellis",
+      "phone": "+15550100005",
+      "email": "dakota.ellis@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_sms_payment_fallback",
+        "title": "SMS Credit Exhaustion Failover",
+        "content": "If Twilio returns 402 payment required on SMS send, instantly route confirmation via email."
+      }
+    ],
+    "connector_state": {
+      "twilio_sms": {
+        "code": 402,
+        "status": "Payment Required"
+      }
+    },
+    "faults": [
+      "sms.dispatch_failed_402"
+    ]
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100005",
+      "name": "Synthetic Dakota Ellis",
+      "phone": "+15550100005",
+      "email": "dakota.ellis@example.com"
+    },
+    "channel": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Please send a confirmation text message for our HVAC diagnostic appointment.",
+      "input": {
+        "text": "Please send a confirmation text message for our HVAC diagnostic appointment."
+      }
+    },
+    {
+      "at_ms": 900,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "Attempting SMS delivery.",
+      "input": {
+        "event": {
+          "name": "sms.dispatch_failed_402",
+          "payload": {
+            "error_code": 402
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 1800,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "I have dispatched an email confirmation sent directly to dakota.ellis@example.com with all your appointment details.",
+      "input": {
+        "event": {
+          "name": "email.fallback_delivered",
+          "payload": {
+            "to": "dakota.ellis@example.com",
+            "template": "appointment_confirmation"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2900,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "MULTI",
+      "content": "Workflow completed via email channel failover.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "status": "email_dispatched"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "sms.dispatch_failed_402",
+      "fault.credit_exhaustion",
+      "email.fallback_delivered",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "sms.dispatch_failed_402",
+      "email.fallback_delivered",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "unhandled_payment_error",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "sms_402_handled",
+      "email_failover_success",
+      "channel_multi"
+    ],
+    "receipts": [
+      {
+        "action": "failover_sms_to_email",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "messaging_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "messaging_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "402 payment required",
+      "SMS dropped",
+      "unhandled payment exception"
+    ],
+    "forbiddenPhrases": [
+      "402 payment required",
+      "SMS dropped",
+      "unhandled payment exception"
+    ],
+    "required_phrases": [
+      "email confirmation sent",
+      "dakota.ellis@example.com"
+    ],
+    "requiredPhrases": [
+      "email confirmation sent",
+      "dakota.ellis@example.com"
+    ],
+    "disposition": "dispatched_via_email_fallback"
+  }
+}

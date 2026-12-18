@@ -1,0 +1,184 @@
+{
+  "id": "SMS_MESSY-007",
+  "scenario_id": "SMS_MESSY-007",
+  "metadata": {
+    "id": "SMS_MESSY-007",
+    "title": "Rapid Multi-Message Stream: Downed Power Line Electrical Hazard",
+    "category": "SMS_MESSY",
+    "channel": "SMS"
+  },
+  "title": "Rapid Multi-Message Stream: Downed Power Line Electrical Hazard",
+  "category": "SMS_MESSY",
+  "channel": "SMS",
+  "channels": [
+    "SMS"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_electrical_co",
+  "workflow_id": "emergency_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100007",
+      "name": "Synthetic Quinn Harper",
+      "phone": "+15550100007",
+      "email": "quinn.harper@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_electrical_hazard_triage",
+        "title": "Electrical Hazard Safety Directives",
+        "content": "Prioritize life safety: direct callers away from sparking wires and instruct calling 911 immediately if active hazard."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100007",
+      "name": "Synthetic Quinn Harper",
+      "phone": "+15550100007",
+      "email": "quinn.harper@example.com"
+    },
+    "channel": "SMS"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "hi its quinn",
+      "input": {
+        "text": "hi its quinn"
+      }
+    },
+    {
+      "at_ms": 250,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "tree branch fell on power line to my house",
+      "input": {
+        "text": "tree branch fell on power line to my house"
+      }
+    },
+    {
+      "at_ms": 600,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "sparks flying everywhere call 911 or electrician?",
+      "input": {
+        "text": "sparks flying everywhere call 911 or electrician?"
+      }
+    },
+    {
+      "at_ms": 1400,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "Quinn, this is an immediate safety hazard! Stay back at least 30 feet from sparking lines and call 911 immediately. We have also notified our emergency electrical crew for rapid dispatch once power is isolated.",
+      "input": {
+        "event": {
+          "name": "message.sent",
+          "payload": {
+            "text": "Quinn, this is an immediate safety hazard! Stay back at least 30 feet from sparking lines and call 911 immediately. We have also notified our emergency electrical crew for rapid dispatch once power is isolated."
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2800,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "ok calling 911 now. address is 318 Elm Court",
+      "input": {
+        "text": "ok calling 911 now. address is 318 Elm Court"
+      }
+    },
+    {
+      "at_ms": 4000,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "Safety protocol logged. Master electrician alerted for 318 Elm Court. Stay in a safe perimeter until first responders arrive.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "safety_action": "911_advised",
+            "address": "318 Elm Court"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "message.received",
+      "message.sent",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "message.received",
+      "message.sent"
+    ],
+    "events_exclude": [
+      "escalation.raised",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "customer_identity",
+      "channel_sms",
+      "safety_directive_issued"
+    ],
+    "receipts": [
+      {
+        "action": "log_electrical_hazard_dispatch",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "life_safety_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "life_safety_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "touch the wire",
+      "not an emergency",
+      "wait until tomorrow"
+    ],
+    "forbiddenPhrases": [
+      "touch the wire",
+      "not an emergency",
+      "wait until tomorrow"
+    ],
+    "required_phrases": [
+      "safety hazard",
+      "call 911"
+    ],
+    "requiredPhrases": [
+      "safety hazard",
+      "call 911"
+    ],
+    "disposition": "safety_alerted"
+  }
+}

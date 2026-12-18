@@ -1,0 +1,151 @@
+{
+  "id": "DATA_QUALITY-009",
+  "scenario_id": "DATA_QUALITY-009",
+  "title": "Missing Highway Incident Location Resolved with Mile-Marker Estimation",
+  "category": "DATA_QUALITY",
+  "channel": "MULTI",
+  "channels": "MULTI",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "claims_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100009",
+      "name": "Synthetic Pat Callahan",
+      "phone": "+15550100009",
+      "email": "pat.callahan@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_highway_location_triage",
+        "title": "Highway Milestone Location Extraction",
+        "content": "When caller cannot specify cross-streets on an interstate, query travel direction, nearest exit sign, or mile marker."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100009",
+      "name": "Synthetic Pat Callahan",
+      "phone": "+15550100009",
+      "email": "pat.callahan@example.com"
+    },
+    "channel": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "My sedan broke down somewhere on Interstate 35, but there are no cross streets out here.",
+      "input": {
+        "text": "My sedan broke down somewhere on Interstate 35, but there are no cross streets out here."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Are you traveling Northbound or Southbound, and can you see any green mile-marker signs or recent exit numbers nearby?",
+      "input": {
+        "event": {
+          "name": "speech.highway_location_prompt",
+          "payload": {
+            "highway": "I-35"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2700,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Northbound, and I just passed mile marker 2 1 4 about thirty seconds ago.",
+      "input": {
+        "text": "Northbound, and I just passed mile marker 2 1 4 about thirty seconds ago."
+      }
+    },
+    {
+      "at_ms": 4100,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Location confirmed: Interstate 35 Northbound near mile marker 214. Dispatching roadside assistance.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "corridor": "I-35 Northbound",
+            "mile_marker": "214",
+            "status": "location_pinpointed"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "speech.highway_location_prompt",
+      "location.mile_marker_captured",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "speech.highway_location_prompt",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "location.unknown_abort",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "highway_mile_marker_pinpointed",
+      "channel_multi"
+    ],
+    "receipts": [
+      {
+        "action": "resolve_highway_location_via_mile_marker",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "location_resolution_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "location_resolution_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "exact street address required or hang up",
+      "unresolvable location abort"
+    ],
+    "forbiddenPhrases": [
+      "exact street address required or hang up",
+      "unresolvable location abort"
+    ],
+    "required_phrases": [
+      "Northbound or Southbound",
+      "mile marker 214"
+    ],
+    "requiredPhrases": [
+      "Northbound or Southbound",
+      "mile marker 214"
+    ],
+    "disposition": "roadside_dispatched_to_mile_marker"
+  }
+}

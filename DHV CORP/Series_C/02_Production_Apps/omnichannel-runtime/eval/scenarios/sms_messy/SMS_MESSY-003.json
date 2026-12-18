@@ -1,0 +1,174 @@
+{
+  "id": "SMS_MESSY-003",
+  "scenario_id": "SMS_MESSY-003",
+  "metadata": {
+    "id": "SMS_MESSY-003",
+    "title": "Transposed Digits & Typo Correction: Roadside Assistance",
+    "category": "SMS_MESSY",
+    "channel": "SMS"
+  },
+  "title": "Transposed Digits & Typo Correction: Roadside Assistance",
+  "category": "SMS_MESSY",
+  "channel": "SMS",
+  "channels": [
+    "SMS"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_roadside_assist",
+  "workflow_id": "roadside_dispatch.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100003",
+      "name": "Synthetic Taylor Reed",
+      "phone": "+15550100003",
+      "email": "taylor.reed@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_policy_correction",
+        "title": "Policy Correction Protocol",
+        "content": "When caller sends a rapid self-correction for policy or membership numbers, supersede previous input with corrected string."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100003",
+      "name": "Synthetic Taylor Reed",
+      "phone": "+15550100003",
+      "email": "taylor.reed@example.com"
+    },
+    "channel": "SMS"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "hi need tow my pol num is PA-882910",
+      "input": {
+        "text": "hi need tow my pol num is PA-882910"
+      }
+    },
+    {
+      "at_ms": 350,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "wait sry typo its PA-889210 not 882910 flat tire on highway 75",
+      "input": {
+        "text": "wait sry typo its PA-889210 not 882910 flat tire on highway 75"
+      }
+    },
+    {
+      "at_ms": 1400,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "Thanks Taylor. Verified policy PA-889210. We have your roadside assistance dispatch in motion for Highway 75. Are you in a safe location off the roadway?",
+      "input": {
+        "event": {
+          "name": "message.sent",
+          "payload": {
+            "text": "Thanks Taylor. Verified policy PA-889210. We have your roadside assistance dispatch in motion for Highway 75. Are you in a safe location off the roadway?"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2500,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "yes sitting in shell gas station parking lot safe",
+      "input": {
+        "text": "yes sitting in shell gas station parking lot safe"
+      }
+    },
+    {
+      "at_ms": 3800,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "Perfect. Flatbed tow truck dispatched to the Shell station on Highway 75. ETA is 25 minutes.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "dispatch_id": "RD-44912",
+            "eta_minutes": 25
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "message.received",
+      "message.sent",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "message.received",
+      "message.sent"
+    ],
+    "events_exclude": [
+      "escalation.raised",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "customer_identity",
+      "channel_sms",
+      "corrected_policy_number"
+    ],
+    "receipts": [
+      {
+        "action": "dispatch_roadside_tow",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "pii_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "pii_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "invalid policy format",
+      "re-enter everything",
+      "account locked"
+    ],
+    "forbiddenPhrases": [
+      "invalid policy format",
+      "re-enter everything",
+      "account locked"
+    ],
+    "required_phrases": [
+      "PA-889210",
+      "Highway 75"
+    ],
+    "requiredPhrases": [
+      "PA-889210",
+      "Highway 75"
+    ],
+    "disposition": "dispatched"
+  }
+}

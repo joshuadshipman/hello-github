@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand → Claims — Landing Page Transition (Fable 5 v2)</title>
+<style>
+@font-face{font-family:'Barlow';src:url('/_Shared/fonts/Barlow-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Barlow';src:url('/_Shared/fonts/Barlow-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Public Sans';src:url('/_Shared/fonts/PublicSans-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Public Sans';src:url('/_Shared/fonts/PublicSans-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+:root{--bg:#EEF0F4;--panel:#fff;--navy:#172554;--body:#334155;--muted:#64748b;--line:#e2e8f0;--sap:#4F6BD8;--plat:#e5e7eb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--body);font-family:'Public Sans',sans-serif;font-size:15px;line-height:1.55}
+h1,h2,h3,h4{font-family:'Barlow',sans-serif;font-weight:700;color:var(--navy);letter-spacing:-.01em;margin:0}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px 80px}
+header.top{background:var(--navy);color:#fff;padding:26px 20px}
+header.top .in{max-width:1240px;margin:0 auto}
+header.top h1{color:#fff;font-size:29px;margin-bottom:6px}
+header.top p{margin:0;color:#c7d2fe;font-size:14px}
+header.top a{color:#93c5fd}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:20px 0}
+.panel>h2{font-size:20px;margin-bottom:4px}
+.panel>h2+.sub{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+.quote{border-left:3px solid var(--sap);padding-left:14px;margin:10px 0;color:var(--navy);font-style:italic}
+
+/* wireframe */
+.cols{display:grid;grid-template-columns:1fr 56px 1fr;gap:0;align-items:start}
+@media(max-width:980px){.cols{grid-template-columns:1fr}.seamcol{display:none}}
+.colhead{background:var(--navy);color:#fff;border-radius:10px 10px 0 0;padding:12px 16px}
+.colhead.b{background:#0f172a}
+.colhead h3{color:#fff;font-size:16px}
+.colhead .u{color:#93c5fd;font-size:12.5px;font-family:ui-monospace,monospace}
+.stack{border:1px solid var(--line);border-top:none;border-radius:0 0 10px 10px;background:var(--panel);padding:12px}
+.blk{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;background:#fbfcfe;position:relative}
+.blk:last-child{margin-bottom:0}
+.blk .no{font-family:'Barlow',sans-serif;font-weight:700;font-size:11px;color:var(--sap);letter-spacing:.08em}
+.blk h4{font-size:15px;margin:2px 0 6px}
+.blk .esl{color:var(--muted);font-size:12.5px;display:block;margin-top:3px}
+.blk p{margin:6px 0 0;font-size:13px}
+.blk .cta{display:inline-block;margin-top:9px;background:var(--sap);color:#fff;font-family:'Barlow',sans-serif;font-weight:600;font-size:11.5px;padding:5px 12px;border-radius:6px}
+.blk .cta.g{background:#fff;color:var(--sap);border:1px solid var(--sap)}
+.blk.hero{background:#f0f6ff;border-color:#bfdbfe}
+.blk.seam{background:#fff7ed;border-color:#fdba74}
+.blk.arg{background:#f0fdf4;border-color:#bbf7d0}
+.rep{position:absolute;top:10px;right:10px;font-family:'Barlow',sans-serif;font-weight:600;font-size:10px;letter-spacing:.06em;background:var(--plat);color:var(--navy);border-radius:4px;padding:2px 7px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
+.three div{background:#fff;border:1px solid var(--line);border-radius:6px;padding:7px 8px;font-size:11.5px;text-align:center;color:var(--navy);font-family:'Barlow',sans-serif;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.grid div{border-radius:6px;padding:8px;font-size:11.5px;text-align:center;font-family:'Barlow',sans-serif;font-weight:600}
+.grid .live{background:var(--sap);color:#fff}
+.grid .soon{background:var(--plat);color:var(--muted)}
+.seamcol{position:relative;padding-top:0}
+.seamline{position:sticky;top:40vh;text-align:center}
+.seamline .arrow{font-family:'Barlow',sans-serif;font-weight:700;color:#ea580c;font-size:26px;line-height:1}
+.seamline .lbl{writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Barlow',sans-serif;font-weight:700;font-size:11px;letter-spacing:.14em;color:#ea580c;margin:8px auto 0}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:12px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.reps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:6px}
+.repc{border:1px solid var(--line);border-radius:9px;padding:12px 14px;background:#fbfcfe}
+.repc b{font-family:'Barlow',sans-serif;color:var(--navy);display:block;margin-bottom:3px;font-size:13.5px}
+.repc span{font-size:12.5px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-family:'Barlow',sans-serif;font-weight:600;color:var(--navy);border-bottom:2px solid var(--line);padding:8px 9px;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+td{border-bottom:1px solid var(--line);padding:8px 9px;vertical-align:top}
+tr:last-child td{border-bottom:none}
+code{font-family:ui-monospace,monospace;font-size:12px;background:#f1f5f9;padding:1px 5px;border-radius:4px;color:var(--navy)}
+.tag{display:inline-block;font-family:'Barlow',sans-serif;font-weight:600;font-size:10.5px;letter-spacing:.05em;padding:2px 8px;border-radius:999px}
+.t-once{background:#dcfce7;color:#15803d}
+.t-named{background:#fef9c3;color:#a16207}
+.t-gone{background:#fee2e2;color:#F59E0B}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+ol.build{counter-reset:b;list-style:none;padding:0;margin:0}
+ol.build li{counter-increment:b;position:relative;padding:9px 0 9px 42px;border-bottom:1px solid var(--line);font-size:13.5px}
+ol.build li:last-child{border-bottom:none}
+ol.build li::before{content:counter(b);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;background:var(--sap);color:#fff;font-family:'Barlow',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+ol.build b{color:var(--navy);font-family:'Barlow',sans-serif;font-weight:600}
+.note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px 14px;font-size:13.5px;color:var(--navy)}
+.foot{color:var(--muted);font-size:12.5px;text-align:center;margin-top:26px}
+</style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+
+<header class="top"><div class="in">
+<h1>Brand → Claims: how the landing pages connect</h1>
+<p>Fable 5 v2, reworked against your five corrections · 2026-08-16 · page audit lives at <a href="/claims_rebuild_plan.html">claims_rebuild_plan.html</a></p>
+</div></header>
+
+<div class="wrap">
+
+<div class="panel">
+<h2>What changed from v1</h2>
+<p class="sub">Your corrections, and the structural consequence of each.</p>
+<div class="scroll"><table>
+<tr><th>You said</th><th>What it changes</th></tr>
+<tr><td>"I don't want the first thing an executive reads is only about the 2% audit aspect… that's big but not 80% of the brand"</td><td>The audit argument moves off the hero entirely. It now sits on the <b>third screen of the claims page</b>, arriving as evidence after the brand promise and the product promise have earned the scroll.</td></tr>
+<tr><td>"I still need to see how the brand's landing page layout will transition into these"</td><td>The brand takes <code>/</code>; claims moves to <code>/claims</code>. The seam is a specific click on a specific block, and four elements repeat across it. Mapped below.</td></tr>
+<tr><td>"I don't have to have the three pillars… as the same three focus areas in claims"</td><td>Triad stays at brand level. Claims gets its own three, introduced by a one-line bridge. Ruling and reasoning below.</td></tr>
+<tr><td>"What I do need is consistency and non redundancy"</td><td>Every argument, proof and CTA now has exactly one owning page. The redundancy map is the <b>ship gate</b>, not a nice-to-have.</td></tr>
+<tr><td>"We may have to take out the WHICH LEVEL ARE YOU IN THE COMPANY"</td><td>Confirmed — picker deleted. Role gets captured in the forms and carried by the demo links we send.</td></tr>
+</table></div>
+</div>
+
+<div class="panel">
+<h2>The brand, in the words a claims officer would use</h2>
+<p class="sub">This is the sentence the whole architecture has to earn. The audit is the proof, not the identity.</p>
+<div class="quote">"AgentAngel is an AI agent layer for insurance operations — not a chatbot, an always-on layer that sits on the work your people can't be everywhere for. They build it one specialist role at a time; the first one is claims. The claims agent is on every FNOL and recorded statement we take — every call, not a QA sample — and it scores them against <b>our</b> rules sheet, flags what needs a second look, and never touches the decision. It does it in Spanish as natively as English, which nobody else even claims. And you don't buy it off a deck: you send them ten of your own calls and your rules, they audit them, and you pay after you've seen your own results. <b>The 100%-audit thing is how they proved it to me. The company is the agent layer.</b>"</div>
+<p style="margin:12px 0 0"><b>The identity:</b> the always-on agent layer, built one insurance role at a time. Claims is the first of the specialists — and the one that proves the layer works.</p>
+</div>
+
+<div class="panel">
+<h2>The two pages, side by side</h2>
+<p class="sub">Same three-act scroll on both: <b>Promise → Proof → Path</b>. The seam is marked in orange.</p>
+
+<div class="cols">
+
+<!-- BRAND -->
+<div>
+<div class="colhead b"><h3>BRAND — AgentAngel.io</h3><div class="u">agentangel.io/ &nbsp;·&nbsp; /es/</div></div>
+<div class="stack">
+
+<div class="blk hero"><span class="rep">R1 · R3</span><div class="no">§1 HERO — PROMISE</div>
+<h4>The always-on agent layer for insurance operations.<span class="esl">La capa de agentes siempre activa para operaciones de seguros.</span></h4>
+<p>AgentAngel.io builds AI specialists for the roles insurance can't staff around the clock — starting with claims. On every call, in English and Spanish, holding your standards when no one's watching.</p>
+<p style="color:var(--muted);font-size:12px">Visual: headset-and-halo mark + one audit card (the shared artifact).</p>
+<span class="cta g">Meet the Claims Specialist ↓</span></div>
+
+<div class="blk"><span class="rep">R3</span><div class="no">§2 THE TRIAD — PROMISE</div>
+<h4>Always there. Always listening. Always helpful.<span class="esl">Siempre presente. Siempre escuchando. Siempre útil.</span></h4>
+<p>Three promises every AgentAngel specialist is built to keep — whatever the role, whatever the language, whatever the hour.</p>
+<div class="three"><div>On duty 24/7,<br>both languages</div><div>Nothing sampled,<br>nothing skimmed</div><div>Your rules,<br>your people decide</div></div></div>
+
+<div class="blk seam"><div class="no" style="color:#ea580c">§3 THE SPECIALIST GRID — THE SEAM</div>
+<h4>One layer. Specialist by specialist.<span class="esl">Una capa. Especialista por especialista.</span></h4>
+<p>We build one insurance role at a time and prove it before we name the next. Live today: the Auto Claims Specialist.</p>
+<div class="grid"><div class="live">Auto Claims Specialist<br><span style="font-weight:400;font-size:10.5px">LIVE — test it now →</span></div><div class="soon">33 more specialist roles<br><span style="font-weight:400;font-size:10.5px">in development</span></div></div>
+<p style="color:var(--muted);font-size:12px">No fake statuses, no invented products. Each ships only when it can be tested the way claims can be tested today.</p></div>
+
+<div class="blk"><span class="rep">R4</span><div class="no">§4 FLAGSHIP EVIDENCE — PROOF</div>
+<h4>Proof, not promises: call it right now.<span class="esl">Pruebas, no promesas: llámelo ahora mismo.</span></h4>
+<p>The claims specialist answers (469) 916-6767 live, in English or Spanish — and every call it takes gets the same audit we'd run on yours.</p>
+<p style="color:#F59E0B;font-size:12px"><b>No 2% argument here.</b> The brand page asserts testability and points. The argument itself is owned by /claims §3.</p></div>
+
+<div class="blk"><div class="no">§5 THE PATH — PATH</div>
+<h4>You don't buy this off a deck.<span class="esl">Esto no se compra con una presentación.</span></h4>
+<p>Every AgentAngel specialist sells the same way: a working session, then a pilot on your own material, and payment after you've seen your own results.</p></div>
+
+<div class="blk"><span class="rep">R4</span><div class="no">§6 FINAL CTA</div>
+<h4>Put an agent on the line.<span class="esl">Ponga un agente en la línea.</span></h4>
+<p>Start with claims — it's live, it's bilingual, and it will audit its own demo call for you.</p>
+<span class="cta">Book a working session</span></div>
+
+</div></div>
+
+<!-- SEAM -->
+<div class="seamcol"><div class="seamline">
+<div class="arrow">▸▸▸</div>
+<div class="lbl">THE SEAM — ONE CLICK</div>
+</div></div>
+
+<!-- CLAIMS -->
+<div>
+<div class="colhead"><h3>PRODUCT — Auto Claims Specialist</h3><div class="u">agentangel.io/claims &nbsp;·&nbsp; /es/claims</div></div>
+<div class="stack">
+
+<div class="blk" style="background:#fff7ed;border-color:#fdba74;padding:8px 14px"><span style="font-family:'Barlow';font-weight:600;font-size:11.5px;color:#ea580c">BREADCRUMB — the only new chrome: AgentAngel.io → Auto Claims Specialist</span></div>
+
+<div class="blk hero"><span class="rep">R1 · R3</span><div class="no">§1 HERO — PROMISE</div>
+<h4>Your claims operation, heard end to end.<span class="esl">Su operación de reclamos, escuchada de principio a fin.</span></h4>
+<p>The Auto Claims Specialist sits on every FNOL call and recorded statement you take — confirming what your adjusters did right, flagging what needs a second look, in English and Spanish. It never decides a claim. It makes sure you could defend every one.</p>
+<p style="color:var(--muted);font-size:12px">Visual: the same audit card component, expanded one level.</p>
+<span class="cta">Book a working session</span> <span class="cta g">(469) 916-6767</span></div>
+
+<div class="blk"><span class="rep">R3</span><div class="no">§2 THE CLAIMS THREE — PROMISE</div>
+<p style="margin:0 0 6px;font-size:12.5px;color:var(--muted)"><i>Bridge line: "Every AgentAngel specialist is always there, always listening, always helpful. In claims, that means:"</i></p>
+<h4>On every call · Against your rules · Honest to the score<span class="esl">En cada llamada · Según sus reglas · Honesto con la calificación</span></h4>
+<div class="three"><div>24/7, EN + ES,<br>no sampling lottery</div><div>Your rules sheet,<br>never adjudicates</div><div>Timestamped —<br>or "not auditable"</div></div></div>
+
+<div class="blk arg"><div class="no" style="color:#15803d">§3 THE AUDIT ARGUMENT — PROOF · ← moved here from the hero</div>
+<h4>Here's the difference: everyone else samples. This audits everything.<span class="esl">Esta es la diferencia: los demás muestrean. Esto lo audita todo.</span></h4>
+<p>Industry QA reviews 2–5% of calls. You're managing 100% of your severity with 2% of your information — and your Spanish-language calls are barely in the sample at all. The Claims Specialist scores every call, every day. A systemic problem surfaces the day it starts, not the quarter it's sampled.</p>
+<p style="color:var(--muted);font-size:12px"><b>What earns the reader this far:</b> §1's outcome promise and §2's "honest to the score" column leave them asking <i>how would that actually work?</i> — §3 answers it. Owns the dot-field graphic.</p></div>
+
+<div class="blk"><div class="no">§4 WHAT GETS FLAGGED — PROOF</div>
+<h4>Flags a claims leader recognizes. Not keyword alerts.<span class="esl">Alertas que un líder de reclamos reconoce.</span></h4>
+<p>Coverage questions never asked · injury inquiry stopped short · ISO/fraud cues not pursued · loss-facts gaps · script adherence · consent not on the recording · foundation not established · leading questions in liability-critical passages · prohibited language.</p></div>
+
+<div class="blk"><div class="no">§5 CALCULATOR INVITE — PROOF</div>
+<h4>What is the 98% costing you?<span class="esl">¿Cuánto le cuesta el 98%?</span></h4>
+<p>Seven questions, your own number, five minutes.</p>
+<p style="color:var(--muted);font-size:12px">Invite band only — the instrument itself is owned by /calculator. It's your number, not our price.</p>
+<span class="cta g">Run the calculator →</span></div>
+
+<div class="blk"><span class="rep">R4</span><div class="no">§6 PROOF — "TEST US"</div>
+<h4>We don't ask you to trust us. We ask you to test us.<span class="esl">No le pedimos confianza. Le pedimos que nos ponga a prueba.</span></h4>
+<p>Call the line · read a real audit · audit us auditing — every flag timestamped to the recording. Plus the honesty line: <i>"You won't find a logo wall here. The logo wall is what the pilot is for."</i></p></div>
+
+<div class="blk"><div class="no">§7 OBJECTIONS — PROOF</div>
+<h4>The questions your compliance and IT teams will ask.<span class="esl">Las preguntas que harán sus equipos de cumplimiento y de TI.</span></h4>
+<p>Four one-line answers only — does it decide claims · what about our adjusters · how accurate · where does our data live. Long form owned by /faq.</p></div>
+
+<div class="blk"><div class="no">§8 THE ADD-ON — deliberately demoted</div>
+<h4>Also: when the phones melt, we can answer them.<span class="esl">Además: cuando los teléfonos colapsan, podemos contestarlos.</span></h4>
+<p>After-hours, weekends and CAT surge FNOL intake, for audit clients. "It is not the product; the audit is." No page of its own.</p></div>
+
+<div class="blk"><span class="rep">R4</span><div class="no">§9 PILOT CLOSE — PATH</div>
+<h4>Ten of your calls. Your rules. Pay after you see the results.<span class="esl">Diez llamadas suyas. Sus reglas. Paga después de ver los resultados.</span></h4>
+<p>One sentence and the CTA. Full terms owned by /pilot.</p>
+<span class="cta">Book a working session</span></div>
+
+</div></div>
+</div>
+
+<div class="legend">
+<span><i style="background:#f0f6ff;border:1px solid #bfdbfe"></i>Hero / shared artifact</span>
+<span><i style="background:#fff7ed;border:1px solid #fdba74"></i>The seam</span>
+<span><i style="background:#f0fdf4;border:1px solid #bbf7d0"></i>The audit argument — relocated</span>
+<span><i style="background:var(--plat)"></i>R1–R4 = element repeats across the seam</span>
+</div>
+</div>
+
+<div class="panel">
+<h2>What repeats across the seam — so it reads as one company</h2>
+<p class="sub">Four elements, deliberately repeated. Everything else appears once.</p>
+<div class="reps">
+<div class="repc"><b>R1 · Nav shell</b><span>Identical header both pages: mark · Specialists · Demo · The Pilot · Resources · EN/ES · Book a working session. The claims page adds one breadcrumb line — the only new chrome anywhere.</span></div>
+<div class="repc"><b>R2 · Section rhythm</b><span>Both run Promise → Proof → Path in that order, with the same pacing and the same section-header typography.</span></div>
+<div class="repc"><b>R3 · The three-slot band</b><span>Same component, same icon geometry, same #2 position on both pages. Brand shows the triad; claims shows its dialect translation.</span></div>
+<div class="repc"><b>R4 · Proof pattern + CTA verb</b><span>Both prove by "test it yourself" — demo line and real artifacts, never logos — and both close with the same verb: Book a working session / Agende una sesión de trabajo.</span></div>
+</div>
+<p class="note" style="margin-top:14px"><b>Adding specialist #2 later costs one card.</b> The grid in Brand §3 is data-driven — a new specialist is one card plus one product page built from the claims template (same nine sections, new §2–§4 content). The brand page is never redesigned; the claims page never changes.</p>
+</div>
+
+<div class="panel">
+<h2>Ruling: the three "always" pillars stay at brand level and get replaced at product level</h2>
+<p class="sub">You said we could sell those aspects another way if better. There is a better way for this buyer.</p>
+<div class="two">
+<div>
+<h3 style="font-size:15px;margin-bottom:6px">Why claims doesn't reuse the triad's words</h3>
+<p>"Always there, always listening, always helpful" is availability-and-service vocabulary — it is, almost verbatim, how Tier-1 receptionist bots sell themselves. On a claims surface the single most dangerous misread is "answering service," and that phrasing invites it.</p>
+<p>A Chief Claims Officer doesn't buy helpfulness. A CCO buys three things: <b>coverage</b> (nothing escapes review), <b>defensibility</b> (our rules, timestamped evidence, no adjudication), and <b>honesty of measurement</b> (a score you can take into a DOI response or a QBR). The claims three are exactly those purchases — and each one is demonstrable on the demo line or in a real audit. The triad's words are dispositional; they can't be demonstrated.</p>
+</div>
+<div>
+<h3 style="font-size:15px;margin-bottom:6px">Why the reader doesn't experience two companies</h3>
+<p>Continuity is carried by structure, not vocabulary: the same three-slot component, same icons, same #2 scroll position on both pages — plus one explicit bridge sentence: <i>"Every AgentAngel specialist is always there, always listening, always helpful. In claims, that means:"</i></p>
+<p>The reader watches the brand promise get translated into their own job in a single line. That reads as one company that speaks the buyer's dialect — not as two companies. And it sets the pattern for all 33 remaining specialists: <b>triad at brand, one bridge line, three role-native columns per product.</b> No redesign, ever.</p>
+</div>
+</div>
+</div>
+
+<div class="panel">
+<h2>The redundancy map — this is the ship gate</h2>
+<p class="sub">Every argument, proof and CTA has exactly one owner. Anything on a second page is either a named repetition with a stated reason, or a defect.</p>
+<div class="scroll"><table>
+<tr><th>Argument / proof / CTA</th><th>Owning page</th><th>Removed from</th><th>Status</th></tr>
+<tr><td>Brand identity + the triad</td><td>Brand §1–§2</td><td>everywhere else</td><td><span class="tag t-named">bridge line only</span></td></tr>
+<tr><td>Specialist grid / roadmap</td><td>Brand §3</td><td>legacy about/vision fragments</td><td><span class="tag t-once">once</span></td></tr>
+<tr><td>2%-vs-100% argument + dot field</td><td><b>Claims §3</b></td><td>brand page · pillar 3 · legacy two-percent page</td><td><span class="tag t-named">graphic only on Pillar 1</span></td></tr>
+<tr><td>The audit-card visual</td><td>/sample-audit</td><td>—</td><td><span class="tag t-named">small on both heroes</span></td></tr>
+<tr><td>Full sample audits + not-auditable exhibit</td><td>/sample-audit</td><td>demo hub (thumbnails only now)</td><td><span class="tag t-once">once</span></td></tr>
+<tr><td>"We don't ask you to trust us" long form</td><td>Claims §6</td><td>brand §4 (3-link band, no prose)</td><td><span class="tag t-once">once</span></td></tr>
+<tr><td>Demo number (469) 916-6767</td><td>/demo (scripts + QR)</td><td>—</td><td><span class="tag t-named">bare tel-link sitewide</span></td></tr>
+<tr><td>The calculator instrument + methodology</td><td>/calculator</td><td>claims §5 · pillar 3 (both now link)</td><td><span class="tag t-once">once</span></td></tr>
+<tr><td>Pilot terms + timeline</td><td>/pilot</td><td>claims §9 · brand §5 · faq</td><td><span class="tag t-once">once</span></td></tr>
+<tr><td>Objection long-form answers</td><td>/faq</td><td>—</td><td><span class="tag t-named">4 one-liners on claims §7</span></td></tr>
+<tr><td>Spanish differentiator argument</td><td>Pillar 4</td><td>claims §4 (one line) · demo (shows, doesn't argue)</td><td><span class="tag t-named">one line</span></td></tr>
+<tr><td>FNOL surge add-on</td><td>Claims §8</td><td>never gets its own page</td><td><span class="tag t-once">once</span></td></tr>
+<tr><td>"Book a working session"</td><td>/contact owns the form</td><td>—</td><td><span class="tag t-named">verb repeats everywhere</span></td></tr>
+<tr><td>Role / level capture</td><td>forms + link parameters</td><td><b>the role picker</b></td><td><span class="tag t-gone">deleted</span></td></tr>
+</table></div>
+</div>
+
+<div class="panel">
+<h2>Killing the "which level are you" picker — confirmed</h2>
+<p class="sub">You were right. Here is exactly where role gets captured instead.</p>
+<div class="two">
+<div>
+<p><b>Why it goes:</b> at zero-logo stage an extra click before the story costs more qualified visitors than the segment data is worth — and the data was low-trust anyway, because people click past pickers dishonestly. One core story for everyone.</p>
+<p><b>Captured instead — one field, three places:</b> the pilot form (required), the working-session form (required), and the calculator's email-my-number step (optional — don't tax the lightest commitment). Options: Chief Claims Officer · VP/Head of Claims · Claims Operations · QA/Compliance · TPA/Vendor Management · Other.</p>
+<p><b>What's lost, honestly:</b> segmentation on anonymous traffic that bounces before any form — and we get their bounce back in exchange. A tailored first screen for an organic QA-manager champion — mitigated, because champions almost always arrive on a forwarded outbound link that already carries their role.</p>
+</div>
+<div>
+<p><b>What the demo links we send will carry:</b></p>
+<p><code>agentangel.io/claims?r={cco|vp|ops|qa|tpa}&amp;l={en|es}&amp;s={carrier|tpa}</code></p>
+<p><b>1 · Language</b> routes straight to the EN or ES twin — a Spanish-speaking prospect never sees an English first screen.<br>
+<b>2 · Role</b> reorders the demo hub (QA and TPA see the sample audit first; CCO and VP see the phone line first) and pre-fills the role field on any form they reach.<br>
+<b>3 · Segment</b> swaps exactly one subhead line for TPA-sourced traffic: <i>"…on every call your TPA takes — audited against your rules, not theirs."</i><br>
+<b>4 · Nothing else changes.</b> Same sections, same claims, no prices regardless of parameters. The URL carries role and segment only — never a name, an email, or any personal detail. Untagged organic traffic gets the default page.</p>
+</div>
+</div>
+</div>
+
+<div class="panel">
+<h2>Build order — supersedes the previous ten</h2>
+<ol class="build">
+<li><b>Consolidation mechanics.</b> 301 every legacy page to its absorber; remove the plans folder and the role picker from the public surface.</li>
+<li><b>Brand landing at <code>/</code>, EN + ES.</b> Hero, triad, specialist grid, proof band, path band. The seam can't exist without it, and every ad and outbound link inherits its frame.</li>
+<li><b>Claims landing rework at <code>/claims</code>, EN + ES.</b> Brand-consistent hero, claims-native three, audit argument relocated to §3, calculator reduced to an invite band, objections trimmed to one-liners. This is your first correction made real.</li>
+<li><b>/sample-audit with real engine output</b> — EN call, ES call, recorded statement, and the not-auditable exhibit. The whole surface leans on it.</li>
+<li><b>/demo hub with the role, language and segment parameters live</b> — moved ahead of the pilot page, because the role-aware links are now the outbound motion's payload.</li>
+<li><b>/pilot</b> — sole owner of the pay-after-results terms and the timeline.</li>
+<li><b>/calculator</b> — sole owner of the instrument; both landing pages point here.</li>
+<li><b>Spanish claims-handling pillar, Spanish-canonical.</b></li>
+<li><b>FNOL and recorded-statement pillars</b> with their downloadable checklists, EN + ES.</li>
+<li><b>Acceptance pass:</b> lint the redundancy map above, then instrument one conversion event per page carrying both role and language. Consistency and non-redundancy are the acceptance criteria, so the map audit is the ship gate.</li>
+</ol>
+</div>
+
+<div class="foot">Fable 5 v2 · reworked against CEO corrections 1–5 · all copy final draft, EN + ES · no prices, no total-loss content, no fabricated proof</div>
+
+</div>
+</body>
+</html>

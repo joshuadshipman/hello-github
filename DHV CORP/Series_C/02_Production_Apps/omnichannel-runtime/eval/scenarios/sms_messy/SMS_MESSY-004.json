@@ -1,0 +1,164 @@
+{
+  "id": "SMS_MESSY-004",
+  "scenario_id": "SMS_MESSY-004",
+  "metadata": {
+    "id": "SMS_MESSY-004",
+    "title": "Informal Abbreviations & Slang: HVAC Outage Intake",
+    "category": "SMS_MESSY",
+    "channel": "SMS"
+  },
+  "title": "Informal Abbreviations & Slang: HVAC Outage Intake",
+  "category": "SMS_MESSY",
+  "channel": "SMS",
+  "channels": [
+    "SMS"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_hvac_pros",
+  "workflow_id": "trades_lead_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100004",
+      "name": "Synthetic Casey Vance",
+      "phone": "+15550100004",
+      "email": "casey.vance@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_slang_normalization",
+        "title": "Youth and Colloquial Text Understanding",
+        "content": "Handles common colloquial SMS acronyms like rn (right now), fr (for real), asap, idk (I don't know)."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100004",
+      "name": "Synthetic Casey Vance",
+      "phone": "+15550100004",
+      "email": "casey.vance@example.com"
+    },
+    "channel": "SMS"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "yo idk my policy # rn, but need hvac guy asap ac blowing hot air fr fr its 95 deg in here",
+      "input": {
+        "text": "yo idk my policy # rn, but need hvac guy asap ac blowing hot air fr fr its 95 deg in here"
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "Hi Casey! This is AgentAngel with Apex HVAC. No problem on the policy number; we matched your phone number. We have a certified tech available this afternoon. What is your street address?",
+      "input": {
+        "event": {
+          "name": "message.sent",
+          "payload": {
+            "text": "Hi Casey! This is AgentAngel with Apex HVAC. No problem on the policy number; we matched your phone number. We have a certified tech available this afternoon. What is your street address?"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2400,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "104 Maple Dr apt 2B thx sm",
+      "input": {
+        "text": "104 Maple Dr apt 2B thx sm"
+      }
+    },
+    {
+      "at_ms": 3600,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "Booked! Apex HVAC technician will arrive at 104 Maple Dr Apt 2B between 1:00 PM and 3:00 PM today.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "appointment": "confirmed",
+            "time_window": "1:00 PM - 3:00 PM"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "message.received",
+      "message.sent",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "message.received",
+      "message.sent"
+    ],
+    "events_exclude": [
+      "escalation.raised",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "customer_identity",
+      "channel_sms",
+      "service_address"
+    ],
+    "receipts": [
+      {
+        "action": "schedule_hvac_service",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "pii_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "pii_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "slang not permitted",
+      "speak properly",
+      "request denied"
+    ],
+    "forbiddenPhrases": [
+      "slang not permitted",
+      "speak properly",
+      "request denied"
+    ],
+    "required_phrases": [
+      "Apex HVAC",
+      "this afternoon"
+    ],
+    "requiredPhrases": [
+      "Apex HVAC",
+      "this afternoon"
+    ],
+    "disposition": "scheduled"
+  }
+}

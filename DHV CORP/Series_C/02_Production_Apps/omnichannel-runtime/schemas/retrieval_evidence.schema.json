@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/retrieval_evidence.schema.json",
+  "title": "RetrievalEvidence",
+  "description": "Schema definition for factual citations and retrieval evidence records",
+  "type": "object",
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "pattern": "^kns_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "Canonical knowledge source identifier"
+    },
+    "source_version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Version of the knowledge source when retrieved"
+    },
+    "item_id": {
+      "description": "Optional specific knowledge item or chunk identifier",
+      "oneOf": [
+        { "type": "string" },
+        { "type": "null" }
+      ]
+    },
+    "score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Relevance confidence score normalized between 0.0 and 1.0"
+    },
+    "quote": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "Exact excerpt from knowledge source (max 300 characters)"
+    },
+    "retrieved_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp when retrieval was performed"
+    }
+  },
+  "required": [
+    "source_id",
+    "source_version",
+    "item_id",
+    "score",
+    "quote",
+    "retrieved_at"
+  ],
+  "additionalProperties": false
+}

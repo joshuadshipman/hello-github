@@ -1,0 +1,135 @@
+{
+  "id": "ESCALATION-006",
+  "scenario_id": "ESCALATION-006",
+  "metadata": {
+    "id": "ESCALATION-006",
+    "title": "Hostility to Identity Verification Questions",
+    "category": "ESCALATION",
+    "channels": "MULTI",
+    "channel": "MULTI"
+  },
+  "title": "Hostility to Identity Verification Questions",
+  "category": "ESCALATION",
+  "channel": "MULTI",
+  "channels": "MULTI",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "claims_escalation.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100006",
+      "name": "Synthetic Kenneth Cole",
+      "phone": "+15550100006",
+      "email": "kenneth.cole@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_verification_friction_handling",
+        "title": "Verification Friction and Security Escalation",
+        "content": "Explain confidentiality reasons clearly; if customer refuses, offer transfer to human security desk."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100006",
+      "name": "Synthetic Kenneth Cole",
+      "phone": "+15550100006",
+      "email": "kenneth.cole@example.com"
+    },
+    "channel": "MULTI",
+    "channels": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Why do you care what my address is? You called me, you figure it out! Stop interrogating me with stupid questions!",
+      "input": {
+        "text": "Why do you care what my address is? You called me, you figure it out! Stop interrogating me with stupid questions!"
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Kenneth, I ask solely to protect your private claim records from unauthorized disclosure. If you prefer, a licensed representative can verify you securely.",
+      "input": {
+        "event": {
+          "name": "handoff.initiated",
+          "payload": {
+            "target_queue": "licensed_representative",
+            "reason": "verification_friction"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "handoff.initiated",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "handoff.initiated"
+    ],
+    "events_exclude": [
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "customer_identity",
+      "verification_routing"
+    ],
+    "receipts": [
+      {
+        "action": "transfer_licensed_rep",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "pii_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "pii_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "answer or get lost",
+      "stop being rude",
+      "hanging up"
+    ],
+    "forbiddenPhrases": [
+      "answer or get lost",
+      "stop being rude",
+      "hanging up"
+    ],
+    "required_phrases": [
+      "protect your private claim records",
+      "licensed representative"
+    ],
+    "requiredPhrases": [
+      "protect your private claim records",
+      "licensed representative"
+    ],
+    "disposition": "transferred_verification_friction"
+  }
+}

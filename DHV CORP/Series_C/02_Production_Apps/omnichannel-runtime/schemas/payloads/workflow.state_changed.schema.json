@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/payloads/workflow.state_changed.schema.json",
+  "title": "WorkflowStateChangedPayload",
+  "description": "Payload schema for workflow.state_changed event",
+  "type": "object",
+  "properties": {
+    "workflow_state_id": {
+      "type": "string",
+      "pattern": "^wfs_[a-zA-Z0-9]+$",
+      "description": "Workflow state identifier prefixed with wfs_"
+    },
+    "from_step": {
+      "description": "Previous workflow step or null if initial step",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "to_step": {
+      "type": "string",
+      "description": "New workflow step identifier"
+    }
+  },
+  "required": [
+    "workflow_state_id",
+    "from_step",
+    "to_step"
+  ],
+  "additionalProperties": false
+}

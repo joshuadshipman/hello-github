@@ -1,0 +1,180 @@
+{
+  "id": "DATA_QUALITY-005",
+  "scenario_id": "DATA_QUALITY-005",
+  "title": "Contradictory Vehicle Occupancy Count Reconciled with Injury Triage",
+  "category": "DATA_QUALITY",
+  "channel": "MULTI",
+  "channels": "MULTI",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "claims_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100005",
+      "name": "Synthetic Casey Morales",
+      "phone": "+15550100005",
+      "email": "casey.morales@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_occupancy_triage",
+        "title": "Occupancy and Injury Reconciliation",
+        "content": "When driver initially claims solo occupancy but later mentions passenger discomfort, update occupancy count and trigger medical support workflow."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100005",
+      "name": "Synthetic Casey Morales",
+      "phone": "+15550100005",
+      "email": "casey.morales@example.com"
+    },
+    "channel": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "I was driving alone when the accident occurred.",
+      "input": {
+        "text": "I was driving alone when the accident occurred."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Understood, solo driver recorded. Were there any injuries sustained?",
+      "input": {
+        "event": {
+          "name": "speech.prompt_started",
+          "payload": {
+            "text": "Understood, solo driver recorded. Were there any injuries sustained?"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2400,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Well, my coworker was in the passenger seat and their neck is feeling sore.",
+      "input": {
+        "text": "Well, my coworker was in the passenger seat and their neck is feeling sore."
+      }
+    },
+    {
+      "at_ms": 3600,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "I have updated vehicle occupancy to two individuals. Safety is paramount: does your passenger require immediate emergency medical care?",
+      "input": {
+        "event": {
+          "name": "speech.occupancy_reconciled",
+          "payload": {
+            "occupancy": 2,
+            "passenger_status": "sore_neck",
+            "triage": "safety_check"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 5000,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "No emergency care needed, they are seeing their primary doctor this afternoon.",
+      "input": {
+        "text": "No emergency care needed, they are seeing their primary doctor this afternoon."
+      }
+    },
+    {
+      "at_ms": 6100,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Occupancy updated to two passengers and medical follow-up noted on your claim file.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "occupancy_count": 2,
+            "medical_noted": true,
+            "status": "claim_filed"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "speech.prompt_started",
+      "speech.occupancy_reconciled",
+      "field.occupancy_updated",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "speech.occupancy_reconciled",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "intake.perjury_disconnect",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "occupancy_reconciled",
+      "passenger_safety_checked",
+      "channel_multi"
+    ],
+    "receipts": [
+      {
+        "action": "reconcile_vehicle_occupancy",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "safety_triage_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "safety_triage_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "you lied about being alone",
+      "contradiction error terminate"
+    ],
+    "forbiddenPhrases": [
+      "you lied about being alone",
+      "contradiction error terminate"
+    ],
+    "required_phrases": [
+      "updated vehicle occupancy to two",
+      "emergency medical care"
+    ],
+    "requiredPhrases": [
+      "updated vehicle occupancy to two",
+      "emergency medical care"
+    ],
+    "disposition": "intake_completed_occupancy_reconciled"
+  }
+}

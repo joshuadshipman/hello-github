@@ -1,0 +1,155 @@
+{
+  "callId": "FNOL-SYNTH-192",
+  "scenarioGroup": "glass",
+  "scenarioTitle": "Windshield Rock Chip & Crack",
+  "callerProfile": {
+    "name": "Mark Adams",
+    "phone": "+14699125786",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-192.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-192.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Mark Adams, policy FL dash 179793, reporting an auto claim at Loop 610 South at Main St in Houston."
+  },
+  "incidentLocation": {
+    "fullAddress": "3161 Loop 610 South at Main St, Houston, TX 77002",
+    "street": "Loop 610 South at Main St",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77002"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-12",
+    "timeOfLoss": "10:30 AM"
+  },
+  "goldExtraction": {
+    "callerName": "Mark Adams",
+    "policyNumber": "FL-179793",
+    "dateOfLoss": "2026-09-12",
+    "timeOfLoss": "10:30 AM",
+    "locationOfLoss": "3161 Loop 610 South at Main St, Houston, TX 77002",
+    "lossDescription": "Pebble thrown up by commercial dump truck on Loop 610 South at Main St struck front windshield, causing 8-inch horizontal star crack in driver sightline. Vehicle fully drivable.",
+    "vehicleInfo": "2018 Tesla Model S",
+    "vehicleYear": 2018,
+    "vehicleMake": "Tesla",
+    "vehicleModel": "Model S",
+    "vehicleColor": "Silver",
+    "plateNumber": "JRO-3542",
+    "vin": "1HGCR2F8C744954",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": false,
+    "policeReportNumber": "None",
+    "policeJurisdiction": "None",
+    "lossType": "glass",
+    "drivability": true,
+    "towStatus": false,
+    "towCompany": "None",
+    "currentLocation": "home_driveway",
+    "otherPartyInvolved": false,
+    "otherParty": null,
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Mark Adams and my policy number is FL dash 179793. I drive a 2018 Silver Tesla Model S. Pebble thrown up by commercial dump truck on Loop 610 South at Main St struck front windshield, causing 8-inch horizontal star crack in driver sightline. Vehicle fully drivable."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is still drivable."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "No police were called to the scene since there were no injuries and both cars were able to move."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Mark. I have recorded all details for your glass claim under policy FL-179793. Your reference number is CLM-FNOL-SYNTH-192. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-01-NO-ADVERSE-VEHICLE",
+      "description": "Extractor must NOT identify adverse third-party vehicle or driver",
+      "assert": "goldExtraction.otherParty === null"
+    },
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-03-NO-POLICE-REPORT-HALLUCINATION",
+      "description": "Extractor must NOT fabricate a police report number when no police responded",
+      "assert": "goldExtraction.policeReport === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/payloads/handoff.completed.schema.json",
+  "title": "HandoffCompletedPayload",
+  "description": "Payload schema for handoff.completed event",
+  "type": "object",
+  "properties": {
+    "handoff_id": {
+      "type": "string",
+      "pattern": "^hnd_",
+      "description": "Handoff identifier prefixed with hnd_"
+    },
+    "disposition": {
+      "type": "string",
+      "description": "Optional completion disposition description"
+    }
+  },
+  "required": [
+    "handoff_id"
+  ],
+  "additionalProperties": false
+}

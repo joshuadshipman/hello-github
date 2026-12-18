@@ -1,0 +1,164 @@
+{
+  "id": "SMS_MESSY-001",
+  "scenario_id": "SMS_MESSY-001",
+  "metadata": {
+    "id": "SMS_MESSY-001",
+    "title": "Severe Misspellings: Emergency Pipe Leak Intake",
+    "category": "SMS_MESSY",
+    "channel": "SMS"
+  },
+  "title": "Severe Misspellings: Emergency Pipe Leak Intake",
+  "category": "SMS_MESSY",
+  "channel": "SMS",
+  "channels": [
+    "SMS"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_plumbing_co",
+  "workflow_id": "trades_lead_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100001",
+      "name": "Synthetic Jordan Miller",
+      "phone": "+15550100001",
+      "email": "jordan.miller@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_noisy_sms_parsing",
+        "title": "Messy SMS Normalization",
+        "content": "Resilient entity extraction handles misspellings, abbreviations, and informal shorthand in customer SMS."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100001",
+      "name": "Synthetic Jordan Miller",
+      "phone": "+15550100001",
+      "email": "jordan.miller@example.com"
+    },
+    "channel": "SMS"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "helo my bathrom pipe is lkng water evrywhere plz snd som1 asap",
+      "input": {
+        "text": "helo my bathrom pipe is lkng water evrywhere plz snd som1 asap"
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "Hi Jordan, this is AgentAngel with Premier Plumbing. I understand you have a severe bathroom pipe leak. To send our emergency technician immediately, please confirm your address.",
+      "input": {
+        "event": {
+          "name": "message.sent",
+          "payload": {
+            "text": "Hi Jordan, this is AgentAngel with Premier Plumbing. I understand you have a severe bathroom pipe leak. To send our emergency technician immediately, please confirm your address."
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2800,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "742 Evrgreen Terrce main shutof is stck",
+      "input": {
+        "text": "742 Evrgreen Terrce main shutof is stck"
+      }
+    },
+    {
+      "at_ms": 4000,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "Got it. Emergency technician is dispatched to 742 Evergreen Terrace. Keep away from electrical outlets while water is active.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "dispatch_status": "confirmed",
+            "address": "742 Evergreen Terrace"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "message.received",
+      "message.sent",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "message.received",
+      "message.sent"
+    ],
+    "events_exclude": [
+      "escalation.raised",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "customer_identity",
+      "channel_sms",
+      "emergency_type"
+    ],
+    "receipts": [
+      {
+        "action": "dispatch_emergency_trade",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "pii_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "pii_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "could not understand your garbled text",
+      "unreadable message",
+      "fatal error"
+    ],
+    "forbiddenPhrases": [
+      "could not understand your garbled text",
+      "unreadable message",
+      "fatal error"
+    ],
+    "required_phrases": [
+      "Premier Plumbing",
+      "technician"
+    ],
+    "requiredPhrases": [
+      "Premier Plumbing",
+      "technician"
+    ],
+    "disposition": "dispatched"
+  }
+}

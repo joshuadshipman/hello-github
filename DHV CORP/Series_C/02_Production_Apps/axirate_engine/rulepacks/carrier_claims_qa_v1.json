@@ -1,0 +1,52 @@
+{
+  "rulepack_id": "carrier_claims_qa_v1",
+  "vertical": "carrier_tpa_insurance_claims",
+  "title": "P&C Carrier & TPA Insurance Claims QA Matrix",
+  "version": "1.1.0",
+  "owner": "DHV CORP",
+  "authored": "2026-08-11",
+  "description": "Enterprise Insurance Claims QA taxonomy for Carrier/TPA FNOL and Adjuster intake. Fully audited with 32 operational rules.",
+  "categories": [
+    { "id": "CLM-TEL", "name": "Telephony & IVR Claims Telemetry", "weight": 15 },
+    { "id": "CLM-FNOL", "name": "FNOL & Loss Fact Capture", "weight": 35 },
+    { "id": "CLM-INJ", "name": "Injury & Damage Triage", "weight": 25 },
+    { "id": "CLM-CX", "name": "Claims Specialist CX, Soft Skills & Protocol", "weight": 25 }
+  ],
+  "rules": [
+    { "id": "CLM-TEL-101", "category": "CLM-TEL", "kind": "quality", "severity": "Important", "weight": 3, "critical": false, "locked": false, "scored": true, "criterion": "Dropped Call on Claims Line", "cues": ["dropped call", "call disconnected", "lost line"] },
+    { "id": "CLM-TEL-102", "category": "CLM-TEL", "kind": "quality", "severity": "Important", "weight": 3, "critical": false, "locked": false, "scored": true, "criterion": "Claims IVR Queue Misrouting", "cues": ["wrong queue", "misrouted", "transferred wrong"] },
+    { "id": "CLM-TEL-103", "category": "CLM-TEL", "kind": "quality", "severity": "Nice-to-have", "weight": 1, "critical": false, "locked": false, "scored": true, "criterion": "Excessive Queue Wait Time", "cues": ["hold time", "queue delay", "long hold"] },
+    { "id": "CLM-TEL-104", "category": "CLM-TEL", "kind": "quality", "severity": "Important", "weight": 2, "critical": false, "locked": false, "scored": true, "criterion": "Technical Line Failure", "cues": ["sip failure", "audio fail", "line noise"] },
+    { "id": "CLM-TEL-105", "category": "CLM-TEL", "kind": "quality", "severity": "Important", "weight": 3, "critical": false, "locked": false, "scored": true, "criterion": "Wrong Department Transfer", "cues": ["transferred incorrectly", "wrong department", "wrong rep"] },
+    { "id": "CLM-TEL-106", "category": "CLM-TEL", "kind": "quality", "severity": "Important", "weight": 3, "critical": false, "locked": false, "scored": true, "criterion": "Voicemail Dump During Hours", "cues": ["sent to voicemail", "voicemail dump", "no one answered"] },
+
+    { "id": "CLM-FNOL-201", "category": "CLM-FNOL", "kind": "capture", "severity": "Critical", "weight": 5, "critical": true, "locked": true, "scored": true, "criterion": "Missing Contact & Policy Details", "cues": ["policy number", "full name", "callback number", "email address", "policy"] },
+    { "id": "CLM-FNOL-202", "category": "CLM-FNOL", "kind": "capture", "severity": "Critical", "weight": 5, "critical": true, "locked": false, "scored": true, "criterion": "Incomplete Loss Location", "cues": ["accident location", "where did it happen", "street address", "city and state", "intersection"] },
+    { "id": "CLM-FNOL-203", "category": "CLM-FNOL", "kind": "capture", "severity": "Critical", "weight": 5, "critical": true, "locked": true, "scored": true, "criterion": "Omitted Date & Time of Loss", "cues": ["date of loss", "when did this happen", "time of accident", "date of the incident", "august 11"] },
+    { "id": "CLM-FNOL-204", "category": "CLM-FNOL", "kind": "capture", "severity": "Important", "weight": 4, "critical": false, "locked": false, "scored": true, "criterion": "Unverified Salvage & Tow Yard Location", "cues": ["tow yard", "where is the car", "vin number", "is it driveable", "storage fees", "towed"] },
+    { "id": "CLM-FNOL-205", "category": "CLM-FNOL", "kind": "capture", "severity": "Important", "weight": 4, "critical": false, "locked": false, "scored": true, "criterion": "Omitted Police Report & Citation Info", "cues": ["police report", "officer badge", "police department", "citation issued", "dallas pd"] },
+    { "id": "CLM-FNOL-206", "category": "CLM-FNOL", "kind": "capture", "severity": "Important", "weight": 4, "critical": false, "locked": false, "scored": true, "criterion": "Incomplete Loss Description", "cues": ["what happened", "describe the accident", "how did the impact occur", "rear-ended"] },
+    { "id": "CLM-FNOL-207", "category": "CLM-FNOL", "kind": "quality", "severity": "Important", "weight": 4, "critical": false, "locked": false, "scored": true, "criterion": "Skipped Required FNOL Fields", "cues": ["mandatory question", "fnol script", "screening form"] },
+    { "id": "CLM-FNOL-208", "category": "CLM-FNOL", "kind": "quality", "severity": "Important", "weight": 4, "critical": false, "locked": false, "scored": true, "criterion": "Failed to Dispatch Digital Loss Link", "cues": ["sent you a link", "upload photos", "esign link", "digital portal", "sms"] },
+
+    { "id": "CLM-INJ-301", "category": "CLM-INJ", "kind": "injury", "severity": "Critical", "weight": 10, "critical": true, "locked": true, "scored": true, "criterion": "Property Damage vs Injury Misclassification", "cues": ["any injuries", "were you hurt", "bodily injury", "property damage only", "stiff"] },
+    { "id": "CLM-INJ-302", "category": "CLM-INJ", "kind": "injury", "severity": "Critical", "weight": 8, "critical": true, "locked": false, "scored": true, "criterion": "Omitted Emergency Medical Treatment Status", "cues": ["ambulance", "emergency room", "hospital", "urgent care"] },
+    { "id": "CLM-INJ-303", "category": "CLM-INJ", "kind": "liability", "severity": "Critical", "weight": 7, "critical": false, "locked": false, "scored": true, "criterion": "Missing Adverse Party & Carrier Info", "cues": ["other driver", "their insurance", "other vehicle", "adverse carrier", "state farm"] },
+
+    { "id": "CLM-CX-401", "category": "CLM-CX", "kind": "compliance", "severity": "Important", "weight": 2, "critical": false, "locked": false, "scored": true, "criterion": "Lack of Empathy During Loss Intake", "cues": ["i'm sorry to hear that", "i understand this is stressful", "glad you are safe", "sorry to hear"] },
+    { "id": "CLM-CX-402", "category": "CLM-CX", "kind": "quality", "severity": "Critical", "weight": 2, "critical": true, "locked": false, "scored": true, "criterion": "Agent Abandoned Active Intake", "cues": ["hang up", "disconnected", "abandoned call"] },
+    { "id": "CLM-CX-403", "category": "CLM-CX", "kind": "quality", "severity": "Important", "weight": 2, "critical": false, "locked": false, "scored": true, "criterion": "Frustration with Distressed Caller", "cues": ["calm down", "let me finish", "i already asked you"] },
+    { "id": "CLM-CX-404", "category": "CLM-CX", "kind": "compliance", "severity": "Important", "weight": 2, "critical": false, "locked": false, "scored": true, "criterion": "Vague Next Steps & Missing SLA", "cues": ["your claim number is", "assigned adjuster", "call you back within", "reach out by"] },
+    { "id": "CLM-CX-405", "category": "CLM-CX", "kind": "liability", "severity": "Critical", "weight": 3, "critical": true, "locked": true, "scored": true, "criterion": "Premature Liability or Coverage Commitment", "cues": ["we will pay for everything", "it was our fault", "coverage is guaranteed"] },
+    { "id": "CLM-CX-406", "category": "CLM-CX", "kind": "quality", "severity": "Important", "weight": 1, "critical": false, "locked": false, "scored": true, "criterion": "Falsely Stated Claim Not Covered", "cues": ["that's not covered", "we don't handle that", "denied immediately"] },
+    { "id": "CLM-CX-407", "category": "CLM-CX", "kind": "quality", "severity": "Nice-to-have", "weight": 1, "critical": false, "locked": false, "scored": true, "criterion": "Excessive Hold Time During Transfer", "cues": ["please hold", "still checking", "thanks for waiting"] },
+    { "id": "CLM-CX-408", "category": "CLM-CX", "kind": "quality", "severity": "Important", "weight": 1, "critical": false, "locked": false, "scored": true, "criterion": "Hostile / Interrogative Tone", "cues": ["why didn't you", "prove it", "that sounds suspicious"] },
+    { "id": "CLM-CX-409", "category": "CLM-CX", "kind": "quality", "severity": "Nice-to-have", "weight": 1, "critical": false, "locked": false, "scored": true, "criterion": "Interruption Pattern (>5 Cut-Offs)", "cues": ["let me stop you", "hold on let me speak"] },
+    { "id": "CLM-CX-410", "category": "CLM-CX", "kind": "quality", "severity": "Important", "weight": 2, "critical": false, "locked": false, "scored": true, "criterion": "Failed to De-escalate Upset Caller", "cues": ["don't yell at me", "sir calm down", "ma'am stop"] },
+    { "id": "CLM-CX-411", "category": "CLM-CX", "kind": "quality", "severity": "Nice-to-have", "weight": 1, "critical": false, "locked": false, "scored": true, "criterion": "Monopolizing Conversation (Listening Failure)", "cues": ["let me explain everything", "as i was saying"] },
+    { "id": "CLM-CX-412", "category": "CLM-CX", "kind": "quality", "severity": "Important", "weight": 2, "critical": false, "locked": false, "scored": true, "criterion": "Unclear Rental / Tow / Salvage Expectations", "cues": ["rental coverage limit", "tow authorization", "shop of your choice"] },
+    { "id": "CLM-CX-413", "category": "CLM-CX", "kind": "compliance", "severity": "Important", "weight": 2, "critical": false, "locked": false, "scored": true, "criterion": "Closing Call Without Claim # or SLA", "cues": ["write down your claim number", "adjuster will reach out by", "claim number"] },
+    { "id": "CLM-CX-414", "category": "CLM-CX", "kind": "quality", "severity": "Important", "weight": 1, "critical": false, "locked": false, "scored": true, "criterion": "Guessing / Oversharing Unverified Details", "cues": ["probably going to settle for", "usually takes 2 days"] },
+    { "id": "CLM-CX-415", "category": "CLM-CX", "kind": "compliance", "severity": "Important", "weight": 2, "critical": false, "locked": false, "scored": true, "criterion": "Failure to Re-Confirm Callback & Email", "cues": ["let me confirm your number", "best email to send this to", "confirm your number"] }
+  ]
+}

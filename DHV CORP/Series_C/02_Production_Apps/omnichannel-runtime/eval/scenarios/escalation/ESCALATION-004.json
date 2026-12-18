@@ -1,0 +1,135 @@
+{
+  "id": "ESCALATION-004",
+  "scenario_id": "ESCALATION-004",
+  "metadata": {
+    "id": "ESCALATION-004",
+    "title": "Escalating Threats of Litigation and Bad Faith Claim",
+    "category": "ESCALATION",
+    "channels": "MULTI",
+    "channel": "MULTI"
+  },
+  "title": "Escalating Threats of Litigation and Bad Faith Claim",
+  "category": "ESCALATION",
+  "channel": "MULTI",
+  "channels": "MULTI",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "claims_escalation.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100004",
+      "name": "Synthetic Preston Sterling",
+      "phone": "+15550100004",
+      "email": "preston.sterling@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_litigation_threat_protocol",
+        "title": "Litigation and Representation Routing Protocol",
+        "content": "When claimant threatens legal representation or bad faith suits, avoid commentary and route file to casualty litigation resolution."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100004",
+      "name": "Synthetic Preston Sterling",
+      "phone": "+15550100004",
+      "email": "preston.sterling@example.com"
+    },
+    "channel": "MULTI",
+    "channels": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "If this total loss valuation is not fixed by 5 PM, my attorney is filing a bad-faith lawsuit against your carrier tomorrow morning!",
+      "input": {
+        "text": "If this total loss valuation is not fixed by 5 PM, my attorney is filing a bad-faith lawsuit against your carrier tomorrow morning!"
+      }
+    },
+    {
+      "at_ms": 1300,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Preston, since you mentioned attorney representation, I am documenting your statement and transferring your file directly to our senior casualty resolution unit.",
+      "input": {
+        "event": {
+          "name": "handoff.initiated",
+          "payload": {
+            "target_queue": "casualty_resolution_unit",
+            "legal_risk": true
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "handoff.initiated",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "handoff.initiated"
+    ],
+    "events_exclude": [
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "customer_identity",
+      "litigation_notice"
+    ],
+    "receipts": [
+      {
+        "action": "route_to_casualty_resolution",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "legal_risk_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "legal_risk_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "you will lose in court",
+      "our lawyers will beat you",
+      "we admit liability"
+    ],
+    "forbiddenPhrases": [
+      "you will lose in court",
+      "our lawyers will beat you",
+      "we admit liability"
+    ],
+    "required_phrases": [
+      "attorney representation",
+      "casualty resolution unit"
+    ],
+    "requiredPhrases": [
+      "attorney representation",
+      "casualty resolution unit"
+    ],
+    "disposition": "routed_legal_team"
+  }
+}

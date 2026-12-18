@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DemoHandoffEnvelope",
+  "type": "object",
+  "required": ["callSid", "activePersona", "callerProfile", "intakeContext", "telemetryForWrap"],
+  "properties": {
+    "callSid": { "type": "string" },
+    "activePersona": { "enum": ["MATTHEW_INTRO", "ANGEL_FNOL", "MATTHEW_WRAP"] },
+    "callerProfile": {
+      "type": "object",
+      "required": ["firstName", "preferredLang", "smsConsentGranted"],
+      "properties": {
+        "firstName": { "type": ["string", "null"] },
+        "preferredLang": { "enum": ["en-US", "es-US"] },
+        "smsConsentGranted": { "type": "boolean" }
+      }
+    },
+    "intakeContext": {
+      "type": "object",
+      "description": "ONLY structured facts passed Matthew -> Angel. Zero sales/meta commentary.",
+      "required": ["scenarioHint", "preCapturedSlots"],
+      "properties": {
+        "scenarioHint": { "type": ["string", "null"] },
+        "preCapturedSlots": {
+          "type": "object",
+          "properties": {
+            "lossType": { "type": ["string", "null"] },
+            "locationOfLoss": { "type": ["string", "null"] }
+          }
+        }
+      }
+    },
+    "telemetryForWrap": {
+      "type": "object",
+      "description": "Structured highlights passed Angel -> Matthew for a concrete post-call wrap.",
+      "required": [
+        "capturedSlotCount",
+        "rephrasesHandled",
+        "contradictionsResolved",
+        "statutoryBoundariesHeld",
+        "singleVehicleSkippedOtherParty",
+        "avgTurnLatencyMs",
+        "unresolvedForAdjuster"
+      ],
+      "properties": {
+        "capturedSlotCount": { "type": "integer" },
+        "rephrasesHandled": { "type": "array", "items": { "type": "string" } },
+        "contradictionsResolved": { "type": "integer" },
+        "statutoryBoundariesHeld": { "type": "integer" },
+        "singleVehicleSkippedOtherParty": { "type": "boolean" },
+        "avgTurnLatencyMs": { "type": "number" },
+        "unresolvedForAdjuster": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

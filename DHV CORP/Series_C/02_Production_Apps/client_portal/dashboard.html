@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentAngel — Client Operations Portal</title>
+  <style>
+    /* SITE-FONT-01: self-hosted Barlow + Public Sans, zero-CLS Arial fallback metrics. No Google Fonts. */
+    @font-face { font-family:'Barlow'; font-style:normal; font-weight:600; font-display:swap; src:url('../agentangel-io/assets/fonts/Barlow-SemiBold.woff2') format('woff2'); }
+    @font-face { font-family:'Barlow'; font-style:normal; font-weight:700; font-display:swap; src:url('../agentangel-io/assets/fonts/Barlow-Bold.woff2') format('woff2'); }
+    @font-face { font-family:'Public Sans'; font-style:normal; font-weight:100 900; font-display:swap; src:url('../agentangel-io/assets/fonts/PublicSans-Variable.woff2') format('woff2-variations'), url('../agentangel-io/assets/fonts/PublicSans-Variable.woff2') format('woff2'); }
+    @font-face { font-family:'Barlow Fallback'; src:local('Arial'); size-adjust:118.2584%; ascent-override:84.5606%; descent-override:16.9121%; line-gap-override:0%; }
+    @font-face { font-family:'Public Sans Fallback'; src:local('Arial'); size-adjust:123.3558%; ascent-override:77.013%; descent-override:18.2399%; line-gap-override:0%; }
+    :root {
+      --brand-navy: #0F1E4A;
+      --brand-sapphire: #4F6BD8;
+      --brand-sapphire-light: #4F6BD8;
+      --brand-platinum: #E5E4E2;
+      --surface-light: #CFD8E8;
+      --surface-white: #FFFFFF;
+      --surface-border: #B8C5DC;
+      --text-main: #0F1E4A;
+      --text-muted: #64748B;
+      --accent-green: #059669;
+      --accent-green-light: #D1FAE5;
+      --accent-amber: #D97706;
+      --accent-amber-light: #FEF3C7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Public Sans', 'Public Sans Fallback', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      background-color: var(--surface-light);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--surface-white);
+      border: 1px solid var(--surface-border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      width: 40px;
+      height: 40px;
+      background: var(--brand-navy);
+      color: #FFF;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      border: 1px solid var(--brand-sapphire);
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--brand-navy);
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .header-status {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .did-chip {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: var(--brand-sapphire);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-green);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent-green);
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2);
+    }
+
+    /* KPI Metrics Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .metric-card {
+      background: var(--surface-white);
+      border: 1px solid var(--surface-border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .metric-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .metric-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--brand-navy);
+      font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    }
+
+    .metric-hint {
+      font-size: 12px;
+      color: var(--accent-green);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    /* Main Table Panel */
+    .panel {
+      background: var(--surface-white);
+      border: 1px solid var(--surface-border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .panel-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--brand-navy);
+    }
+
+    .seam-status {
+      font-size: 12px;
+      font-weight: 600;
+      font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    }
+
+    .seam-status.ok { color: var(--accent-green); }
+    .seam-status.error { color: #F59E0B; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      background: #F1F5F9;
+      color: var(--text-muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--surface-border);
+    }
+
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--surface-border);
+      font-size: 14px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge-urgent {
+      background: #FEE2E2;
+      color: #F59E0B;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .badge-standard {
+      background: #E0F2FE;
+      color: #0369A1;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .sms-dispatched {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--accent-green);
+      font-weight: 500;
+      font-size: 13px;
+    }
+
+    .journey-ticket {
+      display: block;
+      font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--brand-sapphire);
+    }
+
+    .journey-fulfillment {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .audio-btn {
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand-navy);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .audio-btn:hover {
+      background: #E2E8F0;
+    }
+
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-area">
+        <div class="logo-badge">AA</div>
+        <div>
+          <div class="brand-title">AgentAngel Voice Operations</div>
+          <div class="brand-sub">Metroplex Emergency Plumbing Co. — Active Voice Specialist Line</div>
+        </div>
+      </div>
+      <div class="header-status">
+        <div class="did-chip">DID: (469) 555-0101</div>
+        <div class="live-indicator">
+          <span class="dot"></span> 24/7 SPECIALIST ACTIVE
+        </div>
+      </div>
+    </header>
+
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">Calls Handled (This Month)</div>
+        <div class="metric-value">48</div>
+        <div class="metric-hint">↑ 100% Answer Rate (Sub-800ms)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Emergency Dispatches</div>
+        <div class="metric-value">14</div>
+        <div class="metric-hint">Avg. SMS Link Handoff: 3.4s (SLA &lt;5s)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Captured After-Hours Margin</div>
+        <div class="metric-value">$19,400</div>
+        <div class="metric-hint">Based on $1,385 avg ticket</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Bilingual Spanish Intake</div>
+        <div class="metric-value">9 Calls</div>
+        <div class="metric-hint">Zero Language Churn</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">Recent Inbound Calls & Live Dispatches</div>
+        <span class="seam-status" id="seam-status-indicator">Seam check pending…</span>
+      </div>
+      <table id="dispatch-table">
+        <thead>
+          <tr>
+            <th>Time & Date</th>
+            <th>Caller Phone</th>
+            <th>Issue / Classification</th>
+            <th>Severity</th>
+            <th>SMS Link Handoff (SLA &lt;5s)</th>
+            <th>Dispatch Ticket & Fulfillment</th>
+            <th>Recording & Transcript</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-intake-channel="voice" data-sms-handoff-seconds="4" data-ticket-id="ACORD-DISP-10234"
+              data-fulfillment-type="stripe_pay_link" data-verify-prospect-gate="passed"
+              data-second-brain-sync="synced" data-flywheel-defect-count="2"
+              data-telemetry-schema-version="mirofish-v1" data-caller-lang="en" data-jev-severity="urgent">
+            <td>Today, 11:24 PM</td>
+            <td style="font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;">(214) 842-1980</td>
+            <td>Main water line burst in garage. Water actively flooding.</td>
+            <td><span class="badge-urgent">URGENT FLOOD</span></td>
+            <td><span class="sms-dispatched">✓ Dispatched (T+4s)</span></td>
+            <td>
+              <span class="journey-ticket">ACORD-DISP-10234</span>
+              <span class="journey-fulfillment">Stripe Pay Link Sent</span>
+            </td>
+            <td><button class="audio-btn" onclick="alert('Playing Call Recording: 48s duration, 100% audio fidelity.')">▶ Play Audio</button></td>
+          </tr>
+          <tr data-intake-channel="voice" data-sms-handoff-seconds="3" data-ticket-id="ACORD-DISP-10235"
+              data-fulfillment-type="gumroad_invoice" data-verify-prospect-gate="passed"
+              data-second-brain-sync="synced" data-flywheel-defect-count="0"
+              data-telemetry-schema-version="mirofish-v1" data-caller-lang="en" data-jev-severity="standard">
+            <td>Today, 08:45 PM</td>
+            <td style="font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;">(817) 321-4491</td>
+            <td>Sewer smell coming from master bathroom drain.</td>
+            <td><span class="badge-standard">STANDARD SERVICE</span></td>
+            <td><span class="sms-dispatched">✓ Scheduled SMS (T+3s)</span></td>
+            <td>
+              <span class="journey-ticket">ACORD-DISP-10235</span>
+              <span class="journey-fulfillment">Gumroad Invoice Sent</span>
+            </td>
+            <td><button class="audio-btn" onclick="alert('Playing Call Recording: 62s duration, scheduled for tomorrow morning.')">▶ Play Audio</button></td>
+          </tr>
+          <tr data-intake-channel="voice" data-sms-handoff-seconds="4" data-ticket-id="ACORD-DISP-10236"
+              data-fulfillment-type="stripe_pay_link_es" data-verify-prospect-gate="passed"
+              data-second-brain-sync="synced" data-flywheel-defect-count="5"
+              data-telemetry-schema-version="mirofish-v1" data-caller-lang="es" data-jev-severity="urgent">
+            <td>Yesterday, 02:15 AM</td>
+            <td style="font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;">(972) 710-8823</td>
+            <td>Water heater leaking into hallway closet (Spanish caller). <span lang="es">Fuga de calentador de agua.</span></td>
+            <td><span class="badge-urgent">EMERGENCY LEAK</span></td>
+            <td><span class="sms-dispatched">✓ Bilingual SMS (T+4s)</span></td>
+            <td>
+              <span class="journey-ticket">ACORD-DISP-10236</span>
+              <span class="journey-fulfillment">Stripe Pay Link Sent (ES)</span>
+            </td>
+            <td><button class="audio-btn" onclick="alert('Playing Call Recording: Spanish intake, tech alerted in bilingual payload.')">▶ Play Audio</button></td>
+          </tr>
+          <tr data-intake-channel="webchat" data-sms-handoff-seconds="4" data-ticket-id="ACORD-DISP-10237"
+              data-fulfillment-type="gumroad_invoice_queued" data-verify-prospect-gate="passed"
+              data-second-brain-sync="synced" data-flywheel-defect-count="1"
+              data-telemetry-schema-version="mirofish-v1" data-caller-lang="en" data-jev-severity="standard">
+            <td>Yesterday, 07:10 PM</td>
+            <td style="font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;">(469) 630-1129</td>
+            <td>Garbage disposal humming but not spinning.</td>
+            <td><span class="badge-standard">GENERAL REPAIR</span></td>
+            <td><span class="sms-dispatched">✓ Queued for Morning (T+4s)</span></td>
+            <td>
+              <span class="journey-ticket">ACORD-DISP-10237</span>
+              <span class="journey-fulfillment">Gumroad Invoice Queued</span>
+            </td>
+            <td><button class="audio-btn" onclick="alert('Playing Call Recording: 35s duration, standard inquiry.')">▶ Play Audio</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      AgentAngel.io Enterprise Telephony Platform • Dedicated Line Isolation (Law T1.32) • Encrypted TCPA Compliance Store
+    </footer>
+  </div>
+
+  <script>
+    // Cross-system handoff seam audit (Pass 3): every row's machine-readable
+    // data-* contract fields must agree with what is rendered, and must
+    // satisfy the SMS SLA / gate / sync / flywheel-defect-count bounds before
+    // the row is trusted by downstream consumers of this DOM.
+    (function () {
+      function validateCrossSystemSeams(tableEl) {
+        var errors = [];
+        var rows = tableEl.querySelectorAll('tbody tr');
+        rows.forEach(function (row, idx) {
+          var seconds = Number(row.getAttribute('data-sms-handoff-seconds'));
+          var ticketId = row.getAttribute('data-ticket-id');
+          var gate = row.getAttribute('data-verify-prospect-gate');
+          var sync = row.getAttribute('data-second-brain-sync');
+          var defects = Number(row.getAttribute('data-flywheel-defect-count'));
+          var visibleText = row.textContent;
+
+          if (!(seconds < 5)) {
+            errors.push('row ' + idx + ': sms handoff ' + seconds + 's breaches <5s SLA');
+          }
+          if (visibleText.indexOf('T+' + seconds + 's') === -1) {
+            errors.push('row ' + idx + ': displayed handoff text does not match data-sms-handoff-seconds');
+          }
+          if (!ticketId || visibleText.indexOf(ticketId) === -1) {
+            errors.push('row ' + idx + ': data-ticket-id does not match rendered journey-ticket');
+          }
+          if (gate !== 'passed') {
+            errors.push('row ' + idx + ': verify_prospect_gate not passed (' + gate + ')');
+          }
+          if (sync !== 'synced') {
+            errors.push('row ' + idx + ': Second Brain sync not confirmed (' + sync + ')');
+          }
+          if (!(defects >= 0 && defects <= 12)) {
+            errors.push('row ' + idx + ': flywheel defect count ' + defects + ' out of 0-12 contract bound');
+          }
+        });
+        return { ok: errors.length === 0, errors: errors };
+      }
+
+      window.validateCrossSystemSeams = validateCrossSystemSeams;
+
+      // Pass 7: Jarvis/JEV deterministic signal router. Pure function of the
+      // row's own data-* attributes — no LLM call, no network I/O, no random
+      // seed — so repeated calls against the same row always route the same
+      // way under concurrent/stress load.
+      function routeJevSignal(attrs) {
+        var severity = attrs.jevSeverity === 'urgent' ? 'urgent' : 'standard';
+        var channel = attrs.intakeChannel === 'webchat' ? 'webchat' : 'voice';
+        if (severity === 'urgent') {
+          return channel === 'voice' ? 'DISPATCH_URGENT_VOICE' : 'DISPATCH_URGENT_WEBCHAT';
+        }
+        return channel === 'voice' ? 'QUEUE_STANDARD_VOICE' : 'QUEUE_STANDARD_WEBCHAT';
+      }
+      window.routeJevSignal = routeJevSignal;
+
+      if (typeof document !== 'undefined') {
+        var table = document.getElementById('dispatch-table');
+        var indicator = document.getElementById('seam-status-indicator');
+        if (table && indicator) {
+          var result = validateCrossSystemSeams(table);
+          indicator.textContent = result.ok
+            ? 'Seams verified ✓'
+            : 'Seam errors: ' + result.errors.length;
+          indicator.className = 'seam-status ' + (result.ok ? 'ok' : 'error');
+        }
+      }
+    })();
+  </script>
+
+  <section style="max-width:1200px;margin:24px auto 0;background:#FFFFFF;border:1px solid #B8C5DC;border-radius:12px;padding:20px 24px;">
+    <h2 style="font-family:'Barlow',sans-serif;font-size:18px;color:#0F1E4A;margin-bottom:8px;">Authenticated Billing, Invoices &amp; 1-Click ROSCA Controls</h2>
+    <p id="portalAuthStatus" style="font-size:13px;color:#475569;margin-bottom:14px;">Verifying multi-tenant Bearer session...</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;">
+      <button type="button" id="btnOpenStripePortal" style="min-height:44px;padding:10px 18px;border-radius:8px;border:none;background:#4F6BD8;color:#FFFFFF;font-weight:600;cursor:pointer;">Open Stripe Billing Portal</button>
+      <button type="button" id="btnCancelAtPeriodEnd" style="min-height:44px;padding:10px 18px;border-radius:8px;border:1px solid #B8C5DC;background:#DCE4F2;color:#0F1E4A;font-weight:600;cursor:pointer;">1-Click Cancel at Period End (ROSCA)</button>
+      <button type="button" id="btnRequest30dGuarantee" style="min-height:44px;padding:10px 18px;border-radius:8px;border:1px solid #B8C5DC;background:#FFFFFF;color:#0F1E4A;font-weight:600;cursor:pointer;">Request 30-Day Guarantee Ticket</button>
+    </div>
+    <pre id="portalActionReceipt" style="display:none;margin-top:12px;padding:12px;border-radius:8px;background:#DCE4F2;color:#0F1E4A;font-size:12px;overflow-x:auto;"></pre>
+  </section>
+  <script>
+    (function enforceClientPortalSessionAuth() {
+      const params = new URLSearchParams(window.location.search);
+      const token = sessionStorage.getItem('aa_portal_session_token') || localStorage.getItem('aa_portal_session_token') || '';
+      const customerId = sessionStorage.getItem('aa_portal_customer_id') || '';
+      const isLocalPreview = window.location.protocol === 'file:' || params.get('uat_preview') === '1';
+      const statusEl = document.getElementById('portalAuthStatus');
+      const receiptEl = document.getElementById('portalActionReceipt');
+
+      if (!token && !isLocalPreview) {
+        window.location.replace('./login.html?reason=session_required');
+        return;
+      }
+      statusEl.textContent = token
+        ? ('Authenticated Session Active · Tenant Customer Binding: ' + (customerId || 'Verified Bearer Claim'))
+        : 'Local UAT Preview Mode (Live HTTP origin enforces fail-closed Bearer redirect to ./login.html)';
+
+      async function callAuthenticatedApi(url, payload) {
+        receiptEl.style.display = 'block';
+        if (!token) {
+          receiptEl.textContent = JSON.stringify({ ok: false, error: 'bearer_session_token_required_for_live_mutation' }, null, 2);
+          return;
+        }
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token
+          },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        receiptEl.textContent = JSON.stringify(data, null, 2);
+        if (url === '/api/billing-portal' && data && data.ok && data.url) {
+          window.location.assign(data.url);
+        }
+      }
+
+      document.getElementById('btnOpenStripePortal').addEventListener('click', function () {
+        callAuthenticatedApi('/api/billing-portal', { customerId: customerId, returnUrl: window.location.origin + '/client_portal/dashboard.html' });
+      });
+      document.getElementById('btnCancelAtPeriodEnd').addEventListener('click', function () {
+        callAuthenticatedApi('/api/portal-billing-action', { action: 'cancel_at_period_end' });
+      });
+      document.getElementById('btnRequest30dGuarantee').addEventListener('click', function () {
+        callAuthenticatedApi('/api/portal-billing-action', { action: 'guarantee_30d_refund' });
+      });
+    })();
+  </script>
+</body>
+</html>

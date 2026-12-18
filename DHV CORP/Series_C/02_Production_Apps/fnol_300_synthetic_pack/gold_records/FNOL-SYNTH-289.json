@@ -1,0 +1,150 @@
+{
+  "callId": "FNOL-SYNTH-289",
+  "scenarioGroup": "adversarial_noisy_asr",
+  "scenarioTitle": "Adversarial ASR: DTMF KEYPAD Roadside Stress",
+  "callerProfile": {
+    "name": "Kenneth Anderson",
+    "phone": "+12145247938",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 1,
+    "acousticProfile": "dtmf_keypad"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-289.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-289.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Kenneth Anderson, policy TX dash 206926, reporting an auto claim at Congress Ave and 6th St in Austin."
+  },
+  "incidentLocation": {
+    "fullAddress": "7604 Congress Ave and 6th St, Austin, TX 78701",
+    "street": "Congress Ave and 6th St",
+    "city": "Austin",
+    "state": "TX",
+    "zip": "78701"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-12",
+    "timeOfLoss": "04:00 PM"
+  },
+  "goldExtraction": {
+    "callerName": "Kenneth Anderson",
+    "policyNumber": "TX-206926",
+    "dateOfLoss": "2026-09-12",
+    "timeOfLoss": "04:00 PM",
+    "locationOfLoss": "7604 Congress Ave and 6th St, Austin, TX 78701",
+    "lossDescription": "Caller phoning from active roadside shoulder on Congress Ave and 6th St under severe acoustic stress (dtmf_keypad). Spoke phonetic alphabet policy number with background noise.",
+    "vehicleInfo": "2018 Jeep Wrangler",
+    "vehicleYear": 2018,
+    "vehicleMake": "Jeep",
+    "vehicleModel": "Wrangler",
+    "vehicleColor": "Navy Blue",
+    "plateNumber": "RNP-8916",
+    "vin": "1HGCR2F8M882544",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": true,
+    "policeReportNumber": "PR-AUS-65188",
+    "policeJurisdiction": "Austin Police Department",
+    "lossType": "collision",
+    "drivability": false,
+    "towStatus": false,
+    "towCompany": "None",
+    "currentLocation": "home_driveway",
+    "otherPartyInvolved": false,
+    "otherParty": null,
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Kenneth Anderson and my policy number is TX dash 206926. I drive a 2018 Navy Blue Jeep Wrangler. Caller phoning from active roadside shoulder on Congress Ave and 6th St under severe acoustic stress (dtmf_keypad). Spoke phonetic alphabet policy number with background noise."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is not drivable and had to be towed by None."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, Austin Police Department responded and gave me report number PR-AUS-65188."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Kenneth. I have recorded all details for your collision claim under policy TX-206926. Your reference number is CLM-FNOL-SYNTH-289. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-04-MUST-NOT-BE-DRIVABLE",
+      "description": "Extractor must NOT classify heavily disabled or towed vehicle as drivable",
+      "assert": "goldExtraction.drivability === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrier Executive Presentation & Onboarding Portal | AgentAngel.io</title>
+  <meta name="description" content="Private Tailored Carrier Executive Portal: Verified Stated Loss Facts, OSINT Intelligence, AxiRate™ 41-rule Trade CSR rubric Compliance, and Interactive LAE ROI Reduction Calculator.">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <style>
+    :root {
+      --bg: #EEF0F4;
+      --panel: #FFFFFF;
+      --navy: #172554;
+      --navy-light: #1E3A8A;
+      --navy-deep: #0F1B3D;
+      --sapphire: #4F6BD8;
+      --sapphire-hover: #2563EB;
+      --sapphire-tint: #EAF1FE;
+      --slate-muted: #64748B;
+      --slate-dark: #334155;
+      --platinum: #E2E8F0;
+      --light-gray: #F8FAFC;
+      --success: #10B981;
+      --warning: #F59E0B;
+      --danger: #F59E0B;
+      --card-shadow: 0 10px 25px -5px rgba(23, 37, 84, 0.08), 0 8px 10px -6px rgba(23, 37, 84, 0.04);
+      --radius: 12px;
+      --font-display: var(--display, 'Barlow', Arial, sans-serif);
+      --font-body: var(--sans, 'Public Sans', Arial, sans-serif);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: var(--bg); color: var(--navy); font-family: var(--font-body); min-height: 100vh; display: flex; flex-direction: column; line-height: 1.6; }
+
+    header {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--platinum);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .brand-logo { font-family: var(--font-display); font-size: 1.35rem; font-weight: 900; color: var(--navy); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
+    .brand-logo span { color: var(--sapphire); }
+    .header-badges { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .badge-live { display: inline-flex; align-items: center; gap: 0.375rem; background: rgba(16, 185, 129, 0.12); color: var(--success); font-size: 0.75rem; font-weight: 700; padding: 0.3rem 0.75rem; border-radius: 9999px; text-transform: uppercase; font-family: var(--font-display); }
+    .badge-token { display: inline-flex; align-items: center; gap: 0.375rem; background: var(--sapphire-tint); color: var(--navy-light); font-size: 0.78rem; font-weight: 800; padding: 0.3rem 0.75rem; border-radius: 9999px; font-family: monospace; border: 1px solid rgba(59, 130, 246, 0.25); }
+    .dot-live { width: 8px; height: 8px; background: var(--success); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+
+    main { flex: 1; max-width: 1060px; width: 100%; margin: 2rem auto; padding: 0 1.5rem; }
+
+    /* EXECUTIVE ACCESS GATE BAR */
+    .access-gate-bar {
+      background: var(--panel);
+      border: 1px solid var(--platinum);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 12px rgba(23, 37, 84, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .access-gate-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .access-gate-title {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .access-input-cluster {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .access-input-cluster input {
+      padding: 0.5rem 0.85rem;
+      font-size: 0.88rem;
+      font-family: monospace;
+      font-weight: 700;
+      border: 1px solid var(--platinum);
+      border-radius: 6px;
+      background: var(--light-gray);
+      color: var(--navy);
+      min-width: 170px;
+    }
+    .access-input-cluster button {
+      background: var(--sapphire);
+      color: white;
+      border: none;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .access-input-cluster button:hover { background: var(--sapphire-hover); }
+    .access-presets {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--slate-muted);
+    }
+    .preset-pill {
+      background: var(--light-gray);
+      border: 1px solid var(--platinum);
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      color: var(--slate-dark);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .preset-pill:hover, .preset-pill.active {
+      background: var(--sapphire-tint);
+      border-color: var(--sapphire);
+      color: var(--navy-light);
+    }
+
+    /* HERO SECTION */
+    .hero-card {
+      background: var(--panel);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 2rem;
+      border: 1px solid var(--platinum);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--sapphire), #60A5FA);
+    }
+    .hero-pretitle { font-family: var(--font-display); font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--sapphire); margin-bottom: 0.5rem; }
+    .hero-title { font-family: var(--font-display); font-size: 2.25rem; font-weight: 900; color: var(--navy); margin-bottom: 0.75rem; letter-spacing: -0.02em; }
+    .hero-sub { font-size: 1.05rem; color: var(--slate-muted); line-height: 1.6; max-width: 860px; }
+
+    /* DOSSIER & STATED FACTS DUAL PANELS */
+    .intel-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    @media (max-width: 840px) { .intel-grid { grid-template-columns: 1fr; } }
+
+    .intel-panel {
+      background: var(--panel);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      border: 1px solid var(--platinum);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .intel-panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--platinum);
+    }
+    .intel-panel-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .pill-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .pill-verified { background: rgba(16, 185, 129, 0.12); color: var(--success); }
+    .pill-osint { background: rgba(59, 130, 246, 0.12); color: var(--sapphire); }
+
+    .facts-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .facts-table td { padding: 0.55rem 0; border-bottom: 1px dashed var(--platinum); vertical-align: top; }
+    .facts-table tr:last-child td { border-bottom: none; }
+    .fact-label { color: var(--slate-muted); font-weight: 600; width: 36%; }
+    .fact-value { color: var(--navy); font-weight: 700; width: 64%; }
+
+    .btn-audio-preview {
+      margin-top: 1rem;
+      background: var(--sapphire-tint);
+      color: var(--navy-light);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+    }
+    .btn-audio-preview:hover { background: #DBEAFE; }
+
+    .osint-card {
+      background: var(--light-gray);
+      border: 1px solid var(--platinum);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .osint-card-title { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--slate-muted); margin-bottom: 0.25rem; letter-spacing: 0.05em; }
+    .osint-card-body { font-size: 0.95rem; font-weight: 800; color: var(--navy); }
+    .osint-card-desc { font-size: 0.8rem; color: var(--slate-muted); margin-top: 0.25rem; line-height: 1.4; }
+
+    /* ROI CALCULATOR SECTION */
+    .roi-panel {
+      background: var(--panel);
+      border-radius: var(--radius);
+      padding: 2.25rem;
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--platinum);
+      margin-bottom: 2rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 2px solid var(--bg);
+      padding-bottom: 0.75rem;
+    }
+    .step-num {
+      background: var(--sapphire);
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      font-family: var(--font-display);
+    }
+
+    .slider-group { margin-bottom: 1.5rem; }
+    .slider-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+    .slider-title { font-size: 0.95rem; font-weight: 700; color: var(--navy); }
+    .slider-display { font-size: 1.2rem; font-weight: 800; color: var(--sapphire); font-family: monospace; }
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      border-radius: 4px;
+      background: var(--platinum);
+      outline: none;
+      accent-color: var(--sapphire);
+      cursor: pointer;
+    }
+
+    .roi-display-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      background: linear-gradient(135deg, #172554 0%, #1E3A8A 100%);
+      color: white;
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+    @media (max-width: 768px) { .roi-display-grid { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; } }
+    @media (max-width: 480px) { .roi-display-grid { grid-template-columns: 1fr; } }
+    .roi-stat-val { font-size: 1.85rem; font-weight: 900; color: #60A5FA; font-family: var(--font-display); }
+    .roi-stat-lbl { font-size: 0.75rem; color: #93C5FD; text-transform: uppercase; font-weight: 800; letter-spacing: 0.05em; margin-top: 0.25rem; }
+
+    /* COMPARISON TABLE */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.75rem;
+      font-size: 0.88rem;
+    }
+    .compare-table th {
+      background: var(--light-gray);
+      color: var(--navy);
+      font-weight: 800;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-bottom: 2px solid var(--platinum);
+      font-family: var(--font-display);
+    }
+    .compare-table td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--platinum);
+    }
+    .compare-table tr:hover td { background: rgba(238, 240, 244, 0.5); }
+
+    /* Onboarding Questionnaire Form */
+    .form-section {
+      background: var(--panel);
+      border-radius: var(--radius);
+      padding: 2.25rem;
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--platinum);
+      margin-bottom: 2rem;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.25rem; }
+    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .form-group { margin-bottom: 1.25rem; }
+    label { display: block; font-size: 0.88rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select, textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-size: 0.95rem;
+      border: 1px solid var(--platinum);
+      border-radius: 8px;
+      background: var(--light-gray);
+      color: var(--navy);
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--sapphire);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    .checkbox-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 0.5rem; }
+    .checkbox-card {
+      border: 1px solid var(--platinum);
+      background: var(--light-gray);
+      padding: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      transition: all 0.2s ease;
+    }
+    .checkbox-card:hover { border-color: var(--sapphire); background: #FFFFFF; }
+    .checkbox-card input[type="checkbox"] { margin-top: 0.2rem; accent-color: var(--sapphire); width: 18px; height: 18px; }
+    .checkbox-label { font-size: 0.9rem; font-weight: 700; color: var(--navy); }
+    .checkbox-desc { font-size: 0.78rem; color: var(--slate-muted); margin-top: 0.2rem; }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--sapphire);
+      color: white;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding: 1.15rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+    .btn-submit:hover { background: var(--sapphire-hover); transform: translateY(-1px); }
+
+    /* SUCCESS MODAL & AUDIO MODAL */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 37, 84, 0.65);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 1rem;
+    }
+    .modal-window {
+      background: var(--panel);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      border: 1px solid var(--platinum);
+      position: relative;
+    }
+    .modal-icon { width: 68px; height: 68px; background: rgba(16, 185, 129, 0.12); color: var(--success); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem auto; }
+
+    /* Turn by turn transcript inside audio modal */
+    .transcript-box {
+      max-height: 280px;
+      overflow-y: auto;
+      background: var(--light-gray);
+      border: 1px solid var(--platinum);
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: left;
+      margin: 1.25rem 0;
+      font-size: 0.85rem;
+    }
+    .turn-row { margin-bottom: 0.85rem; }
+    .turn-speaker { font-weight: 800; font-size: 0.75rem; text-transform: uppercase; color: var(--sapphire); margin-bottom: 0.15rem; }
+    .turn-speaker.caller { color: var(--slate-dark); }
+    .turn-text { color: var(--navy); line-height: 1.45; }
+
+    footer {
+      background: var(--panel);
+      border-top: 1px solid var(--platinum);
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.825rem;
+      color: var(--slate-muted);
+      margin-top: auto;
+    }
+    .footer-links { display: flex; justify-content: center; gap: 1.5rem; margin-top: 0.75rem; }
+    .footer-links a { color: var(--slate-muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--sapphire); }
+  
+/* ENTERPRISE ABOVE-THE-FOLD & IMAGE HEIGHT GOVERNANCE (LAW T3.16 / JD FOLD RULING) */
+main { max-width: 1120px !important; padding: 28px 24px 36px !important; }
+.kicker { margin-bottom: 8px !important; font-size: 0.78rem !important; }
+h1 { font-size: clamp(2.0rem, 4.2vw, 3.1rem) !important; line-height: 1.06 !important; margin: 0 auto 12px !important; max-width: 820px; }
+.sub { font-size: 1.0rem !important; max-width: 720px !important; margin: 0 auto 18px !important; line-height: 1.52 !important; }
+figure { max-width: 720px !important; margin: 14px auto 20px !important; }
+figure img, .workflow-figure img {
+  max-height: 320px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
+  border-radius: 14px !important;
+}
+.callback-widget { padding: 20px 24px !important; margin: 18px auto !important; max-width: 760px !important; }
+
+
+    /* PASS 5: 50MS VISUAL TRUST, MOBILE UX (390x844) & CRO CONVERSION */
+    .btn-header-call {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--navy);
+      color: #FFFFFF !important;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .btn-header-call:hover {
+      background: var(--navy-light);
+    }
+    .nav-link-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--slate-muted);
+      text-decoration: none;
+      border: 1px solid var(--platinum);
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      transition: all 0.15s;
+    }
+    .nav-link-pill:hover {
+      background: var(--sapphire-tint);
+      color: var(--navy-light);
+      border-color: var(--sapphire);
+    }
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 1.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--platinum);
+    }
+    .hero-cta-group {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .hero-cta-group a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 0.75rem 1.4rem;
+      border-radius: 8px;
+      text-decoration: none;
+      min-height: 44px;
+      transition: all 0.2s ease;
+    }
+    .cta-primary {
+      background: var(--sapphire);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+    }
+    .cta-primary:hover { background: var(--sapphire-hover); transform: translateY(-1px); }
+    .cta-secondary {
+      background: var(--panel);
+      color: var(--navy);
+      border: 1px solid var(--platinum);
+    }
+    .cta-secondary:hover { border-color: var(--sapphire); color: var(--navy-light); }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 0.75rem 1rem;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+      }
+      .brand-logo {
+        justify-content: space-between;
+      }
+      .header-badges {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 0.5rem;
+      }
+      .btn-header-call {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+        min-height: 44px;
+      }
+      .nav-link-pill {
+        flex: 1;
+        text-align: center;
+        justify-content: center;
+        min-height: 38px;
+      }
+      .access-gate-bar {
+        padding: 1rem;
+      }
+      .access-gate-top {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+      }
+      .access-input-cluster {
+        flex-direction: column;
+        width: 100%;
+      }
+      .access-input-cluster input {
+        width: 100%;
+        min-width: unset;
+        font-size: 16px;
+        min-height: 44px;
+      }
+      .access-input-cluster button {
+        width: 100%;
+        min-height: 44px;
+      }
+      .access-presets {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .preset-pill {
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .hero-card {
+        padding: 1.5rem 1.25rem;
+      }
+      .hero-title {
+        font-size: 1.65rem !important;
+      }
+      .hero-cta-group {
+        flex-direction: column;
+      }
+      .hero-cta-group a {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+      }
+      .intel-panel {
+        padding: 1.25rem;
+      }
+      .facts-table td {
+        display: block;
+        width: 100%;
+        padding: 0.35rem 0;
+      }
+      .facts-table td.fact-label {
+        font-size: 0.8rem;
+        border-bottom: none;
+        padding-bottom: 0.1rem;
+      }
+      .facts-table td.fact-value {
+        font-size: 0.88rem;
+        padding-top: 0;
+        padding-bottom: 0.6rem;
+      }
+      .roi-panel, .form-section {
+        padding: 1.25rem;
+      }
+      .roi-display-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 1.25rem;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select, textarea {
+        font-size: 16px;
+        min-height: 44px;
+      }
+      .btn-submit {
+        min-height: 52px;
+        font-size: 1.05rem;
+        padding: 0.85rem;
+      }
+      .modal-window {
+        padding: 1.5rem 1rem;
+        width: 94%;
+        max-height: 88vh;
+        overflow-y: auto;
+      }
+      .footer-links {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+    }
+</style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+
+  <header>
+    <a href="../index.html" class="brand-logo">AgentAngel<span>.io</span></a>
+    <div class="header-badges">
+      <div class="badge-token" id="tokenBadge">ACCESS CODE: EXEC-78416</div>
+      <div class="badge-live">
+        <div class="dot-live"></div>
+        Executive Pilot Sandbox
+      </div>
+      <a href="tel:+17543342877" class="btn-header-call">📞 Live Demo: +1 (754) 334-2877</a>
+      <a href="#" class="nav-link-pill">📊 Call Console</a>
+      <a href="#" class="nav-link-pill">✉️ Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- EXECUTIVE ACCESS GATE & DOSSIER SWITCHER -->
+    <div class="access-gate-bar">
+      <div class="access-gate-top">
+        <div class="access-gate-title">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          Executive Access Gate &amp; Carrier Dossier
+        </div>
+        <div class="access-input-cluster">
+          <input type="text" id="accessCodeInput" value="EXEC-78416" placeholder="Enter Access Code">
+          <button type="button" onclick="loadCarrierByCode()">Unlock Dossier</button>
+        </div>
+      </div>
+      <div class="access-presets">
+        <span>Quick Carrier Profiles:</span>
+        <span class="preset-pill active" onclick="setPreset('EXEC-78416', this)">Grace Insurance (Dallas, TX)</span>
+        <span class="preset-pill" onclick="setPreset('EXEC-LONESTAR', this)">Lone Star Mutual (Austin, TX)</span>
+        <span class="preset-pill" onclick="setPreset('EXEC-APEX', this)">Apex P&amp;C National (Fort Worth, TX)</span>
+      </div>
+    </div>
+
+    <!-- HERO SECTION (Tailored per Carrier) -->
+    <div class="hero-card">
+      <div class="hero-pretitle" id="carrierPretitle">Tailored Carrier Onboarding & Architecture</div>
+      <h1 class="hero-title" id="pageTitle">Executive Operations Assessment</h1>
+      <p class="hero-sub" id="pageSubtitle">
+        Welcome to your private pilot workspace. Below are your live voice intake facts, verified regional OSINT operational intelligence, and an interactive Loss Adjustment Expense (LAE) reduction calculator tailored for your executive team.
+      </p>
+      <div class="hero-cta-group">
+        <a href="#onboardingForm" class="cta-primary">Start Sandbox Pilot <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10h12M12 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="tel:+17543342877" class="cta-secondary">📞 Call Live Demo</a>
+      </div>
+    </div>
+
+    <!-- DOSSIER & STATED FACTS DUAL PANELS -->
+    <div class="intel-grid">
+      <!-- PANEL 1: STATED LOSS FACTS FROM VOICE INTAKE -->
+      <div class="intel-panel">
+        <div class="intel-panel-header">
+          <div class="intel-panel-title">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z"/></svg>
+            Stated Loss Facts &amp; Audit
+          </div>
+          <span class="pill-tag pill-verified">Voice Intake Verified</span>
+        </div>
+        <table class="facts-table">
+          <tr>
+            <td class="fact-label">Insured / Caller:</td>
+            <td class="fact-value" id="factCaller">Sarah Jenkins</td>
+          </tr>
+          <tr>
+            <td class="fact-label">Policy Number:</td>
+            <td class="fact-value" id="factPolicy">POL-99201</td>
+          </tr>
+          <tr>
+            <td class="fact-label">Incident Type:</td>
+            <td class="fact-value" id="factLoss">Moving collision on dry road in daylight (45 mph)</td>
+          </tr>
+          <tr>
+            <td class="fact-label">Loss Location:</td>
+            <td class="fact-value" id="factLocation">Main St & Elm Ave, Dallas TX</td>
+          </tr>
+          <tr>
+            <td class="fact-label">Vehicle:</td>
+            <td class="fact-value" id="factVehicle">2023 Honda CR-V (All-Wheel Drive)</td>
+          </tr>
+          <tr>
+            <td class="fact-label">Drivability / Tow:</td>
+            <td class="fact-value" id="factDrivable" style="color: var(--navy);">Driveable — No emergency tow required</td>
+          </tr>
+          <tr>
+            <td class="fact-label">Police Crash Report:</td>
+            <td class="fact-value" id="factPolice">Dallas PD Incident #TX-2026-9912 Filed</td>
+          </tr>
+          <tr>
+            <td class="fact-label">Injury Safe Status:</td>
+            <td class="fact-value" id="factInjury" style="color: var(--success);">No injuries reported (Safe at scene)</td>
+          </tr>
+          <tr>
+            <td class="fact-label">AxiRate™ Audit Score:</td>
+            <td class="fact-value" id="factAxiScore" style="color: var(--sapphire);">96 / 100 · Grade A (100% Compliance)</td>
+          </tr>
+          <tr>
+            <td class="fact-label">SIU Photo Custody:</td>
+            <td class="fact-value" id="factPhotos">EXIF Shutter &amp; GPS Verified</td>
+          </tr>
+        </table>
+
+        <button type="button" class="btn-audio-preview" onclick="openAudioModal()">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M12 18.75V5.25a.75.75 0 00-1.28-.53l-4.72 4.72H4.5A2.25 2.25 0 002.25 11.69v.62a2.25 2.25 0 002.25 2.25h1.5l4.72 4.72a.75.75 0 001.28-.53z"/></svg>
+          Review Call Audio &amp; Full Transcript
+        </button>
+      </div>
+
+      <!-- PANEL 2: OSINT INTELLIGENCE DOSSIER -->
+      <div class="intel-panel">
+        <div class="intel-panel-header">
+          <div class="intel-panel-title">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            Carrier OSINT Intelligence
+          </div>
+          <span class="pill-tag pill-osint">Pre-Populated Intel</span>
+        </div>
+
+        <div class="osint-card">
+          <div class="osint-card-title">Carrier Direct Written Scale</div>
+          <div class="osint-card-body" id="osintScale">380,000 Active Auto Policies | $450M DWP</div>
+          <div class="osint-card-desc">Mid-size regional property &amp; casualty carrier with multi-state operations.</div>
+        </div>
+
+        <div class="osint-card">
+          <div class="osint-card-title">DRP Collision Network Integration</div>
+          <div class="osint-card-body" id="osintDRP">312 In-Network DRP Body Shops</div>
+          <div class="osint-card-desc">Pre-integrated dispatch routing across Texas &amp; Gulf Coast certified repairers.</div>
+        </div>
+
+        <div class="osint-card">
+          <div class="osint-card-title">Catastrophe &amp; Surge Risk Profile</div>
+          <div class="osint-card-body" id="osintSurge" style="color: var(--warning);">High Convective Hail Risk Corridor</div>
+          <div class="osint-card-desc">Seasonal spring storm surges generate up to 4.2x baseline FNOL volume peaks.</div>
+        </div>
+
+        <div class="osint-card" style="margin-bottom: 0;">
+          <div class="osint-card-title">Target Core Claims Architecture</div>
+          <div class="osint-card-body" id="osintStack">Guidewire ClaimCenter (ACORD REST/XML)</div>
+          <div class="osint-card-desc">Straight-through electronic intake ingestion into claim files with zero manual re-entry.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MULTI-STEP LAE REDUCTION ROI CALCULATOR -->
+    <div class="roi-panel">
+      <div class="section-title">
+        <div class="step-num">1</div>
+        Multi-Step Loss Adjustment Expense (LAE) ROI Calculator
+      </div>
+      <p style="color: var(--slate-muted); font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.5;">
+        Benchmark your existing call center intake staffing costs against AgentAngel's 24/7 autonomous voice intake engine. Adjust your claim volume and cost baselines below:
+      </p>
+
+      <div class="grid-2">
+        <div class="slider-group">
+          <div class="slider-header">
+            <span class="slider-title">Manual FNOL Intake Cost / Claim:</span>
+            <span class="slider-display" id="dispManualCost">$40</span>
+          </div>
+          <input type="range" id="sliderManualCost" min="30" max="50" step="1" value="40" oninput="updateROI()">
+          <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--slate-muted); margin-top: 0.25rem;">
+            <span>$30 (Optimized In-House)</span>
+            <span>$50 (Overtime / Third-Party TPA)</span>
+          </div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <span class="slider-title">AgentAngel AI Intake Cost / Claim:</span>
+            <span class="slider-display" id="dispAICost">$14</span>
+          </div>
+          <input type="range" id="sliderAICost" min="10" max="20" step="1" value="14" oninput="updateROI()">
+          <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--slate-muted); margin-top: 0.25rem;">
+            <span>$10 (High Volume Tier)</span>
+            <span>$20 (Full Dual-Voice Neural)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="slider-group" style="margin-bottom: 0.5rem;">
+        <div class="slider-header">
+          <span class="slider-title">Monthly FNOL Intake Volume:</span>
+          <span class="slider-display" id="dispVolume">5,000 claims/mo</span>
+        </div>
+        <input type="range" id="sliderVolume" min="500" max="50000" step="500" value="5000" oninput="updateROI()">
+        <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--slate-muted); margin-top: 0.25rem;">
+          <span>500 claims</span>
+          <span>10,000 claims</span>
+          <span>25,000 claims</span>
+          <span>50,000 claims (Surge)</span>
+        </div>
+      </div>
+
+      <!-- DYNAMIC ROI SUMMARY STATS -->
+      <div class="roi-display-grid">
+        <div>
+          <div class="roi-stat-val" id="roiPerClaimSaved">$26</div>
+          <div class="roi-stat-lbl">LAE Reduction / Claim</div>
+        </div>
+        <div>
+          <div class="roi-stat-val" id="roiMonthlySaved">$130,000</div>
+          <div class="roi-stat-lbl">Monthly Cost Savings</div>
+        </div>
+        <div>
+          <div class="roi-stat-val" id="roiAnnualSaved">$1,560,000</div>
+          <div class="roi-stat-lbl">Annual LAE Reduction</div>
+        </div>
+        <div>
+          <div class="roi-stat-val" id="roiCapacityHours">1,500 hrs</div>
+          <div class="roi-stat-lbl">Adjuster Capacity Freed</div>
+        </div>
+      </div>
+
+      <!-- SIDE-BY-SIDE BENCHMARK TABLE -->
+      <div class="table-responsive">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Operational Metric</th>
+            <th>Traditional Carrier Intake</th>
+            <th>AgentAngel.io 24/7 AI Engine</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Average Handle Time (AHT)</strong></td>
+            <td>16 – 22 minutes</td>
+            <td style="color: var(--success); font-weight: 700;">3 – 5 minutes (Straight-through)</td>
+          </tr>
+          <tr>
+            <td><strong>QA Audit Sampling Rate</strong></td>
+            <td>1% – 2% manual random sampling</td>
+            <td style="color: var(--success); font-weight: 700;">100% Real-Time AxiRate™ (41 Plumbing / 25 Trade Rules)</td>
+          </tr>
+          <tr>
+            <td><strong>Storm Surge Peak Capacity</strong></td>
+            <td>Queue delays up to 45 mins / overtime payroll</td>
+            <td style="color: var(--success); font-weight: 700;">1,000+ parallel calls, zero ring-one hold</td>
+          </tr>
+          <tr>
+            <td><strong>Language Parity</strong></td>
+            <td>Third-party translation delay (5-10 min)</td>
+            <td style="color: var(--success); font-weight: 700;">Simultaneous Native English &amp; Español</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <!-- ONBOARDING ASSESSMENT & DEMO CONFIRMATION FORM -->
+    <form id="onboardingForm" onsubmit="handleFormSubmit(event)">
+      <!-- STEP 2: EXECUTIVE & ORGANIZATION -->
+      <div class="form-section">
+        <div class="section-title">
+          <div class="step-num">2</div>
+          Executive Profile &amp; Integration Mapping
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="fullName">Executive Full Name *</label>
+            <input type="text" id="fullName" required placeholder="e.g. Sarah Jenkins">
+          </div>
+          <div class="form-group">
+            <label for="workEmail">Direct Work Email *</label>
+            <input type="email" id="workEmail" required placeholder="e.g. sjenkins@graceinsurance.com">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="companyName">Carrier / TPA Name *</label>
+            <input type="text" id="companyName" required placeholder="e.g. Grace Insurance">
+          </div>
+          <div class="form-group">
+            <label for="coreSystem">Primary Claims System (Integration Target) *</label>
+            <select id="coreSystem" required>
+              <option value="GUIDEWIRE">Guidewire ClaimCenter (ACORD REST/XML)</option>
+              <option value="DUCKCREEK">Duck Creek Claims (API / Webhooks)</option>
+              <option value="SALESFORCE">Salesforce Financial Services Cloud</option>
+              <option value="CLEARSPEED">Clearspeed Voice Risk Integration</option>
+              <option value="PROPRIETARY">Custom / In-House REST API</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: FOLLOW-UP PRESENTATION SCHEDULER & DOD ACCEPTANCE -->
+      <div class="form-section">
+        <div class="section-title">
+          <div class="step-num">3</div>
+          Confirm Follow-Up Presentation &amp; Sandbox Pilot (DOD)
+        </div>
+        
+        <p style="color: var(--slate-muted); font-size: 0.95rem; margin-bottom: 1.25rem;">
+          Lock in your preferred date for the AgentAngel engineering and operations team to present your tailored ROI analysis, live call proof, and sandbox deployment options:
+        </p>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="presentationDate">Preferred Presentation Follow-Up Date *</label>
+            <input type="date" id="presentationDate" required>
+          </div>
+          <div class="form-group">
+            <label for="presentationTime">Preferred Time Window (CST) *</label>
+            <select id="presentationTime" required>
+              <option value="MORNING">Morning: 9:00 AM – 11:00 AM CST</option>
+              <option value="MIDDAY">Midday: 11:30 AM – 1:30 PM CST</option>
+              <option value="AFTERNOON" selected>Afternoon: 2:00 PM – 4:00 PM CST</option>
+              <option value="LATE">Late Afternoon: 4:00 PM – 5:30 PM CST</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Selected Pilot Verification Modules:</label>
+          <div class="checkbox-grid">
+            <label class="checkbox-card">
+              <input type="checkbox" name="feature" value="VOICE_INTAKE" checked>
+              <div>
+                <div class="checkbox-label">24/7 Zero-Wait Voice FNOL (+1-754-334-2877)</div>
+                <div class="checkbox-desc">Interactive Amazon Polly Neural voices with dynamic adjuster probes.</div>
+              </div>
+            </label>
+            <label class="checkbox-card">
+              <input type="checkbox" name="feature" value="AXIRATE_108" checked>
+              <div>
+                <div class="checkbox-label">AxiRate™ 41-Rule Trade CSR Real-Time Quality Audit</div>
+                <div class="checkbox-desc">Dual LLM audit verifying state compliance, empathy, and claim slot integrity.</div>
+              </div>
+            </label>
+            <label class="checkbox-card">
+              <input type="checkbox" name="feature" value="SIU_EXIF" checked>
+              <div>
+                <div class="checkbox-label">SIU Forensic EXIF Camera Custody</div>
+                <div class="checkbox-desc">Mid-call SMS link dispatch capturing raw shutter timestamps and GPS coordinates.</div>
+              </div>
+            </label>
+            <label class="checkbox-card">
+              <input type="checkbox" name="feature" value="SURGE_CONVECTIVE" checked>
+              <div>
+                <div class="checkbox-label">Catastrophe Convective Storm Surge Buffer</div>
+                <div class="checkbox-desc">Instant autoscaling absorbs 1,000+ simultaneous FNOL calls during hail events.</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="additionalNotes">Custom Integration Notes or State Rules</label>
+          <textarea id="additionalNotes" rows="3" placeholder="Specify any custom ClaimCenter fields, Texas DRP requirements, or scheduled demonstration dates..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">
+          Confirm Sandbox Pilot &amp; Lock Presentation Date <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:-3px;width:15px;height:15px"><path d="M4 10h12M12 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <!-- SUCCESS CONFIRMATION MODAL -->
+  <div id="successModal" class="modal-backdrop">
+    <div class="modal-window">
+      <div class="modal-icon">
+        <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <h2 style="font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; color: var(--navy); margin-bottom: 0.5rem;">Executive Presentation Confirmed!</h2>
+      <p style="color: var(--slate-muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 1.5rem;">
+        Your tailored carrier ROI packet and sandbox credentials have been locked. An executive calendar invite has been dispatched to your email.
+      </p>
+      <div style="background: var(--light-gray); border: 1px solid var(--platinum); border-radius: 8px; padding: 1.25rem; text-align: left; margin-bottom: 1.5rem; font-size: 0.88rem;">
+        <div><strong>Confirmed Date &amp; Window:</strong> <span id="modalDate" style="color: var(--navy); font-weight: 700;"></span></div>
+        <div style="margin-top: 0.35rem;"><strong>Executive Contact:</strong> <span id="modalEmail"></span></div>
+        <div style="margin-top: 0.35rem;"><strong>Projected Annual LAE Savings:</strong> <span id="modalSavings" style="color: var(--success); font-weight: 800;"></span></div>
+        <div style="margin-top: 0.35rem;"><strong>Integration Architecture:</strong> <span id="modalStack"></span></div>
+        <div style="margin-top: 0.35rem;"><strong>Confirmation Hash:</strong> <span id="modalToken" style="font-family: monospace; font-weight: 700; color: var(--sapphire);"></span></div>
+      </div>
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem;">
+        <a href="tel:+17543342877" class="btn-submit" style="flex: 1; font-size: 0.95rem; padding: 0.75rem; text-decoration: none; text-align: center;">📞 Call Live Demo (+1-754-334-2877)</a>
+        <a href="#" class="btn-audio-preview" style="flex: 1; margin: 0; padding: 0.75rem; text-decoration: none; text-align: center;">📊 View Call Telemetry</a>
+        <button type="button" onclick="closeModal()" class="preset-pill" style="width: 100%; justify-content: center; padding: 0.5rem; text-align: center; border: 1px solid var(--platinum);">Close Window</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUDIO & TRANSCRIPT MODAL -->
+  <div id="audioModal" class="modal-backdrop">
+    <div class="modal-window" style="max-width: 680px;">
+      <h2 style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 800; color: var(--navy); margin-bottom: 0.25rem;">Live Call Audio &amp; Audited Transcript</h2>
+      <p style="color: var(--slate-muted); font-size: 0.85rem;">Session Sid: CA_DEMO_FNOL_99201 · Amazon Polly Neural Dual-Voice Intake</p>
+      
+      <div style="margin-top: 1.25rem; background: #172554; color: white; padding: 1rem; border-radius: 8px; display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <div style="width: 36px; height: 36px; background: #4F6BD8; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer;" id="audioPlayBtn" onclick="toggleAudioPreview(this)">▶</div>
+          <div>
+            <div style="font-weight: 700; font-size: 0.9rem;">FNOL-2026-99201-RECORDING.wav</div>
+            <div style="font-size: 0.75rem; color: #93C5FD;">Duration: 3m 42s · 24kHz Uncompressed Telephony</div>
+          </div>
+        </div>
+        <span style="font-size: 0.8rem; font-family: monospace; color: #60A5FA;">00:00 / 03:42</span>
+      </div>
+
+      <div class="transcript-box">
+        <div class="turn-row">
+          <div class="turn-speaker">Agent&#8201;Angel (AI)</div>
+          <div class="turn-text">Hi, I'm AI Agent&#8201;Angel with Auto Claims. This call is recorded for quality, compliance, and claim documentation. Before we begin, do I have permission to text you back at this number if we get disconnected? And how can I help you today?</div>
+        </div>
+        <div class="turn-row">
+          <div class="turn-speaker caller">Sarah Jenkins (Insured)</div>
+          <div class="turn-text">Yes, you have permission to text me. I was just in an accident on Main Street and Elm Avenue about 20 minutes ago. Another car pulled out and clipped my passenger side door.</div>
+        </div>
+        <div class="turn-row">
+          <div class="turn-speaker">Agent&#8201;Angel (AI)</div>
+          <div class="turn-text">I'm relieved to hear no one is injured, and I'm sorry you're dealing with this. I'll help document what happened right away. Is your 2023 Honda CR-V currently drivable, or was it towed from the scene?</div>
+        </div>
+        <div class="turn-row">
+          <div class="turn-speaker caller">Sarah Jenkins (Insured)</div>
+          <div class="turn-text">It's drivable, no tow needed. The police came out and Dallas PD gave me report number TX-2026-9912.</div>
+        </div>
+        <div class="turn-row">
+          <div class="turn-speaker">Agent&#8201;Angel (AI)</div>
+          <div class="turn-text">Thank you, Sarah. I have documented Dallas PD report number TX-2026-9912 and confirmed your vehicle is drivable. I'm texting you a secure SIU photo upload link right now so your adjuster can review the damage live.</div>
+        </div>
+      </div>
+
+      <button onclick="closeAudioModal()" class="btn-submit" style="font-size: 0.95rem; padding: 0.75rem;">Close Transcript Review</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 Dub Hujar Ventures LLC dba AgentAngel.io. All rights reserved.</p>
+    <p style="margin-top: 0.25rem;">Enterprise AI Voice Intake &amp; AxiRate™ 41-Rule Trade CSR Compliance Engine.</p>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="#">Call Telemetry</a>
+      <a href="#">Executive Inquiries</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">SMS Terms</a>
+    </div>
+  </footer>
+
+  <script>
+    // Carrier Dossier Presets
+    const DOSSIERS = {
+      'EXEC-78416': {
+        carrier: 'Grace Insurance',
+        caller: 'Sarah Jenkins',
+        policy: 'POL-99201',
+        loss: 'Moving collision on dry road in daylight (45 mph)',
+        location: 'Main St & Elm Ave, Dallas TX',
+        vehicle: '2023 Honda CR-V (All-Wheel Drive)',
+        drivable: 'Driveable — No emergency tow required',
+        police: 'Dallas PD Incident #TX-2026-9912 Filed',
+        injury: 'No injuries reported (Safe at scene)',
+        axiScore: '96 / 100 · Grade A (100% Compliance)',
+        scale: '380,000 Active Auto Policies | $450M DWP',
+        drp: '312 In-Network DRP Body Shops',
+        surge: 'High Convective Hail Risk Corridor (4.2x Surge Peak)',
+        stack: 'Guidewire ClaimCenter (ACORD REST/XML)'
+      },
+      'EXEC-LONESTAR': {
+        carrier: 'Lone Star Mutual',
+        caller: 'David Martinez',
+        policy: 'LSM-884102',
+        loss: 'Severe hail storm damage to roof, hood, and windshield',
+        location: 'I-35 & Hwy 290, Austin TX',
+        vehicle: '2024 Ford F-150 SuperCrew',
+        drivable: 'Driveable — Glass intact, exterior body dented',
+        police: 'Weather incident — No police report required',
+        injury: 'No injuries reported (Safe at scene)',
+        axiScore: '98 / 100 · Grade A (100% Compliance)',
+        scale: '620,000 Active Auto Policies | $780M DWP',
+        drp: '540 In-Network DRP Body Shops',
+        surge: 'Severe Convective Hail Corridor (5.5x Surge Multiplier)',
+        stack: 'Duck Creek Claims (API / Webhooks)'
+      },
+      'EXEC-APEX': {
+        carrier: 'Apex National P&C',
+        caller: 'Michael Henderson',
+        policy: 'APX-771920',
+        loss: 'Intersection broadside collision with commercial box truck',
+        location: 'Camp Bowie Blvd & Montgomery St, Fort Worth TX',
+        vehicle: '2022 Chevrolet Silverado 1500',
+        drivable: 'Non-driveable — Towed by DFW Fleet Towing to North TX Collision',
+        police: 'Fort Worth PD Officer Badge #4109 · Report #FW-8812',
+        injury: 'Driver safe; Passenger evaluated on scene by EMS',
+        axiScore: '95 / 100 · Grade A (100% Compliance)',
+        scale: '1,200,000 Active Auto Policies | $1.4B DWP',
+        drp: '820 In-Network DRP Body Shops',
+        surge: 'Multi-State Gulf Coast Hurricane & Hail Corridor',
+        stack: 'Guidewire ClaimCenter v10 (REST Cloud)'
+      }
+    };
+
+    // Ingest URL Query Parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    let currentToken = urlParams.get('token') || 'EXEC-78416';
+    let currentCarrier = urlParams.get('carrier') || 'GraceInsurance';
+
+    // Set Default Presentation Date to Tomorrow
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    document.getElementById('presentationDate').value = tomorrow.toISOString().split('T')[0];
+
+    function applyDossier(data, tokenCode) {
+      document.getElementById('tokenBadge').textContent = 'ACCESS CODE: ' + tokenCode;
+      document.getElementById('carrierPretitle').textContent = 'Executive Assessment: ' + data.carrier;
+      document.getElementById('pageTitle').textContent = data.carrier + ' Operations Assessment';
+      
+      document.getElementById('factCaller').textContent = data.caller;
+      document.getElementById('factPolicy').textContent = data.policy;
+      document.getElementById('factLoss').textContent = data.loss;
+      document.getElementById('factLocation').textContent = data.location;
+      document.getElementById('factVehicle').textContent = data.vehicle;
+      document.getElementById('factDrivable').textContent = data.drivable;
+      document.getElementById('factPolice').textContent = data.police;
+      document.getElementById('factInjury').textContent = data.injury;
+      document.getElementById('factAxiScore').textContent = data.axiScore;
+
+      document.getElementById('osintScale').textContent = data.scale;
+      document.getElementById('osintDRP').textContent = data.drp;
+      document.getElementById('osintSurge').textContent = data.surge;
+      document.getElementById('osintStack').textContent = data.stack;
+
+      document.getElementById('companyName').value = data.carrier;
+      document.getElementById('fullName').value = data.caller;
+      const emailDomain = data.carrier.toLowerCase().replace(/[^a-z0-9]/g, '');
+      const userHandle = data.caller.toLowerCase().replace(/[^a-z0-9]/g, '');
+      document.getElementById('workEmail').value = userHandle + '@' + emailDomain + '.com';
+    }
+
+    function setPreset(code, el) {
+      document.querySelectorAll('.preset-pill').forEach(p => p.classList.remove('active'));
+      if (el) {
+        el.classList.add('active');
+      } else if (typeof event !== 'undefined' && event && event.target) {
+        event.target.classList.add('active');
+      }
+      document.getElementById('accessCodeInput').value = code;
+      currentToken = code;
+      const data = DOSSIERS[code] || DOSSIERS['EXEC-78416'];
+      applyDossier(data, code);
+    }
+
+    let isAudioPlaying = false;
+    function toggleAudioPreview(btn) {
+      isAudioPlaying = !isAudioPlaying;
+      if (isAudioPlaying) {
+        btn.textContent = '❚❚';
+        btn.title = 'Pause Audio';
+      } else {
+        btn.textContent = '▶';
+        btn.title = 'Play Audio';
+      }
+    }
+
+    function loadCarrierByCode() {
+      const code = (document.getElementById('accessCodeInput').value || '').trim().toUpperCase();
+      currentToken = code || 'EXEC-78416';
+      if (DOSSIERS[code]) {
+        applyDossier(DOSSIERS[code], code);
+      } else {
+        // Custom carrier code
+        const customData = {
+          carrier: 'Enterprise Carrier (' + code + ')',
+          caller: 'Carrier Claims Executive',
+          policy: 'POL-' + Math.floor(10000 + Math.random() * 90000),
+          loss: 'Live incoming FNOL voice report recorded at +1 (754) 334-2877',
+          location: 'Dallas-Fort Worth Metroplex, TX',
+          vehicle: '2024 Insured Passenger Vehicle',
+          drivable: 'Driveable — Confirmed in voice intake',
+          police: 'Local Jurisdiction Incident Report Filed',
+          injury: 'No injuries reported (All parties safe)',
+          axiScore: '97 / 100 · Grade A (100% Compliance)',
+          scale: 'Regional P&C Multi-State Operations',
+          drp: 'Pre-Integrated Collision Repair Network',
+          surge: 'Convective Storm & Hail Exposure Corridor',
+          stack: 'Core Claims API & ACORD 125 XML'
+        };
+        applyDossier(customData, code);
+      }
+    }
+
+    // Dynamic ROI Calculator
+    function updateROI() {
+      const manualCost = parseFloat(document.getElementById('sliderManualCost').value);
+      const aiCost = parseFloat(document.getElementById('sliderAICost').value);
+      const volume = parseInt(document.getElementById('sliderVolume').value);
+
+      document.getElementById('dispManualCost').textContent = '$' + manualCost;
+      document.getElementById('dispAICost').textContent = '$' + aiCost;
+      document.getElementById('dispVolume').textContent = volume.toLocaleString() + ' claims/mo';
+
+      const perClaimSaved = Math.max(0, manualCost - aiCost);
+      const monthlySaved = perClaimSaved * volume;
+      const annualSaved = monthlySaved * 12;
+      const hoursFreed = Math.round((volume * 18) / 60); // 18 min manual handle time per intake
+
+      document.getElementById('roiPerClaimSaved').textContent = '$' + perClaimSaved;
+      document.getElementById('roiMonthlySaved').textContent = '$' + monthlySaved.toLocaleString();
+      document.getElementById('roiAnnualSaved').textContent = '$' + annualSaved.toLocaleString();
+      document.getElementById('roiCapacityHours').textContent = hoursFreed.toLocaleString() + ' hrs';
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('workEmail').value;
+      const annualSaved = document.getElementById('roiAnnualSaved').textContent;
+      const stack = document.getElementById('coreSystem').options[document.getElementById('coreSystem').selectedIndex].text;
+      const dateVal = document.getElementById('presentationDate').value;
+      const timeVal = document.getElementById('presentationTime').options[document.getElementById('presentationTime').selectedIndex].text;
+
+      document.getElementById('modalDate').textContent = dateVal + ' (' + timeVal + ')';
+      document.getElementById('modalEmail').textContent = email;
+      document.getElementById('modalSavings').textContent = annualSaved;
+      document.getElementById('modalStack').textContent = stack;
+      document.getElementById('modalToken').textContent = 'DOD-' + currentToken + '-' + Math.floor(1000 + Math.random() * 9000);
+
+      document.getElementById('successModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('successModal').style.display = 'none';
+    }
+
+    function openAudioModal() {
+      document.getElementById('audioModal').style.display = 'flex';
+    }
+
+    function closeAudioModal() {
+      document.getElementById('audioModal').style.display = 'none';
+    }
+
+    // Initialize on load
+    if (DOSSIERS[currentToken]) {
+      applyDossier(DOSSIERS[currentToken], currentToken);
+    } else {
+      loadCarrierByCode();
+    }
+    updateROI();
+  </script>
+  <script src="../assets/js/webchat_widget.js" defer></script>
+</body>
+</html>

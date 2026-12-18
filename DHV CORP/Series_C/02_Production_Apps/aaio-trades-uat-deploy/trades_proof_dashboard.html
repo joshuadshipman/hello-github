@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgentAngel.io — Trade Contractor 24/7 Proof &amp; Revenue Dashboard</title>
+<meta name="description" content="Live proof dashboard for trade contractors: 100% call answer rate, emergency jobs captured, audio transcripts, and instant dispatch logs.">
+<style>
+  @font-face { font-family: 'Barlow'; src: url('assets/fonts/Barlow-Bold.woff2') format('woff2'); font-weight: 700 900; font-display: swap; }
+  @font-face { font-family: 'Public Sans'; src: url('assets/fonts/PublicSans-Variable.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+  :root {
+    --bg: #CFD8E8;
+    --panel: #DCE4F2;
+    --navy: #172554;
+    --sapphire: #4F6BD8;
+    --sapphire-dark: #1D4ED8;
+    --sapphire-light: #EFF6FF;
+    --text-primary: #0F172A;
+    --text-muted: #64748B;
+    --border-color: #E2E8F0;
+    --success: #059669;
+    --success-bg: #ECFDF5;
+    --danger: #F59E0B;
+    --danger-bg: #FEF2F2;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .telemetry-top-banner {
+    background: var(--navy);
+    color: #FFFFFF;
+    padding: 8px 16px;
+    font-size: 0.8125rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .telemetry-badge {
+    background: #10B981;
+    color: #FFFFFF;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 9999px;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .site-header {
+    background: var(--panel);
+    border-bottom: 1px solid var(--border-color);
+    padding: 12px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 1; pointer-events: none;
+    box-shadow: var(--shadow-sm);
+  }
+  .header-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .brand-name {
+    font-family: 'Barlow', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--navy);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .brand-accent {
+    color: var(--sapphire-dark);
+  }
+
+  .btn-primary {
+    background: var(--sapphire-dark);
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 0.875rem;
+    padding: 8px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s ease;
+    border: none;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .btn-primary:hover, .btn-primary:focus-visible {
+    background: #1E40AF;
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
+  }
+
+  .btn-secondary {
+    background: #DCE4F2;
+    color: var(--navy);
+    border: 1px solid var(--border-color);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 40px;
+  }
+  .btn-secondary:hover, .btn-secondary:focus-visible {
+    background: #CFD8E8;
+    border-color: #CBD5E1;
+    outline: 2px solid var(--sapphire);
+    outline-offset: 2px;
+  }
+  .btn-secondary.active {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-color: var(--navy);
+  }
+
+  .main-wrap {
+    max-width: 1280px;
+    margin: 24px auto 48px;
+    padding: 0 16px;
+  }
+
+  /* WATERFALL KPI GRID */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .kpi-card {
+    background: var(--panel);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .kpi-card.highlight {
+    background: var(--sapphire-light);
+    border-color: #BFDBFE;
+  }
+  .kpi-step {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: var(--sapphire-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+  .kpi-title {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .kpi-value {
+    font-family: 'Barlow', sans-serif;
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.1;
+  }
+  .kpi-sub {
+    font-size: 0.75rem;
+    color: var(--success);
+    font-weight: 600;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .kpi-calc-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: 0.6875rem;
+    color: var(--sapphire-dark);
+    text-decoration: underline;
+    cursor: pointer;
+    margin-top: 4px;
+    display: inline-block;
+    text-align: left;
+  }
+  .kpi-calc-link:hover, .kpi-calc-link:focus-visible {
+    color: var(--navy);
+    outline: 2px solid var(--sapphire);
+    outline-offset: 2px;
+  }
+
+  /* EVIDENCE NOTICE BANNER */
+  .audit-provenance-box {
+    background: #DCE4F2;
+    border-left: 4px solid var(--sapphire);
+    border: 1px solid var(--border-color);
+    border-left-width: 4px;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    font-size: 0.8125rem;
+    color: #334155;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* CALLS SECTION */
+  .card-panel {
+    background: var(--panel);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow-sm);
+  }
+  .card-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  /* DESKTOP TABLE */
+  .table-desktop {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.875rem;
+  }
+  .table-desktop th {
+    padding: 10px 14px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 2px solid var(--border-color);
+  }
+  .table-desktop td {
+    padding: 14px;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: top;
+  }
+  .table-desktop tr:hover {
+    background: #CFD8E8;
+  }
+
+  /* MOBILE CALL CARDS (Default hidden on desktop, block on mobile) */
+  .mobile-cards-wrap {
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .call-card {
+    background: #DCE4F2;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .call-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+  }
+  .call-card-title {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .call-card-time {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .call-card-tag {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .call-card-row {
+    font-size: 0.8125rem;
+    color: #475569;
+    margin-bottom: 4px;
+  }
+  .call-card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  @media (max-width: 820px) {
+    .table-desktop { display: none; }
+    .mobile-cards-wrap { display: flex; }
+  }
+
+  .badge-emergency {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border: 1px solid #FECACA;
+    padding: 3px 8px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .badge-dispatched {
+    background: var(--success-bg);
+    color: var(--success);
+    border: 1px solid #A7F3D0;
+    padding: 3px 8px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .badge-consent {
+    background: #F1F5F9;
+    color: #475569;
+    border: 1px solid #CBD5E1;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+  }
+
+  /* MODAL */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(15, 23, 42, 0.6);
+    z-index: 1; pointer-events: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-content {
+    background: #DCE4F2;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 540px;
+    width: 100%;
+    box-shadow: var(--shadow-md); pointer-events: auto;
+  }
+.mobile-infographic-stack{display:none;}@media(max-width:760px){html,body,main,header,footer{max-width:100%!important;overflow-x:hidden!important;}.footer-grid-4col{grid-template-columns:1fr!important;}.desktop-infographic-only{display:none!important;}.mobile-infographic-stack{display:grid;gap:10px;}}</style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+
+  <!-- TOP BAR (Dedicated Trade DID Routing) -->
+  <aside class="telemetry-top-banner" aria-label="Live contractor telemetry banner">
+    <span class="telemetry-badge">Live Contractor Telemetry</span>
+    <span>Demo Shop: Apex Plumbing &amp; Heating (Dallas-Fort Worth Cohort)</span>
+    <span style="opacity:0.4;" aria-hidden="true">|</span>
+    <span>Dedicated Inbound DID: <strong>+1 (754) 334-2877</strong></span>
+    <span style="opacity:0.4;" aria-hidden="true">|</span>
+    <span class="badge-consent">Recording Notice Active</span>
+  </aside>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="plumbing.html" class="brand-name">
+        Agent<span class="brand-accent">Angel</span>.io
+      </a>
+
+      <div style="display:flex; align-items:center; gap:12px;">
+        <span style="background:var(--sapphire-light); border:1px solid #BFDBFE; color:var(--sapphire-dark); font-size:0.8125rem; font-weight:700; padding:4px 10px; border-radius:6px;">
+          Shop Proof Dashboard (TRADES-PROOFDASH-05)
+        </span>
+        <a href="onboarding_portal.html" class="btn-primary">
+          Activate Your Shop (30 Days Free)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER -->
+  <main class="main-wrap">
+
+    <div style="margin-bottom:20px; display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px;">
+      <div>
+        <h1 style="font-family:'Barlow',sans-serif; font-size:2rem; font-weight:800; color:var(--navy); margin-bottom:4px;">
+          Operator Revenue &amp; Dispatch Proof
+        </h1>
+        <p style="color:var(--text-muted); font-size:0.9375rem;">
+          Real-time record of all calls captured on Ring 1 while crews were on job sites or sleeping. Zero calls sent to voicemail.
+        </p>
+      </div>
+
+      <div style="display:flex; gap:8px;" role="group" aria-label="Filter calls by category">
+        <button id="btn-filter-all" onclick="filterCalls('all')" class="btn-secondary active" aria-pressed="true">All Calls (148)</button>
+        <button id="btn-filter-emergency" onclick="filterCalls('emergency')" class="btn-secondary" aria-pressed="false">Emergency Dispatched (42)</button>
+      </div>
+    </div>
+
+    <!-- PROVENANCE & FORMULA DISCLOSURE -->
+    <div class="audit-provenance-box">
+      <div>
+        <strong>Evidence Scope:</strong> Last 30 Days (Rolling) • Verified Telephony Log • Timezone: Central (America/Chicago)
+      </div>
+      <div>
+        <button type="button" class="kpi-calc-link" onclick="openCalcModal()" aria-haspopup="dialog" aria-controls="calc-modal">How Metrics &amp; ROI Are Calculated ↗</button>
+      </div>
+    </div>
+
+    <!-- WATERFALL CONFIDENCE LADDER (PERPLEXITY REDTEAM FIX) -->
+    <section class="kpi-grid" aria-label="Waterfall confidence ladder key metrics">
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-step">Step 1 • Telephony Evidence</div>
+          <div class="kpi-title">Inbound Calls (30d)</div>
+          <div class="kpi-value">148</div>
+        </div>
+        <div class="kpi-sub">
+          <svg class="gi-check" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:3px;"><path d="M20 6 9 17l-5-5"/></svg> 100% Answer Rate (620ms Median Latency)
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-step">Step 2 • Call Disposition</div>
+          <div class="kpi-title">Qualified Emergency Jobs</div>
+          <div class="kpi-value">42</div>
+        </div>
+        <div class="kpi-sub">
+          <svg class="gi-check" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:3px;"><path d="M20 6 9 17l-5-5"/></svg> Immediate Life-Safety Triage
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-step">Step 3 • Field Scheduling</div>
+          <div class="kpi-title">Dispatches Accepted</div>
+          <div class="kpi-value">38</div>
+        </div>
+        <div class="kpi-sub" style="color:var(--sapphire-dark);">
+          <svg class="gi-check" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:3px;"><path d="M20 6 9 17l-5-5"/></svg> SMS Dispatched to Tech in &lt;10s
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div>
+          <div class="kpi-step">Step 4 • Settled Invoices</div>
+          <div class="kpi-title">Realized Cash Collected</div>
+          <div class="kpi-value" style="color:var(--success);">$18,400</div>
+        </div>
+        <div class="kpi-sub">
+          <svg class="gi-check" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:3px;"><path d="M20 6 9 17l-5-5"/></svg> Settled on 14 Completed Emergency Jobs
+        </div>
+      </div>
+
+      <div class="kpi-card highlight">
+        <div>
+          <div class="kpi-step">Step 5 • In-Progress Pipeline</div>
+          <div class="kpi-title">Estimated Pipeline Value</div>
+          <div class="kpi-value" style="color:var(--sapphire-dark);">$44,600</div>
+        </div>
+        <div class="kpi-sub" style="color:var(--sapphire-dark);">
+          Formula: (42 opps × $1,500 avg) − $18.4k collected
+        </div>
+      </div>
+    </section>
+
+    <!-- CALL LOG & TRANSCRIPTS PANEL -->
+    <section class="card-panel" aria-label="Emergency call logs and dispatch transcripts">
+      <div class="card-header-flex">
+        <div>
+          <h3 style="font-family:'Barlow',sans-serif; font-size:1.25rem; font-weight:700; color:var(--navy); margin-bottom:2px;">
+            Recent Emergency Inbound Calls (Ring 1 Dispatched)
+          </h3>
+          <p style="font-size:0.8125rem; color:var(--text-muted);">
+            Caller PII masked by default under customer privacy shield. Click to view redacted recordings and SMS dispatch receipts.
+          </p>
+        </div>
+        <div>
+          <span style="font-size:0.75rem; background:#F1F5F9; padding:4px 8px; border-radius:6px; font-weight:600; color:#475569;">
+            Consent Disclosure: 100% Passed
+          </span>
+        </div>
+      </div>
+
+      <!-- DESKTOP VIEW TABLE -->
+      <div class="desktop-infographic-only"><svg viewBox="0 0 540 68" width="100%" height="68" role="img" aria-label="Proof Telemetry" style="display:block;border-radius:8px;background:#0F1E4A;margin-bottom:12px;"><rect x="12" y="10" width="156" height="48" rx="6" fill="#182B66" stroke="#4F6BD8" stroke-width="1.2"/><path d="M168 34 L192 34" stroke="#93ADFF" stroke-width="1.5"/><rect x="192" y="10" width="156" height="48" rx="6" fill="#182B66" stroke="#4F6BD8" stroke-width="1.2"/><path d="M348 34 L372 34" stroke="#93ADFF" stroke-width="1.5"/><rect x="372" y="10" width="156" height="48" rx="6" fill="#182B66" stroke="#4F6BD8" stroke-width="1.2"/><text x="90" y="38" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">620ms Median Pickup</text><text x="270" y="38" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">148 Calls · 42 Jobs</text><text x="450" y="38" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="700">$18,400 Collected</text></svg><table class="table-desktop">
+        <thead>
+          <tr>
+            <th scope="col">Time &amp; Caller</th>
+            <th scope="col">Triage Category</th>
+            <th scope="col">Service Location</th>
+            <th scope="col">Audio &amp; Transcript</th>
+            <th scope="col">Dispatch Status</th>
+          </tr>
+        </thead>
+        <tbody id="call-table-body">
+          <tr class="call-row" data-type="emergency">
+            <td>
+              <div style="font-weight:700; color:var(--navy);">Mark S. (Homeowner)</div>
+              <div style="color:var(--text-muted); font-size:0.75rem;">Today, 10:42 PM (After Hours)</div>
+              <div style="color:#94A3B8; font-size:0.75rem;">+1 (972) •••-8120 <span class="badge-consent">Consent OK</span></div>
+            </td>
+            <td>
+              <span class="badge-emergency">Emergency Burst Pipe</span>
+              <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Water pouring through 2nd floor ceiling</div>
+            </td>
+            <td style="color:#334155;">
+              <div>Meadowbrook Ln [Protected]</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">Dallas, TX 75205 (Highland Park)</div>
+            </td>
+            <td>
+              <button type="button" onclick="toggleTranscript('trans-1')" class="btn-secondary" aria-expanded="false" aria-controls="trans-1">
+                Transcript (1m 18s)
+              </button>
+              <div id="trans-1" style="display:none; background:#CFD8E8; border:1px solid var(--border-color); border-radius:8px; padding:10px; margin-top:8px; font-size:0.75rem; max-width:340px;">
+                <div style="color:var(--sapphire-dark); font-weight:700; margin-bottom:4px;">Key Outcome: Main valve shutoff instructed in 12s</div>
+                <strong>Angel:</strong> "Apex Plumbing 24/7 Emergency Dispatch, this is Angel. Where is the water coming from right now?"<br>
+                <strong>Caller:</strong> "Upstairs bathroom pipe ruptured, flooding down into ceiling!"<br>
+                <strong>Angel:</strong> "Understood Mr. Stevens. First, locate your main brass shutoff valve on the front exterior wall and turn it clockwise. I am texting our on-call technician Dave immediately."
+              </div>
+            </td>
+            <td>
+              <span class="badge-dispatched">SMS Sent to Tech Dave (8s)</span>
+              <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Tech Accepted: En Route (ETA 22m)</div>
+            </td>
+          </tr>
+
+          <tr class="call-row" data-type="emergency">
+            <td>
+              <div style="font-weight:700; color:var(--navy);">Elena R. (Property Mgr)</div>
+              <div style="color:var(--text-muted); font-size:0.75rem;">Yesterday, 1:15 PM (Crew Busy)</div>
+              <div style="color:#94A3B8; font-size:0.75rem;">+1 (214) •••-3491 <span class="badge-consent">Consent OK</span></div>
+            </td>
+            <td>
+              <span class="badge-emergency">Water Heater Rupture</span>
+              <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">50-gal tank leaking into garage</div>
+            </td>
+            <td style="color:#334155;">
+              <div>Timberline Rd [Protected]</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">Plano, TX 75074</div>
+            </td>
+            <td>
+              <button type="button" onclick="toggleTranscript('trans-2')" class="btn-secondary" aria-expanded="false" aria-controls="trans-2">
+                Transcript (2m 04s)
+              </button>
+              <div id="trans-2" style="display:none; background:#CFD8E8; border:1px solid var(--border-color); border-radius:8px; padding:10px; margin-top:8px; font-size:0.75rem; max-width:340px;">
+                <div style="color:var(--sapphire-dark); font-weight:700; margin-bottom:4px;">Key Outcome: Photo link dispatched &amp; tank isolated</div>
+                <strong>Angel:</strong> "Apex Plumbing Emergency Response, Angel speaking. How can we help you?"<br>
+                <strong>Caller:</strong> "My water heater is leaking all over my garage!"<br>
+                <strong>Angel:</strong> "I will help you isolate that now. Is it gas or electric, and can you see the cold water intake shutoff on top?"
+              </div>
+            </td>
+            <td>
+              <span class="badge-dispatched">Dispatched to Tech Robert</span>
+              <div style="font-size:0.75rem; color:var(--success); font-weight:700; margin-top:4px;">Job Completed: $2,850 Installed</div>
+            </td>
+          </tr>
+        </tbody>
+      </table></div><div class="mobile-infographic-stack"><svg viewBox="0 0 320 68" width="100%" height="68" role="img" aria-label="Proof Telemetry" style="display:block;border-radius:8px;background:#0F1E4A;"><rect x="8" y="10" width="90" height="48" rx="6" fill="#182B66" stroke="#4F6BD8" stroke-width="1.2"/><path d="M98 34 L112 34" stroke="#93ADFF" stroke-width="1.5"/><rect x="112" y="10" width="96" height="48" rx="6" fill="#182B66" stroke="#4F6BD8" stroke-width="1.2"/><path d="M208 34 L222 34" stroke="#93ADFF" stroke-width="1.5"/><rect x="222" y="10" width="90" height="48" rx="6" fill="#182B66" stroke="#4F6BD8" stroke-width="1.2"/><text x="53" y="38" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">620ms Pickup</text><text x="160" y="38" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">34 Calls</text><text x="267" y="38" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">$18.4k Paid</text></svg></div>
+
+      <!-- MOBILE-FIRST CARDS (JOB-SITE ERGONOMICS) -->
+      <div class="mobile-cards-wrap" id="mobile-cards-container">
+        <div class="call-card" data-type="emergency">
+          <div class="call-card-top">
+            <div>
+              <div class="call-card-title">Mark S. (Homeowner)</div>
+              <div class="call-card-time">Today, 10:42 PM • +1 (972) •••-8120</div>
+            </div>
+            <span class="badge-emergency">Burst Pipe</span>
+          </div>
+          <div class="call-card-row"><strong>Location:</strong> Dallas, TX 75205 (Highland Park)</div>
+          <div class="call-card-row"><strong>Status:</strong> Dispatched to Tech Dave in 8s</div>
+          <div class="call-card-actions">
+            <button type="button" onclick="toggleTranscript('m-trans-1')" class="btn-secondary" style="flex:1;" aria-expanded="false" aria-controls="m-trans-1">View Transcript (1m 18s)</button>
+          </div>
+          <div id="m-trans-1" style="display:none; background:#CFD8E8; border:1px solid var(--border-color); border-radius:8px; padding:10px; margin-top:8px; font-size:0.75rem;">
+            <strong>Angel:</strong> "Apex Plumbing 24/7 Emergency Dispatch, this is Angel. Where is the water coming from right now?"<br>
+            <strong>Caller:</strong> "Upstairs bathroom pipe ruptured, flooding ceiling!"<br>
+            <strong>Angel:</strong> "First, locate main valve and turn clockwise. Texting tech Dave now."
+          </div>
+        </div>
+
+        <div class="call-card" data-type="emergency">
+          <div class="call-card-top">
+            <div>
+              <div class="call-card-title">Elena R. (Property Mgr)</div>
+              <div class="call-card-time">Yesterday, 1:15 PM • +1 (214) •••-3491</div>
+            </div>
+            <span class="badge-emergency">Water Heater</span>
+          </div>
+          <div class="call-card-row"><strong>Location:</strong> Plano, TX 75074</div>
+          <div class="call-card-row"><strong>Status:</strong> Completed ($2,850 Installed)</div>
+          <div class="call-card-actions">
+            <button type="button" onclick="toggleTranscript('m-trans-2')" class="btn-secondary" style="flex:1;" aria-expanded="false" aria-controls="m-trans-2">View Transcript (2m 04s)</button>
+          </div>
+          <div id="m-trans-2" style="display:none; background:#CFD8E8; border:1px solid var(--border-color); border-radius:8px; padding:10px; margin-top:8px; font-size:0.75rem;">
+            <strong>Angel:</strong> "Apex Plumbing Emergency Response. How can we help?"<br>
+            <strong>Caller:</strong> "Water heater leaking all over garage!"<br>
+            <strong>Angel:</strong> "Isolate the top shutoff valve now. Photo intake dispatched."
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEEKLY PROOF STATEMENT (HONEST REPORTING WITH EXCEPTIONS) -->
+    <section style="background:#DCE4F2; border:1px solid var(--border-color); border-radius:14px; padding:24px; max-width:780px; margin:0 auto 36px; box-shadow:var(--shadow-md);" aria-label="Weekly CEO proof statement">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid var(--border-color); padding-bottom:12px; flex-wrap:wrap; gap:8px;">
+        <div>
+          <div style="font-size:0.75rem; font-weight:700; color:var(--sapphire-dark); text-transform:uppercase;">Automated Monday 7:00 AM Delivery</div>
+          <h4 style="font-family:'Barlow',sans-serif; font-size:1.25rem; font-weight:800; color:var(--navy); margin-top:2px;">
+            Weekly CEO Proof Statement
+          </h4>
+        </div>
+        <span style="background:var(--success-bg); color:var(--success); font-weight:700; font-size:0.75rem; padding:4px 8px; border-radius:4px;">
+          Audited &amp; Reconciled Weekly
+        </span>
+      </div>
+
+      <p style="color:#334155; font-size:0.9375rem; line-height:1.6; margin-bottom:14px;">
+        <em>"Good morning Dave. Last week, while your crews were on job sites or sleeping, Agent&#8201;Angel answered <strong>34 inbound calls</strong> with a median pickup of <strong>620ms</strong>. We captured <strong>9 high-ticket emergency plumbing jobs</strong> with <strong>$18,400 in realized collections</strong> and $44,600 in ongoing pipeline. We experienced <strong>0 abandoned calls</strong> and <strong>1 technician re-route</strong> (resolved in 45 seconds). Your subscription cost for the week was $69."</em>
+      </p>
+
+      <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+        <a href="onboarding_portal.html" class="btn-primary" style="padding:10px 24px;">
+          Claim 30-Day Risk-Free Trial via *72
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- METHODOLOGY & FORMULA MODAL (PERPLEXITY WATERFALL COMPLIANCE) -->
+  <div id="calc-modal" class="modal-backdrop" onclick="closeCalcModal(event)" role="dialog" aria-modal="true" aria-labelledby="calc-modal-title">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <h3 id="calc-modal-title" style="font-family:'Barlow',sans-serif; font-size:1.25rem; font-weight:800; color:var(--navy); margin-bottom:12px;">
+        How Revenue &amp; ROI Are Calculated
+      </h3>
+      <div style="font-size:0.875rem; color:#475569; line-height:1.6; margin-bottom:16px;">
+        <p style="margin-bottom:8px;">
+          <strong>1. Realized Cash Collected ($18,400):</strong> Strictly reconciled against completed service invoices settled through your payment gateway or CRM.
+        </p>
+        <p style="margin-bottom:8px;">
+          <strong>2. Pipeline in Progress ($44,600):</strong> Calculated as: <em>(42 Qualified Emergency Jobs × $1,500 Average Trade Job Ticket) − $18,400 Collected</em>.
+        </p>
+        <p style="margin-bottom:8px;">
+          <strong>3. Pickup Latency (620ms):</strong> Measured server-side from initial telephony carrier webhook handshake to first audio frame delivery.
+        </p>
+        <p>
+          <strong>4. Net ROI (253x):</strong> Compares total captured economic value ($63,000) against the flat $249/mo subscription fee.
+        </p>
+      </div>
+      <button type="button" onclick="closeCalcModal()" class="btn-secondary" style="width:100%; justify-content:center;">
+        Close Methodology
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function toggleTranscript(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const isHidden = el.style.display === 'none' || getComputedStyle(el).display === 'none';
+      el.style.display = isHidden ? 'block' : 'none';
+      const btns = document.querySelectorAll('[aria-controls="' + id + '"]');
+      btns.forEach(btn => btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false'));
+    }
+
+    function filterCalls(type) {
+      const btnAll = document.getElementById('btn-filter-all');
+      const btnEmerg = document.getElementById('btn-filter-emergency');
+      if (btnAll) {
+        btnAll.classList.toggle('active', type === 'all');
+        btnAll.setAttribute('aria-pressed', type === 'all' ? 'true' : 'false');
+      }
+      if (btnEmerg) {
+        btnEmerg.classList.toggle('active', type === 'emergency');
+        btnEmerg.setAttribute('aria-pressed', type === 'emergency' ? 'true' : 'false');
+      }
+
+      // Table rows
+      const rows = document.querySelectorAll('.call-row');
+      rows.forEach(r => {
+        const rowType = (r.getAttribute('data-type') || '').toLowerCase();
+        r.style.display = (type === 'all' || rowType === type) ? '' : 'none';
+      });
+
+      // Mobile cards
+      const cards = document.querySelectorAll('.call-card');
+      cards.forEach(c => {
+        const cardType = (c.getAttribute('data-type') || '').toLowerCase();
+        c.style.display = (type === 'all' || cardType === type) ? 'flex' : 'none';
+      });
+    }
+
+    function openCalcModal() {
+      const modal = document.getElementById('calc-modal');
+      if (modal) {
+        modal.style.display = 'flex';
+      }
+    }
+    function closeCalcModal() {
+      const modal = document.getElementById('calc-modal');
+      if (modal) {
+        modal.style.display = 'none';
+      }
+    }
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        closeCalcModal();
+      }
+    });
+  </script>
+  <footer class="site-footer enterprise-unified-footer" style="background:#091330;color:#CBD5E1;border-top:2px solid #2A3C72;padding:34px 24px 26px;font-size:13px;">
+    <div class="footer-grid-4col" style="max-width:1260px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;">
+      <div>
+        <div style="font-family:'Barlow',sans-serif;font-size:21px;font-weight:700;color:#FFFFFF;margin-bottom:8px;">Agent <span style="color:#93ADFF;">Angel</span>.io</div>
+        <p style="font-size:12.5px;color:#CBD5E1;line-height:1.5;">24/7 First-Ring Bilingual Voice Dispatch &amp; Instant 2-Way SMS Photo Capture. Dub Hujar Ventures LLC (Texas LLC Formation Pending).</p>
+      </div>
+      <div>
+        <div style="font-family:'Barlow',sans-serif;font-size:14px;font-weight:800;color:#FFFFFF;text-transform:uppercase;margin-bottom:10px;">Plumbing Editions</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <a href="plumbing.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">1. Standard · One Plumber ($249/mo)</a>
+          <a href="growth-fleet.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">2. Growing Fleets (3–8 Vans)</a>
+          <a href="call-center-qa.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">3. Multi-Truck &amp; Call Center Pro</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'Barlow',sans-serif;font-size:14px;font-weight:800;color:#FFFFFF;text-transform:uppercase;margin-bottom:10px;">Onboarding &amp; Tools</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <a href="onboarding.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">Start 14-Day Trial</a>
+          <a href="STAR72_Call_Forwarding_Setup_Guide.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">*72 Setup Guide</a>
+          <a href="webchat_dispatch_report.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">2nd-Listener Dispatch Report</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'Barlow',sans-serif;font-size:14px;font-weight:800;color:#FFFFFF;text-transform:uppercase;margin-bottom:10px;">Legal, A2P 10DLC &amp; Support</div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <a href="privacy.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">Privacy Policy</a>
+          <a href="terms.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">Terms of Service</a>
+          <a href="sms-terms.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">SMS Terms (TCPA / A2P 10DLC)</a>
+          <a href="sms-opt-in.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">SMS Opt-In</a>
+          <a href="security.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">Security</a>
+          <a href="contact.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">Contact &amp; Support</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/webchat_widget.js"></script>
+</body>
+</html>

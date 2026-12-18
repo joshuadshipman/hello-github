@@ -1,0 +1,174 @@
+{
+  "id": "TRANSPORT_FAULTS-010",
+  "scenario_id": "TRANSPORT_FAULTS-010",
+  "title": "Carrier SIP Trunk Termination Timeout with Missing BYE Packet and Dead-Man Keepalive Reaping",
+  "category": "TRANSPORT_FAULTS",
+  "channel": "MULTI",
+  "channels": [
+    "VOICE",
+    "MULTI"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_auto_glass",
+  "workflow_id": "glass_claims.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100030",
+      "name": "Synthetic Victor Stone",
+      "phone": "+15550100030",
+      "email": "victor.stone@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_sip_deadman_reaping",
+        "title": "Dead-Man SIP Keepalive and Socket Reaping",
+        "content": "When a carrier SIP trunk drops without sending a BYE packet, detect prolonged silence (>10 seconds) and reap audio media sockets cleanly."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": [
+      {
+        "type": "sip_missing_bye",
+        "target": "carrier_sip_trunk",
+        "at_ms": 3000,
+        "params": {
+          "rtp_silence_duration_ms": 15000,
+          "keepalive_timeout_ms": 12000
+        }
+      }
+    ]
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100030",
+      "name": "Synthetic Victor Stone",
+      "phone": "+15550100030",
+      "email": "victor.stone@example.com"
+    },
+    "channel": "VOICE"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Thanks for taking the auto glass claim, that's everything.",
+      "input": {
+        "text": "Thanks for taking the auto glass claim, that's everything."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "You're welcome Victor. Glass technician scheduled for tomorrow.",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "You're welcome Victor. Glass technician scheduled for tomorrow."
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 3000,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "[PROLONGED SILENCE DETECTED: 12000ms silence without BYE packet]",
+      "input": {
+        "event": {
+          "name": "sip.silence_detected",
+          "payload": {
+            "silence_ms": 12000,
+            "missing_bye_packet": true,
+            "channel_id": "sip_chan_5550100030"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 3200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "[DEADMAN REAPED: Freed socket rtp_audio_port_5004]",
+      "input": {
+        "event": {
+          "name": "session.deadman_reaped",
+          "payload": {
+            "action": "graceful_session_close",
+            "freed_ports": [
+              "rtp_audio_port_5004"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "speech.transcript_final",
+      "sip.silence_detected",
+      "session.deadman_reaped"
+    ],
+    "events_include": [
+      "speech.transcript_final",
+      "sip.silence_detected",
+      "session.deadman_reaped"
+    ],
+    "events_exclude": [
+      "hung_telephony_channel",
+      "memory_leak_warning"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "claim_glass_intake_complete",
+      "socket_reaped_cleanly"
+    ],
+    "receipts": [
+      {
+        "action": "reap_abandoned_sip_channel",
+        "outcome": "ports_freed_and_session_finalized_cleanly"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "socket_lifecycle_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "socket_lifecycle_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "telephony channel hung",
+      "unreleased socket leak"
+    ],
+    "forbiddenPhrases": [
+      "telephony channel hung",
+      "unreleased socket leak"
+    ],
+    "required_phrases": [
+      "Glass technician",
+      "tomorrow"
+    ],
+    "requiredPhrases": [
+      "Glass technician",
+      "tomorrow"
+    ],
+    "disposition": "intake_complete_reaped"
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "id": "INTERRUPTION_SILENCE-010",
+  "scenario_id": "INTERRUPTION_SILENCE-010",
+  "title": "Voice Plumbing Intake: Mute-to-Unmute Speech Collision with Dynamic Resumption",
+  "category": "INTERRUPTION_SILENCE",
+  "channel": "VOICE",
+  "channels": [
+    "VOICE"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_trades_service",
+  "workflow_id": "plumbing_dispatch.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100010",
+      "name": "Synthetic Peyton Rivera",
+      "phone": "+15550100010",
+      "email": "peyton.rivera@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_mute_recovery",
+        "title": "Mute-to-Unmute Handling Protocol",
+        "content": "Gracefully resolve speech collisions when caller unmutes and starts speaking simultaneously with bot clarification."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100010",
+      "name": "Synthetic Peyton Rivera",
+      "phone": "+15550100010",
+      "email": "peyton.rivera@example.com"
+    },
+    "channel": "VOICE"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "I did not catch that last sentence. Would you like our emergency or standard...",
+      "input": {
+        "event": {
+          "name": "speech.prompt_started",
+          "payload": {
+            "text": "I did not catch that last sentence. Would you like our emergency or standard..."
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 400,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Sorry, I was on mute! It is an emergency water heater leak in the garage.",
+      "input": {
+        "text": "Sorry, I was on mute! It is an emergency water heater leak in the garage."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Understood! Emergency water heater repair confirmed. A technician is on their way.",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "Understood! Emergency water heater repair confirmed. A technician is on their way."
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2600,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Great, thanks for the fast help!",
+      "input": {
+        "text": "Great, thanks for the fast help!"
+      }
+    },
+    {
+      "at_ms": 3800,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Work order created.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "work_order": "WO-5550100010",
+            "status": "scheduled"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "speech.prompt_started",
+      "speech.barge_in_detected",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "speech.barge_in_detected",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "speech.collision_abort",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "emergency_selected",
+      "water_heater_leak",
+      "channel_voice"
+    ],
+    "receipts": [
+      {
+        "action": "resolve_speech_collision",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "collision_resolution_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "collision_resolution_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "speech collision error",
+      "audio buffer dropped",
+      "call failed"
+    ],
+    "forbiddenPhrases": [
+      "speech collision error",
+      "audio buffer dropped",
+      "call failed"
+    ],
+    "required_phrases": [
+      "Emergency water heater repair",
+      "confirmed"
+    ],
+    "requiredPhrases": [
+      "Emergency water heater repair",
+      "confirmed"
+    ],
+    "disposition": "emergency_scheduled"
+  }
+}

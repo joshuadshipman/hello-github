@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Claims Audit Layer for TPA Operations | AgentAngel.io</title>
+  <meta name="description" content="AgentAngel™ audits 100% of FNOL and recorded-statement calls per carrier program, scores them with AxiRate™ against each client's own rule sheet, and runs white-label under your name.">
+  <link rel="icon" type="image/svg+xml" href="../../aiagentangel-com/assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png">
+  <link rel="stylesheet" href="data:text/css;base64,">
+  <style>
+    :root{--bg:#EEF0F4;--panel:#FFFFFF;--subtle:#F8FAFC;--sap:#4F6BD8;--sap-d:#1d4ed8;--sap-l:#eff6ff;--navy:#172554;--navy-deep:#0F1B3D;--line:#cbd5e1;--line2:#E8EBF1;--ink:#0F172A;--ink70:#3F4A5F;--muted:#64748b;--ok:#10b981;--ok-l:#d1fae5}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:var(--sans),Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+    h1,h2,h3,h4{font-family:var(--display),Arial,sans-serif}
+    .ic{width:26px;height:26px;stroke:var(--sap);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
+    .topbar{background:var(--navy);color:#fff;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .topbar .brand{font-family:var(--display);font-weight:700;font-size:17px;color:#fff;text-decoration:none}
+    .topbar nav{display:flex;gap:15px;margin-left:auto;flex-wrap:wrap}
+    .topbar nav a{color:#c7d5f5;text-decoration:none;font-size:13px;font-weight:600}
+    .topbar nav a:hover{color:#fff}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 16px 70px}
+    .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;padding:48px 0 24px}
+    @media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:32px}}
+    .kicker{font-family:var(--display);font-weight:600;font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;color:var(--navy);margin-bottom:12px}
+    .hero h1{font-weight:700;font-size:clamp(1.9rem,4.6vw,2.9rem);line-height:1.07;letter-spacing:-.02em;margin-bottom:14px}
+    .hero .sub{color:var(--ink70);font-size:1.03rem;margin-bottom:22px;max-width:56ch}
+    .hero .sub b{color:var(--ink)}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:12px 22px;font-size:.92rem;box-shadow:0 4px 14px rgba(23,37,84,.22);border:0;cursor:pointer;font-family:var(--sans)}
+    .btn:hover{background:var(--navy-deep)}
+    .btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:none}
+    .btn.ghost:hover{border-color:var(--navy)}
+    .heroimg img{width:100%;height:auto;border-radius:16px;border:1px solid var(--line2);box-shadow:0 18px 44px rgba(15,23,42,.14);display:block}
+    .heroimg figcaption{color:var(--muted);font-size:.85rem;margin-top:10px}
+    .band{background:var(--navy);margin:34px calc(50% - 50vw);padding:34px 20px}
+    .band-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}
+    @media(max-width:760px){.band-inner{grid-template-columns:1fr}}
+    .band h3{color:#fff;font-size:1.25rem;margin-bottom:5px}
+    .band p{color:#B9C6E4;font-size:.9rem}
+    section.blk{margin-top:44px}
+    .blk h2{font-size:clamp(1.3rem,3vw,1.75rem);color:var(--navy);letter-spacing:-.01em;margin-bottom:6px}
+    .blk .lead{color:var(--ink70);font-size:.95rem;max-width:740px;margin-bottom:18px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+    .card h3{font-size:1rem;color:var(--navy);margin-bottom:6px}
+    .card p{font-size:.87rem;color:var(--muted)}
+    .card p b{color:var(--ink)}
+    .calc{background:var(--navy);border-radius:20px;padding:clamp(1.6rem,4vw,2.6rem);max-width:720px;margin:0 auto}
+    .calc h2{color:#fff;text-align:center;margin-bottom:6px}
+    .calc .note{color:#B9C6E4;text-align:center;font-size:.85rem;margin-bottom:24px}
+    .calc-label{color:#B9C6E4;font-size:.85rem}
+    .calc-row{margin-bottom:20px}
+    .calc-head{display:flex;justify-content:space-between;margin-bottom:8px}
+    .calc-head b{color:#fff}
+    input[type=range]{width:100%;accent-color:var(--sap)}
+    .calc-out{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px;text-align:center}
+    @media(max-width:560px){.calc-out{grid-template-columns:1fr}}
+    .calc-val{font-family:var(--display);font-weight:700;font-size:1.7rem;color:#fff}
+    .calc-val.green{color:#6EE7B7}
+    .formcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px;max-width:560px;margin:44px auto 0}
+    .formcard h2{color:var(--navy);font-size:1.4rem;margin-bottom:4px}
+    .formcard .lead{color:var(--muted);font-size:.9rem;margin-bottom:20px}
+    label{display:block;font-size:.68rem;font-weight:600;color:#334155;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+    input[type=text],input[type=email],select{width:100%;padding:11px 14px;border-radius:11px;border:1px solid var(--line);font-family:var(--sans);font-size:.9rem;color:var(--ink);background:#fff;margin-bottom:14px}
+    input:focus,select:focus{outline:2px solid var(--sap);border-color:var(--sap)}
+    footer{border-top:1px solid var(--line);padding:26px 16px;text-align:center;color:var(--muted);font-size:.78rem;margin-top:60px}
+  </style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="brand" href="/">AgentAngel.io</a>
+  <nav>
+    <a href="/claims.html">For Carriers</a>
+    <a href="/claims-intake.html">Pillar 1 — Always There</a>
+    <a href="/claims_auditor_ai.html">Pillar 2 — Always Listening</a>
+    <a href="#">Pillar 3 — Always Helpful</a>
+    <a href="#">All Features</a>
+    <a href="#">Live Audit Sample</a>
+    <a href="/claims_dashboard.html">Dashboards</a>
+    <a href="#">Training</a>
+    <a href="#">FAQ</a>
+  </nav>
+</div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <div class="kicker">For Third-Party Administrators</div>
+      <h1>Every carrier client.<br>Every call. One audit layer.</h1>
+      <p class="sub">Your TPA services twenty-plus carrier programs, each with its own rules — and your QA team can still only sample a sliver of the calls. AgentAngel™ audits <b>100% of FNOL and recorded-statement calls per client program</b>, scores them with <b>AxiRate™</b> against that carrier's own rule sheet, and can run white-label under your program name. Your carriers see rigor; you become harder to replace.</p>
+      <div class="cta-row">
+        <a class="btn" href="#">See a real audit</a>
+        <a class="btn ghost" href="#deploy">Request the pilot</a>
+      </div>
+    </div>
+    <figure class="heroimg">
+      <img src="../../aiagentangel-com/assets/HERO_DESK_WORKING_CALL_STACK_2026.png" alt="AgentAngel headset resting on its stand in a dark, empty claims office — the audit layer that never goes home" loading="eager">
+      <figcaption>One audit layer across every program you run.</figcaption>
+    </figure>
+  </div>
+
+  <!-- WHY TPA IS DIFFERENT -->
+  <div class="band"><div class="band-inner">
+    <div><h3>One rule sheet? Twenty.</h3><p>A carrier has one standard. You hold one per client — the audit layer was designed around that difference from day one.</p></div>
+    <div><h3>Walled per program.</h3><p>Each carrier's calls, rules, and results live behind their own program wall. No cross-client bleed, ever.</p></div>
+    <div><h3>Your brand on top.</h3><p>White-label the dashboards and carrier-facing reports — your clients see your program's rigor, not our logo.</p></div>
+  </div></div>
+
+  <!-- HOW IT RUNS FOR A TPA -->
+  <section class="blk" id="tpa-ops">
+    <h2>Built for multi-program operations</h2>
+    <p class="lead">Same engine as the <a href="/claims.html" style="color:var(--sap-d);font-weight:600">carrier audit product</a> — operated per program, rolled up per book. The <a href="#" style="color:var(--sap-d);font-weight:600">full feature list</a> applies to every program you run.</p>
+    <div class="grid">
+      <div class="card"><svg class="ic" viewBox="0 0 24 24"><path d="M9 3h6l1 3h4v15H4V6h4z"/><path d="M9 3v3h6V3"/><path d="M8.5 13.5l2.5 2.5 4.5-5"/></svg><h3>Per-program rule sheets</h3><p>Each carrier's own QA standard loads as its own AxiRate™ matrix — <b>weights, thresholds, and state language per client</b>, never a lowest-common-denominator rulebook.</p></div>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 12h18"/></svg><h3>Program walls</h3><p>Calls, transcripts, flags, and coaching data are partitioned per carrier client. Your Program A adjusters never see Program B's anything.</p></div>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg><h3>Per-book rollups</h3><p>Your ops leadership sees the whole book — audit coverage, flag rates, and rep trends per program and across programs — in one view your clients never see.</p></div>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg><h3>Client-ready reporting</h3><p>Monthly program reports formatted for the carrier relationship — <b>the audit rigor that wins renewals</b>, generated instead of assembled by hand.</p></div>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><h3>After-hours FNOL add-on</h3><p>The same after-hours bot line your carrier clients ask about — offered per program, with each client's intake script and escalation rules.</p></div>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3z"/></svg><h3>Integration into your platform</h3><p>Audit briefs and FNOL captures post into your claims system — on the file, under the program's claim number, no new logins for adjusters.</p></div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section class="blk" id="roi">
+    <div class="calc">
+      <h2>Quantify leakage across your book</h2>
+      <p class="note">Your volumes, your numbers — this estimates exposure across programs, not our price.</p>
+      <div class="calc-row">
+        <div class="calc-head"><span class="calc-label">Monthly claims across all programs</span><b id="claimsVal">250</b></div>
+        <input type="range" min="50" max="2500" step="50" value="250" id="claimsSlider" oninput="updateLeakage()">
+      </div>
+      <div class="calc-row">
+        <div class="calc-head"><span class="calc-label">Average leakage per file</span><b id="leakageVal">Custom Pilot Assessment</b></div>
+        <input type="range" min="500" max="10000" step="100" value="2500" id="leakageSlider" oninput="updateLeakage()">
+      </div>
+      <div class="calc-out">
+        <div><div class="calc-label">Monthly capital leakage</div><div class="calc-val" id="monthlyLoss">Available via Pilot Inquiry</div></div>
+        <div><div class="calc-label">Annual recaptured savings</div><div class="calc-val green" id="annualSavings">Custom Quote on Request</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECURITY -->
+  <section class="blk" id="security">
+    <h2>IT &amp; security architecture</h2>
+    <p class="lead">Offline execution enclaves, zero third-party data transit, program-walled storage — the same architecture detailed on the <a href="/claims.html#security" style="color:var(--sap-d);font-weight:600">carrier page</a>, partitioned per client program for TPA operations.</p>
+  </section>
+
+  <!-- PILOT FORM -->
+  <div class="formcard" id="deploy">
+    <h2>Pilot it on one program</h2>
+    <p class="lead">Pick one carrier program, send 10 recorded calls and that client's rule sheet. We return a claim-by-claim audit against that program's own standard — white-label formatted, so you can show the client. Payment only after you've seen it.</p>
+    <form id="tpa-pilot-form">
+      <label>Corporate email address</label>
+      <input type="email" name="email" required placeholder="ops.director@yourtpa.com">
+      <label>TPA name</label>
+      <input type="text" name="company" required placeholder="Your TPA">
+      <label>Carrier programs serviced</label>
+      <select name="programs">
+        <option>1 – 5 programs</option>
+        <option>6 – 20 programs</option>
+        <option>20+ programs</option>
+      </select>
+      <button type="submit" class="btn" style="width:100%">Request the Program Pilot</button>
+      <p id="lead-status" role="status" style="display:none;margin-top:14px;padding:12px 14px;border-radius:10px;border:1px solid #e5e7eb;background:#fff;color:#172554"></p>
+    </form>
+    <p style="margin-top:12px;font-size:.9em">Prefer a direct line? Email <a href="mailto:service@aiagentangel.com">service@aiagentangel.com</a> or call <a href="tel:+14699166767">(469)&nbsp;916-6767</a>. <span lang="es">¿Prefiere una vía directa? Escriba a service@aiagentangel.com o llame al (469)&nbsp;916-6767.</span></p>
+    <script>
+    (function () {
+      var f = document.getElementById('tpa-pilot-form');
+      if (!f) return;
+      var s = document.getElementById('lead-status');
+      var FAIL = 'We could not reach our server just now — your request was NOT submitted. Email <a href="mailto:service@aiagentangel.com">service@aiagentangel.com</a> or call <a href="tel:+14699166767">(469)&nbsp;916-6767</a> and we will take it directly. <span lang="es">No pudimos contactar el servidor — su solicitud NO fue enviada. Escriba a service@aiagentangel.com o llame al (469)&nbsp;916-6767.</span>';
+      var OK = 'Received — we log every request and reply within 1 business day. Fastest path: call <a href="tel:+14699166767">(469)&nbsp;916-6767</a>. <span lang="es">Recibido — registramos cada solicitud y respondemos dentro de 1 día hábil. La vía más rápida: llame al (469)&nbsp;916-6767.</span>';
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var btn = f.querySelector('button[type=submit]');
+        btn.disabled = true;
+        var payload = {
+          form: 'tpa-program-pilot',
+          page: location.pathname,
+          email: f.querySelector('[name=email]').value.trim(),
+          company: f.querySelector('[name=company]').value.trim(),
+          programs: f.querySelector('[name=programs]').value,
+          language: document.documentElement.lang || 'en',
+          ts: new Date().toISOString()
+        };
+        fetch('/api/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        }).then(function (d) {
+          if (!d || d.ok !== true) throw new Error('bad response');
+          s.innerHTML = OK;
+          s.style.display = 'block';
+          f.reset();
+          btn.disabled = false;
+        }).catch(function () {
+          s.innerHTML = FAIL;
+          s.style.display = 'block';
+          btn.disabled = false;
+        });
+      });
+    })();
+    </script>
+  </div>
+
+</div>
+
+<footer>© 2026 AgentAngel.io™ · The Claims Audit Layer for TPA Operations · AxiRate™</footer>
+
+<script src="data:text/javascript;base64,"></script>
+<script>
+function updateLeakage() {
+  const claims = parseInt(document.getElementById('claimsSlider').value);
+  const leakage = parseInt(document.getElementById('leakageSlider').value);
+  document.getElementById('claimsVal').innerText = claims;
+  document.getElementById('leakageVal').innerText = '$' + leakage.toLocaleString();
+  const monthlyLoss = claims * leakage;
+  document.getElementById('monthlyLoss').innerText = '$' + monthlyLoss.toLocaleString();
+  document.getElementById('annualSavings').innerText = '$' + (monthlyLoss * 12).toLocaleString();
+}
+</script>
+</body>
+</html>

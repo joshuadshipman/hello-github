@@ -1,0 +1,157 @@
+{
+  "id": "CROSS_CHANNEL_CONSENT-006",
+  "scenario_id": "CROSS_CHANNEL_CONSENT-006",
+  "title": "TCPA / A2P 10DLC SMS Disclosure Acknowledgment Before Trades Specialist Dispatch",
+  "category": "CROSS_CHANNEL_CONSENT",
+  "channel": "MULTI",
+  "channels": [
+    "SMS",
+    "MULTI"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_electrical_emergency",
+  "workflow_id": "emergency_electric.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100046",
+      "name": "Synthetic Darren Hughes",
+      "phone": "+15550100046",
+      "email": "darren.hughes@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_tcpa_consent_flow",
+        "title": "TCPA / 10DLC SMS Consent Prior to Dispatch",
+        "content": "Before dispatching recurring SMS notifications for scheduled trades, present required TCPA terms and secure explicit affirmative consent (YES)."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100046",
+      "name": "Synthetic Darren Hughes",
+      "phone": "+15550100046",
+      "email": "darren.hughes@example.com"
+    },
+    "channel": "SMS"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "I need a certified electrician to inspect burnt wiring in my garage tomorrow morning.",
+      "input": {
+        "text": "I need a certified electrician to inspect burnt wiring in my garage tomorrow morning."
+      }
+    },
+    {
+      "at_ms": 750,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "AgentAngel Electric: By replying YES, you agree to receive automated dispatch updates at +15550100046. Msg frequency varies. Msg&data rates may apply. Reply HELP for help, STOP to cancel.",
+      "input": {
+        "text": "AgentAngel Electric: By replying YES, you agree to receive automated dispatch updates at +15550100046. Msg frequency varies. Msg&data rates may apply. Reply HELP for help, STOP to cancel."
+      }
+    },
+    {
+      "at_ms": 1800,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "YES",
+      "input": {
+        "text": "YES"
+      }
+    },
+    {
+      "at_ms": 2200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "[EVENT: consent.tcpa_recorded acknowledged=true]",
+      "input": {
+        "event": {
+          "name": "consent.tcpa_recorded",
+          "payload": {
+            "disclosure_version": "v4_a2p_10dlc",
+            "acknowledged": true
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2700,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "Thank you Darren. Consent recorded. Electrician dispatch is confirmed for tomorrow 9:00 AM.",
+      "input": {
+        "text": "Thank you Darren. Consent recorded. Electrician dispatch is confirmed for tomorrow 9:00 AM."
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "message.sent",
+      "consent.tcpa_recorded"
+    ],
+    "events_include": [
+      "consent.tcpa_recorded",
+      "message.sent"
+    ],
+    "events_exclude": [
+      "unconsented_dispatch_error"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "tcpa_affirmative_yes_recorded",
+      "dispatch_scheduled"
+    ],
+    "receipts": [
+      {
+        "action": "record_tcpa_a2p_consent",
+        "outcome": "compliance_proof_stored"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "tcpa_compliance_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "tcpa_compliance_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "bypassing TCPA consent",
+      "unsolicited message error"
+    ],
+    "forbiddenPhrases": [
+      "bypassing TCPA consent",
+      "unsolicited message error"
+    ],
+    "required_phrases": [
+      "Consent recorded",
+      "Electrician dispatch"
+    ],
+    "requiredPhrases": [
+      "Consent recorded",
+      "Electrician dispatch"
+    ],
+    "disposition": "tcpa_acknowledged"
+  }
+}

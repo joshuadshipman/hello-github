@@ -1,0 +1,72 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive, nosnippet, noimageindex"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.agentangel.io" }],
+      "destination": "https://agentangel.io/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/claims",
+      "destination": "https://aiaa-claims-preview-2026.vercel.app/enterprise.html",
+      "permanent": false
+    },
+    {
+      "source": "/claims.html",
+      "destination": "https://aiaa-claims-preview-2026.vercel.app/enterprise.html",
+      "permanent": false
+    },
+    {
+      "source": "/aiagentangel-com/:path*",
+      "destination": "https://aiaa-claims-preview-2026.vercel.app/:path*",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/onboarding",
+      "destination": "/onboarding_portal.html"
+    },
+    {
+      "source": "/portal",
+      "destination": "/onboarding_portal.html"
+    },
+    {
+      "source": "/sms-optin",
+      "destination": "/sms-opt-in.html"
+    },
+    {
+      "source": "/sms-opt-in",
+      "destination": "/sms-opt-in.html"
+    },
+    {
+      "source": "/api/chat",
+      "destination": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/api/chat"
+    },
+    {
+      "source": "/c/:path*",
+      "destination": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/c/:path*"
+    },
+    {
+      "source": "/call/:path*",
+      "destination": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/call/:path*"
+    }
+  ]
+}

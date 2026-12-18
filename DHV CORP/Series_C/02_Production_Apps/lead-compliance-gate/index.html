@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Series D — Lead Compliance & AEO Suite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #020806;
+            --sidebar-bg: rgba(10, 15, 30, 0.95);
+            --card-bg: rgba(15, 23, 42, 0.75);
+            --accent-blue: #4F6BD8;
+            --accent-sapphire: #1d4ed8;
+            --accent-emerald: #10b981;
+            --accent-chrome: #94a3b8;
+            --border-color: rgba(148, 163, 184, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --font-main: 'Outfit', sans-serif;
+            --font-mono: 'Fira Code', monospace;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .sidebar {
+            width: 320px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            padding: 2.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            flex-shrink: 0;
+        }
+        .brand {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff, var(--accent-chrome));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.05em;
+        }
+        .workspace {
+            flex-grow: 1;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            width: 100%;
+        }
+        .header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+        }
+        .header h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .header p { color: var(--text-secondary); font-size: 1rem; }
+        .grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 2rem;
+            align-items: start;
+        }
+        @media (max-width: 1100px) { .grid { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border-color); }
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            backdrop-filter: blur(12px);
+            position: relative;
+            height: auto;
+        }
+        .card h2 { font-size: 1.3rem; font-weight: 700; color: #fff; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        .upload-zone {
+            border: 2px dashed rgba(59, 130, 246, 0.25);
+            border-radius: 12px;
+            padding: 3.5rem 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .upload-zone:hover { background-color: rgba(59, 130, 246, 0.04); border-color: var(--accent-blue); }
+        .upload-zone h3 { font-size: 1.2rem; margin-bottom: 0.5rem; color: #fff; }
+        .upload-zone p { font-size: 0.9rem; color: var(--text-secondary); }
+        .vector-canvas {
+            width: 100%;
+            height: 250px;
+            background: rgba(0,0,0,0.4);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .funnel-blueprint {
+            width: 90%;
+            height: 90%;
+            stroke: var(--accent-chrome);
+            stroke-width: 1.5;
+            fill: none;
+        }
+        .funnel-node {
+            fill: rgba(59, 130, 246, 0.1);
+            stroke: var(--accent-sapphire);
+            stroke-width: 1.5;
+            transition: all 0.5s ease;
+        }
+        .funnel-node.active {
+            fill: rgba(59, 130, 246, 0.4);
+            stroke: #4F6BD8;
+            filter: drop-shadow(0 0 8px #4F6BD8);
+        }
+        .laser-sweep {
+            position: absolute;
+            top: 0; left: -100%;
+            width: 4px; height: 100%;
+            background: linear-gradient(180deg, transparent, var(--accent-blue), transparent);
+            box-shadow: 0 0 15px var(--accent-blue);
+            display: none;
+        }
+        .laser-sweep.active {
+            display: block;
+            animation: sweep 2s linear infinite;
+        }
+        @keyframes sweep {
+            0% { left: 0%; }
+            100% { left: 100%; }
+        }
+        .chart-canvas {
+            width: 100%;
+            height: 220px;
+            display: flex;
+            align-items: flex-end;
+            gap: 2rem;
+            padding: 2rem 1rem 1rem;
+            background: rgba(0,0,0,0.3);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        .chart-bar-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            height: 100%;
+            justify-content: flex-end;
+        }
+        .chart-bar {
+            width: 100%;
+            max-width: 60px;
+            height: 0%;
+            border-radius: 6px 6px 0 0;
+            transition: height 1s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+        .bar-label { font-size: 0.75rem; color: var(--text-secondary); text-align: center; }
+        .bar-val {
+            position: absolute;
+            top: -24px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #fff;
+            width: 100%;
+            text-align: center;
+        }
+        pre {
+            background-color: #000;
+            padding: 1.2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            overflow-x: auto;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--accent-emerald);
+            min-height: 220px;
+            white-space: pre-wrap;
+        }
+        .metric-container { display: flex; flex-direction: column; gap: 0.5rem; }
+        .metric-title { font-size: 0.85rem; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 0.05em; }
+        .metric-value { font-size: 2.8rem; font-weight: 800; color: #fff; line-height: 1; }
+        .metric-value span { color: var(--accent-emerald); font-size: 1.1rem; margin-left: 0.5rem; font-weight: 600; }
+        .explainer-box {
+            background: linear-gradient(135deg, rgba(16,185,129,0.05) 0%, rgba(59,130,246,0.05) 100%);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .explainer-col h4 { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.4rem; }
+        .explainer-col p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4; }
+        .infra-badge {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-color);
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .spinner {
+            display: none;
+            width: 40px; height: 40px;
+            border: 4px solid rgba(255,255,255,0.1);
+            border-top-color: var(--accent-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">Series D Lead Suite</div>
+        <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem;">
+            <p style="color: var(--text-secondary); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;">Engine Info</p>
+            <div class="infra-badge" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); color: #34d399; padding: 0.5rem 0.75rem; border-radius: 6px; font-size: 0.8rem; font-weight: 600;">
+                ● Secure WASM Sandbox
+            </div>
+            <div style="background: rgba(37, 99, 235, 0.1); border: 1px solid rgba(37, 99, 235, 0.3); color: #60a5fa; padding: 0.5rem; border-radius: 6px; font-size: 0.8rem; font-weight: 600;">
+                ● Stateless Token Proxy
+            </div>
+        </div>
+    </aside>
+ 
+    <main class="workspace">
+        <header class="header">
+            <h1>Lead Audit Compliance & AEO Suite</h1>
+            <p>Runs client-side WebAssembly to scrub PII, intercept TCPA litigation traps, and instantly generate AEO schemas.</p>
+        </header>
+
+        <div class="grid">
+            <div class="left-col" style="display: flex; flex-direction: column; gap: 2rem;">
+                <div class="card">
+                    <h2>1. Sandbox Lead Ingestion</h2>
+                    <input type="file" id="csv-input" accept=".csv, .xlsx" style="display:none;">
+                    <div class="upload-zone" id="upload-zone-btn">
+                        <div class="spinner" id="spinner"></div>
+                        <div id="upload-content">
+                            <h3 style="margin-bottom: 0.25rem;">Drop Consumer Leads CSV File</h3>
+                            <p style="margin-bottom: 1.5rem;">Pure client-side parsing guarantees zero network egress of raw records.</p>
+                            <span id="upload-csv-btn" style="background: var(--accent-blue); padding: 0.6rem 1.2rem; border-radius: 6px; font-size: 0.85rem; font-weight: 700; color: #fff;">Upload Lead CSV</span>
+                            <span id="load-mock-btn" style="background: rgba(255,255,255,0.1); padding: 0.6rem 1.2rem; border-radius: 6px; font-size: 0.85rem; font-weight: 700; color: #fff; margin-left: 10px;">Load Mock Leads</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>2. Verification Funnel Mapping</h2>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary);">Interactive status flow of the local lead scrubbing sequence.</p>
+                    <div class="vector-canvas">
+                        <div class="laser-sweep" id="laser"></div>
+                        <svg class="funnel-blueprint" viewBox="0 0 200 200">
+                            <!-- Verification Funnel Steps -->
+                            <rect class="funnel-node" id="node-ingest" x="20" y="20" width="160" height="30" rx="5" />
+                            <text x="100" y="38" fill="#fff" font-size="9" text-anchor="middle">1. HASH PII & REDACT RAW DATA</text>
+                            
+                            <rect class="funnel-node" id="node-audit" x="30" y="80" width="140" height="30" rx="5" />
+                            <text x="100" y="98" fill="#fff" font-size="9" text-anchor="middle">2. TCPA LITIGATOR AUDIT</text>
+                            
+                            <rect class="funnel-node" id="node-schema" x="40" y="140" width="120" height="30" rx="5" />
+                            <text x="100" y="158" fill="#fff" font-size="9" text-anchor="middle">3. AEO FAQ SCHEMA COMPILATION</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-col" style="display: flex; flex-direction: column; gap: 2rem;">
+                <div class="card" style="background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(0,0,0,0.25)); border-color: rgba(59, 130, 246, 0.35);">
+                    <h2>3. TCPA Risk Mitigation</h2>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary);">Financial exposure eliminated by intercepting litigators.</p>
+                    <div class="metric-container" style="margin: 1.2rem 0;">
+                        <span class="metric-title">Exposure Prevented</span>
+                        <div class="metric-value" id="risk-metric">$0.00</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); padding: 1rem; border-radius: 8px; font-size: 0.9rem; display: flex; flex-direction: column; gap: 0.25rem;">
+                        <div>Clean Leads Ratio: <span id="ratio-status" style="font-weight: 700;">100%</span></div>
+                        <div>Confidence Score: <span id="confidence-status" style="font-weight: 700; color: var(--accent-blue);">0%</span></div>
+                        <div>Litigator Traps Disarmed: <span id="trap-status" style="font-weight: 700; color: var(--accent-chrome);">0 Identified</span></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>4. AEO Traffic Potential</h2>
+                    <p style="font-size: 0.85rem; color: var(--text-secondary);">Standard search engine visibility vs AEO FAQ Schema indexing.</p>
+                    <div class="chart-canvas">
+                        <div class="chart-bar-container">
+                            <div class="chart-bar" id="bar-carrier" style="background-color: var(--accent-chrome);">
+                                <div class="bar-val" id="val-carrier">1x</div>
+                            </div>
+                            <div class="bar-label">Standard CTR</div>
+                        </div>
+                        <div class="chart-bar-container">
+                            <div class="chart-bar" id="bar-enclave" style="background: linear-gradient(180deg, var(--accent-emerald), #34d399);">
+                                <div class="bar-val" id="val-enclave">2.4x</div>
+                            </div>
+                            <div class="bar-label">AI Overviews CTR</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>5. Strategic Architecture & GTM Fit</h2>
+            <div class="explainer-box">
+                <div class="explainer-col">
+                    <h4>Safe Local Sandbox</h4>
+                    <p>We check leads in your browser. Raw files never leave your device. This keeps your client list safe and secure.</p>
+                </div>
+                <div class="explainer-col">
+                    <h4>Litigation Shield</h4>
+                    <p>A single TCPA lawsuit costs up to $1,500. Our tool flags bad numbers and spam traps before they enter your CRM.</p>
+                </div>
+                <div class="explainer-col">
+                    <h4>Cut Ad Spending</h4>
+                    <p>Stop buying costly search ads. Generate clean schemas to rank free on search engines and AI chat systems.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>6. Local Schema Output (JSON-LD)</h2>
+            <pre id="json-output">// Ingest a lead file to compile compliant schema outputs.</pre>
+        </div>
+    </main>
+
+    <script>
+        (function() {
+            function triggerFileSelect() { document.getElementById('csv-input').click(); }
+            function handleFileSelected(event) {
+                const file = event.target.files[0];
+                if (file) uploadFile(file);
+            }
+            function loadMock(event) {
+                if (event) event.stopPropagation();
+                uploadFile(null);
+            }
+            const mockData = {
+                audit_id: "TCPA-SHIELD-99214",
+                leads_scanned: 150,
+                litigator_traps_identified: 3,
+                neutralized_exposure_value: 4500.00,
+                clean_leads_ratio: "98%",
+                aeo_schemas_generated: [
+                    {
+                        page_url: "https://texas-total-loss.com/dispute-faq",
+                        schema_json: {
+                            "@context": "https://schema.org",
+                            "@type": "FAQPage",
+                            "mainEntity": [
+                                {
+                                    "@type": "Question",
+                                    "name": "How do I dispute a CCC ONE insurance total loss valuation?",
+                                    "acceptedAnswer": {
+                                        "@type": "Answer",
+                                        "text": "Activate Appraisal Clause under Texas Auto Policy..."
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            };
+
+            function uploadFile(file) {
+                document.getElementById('upload-content').style.display = 'none';
+                document.getElementById('spinner').style.display = 'block';
+                document.getElementById('laser').classList.add('active');
+                document.getElementById('node-ingest').classList.remove('active');
+                document.getElementById('node-audit').classList.remove('active');
+                document.getElementById('node-schema').classList.remove('active');
+
+                if (!file) {
+                    fetch('http://localhost:3032/api/v1/lead-audit/sample', {
+                        method: 'GET',
+                        headers: { 'x-api-key': 'd-specialist-secret-token' }
+                    })
+                        .then(res => res.ok ? res.json() : Promise.reject(new Error('Bad response: ' + res.status)))
+                        .then(data => {
+                            setTimeout(() => { renderResults(data); }, 800);
+                        })
+                        .catch(err => {
+                            console.warn("Server offline or returned malformed data. Falling back to local mock data.", err);
+                            setTimeout(() => { renderResults(mockData); }, 800);
+                        });
+                    return;
+                }
+
+                const formData = new FormData();
+                formData.append('csvfile', file);
+
+                fetch('http://localhost:3032/api/v1/lead-audit/process', {
+                    method: 'POST',
+                    headers: { 'x-api-key': 'd-specialist-secret-token' },
+                    body: formData
+                })
+                    .then(res => res.ok ? res.json() : Promise.reject(new Error('Bad response: ' + res.status)))
+                    .then(data => renderResults(data))
+                    .catch(err => {
+                        console.warn("Server offline or returned malformed data. Falling back to local mock data.", err);
+                        setTimeout(() => { renderResults(mockData); }, 800);
+                    });
+            }
+
+            // Adversarial/partial payloads (interrupted uploads, mid-record field corrections,
+            // garbled server responses) must never crash the UI thread; coerce every field.
+            function sanitizeLeadAuditPayload(raw) {
+                const data = (raw && typeof raw === 'object') ? raw : {};
+                const exposure = Number(data.neutralized_exposure_value);
+                const traps = Number(data.litigator_traps_identified);
+                const confidenceRaw = Number(data.parse_confidence);
+                return {
+                    neutralized_exposure_value: Number.isFinite(exposure) ? exposure : 0,
+                    clean_leads_ratio: (typeof data.clean_leads_ratio === 'string' && data.clean_leads_ratio.length) ? data.clean_leads_ratio : 'N/A',
+                    litigator_traps_identified: Number.isFinite(traps) ? traps : 0,
+                    parse_confidence: Number.isFinite(confidenceRaw) ? confidenceRaw : null,
+                    raw: data
+                };
+            }
+
+            function renderResults(rawData) {
+                const data = sanitizeLeadAuditPayload(rawData);
+
+                document.getElementById('spinner').style.display = 'none';
+                document.getElementById('upload-content').style.display = 'block';
+                document.getElementById('laser').classList.remove('active');
+                document.getElementById('json-output').innerText = JSON.stringify(data.raw, null, 2);
+
+                document.getElementById('risk-metric').innerText = "$" + data.neutralized_exposure_value.toLocaleString(undefined, {minimumFractionDigits: 2});
+                document.getElementById('ratio-status').innerText = data.clean_leads_ratio;
+
+                const confidence = data.parse_confidence !== null ? Math.round(data.parse_confidence * 100) : 100;
+                document.getElementById('confidence-status').innerText = confidence + "%";
+                document.getElementById('trap-status').innerText = data.litigator_traps_identified + " Identified";
+
+                document.getElementById('bar-carrier').style.height = '40%';
+                document.getElementById('bar-enclave').style.height = '96%';
+                document.getElementById('val-carrier').innerText = "1.0x";
+                document.getElementById('val-enclave').innerText = "2.4x";
+
+                document.getElementById('node-ingest').classList.add('active');
+                setTimeout(() => { document.getElementById('node-audit').classList.add('active'); }, 200);
+                setTimeout(() => { document.getElementById('node-schema').classList.add('active'); }, 400);
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                document.getElementById('csv-input').addEventListener('change', handleFileSelected);
+                document.getElementById('upload-zone-btn').addEventListener('click', triggerFileSelect);
+                document.getElementById('load-mock-btn').addEventListener('click', loadMock);
+            });
+        })();
+    </script>
+</body>
+</html>

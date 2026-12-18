@@ -1,0 +1,42 @@
+{
+  "engine": "axirate-document-chase/1.0.0",
+  "generated_at": "2026-07-30T18:01:26.908Z",
+  "claim_id": "CLM-2026-0789",
+  "total_required_docs": 4,
+  "missing_docs_count": 2,
+  "chase_status": "CHASE_ACTIVE",
+  "missing_documents": [
+    {
+      "document_key": "police_report",
+      "label": "Police Accident Report",
+      "priority": "HIGH",
+      "status": "PENDING_REQUEST"
+    },
+    {
+      "document_key": "repair_estimate",
+      "label": "Itemized Repair Estimate / Shop Quote",
+      "priority": "HIGH",
+      "status": "PENDING_REQUEST"
+    }
+  ],
+  "outbound_webhooks": [
+    {
+      "event": "CLAIM_DOCUMENT_CHASE_REQUESTED",
+      "claim_id": "CLM-2026-0789",
+      "recipient_type": "POLICYHOLDER",
+      "recipient_phone": "555-019-2831",
+      "document_type": "police_report",
+      "message": "DHV Claims Notice: Please submit your Police Accident Report for Claim #CLM-2026-0789 to expedite processing.",
+      "webhook_target": "POST /api/webhooks/document-chase"
+    },
+    {
+      "event": "CLAIM_DOCUMENT_CHASE_REQUESTED",
+      "claim_id": "CLM-2026-0789",
+      "recipient_type": "POLICYHOLDER",
+      "recipient_phone": "555-019-2831",
+      "document_type": "repair_estimate",
+      "message": "DHV Claims Notice: Please submit your Itemized Repair Estimate / Shop Quote for Claim #CLM-2026-0789 to expedite processing.",
+      "webhook_target": "POST /api/webhooks/document-chase"
+    }
+  ]
+}

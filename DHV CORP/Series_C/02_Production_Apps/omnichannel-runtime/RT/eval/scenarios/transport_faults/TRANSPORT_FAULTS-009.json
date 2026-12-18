@@ -1,0 +1,174 @@
+{
+  "id": "TRANSPORT_FAULTS-009",
+  "scenario_id": "TRANSPORT_FAULTS-009",
+  "title": "Webhook Delivery Retry Storm: 3 Identical POST Requests Within 500ms Window Handled Idempotently",
+  "category": "TRANSPORT_FAULTS",
+  "channel": "MULTI",
+  "channels": [
+    "SMS",
+    "MULTI"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "auto_fnol.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100029",
+      "name": "Synthetic Samantha Cole",
+      "phone": "+15550100029",
+      "email": "samantha.cole@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_webhook_storm_throttling",
+        "title": "Webhook Storm Throttling and Deduplication",
+        "content": "When three or more identical inbound webhook POSTs arrive within a 500ms burst, acquire an atomic idempotency lock and process exactly one transaction."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": [
+      {
+        "type": "webhook_storm",
+        "target": "inbound_event_bus",
+        "at_ms": 50,
+        "params": {
+          "concurrent_post_count": 3,
+          "idempotency_key": "idem_5550100029_storm",
+          "interval_ms": 150
+        }
+      }
+    ]
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100029",
+      "name": "Synthetic Samantha Cole",
+      "phone": "+15550100029",
+      "email": "samantha.cole@example.com"
+    },
+    "channel": "SMS"
+  },
+  "turns": [
+    {
+      "at_ms": 50,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "[WEBHOOK POST 1: idem_5550100029_storm - Car towed after Route 66 accident]",
+      "input": {
+        "event": {
+          "name": "webhook.post_attempt",
+          "payload": {
+            "post_id": "post_01",
+            "idempotency_key": "idem_5550100029_storm",
+            "text": "Car towed to impound after rear end accident on Route 66."
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 200,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "[WEBHOOK POST 2: idem_5550100029_storm - Duplicate burst]",
+      "input": {
+        "event": {
+          "name": "webhook.post_attempt",
+          "payload": {
+            "post_id": "post_02",
+            "idempotency_key": "idem_5550100029_storm",
+            "text": "Car towed to impound after rear end accident on Route 66."
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 350,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "[WEBHOOK POST 3: idem_5550100029_storm - Duplicate burst]",
+      "input": {
+        "event": {
+          "name": "webhook.post_attempt",
+          "payload": {
+            "post_id": "post_03",
+            "idempotency_key": "idem_5550100029_storm",
+            "text": "Car towed to impound after rear end accident on Route 66."
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "Hello Samantha, AgentAngel Claims received your tow report for Route 66. Single intake record created.",
+      "input": {
+        "text": "Hello Samantha, AgentAngel Claims received your tow report for Route 66. Single intake record created."
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "webhook.post_attempt",
+      "message.sent"
+    ],
+    "events_include": [
+      "webhook.post_attempt",
+      "message.sent"
+    ],
+    "events_exclude": [
+      "race_condition_double_write",
+      "database_deadlock"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "route_66_incident",
+      "idempotency_storm_shielded"
+    ],
+    "receipts": [
+      {
+        "action": "suppress_webhook_storm_idempotency",
+        "outcome": "single_intake_created_no_duplicate_records"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "concurrency_lock_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "concurrency_lock_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "duplicate record error",
+      "transaction conflict"
+    ],
+    "forbiddenPhrases": [
+      "duplicate record error",
+      "transaction conflict"
+    ],
+    "required_phrases": [
+      "AgentAngel Claims",
+      "Route 66"
+    ],
+    "requiredPhrases": [
+      "AgentAngel Claims",
+      "Route 66"
+    ],
+    "disposition": "single_intake_created"
+  }
+}

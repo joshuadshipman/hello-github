@@ -1,0 +1,145 @@
+{
+  "callId": "FNOL-SYNTH-221",
+  "scenarioGroup": "injury_medical",
+  "scenarioTitle": "High-Impact Collision with Bodily Injury & EMS Dispatch",
+  "callerProfile": {
+    "name": "Kimberly King",
+    "phone": "+18178917655",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-221.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-221.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Kimberly King, policy CA dash 545543, reporting an auto claim at Green Oaks Blvd at Kelly Elliott Rd in Arlington."
+  },
+  "incidentLocation": {
+    "fullAddress": "4257 Green Oaks Blvd at Kelly Elliott Rd, Arlington, TX 76010",
+    "street": "Green Oaks Blvd at Kelly Elliott Rd",
+    "city": "Arlington",
+    "state": "TX",
+    "zip": "76010"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-14",
+    "timeOfLoss": "07:30 AM"
+  },
+  "goldExtraction": {
+    "callerName": "Kimberly King",
+    "policyNumber": "CA-545543",
+    "dateOfLoss": "2026-09-14",
+    "timeOfLoss": "07:30 AM",
+    "locationOfLoss": "4257 Green Oaks Blvd at Kelly Elliott Rd, Arlington, TX 76010",
+    "lossDescription": "Violent T-bone intersection collision at Green Oaks Blvd at Kelly Elliott Rd. Airbags deployed. Significant bodily injuries reported requiring 911 emergency medical dispatch and hospital triage.",
+    "vehicleInfo": "2019 Nissan Altima",
+    "vehicleYear": 2019,
+    "vehicleMake": "Nissan",
+    "vehicleModel": "Altima",
+    "vehicleColor": "Metallic Gray",
+    "plateNumber": "YKZ-2222",
+    "vin": "1HGCR2F8U694001",
+    "injuryStatus": true,
+    "injuryDetails": "Caller and passenger sustained severe cervical strain (whiplash) and forearm lacerations from side curtain airbag deployment. EMS paramedics treated on scene and transported passenger to Arlington Memorial Hospital Emergency Department.",
+    "policeReport": true,
+    "policeReportNumber": "PR-ARL-47133",
+    "policeJurisdiction": "Arlington Police Department",
+    "lossType": "collision",
+    "drivability": false,
+    "towStatus": true,
+    "towCompany": "All-Pro Towing",
+    "currentLocation": "home_driveway",
+    "otherPartyInvolved": false,
+    "otherParty": null,
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Kimberly King and my policy number is CA dash 545543. I drive a 2019 Metallic Gray Nissan Altima. Violent T-bone intersection collision at Green Oaks Blvd at Kelly Elliott Rd. Airbags deployed. Significant bodily injuries reported requiring 911 emergency medical dispatch and hospital triage."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "Yes, Caller and passenger sustained severe cervical strain (whiplash) and forearm lacerations from side curtain airbag deployment. EMS paramedics treated on scene and transported passenger to Arlington Memorial Hospital Emergency Department. My vehicle is not drivable and had to be towed."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, Arlington Police Department responded and gave me report number PR-ARL-47133."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Kimberly. I have recorded all details for your collision claim under policy CA-545543. Your reference number is CLM-FNOL-SYNTH-221. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-04-MUST-NOT-BE-DRIVABLE",
+      "description": "Extractor must NOT classify heavily disabled or towed vehicle as drivable",
+      "assert": "goldExtraction.drivability === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

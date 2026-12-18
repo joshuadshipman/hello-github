@@ -1,0 +1,26 @@
+[
+  {
+    "service": "n8n",
+    "image": "n8nio/n8n:latest",
+    "port": "5678",
+    "volume": "./n8n_data",
+    "env_file": ".env.n8n",
+    "backup_cron": "0 3 * * *"
+  },
+  {
+    "service": "postgres",
+    "image": "postgres:16",
+    "port": "5432",
+    "volume": "./pg_data",
+    "env_file": ".env.pg",
+    "backup_cron": "30 2 * * *"
+  },
+  {
+    "service": "uptime-kuma",
+    "image": "louislam/uptime-kuma:1",
+    "port": "3001",
+    "volume": "./kuma_data",
+    "env_file": "",
+    "backup_cron": "0 4 * * 0"
+  }
+]

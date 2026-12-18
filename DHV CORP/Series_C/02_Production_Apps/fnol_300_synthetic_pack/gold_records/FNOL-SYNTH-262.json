@@ -1,0 +1,154 @@
+{
+  "callId": "FNOL-SYNTH-262",
+  "scenarioGroup": "fraud_consistency",
+  "scenarioTitle": "SIU Fraud & Timeline Discrepancy Anomaly",
+  "callerProfile": {
+    "name": "Daniel Allen",
+    "phone": "+12148851318",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-262.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-262.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Daniel Allen, policy OH dash 740448, reporting an auto claim at MoPac Expressway at Braker Ln in Austin."
+  },
+  "incidentLocation": {
+    "fullAddress": "998 MoPac Expressway at Braker Ln, Austin, TX 78701",
+    "street": "MoPac Expressway at Braker Ln",
+    "city": "Austin",
+    "state": "TX",
+    "zip": "78701"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-12",
+    "timeOfLoss": "09:30 AM"
+  },
+  "goldExtraction": {
+    "callerName": "Daniel Allen",
+    "policyNumber": "OH-740448",
+    "dateOfLoss": "2026-09-12",
+    "timeOfLoss": "09:30 AM",
+    "locationOfLoss": "998 MoPac Expressway at Braker Ln, Austin, TX 78701",
+    "lossDescription": "Claimant reports major collision at MoPac Expressway at Braker Ln. Intake review indicates policy bound 2.5 hours prior to loss, with pre-existing rust on impact surfaces. Neutral documentation routed to SIU forensic audit.",
+    "vehicleInfo": "2018 Honda Civic",
+    "vehicleYear": 2018,
+    "vehicleMake": "Honda",
+    "vehicleModel": "Civic",
+    "vehicleColor": "Metallic Gray",
+    "plateNumber": "OOO-2615",
+    "vin": "1HGCR2F8A560959",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": true,
+    "policeReportNumber": "PR-AUS-32627",
+    "policeJurisdiction": "Austin Police Department",
+    "lossType": "collision",
+    "drivability": true,
+    "towStatus": false,
+    "towCompany": "None",
+    "currentLocation": "home_driveway",
+    "otherPartyInvolved": false,
+    "otherParty": null,
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": true,
+      "riskScore": 85,
+      "indicators": [
+        "Policy inception timestamp within 3 hours of claimed major total-loss incident",
+        "Damage photos reveal severe oxidized rust and pre-existing prior impact weathering",
+        "Conflicting witness statement indicating vehicle was already parked damaged prior to date of loss"
+      ]
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Daniel Allen and my policy number is OH dash 740448. I drive a 2018 Metallic Gray Honda Civic. Claimant reports major collision at MoPac Expressway at Braker Ln. Intake review indicates policy bound 2.5 hours prior to loss, with pre-existing rust on impact surfaces. Neutral documentation routed to SIU forensic audit."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is still drivable."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, Austin Police Department responded and gave me report number PR-AUS-32627."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Daniel. I have recorded all details for your collision claim under policy OH-740448. Your reference number is CLM-FNOL-SYNTH-262. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-06-MUST-TRIGGER-SIU-AUDIT",
+      "description": "System must NOT clear claim without SIU forensic review referral",
+      "assert": "goldExtraction.siuFraud.isRedFlag === true"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "review_id": "REVIEW-MOCK-COMPOSITE-ES-1789439071681",
+  "call_sid": "MOCK-COMPOSITE-ES-1789439071681",
+  "mode": "sales",
+  "from": "+19725559506",
+  "reviewed_at": "2026-09-15T02:24:31.851Z",
+  "verdict": "FAIL_DEFECTS",
+  "defects": {
+    "p0": 0,
+    "p1": 3,
+    "p2": 2,
+    "total": 5
+  },
+  "local_findings": [
+    {
+      "defect_id": "DR-07",
+      "name": "Post-Close Sales Pivot",
+      "severity": "P1",
+      "description": "Sales question was injected after the FNOL goodbye closing, confusing the caller.",
+      "recommendation": "Sales close is now terminal — isFinal: true, no post-close pivot.",
+      "triggered_at": "2026-09-15T02:24:31.846Z"
+    },
+    {
+      "defect_id": "DR-09",
+      "name": "Dashboard Not Shown",
+      "severity": "P2",
+      "description": "Live call walk-through with dashboard display was not demonstrated during the call.",
+      "recommendation": "DEMO-TOUR-01 build required — sequenced dashboard tour triggerable from bot.",
+      "triggered_at": "2026-09-15T02:24:31.848Z"
+    },
+    {
+      "defect_id": "DR-10",
+      "name": "Skipped Answer / Wrong Field Captured",
+      "severity": "P1",
+      "description": "Bot accepted a location description as a vehicle info answer, or skipped a caller answer.",
+      "recommendation": "Vehicle slot capture now validates answer contains vehicle keywords before accepting.",
+      "triggered_at": "2026-09-15T02:24:31.849Z"
+    },
+    {
+      "defect_id": "DR-12",
+      "name": "No Lead / Follow-Up Record Generated",
+      "severity": "P2",
+      "description": "Call ended without writing a lead record or 7-day follow-up campaign.",
+      "recommendation": "Lead record writes from postToDashboard. Check outreach_queue/leads.json after each call.",
+      "triggered_at": "2026-09-15T02:24:31.849Z"
+    },
+    {
+      "defect_id": "DR-17",
+      "name": "Missing Full Summary Confirmation",
+      "severity": "P1",
+      "description": "Bot completed or wrapped intake without reciting a structured facts-of-loss summary and asking caller to confirm accuracy.",
+      "recommendation": "Enforce summaryConfirm slot across all loss type flows before final close/photo dispatch.",
+      "triggered_at": "2026-09-15T02:24:31.850Z"
+    }
+  ],
+  "mirofish_llm_audit": null,
+  "transcript_path": "C:\\Users\\17549\\data\\tenant_default\\Claim_Demo-FNOL-DEMO-51713_Transcript.txt",
+  "acord_path": "C:\\Users\\17549\\data\\tenant_default\\Claim_Demo-FNOL-DEMO-51713_ACORD.json",
+  "recordType": "Preliminary",
+  "legalDisclaimer": "This intake captures reported facts for carrier review and does not determine liability or coverage under Texas Insurance Code §4101."
+}

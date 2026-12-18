@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Omnichannel Skill",
+  "type": "object",
+  "required": [
+    "skill_id",
+    "tenant_id",
+    "name",
+    "category"
+  ],
+  "properties": {
+    "skill_id": {
+      "type": "string",
+      "pattern": "^skl_[a-zA-Z0-9]+$"
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "LANGUAGE",
+        "TRADE",
+        "TIER",
+        "SPECIALTY"
+      ]
+    },
+    "description": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

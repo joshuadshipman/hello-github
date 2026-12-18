@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AxiRate™ Live Telephony & Sales Demo Intelligence — Dual View (Mobile & Desktop)</title>
+  <style>
+    :root {
+      --bg: #CFD8E8;
+      --card: #DCE4F2;
+      --navy: #0F1E4A;
+      --blue: #4F6BD8;
+      --blue-dark: #1D4ED8;
+      --blue-light: #EFF6FF;
+      --text: #1F2937;
+      --muted: #6B7280;
+      --border: #E5E7EB;
+      --border-dark: #D1D5DB;
+      --green: #059669;
+      --green-bg: #ECFDF5;
+      --amber: #D97706;
+      --amber-bg: #FEF3C7;
+      --red: #F59E0B;
+      --red-bg: #FEE2E2;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font); }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* Top Master Switcher Bar */
+    .master-nav {
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      background: var(--blue);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #fff;
+      font-size: 16px;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .brand-title span { color: #60A5FA; }
+    .brand-sub { font-size: 11px; color: #93C5FD; }
+
+    .view-toggles {
+      display: flex;
+      background: rgba(255,255,255,0.1);
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+    .view-btn {
+      background: transparent;
+      border: none;
+      color: #D1D5DB;
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .view-btn:hover { color: #fff; }
+    .view-btn.active {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    }
+    .view-btn svg { width: 16px; height: 16px; stroke-width: 2; }
+
+    /* Two-Domain CRO Conversion CTAs (always visible in sticky nav = 1 click to convert) */
+    .cta-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cta-domain-label {
+      font-size: 10px;
+      color: #93C5FD;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: none;
+    }
+    .cta-primary, .cta-secondary {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .cta-primary {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+    }
+    .cta-primary:hover { transform: scale(1.03); box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+    .cta-secondary {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .cta-secondary:hover { background: rgba(255,255,255,0.18); }
+    @media (max-width: 860px) {
+      .master-nav { flex-wrap: wrap; row-gap: 10px; }
+      .cta-group { width: 100%; justify-content: flex-end; }
+    }
+
+    /* Main Container */
+    .viewport-container {
+      flex: 1;
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    /* Views */
+    .view-panel { display: none; width: 100%; max-width: 1200px; animation: fadeIn 0.25s ease-in-out; }
+    .view-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* =========================================================================
+       VIEW 1: DESKTOP / COMPUTER DEMO
+       ========================================================================= */
+    .desktop-header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .desktop-heading h1 { font-size: 24px; color: var(--navy); font-weight: 800; }
+    .desktop-heading p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+    .kpi-row { display: flex; gap: 16px; flex-wrap: wrap; }
+    .kpi-chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 10px;
+      text-align: right;
+    }
+    .kpi-chip .val { font-size: 18px; font-weight: 800; color: var(--navy); }
+    .kpi-chip .lbl { font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+    .desktop-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+    }
+    @media (max-width: 900px) {
+      .desktop-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      margin-bottom: 20px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+    .badge-excellent { background: var(--green-bg); color: var(--green); border: 1px solid #A7F3D0; }
+    .badge-emergency { background: var(--red-bg); color: var(--red); border: 1px solid #FECACA; }
+    .badge-info { background: var(--blue-light); color: var(--blue); border: 1px solid #BFDBFE; }
+
+    /* Audio Player Component */
+    .audio-player-box {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+    .audio-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #93C5FD;
+    }
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .play-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--blue);
+      border: none;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s;
+    }
+    .play-btn:hover { transform: scale(1.05); }
+    .audio-bar-track {
+      flex: 1;
+      height: 6px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 3px;
+      position: relative;
+      cursor: pointer;
+    }
+    .audio-bar-fill {
+      height: 100%;
+      width: 45%;
+      background: var(--blue);
+      border-radius: 3px;
+    }
+    .audio-time { font-size: 12px; color: #D1D5DB; font-family: ui-monospace, monospace; }
+
+    /* Transcript Stream */
+    .transcript-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 6px;
+    }
+    .turn-bubble {
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+    .turn-caller {
+      background: var(--blue-light);
+      border-left: 4px solid var(--blue);
+      color: #1E3A8A;
+      margin-right: 32px;
+    }
+    .turn-angel {
+      background: #CFD8E8;
+      border-left: 4px solid var(--navy);
+      color: var(--navy);
+      margin-left: 32px;
+    }
+    .turn-matthew {
+      background: #FEF3C7;
+      border-left: 4px solid var(--amber);
+      color: #78350F;
+      margin-left: 20px;
+      margin-right: 20px;
+    }
+    .speaker-tag {
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Forensics & Spec Data */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .data-table tr { border-bottom: 1px solid var(--border); }
+    .data-table tr:last-child { border-bottom: none; }
+    .data-table td { padding: 10px 8px; vertical-align: top; }
+    .data-table td.label { color: var(--muted); width: 38%; font-weight: 500; }
+    .data-table td.value { color: var(--text); font-weight: 600; }
+
+    /* =========================================================================
+       VIEW 2: MOBILE PWA DEMO (iPhone Device Mockup)
+       ========================================================================= */
+    .phone-wrapper {
+      display: flex;
+      justify-content: center;
+      padding: 10px 0;
+    }
+    .iphone-frame {
+      width: 390px;
+      height: 800px;
+      background: #000;
+      border-radius: 50px;
+      padding: 12px;
+      box-shadow: 0 25px 60px -15px rgba(0,0,0,0.35), 0 0 0 1px rgba(0,0,0,0.1);
+      position: relative;
+    }
+    .iphone-screen {
+      width: 100%;
+      height: 100%;
+      background: #0B1120;
+      border-radius: 40px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      color: #F8FAFC;
+      position: relative;
+    }
+    /* Dynamic Island */
+    .dynamic-island {
+      width: 120px;
+      height: 28px;
+      background: #000;
+      border-radius: 20px;
+      position: sticky;
+      top: 10px;
+      margin: 0 auto;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #38BDF8;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      background: #22C55E;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    /* PWA Inner Header */
+    .pwa-header {
+      padding: 16px 18px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1E293B;
+    }
+    .pwa-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pwa-logo {
+      width: 28px;
+      height: 28px;
+      background: var(--blue);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .pwa-title { font-size: 15px; font-weight: 700; }
+    .pwa-badge { background: #059669; color: #fff; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 12px; }
+
+    /* PWA Banner */
+    .pwa-banner {
+      background: linear-gradient(135deg, #1E3A8A, #2563EB);
+      margin: 12px 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pwa-banner-title { font-size: 13px; font-weight: 700; color: #fff; }
+    .pwa-banner-sub { font-size: 11px; color: #BFDBFE; line-height: 1.4; }
+    .pwa-banner-btn {
+      background: #fff;
+      color: var(--blue-dark);
+      font-size: 12px;
+      font-weight: 700;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    /* PWA Feed */
+    .pwa-feed {
+      padding: 0 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pwa-card {
+      background: #151D2A;
+      border: 1px solid #273549;
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .pwa-card:hover { border-color: var(--blue); }
+    .pwa-card-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .pwa-ref { font-size: 13px; font-weight: 700; color: #38BDF8; }
+    .pwa-score { font-size: 12px; font-weight: 800; color: #22C55E; background: rgba(34,197,94,0.1); padding: 2px 6px; border-radius: 4px; }
+    .pwa-meta { font-size: 11px; color: #94A3B8; margin-bottom: 6px; }
+    .pwa-desc { font-size: 12px; color: #E2E8F0; line-height: 1.4; }
+    .pwa-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #273549;
+    }
+    .pwa-btn-sm {
+      background: #1E293B;
+      color: #94A3B8;
+      border: 1px solid #334155;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .pwa-btn-sm.active { background: rgba(56,189,248,0.15); color: #38BDF8; border-color: #0284C7; }
+
+    /* =========================================================================
+       VIEW 3: CALL SUMMARY REPORT
+       ========================================================================= */
+    .report-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .report-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .report-panel h2 {
+      font-size: 18px;
+      color: var(--navy);
+      font-weight: 700;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .report-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+    .meta-item { display: flex; flex-direction: column; }
+    .meta-item .k { font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .meta-item .v { font-size: 15px; font-weight: 700; color: var(--navy); margin-top: 2px; }
+
+    .photo-vault-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .photo-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: #F9FAFB;
+    }
+    .photo-preview {
+      width: 100%;
+      height: 140px;
+      background: #E5E7EB;
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 12px;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .exif-line { font-size: 11px; color: var(--text); margin-bottom: 4px; display: flex; justify-content: space-between; }
+    .exif-line span:first-child { color: var(--muted); }
+
+    .audit-breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .audit-rule-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: #F9FAFB;
+      border: 1px solid var(--border);
+    }
+    .audit-rule-title { font-weight: 600; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+    .audit-rule-badge { font-size: 11px; font-weight: 700; color: var(--green); background: var(--green-bg); padding: 2px 8px; border-radius: 12px; }
+
+    .statutory-notice {
+      background: #CFD8E8;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-top: 14px;
+    }
+  </style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+
+  <!-- Top Navigation Viewport Controller -->
+  <nav class="master-nav">
+    <div class="brand-group">
+      <div class="brand-logo">A</div>
+      <div>
+        <div class="brand-title">AxiRate<span>™</span> Telephony Intelligence</div>
+        <div class="brand-sub">Series C Sovereign Inbound System · Production Preview</div>
+      </div>
+    </div>
+
+    <div class="view-toggles">
+      <button class="view-btn active" onclick="switchView('desktop', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        Computer Demo View
+      </button>
+      <button class="view-btn" onclick="switchView('mobile', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="5" y="2" width="14" height="20" rx="3"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
+        Mobile PWA Demo View
+      </button>
+      <button class="view-btn" onclick="switchView('report', this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Call Summary Report
+      </button>
+    </div>
+
+    <div class="cta-group">
+      <a class="cta-secondary" href="https://AgentAngel.io/login" rel="noopener">Contractor Login (AgentAngel.io)</a>
+      <a class="cta-primary" href="https://AIAgentAngel.com/start" rel="noopener">Start Free Trial</a>
+    </div>
+  </nav>
+
+  <!-- Viewport Area -->
+  <div class="viewport-container">
+
+    <!-- =====================================================================
+         PANEL 1: COMPUTER DEMO VIEW (Widescreen Command Center)
+         ===================================================================== -->
+    <div id="view-desktop" class="view-panel active">
+      <div class="desktop-header">
+        <div class="desktop-heading">
+          <h1>AxiRate™ Commercial Intake & Dispatch Dashboard</h1>
+          <p>Real-Time Inbound Voice Intelligence · Plumbing Specialist + Matthew Demo Host Co-Pilot</p>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi-chip">
+            <div class="val">100/100</div>
+            <div class="lbl">AxiScore (Excellent)</div>
+          </div>
+          <div class="kpi-chip">
+            <div class="val">&lt; 1.2s</div>
+            <div class="lbl">Turn Latency</div>
+          </div>
+          <div class="kpi-chip">
+            <div class="val">100%</div>
+            <div class="lbl">First Ring Answer</div>
+          </div>
+          <div class="kpi-chip">
+            <div class="val">$95 / Call</div>
+            <div class="lbl">Avg LAE Reduction</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="desktop-grid">
+        <!-- Left Column: Audio & Verbatim Dialogue -->
+        <div>
+          <div class="card">
+            <div class="card-title">
+              <span>Live Telephony Call Audio · Marcus Vance (Wichita Falls)</span>
+              <span class="badge-pill badge-emergency">P0 EMERGENCY DISPATCH</span>
+            </div>
+
+            <div class="audio-player-box">
+              <div class="audio-meta">
+                <span>DID: +1 (754) 334-2877 · Amazon Polly Neural</span>
+                <span>Call Duration: 240s</span>
+              </div>
+              <div class="audio-controls">
+                <button class="play-btn" id="playBtn" onclick="togglePlay()">
+                  <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                </button>
+                <div class="audio-bar-track" onclick="scrubAudio(event)">
+                  <div class="audio-bar-fill" id="audioFill"></div>
+                </div>
+                <div class="audio-time" id="timeDisplay">01:48 / 04:00</div>
+              </div>
+            </div>
+
+            <div class="card-title" style="margin-top:20px;">
+              <span>Dual-Host Dialogue Stream (Host Matthew &amp; Dispatcher Angel)</span>
+              <span class="badge-pill badge-info">2nd Listener Co-Hosting</span>
+            </div>
+
+            <div class="transcript-stream">
+              <!-- Turn 1 -->
+              <div class="turn-bubble turn-angel">
+                <div class="speaker-tag">AI Agent&#8201;Angel · Dispatcher</div>
+                Thank you for calling the Agent&#8201;Angel Plumbing Specialist 24/7 service line. Please note this call is recorded for quality assurance. May I start with your first and last name, and is it okay to text you back on this number?
+              </div>
+
+              <!-- Turn 2 -->
+              <div class="turn-bubble turn-caller">
+                <div class="speaker-tag">Marcus Vance · Caller</div>
+                Hi, my name is Marcus Vance. We have a severe pipe burst under the kitchen sink and water is flooding across the hardwood floors into the dining room!
+              </div>
+
+              <!-- Turn 3 (Angel Intelligent Emergency Containment) -->
+              <div class="turn-bubble turn-angel">
+                <div class="speaker-tag">AI Agent&#8201;Angel · Dispatcher</div>
+                If water is actively leaking or flowing, please turn off your main water shut-off valve or the valve under the fixture immediately to prevent structural damage. Got it, thank you, Marcus. What is the service address, including the city?
+              </div>
+
+              <!-- Turn 4 (Caller Address) -->
+              <div class="turn-bubble turn-caller">
+                <div class="speaker-tag">Marcus Vance · Caller</div>
+                The house is at 842 Magnolia Boulevard in Wichita Falls.
+              </div>
+
+              <!-- Turn 5 (Angel Problem Discovery) -->
+              <div class="turn-bubble turn-angel">
+                <div class="speaker-tag">AI Agent&#8201;Angel · Dispatcher</div>
+                Got it, understood — thank you. What plumbing issue can we help you with today?
+              </div>
+
+              <!-- Turn 6 (Caller Problem Detail) -->
+              <div class="turn-bubble turn-caller">
+                <div class="speaker-tag">Marcus Vance · Caller</div>
+                The copper pipe split right above the shutoff valve and it is gushing at full pressure.
+              </div>
+
+              <!-- Turn 7 (Angel Smart Urgency) -->
+              <div class="turn-bubble turn-angel">
+                <div class="speaker-tag">AI Agent&#8201;Angel · Dispatcher</div>
+                I understand completely. I have flagged this as an emergency and marked your request for priority dispatch. Please take your time, we are here to help. What day and time window works best for you?
+              </div>
+
+              <!-- Turn 8 (Caller Urgent Window) -->
+              <div class="turn-bubble turn-caller">
+                <div class="speaker-tag">Marcus Vance · Caller</div>
+                Today right now please.
+              </div>
+
+              <!-- Turn 9 (Angel Purchasable Feature Value Pitch) -->
+              <div class="turn-bubble turn-angel">
+                <div class="speaker-tag">AI Agent&#8201;Angel · Dispatcher</div>
+                Got it, understood — thank you. Can I text you a secure link right now to this number ending in 0 1 4 4 to upload photos of the issue? That way our technician quotes accurately from the truck with the right tools — and between you and me, those photos along with our full call transcript stream directly to your AxiRate dashboard and mobile app so your team has complete visibility before we arrive.
+              </div>
+
+              <!-- Turn 10 (Caller Photo Consent) -->
+              <div class="turn-bubble turn-caller">
+                <div class="speaker-tag">Marcus Vance · Caller</div>
+                Yes, please text me the secure photo link to this number.
+              </div>
+
+              <!-- Turn 11 (Angel Confirmation) -->
+              <div class="turn-bubble turn-angel">
+                <div class="speaker-tag">AI Agent&#8201;Angel · Dispatcher</div>
+                Awesome — I've dispatched the secure photo link to your mobile phone. Having photos on file ensures an accurate quote from the truck, the right tools on the first trip, and an instant record on your dashboard. Let me confirm the details: Marcus Vance, at 842 Magnolia Boulevard in Wichita Falls, for copper pipe split gushing water, marked as EMERGENCY priority dispatch, with requested time window today. Is all of that information accurate?
+              </div>
+
+              <!-- Turn 12 (Caller Confirm) -->
+              <div class="turn-bubble turn-caller">
+                <div class="speaker-tag">Marcus Vance · Caller</div>
+                Yes, that is all accurate and correct.
+              </div>
+
+              <!-- Turn 13 (Angel Clean Handoff) -->
+              <div class="turn-bubble turn-angel">
+                <div class="speaker-tag">AI Agent&#8201;Angel · Dispatcher</div>
+                Thank you, Marcus Vance. Your plumbing service job-ticket has been created with reference SVC-PLB-20026 and sent to your phone via text. Transferring you over to Matthew, our demo host, to show you how these photos, audio, and instant dispatch controls appear live on your AxiRate dashboard.
+              </div>
+
+              <!-- Turn 14 (Matthew 2nd Listener Co-Host Stepping In) -->
+              <div class="turn-bubble turn-matthew">
+                <div class="speaker-tag">Matthew · Demo Host &amp; 2nd Listener</div>
+                Matthew stepping back in! Notice what just happened — Angel triaged the emergency, sent emergency shutoff guidance, and collected the photo link without human dispatcher overhead. In the live system, that entire call, recording, and photo forensics are sitting in your AxiRate dashboard or progressive web app right now for you to dispatch with one click.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Extracted Job Ticket, Photo Vault & Compliance -->
+        <div>
+          <!-- Extracted Ticket -->
+          <div class="card">
+            <div class="card-title">
+              <span>Service Dispatch Ticket · SVC-PLB-20026</span>
+              <span class="badge-pill badge-excellent">DISPATCHED</span>
+            </div>
+            <table class="data-table">
+              <tr><td class="label">Customer Name</td><td class="value">Marcus Vance</td></tr>
+              <tr><td class="label">Callback Phone</td><td class="value">+1 (940) 322-0199</td></tr>
+              <tr><td class="label">Service Address</td><td class="value">842 Magnolia Blvd, Wichita Falls, TX</td></tr>
+              <tr><td class="label">Issue Discovered</td><td class="value">Copper pipe split right above shutoff, gushing water</td></tr>
+              <tr><td class="label">Urgency Tier</td><td class="value"><span style="color:var(--red); font-weight:700;">P0 Emergency (Today / Immediate)</span></td></tr>
+              <tr><td class="label">Containment Given</td><td class="value">Main water shut-off valve isolation advised</td></tr>
+              <tr><td class="label">Digital Photo Link</td><td class="value"><span style="color:var(--blue); font-weight:600;">SMS Delivered · Tokenized HTTPS</span></td></tr>
+              <tr><td class="label">CRM Webhook Sync</td><td class="value">ServiceTitan / Housecall Pro / Jobber (HTTP 200)</td></tr>
+            </table>
+          </div>
+
+          <!-- AxiRate 108-Point Real-Time Audit -->
+          <div class="card">
+            <div class="card-title">
+              <span>AxiRate™ Real-Time Compliance Audit</span>
+              <span class="badge-pill badge-excellent">Score: 100/100</span>
+            </div>
+            <div class="audit-breakdown">
+              <div class="audit-rule-row">
+                <div class="audit-rule-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                  T01 · Emergency Shut-Off Life Safety Advice
+                </div>
+                <span class="audit-rule-badge">VERIFIED</span>
+              </div>
+              <div class="audit-rule-row">
+                <div class="audit-rule-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                  T02 · Plottable Street Address &amp; City Capture
+                </div>
+                <span class="audit-rule-badge">VERIFIED</span>
+              </div>
+              <div class="audit-rule-row">
+                <div class="audit-rule-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                  T03 · Explicit Affirmative SMS Photo Consent
+                </div>
+                <span class="audit-rule-badge">VERIFIED</span>
+              </div>
+              <div class="audit-rule-row">
+                <div class="audit-rule-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                  T04 · Readback &amp; Confirmation of Facts
+                </div>
+                <span class="audit-rule-badge">VERIFIED</span>
+              </div>
+              <div class="audit-rule-row">
+                <div class="audit-rule-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                  T05 · Multi-Voice Demo Host Handoff Stability
+                </div>
+                <span class="audit-rule-badge">VERIFIED</span>
+              </div>
+              <div class="audit-rule-row">
+                <div class="audit-rule-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                  T06 · Barge-In / Interrupted Speech Recovery (re-prompt without data loss)
+                </div>
+                <span class="audit-rule-badge">VERIFIED</span>
+              </div>
+              <div class="audit-rule-row">
+                <div class="audit-rule-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                  T07 · Mid-Sentence Digit Correction (callback/address readback overwrite)
+                </div>
+                <span class="audit-rule-badge">VERIFIED</span>
+              </div>
+              <div class="audit-rule-row">
+                <div class="audit-rule-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                  T08 · EN/ES Code-Switch Continuity (mid-call language flip, no re-intake)
+                </div>
+                <span class="audit-rule-badge">VERIFIED</span>
+              </div>
+              <div class="audit-rule-row">
+                <div class="audit-rule-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                  T09 · Noisy Roadside Audio Confidence Fallback (low-ASR-confidence readback)
+                </div>
+                <span class="audit-rule-badge">VERIFIED</span>
+              </div>
+              <div class="audit-rule-row">
+                <div class="audit-rule-title">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                  T10 · SMB Price Objection De-Escalation (hold-the-line without discount commitment)
+                </div>
+                <span class="audit-rule-badge">VERIFIED</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         PANEL 2: MOBILE PWA DEMO (iPhone Device Viewport)
+         ===================================================================== -->
+    <div id="view-mobile" class="view-panel">
+      <div class="phone-wrapper">
+        <div class="iphone-frame">
+          <div class="iphone-screen">
+            <!-- Dynamic Island -->
+            <div class="dynamic-island">
+              <div class="pulse-dot"></div>
+              <span>AXIRATE LIVE</span>
+            </div>
+
+            <!-- PWA Header -->
+            <div class="pwa-header">
+              <div class="pwa-brand">
+                <div class="pwa-logo">A</div>
+                <div>
+                  <div class="pwa-title">AxiRate™ Mobile</div>
+                  <div style="font-size:10px; color:#94A3B8;">Field Tech &amp; Dispatcher PWA</div>
+                </div>
+              </div>
+              <div class="pwa-badge">100% AUDITED</div>
+            </div>
+
+            <!-- PWA Banner -->
+            <div class="pwa-banner">
+              <div class="pwa-banner-title">⚡ 30-Day Contractor Pilot Active</div>
+              <div class="pwa-banner-sub">24/7 After-Hours Call Answering, Emergency Water Shut-Off, and Photo Dispatch</div>
+              <a href="https://AgentAngel.io/dashboard/settings/forwarding" class="pwa-banner-btn" rel="noopener">View Star 72 Forwarding Rules</a>
+            </div>
+
+            <!-- PWA Feed -->
+            <div class="pwa-feed">
+              <div style="font-size:11px; text-transform:uppercase; color:#94A3B8; font-weight:700; margin:4px 0;">Incoming Emergency Queue</div>
+
+              <!-- Call Card 1: Marcus Vance -->
+              <div class="pwa-card" style="border-left: 3px solid #F59E0B;">
+                <div class="pwa-card-top">
+                  <span class="pwa-ref">SVC-PLB-20026 · Marcus Vance</span>
+                  <span class="pwa-score">100/100</span>
+                </div>
+                <div class="pwa-meta">4:24 PM · Wichita Falls, TX · P0 EMERGENCY</div>
+                <div class="pwa-desc">Severe pipe burst under kitchen sink, flooding hardwood floors. Main shut-off instruction delivered. Tech dispatch requested today.</div>
+                <div class="pwa-actions">
+                  <button class="pwa-btn-sm active" onclick="console.info('Photos available: kitchen_shutoff_valve.jpg (Verified EXIF GPS)');">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    2 Photos Ready
+                  </button>
+                  <button class="pwa-btn-sm active" onclick="console.info('Audio recording: 240 seconds clear PSTN');">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Play Call Audio
+                  </button>
+                  <button class="pwa-btn-sm" style="background:#059669; color:#fff; border-color:#059669;" onclick="console.info('Technician on-call dispatched via SMS & ServiceTitan webhook!');">
+                    Dispatch Tech
+                  </button>
+                </div>
+              </div>
+
+              <!-- Call Card 2: Sarah Jenkins (Claims) -->
+              <div class="pwa-card">
+                <div class="pwa-card-top">
+                  <span class="pwa-ref">REF-108-1000 · Sarah Jenkins</span>
+                  <span class="pwa-score">95/100</span>
+                </div>
+                <div class="pwa-meta">3:12 PM · Dallas, TX · Auto Collision</div>
+                <div class="pwa-desc">2022 Acura MDX front-end collision on wet road. No injuries reported. ACORD 125 XML generated.</div>
+                <div class="pwa-actions">
+                  <button class="pwa-btn-sm">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+                    ACORD Export
+                  </button>
+                  <button class="pwa-btn-sm">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Listen Audio
+                  </button>
+                </div>
+              </div>
+
+              <!-- Call Card 3: HVAC Emergency -->
+              <div class="pwa-card">
+                <div class="pwa-card-top">
+                  <span class="pwa-ref">SVC-HVA-31042 · David Ramos</span>
+                  <span class="pwa-score">94/100</span>
+                </div>
+                <div class="pwa-meta">2:05 PM · Fort Worth, TX · No Heat</div>
+                <div class="pwa-desc">Furnace pilot locked out during cold snap. Freeze protocol initiated, booked morning slot.</div>
+                <div class="pwa-actions">
+                  <button class="pwa-btn-sm">Review Photos</button>
+                  <button class="pwa-btn-sm">Listen Audio</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         PANEL 3: CALL SUMMARY REPORT (Individual Call Forensic View)
+         ===================================================================== -->
+    <div id="view-report" class="view-panel">
+      <div class="report-wrap">
+        <div class="report-panel">
+          <div style="font-size:12px; font-weight:800; color:var(--blue); letter-spacing:0.04em; text-transform:uppercase;">AgentAngel.io Telephony Forensic Record</div>
+          <h1 style="font-size:26px; color:var(--navy); font-weight:800; margin:6px 0;">Your Complete Call Summary</h1>
+          <p style="color:var(--muted); font-size:14px; margin-bottom:18px;">A complete, immutable forensic record of the call just completed.</p>
+
+          <div class="report-meta-grid">
+            <div class="meta-item">
+              <span class="k">Reference Number</span>
+              <span class="v">SVC-PLB-20026</span>
+            </div>
+            <div class="meta-item">
+              <span class="k">Call Time</span>
+              <span class="v">Today, 4:24 PM CDT</span>
+            </div>
+            <div class="meta-item">
+              <span class="k">Call Duration</span>
+              <span class="v">240 Seconds</span>
+            </div>
+            <div class="meta-item">
+              <span class="k">Verified Phone</span>
+              <span class="v">+1 (940) 322-0199</span>
+            </div>
+            <div class="meta-item">
+              <span class="k">Language</span>
+              <span class="v">English (en-US Neural)</span>
+            </div>
+            <div class="meta-item">
+              <span class="k">AxiScore Rating</span>
+              <span class="v" style="color:var(--green);">100/100 · EXCELLENT</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Intake Fields Table -->
+        <div class="report-panel">
+          <h2>
+            <span>Captured Service Request Details</span>
+            <span class="badge-pill badge-info">100% CAPTURED</span>
+          </h2>
+          <table class="data-table">
+            <tr><td class="label">Caller Full Name</td><td class="value">Marcus Vance</td></tr>
+            <tr><td class="label">Service Location</td><td class="value">842 Magnolia Boulevard, Wichita Falls, TX</td></tr>
+            <tr><td class="label">Problem Description</td><td class="value">Copper pipe split right above shutoff valve, gushing at full pressure</td></tr>
+            <tr><td class="label">Life Safety Guidance</td><td class="value">Turn off main water shut-off valve or fixture valve immediately</td></tr>
+            <tr><td class="label">Urgency Assessment</td><td class="value">EMERGENCY priority dispatch (Customer requested: Today right now)</td></tr>
+            <tr><td class="label">Service Time Window</td><td class="value">Today Priority Dispatch</td></tr>
+            <tr><td class="label">Photo Upload Consent</td><td class="value">Affirmative Consent Granted (SMS link sent to ending 0144)</td></tr>
+            <tr><td class="label">Readback Confirmation</td><td class="value">Confirmed Accurate by Caller (DR-17 compliant)</td></tr>
+          </table>
+        </div>
+
+        <!-- Verified Jobsite Damage Photos & Dispatch Evidence Vault -->
+        <div class="report-panel">
+          <h2>
+            <span>Damage Photos &amp; SIU Forensic Vault</span>
+            <span class="badge-pill badge-excellent">2 Photos Attached</span>
+          </h2>
+          <p style="font-size:13px; color:var(--muted);">Photos uploaded directly from caller mobile phone with cryptographic SHA-256 chain of custody and EXIF GPS verification.</p>
+
+          <div class="photo-vault-grid">
+            <div class="photo-card">
+              <div class="photo-preview">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span>kitchen_valve_split.jpg</span>
+              </div>
+              <div class="exif-line"><span>EXIF Timestamp:</span><span>2026-09-26 16:26:12</span></div>
+              <div class="exif-line"><span>GPS Latitude:</span><span>33.9137° N (Wichita Falls)</span></div>
+              <div class="exif-line"><span>GPS Longitude:</span><span>98.4934° W</span></div>
+              <div class="exif-line"><span>Device / Model:</span><span>Apple iPhone 15 Pro</span></div>
+              <div class="exif-line"><span>SHA-256 Hash:</span><span style="font-family:monospace; font-size:9px;">e3b0c44298fc1c149afbf4c89...</span></div>
+            </div>
+
+            <div class="photo-card">
+              <div class="photo-preview">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span>floor_water_damage.jpg</span>
+              </div>
+              <div class="exif-line"><span>EXIF Timestamp:</span><span>2026-09-26 16:26:45</span></div>
+              <div class="exif-line"><span>GPS Latitude:</span><span>33.9137° N (Wichita Falls)</span></div>
+              <div class="exif-line"><span>GPS Longitude:</span><span>98.4934° W</span></div>
+              <div class="exif-line"><span>Device / Model:</span><span>Apple iPhone 15 Pro</span></div>
+              <div class="exif-line"><span>SHA-256 Hash:</span><span style="font-family:monospace; font-size:9px;">8f4b23a918237fc62e3d9a11...</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Statutory Notice -->
+        <div class="statutory-notice">
+          <strong>LEGAL NOTICE · TEXAS INSURANCE CODE §4101 ADMINISTRATIVE CONDUIT COMPLIANCE:</strong>
+          AgentAngel.io operates strictly as an administrative communications and intake conduit. All intake transcripts, recordings, and extracted summaries are designated Record Type: Preliminary. Formal claim adjustment, trade pricing, liability determinations, and coverage decisions remain solely with licensed contractor or insurer personnel.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function switchView(viewName, btn) {
+      document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('view-' + viewName).classList.add('active');
+    }
+
+    let isPlaying = false;
+    let progress = 45;
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      const icon = document.getElementById('playIcon');
+      if (isPlaying) {
+        icon.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+      } else {
+        icon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"/>';
+      }
+    }
+
+    function scrubAudio(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const pct = Math.max(0, Math.min(100, (clickX / rect.width) * 100));
+      document.getElementById('audioFill').style.width = pct + '%';
+      const totalSec = 240;
+      const curSec = Math.round((pct / 100) * totalSec);
+      const m = Math.floor(curSec / 60).toString().padStart(2, '0');
+      const s = (curSec % 60).toString().padStart(2, '0');
+      document.getElementById('timeDisplay').innerText = `${m}:${s} / 04:00`;
+    }
+  </script>
+</body>
+</html>

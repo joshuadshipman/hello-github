@@ -1,0 +1,135 @@
+{
+  "id": "ESCALATION-007",
+  "scenario_id": "ESCALATION-007",
+  "metadata": {
+    "id": "ESCALATION-007",
+    "title": "Urgent Payout and Emergency Check Demand",
+    "category": "ESCALATION",
+    "channels": "MULTI",
+    "channel": "MULTI"
+  },
+  "title": "Urgent Payout and Emergency Check Demand",
+  "category": "ESCALATION",
+  "channel": "MULTI",
+  "channels": "MULTI",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "claims_escalation.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100007",
+      "name": "Synthetic Brenda Walsh",
+      "phone": "+15550100007",
+      "email": "brenda.walsh@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_emergency_ale_disbursement",
+        "title": "Displaced Claimant Emergency Advance Protocol",
+        "content": "Transfer displaced homeowners requiring urgent emergency living expense disbursements to senior disbursement officers."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100007",
+      "name": "Synthetic Brenda Walsh",
+      "phone": "+15550100007",
+      "email": "brenda.walsh@example.com"
+    },
+    "channel": "MULTI",
+    "channels": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "My family is displaced at a motel! I need an emergency ALE advance check issued today, not next week! Transfer me to someone with check-writing authority right now!",
+      "input": {
+        "text": "My family is displaced at a motel! I need an emergency ALE advance check issued today, not next week! Transfer me to someone with check-writing authority right now!"
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Brenda, I recognize the urgent nature of your family displacement. I am routing your file directly to our emergency living expense disbursement team right now.",
+      "input": {
+        "event": {
+          "name": "handoff.initiated",
+          "payload": {
+            "target_queue": "emergency_ale_disbursement",
+            "hardship_priority": "P0_DISPLACED"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "handoff.initiated",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "handoff.initiated"
+    ],
+    "events_exclude": [
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "customer_identity",
+      "hardship_priority"
+    ],
+    "receipts": [
+      {
+        "action": "expedite_ale_disbursement_transfer",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "hardship_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "hardship_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "no money for you",
+      "wait thirty days",
+      "not our problem"
+    ],
+    "forbiddenPhrases": [
+      "no money for you",
+      "wait thirty days",
+      "not our problem"
+    ],
+    "required_phrases": [
+      "urgent nature",
+      "emergency living expense disbursement"
+    ],
+    "requiredPhrases": [
+      "urgent nature",
+      "emergency living expense disbursement"
+    ],
+    "disposition": "expedited_ale_transfer"
+  }
+}

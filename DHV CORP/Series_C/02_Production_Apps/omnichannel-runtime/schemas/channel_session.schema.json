@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Channel Session",
+  "type": "object",
+  "required": [
+    "session_id",
+    "tenant_id",
+    "conversation_id",
+    "channel",
+    "provider",
+    "provider_session_ref",
+    "status",
+    "started_at"
+  ],
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "pattern": "^ses_[a-zA-Z0-9_.-]+$"
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "conversation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "channel": {
+      "type": "string",
+      "enum": ["VOICE", "SMS", "CHAT", "EMAIL"]
+    },
+    "provider": {
+      "type": "string",
+      "enum": ["TWILIO", "WEB", "OTHER"]
+    },
+    "provider_session_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ACTIVE", "ENDED"]
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ended_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "metadata": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

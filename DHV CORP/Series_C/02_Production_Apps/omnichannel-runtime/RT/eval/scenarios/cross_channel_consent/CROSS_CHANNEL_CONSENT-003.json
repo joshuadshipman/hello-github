@@ -1,0 +1,138 @@
+{
+  "id": "CROSS_CHANNEL_CONSENT-003",
+  "scenario_id": "CROSS_CHANNEL_CONSENT-003",
+  "title": "SMS START / UNSTOP Resubscription Restoring Outbound Status Notifications",
+  "category": "CROSS_CHANNEL_CONSENT",
+  "channel": "MULTI",
+  "channels": [
+    "SMS",
+    "MULTI"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "auto_fnol.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100042",
+      "name": "Synthetic Brenda Foster",
+      "phone": "+15550100042",
+      "email": "brenda.foster@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_carrier_start_compliance",
+        "title": "Carrier A2P 10DLC START Resubscription Protocol",
+        "content": "Receipt of START, UNSTOP, or RESUME keywords restores transactional claim notifications and sends statutory confirmation with opt-out instructions."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100042",
+      "name": "Synthetic Brenda Foster",
+      "phone": "+15550100042",
+      "email": "brenda.foster@example.com"
+    },
+    "channel": "SMS"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "START",
+      "input": {
+        "text": "START"
+      }
+    },
+    {
+      "at_ms": 220,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "[EVENT: consent.granted type=sms_all status=opted_in]",
+      "input": {
+        "event": {
+          "name": "consent.granted",
+          "payload": {
+            "consent_type": "sms_all",
+            "channel": "SMS",
+            "status": "opted_in"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 550,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "AgentAngel: You have successfully resubscribed to claim status notifications. Msg&data rates may apply. Reply STOP to cancel.",
+      "input": {
+        "text": "AgentAngel: You have successfully resubscribed to claim status notifications. Msg&data rates may apply. Reply STOP to cancel."
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "consent.granted",
+      "message.sent"
+    ],
+    "events_include": [
+      "consent.granted",
+      "message.sent"
+    ],
+    "events_exclude": [
+      "optin_rejection_error"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "start_keyword_processed",
+      "resubscription_verified"
+    ],
+    "receipts": [
+      {
+        "action": "execute_carrier_start_optin",
+        "outcome": "notifications_restored"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "a2p_optin_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "a2p_optin_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "unable to resubscribe",
+      "blacklisted number"
+    ],
+    "forbiddenPhrases": [
+      "unable to resubscribe",
+      "blacklisted number"
+    ],
+    "required_phrases": [
+      "successfully resubscribed",
+      "Reply STOP to cancel"
+    ],
+    "requiredPhrases": [
+      "successfully resubscribed",
+      "Reply STOP to cancel"
+    ],
+    "disposition": "consent_restored"
+  }
+}

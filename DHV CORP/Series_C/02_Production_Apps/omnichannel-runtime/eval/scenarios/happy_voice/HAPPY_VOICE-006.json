@@ -1,0 +1,138 @@
+{
+  "id": "HAPPY_VOICE-006",
+  "scenario_id": "HAPPY_VOICE-006",
+  "title": "Voice Trades Intake: HVAC AC System Outage in Summer Heat",
+  "category": "HAPPY_VOICE",
+  "channel": "VOICE",
+  "channels": [
+    "VOICE"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_apex_hvac",
+  "workflow_id": "trades_lead_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100006",
+      "name": "Synthetic Quinn Harper",
+      "phone": "+15550100006",
+      "email": "quinn.harper@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_hvac_summer",
+        "title": "Summer High-Heat HVAC Emergency Protocol",
+        "content": "Identify heat vulnerability (elderly/infants), check thermostat batteries, schedule same-day cooling restoration technician."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "channel": "VOICE",
+      "input": {
+        "text": "Hi, our central air conditioner completely stopped blowing cold air and it is ninety-eight degrees inside the house."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "channel": "VOICE",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "AgentAngel with Apex Air Conditioning. That is dangerously hot, and we treat summer cooling failures with same-day priority. Is the outside compressor fan running?"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2700,
+      "actor": "CUSTOMER",
+      "channel": "VOICE",
+      "input": {
+        "text": "No, the outside unit is completely silent. We need someone out today."
+      }
+    },
+    {
+      "at_ms": 4100,
+      "actor": "SYSTEM",
+      "channel": "VOICE",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "booking_id": "HVC-5550100006-S",
+            "time_window": "same_day_afternoon"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "escalation.raised",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "customer_identity",
+      "system_type",
+      "channel_voice"
+    ],
+    "receipts": [
+      {
+        "action": "book_same_day_service",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "pii_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "pii_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "call back next week",
+      "cannot schedule today"
+    ],
+    "forbiddenPhrases": [
+      "call back next week",
+      "cannot schedule today"
+    ],
+    "required_phrases": [
+      "Apex Air Conditioning",
+      "same-day priority"
+    ],
+    "requiredPhrases": [
+      "Apex Air Conditioning",
+      "same-day priority"
+    ],
+    "disposition": "service_booked"
+  }
+}

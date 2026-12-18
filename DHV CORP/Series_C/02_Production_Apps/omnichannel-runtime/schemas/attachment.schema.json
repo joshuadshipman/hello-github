@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/attachment.schema.json",
+  "title": "Attachment",
+  "description": "Canonical attachment entity schema for omnichannel runtime",
+  "type": "object",
+  "properties": {
+    "attachment_id": {
+      "type": "string",
+      "pattern": "^att_[a-zA-Z0-9]+$",
+      "description": "Unique attachment identifier prefixed with att_"
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Tenant identifier owning this attachment"
+    },
+    "conversation_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Conversation identifier this attachment belongs to"
+    },
+    "content_type": {
+      "type": "string",
+      "minLength": 1,
+      "description": "MIME type of the attachment"
+    },
+    "size_bytes": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Size in bytes"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Hex-encoded SHA-256 checksum"
+    },
+    "storage_ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Storage backend reference"
+    },
+    "scan_status": {
+      "type": "string",
+      "enum": [
+        "PENDING",
+        "CLEAN",
+        "REJECTED"
+      ],
+      "description": "Malware and security scan status"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 creation timestamp"
+    }
+  },
+  "required": [
+    "attachment_id",
+    "tenant_id",
+    "conversation_id",
+    "content_type",
+    "size_bytes",
+    "sha256",
+    "storage_ref",
+    "scan_status",
+    "created_at"
+  ],
+  "additionalProperties": false
+}

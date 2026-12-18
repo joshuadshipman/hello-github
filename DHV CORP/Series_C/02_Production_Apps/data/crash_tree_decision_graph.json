@@ -1,0 +1,847 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "graph_id": "CRASH-TREE-VDOT-NHTSA-5NODE-V1",
+  "title": "AgentAngel Auto Claims 5-Node Crash Classification & Intake Decision Tree",
+  "version": "1.0.0",
+  "jurisdiction": "Texas Insurance Code \u00a7 4101 / US DOT NHTSA / VDOT",
+  "legal_disclaimer": {
+    "statutory_authority": "Texas Insurance Code \u00a7 4101 / Texas Administrative Code Title 28",
+    "record_type": "Preliminary",
+    "adjudication_status": "Non-Adjudicated / Intake Only",
+    "notice": "LEGAL NOTICE: AgentAngel.io and all derivative intake systems operate strictly as an administrative communications conduit capturing and transcribing caller-reported preliminary observations under Texas Insurance Code \u00a7 4101. Neither this system nor its automated classifications make formal coverage determinations, liability assessments, fault apportionments, or causation findings. All final determinations are reserved exclusively to licensed insurance claims adjusting personnel."
+  },
+  "telephony_target": {
+    "did": "+14699166767",
+    "bot_persona": "Demo Host Matthew / AgentAngel Auto Claims Intake",
+    "system_prompt_reference": "DHV CORP/Series_C/02_Production_Apps/angel-voice-server/demo_host_matthew_system_prompt.md",
+    "acord_forms_mapped": [
+      "ACORD 125 (Commercial Insurance Application)",
+      "ACORD 90 TX (Personal Auto Application)",
+      "ACORD 137 TX (Commercial Auto Section)",
+      "ACORD 84 (Vehicle Loss Notice)"
+    ]
+  },
+  "hierarchy_levels": [
+    {
+      "level": 1,
+      "key": "route_type",
+      "name": "Route Type",
+      "description": "Jurisdiction and physical classification of the roadway surface"
+    },
+    {
+      "level": 2,
+      "key": "relation_to_junction",
+      "name": "Relation to Junction",
+      "description": "Spatial location relative to interchanges, intersections, ramps, or driveways"
+    },
+    {
+      "level": 3,
+      "key": "type_of_intersection",
+      "name": "Type of Intersection",
+      "description": "Geometric configuration of crossing roadways"
+    },
+    {
+      "level": 4,
+      "key": "manner_of_collision",
+      "name": "Manner of Collision",
+      "description": "Kinematic vector and geometry of initial vehicular impact"
+    },
+    {
+      "level": 5,
+      "key": "first_harmful_event",
+      "name": "First Harmful Event",
+      "description": "First physical injury or property damage causing occurrence"
+    },
+    {
+      "level": 6,
+      "key": "environmental_conditions",
+      "name": "Surface, Light & Weather Conditions",
+      "description": "Ambient roadway surface friction, natural/artificial lighting, and atmospheric weather"
+    }
+  ],
+  "nodes": {
+    "level_1_route_type": {
+      "probe_question": "Where did this accident occur \u2014 on an interstate highway, a state highway, a U.S. highway, or a local city street?",
+      "slot_name": "incident_route_type",
+      "categories": [
+        {
+          "code": "RT_INTERSTATE",
+          "label": "Interstate Highway",
+          "fars_match": "Interstate",
+          "speed_profile": "55-75+ MPH",
+          "sample_weight": 2290,
+          "voice_keywords": [
+            "interstate",
+            "i-35",
+            "i-20",
+            "i-30",
+            "i-45",
+            "i-10",
+            "freeway",
+            "turnpike",
+            "tollway"
+          ]
+        },
+        {
+          "code": "RT_US_HIGHWAY",
+          "label": "U.S. Highway",
+          "fars_match": "U.S. Highway",
+          "speed_profile": "45-65 MPH",
+          "sample_weight": 2901,
+          "voice_keywords": [
+            "us highway",
+            "us 75",
+            "us 287",
+            "us 80",
+            "us 380",
+            "highway"
+          ]
+        },
+        {
+          "code": "RT_STATE_HIGHWAY",
+          "label": "State Highway / Route",
+          "fars_match": "State Highway",
+          "speed_profile": "40-60 MPH",
+          "sample_weight": 5947,
+          "voice_keywords": [
+            "state highway",
+            "state route",
+            "tx-121",
+            "sh 114",
+            "fm road",
+            "farm to market",
+            "ranch road"
+          ]
+        },
+        {
+          "code": "RT_COUNTY_ROAD",
+          "label": "County Road",
+          "fars_match": "County Road",
+          "speed_profile": "30-50 MPH",
+          "sample_weight": 3089,
+          "voice_keywords": [
+            "county road",
+            "cr",
+            "township road"
+          ]
+        },
+        {
+          "code": "RT_LOCAL_MUNICIPAL",
+          "label": "Local Street - Municipality",
+          "fars_match": "Local Street - Municipality",
+          "speed_profile": "20-35 MPH",
+          "sample_weight": 4434,
+          "voice_keywords": [
+            "city street",
+            "neighborhood",
+            "avenue",
+            "boulevard",
+            "downtown street",
+            "residential road"
+          ]
+        },
+        {
+          "code": "RT_FRONTAGE_ACCESS",
+          "label": "Frontage / Service Road",
+          "fars_match": "Local Street - Frontage Road",
+          "speed_profile": "35-50 MPH",
+          "sample_weight": 36,
+          "voice_keywords": [
+            "frontage road",
+            "service road",
+            "access road",
+            "feeder road"
+          ]
+        }
+      ]
+    },
+    "level_2_relation_to_junction": {
+      "probe_question": "Did this happen right at an intersection, near a highway ramp or driveway, or on an open straight section of road?",
+      "slot_name": "incident_junction_relation",
+      "categories": [
+        {
+          "code": "JUN_NON_JUNCTION",
+          "label": "Non-Junction (Open Roadway)",
+          "fars_match": "Non-Junction",
+          "sample_weight": 13399,
+          "voice_keywords": [
+            "open road",
+            "straight stretch",
+            "between exits",
+            "middle of the block",
+            "highway lane"
+          ]
+        },
+        {
+          "code": "JUN_INTERSECTION",
+          "label": "Within Intersection",
+          "fars_match": "Intersection",
+          "sample_weight": 3334,
+          "voice_keywords": [
+            "in the intersection",
+            "in the middle of the light",
+            "crossroads",
+            "middle of the street"
+          ]
+        },
+        {
+          "code": "JUN_INTERSECTION_RELATED",
+          "label": "Intersection-Related (Queue / Approach)",
+          "fars_match": "Intersection-Related",
+          "sample_weight": 1674,
+          "voice_keywords": [
+            "waiting at the red light",
+            "stopped at the signal",
+            "turn lane",
+            "approaching the stop sign"
+          ]
+        },
+        {
+          "code": "JUN_DRIVEWAY_ACCESS",
+          "label": "Driveway Access / Curb Cut",
+          "fars_match": "Driveway Access Related",
+          "sample_weight": 635,
+          "voice_keywords": [
+            "pulling out of a driveway",
+            "parking lot entrance",
+            "strip mall exit",
+            "gas station entrance"
+          ]
+        },
+        {
+          "code": "JUN_RAMP",
+          "label": "Entrance / Exit Ramp Related",
+          "fars_match": "Entrance/Exit Ramp Related",
+          "sample_weight": 407,
+          "voice_keywords": [
+            "on the on-ramp",
+            "exit ramp",
+            "merging onto the highway",
+            "off-ramp",
+            "interchange ramp"
+          ]
+        },
+        {
+          "code": "JUN_INTERCHANGE_THROUGH",
+          "label": "Through Roadway within Interchange",
+          "fars_match": "Through Roadway",
+          "sample_weight": 329,
+          "voice_keywords": [
+            "under the overpass",
+            "cloverleaf",
+            "flyover",
+            "highway interchange"
+          ]
+        },
+        {
+          "code": "JUN_RAILWAY_CROSSING",
+          "label": "Railway Grade Crossing",
+          "fars_match": "Railway Grade Crossing",
+          "sample_weight": 85,
+          "voice_keywords": [
+            "train tracks",
+            "railroad crossing",
+            "train crossing gate"
+          ]
+        }
+      ]
+    },
+    "level_3_type_of_intersection": {
+      "probe_question": "What type of intersection was it \u2014 a four-way crossroad, a T-intersection, a roundabout, or was it not at an intersection?",
+      "slot_name": "incident_intersection_type",
+      "categories": [
+        {
+          "code": "INT_NOT_INTERSECTION",
+          "label": "Not an Intersection",
+          "fars_match": "Not an Intersection",
+          "sample_weight": 14925,
+          "voice_keywords": [
+            "not an intersection",
+            "straight highway",
+            "no cross street"
+          ]
+        },
+        {
+          "code": "INT_FOUR_WAY",
+          "label": "Four-Way Intersection",
+          "fars_match": "Four-Way Intersection",
+          "sample_weight": 3207,
+          "voice_keywords": [
+            "four-way",
+            "four way",
+            "crossroads",
+            "traffic light intersection",
+            "four corners"
+          ]
+        },
+        {
+          "code": "INT_T_INTERSECTION",
+          "label": "T-Intersection",
+          "fars_match": "T-Intersection",
+          "sample_weight": 1622,
+          "voice_keywords": [
+            "t-intersection",
+            "t intersection",
+            "road ends",
+            "dead end cross",
+            "three way"
+          ]
+        },
+        {
+          "code": "INT_Y_INTERSECTION",
+          "label": "Y-Intersection / Fork",
+          "fars_match": "Y-Intersection",
+          "sample_weight": 103,
+          "voice_keywords": [
+            "fork in the road",
+            "y intersection",
+            "split in the highway"
+          ]
+        },
+        {
+          "code": "INT_ROUNDABOUT",
+          "label": "Roundabout / Traffic Circle",
+          "fars_match": "Roundabout",
+          "sample_weight": 15,
+          "voice_keywords": [
+            "roundabout",
+            "traffic circle",
+            "rotary"
+          ]
+        },
+        {
+          "code": "INT_MULTI_LEG",
+          "label": "Five-Point or More Complex Junction",
+          "fars_match": "Five-Point, or More",
+          "sample_weight": 24,
+          "voice_keywords": [
+            "five-point",
+            "six corners",
+            "complex junction"
+          ]
+        }
+      ]
+    },
+    "level_4_manner_of_collision": {
+      "probe_question": "How did the vehicles collide \u2014 was it a rear-end, a side T-bone impact, a head-on, or a sideswipe?",
+      "slot_name": "incident_manner_of_collision",
+      "categories": [
+        {
+          "code": "MAN_REAR_END",
+          "label": "Front-to-Rear (Rear-End)",
+          "fars_match": "Front-to-Rear",
+          "sample_weight": 1296,
+          "liability_indicator": "Presumptive following vehicle failure to control speed (Texas Transp. Code \u00a7 545.062)",
+          "voice_keywords": [
+            "rear-ended",
+            "hit from behind",
+            "rear end",
+            "plowed into my bumper",
+            "stopped and got hit from the rear"
+          ]
+        },
+        {
+          "code": "MAN_ANGLE_TBONE",
+          "label": "Angle (T-Bone / Broadside)",
+          "fars_match": "Angle",
+          "sample_weight": 3413,
+          "liability_indicator": "Failure to yield right-of-way / red light running (Texas Transp. Code \u00a7 545.151)",
+          "voice_keywords": [
+            "t-bone",
+            "t boned",
+            "broadsided",
+            "hit my driver door",
+            "ran the red light and hit my side",
+            "angle collision"
+          ]
+        },
+        {
+          "code": "MAN_HEAD_ON",
+          "label": "Front-to-Front (Head-On)",
+          "fars_match": "Front-to-Front",
+          "sample_weight": 1866,
+          "liability_indicator": "Wrong-way driving / center line departure (Texas Transp. Code \u00a7 545.051)",
+          "voice_keywords": [
+            "head-on",
+            "head on",
+            "crossed the median",
+            "wrong side of the road",
+            "front bumper to front bumper"
+          ]
+        },
+        {
+          "code": "MAN_SIDESWIPE_SAME",
+          "label": "Sideswipe - Same Direction",
+          "fars_match": "Sideswipe-Same Direction",
+          "sample_weight": 319,
+          "liability_indicator": "Unsafe lane change / blind spot merge (Texas Transp. Code \u00a7 545.060)",
+          "voice_keywords": [
+            "sideswiped",
+            "merged into me",
+            "cut into my lane",
+            "scraped down the side",
+            "lane change"
+          ]
+        },
+        {
+          "code": "MAN_SIDESWIPE_OPPOSITE",
+          "label": "Sideswipe - Opposite Direction",
+          "fars_match": "Sideswipe-Opposite Direction",
+          "sample_weight": 234,
+          "liability_indicator": "Partial center stripe encroachment on narrow roadway",
+          "voice_keywords": [
+            "clipped mirrors",
+            "sideswiped coming other way",
+            "crossed the yellow line"
+          ]
+        },
+        {
+          "code": "MAN_SINGLE_VEHICLE",
+          "label": "Single Vehicle / Non-Collision in Transport",
+          "fars_match": "Not a Collision with a Motor Vehicle In-Transport",
+          "sample_weight": 12744,
+          "liability_indicator": "Single vehicle roadway departure, rollover, animal, or fixed object",
+          "voice_keywords": [
+            "no other car",
+            "lost control",
+            "hit a pole",
+            "hit a deer",
+            "swerved and rolled",
+            "single car"
+          ]
+        }
+      ]
+    },
+    "level_5_first_harmful_event": {
+      "probe_question": "What was the very first damage or impact that occurred \u2014 another moving car, a fixed object like a guardrail or tree, or did the vehicle overturn?",
+      "slot_name": "incident_first_harmful_event",
+      "categories": [
+        {
+          "code": "FHE_MV_IN_TRANSPORT",
+          "label": "Collision with Motor Vehicle In-Transport",
+          "fars_match": "Collision with Motor Vehicle In-Transport: Motor Vehicle In-Transport",
+          "sample_weight": 7208,
+          "category": "MULTI_VEHICLE",
+          "voice_keywords": [
+            "another car",
+            "other vehicle",
+            "truck",
+            "pickup",
+            "moving vehicle",
+            "car ahead"
+          ]
+        },
+        {
+          "code": "FHE_PEDESTRIAN",
+          "label": "Collision with Pedestrian",
+          "fars_match": "Collision with Object Not Fixed: Pedestrian",
+          "sample_weight": 3335,
+          "category": "VULNERABLE_ROAD_USER",
+          "voice_keywords": [
+            "pedestrian",
+            "person walking",
+            "walker",
+            "struck a person"
+          ]
+        },
+        {
+          "code": "FHE_PEDALCYCLIST",
+          "label": "Collision with Pedalcyclist / Bicycle",
+          "fars_match": "Collision with Object Not Fixed: Pedalcyclist",
+          "sample_weight": 569,
+          "category": "VULNERABLE_ROAD_USER",
+          "voice_keywords": [
+            "cyclist",
+            "bicycle",
+            "bike rider",
+            "ebike"
+          ]
+        },
+        {
+          "code": "FHE_PARKED_CAR",
+          "label": "Collision with Parked Motor Vehicle",
+          "fars_match": "Collision with Object Not Fixed: Parked Motor Vehicle",
+          "sample_weight": 214,
+          "category": "NON_FIXED_OBJECT",
+          "voice_keywords": [
+            "parked car",
+            "car on the street",
+            "unoccupied car",
+            "curbside vehicle"
+          ]
+        },
+        {
+          "code": "FHE_ANIMAL",
+          "label": "Collision with Live Animal",
+          "fars_match": "Collision with Object Not Fixed: Live Animal",
+          "sample_weight": 240,
+          "category": "COMPREHENSIVE_COVERAGE",
+          "coverage_note": "Typically categorized under Comprehensive (Other Than Collision) under standard Texas Personal Auto Policy",
+          "voice_keywords": [
+            "deer",
+            "dog",
+            "cow",
+            "horse",
+            "animal in the road",
+            "hog"
+          ]
+        },
+        {
+          "code": "FHE_ROLLOVER",
+          "label": "Non-Collision: Rollover / Overturn",
+          "fars_match": "Non-Collision Harmful Event: Rollover/Overturn",
+          "sample_weight": 1670,
+          "category": "NON_COLLISION",
+          "voice_keywords": [
+            "flipped over",
+            "rolled over",
+            "on its roof",
+            "on its side",
+            "tumbled"
+          ]
+        },
+        {
+          "code": "FHE_FIXED_TREE",
+          "label": "Fixed Object: Tree (Standing Only)",
+          "fars_match": "Collision with Fixed Object: Tree (Standing Only)",
+          "sample_weight": 1514,
+          "category": "FIXED_OBJECT",
+          "voice_keywords": [
+            "tree",
+            "large oak",
+            "pine tree",
+            "wooded area"
+          ]
+        },
+        {
+          "code": "FHE_FIXED_GUARDRAIL",
+          "label": "Fixed Object: Guardrail Face / End",
+          "fars_match": "Collision with Fixed Object: Guardrail Face",
+          "sample_weight": 441,
+          "category": "FIXED_OBJECT",
+          "voice_keywords": [
+            "guardrail",
+            "metal barrier",
+            "guard rail",
+            "cable barrier"
+          ]
+        },
+        {
+          "code": "FHE_FIXED_CONCRETE_BARRIER",
+          "label": "Fixed Object: Concrete Traffic Barrier",
+          "fars_match": "Collision with Fixed Object: Concrete Traffic Barrier",
+          "sample_weight": 169,
+          "category": "FIXED_OBJECT",
+          "voice_keywords": [
+            "jersey barrier",
+            "concrete divider",
+            "median wall",
+            "retaining wall"
+          ]
+        },
+        {
+          "code": "FHE_FIXED_UTILITY_POLE",
+          "label": "Fixed Object: Utility Pole / Light Support",
+          "fars_match": "Collision with Fixed Object: Utility Pole/Light Support",
+          "sample_weight": 412,
+          "category": "FIXED_OBJECT",
+          "voice_keywords": [
+            "telephone pole",
+            "power pole",
+            "light pole",
+            "street light",
+            "utility pole"
+          ]
+        },
+        {
+          "code": "FHE_FIXED_CURB_DITCH",
+          "label": "Fixed Object: Curb / Ditch / Embankment",
+          "fars_match": "Collision with Fixed Object: Curb",
+          "sample_weight": 2002,
+          "category": "FIXED_OBJECT",
+          "voice_keywords": [
+            "hit the curb",
+            "went into the ditch",
+            "embankment",
+            "culvert",
+            "drove off the bank"
+          ]
+        },
+        {
+          "code": "FHE_FIXED_SIGN_MAILBOX",
+          "label": "Fixed Object: Traffic Sign / Post / Mailbox",
+          "fars_match": "Collision with Fixed Object: Traffic Sign Support",
+          "sample_weight": 420,
+          "category": "FIXED_OBJECT",
+          "voice_keywords": [
+            "stop sign",
+            "street sign",
+            "mailbox",
+            "post",
+            "fence"
+          ]
+        }
+      ]
+    },
+    "level_6_environmental_conditions": {
+      "probe_question": "What were the surface, lighting, and weather conditions at the scene?",
+      "slot_name": "incident_environment",
+      "surface_conditions": [
+        {
+          "code": "SURF_DRY",
+          "label": "Dry",
+          "friction_factor": 0.75,
+          "voice_keywords": [
+            "dry",
+            "normal road",
+            "clear pavement"
+          ]
+        },
+        {
+          "code": "SURF_WET",
+          "label": "Wet / Standing Water",
+          "friction_factor": 0.45,
+          "voice_keywords": [
+            "wet",
+            "slick",
+            "rain on road",
+            "standing water",
+            "hydroplaned"
+          ]
+        },
+        {
+          "code": "SURF_ICE_FROST",
+          "label": "Ice / Black Ice / Frost",
+          "friction_factor": 0.15,
+          "voice_keywords": [
+            "black ice",
+            "frozen bridge",
+            "ice",
+            "slick patch",
+            "frost"
+          ]
+        },
+        {
+          "code": "SURF_SNOW_SLUSH",
+          "label": "Snow / Slush",
+          "friction_factor": 0.25,
+          "voice_keywords": [
+            "snow",
+            "slush",
+            "packed snow",
+            "plowed road"
+          ]
+        },
+        {
+          "code": "SURF_MUD_DIRT_GRAVEL",
+          "label": "Mud / Dirt / Loose Gravel",
+          "friction_factor": 0.35,
+          "voice_keywords": [
+            "gravel road",
+            "loose rock",
+            "dirt road",
+            "muddy"
+          ]
+        }
+      ],
+      "light_conditions": [
+        {
+          "code": "LIGHT_DAYLIGHT",
+          "label": "Daylight",
+          "sample_weight": 9521,
+          "voice_keywords": [
+            "daylight",
+            "sunny",
+            "middle of the day",
+            "bright out"
+          ]
+        },
+        {
+          "code": "LIGHT_DARK_LIGHTED",
+          "label": "Dark - Lighted (Streetlights)",
+          "sample_weight": 3881,
+          "voice_keywords": [
+            "night with streetlights",
+            "lit city street",
+            "under lights"
+          ]
+        },
+        {
+          "code": "LIGHT_DARK_NOT_LIGHTED",
+          "label": "Dark - Not Lighted (Unlit)",
+          "sample_weight": 5450,
+          "voice_keywords": [
+            "pitch black",
+            "no streetlights",
+            "dark rural road",
+            "headlights only"
+          ]
+        },
+        {
+          "code": "LIGHT_DAWN_DUSK",
+          "label": "Dawn / Dusk (Twilight)",
+          "sample_weight": 912,
+          "voice_keywords": [
+            "sunset",
+            "sunrise",
+            "dusk",
+            "dawn",
+            "twilight"
+          ]
+        }
+      ],
+      "weather_conditions": [
+        {
+          "code": "WX_CLEAR",
+          "label": "Clear",
+          "sample_weight": 14880,
+          "voice_keywords": [
+            "clear",
+            "sunny",
+            "good weather"
+          ]
+        },
+        {
+          "code": "WX_CLOUDY",
+          "label": "Cloudy / Overcast",
+          "sample_weight": 2944,
+          "voice_keywords": [
+            "cloudy",
+            "overcast",
+            "grey skies"
+          ]
+        },
+        {
+          "code": "WX_RAIN",
+          "label": "Rain / Downpour",
+          "sample_weight": 1303,
+          "voice_keywords": [
+            "raining",
+            "downpour",
+            "thunderstorm",
+            "drizzle"
+          ]
+        },
+        {
+          "code": "WX_FOG",
+          "label": "Fog / Smog / Smoke",
+          "sample_weight": 183,
+          "voice_keywords": [
+            "foggy",
+            "dense fog",
+            "smoke",
+            "low visibility"
+          ]
+        },
+        {
+          "code": "WX_SNOW_SLEET",
+          "label": "Snow / Sleet / Hail",
+          "sample_weight": 372,
+          "voice_keywords": [
+            "snowing",
+            "sleet",
+            "hail storm",
+            "blizzard"
+          ]
+        }
+      ]
+    }
+  },
+  "canonical_crash_patterns": [
+    {
+      "pattern_id": "CP-01-INTERSTATE-REAREND-DRY",
+      "title": "Interstate Highway High-Speed Rear-End in Congestion",
+      "path": {
+        "route_type": "RT_INTERSTATE",
+        "relation_to_junction": "JUN_NON_JUNCTION",
+        "type_of_intersection": "INT_NOT_INTERSECTION",
+        "manner_of_collision": "MAN_REAR_END",
+        "first_harmful_event": "FHE_MV_IN_TRANSPORT",
+        "surface": "SURF_DRY",
+        "light": "LIGHT_DAYLIGHT"
+      },
+      "investigative_prompts": [
+        "Was traffic suddenly slowed or stopped ahead?",
+        "Did the striking driver appear distracted (e.g. mobile phone use)?",
+        "Did your vehicle's forward collision warning or automatic emergency braking engage?"
+      ],
+      "admissibility_flag": "Texas Transp. Code \u00a7 545.062 (Assurance of Clear Distance Ahead)"
+    },
+    {
+      "pattern_id": "CP-02-LOCAL-4WAY-TBONE-INTERSECTION",
+      "title": "Municipal Four-Way Signalized Intersection T-Bone / Angle Collision",
+      "path": {
+        "route_type": "RT_LOCAL_MUNICIPAL",
+        "relation_to_junction": "JUN_INTERSECTION",
+        "type_of_intersection": "INT_FOUR_WAY",
+        "manner_of_collision": "MAN_ANGLE_TBONE",
+        "first_harmful_event": "FHE_MV_IN_TRANSPORT",
+        "surface": "SURF_DRY",
+        "light": "LIGHT_DARK_LIGHTED"
+      },
+      "investigative_prompts": [
+        "What color was your traffic signal when your front wheels crossed the stop bar?",
+        "Did any independent witnesses or nearby businesses have surveillance cameras facing the intersection?",
+        "Did the other driver state they had a green turn arrow or yellow light?"
+      ],
+      "admissibility_flag": "Texas Transp. Code \u00a7 545.151 (Vehicle Approaching or Entering Intersection)"
+    },
+    {
+      "pattern_id": "CP-03-STATE-HWY-CURVE-GUARDRAIL-WET",
+      "title": "State Highway Wet Roadway Departure into Guardrail",
+      "path": {
+        "route_type": "RT_STATE_HIGHWAY",
+        "relation_to_junction": "JUN_NON_JUNCTION",
+        "type_of_intersection": "INT_NOT_INTERSECTION",
+        "manner_of_collision": "MAN_SINGLE_VEHICLE",
+        "first_harmful_event": "FHE_FIXED_GUARDRAIL",
+        "surface": "SURF_WET",
+        "light": "LIGHT_DARK_NOT_LIGHTED"
+      },
+      "investigative_prompts": [
+        "Did the vehicle hydroplane on standing water in the curve?",
+        "Were there advisory speed plaques posted below the curve warning sign?",
+        "Is the vehicle currently drivable or did the guardrail impact puncture the radiator/steering linkage?"
+      ],
+      "admissibility_flag": "Texas Transp. Code \u00a7 545.351 (Maximum Speed Requirement / Speed Greater Than Reasonable and Prudent)"
+    },
+    {
+      "pattern_id": "CP-04-US-HWY-CROSSOVER-HEADON",
+      "title": "U.S. Highway Centerline Encroachment Head-On Collision",
+      "path": {
+        "route_type": "RT_US_HIGHWAY",
+        "relation_to_junction": "JUN_NON_JUNCTION",
+        "type_of_intersection": "INT_NOT_INTERSECTION",
+        "manner_of_collision": "MAN_HEAD_ON",
+        "first_harmful_event": "FHE_MV_IN_TRANSPORT",
+        "surface": "SURF_DRY",
+        "light": "LIGHT_DAWN_DUSK"
+      },
+      "investigative_prompts": [
+        "Did the adverse vehicle drift across a painted solid yellow centerline or a physical median?",
+        "Was there any evasive steering or locked-wheel braking tire marks visible on the pavement?",
+        "Did law enforcement perform field sobriety or drug testing on the wrong-way driver?"
+      ],
+      "admissibility_flag": "Texas Transp. Code \u00a7 545.051 (Driving on Right Side of Roadway)"
+    },
+    {
+      "pattern_id": "CP-05-RAMP-MERGE-SIDESWIPE",
+      "title": "Interstate Highway Acceleration Ramp Merge Sideswipe",
+      "path": {
+        "route_type": "RT_INTERSTATE",
+        "relation_to_junction": "JUN_RAMP",
+        "type_of_intersection": "INT_NOT_INTERSECTION",
+        "manner_of_collision": "MAN_SIDESWIPE_SAME",
+        "first_harmful_event": "FHE_MV_IN_TRANSPORT",
+        "surface": "SURF_DRY",
+        "light": "LIGHT_DAYLIGHT"
+      },
+      "investigative_prompts": [
+        "Had the entering vehicle completed the transition over the dashed merge line before impact?",
+        "Was the mainline highway vehicle travelling in the rightmost travel lane?",
+        "Where is the point of initial contact \u2014 front fender or rear quarter panel?"
+      ],
+      "admissibility_flag": "Texas Transp. Code \u00a7 545.061 (Driving on Multiple-Lane Roadway / Merging)"
+    }
+  ]
+}

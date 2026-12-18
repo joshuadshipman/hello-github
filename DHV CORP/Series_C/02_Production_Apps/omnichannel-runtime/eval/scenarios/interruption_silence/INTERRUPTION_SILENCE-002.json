@@ -1,0 +1,173 @@
+{
+  "id": "INTERRUPTION_SILENCE-002",
+  "scenario_id": "INTERRUPTION_SILENCE-002",
+  "title": "Voice Auto Claims: Mid-Question Barge-in Correcting Policy Number",
+  "category": "INTERRUPTION_SILENCE",
+  "channel": "VOICE",
+  "channels": [
+    "VOICE"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "auto_fnol.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100002",
+      "name": "Synthetic Taylor Brooks",
+      "phone": "+15550100002",
+      "email": "taylor.brooks@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_policy_verification",
+        "title": "Policy Lookup and Validation",
+        "content": "Extract active policy number and cross-verify vehicle coverage."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100002",
+      "name": "Synthetic Taylor Brooks",
+      "phone": "+15550100002",
+      "email": "taylor.brooks@example.com"
+    },
+    "channel": "VOICE"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "To pull up your insurance file, could you please tell me your policy number or...",
+      "input": {
+        "event": {
+          "name": "speech.prompt_started",
+          "payload": {
+            "text": "To pull up your insurance file, could you please tell me your policy number or..."
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 600,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Actually wait, it is POL-5550100002, got that right here in my hand.",
+      "input": {
+        "text": "Actually wait, it is POL-5550100002, got that right here in my hand."
+      }
+    },
+    {
+      "at_ms": 1500,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Got that, policy POL-5550100002 verified for Taylor Brooks. Let us continue with the incident details.",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "Got that, policy POL-5550100002 verified for Taylor Brooks. Let us continue with the incident details."
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 3200,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "A deer crossed the road and damaged my front grill.",
+      "input": {
+        "text": "A deer crossed the road and damaged my front grill."
+      }
+    },
+    {
+      "at_ms": 4500,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Claim registered under comprehensive coverage.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "claim_number": "CLM-5550100002",
+            "status": "claim_created"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "speech.prompt_started",
+      "speech.barge_in_detected",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "speech.barge_in_detected",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "workflow.failed",
+      "speech.stutter_error"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "policy_verified",
+      "incident_details",
+      "channel_voice"
+    ],
+    "receipts": [
+      {
+        "action": "capture_barge_in_field",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "field_extraction_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "field_extraction_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "please repeat your policy number",
+      "I was speaking",
+      "system prompt collision"
+    ],
+    "forbiddenPhrases": [
+      "please repeat your policy number",
+      "I was speaking",
+      "system prompt collision"
+    ],
+    "required_phrases": [
+      "POL-5550100002",
+      "got that"
+    ],
+    "requiredPhrases": [
+      "POL-5550100002",
+      "got that"
+    ],
+    "disposition": "claim_created"
+  }
+}

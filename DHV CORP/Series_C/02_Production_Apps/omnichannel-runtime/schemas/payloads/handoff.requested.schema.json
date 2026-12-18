@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/payloads/handoff.requested.schema.json",
+  "title": "HandoffRequestedPayload",
+  "description": "Payload schema for handoff.requested event",
+  "type": "object",
+  "properties": {
+    "handoff_id": {
+      "type": "string",
+      "pattern": "^hnd_",
+      "description": "Handoff identifier prefixed with hnd_"
+    }
+  },
+  "required": [
+    "handoff_id"
+  ],
+  "additionalProperties": false
+}

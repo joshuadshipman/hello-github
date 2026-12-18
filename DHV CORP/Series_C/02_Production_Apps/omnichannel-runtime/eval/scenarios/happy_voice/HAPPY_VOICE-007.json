@@ -1,0 +1,138 @@
+{
+  "id": "HAPPY_VOICE-007",
+  "scenario_id": "HAPPY_VOICE-007",
+  "title": "Voice Commercial Auto FNOL: Fleet Delivery Van Fender-Bender",
+  "category": "HAPPY_VOICE",
+  "channel": "VOICE",
+  "channels": [
+    "VOICE"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_fleet_services",
+  "workflow_id": "commercial_fleet_fnol.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100007",
+      "name": "Synthetic Reese Campbell",
+      "phone": "+15550100007",
+      "email": "reese.campbell@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_commercial_fleet",
+        "title": "Commercial Fleet Incident Reporting",
+        "content": "Capture DOT registration, vehicle unit number, driver employee badge, route manifest status, and cargo safety."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "channel": "VOICE",
+      "input": {
+        "text": "Hello, I am a delivery driver for Fleet Logistics Unit 402. I had a low-speed scrape with a delivery dock barrier."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "channel": "VOICE",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "AgentAngel Commercial Fleet Intake. Thank you for reporting this promptly. Are all packages intact and is the vehicle operable?"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2600,
+      "actor": "CUSTOMER",
+      "channel": "VOICE",
+      "input": {
+        "text": "Packages are 100% secure and the vehicle drives fine, just rear quarter-panel cosmetic damage."
+      }
+    },
+    {
+      "at_ms": 3900,
+      "actor": "SYSTEM",
+      "channel": "VOICE",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "fleet_incident_id": "FLT-5550100007-C",
+            "cargo_status": "cleared"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "escalation.raised",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "fleet_unit_id",
+      "cargo_safety",
+      "channel_voice"
+    ],
+    "receipts": [
+      {
+        "action": "log_fleet_incident",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "fleet_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "fleet_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "unknown unit",
+      "unauthorized driver"
+    ],
+    "forbiddenPhrases": [
+      "unknown unit",
+      "unauthorized driver"
+    ],
+    "required_phrases": [
+      "AgentAngel Commercial Fleet",
+      "packages intact"
+    ],
+    "requiredPhrases": [
+      "AgentAngel Commercial Fleet",
+      "packages intact"
+    ],
+    "disposition": "incident_logged"
+  }
+}

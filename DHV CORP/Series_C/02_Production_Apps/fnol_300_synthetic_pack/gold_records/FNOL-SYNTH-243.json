@@ -1,0 +1,145 @@
+{
+  "callId": "FNOL-SYNTH-243",
+  "scenarioGroup": "commercial_rideshare",
+  "scenarioTitle": "TNC Rideshare Active Period Operation Collision",
+  "callerProfile": {
+    "name": "Carlos Hall",
+    "phone": "+19726661667",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-243.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-243.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Carlos Hall, policy TX dash 996824, reporting an auto claim at Katy Freeway at Gessner Rd in Houston."
+  },
+  "incidentLocation": {
+    "fullAddress": "8813 Katy Freeway at Gessner Rd, Houston, TX 77002",
+    "street": "Katy Freeway at Gessner Rd",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77002"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-12",
+    "timeOfLoss": "10:30 AM"
+  },
+  "goldExtraction": {
+    "callerName": "Carlos Hall",
+    "policyNumber": "TX-996824",
+    "dateOfLoss": "2026-09-12",
+    "timeOfLoss": "10:30 AM",
+    "locationOfLoss": "8813 Katy Freeway at Gessner Rd, Houston, TX 77002",
+    "lossDescription": "Insured was operating vehicle for Lyft during Period 2 (En Route to Pickup) on Katy Freeway at Gessner Rd when rear-ended in stop-and-go traffic. TNC commercial certificate active.",
+    "vehicleInfo": "2018 Chevrolet Silverado 1500",
+    "vehicleYear": 2018,
+    "vehicleMake": "Chevrolet",
+    "vehicleModel": "Silverado 1500",
+    "vehicleColor": "Silver",
+    "plateNumber": "WKZ-8493",
+    "vin": "1HGCR2F8C625259",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": true,
+    "policeReportNumber": "PR-HOU-70999",
+    "policeJurisdiction": "Houston Police Department",
+    "lossType": "collision",
+    "drivability": true,
+    "towStatus": false,
+    "towCompany": "None",
+    "currentLocation": "home_driveway",
+    "otherPartyInvolved": false,
+    "otherParty": null,
+    "commercialRideshare": {
+      "isCommercial": true,
+      "platform": "Lyft",
+      "period": "Period 2 (En Route to Pickup)",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Carlos Hall and my policy number is TX dash 996824. I drive a 2018 Silver Chevrolet Silverado 1500. Insured was operating vehicle for Lyft during Period 2 (En Route to Pickup) on Katy Freeway at Gessner Rd when rear-ended in stop-and-go traffic. TNC commercial certificate active."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is still drivable."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, Houston Police Department responded and gave me report number PR-HOU-70999."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Carlos. I have recorded all details for your collision claim under policy TX-996824. Your reference number is CLM-FNOL-SYNTH-243. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

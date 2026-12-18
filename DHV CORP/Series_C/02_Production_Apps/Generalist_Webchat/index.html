@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgentAngel.io™ | Autonomous FNOL Intake, 100% Voice Audit & AxiRate™ Telemetry</title>
+    <meta name="description" content="AgentAngel.io provides enterprise autonomous FNOL intake, 100% CTI voice call auditing with AxiRate™ compliance scoring, and automated summary reviews for carriers and TPAs.">
+    <link rel="icon" href="favicon.ico" type="image/png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/fonts/dhv-type.css">
+    <style>
+        :root {
+            --bg-surface: #EEF0F4;
+            --panel-bg: #FFFFFF;
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --sapphire-blue: #4F6BD8;
+            --sapphire-dark: #1D4ED8;
+            --navy-deep: #172554;
+            --border-color: #CBD5E1;
+            --display: 'Barlow', sans-serif;
+            --sans: 'Public Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-surface);
+            color: var(--text-main);
+            font-family: var(--sans);
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-display { font-family: var(--display); }
+
+        .glass-panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .glass-panel:hover {
+            box-shadow: 0 16px 40px rgba(59, 130, 246, 0.08);
+        }
+
+        .pillar-card {
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            border-radius: 24px;
+            padding: 2.25rem;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-4px);
+            border-color: #4F6BD8;
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.12);
+        }
+
+        .badge-pill {
+            background: rgba(59, 130, 246, 0.1);
+            color: #1D4ED8;
+            border: 1px solid rgba(59, 130, 246, 0.25);
+        }
+
+        .badge-coming-soon {
+            background: rgba(234, 179, 8, 0.15);
+            color: #854d0e;
+            border: 1px solid rgba(234, 179, 8, 0.4);
+        }
+
+        /* SVG Icon Mask Utility per T4.2f */
+        .gi {
+            display: inline-block;
+            width: 1.25em;
+            height: 1.25em;
+            vertical-align: -0.2em;
+            background-color: currentColor;
+            -webkit-mask-size: cover;
+            mask-size: cover;
+        }
+        .gi-arrow-right {
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        }
+        .gi-check {
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 6L9 17l-5-5' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 6L9 17l-5-5' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+        }
+        .gi-shield {
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+        }
+    </style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body class="antialiased">
+
+    <!-- Header Navigation -->
+    <header class="bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-slate-300 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3 group text-decoration-none">
+                <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="filter drop-shadow-sm transition transform group-hover:scale-105">
+                    <path d="M24 4L8 10V22C8 32 15 40.5 24 44C33 40.5 40 32 40 22V10L24 4Z" fill="#172554" stroke="#4F6BD8" stroke-width="2.5"/>
+                    <circle cx="24" cy="18" r="8" stroke="#4F6BD8" stroke-width="2.5" fill="none"/>
+                    <path d="M14 24C14 18.4772 18.4772 14 24 14C29.5228 14 34 18.4772 34 24" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+                    <ellipse cx="24" cy="12" rx="10" ry="3" stroke="#93C5FD" stroke-width="2" fill="none"/>
+                    <circle cx="14" cy="25" r="3.5" fill="#4F6BD8"/>
+                    <circle cx="34" cy="25" r="3.5" fill="#4F6BD8"/>
+                    <path d="M34 25C34 29 30 32 24 32" stroke="#4F6BD8" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <div class="font-display font-black text-2xl text-slate-900 tracking-tight">Agent<span class="text-blue-600">Angel.io</span><span class="text-xs align-super font-semibold text-slate-500">™</span></div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-700">
+                <a href="#three-pillars" class="hover:text-blue-600 transition">3-Pillar Solution</a>
+                <a href="claims-intake.html" class="hover:text-blue-600 transition">FNOL Intake</a>
+                <a href="claims_auditor_ai.html" class="hover:text-blue-600 transition">100% AxiRate™ Audit</a>
+                <a href="holistic_file_review.html" class="hover:text-blue-600 transition">Summary Review</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <span class="hidden sm:inline-flex badge-coming-soon font-bold text-xs px-3 py-1.5 rounded-full uppercase tracking-wide">
+                    🔒 Executive UAT Active
+                </span>
+                <a href="#three-pillars" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-5 py-2.5 rounded-xl transition shadow-md flex items-center gap-2">
+                    <span>Explore Pillars</span>
+                    <i class="gi gi-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Hero Section -->
+    <main class="max-w-7xl mx-auto px-6 pt-16 pb-20">
+        <div class="text-center max-w-4xl mx-auto">
+            <div class="inline-flex items-center gap-2 badge-pill font-bold text-xs px-4 py-2 rounded-full uppercase tracking-wider mb-6 shadow-sm">
+                <i class="gi gi-shield text-blue-600" aria-hidden="true"></i>
+                <span>Enterprise Insurance &amp; TPA Telemetry Suite</span>
+            </div>
+
+            <h1 class="font-display font-black text-4xl sm:text-6xl text-slate-900 tracking-tight mb-6 leading-none sm:leading-tight">
+                Enterprise Claims Voice Telemetry<br>
+                <span class="text-blue-600">&amp; 100% Automated Call Auditing</span>
+            </h1>
+
+            <p class="text-slate-600 text-lg sm:text-xl max-w-3xl mx-auto mb-10 leading-relaxed font-normal">
+                AgentAngel.io powers carrier voice operations from initial FNOL intake call capture through 100% CTI recording audit, AxiRate™ compliance scoring, and automated holistic claim file summary review.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 mb-16">
+                <a href="#three-pillars" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-base px-8 py-4 rounded-2xl shadow-lg transition transform hover:-translate-y-0.5 flex items-center gap-3">
+                    <span>View Core 3 Pillars</span>
+                    <i class="gi gi-arrow-right" aria-hidden="true"></i>
+                </a>
+                <a href="contact.html" class="bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 font-bold text-base px-8 py-4 rounded-2xl shadow-sm transition">
+                    Request Carrier Demo
+                </a>
+            </div>
+        </div>
+
+        <!-- 3-PILLAR BAND SECTION -->
+        <section id="three-pillars" class="scroll-mt-24 pt-8">
+            <div class="text-center mb-12">
+                <div class="text-blue-600 font-bold text-xs uppercase tracking-widest mb-2 font-display">Core Platform Architecture</div>
+                <h2 class="font-display font-black text-3xl sm:text-4xl text-slate-900 tracking-tight">
+                    The 3-Pillar Enterprise Claims Engine
+                </h2>
+                <p class="text-slate-600 text-base max-w-2xl mx-auto mt-3">
+                    A continuous end-to-end telemetry architecture connecting live caller intake, complete audio auditing, and supervisor file synthesis.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+                
+                <!-- Pillar 1: FNOL Intake -->
+                <div class="pillar-card">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="bg-blue-50 text-blue-700 font-display font-bold text-xs px-3 py-1.5 rounded-lg uppercase tracking-wider border border-blue-200">Pillar 01</span>
+                            <span class="text-3xl">📞</span>
+                        </div>
+                        <h3 class="font-display font-black text-2xl text-slate-900 mb-3 tracking-tight">FNOL Intake</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Autonomous 24/7 First Notice of Loss voice intake. Captures incident details, claimant data, loss severity, and policy verification with zero caller friction and immediate Guidewire field structuring.
+                        </p>
+                        <ul class="space-y-2.5 mb-8 text-xs text-slate-700 font-semibold">
+                            <li class="flex items-center gap-2">
+                                <i class="gi gi-check text-blue-600" aria-hidden="true"></i>
+                                <span>24/7 After-Hours &amp; Peak Surge Intake</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="gi gi-check text-blue-600" aria-hidden="true"></i>
+                                <span>Structured ACORD &amp; Carrier Schema Mapping</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="gi gi-check text-blue-600" aria-hidden="true"></i>
+                                <span>Bilingual Voice-to-Voice PSTN Line Support</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="claims-intake.html" class="w-full bg-slate-900 hover:bg-blue-600 text-white font-bold text-sm py-3.5 px-5 rounded-xl transition flex items-center justify-center gap-2 text-center group">
+                        <span>Launch FNOL Intake</span>
+                        <i class="gi gi-arrow-right group-hover:translate-x-1 transition-transform" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+                <!-- Pillar 2: 100% Audit / AxiRate™ -->
+                <div class="pillar-card border-blue-400 shadow-md">
+                    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-blue-600 text-white text-xs font-bold px-3 py-0.5 rounded-full uppercase tracking-wider shadow-sm">
+                        Flagship Engine
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="bg-blue-100 text-blue-800 font-display font-bold text-xs px-3 py-1.5 rounded-lg uppercase tracking-wider border border-blue-300">Pillar 02</span>
+                            <span class="text-3xl">⚖️</span>
+                        </div>
+                        <h3 class="font-display font-black text-2xl text-slate-900 mb-3 tracking-tight">100% Audit / AxiRate™</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Complete dual-channel CTI recording audit across 100% of calls. Evaluates compliance against 40+ state DOI rules, recorded statement protocol, sentiment, and subrogation triggers.
+                        </p>
+                        <ul class="space-y-2.5 mb-8 text-xs text-slate-700 font-semibold">
+                            <li class="flex items-center gap-2">
+                                <i class="gi gi-check text-blue-600" aria-hidden="true"></i>
+                                <span>100% Telephony Volume Coverage (No Sampling)</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="gi gi-check text-blue-600" aria-hidden="true"></i>
+                                <span>AxiRate™ 40-Point Standardized Compliance Score</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="gi gi-check text-blue-600" aria-hidden="true"></i>
+                                <span>Timestamped Audio Evidence Tagging</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="claims_auditor_ai.html" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm py-3.5 px-5 rounded-xl transition flex items-center justify-center gap-2 text-center group shadow-md">
+                        <span>Explore AxiRate™ Engine</span>
+                        <i class="gi gi-arrow-right group-hover:translate-x-1 transition-transform" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+                <!-- Pillar 3: Summary Review -->
+                <div class="pillar-card">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="bg-blue-50 text-blue-700 font-display font-bold text-xs px-3 py-1.5 rounded-lg uppercase tracking-wider border border-blue-200">Pillar 03</span>
+                            <span class="text-3xl">📋</span>
+                        </div>
+                        <h3 class="font-display font-black text-2xl text-slate-900 mb-3 tracking-tight">Summary Review</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            Holistic claim file review and supervisor discrepancy intelligence. Synthesizes intake transcripts, medical/property notes, and adjuster statements into actionable executive summaries.
+                        </p>
+                        <ul class="space-y-2.5 mb-8 text-xs text-slate-700 font-semibold">
+                            <li class="flex items-center gap-2">
+                                <i class="gi gi-check text-blue-600" aria-hidden="true"></i>
+                                <span>108-Rule Holistic File Discrepancy Matrix</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="gi gi-check text-blue-600" aria-hidden="true"></i>
+                                <span>Guidewire &amp; ClaimCenter Automated Note Ingestion</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i class="gi gi-check text-blue-600" aria-hidden="true"></i>
+                                <span>One-Click Supervisor Approval &amp; Red Flag Alerts</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="holistic_file_review.html" class="w-full bg-slate-900 hover:bg-blue-600 text-white font-bold text-sm py-3.5 px-5 rounded-xl transition flex items-center justify-center gap-2 text-center group">
+                        <span>View Summary Review</span>
+                        <i class="gi gi-arrow-right group-hover:translate-x-1 transition-transform" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Technical Telemetry Capabilities Grid -->
+        <section class="mt-20 pt-10 border-t border-slate-300">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                <div class="glass-panel p-8">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 font-black text-xl flex items-center justify-center mb-4 border border-blue-200">⚡</div>
+                    <h4 class="font-display font-bold text-xl text-slate-900 mb-2">CTI Stream Ingestion</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Dual-channel SIP audio stream ingestion directly from Genesys, Avaya, Cisco, and Twilio infrastructure with zero latency impact.
+                    </p>
+                </div>
+
+                <div class="glass-panel p-8">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 font-black text-xl flex items-center justify-center mb-4 border border-blue-200">🛡️</div>
+                    <h4 class="font-display font-bold text-xl text-slate-900 mb-2">Zero-Egress Private VPC</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Carrier-hosted offline deployment guarantees 100% PII privacy compliance, SOC2 alignment, and zero external cloud leakage.
+                    </p>
+                </div>
+
+                <div class="glass-panel p-8">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 font-black text-xl flex items-center justify-center mb-4 border border-blue-200">📊</div>
+                    <h4 class="font-display font-bold text-xl text-slate-900 mb-2">Supervisor Dashboard</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Real-time audit telemetry, coaching scorecards, subrogation opportunity tagging, and DOI audit trail export.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Subpage Navigation Bar per Enterprise Standards -->
+    <div class="bg-slate-200 border-t border-b border-slate-300 py-4 px-6">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4 text-xs font-semibold">
+            <span class="text-slate-600 uppercase tracking-wider">Enterprise Claims Subpage Hub:</span>
+            <div class="flex flex-wrap gap-4 text-slate-800">
+                <a href="claims-intake.html" class="hover:text-blue-600 underline">Pillar 1: FNOL Intake</a>
+                <span>·</span>
+                <a href="claims_auditor_ai.html" class="hover:text-blue-600 underline">Pillar 2: 100% AxiRate™ Audit</a>
+                <span>·</span>
+                <a href="holistic_file_review.html" class="hover:text-blue-600 underline">Pillar 3: Summary Review</a>
+                <span>·</span>
+                <a href="claims_tpa_carriers.html" class="hover:text-blue-600 underline">TPA Carrier Hub</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enterprise Footer per T3.10 -->
+    <footer class="bg-white border-t border-slate-300 py-12 px-6 text-slate-600 text-xs">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-10 text-left">
+            <div class="space-y-3">
+                <div class="font-display font-black text-xl text-slate-900">Agent<span class="text-blue-600">Angel.io</span>™</div>
+                <p class="text-slate-500 leading-relaxed">
+                    Enterprise autonomous FNOL intake, 100% voice call auditing, and claim summary review for insurance carriers and TPAs.
+                </p>
+                <div class="flex items-center gap-2 text-slate-700 font-semibold pt-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span>All Telemetry Systems Operational</span>
+                </div>
+            </div>
+
+            <div>
+                <h5 class="font-display font-bold text-slate-900 text-sm mb-3 uppercase tracking-wider">3 Core Pillars</h5>
+                <ul class="space-y-2">
+                    <li><a href="claims-intake.html" class="hover:text-blue-600 transition">01. FNOL Intake Engine</a></li>
+                    <li><a href="claims_auditor_ai.html" class="hover:text-blue-600 transition">02. 100% Audit / AxiRate™</a></li>
+                    <li><a href="holistic_file_review.html" class="hover:text-blue-600 transition">03. Summary Review Engine</a></li>
+                    <li><a href="axirate_human_call_dashboard.html" class="hover:text-blue-600 transition">Human Call Audit Dashboard</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h5 class="font-display font-bold text-slate-900 text-sm mb-3 uppercase tracking-wider">Specialist Solutions</h5>
+                <ul class="space-y-2">
+                    <li><a href="claims_tpa_carriers.html" class="hover:text-blue-600 transition">TPA &amp; Carrier Enterprise</a></li>
+                    <li><a href="claims_fnol_specialist.html" class="hover:text-blue-600 transition">FNOL Specialist Portal</a></li>
+                    <li><a href="specialist_hub.html" class="hover:text-blue-600 transition">Specialist Vertical Hub</a></li>
+                    <li><a href="contact.html" class="hover:text-blue-600 transition">Carrier Onboarding &amp; Demo</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h5 class="font-display font-bold text-slate-900 text-sm mb-3 uppercase tracking-wider">Compliance &amp; Legal</h5>
+                <ul class="space-y-2">
+                    <li><a href="privacy.html" class="hover:text-blue-600 transition">Privacy Policy</a></li>
+                    <li><a href="sms-terms.html" class="hover:text-blue-600 transition">SMS Terms of Service</a></li>
+                    <li><a href="sms-opt-in.html" class="hover:text-blue-600 transition">SMS Opt-In Disclosures</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto border-t border-slate-200 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+            <p>© 2026 Dub Hujar Ventures LLC dba AgentAngel.io™ · All Rights Reserved.</p>
+            <p class="text-slate-400">FTC Compliance Disclosure: AgentAngel.io provides enterprise software telemetry and decision support. Final claims determinations are conducted exclusively by licensed adjusters and carriers.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

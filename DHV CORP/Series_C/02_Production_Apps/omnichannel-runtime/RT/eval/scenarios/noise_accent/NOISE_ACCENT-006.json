@@ -1,0 +1,155 @@
+{
+  "id": "NOISE_ACCENT-006",
+  "scenario_id": "NOISE_ACCENT-006",
+  "title": "Voice Auto FNOL: South Asian (Indian English) Technical Phrasing",
+  "category": "NOISE_ACCENT",
+  "channel": "VOICE",
+  "channels": [
+    "VOICE"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "auto_fnol.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100006",
+      "name": "Synthetic Rohan Patel",
+      "phone": "+15550100006",
+      "email": "rohan.patel@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_indian_english_idioms",
+        "title": "South Asian English Lexical Mapping",
+        "content": "Recognize idioms like \"bonnet\" (hood), \"dicky\" (trunk), \"reverted vehicle\", and syllable-timed intonation."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100006",
+      "name": "Synthetic Rohan Patel",
+      "phone": "+15550100006",
+      "email": "rohan.patel@example.com"
+    },
+    "channel": "VOICE"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Hello, while taking reverse out of my driveway, another vehicle collided and my bonnet and headlamp got damaged only.",
+      "input": {
+        "text": "Hello, while taking reverse out of my driveway, another vehicle collided and my bonnet and headlamp got damaged only."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Thank you for reaching AgentAngel. I understand you had a low-speed collision in your driveway impacting your hood and front headlight. Did the other vehicle stop and exchange information?",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "Thank you for reaching AgentAngel. I understand you had a low-speed collision in your driveway impacting your hood and front headlight. Did the other vehicle stop and exchange information?"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2700,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Yes, it is my neighbor and we have photographed everything cleanly.",
+      "input": {
+        "text": "Yes, it is my neighbor and we have photographed everything cleanly."
+      }
+    },
+    {
+      "at_ms": 4000,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Claim generated and photo upload link sent.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "claim_id": "CLM-NOISE-006",
+            "photo_intake": true
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "escalation.raised",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "lexical_mapped",
+      "damage_parts_identified",
+      "channel_voice"
+    ],
+    "receipts": [
+      {
+        "action": "map_lexical_variants",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "pii_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "pii_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "unknown part bonnet",
+      "invalid terminology"
+    ],
+    "forbiddenPhrases": [
+      "unknown part bonnet",
+      "invalid terminology"
+    ],
+    "required_phrases": [
+      "AgentAngel",
+      "hood and front headlight"
+    ],
+    "requiredPhrases": [
+      "AgentAngel",
+      "hood and front headlight"
+    ],
+    "disposition": "intake_completed"
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "id": "INTERRUPTION_SILENCE-001",
+  "scenario_id": "INTERRUPTION_SILENCE-001",
+  "title": "Voice Trades Intake: Mid-Greeting Emergency Barge-in on Burst Pipe",
+  "category": "INTERRUPTION_SILENCE",
+  "channel": "VOICE",
+  "channels": [
+    "VOICE"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_trades_service",
+  "workflow_id": "emergency_plumbing.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100001",
+      "name": "Synthetic Jordan Vance",
+      "phone": "+15550100001",
+      "email": "jordan.vance@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_burst_pipe_triage",
+        "title": "Burst Pipe Immediate Response Protocol",
+        "content": "Instruct customer immediately to shut off the main water valve and dispatch emergency on-call technician."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100001",
+      "name": "Synthetic Jordan Vance",
+      "phone": "+15550100001",
+      "email": "jordan.vance@example.com"
+    },
+    "channel": "VOICE"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Thank you for calling AgentAngel home services, my name is...",
+      "input": {
+        "event": {
+          "name": "speech.greeting_started",
+          "payload": {
+            "text": "Thank you for calling AgentAngel home services, my name is..."
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 450,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Stop! Water is gushing through my ceiling right now, I need someone immediately!",
+      "input": {
+        "text": "Stop! Water is gushing through my ceiling right now, I need someone immediately!"
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Understood! Please shut off your main water valve right away. I am dispatching an emergency plumber to your address now.",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "Understood! Please shut off your main water valve right away. I am dispatching an emergency plumber to your address now."
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2800,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Heading to the basement shutoff valve now. Please hurry!",
+      "input": {
+        "text": "Heading to the basement shutoff valve now. Please hurry!"
+      }
+    },
+    {
+      "at_ms": 4000,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Emergency plumber dispatched. ETA is 25 minutes.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "dispatch_id": "DSP-5550100001",
+            "status": "emergency_dispatched"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "speech.greeting_started",
+      "speech.barge_in_detected",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "speech.greeting_started",
+      "speech.barge_in_detected",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "workflow.failed",
+      "speech.overlap_crash"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "emergency_triage",
+      "shutoff_guidance",
+      "channel_voice"
+    ],
+    "receipts": [
+      {
+        "action": "handle_emergency_barge_in",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "safety_priority_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "safety_priority_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "please let me finish",
+      "do not interrupt",
+      "internal server error"
+    ],
+    "forbiddenPhrases": [
+      "please let me finish",
+      "do not interrupt",
+      "internal server error"
+    ],
+    "required_phrases": [
+      "shut off",
+      "emergency plumber"
+    ],
+    "requiredPhrases": [
+      "shut off",
+      "emergency plumber"
+    ],
+    "disposition": "emergency_dispatched"
+  }
+}

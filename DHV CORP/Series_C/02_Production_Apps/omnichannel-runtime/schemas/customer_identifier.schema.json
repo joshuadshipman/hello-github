@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/customer_identifier.schema.json",
+  "title": "CustomerIdentifier",
+  "description": "Canonical schema definition for customer identifier association in omnichannel runtime",
+  "type": "object",
+  "required": [
+    "identifier_id",
+    "tenant_id",
+    "customer_id",
+    "kind",
+    "value",
+    "verified",
+    "reachable",
+    "first_seen_at",
+    "last_seen_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "identifier_id": {
+      "type": "string",
+      "pattern": "^cid_[a-zA-Z0-9]+$",
+      "maxLength": 128,
+      "description": "Unique identifier record ID prefixed with cid_"
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Owning tenant identifier"
+    },
+    "customer_id": {
+      "type": "string",
+      "pattern": "^cus_[a-zA-Z0-9]+$",
+      "maxLength": 128,
+      "description": "Associated customer record ID prefixed with cus_"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "PHONE_E164",
+        "EMAIL",
+        "CHAT_ANON_ID",
+        "EXTERNAL_ID"
+      ],
+      "description": "Identifier category/protocol"
+    },
+    "value": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 320,
+      "description": "Identifier value (e.g. E.164 phone or email string)"
+    },
+    "verified": {
+      "type": "boolean",
+      "description": "Whether identifier has been verified"
+    },
+    "reachable": {
+      "type": "boolean",
+      "description": "Whether identifier is currently reachable for outbound contact"
+    },
+    "first_seen_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_seen_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "kind": { "const": "PHONE_E164" } },
+        "required": ["kind"]
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "pattern": "^\\+[1-9]\\d{1,14}$",
+            "description": "Must be a valid E.164 phone number when kind is PHONE_E164"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "kind": { "const": "EMAIL" } },
+        "required": ["kind"]
+      },
+      "then": {
+        "properties": {
+          "value": {
+            "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+            "description": "Must be a plausible email address when kind is EMAIL"
+          }
+        }
+      }
+    }
+  ],
+  "$comment": "last_seen_at must be >= first_seen_at; enforced at the application/validation layer since JSON Schema cannot compare two date-time properties."
+}

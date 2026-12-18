@@ -1,0 +1,145 @@
+{
+  "callId": "FNOL-SYNTH-121",
+  "scenarioGroup": "parked",
+  "scenarioTitle": "Parked and Unattended Vehicle Impact",
+  "callerProfile": {
+    "name": "Brian Walker",
+    "phone": "+19723553342",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-121.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-121.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Brian Walker, policy IL dash 973346, reporting an auto claim at Lebanon Rd at Ohio Dr in Frisco."
+  },
+  "incidentLocation": {
+    "fullAddress": "1989 Lebanon Rd at Ohio Dr, Frisco, TX 75034",
+    "street": "Lebanon Rd at Ohio Dr",
+    "city": "Frisco",
+    "state": "TX",
+    "zip": "75034"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-15",
+    "timeOfLoss": "08:00 AM"
+  },
+  "goldExtraction": {
+    "callerName": "Brian Walker",
+    "policyNumber": "IL-973346",
+    "dateOfLoss": "2026-09-15",
+    "timeOfLoss": "08:00 AM",
+    "locationOfLoss": "1989 Lebanon Rd at Ohio Dr, Frisco, TX 75034",
+    "lossDescription": "Insured vehicle was parked, locked, and unattended multi-level commercial parking garage when struck. Discovered impact damage to rear bumper fascia. Vehicle was unoccupied at time of impact.",
+    "vehicleInfo": "2019 Chevrolet Equinox",
+    "vehicleYear": 2019,
+    "vehicleMake": "Chevrolet",
+    "vehicleModel": "Equinox",
+    "vehicleColor": "Black",
+    "plateNumber": "DVU-4087",
+    "vin": "1HGCR2F8Y970575",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": true,
+    "policeReportNumber": "PR-FRI-17226",
+    "policeJurisdiction": "Frisco Police Department",
+    "lossType": "collision",
+    "drivability": true,
+    "towStatus": false,
+    "towCompany": "None",
+    "currentLocation": "home_driveway",
+    "otherPartyInvolved": false,
+    "otherParty": null,
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Brian Walker and my policy number is IL dash 973346. I drive a 2019 Black Chevrolet Equinox. Insured vehicle was parked, locked, and unattended multi-level commercial parking garage when struck. Discovered impact damage to rear bumper fascia. Vehicle was unoccupied at time of impact."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is still drivable."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, Frisco Police Department responded and gave me report number PR-FRI-17226."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Brian. I have recorded all details for your collision claim under policy IL-973346. Your reference number is CLM-FNOL-SYNTH-121. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

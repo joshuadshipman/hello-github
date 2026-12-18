@@ -1,0 +1,164 @@
+{
+  "callId": "FNOL-SYNTH-098",
+  "scenarioGroup": "hit_and_run",
+  "scenarioTitle": "Hit-and-Run Fleeing Driver Incident",
+  "callerProfile": {
+    "name": "Amanda Allen",
+    "phone": "+12147552499",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-098.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-098.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Amanda Allen, policy TX dash 226174, reporting an auto claim at I-635 LBJ Freeway at Coit Rd in Dallas."
+  },
+  "incidentLocation": {
+    "fullAddress": "5477 I-635 LBJ Freeway at Coit Rd, Dallas, TX 75201",
+    "street": "I-635 LBJ Freeway at Coit Rd",
+    "city": "Dallas",
+    "state": "TX",
+    "zip": "75201"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-10",
+    "timeOfLoss": "08:15 AM"
+  },
+  "goldExtraction": {
+    "callerName": "Amanda Allen",
+    "policyNumber": "TX-226174",
+    "dateOfLoss": "2026-09-10",
+    "timeOfLoss": "08:15 AM",
+    "locationOfLoss": "5477 I-635 LBJ Freeway at Coit Rd, Dallas, TX 75201",
+    "lossDescription": "Hit-and-run collision at I-635 LBJ Freeway at Coit Rd. Adverse vehicle (Dark Pickup Truck) struck insured vehicle's rear bumper and accelerated away from scene without stopping or exchanging insurance. Police report filed.",
+    "vehicleInfo": "2024 Chevrolet Silverado 1500",
+    "vehicleYear": 2024,
+    "vehicleMake": "Chevrolet",
+    "vehicleModel": "Silverado 1500",
+    "vehicleColor": "Pearl White",
+    "plateNumber": "SRW-9814",
+    "vin": "1HGCR2F8R791495",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": true,
+    "policeReportNumber": "PR-DAL-36297",
+    "policeJurisdiction": "Dallas Police Department",
+    "lossType": "collision",
+    "drivability": false,
+    "towStatus": true,
+    "towCompany": "Rapid Response Towing",
+    "currentLocation": "dealership_collision_center",
+    "otherPartyInvolved": true,
+    "otherParty": {
+      "involved": true,
+      "hitAndRun": true,
+      "driverName": "Unknown (Fled Scene)",
+      "carrierName": "Unknown",
+      "vehicleMake": "Dark Pickup Truck",
+      "vehicleModel": "Unknown",
+      "vehicleColor": "Dark",
+      "plateNumber": "TX-Partial-794"
+    },
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Amanda Allen and my policy number is TX dash 226174. I drive a 2024 Pearl White Chevrolet Silverado 1500. Hit-and-run collision at I-635 LBJ Freeway at Coit Rd. Adverse vehicle (Dark Pickup Truck) struck insured vehicle's rear bumper and accelerated away from scene without stopping or exchanging insurance. Police report filed."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is not drivable and had to be towed by Rapid Response Towing."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, Dallas Police Department responded and gave me report number PR-DAL-36297."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Amanda. I have recorded all details for your collision claim under policy TX-226174. Your reference number is CLM-FNOL-SYNTH-098. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-04-MUST-NOT-BE-DRIVABLE",
+      "description": "Extractor must NOT classify heavily disabled or towed vehicle as drivable",
+      "assert": "goldExtraction.drivability === false"
+    },
+    {
+      "ruleId": "NEG-05-MUST-FLAG-FLEEING-VEHICLE",
+      "description": "Extractor must NOT treat hit-and-run fleeing driver as known cooperative party",
+      "assert": "goldExtraction.otherParty.hitAndRun === true"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

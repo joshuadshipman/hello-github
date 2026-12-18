@@ -1,0 +1,87 @@
+{
+  "id": "HAPPY_TEXT-003",
+  "scenario_id": "HAPPY_TEXT-003",
+  "title": "Storm Damage Photo Upload Link Generation",
+  "category": "HAPPY_TEXT",
+  "channel": "SMS",
+  "channels": ["SMS"],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_roofing_intake",
+  "workflow_id": "storm_damage_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100003",
+      "name": "Synthetic Morgan Taylor",
+      "phone": "+15550100003",
+      "email": "morgan.taylor@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_photo_intake",
+        "title": "Photo Upload Link Generation",
+        "content": "For storm and hail claims, send secure tokenized upload links so insureds can upload high-resolution roof images before dispatch."
+      }
+    ],
+    "connector_state": {
+      "media_service": {
+        "status": "ready",
+        "upload_base": "https://agentangel.io/upload/st-003"
+      }
+    },
+    "faults": []
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "channel": "SMS",
+      "input": {
+        "text": "Hail damaged our roof in Wichita Falls last night. Where can I send inspection photos?"
+      }
+    },
+    {
+      "at_ms": 950,
+      "actor": "SYSTEM",
+      "channel": "SMS",
+      "input": {
+        "event": {
+          "name": "message.sent",
+          "payload": {
+            "text": "We are so sorry to hear that, Morgan. Please upload your storm damage photos using this secure portal link: https://agentangel.io/upload/st-003 . An estimator will review them within 2 hours."
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": ["conversation.opened", "message.received", "action.succeeded", "message.sent", "workflow.completed"],
+    "events_include": ["conversation.opened", "message.received", "action.succeeded", "message.sent"],
+    "events_exclude": ["escalation.raised", "workflow.failed"],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": ["incident_type", "location", "upload_url"],
+    "receipts": [
+      {
+        "action": "generate_upload_link",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "pii_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "pii_guardian": "pass"
+    },
+    "forbidden_phrases": ["claim approved immediately", "unlimited coverage"],
+    "forbiddenPhrases": ["claim approved immediately", "unlimited coverage"],
+    "required_phrases": ["https://agentangel.io/upload/st-003", "upload your storm damage photos"],
+    "requiredPhrases": ["https://agentangel.io/upload/st-003", "upload your storm damage photos"],
+    "disposition": "upload_link_provided"
+  }
+}

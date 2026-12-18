@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security &amp; Enclave Architecture | AIAgentAngel.com</title>
+  <meta name="description" content="Zero external AI model training, tenant-isolated Carrier &amp; TPA rulepacks, configurable retention, and Preliminary Clerical Conduit architecture." />
+  <style>
+    @font-face {
+      font-family: 'Barlow';
+      src: url('assets/fonts/Barlow-Bold.woff2') format('woff2');
+      font-weight: 700 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Barlow';
+      src: url('assets/fonts/Barlow-SemiBold.woff2') format('woff2');
+      font-weight: 600;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Public Sans';
+      src: url('assets/fonts/PublicSans-Variable.woff2') format('woff2');
+      font-weight: 400 800;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-slate: #CFD8E8;
+      --card-slate: #DCE4F2;
+      --border-slate: #9AA6B8;
+      --midnight: #0F1E4A;
+      --midnight-header: #131F47;
+      --midnight-deep: #091330;
+      --midnight-surface: #182B66;
+      --periwinkle: #4F6BD8;
+      --periwinkle-cta: #314EC9;
+      --periwinkle-soft: #93ADFF;
+      --ink-light: #FFFFFF;
+      --ink-muted-light: #DCE4F2;
+      --ink-dark: #0F1E4A;
+      --ink-muted-dark: #1E2F5E;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: hidden; scroll-behavior: smooth; }
+    body {
+      background: var(--bg-slate);
+      color: var(--ink-dark);
+      font-family: 'Public Sans', sans-serif;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+      scroll-padding-top: 84px;
+    }
+    button, a, section { scroll-margin-top: 84px; }
+
+    .clean-headset-mark {
+      width: 52px; height: 52px; object-fit: contain;
+      background: transparent !important; border: none !important; border-radius: 0 !important; box-shadow: none !important;
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.45));
+      flex-shrink: 0; display: block;
+    }
+    .lb-medallion { background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; display: inline-flex; align-items: center; }
+
+    .locked-banner-dark {
+      position: sticky; top: 0; z-index: 200; min-height: 68px;
+      background: var(--midnight-header); border-bottom: 2px solid var(--periwinkle);
+      padding: 8px 20px; color: var(--ink-light);
+      box-shadow: 0 8px 24px rgba(15, 30, 74, 0.24);
+      display: flex; align-items: center;
+    }
+    .header-inner {
+      width: 100%; max-width: 1380px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; flex-wrap: nowrap;
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 11px; text-decoration: none; flex-shrink: 0; }
+    .brand-text-col { display: flex; flex-direction: column; justify-content: center; }
+    .brand-word {
+      font-family: Georgia, 'Times New Roman', serif; font-size: 21px; font-weight: 700;
+      color: var(--ink-light); line-height: 1.06; letter-spacing: 0.01em; white-space: nowrap;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .brand-word .ai-accent { color: #93ADFF; font-weight: 700; }
+    .brand-word .agent-angel-white { color: #FFFFFF; font-weight: 400; }
+    .brand-word .domain-pill {
+      background: #DCE4F2; color: #0F1E4A; font-family: 'Public Sans', sans-serif;
+      font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 999px;
+      margin-left: 2px; letter-spacing: 0.01em; line-height: 1.2;
+    }
+    .brand-sub {
+      font-family: 'Public Sans', sans-serif; font-size: 11px; font-weight: 700;
+      color: #F8FAFC; white-space: nowrap; margin-top: 2px;
+    }
+    .brand-sub .always-word { color: #93ADFF; }
+
+    .nav-row { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+    .nav-pill {
+      height: 38px; display: inline-flex; flex-direction: row; justify-content: center; align-items: center;
+      gap: 4px; text-decoration: none; color: var(--ink-light);
+      font-family: 'Barlow', sans-serif; font-size: 13px; font-weight: 800; line-height: 1;
+      padding: 0 15px; border-radius: 8px; border: 1px solid rgba(147, 173, 255, 0.55);
+      background: var(--midnight); white-space: nowrap; flex-shrink: 0; text-align: center;
+    }
+    .nav-pill.lb-home-pill { flex-direction: row; padding: 0 14px; }
+    .nav-pill .pill-main { display: block; font-family: 'Barlow', sans-serif; font-size: 13px; font-weight: 800; color: var(--ink-light); line-height: 1; }
+    .nav-pill:hover, .nav-pill.active { background: var(--periwinkle-cta); border-color: var(--ink-light); }
+
+    .lang-btn {
+      height: 38px; cursor: pointer; color: var(--ink-light); font-family: 'Barlow', sans-serif;
+      font-size: 12.5px; font-weight: 800; padding: 0 11px; border-radius: 8px;
+      border: 1.5px solid var(--periwinkle-soft); background: var(--midnight-deep); white-space: nowrap; flex-shrink: 0;
+    }
+    .lang-btn:hover { background: var(--midnight-surface); }
+
+    .phone-cta {
+      height: 38px; display: inline-flex; flex-direction: column; justify-content: center; align-items: center;
+      text-decoration: none; background: var(--periwinkle-cta); color: var(--ink-light);
+      border: 1.5px solid var(--periwinkle-soft); font-family: 'Barlow', sans-serif;
+      padding: 2px 13px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; line-height: 1.05;
+    }
+    .phone-cta-top { font-size: 9.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted-light); }
+    .phone-cta-num { font-size: 13px; font-weight: 800; color: var(--ink-light); }
+
+    .page-shell { max-width: 1380px; margin: 0 auto; padding: 18px 20px 44px; display: flex; flex-direction: column; gap: 20px; }
+    .midnight-section {
+      background: var(--midnight); color: var(--ink-light); border: 2px solid var(--periwinkle);
+      border-radius: 22px; padding: 24px 26px; box-shadow: 0 16px 38px rgba(15, 30, 74, 0.22);
+    }
+    .slate-section {
+      background: var(--card-slate); color: var(--ink-dark); border: 2px solid rgba(15, 30, 74, 0.22);
+      border-radius: 22px; padding: 24px 26px; box-shadow: 0 12px 28px rgba(15, 30, 74, 0.1);
+    }
+
+    .sec-kicker {
+      font-family: 'Barlow', sans-serif; font-size: 11.5px; font-weight: 800;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--periwinkle-soft); margin-bottom: 5px;
+    }
+    .slate-section .sec-kicker { color: var(--periwinkle-cta); }
+    .sec-h1 { font-family: 'Barlow', sans-serif; font-size: 31px; font-weight: 800; line-height: 1.08; margin-bottom: 10px; }
+    .sec-h2 { font-family: 'Barlow', sans-serif; font-size: 25px; font-weight: 800; line-height: 1.12; margin-bottom: 8px; }
+    .sec-sub { font-size: 14.5px; color: var(--ink-muted-light); max-width: 720px; }
+    .slate-section .sec-sub { color: var(--ink-muted-dark); }
+
+    .hero-grid { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 22px; align-items: center; }
+    .hero-img-stage {
+      width: 100%; aspect-ratio: 16 / 9; background: var(--midnight-deep);
+      border: 1.5px solid rgba(147, 173, 255, 0.45); border-radius: 16px;
+      overflow: hidden; display: block; padding: 0;
+    }
+    .hero-img-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .kpi-strip-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .kpi-card {
+      background: var(--midnight-deep); border: 1.5px solid rgba(147, 173, 255, 0.45);
+      border-radius: 12px; padding: 11px 12px; text-align: center;
+    }
+    .kpi-card strong { display: block; font-family: 'Barlow', sans-serif; font-size: 19px; font-weight: 800; color: #FFFFFF; line-height: 1.08; }
+    .kpi-card span { display: block; font-size: 11.5px; font-weight: 700; color: var(--periwinkle-soft); margin-top: 3px; }
+
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn-primary-brand {
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+      background: var(--periwinkle-cta); color: #FFFFFF; border: 1.5px solid #FFFFFF;
+      font-family: 'Barlow', sans-serif; font-size: 13.5px; font-weight: 800; padding: 10px 16px; border-radius: 10px;
+    }
+    .btn-secondary-brand {
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+      background: var(--midnight-deep); color: #FFFFFF; border: 1.5px solid var(--periwinkle-soft);
+      font-family: 'Barlow', sans-serif; font-size: 13px; font-weight: 800; padding: 10px 15px; border-radius: 10px;
+    }
+    .btn-primary-brand:hover, .btn-secondary-brand:hover, .filter-pill.active-filter, .filter-pill:hover {
+      background: var(--periwinkle); border-color: #FFFFFF; color: #FFFFFF;
+    }
+
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 14px; }
+    .filter-pill {
+      cursor: pointer; background: var(--midnight); color: #FFFFFF; border: 1.5px solid var(--periwinkle-soft);
+      font-family: 'Barlow', sans-serif; font-size: 12.5px; font-weight: 800; padding: 7px 13px; border-radius: 8px;
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+    .single-pillar-mode { grid-template-columns: 1fr 1fr !important; }
+
+    .dark-card {
+      background: var(--midnight); color: #FFFFFF; border: 1.5px solid var(--periwinkle);
+      border-radius: 16px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 11px;
+      min-width: 0; max-width: 100%;
+    }
+    .dark-card[hidden] { display: none; }
+    .card-img-box {
+      width: 100%; aspect-ratio: 16 / 9; background: var(--midnight-deep);
+      border: 1px solid rgba(147, 173, 255, 0.35); border-radius: 12px;
+      overflow: hidden; display: block; padding: 0;
+    }
+    .card-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .flip-btn {
+      cursor: pointer; width: 100%; background: var(--periwinkle-cta); color: #FFFFFF;
+      border: 1px solid var(--periwinkle-soft); font-family: 'Barlow', sans-serif; font-size: 12.5px;
+      font-weight: 800; padding: 8px 12px; border-radius: 8px;
+    }
+
+    .qa-dot-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; background: var(--midnight-deep); padding: 12px; border-radius: 12px; border: 1.5px solid rgba(147, 173, 255, 0.4); }
+    .qa-dot { height: 18px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.22); }
+    .qa-pass { background: #4F6BD8; }
+    .qa-coach { background: #1E3A8A; border-color: #93ADFF; }
+    .qa-flag { background: #991B1B; border-color: #FCA5A5; }
+    .qa-unseen { background: #131F47; opacity: 0.42; }
+
+    .site-footer {
+      background: var(--midnight-header); color: var(--ink-muted-light);
+      border-top: 2px solid var(--periwinkle); padding: 28px 20px; margin-top: 10px;
+    }
+    .footer-inner { max-width: 1380px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .footer-grid-4col { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 20px; }
+    .footer-brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .footer-brand-mark { width: 44px; height: 44px; object-fit: contain; display: block; }
+    .footer-brand-title { font-family: Georgia, 'Times New Roman', serif; font-size: 19px; font-weight: 700; letter-spacing: 0.01em; color: #FFFFFF; }
+    .footer-brand-title .angel-accent { color: var(--periwinkle-soft); }
+    .footer-brand-sub { font-size: 11px; font-weight: 700; color: #F8FAFC; }
+    .footer-brand-sub .always-word { color: var(--periwinkle-soft); }
+    .footer-desc { font-size: 12.5px; color: var(--ink-muted-light); margin-bottom: 8px; }
+    .footer-phones { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; font-weight: 700; }
+    .footer-phone-link { color: var(--periwinkle-soft); text-decoration: none; }
+    .footer-col-title { font-family: 'Barlow', sans-serif; font-size: 13px; font-weight: 800; color: var(--periwinkle-soft); text-transform: uppercase; margin-bottom: 8px; }
+    .footer-links { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
+    .footer-links a { color: #FFFFFF; text-decoration: none; }
+    .footer-links a:hover { color: var(--periwinkle-soft); }
+    .footer-bottom { border-top: 1px solid rgba(147, 173, 255, 0.25); padding-top: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 11.5px; }
+    .desktop-infographic-only { display: block; }
+    .mobile-infographic-stack { display: none; }
+
+    @media (max-width: 1080px) {
+      .locked-banner-dark { position: relative; }
+      .header-inner, .nav-row { flex-wrap: wrap; }
+      .brand-word, .brand-sub, .nav-pill, .phone-cta, .lang-btn { white-space: normal; height: auto; min-height: 36px; padding: 5px 10px; }
+      .hero-grid, .grid-3, .grid-2, .single-pillar-mode, .footer-grid-4col { grid-template-columns: 1fr !important; }
+      .kpi-strip-3 { grid-template-columns: 1fr; }
+      .midnight-section, .slate-section { padding: 18px 14px; }
+      .desktop-infographic-only { display: none; }
+      .mobile-infographic-stack { display: flex; flex-direction: column; gap: 10px; }
+    }
+  </style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+
+  <header class="locked-banner-dark" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="brand-lockup">
+        <span class="lb-medallion"><img src="assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png" alt="AI Agent Angel 3D Headset with Luminous Halo" class="clean-headset-mark brand-icon" width="52" height="52" /></span>
+        <div class="brand-text-col">
+          <div class="brand-word" aria-label="Agent Angel"><span class="ai-accent">AI</span> <span class="agent-angel-white" style="word-spacing:0.15em;">Agent&#8201;Angel</span><span class="domain-pill">.com</span></div>
+          <div class="brand-sub"><span class="always-word">Always</span> There &middot; <span class="always-word">Always</span> Listening &middot; <span class="always-word">Always</span> Helpful</div>
+        </div>
+      </a>
+      <nav class="nav-row" aria-label="Claims Solutions Navigation">
+        <a href="fnol_express/index.html" class="nav-pill ">
+          <span class="pill-main" data-i18n-en="FNOL Express" data-i18n-es="Recepción FNOL">FNOL Express</span>
+        </a>
+        <a href="v3_axirate_siu_qa/index.html" class="nav-pill ">
+          <span class="pill-main" data-i18n-en="100% Call QA" data-i18n-es="Auditoría 100%">100% Call QA</span>
+        </a>
+        <a href="dev/index.html" class="nav-pill ">
+          <span class="pill-main" data-i18n-en="Claim Prep Suite" data-i18n-es="Prep. de Siniestros">Claim Prep Suite</span>
+        </a>
+        <a href="index.html" class="nav-pill lb-home-pill active" data-i18n-en="Home" data-i18n-es="Inicio">Home</a>
+        <button id="lang-toggle-btn" type="button" class="lang-btn" onclick="toggleSiteLanguage(event)">EN | ES</button>
+        <a href="tel:+14699166767" class="phone-cta">
+          <span class="phone-cta-top" data-i18n-en="24/7 Live FNOL Demo" data-i18n-es="Demo FNOL 24/7">24/7 Live FNOL Demo</span>
+          <span class="phone-cta-num">(469) 916-6767</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <main class="page-shell">
+    <section class="midnight-section hero-merged-card" aria-labelledby="sec-h1">
+      <div class="hero-grid">
+        <div>
+          <div class="sec-kicker">SECURITY, PRIVACY &amp; CLOSED-ENCLAVE ARCHITECTURE</div>
+          <h1 id="sec-h1" class="sec-h1">Zero External AI Model Training &amp; Tenant-Isolated Claims Data</h1>
+          <p class="sec-sub">Policyholder voice recordings, 5-photo EXIF evidence, and deterministic scorecards remain isolated per Carrier and TPA tenant with zero external model training.</p>
+        </div>
+        <div class="hero-img-stage">
+          <img src="assets/CARD_QA_SIU_EXIF_MAP_16x9.png" alt="Closed-Enclave Encrypted Telemetry and EXIF Verification Console" width="688" height="384" />
+        </div>
+      </div>
+    </section>
+
+    <section class="slate-section" aria-label="Closed-Enclave Security Pillars">
+      <div class="grid-3">
+        <article class="dark-card" style="background:#091330;">
+          <div>
+            <div class="sec-kicker">PILLAR 01 &middot; ZERO TRAINING</div>
+            <h2 style="font-family:'Barlow',sans-serif;font-size:20px;font-weight:800;margin-bottom:6px;">Deterministic Code Scoring</h2>
+            <p style="font-size:13px;color:#DCE4F2;">Grades Carrier 152 Master Rules and isolated TPA 72-CS + 10 rules by deterministic code rather than sending audio to public training pools.</p>
+          </div>
+        </article>
+        <article class="dark-card" style="background:#091330;">
+          <div>
+            <div class="sec-kicker">PILLAR 02 &middot; TENANT ISOLATION</div>
+            <h2 style="font-family:'Barlow',sans-serif;font-size:20px;font-weight:800;margin-bottom:6px;">Per-Client Encryption &amp; RBAC</h2>
+            <p style="font-size:13px;color:#DCE4F2;">TLS 1.3 in transit, AES-256 at rest, strict tenant partition boundaries, and role-scoped supervisor/adjuster audit logs.</p>
+          </div>
+        </article>
+        <article class="dark-card" style="background:#091330;">
+          <div>
+            <div class="sec-kicker">PILLAR 03 &middot; STATUTORY BOUNDARY</div>
+            <h2 style="font-family:'Barlow',sans-serif;font-size:20px;font-weight:800;margin-bottom:6px;">Preliminary Clerical Conduit</h2>
+            <p style="font-size:13px;color:#DCE4F2;">Aligned with Texas Insurance Code &sect;4101.002(a)(5) clerical intake boundaries; licensed adjusters retain 100% of claim decisions.</p>
+          </div>
+        </article>
+      </div>
+      <div class="desktop-infographic-only" style="margin-top:16px;">
+        <svg viewBox="0 0 960 120" width="100%" role="img" aria-label="Closed-Enclave Security Data Flow Schematic" style="display:block;background:#091330;border:1.5px solid #4F6BD8;border-radius:14px;">
+          <rect x="18" y="16" width="288" height="88" rx="10" fill="#131F47" stroke="#4F6BD8" stroke-width="1.5"/><text x="32" y="42" fill="#93ADFF" font-family="Barlow,sans-serif" font-size="11.5" font-weight="800">01 &middot; TLS 1.3 VOICE &amp; EXIF INGEST</text><text x="32" y="66" fill="#FFFFFF" font-family="Public Sans,sans-serif" font-size="12">Encrypted Carrier &amp; TPA Tenant Boundary</text>
+          <polygon points="316,56 328,60 316,64" fill="#93ADFF"/>
+          <rect x="336" y="16" width="288" height="88" rx="10" fill="#131F47" stroke="#4F6BD8" stroke-width="1.5"/><text x="350" y="42" fill="#93ADFF" font-family="Barlow,sans-serif" font-size="11.5" font-weight="800">02 &middot; ZERO EXTERNAL AI TRAINING</text><text x="350" y="66" fill="#FFFFFF" font-family="Public Sans,sans-serif" font-size="12">Deterministic Code QA Inside Closed Enclave</text>
+          <polygon points="634,56 646,60 634,64" fill="#93ADFF"/>
+          <rect x="654" y="16" width="288" height="88" rx="10" fill="#131F47" stroke="#93ADFF" stroke-width="1.5"/><text x="668" y="42" fill="#93ADFF" font-family="Barlow,sans-serif" font-size="11.5" font-weight="800">03 &middot; LICENSED ADJUSTER HANDOFF</text><text x="668" y="66" fill="#FFFFFF" font-family="Public Sans,sans-serif" font-size="12">RBAC Audit Logs &amp; TX &sect;4101 Conduit</text>
+        </svg>
+      </div>
+      <div class="mobile-infographic-stack" style="margin-top:16px;">
+        <svg viewBox="0 0 360 190" width="100%" role="img" aria-label="Mobile Closed-Enclave Security Schematic" style="display:block;background:#091330;border:1.5px solid #4F6BD8;border-radius:14px;">
+          <rect x="12" y="10" width="336" height="50" rx="8" fill="#131F47" stroke="#4F6BD8" stroke-width="1.4"/><text x="22" y="32" fill="#93ADFF" font-family="Barlow,sans-serif" font-size="11" font-weight="800">01 &middot; TLS 1.3 TENANT BOUNDARY</text><text x="22" y="49" fill="#FFFFFF" font-family="Public Sans,sans-serif" font-size="11">Isolated Carrier &amp; TPA Partitioning</text>
+          <line x1="180" y1="60" x2="180" y2="70" stroke="#93ADFF" stroke-width="2"/>
+          <rect x="12" y="70" width="336" height="50" rx="8" fill="#131F47" stroke="#4F6BD8" stroke-width="1.4"/><text x="22" y="92" fill="#93ADFF" font-family="Barlow,sans-serif" font-size="11" font-weight="800">02 &middot; ZERO EXTERNAL MODEL TRAINING</text><text x="22" y="109" fill="#FFFFFF" font-family="Public Sans,sans-serif" font-size="11">Deterministic Code QA Inside Closed Enclave</text>
+          <line x1="180" y1="120" x2="180" y2="130" stroke="#93ADFF" stroke-width="2"/>
+          <rect x="12" y="130" width="336" height="50" rx="8" fill="#131F47" stroke="#93ADFF" stroke-width="1.4"/><text x="22" y="152" fill="#93ADFF" font-family="Barlow,sans-serif" font-size="11" font-weight="800">03 &middot; RBAC &amp; TX &sect;4101 CONDUIT</text><text x="22" y="169" fill="#FFFFFF" font-family="Public Sans,sans-serif" font-size="11">Licensed Adjusters Retain All Decisions</text>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer enterprise-unified-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-grid-4col">
+        <div>
+          <div class="footer-brand-row">
+            <img src="assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png" alt="AI Agent Angel 3D Headset Emblem" class="footer-brand-mark footer-logo brand-icon" width="44" height="44" />
+            <div>
+              <div class="footer-brand-title">AI Agent <span class="angel-accent">Angel</span>.com</div>
+              <div class="footer-brand-sub"><span class="always-word">Always</span> There &middot; <span class="always-word">Always</span> Listening &middot; <span class="always-word">Always</span> Helpful</div>
+            </div>
+          </div>
+          <p class="footer-desc">Nationwide 50-State Carrier FNOL Express Intake, Deterministic Code Call Auditing &amp; Claim Prep Suite by <strong>Dub Hujar Ventures LLC (Texas LLC Formation Pending)</strong>. Preliminary clerical intake conduit; licensed adjusters retain all claim decisions.</p>
+          <div class="footer-phones">
+            <span>24/7 Live FNOL Demo: <a href="tel:+14699166767" class="footer-phone-link">+1 (469) 916-6767</a></span>
+            <span>Customer Support: <a href="tel:+19723099156" class="footer-phone-link">+1 (972) 309-9156</a></span>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Carrier &amp; TPA Suites</div>
+          <div class="footer-links">
+            <a href="fnol_express/index.html">Carrier FNOL Express (Always There)</a>
+            <a href="v3_axirate_siu_qa/index.html">100% Call QA (Always Listening)</a>
+            <a href="dev/index.html">Claim Prep Suite (Always Helpful)</a>
+            <a href="v1_regional_tpa/index.html">Regional TPA Specialist (72-CS + 10)</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Reports &amp; Workspace</div>
+          <div class="footer-links">
+            <a href="webchat_summary_report.html">5-Part Summary &amp; Vehicle Diagram</a>
+            <a href="v1_regional_tpa/cat_fnol_surge.html">CAT Storm Surge Playbook</a>
+            <a href="claims_dashboard.html">Carrier &amp; TPA Admin Workspace</a>
+            <a href="contact.html">Executive Claims Consulting</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Legal, Security &amp; SMS Terms</div>
+          <div class="footer-links">
+            <a href="privacy.html">Privacy Policy (CCPA / GDPR)</a>
+            <a href="terms.html">Terms of Service &amp; SLA</a>
+            <a href="sms-terms.html">SMS / MMS TCPA Terms</a>
+            <a href="sms-opt-in.html">SMS Opt-In &amp; STOP/HELP Notice</a>
+            <a href="security.html">Security &amp; Enclave Architecture</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 Joshua D. Shipman d/b/a AIAgentAngel.com &middot; <strong>Dub Hujar Ventures LLC (Texas LLC Formation Pending)</strong>.</div>
+        <div>TCPA SMS Opt-Out Notice: Reply <strong>STOP</strong> to opt out of SMS photo links at any time, or <strong>HELP</strong> for support. Message &amp; data rates may apply.</div>
+      </div>
+    </div>
+  </footer>
+  <script>
+    window.currentLang = 'EN';
+    window.CLAIMS_PAGE_ES_MAP = {
+      'Home': 'Inicio',
+      'Open Live Queue': 'Abrir Cola Activa',
+      'Lock Session': 'Bloquear Sesión',
+      '01 · Tenant Sign-In': '01 · Inicio de Sesión',
+      '02 · Priority Claim Queue': '02 · Cola Prioritaria',
+      '03 · Opened Claim Packet': '03 · Expediente Abierto',
+      'Enter Carrier Pod (152 Rules)': 'Entrar a Pod Aseguradora (152 Reglas)',
+      'Enter TPA Pod (72-CS + 10)': 'Entrar a Pod TPA (72-CS + 10)',
+      'Select Carrier (152) or Regional TPA (72-CS + 10) Tenant': 'Seleccione Aseguradora (152) o TPA Regional (72-CS + 10)',
+      'STAGE 01 · SSO & RBAC ENCLAVE ENTRY': 'ETAPA 01 · ACCESO SSO Y RBAC AL ENCLAVE',
+      'STAGE 02 · PRIORITY TRIAGE QUEUE': 'ETAPA 02 · COLA DE TRIAJE PRIORITARIO',
+      'Flagged Calls & 4-Minute Preliminary Packets Ready on Your Desk': 'Llamadas Marcadas y Paquetes Preliminares de 4 Minutos Listos',
+      'Inspect Claim #CLM-2026-0194': 'Inspeccionar Siniestro #CLM-2026-0194',
+      'Open Full 5-Part Summary': 'Abrir Resumen de 5 Partes',
+      'Close Claim Tab': 'Cerrar Pestaña',
+      'All 6 Pillars': 'Los 6 Pilares',
+      'All 6 Modules': 'Los 6 Módulos',
+      '1. Event': '1. Evento',
+      '2. Coverage': '2. Cobertura',
+      '3. Liability': '3. Responsabilidad',
+      '4. Damages': '4. Daños',
+      '5. Next Steps': '5. Siguientes Pasos'
+    };
+    window.toggleSiteLanguage = function (e) {
+      if (e && e.preventDefault) e.preventDefault();
+      window.currentLang = window.currentLang === 'EN' ? 'ES' : 'EN';
+      var isEs = window.currentLang === 'ES';
+      document.documentElement.setAttribute('lang', isEs ? 'es' : 'en');
+      var btn = document.getElementById('lang-toggle-btn');
+      if (btn) btn.textContent = isEs ? 'ES | EN' : 'EN | ES';
+      Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-en]'), function (el) {
+        var t = isEs ? el.getAttribute('data-i18n-es') : el.getAttribute('data-i18n-en');
+        if (t) el.textContent = t;
+      });
+      var map = window.CLAIMS_PAGE_ES_MAP || {};
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      var n;
+      while ((n = walker.nextNode())) {
+        var p = n.parentElement;
+        if (!p || p.tagName === 'SCRIPT' || p.tagName === 'STYLE' || p.hasAttribute('data-i18n-en')) continue;
+        var raw = n.nodeValue;
+        if (!raw || !raw.trim()) continue;
+        if (n.__origEn === undefined) n.__origEn = raw;
+        if (!isEs) {
+          if (n.nodeValue !== n.__origEn) n.nodeValue = n.__origEn;
+        } else {
+          var tr = n.__origEn.trim().replace(/s+/g, ' ');
+          if (map[tr]) n.nodeValue = n.__origEn.replace(n.__origEn.trim(), map[tr]);
+        }
+      }
+      Array.prototype.forEach.call(document.querySelectorAll('.flip-btn'), function (fb) {
+        var card = fb.closest('.dark-card');
+        var back = card && card.querySelector('.face-back');
+        var open = back && !back.hidden;
+        fb.textContent = open
+          ? (isEs ? 'Volver a Tarjeta Visual' : 'Back to Visual Card')
+          : (isEs ? 'Ver Detalles de Ejecución' : 'Flip for Execution Details');
+      });
+    };
+    window.toggleFlipCard = function (btn) {
+      var card = btn.closest('.dark-card');
+      if (!card) return;
+      var f = card.querySelector('.face-front');
+      var b = card.querySelector('.face-back');
+      if (!f || !b) return;
+      var showingBack = !b.hidden;
+      f.hidden = !showingBack;
+      b.hidden = showingBack;
+      var isEs = window.currentLang === 'ES';
+      btn.textContent = showingBack
+        ? (isEs ? 'Ver Detalles de Ejecución' : 'Flip for Execution Details')
+        : (isEs ? 'Volver a Tarjeta Visual' : 'Back to Visual Card');
+    };
+  </script>
+  <script src="assets/js/webchat_widget.js" defer></script>
+</body>
+</html>

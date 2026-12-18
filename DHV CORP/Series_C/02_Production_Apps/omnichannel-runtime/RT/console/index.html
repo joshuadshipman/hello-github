@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentAngel.io — Operator Console</title>
+  <style>
+    :root {
+      --bg: #EEF0F4;
+      --panel: #FFFFFF;
+      --primary: #4F6BD8;
+      --primary-hover: #2563EB;
+      --navy: #172554;
+      --border: #E5E7EB;
+      --slate: #64748B;
+      --slate-light: #94A3B8;
+      --success: #10B981;
+      --warning: #F59E0B;
+      --danger: #F59E0B;
+      --danger-hover: #F59E0B;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--navy);
+      font-family: var(--font-family);
+      font-size: 14px;
+      line-height: 1.5;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      background-color: var(--panel);
+      border-bottom: 1px solid var(--border);
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-logo {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-agent {
+      color: var(--navy);
+    }
+
+    .brand-angel {
+      color: var(--primary);
+    }
+
+    .brand-tag {
+      font-size: 12px;
+      font-weight: 600;
+      background-color: #DBEAFE;
+      color: #1E40AF;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .key-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .key-input {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: monospace;
+      width: 220px;
+      background-color: var(--bg);
+      color: var(--navy);
+      outline: none;
+    }
+
+    .key-input:focus {
+      border-color: var(--primary);
+      background-color: var(--panel);
+    }
+
+    .btn {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg);
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background-color: #E2E8F0;
+    }
+
+    .btn-danger {
+      background-color: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .btn-danger:hover {
+      background-color: var(--danger-hover);
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status-indicator::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .status-online {
+      color: var(--success);
+    }
+
+    .status-online::before {
+      background-color: var(--success);
+    }
+
+    .status-offline {
+      color: var(--slate);
+    }
+
+    .status-offline::before {
+      background-color: var(--slate-light);
+    }
+
+    .auto-refresh-label {
+      font-size: 12px;
+      color: var(--slate);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    /* Main Console Layout */
+    .console-container {
+      display: flex;
+      flex: 1;
+      height: calc(100vh - 60px);
+      overflow: hidden;
+    }
+
+    /* Left Queue Panel */
+    .queue-panel {
+      width: 360px;
+      background-color: var(--panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .queue-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .queue-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .queue-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .queue-item {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .queue-item:hover {
+      border-color: var(--primary);
+    }
+
+    .queue-item-selected {
+      background-color: #EFF6FF;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .queue-item-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .queue-item-wait {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .queue-item-cid {
+      font-size: 12px;
+      color: var(--slate);
+      font-family: monospace;
+      margin-bottom: 4px;
+      word-break: break-all;
+    }
+
+    .queue-item-status {
+      font-size: 12px;
+      color: var(--navy);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-channel-voice { background-color: #E0E7FF; color: #3730A3; }
+    .badge-channel-sms { background-color: #FEF3C7; color: #92400E; }
+    .badge-channel-chat { background-color: #DBEAFE; color: #1E40AF; }
+    .badge-channel-email { background-color: #F1F5F9; color: #475569; }
+    .badge-channel-default { background-color: #E2E8F0; color: #334155; }
+
+    .badge-priority-critical { background-color: #FEE2E2; color: #991B1B; }
+    .badge-priority-high { background-color: #FEF3C7; color: #92400E; }
+    .badge-priority-normal { background-color: #DBEAFE; color: #1E40AF; }
+    .badge-priority-low { background-color: #F1F5F9; color: #475569; }
+    .badge-status { background-color: #F1F5F9; color: #334155; }
+
+    /* Right Workspace Panel */
+    .workspace-panel {
+      flex: 1;
+      background-color: var(--bg);
+      overflow-y: auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .empty-state {
+      background-color: var(--panel);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 48px;
+      text-align: center;
+      color: var(--slate);
+      font-size: 14px;
+      margin: auto;
+      max-width: 480px;
+    }
+
+    /* Package Details View */
+    .package-view {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* ACORD Stamp Banner (Law T1.29c) */
+    .acord-stamp-banner {
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      padding: 10px 14px;
+    }
+
+    .stamp-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .stamp-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1E40AF;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .stamp-statute {
+      font-size: 11px;
+      font-weight: 600;
+      color: #4F6BD8;
+    }
+
+    .stamp-disclaimer {
+      font-size: 12px;
+      color: #1E3A8A;
+      line-height: 1.4;
+    }
+
+    /* Package Header */
+    .package-header {
+      background-color: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .caller-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .caller-reason {
+      font-size: 13px;
+      color: var(--slate);
+      margin-bottom: 8px;
+    }
+
+    .caller-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cid-label {
+      font-size: 12px;
+      color: var(--slate);
+    }
+
+    .cid-label code {
+      background-color: var(--bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+
+    .package-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Package Sections */
+    .package-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel-section {
+      background-color: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-section h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .to-text-block {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      font-family: monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #1E293B;
+      line-height: 1.5;
+    }
+
+    /* Transcript Messages */
+    .transcript-container {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 320px;
+      overflow-y: auto;
+      padding: 4px;
+    }
+
+    .msg-bubble {
+      border-radius: 8px;
+      padding: 10px 14px;
+      max-width: 80%;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .msg-customer {
+      align-self: flex-start;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .msg-agent {
+      align-self: flex-start;
+      background-color: #EFF6FF;
+      border: 1px solid #BFDBFE;
+    }
+
+    .msg-operator {
+      align-self: flex-end;
+      background-color: #DBEAFE;
+      border: 1px solid #93C5FD;
+    }
+
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .msg-text {
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--navy);
+      word-break: break-word;
+    }
+
+    /* Reply Controls */
+    .reply-control-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .reply-textarea {
+      width: 100%;
+      min-height: 80px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: var(--font-family);
+      font-size: 13px;
+      color: var(--navy);
+      outline: none;
+      resize: vertical;
+    }
+
+    .reply-textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .reply-action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .text-muted {
+      color: var(--slate);
+    }
+
+    .small {
+      font-size: 12px;
+    }
+  </style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+  <div id="app" style="display: flex; flex-direction: column; height: 100vh;">
+    <!-- Navigation Bar -->
+    <header class="topbar">
+      <div class="brand-logo">
+        <span class="brand-agent">Agent</span><span class="brand-angel">Angel</span>.io
+        <span class="brand-tag">Operator Console</span>
+      </div>
+
+      <div class="topbar-controls">
+        <span id="connection-status" class="status-indicator status-offline">Disconnected</span>
+        
+        <div class="key-group">
+          <input type="password" id="api-key-input" class="key-input" placeholder="Operator API Key..." autocomplete="off">
+          <button id="btn-connect" class="btn btn-primary">Connect</button>
+        </div>
+
+        <label class="auto-refresh-label">
+          <input type="checkbox" id="auto-refresh-toggle">
+          Auto-refresh (5s)
+        </label>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="console-container">
+      <!-- Queue Sidebar -->
+      <aside class="queue-panel">
+        <div class="queue-header">
+          <div class="queue-title">
+            Handoff Queue <span id="queue-count">(0)</span>
+          </div>
+          <button id="btn-refresh-queue" class="btn btn-secondary">
+            ↻ Refresh
+          </button>
+        </div>
+        <div id="queue-list" class="queue-list">
+          <div class="empty-state">Connect with an API key to view queue.</div>
+        </div>
+      </aside>
+
+      <!-- Package Workspace -->
+      <section class="workspace-panel">
+        <div id="package-workspace" style="width: 100%;">
+          <div class="empty-state">
+            Select a handoff from the queue on the left to inspect caller details, review transcript, and take action.
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="console.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.OperatorConsole && typeof window.OperatorConsole.initBrowser === 'function') {
+        window.OperatorConsole.initBrowser(document.getElementById('app'));
+      }
+    });
+  </script>
+</body>
+</html>

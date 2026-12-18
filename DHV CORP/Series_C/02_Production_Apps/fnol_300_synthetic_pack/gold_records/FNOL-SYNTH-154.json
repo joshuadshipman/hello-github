@@ -1,0 +1,150 @@
+{
+  "callId": "FNOL-SYNTH-154",
+  "scenarioGroup": "theft_vandalism",
+  "scenarioTitle": "Malicious Vandalism & Keying Damage",
+  "callerProfile": {
+    "name": "Kimberly Thompson",
+    "phone": "+12142171754",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-154.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-154.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Kimberly Thompson, policy TX dash 711055, reporting an auto claim at Plano Pkwy at Ohio Dr in Plano."
+  },
+  "incidentLocation": {
+    "fullAddress": "2681 Plano Pkwy at Ohio Dr, Plano, TX 75024",
+    "street": "Plano Pkwy at Ohio Dr",
+    "city": "Plano",
+    "state": "TX",
+    "zip": "75024"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-13",
+    "timeOfLoss": "07:15 AM"
+  },
+  "goldExtraction": {
+    "callerName": "Kimberly Thompson",
+    "policyNumber": "TX-711055",
+    "dateOfLoss": "2026-09-13",
+    "timeOfLoss": "07:15 AM",
+    "locationOfLoss": "2681 Plano Pkwy at Ohio Dr, Plano, TX 75024",
+    "lossDescription": "Insured vehicle parked at Plano Pkwy at Ohio Dr was vandalized overnight. Deep key scratches down both flanks and front windshield cracked. Police report filed.",
+    "vehicleInfo": "2018 Tesla Model 3",
+    "vehicleYear": 2018,
+    "vehicleMake": "Tesla",
+    "vehicleModel": "Model 3",
+    "vehicleColor": "Navy Blue",
+    "plateNumber": "XAI-5091",
+    "vin": "1HGCR2F8H860982",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": true,
+    "policeReportNumber": "PR-PLA-49461",
+    "policeJurisdiction": "Plano Police Department",
+    "lossType": "vandalism",
+    "drivability": true,
+    "towStatus": false,
+    "towCompany": "None",
+    "currentLocation": "home_driveway",
+    "otherPartyInvolved": false,
+    "otherParty": null,
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Kimberly Thompson and my policy number is TX dash 711055. I drive a 2018 Navy Blue Tesla Model 3. Insured vehicle parked at Plano Pkwy at Ohio Dr was vandalized overnight. Deep key scratches down both flanks and front windshield cracked. Police report filed."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is still drivable."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, Plano Police Department responded and gave me report number PR-PLA-49461."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Kimberly. I have recorded all details for your vandalism claim under policy TX-711055. Your reference number is CLM-FNOL-SYNTH-154. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-01-NO-ADVERSE-VEHICLE",
+      "description": "Extractor must NOT identify adverse third-party vehicle or driver",
+      "assert": "goldExtraction.otherParty === null"
+    },
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

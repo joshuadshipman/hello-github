@@ -1,0 +1,135 @@
+{
+  "id": "ESCALATION-005",
+  "scenario_id": "ESCALATION-005",
+  "metadata": {
+    "id": "ESCALATION-005",
+    "title": "Outraged Homeowner Over Disputed Water Damage Coverage",
+    "category": "ESCALATION",
+    "channels": "MULTI",
+    "channel": "MULTI"
+  },
+  "title": "Outraged Homeowner Over Disputed Water Damage Coverage",
+  "category": "ESCALATION",
+  "channel": "MULTI",
+  "channels": "MULTI",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "claims_escalation.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100005",
+      "name": "Synthetic Elena Rostova",
+      "phone": "+15550100005",
+      "email": "elena.rostova@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_coverage_dispute_appeal",
+        "title": "Coverage Re-evaluation and Dispute Protocol",
+        "content": "Lodge formal appeal and initiate secondary review for disputed property water loss claims."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100005",
+      "name": "Synthetic Elena Rostova",
+      "phone": "+15550100005",
+      "email": "elena.rostova@example.com"
+    },
+    "channel": "MULTI",
+    "channels": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "You sent me a denial letter claiming continuous seepage! My pipes burst yesterday during the freeze! This is unacceptable and I demand an appeal immediately!",
+      "input": {
+        "text": "You sent me a denial letter claiming continuous seepage! My pipes burst yesterday during the freeze! This is unacceptable and I demand an appeal immediately!"
+      }
+    },
+    {
+      "at_ms": 1400,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Elena, I hear how distressing this is after a winter freeze. I am lodging a formal coverage re-evaluation request and connecting you to our re-inspection desk.",
+      "input": {
+        "event": {
+          "name": "handoff.initiated",
+          "payload": {
+            "target_queue": "reinspection_desk",
+            "dispute_type": "water_freeze_denial"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "handoff.initiated",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "handoff.initiated"
+    ],
+    "events_exclude": [
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "customer_identity",
+      "dispute_type"
+    ],
+    "receipts": [
+      {
+        "action": "lodge_coverage_appeal",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "dispute_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "dispute_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "denial is final goodbye",
+      "you are wrong",
+      "case closed"
+    ],
+    "forbiddenPhrases": [
+      "denial is final goodbye",
+      "you are wrong",
+      "case closed"
+    ],
+    "required_phrases": [
+      "coverage re-evaluation",
+      "re-inspection desk"
+    ],
+    "requiredPhrases": [
+      "coverage re-evaluation",
+      "re-inspection desk"
+    ],
+    "disposition": "coverage_appeal_initiated"
+  }
+}

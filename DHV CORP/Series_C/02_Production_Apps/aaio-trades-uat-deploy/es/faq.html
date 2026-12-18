@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ | AxiRate™ Call Audit for Claims | AgentAngel.io</title>
+<link rel="alternate" hreflang="en" href="#">
+<link rel="alternate" hreflang="es" href="../es/faq.html">
+<link rel="canonical" href="https://agentangel.io/es/faq.html">
+<meta name="description" content="Respuestas a las preguntas que los prospectos de Directores/Vicepresidentes de Reclamos realmente hacen sobre AxiRate™: qué audita, qué nunca decide, manejo de datos, consentimiento, fricción de TI, resiliencia frente a llamantes adversariales y cómo funciona el piloto de 10 llamadas.">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph / Telemetry Contract Metadata -->
+<meta property="og:title" content="FAQ | AxiRate™ Call Audit for Claims | AgentAngel.io">
+<meta property="og:description" content="Respuestas directas sobre la capa de auditoría de llamadas de reclamos de autos AxiRate™: auditoría de llamadas FNOL, manejo de datos, cumplimiento y piloto de 10 llamadas.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agentangel.io/es/faq.html">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FAQ | AxiRate™ Call Audit | AgentAngel.io">
+<meta name="twitter:description" content="Respuestas directas sobre la capa de auditoría de llamadas de reclamos de autos AxiRate™.">
+
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="stylesheet" href="../assets/fonts/dhv-type.css">
+<style>
+/* Surface tokens are A_PLATINUM verbatim — the light grey + sapphire combo is the
+   estate-wide law palette for every aa.io page. Type = SITE-FONT-01 self-hosted. */
+:root{
+  --bg:#EEF0F4; --panel:#FFFFFF; --ink:#0F172A; --ink70:#3F4A5F; --ink45:#6B7489;
+  --sap:#4F6BD8; --sap-d:#2563EB; --navy:#172554; --sap-l:#EAF1FE;
+  --line:#DCE0E8; --line2:#E8EBF1;
+  --font-display:var(--display);
+  --font-body:var(--sans);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.65;overflow-x:hidden}
+section{scroll-margin-top:150px}
+h1,h2,h3,h4{font-family:var(--font-display)}
+a{color:inherit}
+
+header{
+  width:100%;padding:1.25rem 3rem;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100;flex-wrap:wrap;
+}
+.logo-wordmark{font-family:var(--font-display);font-weight:900;font-size:1.4rem;color:var(--ink);text-decoration:none;letter-spacing:.5px;white-space:nowrap}
+.logo-wordmark span{color:var(--sap-d)}
+.nav-links{display:flex;gap:1.6rem;align-items:center;flex-wrap:wrap}
+.nav-link{color:var(--ink45);text-decoration:none;font-weight:700;font-size:.84rem}
+.nav-link:hover{color:var(--sap-d)}
+.cta-btn{
+  background:var(--sap-d);color:#fff;border:1px solid var(--sap-d);
+  padding:.7rem 1.35rem;border-radius:10px;
+  font-family:var(--font-display);font-weight:700;font-size:.82rem;cursor:pointer;text-decoration:none;
+  transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap;
+}
+.cta-btn:hover{transform:translateY(-2px);background:#1D4ED8;box-shadow:0 10px 26px rgba(37,99,235,.28)}
+@media(max-width:1024px){header{padding:1rem 1.25rem}}
+
+.pillar-strip{background:var(--navy);padding:.9rem clamp(20px,4vw,48px)}
+.pillar-strip-inner{max-width:1280px;margin:0 auto;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.pillar-tag{font-family:var(--font-display);font-size:.68rem;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#B9C6E8;margin-right:.4rem}
+.pillar-pill{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-radius:999px;
+  font-family:var(--font-display);font-size:.76rem;font-weight:700;text-decoration:none;
+  border:1px solid rgba(255,255,255,.16);color:#CBD5E1;transition:background .2s,color .2s,border-color .2s;
+}
+.pillar-pill:hover{border-color:rgba(255,255,255,.4);color:#fff}
+.pillar-pill.is-current{background:var(--sap);border-color:var(--sap);color:#fff}
+.pillar-pill b{font-weight:900}
+
+.hero{max-width:900px;margin:0 auto;padding:64px clamp(20px,4vw,48px) 20px;text-align:center}
+.eyebrow{font-family:var(--font-display);font-weight:700;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--sap-d);margin-bottom:1rem}
+.hero h1{font-size:clamp(2rem,4.2vw,3rem);font-weight:900;line-height:1.1;letter-spacing:-.01em;color:var(--ink);margin-bottom:1rem}
+.hero p{font-size:1.08rem;color:var(--ink70);max-width:62ch;margin:0 auto}
+.plate{
+  max-width:900px;margin:1.4rem auto 0;aspect-ratio:16/4;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+  background:linear-gradient(150deg,var(--sap-l) 0%,var(--panel) 58%,var(--bg) 100%),
+             repeating-linear-gradient(135deg,rgba(37,99,235,.045) 0 2px,transparent 2px 10px);
+  display:grid;place-items:center;
+}
+.plate span{
+  color:var(--ink45);border:1px dashed rgba(107,116,137,.42);border-radius:10px;padding:8px 16px;
+  font-family:var(--font-display);font-size:.58rem;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;text-align:center;
+}
+
+.sec{max-width:900px;margin:0 auto;padding:36px clamp(20px,4vw,48px)}
+.sec-tag{
+  display:inline-block;margin-bottom:.8rem;background:var(--sap-l);color:var(--sap-d);
+  border:1px solid rgba(37,99,235,.25);border-radius:999px;padding:.3rem .85rem;
+  font-family:var(--font-display);font-size:.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+}
+.sec h2{font-size:clamp(1.3rem,2.4vw,1.7rem);font-weight:900;letter-spacing:-.01em;color:var(--ink);margin:.6rem 0 1.4rem}
+
+/* ── FAQ accordion ── */
+.faq-list{display:flex;flex-direction:column;gap:.9rem}
+.faq-item{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(15,23,42,.04);overflow:hidden}
+.faq-item summary{
+  list-style:none;cursor:pointer;padding:1.2rem 1.5rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  font-family:var(--font-display);font-weight:800;font-size:1rem;color:var(--ink);
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary .plus{
+  flex:none;width:28px;height:28px;border-radius:50%;background:var(--sap-l);color:var(--sap-d);
+  display:grid;place-items:center;font-weight:900;font-size:1.1rem;transition:transform .2s;
+}
+.faq-item[open] summary .plus{transform:rotate(45deg)}
+.faq-item .a{padding:0 1.5rem 1.4rem;color:var(--ink70);font-size:.95rem}
+.faq-item .a p+p{margin-top:.7rem}
+.faq-item .a b{color:var(--ink)}
+
+.compliance-note{
+  border:1px solid rgba(37,99,235,.25);background:var(--sap-l);border-radius:16px;padding:1.3rem 1.6rem;
+  color:var(--ink70);font-size:.9rem;margin:1.6rem 0;
+}
+.compliance-note b{color:var(--navy)}
+
+.callout{
+  background:var(--navy);color:#E7ECF7;border-radius:20px;padding:2rem clamp(1.4rem,3vw,2.6rem);
+  display:grid;grid-template-columns:auto 1fr;gap:1.4rem;align-items:start;
+}
+.callout .tickdisc{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:1.2rem;flex:none}
+.callout h3{color:#fff;font-size:1.15rem;margin-bottom:.5rem}
+.callout p{color:#C7D2E8;font-size:.95rem}
+.callout .cta-btn{margin-top:1rem;display:inline-block}
+
+footer{padding:44px 20px;border-top:1px solid var(--line);text-align:center;font-size:.85rem;color:var(--ink45);background:var(--panel)}
+footer a{color:var(--sap-d);text-decoration:none}
+
+/* ENTERPRISE ABOVE-THE-FOLD & IMAGE HEIGHT GOVERNANCE (LAW T3.16 / JD FOLD RULING) */
+main { max-width: 1120px !important; padding: 28px 24px 36px !important; }
+.kicker { margin-bottom: 8px !important; font-size: 0.78rem !important; }
+h1 { font-size: clamp(2.0rem, 4.2vw, 3.1rem) !important; line-height: 1.06 !important; margin: 0 auto 12px !important; max-width: 820px; }
+.sub { font-size: 1.0rem !important; max-width: 720px !important; margin: 0 auto 18px !important; line-height: 1.52 !important; }
+figure { max-width: 720px !important; margin: 14px auto 20px !important; }
+figure img, .workflow-figure img {
+  max-height: 320px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
+  border-radius: 14px !important;
+}
+.callback-widget { padding: 20px 24px !important; margin: 18px auto !important; max-width: 760px !important; }
+
+</style>
+<script src="../assets/js/lang_switch.js" defer></script>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body id="top">
+
+<header>
+  <a href="../claims.html" class="logo-wordmark">Agent<span>Angel.io</span>™</a>
+  <nav class="nav-links">
+    <a href="#product" class="nav-link">Producto</a>
+    <a href="#objections" class="nav-link">Objeciones</a>
+    <a href="#pilot" class="nav-link">El piloto</a>
+    <a href="#" class="nav-link lang-toggle" hreflang="en" lang="en" title="English version">EN</a>
+    <a href="../claims.html" class="cta-btn">Contáctenos</a>
+  </nav>
+</header>
+
+<div class="pillar-strip">
+  <div class="pillar-strip-inner">
+    <span class="pillar-tag">Especialista en reclamos de autos</span>
+    <a href="../index.html" class="pillar-pill"><b>1</b> Siempre presente</a>
+    <a href="../index.html" class="pillar-pill"><b>2</b> Siempre escuchando</a>
+    <a href="../index.html" class="pillar-pill"><b>3</b> Siempre útil</a>
+    <a href="faq.html" class="pillar-pill is-current">Preguntas frecuentes</a>
+    <a href="../index.html" class="pillar-pill">Auditoría de llamadas en vivo</a>
+    <a href="two-percent.html" class="pillar-pill">El problema del 2 %</a>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="eyebrow">Preguntas frecuentes</div>
+  <h1>Las preguntas que un Director o Vicepresidente del departamento de reclamos realmente formula.</h1>
+  <p>Respuestas directas sobre qué audita AxiRate™ , qué nunca decide, qué ocurre con los datos de sus llamadas y cómo funciona el piloto de 10 llamadas — sin precios, sin publicidad.</p>
+</section>
+
+<!-- ── PRODUCT ── -->
+<section class="sec" id="product">
+  <span class="sec-tag">El producto</span>
+  <h2>Qué es AxiRate y qué no es</h2>
+  <div class="faq-list">
+    <details class="faq-item" open>
+      <summary>¿Qué es AxiRate™?<span class="plus">+</span></summary>
+      <div class="a">
+        <p>Una capa de auditoría de llamadas que se sitúa sobre el primer aviso de siniestro (FNOL) y el proceso de captura de declaraciones grabadas que ya utiliza. Escucha — o lee la transcripción de — <b>cada</b> llamada, la evalúa según un conjunto de reglas creado para reclamos y señala discrepancias (generando métricas AxiScore™) para que su equipo las revise.</p>
+        <p>Verifica si la captura inicial obtuvo lo que necesitaba (estado de seguridad, preguntas sobre lesiones, información de la otra parte, datos de testigos, compromiso de devolución de llamada), si el expediente coincide con lo que se dijo realmente y si los momentos sensibles al cumplimiento se manejaron correctamente (registro de consentimiento, límites del representante, no se ofrecieron opiniones sobre cobertura o culpa).</p>
+      </div>
+    </details>
+    <details class="faq-item">
+      <summary>¿Qué se niega a hacer AxiRate?<span class="plus">+</span></summary>
+      <div class="a">
+        <p><b>No tomamos decisiones de ajustador.</b> AxiRate confirma o señala posibles discrepancias — nunca decide sobre responsabilidad, cobertura o culpa. El sistema aprende de la retroalimentación de su equipo sobre lo que se considera aceptable para su organización, mantiene esas reglas activas y recordadas, y permanece totalmente personalizado a su proceso de auditoría de llamadas y KPIs existentes. Sus especialistas siguen siendo los tomadores de decisiones.</p>
+      </div>
+    </details>
+    <details class="faq-item">
+      <summary>¿En qué se diferencia esto de Observe.AI, Level AI, CallMiner, Verint o NICE?<span class="plus">+</span></summary>
+      <div class="a">
+        <p>Esos son motores de auditoría de llamadas de centro de contacto horizontales vendidos al sector de seguros como una vertical entre muchas. Ninguno de ellos incluye un conjunto de reglas nativo para reclamos listo para usar: captura de consentimiento de declaración grabada, manejo del representante, completitud de preguntas sobre lesiones, comparación de expediente documentado versus escuchado. Esa brecha es la razón completa de la existencia de AxiRate — creado para reclamos primero, no adaptado.</p>
+      </div>
+    </details>
+    <details class="faq-item">
+      <summary>¿Para quién está creado esto?<span class="plus">+</span></summary>
+      <div class="a">
+        <p>Solo compradores de nivel 3 — el mismo conjunto competitivo que Observe.AI/Level AI/CallMiner, nunca una conversación con recepcionista o bot de toma de mensajes. El comprador es su Director o Vicepresidente de Reclamos. Vea <a href="../index.html">quién en su organización ve qué</a> una vez que esté en funcionamiento.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ── OBJECTIONS ── -->
+<section class="sec alt" id="objections" style="background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <span class="sec-tag">Respuestas directas</span>
+  <h2>Las objeciones que escuchamos en cada llamada de descubrimiento</h2>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary>Ya contamos con auditoría de llamadas — ¿por qué lo necesitamos?<span class="plus">+</span></summary>
+      <div class="a">
+        <p>Usted tiene auditoría de llamadas en las llamadas que su equipo tiene tiempo de revisar — para casi todas las operaciones con las que hemos hablado, eso representa una proporción de un solo dígito bajo del volumen de primer aviso de siniestro (FNOL) y declaraciones grabadas. AxiRate no reemplaza el juicio de su equipo de auditoría de llamadas; les brinda una cobertura del 100 % en lugar de una muestra, y muestra primero las llamadas que realmente necesitan atención. Envíe 10 llamadas y su hoja de reglas existente — las evaluamos según su propio estándar, no el nuestro.</p>
+      </div>
+    </details>
+    <details class="faq-item">
+      <summary>¿Qué ocurre con los datos de llamadas que le enviamos?<span class="plus">+</span></summary>
+      <div class="a">
+        <p>El piloto se ejecuta con llamadas y una hoja de reglas que usted elija proporcionar; no se extrae nada de sus sistemas sin su exportación. Los datos se usan únicamente para ejecutar la puntuación que su equipo solicitó, nunca se usan para entrenar ningún modelo público, y los términos de retención/destrucción se establecen por escrito antes de que envíe un solo archivo — usted define la ventana de retención. Si su equipo requiere primero un anexo de manejo de datos firmado o un NDA, lo firmamos primero.</p>
+      </div>
+    </details>
+    <details class="faq-item" id="deployment-model">
+      <summary>El audio de sus llamadas no puede salir de su entorno — ¿esto aún puede ejecutarse?<span class="plus">+</span></summary>
+      <div class="a">
+        <p>Entonces no sale. Para producción, la transcripción y la puntuación pueden ejecutarse dentro de un enclave cerrado en su infraestructura, con una opción offline alojada por la aseguradora — no hay audio de llamadas ni transcripción que transite a un tercero. Para el piloto hay un camino aún más simple: envíe transcripciones en lugar de audio, o diez llamadas exportadas bajo sus propios controles existentes, con la ventana de retención que usted establezca. Las preguntas de su equipo de InfoSec se responden antes de que se mueva un solo archivo — la <a href="security.html">página de seguridad &amp; arquitectura</a> está escrita para esa revisión.</p>
+      </div>
+    </details>
+    <details class="faq-item">
+      <summary>¿No generará esto simplemente más carga de auditoría para su equipo?<span class="plus">+</span></summary>
+      <div class="a">
+        <p>Las brechas existen hoy, haya o no algo puntuándolas — un proceso basado en muestras simplemente significa que usted se entere más tarde, de alguien fuera de su edificio, en un momento peor. Cada señal se clasifica por gravedad para que su equipo atienda primero lo que importa, y como el sistema aprende sus propias reglas, el volumen de hallazgos disminuye a medida que su proceso mejora. Es un espejo que se vuelve más silencioso, no una inundación permanente.</p>
+      </div>
+    </details>
+    <details class="faq-item">
+      <summary>¿Qué pasa con la fricción de TI y adquisiciones?<span class="plus">+</span></summary>
+      <div class="a">
+        <p>El piloto no toca sus sistemas — sin integración, sin conexión API, sin incorporación de proveedores requerida para ver el primer resultado. Usted envía grabaciones o transcripciones y un documento de reglas; nosotros devolvemos un informe. Nada cruza su red. Adquisiciones se involucra solo cuando el piloto muestra valor y usted está evaluando un resultado probado en sus propias llamadas.</p>
+      </div>
+    </details>
+    <details class="faq-item">
+      <summary>¿Es esto siquiera legal para ejecutar en sus llamadas — qué pasa con los estados que requieren consentimiento de ambas partes?<span class="plus">+</span></summary>
+      <div class="a">
+        <p>La captura de consentimiento de grabación es una de las verificaciones sensibles al cumplimiento de AxiRate, no una idea posterior. Para el piloto, usted proporciona llamadas ya grabadas bajo su propia práctica de consentimiento existente — nada cambia respecto a cómo o cuándo su equipo captura el consentimiento; estamos auditando su proceso, no reemplazándolo. Una captura de consentimiento limpia que falte en su muestra es exactamente el tipo de hallazgo que la auditoría está diseñada para detectar, clasificado por gravedad como todo lo demás.</p>
+      </div>
+    </details>
+    <details class="faq-item">
+      <summary>¿Puede una IA realmente juzgar la responsabilidad?<span class="plus">+</span></summary>
+      <div class="a">
+        <p>No, y no se supone que lo haga. <b>No tomamos decisiones de ajustador — confirmamos o señalamos posibles discrepancias.</b> El sistema aprende de la retroalimentación del cliente sobre lo que es aceptable, y mantenemos esas reglas activas y recordadas. Está totalmente personalizado a sus propios procesos de QA y KPI. Cada decisión permanece con sus ajustadores y la dirección del departamento de reclamos.</p>
+      </div>
+    </details>
+    <details class="faq-item" id="adversarial-stress-tests">
+      <summary>¿Qué pasa si el llamante interrumpe, corrige un número a mitad de frase o cambia de inglés a español?<span class="plus">+</span></summary>
+      <div class="a">
+        <p>Antes de cada despliegue, AxiRate se somete a simulaciones adversariales multiturno estilo Mirofish diseñadas para romperlo: habla interrumpida y cruzada, correcciones de dígitos a mitad de frase ("mi número de póliza es cinco-cinco... no, espere, es cinco-seis"), cambio de código inglés/español dentro de la misma llamada, audio ruidoso de borde de carretera con tráfico de fondo, y objeciones de precio típicas de un dueño de PyME que intenta terminar la llamada rápido. El motor reconoce estos patrones como parte normal de una llamada de siniestro real — no los marca como errores de transcripción, vuelve a evaluar la corrección en vez de la afirmación original, y conserva la puntuación de auditoría intacta aunque el audio fuente sea desordenado.</p>
+        <p>Esto se verifica en el mismo informe del <a href="pilot-intake.html">piloto de 10 llamadas</a>: si su propio lote incluye un llamante difícil, una grabación entrecortada o un cambio de idioma a mitad de llamada, usted ve exactamente cómo se comportó AxiRate en esos casos reales, no solo en los limpios.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ── ADD-ONS & FIT ── -->
+<section class="sec" id="fit">
+  <span class="sec-tag">Complementos y ajuste</span>
+  <h2>Cómo se adapta a su negocio</h2>
+  <div class="faq-list">
+    <details class="faq-item">
+      <summary>¿Reemplaza el bot FNOL a mi equipo de admisión?<span class="plus">+</span></summary>
+      <div class="a">
+        <p>No — el bot FNOL es un <b>complemento para las horas en que no puede asignar personal</b>: fuera del horario, fines de semana y picos por catástrofe. Contesta en vivo, revela que es una IA al inicio de cada llamada, captura el informe completo del siniestro con fotos y entrega a su equipo un paquete finalizado al abrirse. Su personal diurno conserva sus llamadas; el Angel toma las que habrían ido al buzón de voz. Consulte la <a href="features.html#fnol">lista completa de funciones FNOL</a>.</p>
+      </div>
+    </details>
+    <details class="faq-item">
+      <summary>¿Funciona dentro de nuestra plataforma de reclamos existente?<span class="plus">+</span></summary>
+      <div class="a">
+        <p>Sí — los campos FNOL capturados se publican como una carga útil en formato ACORD estandarizado <b>directamente en su sistema de reclamos existente</b> (Guidewire, Duck Creek o su plataforma TPA), de modo que el reclamo se crea en su software con su número de reclamo. Los resultados de la auditoría se adjuntan al archivo de la misma manera. No hay un nuevo sistema en el que sus ajustadores deban iniciar sesión.</p>
+      </div>
+    </details>
+    <details class="faq-item" id="recording-platforms">
+      <summary>¿Nuestras grabaciones están en Genesys, Avaya o Five9 — usted las extrae de allí?<span class="plus">+</span></summary>
+      <div class="a">
+        <p>Ahí es donde las leemos — la auditoría consume las grabaciones donde ya se encuentran, y el informe final de la llamada se publica de nuevo en Guidewire, Duck Creek o su plataforma TPA bajo su número de reclamo: en el archivo, no en otro panel que nadie abre. Para el piloto, no se necesita esa integración — usted exporta diez llamadas por su cuenta y nada toca sus sistemas.</p>
+      </div>
+    </details>
+    <details class="faq-item">
+      <summary>¿Podemos ofrecerlo bajo marca blanca?<span class="plus">+</span></summary>
+      <div class="a">
+        <p>Los TPA pueden ejecutar toda la capa de auditoría <b>bajo su propio nombre de programa</b> — su marca en los paneles, informes y resultados dirigidos a la aseguradora. Sus clientes aseguradores ven su rigor. Consulte <a href="../index.html">la página de TPA</a> para ver cómo los programas multiaseguradora están aislados entre sí.</p>
+      </div>
+    </details>
+    <details class="faq-item">
+      <summary>¿Qué se personaliza exactamente para nosotros?<span class="plus">+</span></summary>
+      <div class="a">
+        <p>La hoja de reglas y sus ponderaciones, reglas de escalamiento y transferencia, guiones de ingreso y saludo, lenguaje de divulgación, formatos de informes y KPI, marca del panel, objetivos de integración y barreras de programa por aseguradora para los TPA. Más allá de la configuración, <b>los procesos rutinarios que su equipo ejecuta diariamente pueden incorporarse como módulos personalizados</b> — guiones de llamadas de estado, verificaciones de referencia de subrogación, paquetes de informes recurrentes. El motor es estándar; todo lo que sus llamadores y aseguradoras experimentan es suyo.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ── THE PILOT ── -->
+<section class="sec" id="pilot">
+  <span class="sec-tag">Sin compromiso</span>
+  <h2>Cómo lo probaría</h2>
+  <div class="faq-list">
+    <details class="faq-item" open>
+      <summary>¿Cómo funciona realmente el piloto de 10 llamadas?<span class="plus">+</span></summary>
+      <div class="a">
+        <p>Usted envía 10 de sus propias llamadas grabadas de FNOL o de declaraciones grabadas y la hoja de reglas de QA de su equipo. Las procesamos con AxiRate según sus propios estándares y le devolvemos un informe caso por caso: qué se escuchó, qué se marcó y por qué importa. Usted ve exactamente lo que encuentra antes de cualquier conversación sobre un compromiso pagado. <b>El pago ocurre únicamente después de que haya visto sus propias llamadas evaluadas.</b> <a href="pilot-intake.html">Así es exactamente cómo enviar las diez llamadas y la hoja de reglas</a></p>
+      </div>
+    </details>
+    <details class="faq-item">
+      <summary>¿Qué ocurre después del piloto?<span class="plus">+</span></summary>
+      <div class="a">
+        <p>Una llamada de 15 minutos para confirmar que esto encaja con la forma en que su equipo ya concibe la cobertura de auditoría; después, el piloto de 10 llamadas se programa según su calendario. No se habla de precios antes de que haya visto sus propias llamadas evaluadas.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="compliance-note">
+    <b>Premisa de cumplimiento, dicha una sola vez y con claridad:</b> confirmamos o marcamos posibles discrepancias — nunca adjudicamos. El sistema aprende de la retroalimentación de su equipo sobre lo que es aceptable y mantiene esas reglas activas y recordadas.
+  </div>
+</section>
+
+<section class="sec">
+  <div class="callout">
+    <div class="tickdisc"><i class="gi gi-check" aria-hidden="true"></i></div>
+    <div>
+      <h3>¿Todavía tiene una pregunta que esta página no respondió?</h3>
+      <p>Hable con nosotros directamente, o llame a la línea de demostración en vivo para escuchar cómo suena una llamada antes de ser auditada.</p>
+      <a href="../claims.html" class="cta-btn">Hable con nosotros</a>
+    </div>
+  </div>
+</section>
+
+<section style="max-width:1080px;margin:0 auto;padding:8px 20px 28px">
+  <p style="font-weight:700;color:#172554;margin:0 0 8px">Configuración y operaciones</p>
+  <p style="margin:0"><a href="#">Reglas de admisión y operación del bot de voz</a> · <a href="#">Rúbrica de QA del especialista</a> · <a href="#">Verificaciones de auditoría y calibración de la aseguradora</a></p>
+</section>
+
+<footer>
+  <div class="dhv-compliance-footer" style="font-size:12px;line-height:1.6;opacity:0.85;margin-top:10px;">
+    <div><a href="#">Política de privacidad</a> &middot; <a href="terms.html">Términos de servicio</a> &middot; <a href="#">Términos y condiciones de SMS</a></div>
+    <p>Al llamar a nuestro número o enviar un formulario, usted acepta la grabación de llamadas y las comunicaciones por SMS. Responda STOP a los mensajes de texto para darse de baja. Pueden aplicarse tarifas de mensajes y datos.</p>
+  </div>
+  <p>© 2026 AgentAngel.io™ — Preguntas frecuentes del Especialista en Reclamos de Auto. Vea la <a href="features.html">lista completa de funciones</a>, <a href="../index.html">Pilar 1 — Siempre presente</a>, <a href="../index.html">Pilar 2 — Siempre escuchando</a>, <a href="../index.html">Pilar 3 — Siempre útil</a> y la <a href="../index.html">auditoría de llamadas en vivo</a>.</p>
+</footer>
+
+<script src="../assets/js/webchat_widget.js" defer></script>
+</body>
+</html>

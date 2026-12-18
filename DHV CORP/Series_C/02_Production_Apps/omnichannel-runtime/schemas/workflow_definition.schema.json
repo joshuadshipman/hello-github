@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/workflow_definition.schema.json",
+  "title": "WorkflowDefinition",
+  "description": "Declarative workflow definition schema for omnichannel runtime (OMNI-FND-033)",
+  "type": "object",
+  "properties": {
+    "workflow_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique identifier for this workflow definition"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Workflow definition version integer >= 1"
+    },
+    "title": {
+      "type": "string",
+      "description": "Optional human-readable title"
+    },
+    "description": {
+      "type": "string",
+      "description": "Optional description of the workflow"
+    },
+    "locale_support": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 2
+      },
+      "uniqueItems": true,
+      "description": "Supported locales (e.g. ['en', 'es'])"
+    },
+    "start_step": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Initial step to execute when workflow starts"
+    },
+    "steps": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/step"
+      },
+      "description": "Dictionary of steps mapped by step id"
+    },
+    "required_fields": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Overall workflow required fields list"
+    },
+    "completion_actions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Actions triggered upon workflow completion"
+    }
+  },
+  "required": [
+    "workflow_id",
+    "version",
+    "start_step",
+    "steps"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "step": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "prompt_key": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Prompt template key for this step"
+        },
+        "collects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field_collect"
+          },
+          "description": "Fields collected at this step"
+        },
+        "next": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/branch"
+          },
+          "description": "Conditional transition branches evaluated in order"
+        },
+        "default_next": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Default next step identifier or null if terminal"
+        },
+        "on_enter_actions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Actions executed on entering this step"
+        },
+        "escalate_if": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/escalate_rule"
+          },
+          "description": "Escalation rules evaluated before normal processing"
+        },
+        "complete": {
+          "type": "boolean",
+          "description": "Whether this step marks the workflow as complete"
+        }
+      },
+      "required": [
+        "prompt_key"
+      ],
+      "additionalProperties": false
+    },
+    "field_collect": {
+      "type": "object",
+      "properties": {
+        "field": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "string",
+            "phone",
+            "date",
+            "enum",
+            "boolean",
+            "policy_number",
+            "address"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "confirm": {
+          "type": "boolean"
+        },
+        "protected": {
+          "type": "boolean"
+        },
+        "enum_values": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "branch": {
+      "type": "object",
+      "properties": {
+        "when": {
+          "type": "object",
+          "properties": {
+            "field": {
+              "type": "string",
+              "minLength": 1
+            },
+            "op": {
+              "type": "string",
+              "enum": [
+                "eq",
+                "neq",
+                "exists",
+                "in"
+              ]
+            },
+            "value": {}
+          },
+          "required": [
+            "field",
+            "op"
+          ],
+          "additionalProperties": false
+        },
+        "goto": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "when",
+        "goto"
+      ],
+      "additionalProperties": false
+    },
+    "escalate_rule": {
+      "type": "object",
+      "properties": {
+        "field": {
+          "type": "string",
+          "minLength": 1
+        },
+        "op": {
+          "type": "string",
+          "enum": [
+            "eq",
+            "neq",
+            "exists",
+            "in"
+          ]
+        },
+        "value": {},
+        "reason_code": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "field",
+        "op",
+        "reason_code"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

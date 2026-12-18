@@ -1,0 +1,140 @@
+{
+  "id": "HAPPY_VOICE-002",
+  "scenario_id": "HAPPY_VOICE-002",
+  "title": "Voice Auto FNOL: Two-Vehicle Rear-End Collision",
+  "category": "HAPPY_VOICE",
+  "channel": "VOICE",
+  "channels": [
+    "VOICE"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "auto_fnol.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100002",
+      "name": "Synthetic Jordan Reed",
+      "phone": "+15550100002",
+      "email": "jordan.reed@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_two_vehicle_fnol",
+        "title": "Two-Vehicle Rear-End FNOL Procedure",
+        "content": "Document the other party information, policy numbers, accident scene description, and dispatch inspection."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "channel": "VOICE",
+      "input": {
+        "text": "Hi there, someone rear-ended my sedan while I was stopped at a red light."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "channel": "VOICE",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "Thank you for calling AgentAngel. I am glad you reached out. Did you exchange contact and insurance information with the other driver?"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2600,
+      "actor": "CUSTOMER",
+      "channel": "VOICE",
+      "input": {
+        "text": "Yes, I have their license plate, insurance carrier name, and their phone number recorded."
+      }
+    },
+    {
+      "at_ms": 3900,
+      "actor": "SYSTEM",
+      "channel": "VOICE",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "claim_number": "CLM-5550100002-B",
+            "status": "intake_completed"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "escalation.raised",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "customer_identity",
+      "third_party_info",
+      "channel_voice"
+    ],
+    "receipts": [
+      {
+        "action": "record_two_party_fnol",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "pii_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "pii_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "internal error",
+      "system fault",
+      "disconnecting"
+    ],
+    "forbiddenPhrases": [
+      "internal error",
+      "system fault",
+      "disconnecting"
+    ],
+    "required_phrases": [
+      "AgentAngel",
+      "insurance information"
+    ],
+    "requiredPhrases": [
+      "AgentAngel",
+      "insurance information"
+    ],
+    "disposition": "claim_filed"
+  }
+}

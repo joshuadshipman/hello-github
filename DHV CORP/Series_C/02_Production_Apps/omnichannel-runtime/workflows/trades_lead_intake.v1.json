@@ -1,0 +1,122 @@
+{
+  "workflow_id": "trades_lead_intake",
+  "version": 1,
+  "title": "Trades Lead Intake Workflow",
+  "description": "Version 1 declarative trades lead-intake workflow definition with emergency escalation rule (OMNI-FND-036)",
+  "locale_support": [
+    "en",
+    "es"
+  ],
+  "start_step": "caller_name",
+  "required_fields": [
+    "caller_name",
+    "callback_phone",
+    "service_address",
+    "problem_description",
+    "urgency",
+    "preferred_appointment_window"
+  ],
+  "completion_actions": [
+    "lead.create"
+  ],
+  "steps": {
+    "caller_name": {
+      "prompt_key": "trades_intake.ask_caller_name",
+      "collects": [
+        {
+          "field": "caller_name",
+          "type": "string",
+          "required": true,
+          "confirm": false,
+          "protected": false,
+          "description": "Full name of the caller requesting service"
+        }
+      ],
+      "default_next": "callback_phone"
+    },
+    "callback_phone": {
+      "prompt_key": "trades_intake.ask_callback_phone",
+      "collects": [
+        {
+          "field": "callback_phone",
+          "type": "phone",
+          "required": true,
+          "confirm": true,
+          "protected": false,
+          "description": "Callback phone number for the lead"
+        }
+      ],
+      "default_next": "service_address"
+    },
+    "service_address": {
+      "prompt_key": "trades_intake.ask_service_address",
+      "collects": [
+        {
+          "field": "service_address",
+          "type": "address",
+          "required": true,
+          "confirm": true,
+          "protected": false,
+          "description": "Physical address where service is requested"
+        }
+      ],
+      "default_next": "problem_description"
+    },
+    "problem_description": {
+      "prompt_key": "trades_intake.ask_problem_description",
+      "collects": [
+        {
+          "field": "problem_description",
+          "type": "string",
+          "required": true,
+          "confirm": false,
+          "protected": false,
+          "description": "Detailed description of the trade/service problem"
+        }
+      ],
+      "default_next": "urgency"
+    },
+    "urgency": {
+      "prompt_key": "trades_intake.ask_urgency",
+      "collects": [
+        {
+          "field": "urgency",
+          "type": "enum",
+          "required": true,
+          "confirm": false,
+          "protected": false,
+          "enum_values": [
+            "routine",
+            "urgent",
+            "emergency"
+          ],
+          "description": "Urgency level of the request"
+        }
+      ],
+      "escalate_if": [
+        {
+          "field": "urgency",
+          "op": "eq",
+          "value": "emergency",
+          "reason_code": "EMERGENCY"
+        }
+      ],
+      "default_next": "preferred_appointment_window"
+    },
+    "preferred_appointment_window": {
+      "prompt_key": "trades_intake.ask_preferred_appointment_window",
+      "collects": [
+        {
+          "field": "preferred_appointment_window",
+          "type": "string",
+          "required": true,
+          "confirm": false,
+          "protected": false,
+          "description": "Preferred date or time window for technician dispatch"
+        }
+      ],
+      "default_next": null,
+      "complete": true
+    }
+  }
+}

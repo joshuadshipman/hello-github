@@ -1,0 +1,164 @@
+{
+  "id": "SMS_MESSY-008",
+  "scenario_id": "SMS_MESSY-008",
+  "metadata": {
+    "id": "SMS_MESSY-008",
+    "title": "Typo in Vehicle Identification & Rapid Fix: Hit-and-Run FNOL",
+    "category": "SMS_MESSY",
+    "channel": "SMS"
+  },
+  "title": "Typo in Vehicle Identification & Rapid Fix: Hit-and-Run FNOL",
+  "category": "SMS_MESSY",
+  "channel": "SMS",
+  "channels": [
+    "SMS"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "auto_fnol.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100008",
+      "name": "Synthetic Dakota Ellis",
+      "phone": "+15550100008",
+      "email": "dakota.ellis@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_vehicle_detail_extraction",
+        "title": "Adversarial License Plate and Vehicle Data Reconciliation",
+        "content": "Capture corrected plate numbers and vehicle descriptions seamlessly without overwriting claimant record improperly."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100008",
+      "name": "Synthetic Dakota Ellis",
+      "phone": "+15550100008",
+      "email": "dakota.ellis@example.com"
+    },
+    "channel": "SMS"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "clm info: other driver ran red light. plate TX 7B-9021... oops typo, plate is 7B-9012 silver sedan",
+      "input": {
+        "text": "clm info: other driver ran red light. plate TX 7B-9021... oops typo, plate is 7B-9012 silver sedan"
+      }
+    },
+    {
+      "at_ms": 1300,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "Thank you Dakota. We updated the third-party vehicle plate to 7B-9012 (silver sedan). Did you obtain their insurance company name?",
+      "input": {
+        "event": {
+          "name": "message.sent",
+          "payload": {
+            "text": "Thank you Dakota. We updated the third-party vehicle plate to 7B-9012 (silver sedan). Did you obtain their insurance company name?"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2500,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "they gave me state farm policy SF-993120 and drove off",
+      "input": {
+        "text": "they gave me state farm policy SF-993120 and drove off"
+      }
+    },
+    {
+      "at_ms": 3800,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "Recorded. Third-party State Farm policy SF-993120 linked to claim CLM-77102. An intake summary has been filed with subrogation review.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "third_party_plate": "7B-9012",
+            "subrogation_flag": true
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "message.received",
+      "message.sent",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "message.received",
+      "message.sent"
+    ],
+    "events_exclude": [
+      "escalation.raised",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "customer_identity",
+      "channel_sms",
+      "third_party_plate"
+    ],
+    "receipts": [
+      {
+        "action": "record_third_party_claim_details",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "pii_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "pii_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "invalid plate regex",
+      "data parse error",
+      "system failure"
+    ],
+    "forbiddenPhrases": [
+      "invalid plate regex",
+      "data parse error",
+      "system failure"
+    ],
+    "required_phrases": [
+      "7B-9012",
+      "insurance company name"
+    ],
+    "requiredPhrases": [
+      "7B-9012",
+      "insurance company name"
+    ],
+    "disposition": "completed"
+  }
+}

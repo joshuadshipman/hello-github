@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentAngel Partner Portal — Secure Multi-Tenant Login</title>
+  <style>
+    :root {
+      --bg-surface: #CFD8E8;
+      --bg-slate: #CFD8E8;
+      --card-bg: #FFFFFF;
+      --navy: #0F1E4A;
+      --navy-deep: #0F1E4A;
+      --sapphire: #4F6BD8;
+      --sapphire-hover: #3E58C4;
+      --emerald: #059669;
+      --emerald-bg: #ECFDF5;
+      --amber: #D97706;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border: #CBD5E1;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-card: 0 20px 45px -15px rgba(23, 37, 84, 0.14), 0 4px 12px -2px rgba(23, 37, 84, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(145deg, var(--bg-surface) 0%, var(--bg-slate) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Enterprise Header */
+    .top-bar {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid rgba(59, 130, 246, 0.35);
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-medallion {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #60A5FA, var(--sapphire) 60%, var(--navy-deep));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Barlow', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      color: #FFFFFF;
+      box-shadow: 0 0 14px rgba(59, 130, 246, 0.65);
+    }
+
+    .brand-name {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-domain-pill {
+      background: rgba(59, 130, 246, 0.22);
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      color: #DBEAFE;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .host-preview-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 30, 74, 0.75);
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .host-preview-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .trust-badge-svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .host-pill-btn {
+      background: transparent;
+      border: none;
+      color: #CBD5E1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .host-pill-btn.active,
+    .host-pill-btn:hover {
+      background: var(--sapphire);
+      color: #FFFFFF;
+    }
+
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* Main Centered Stage */
+    .main-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+    }
+
+    .login-shell {
+      width: 100%;
+      max-width: 980px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 840px) {
+      .login-shell {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Pass 5 — true 390x844 mobile integrity: tighten chrome so the primary
+       identifier CTA sits within the first viewport instead of behind the
+       desktop-sized header/padding. */
+    @media (max-width: 480px) {
+      .top-bar {
+        padding: 10px 14px;
+        gap: 8px;
+      }
+
+      .brand-name {
+        font-size: 15px;
+      }
+
+      .main-stage {
+        padding: 14px 10px;
+      }
+
+      .login-pane,
+      .visual-pane {
+        padding: 22px 18px;
+      }
+
+      .portal-title {
+        font-size: 21px;
+      }
+    }
+
+    /* Left Column: Login State Machine */
+    .login-pane {
+      padding: 40px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .surface-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #EFF6FF;
+      color: var(--sapphire-hover);
+      border: 1px solid #BFDBFE;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      width: fit-content;
+    }
+
+    .portal-title {
+      font-family: 'Barlow', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .portal-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .vanity-banner {
+      display: none;
+      background: #F8FAFC;
+      border-left: 4px solid var(--sapphire);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: var(--navy);
+    }
+
+    .vanity-banner.visible {
+      display: block;
+    }
+
+    .field-group {
+      margin-bottom: 18px;
+    }
+
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .detected-mode-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #E0E7FF;
+      color: var(--navy);
+    }
+
+    .identifier-input {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-family: 'Public Sans', sans-serif;
+      font-weight: 500;
+      color: var(--text-main);
+      background: #F8FAFC;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .identifier-input:focus {
+      border-color: var(--sapphire);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.14);
+    }
+
+    .otp-input {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 24px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      text-align: center;
+      color: var(--navy);
+      background: #F8FAFC;
+      border: 2px solid var(--sapphire);
+      border-radius: var(--radius-md);
+      outline: none;
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 14px 20px;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-family: 'Barlow', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .primary-btn:hover {
+      background: var(--sapphire-hover);
+    }
+
+    .secondary-link-btn {
+      background: none;
+      border: none;
+      color: var(--sapphire-hover);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 12px;
+      text-decoration: underline;
+    }
+
+    .status-box {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .status-box.info {
+      display: block;
+      background: var(--emerald-bg);
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+    }
+
+    .status-box.error {
+      display: block;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #991B1B;
+    }
+
+    /* Workspace Switcher Cards (Post-Auth Multi-Shop Disambiguation) */
+    .workspace-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .workspace-card {
+      width: 100%;
+      text-align: left;
+      background: #F8FAFC;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.15s ease;
+    }
+
+    .workspace-card:hover {
+      border-color: var(--sapphire);
+      background: #EFF6FF;
+    }
+
+    .ws-name {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--navy);
+    }
+
+    .ws-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .ws-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .security-footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Right Column: Architecture & Zero-Dropdown Privacy Proof */
+    .visual-pane {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 40px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .visual-pane h3 {
+      font-family: 'Barlow', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #FFFFFF;
+    }
+
+    .visual-pane p {
+      font-size: 13px;
+      color: #CBD5E1;
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    .arch-card {
+      background: rgba(15, 30, 74, 0.85);
+      border: 1px solid rgba(147, 197, 253, 0.25);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .arch-card-title {
+      font-family: 'Barlow', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #93C5FD;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .arch-card-body {
+      font-size: 12px;
+      color: #E2E8F0;
+      line-height: 1.45;
+    }
+
+    .quick-demo-strip {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .quick-demo-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #93C5FD;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .demo-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .demo-chip {
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      color: #FFFFFF;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .demo-chip:hover {
+      background: var(--sapphire);
+    }
+
+    .step-section {
+      display: none;
+    }
+
+    .step-section.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Header with Subdomain / Surface Preview Controls & Bilingual Switcher -->
+  <header class="top-bar">
+    <div class="brand-cluster">
+      <div class="brand-medallion">AA</div>
+      <span class="brand-name" id="topBrandName">AgentAngel.io</span>
+      <span class="brand-domain-pill" id="activeHostBadge">portal.agentangel.io</span>
+    </div>
+
+    <div class="header-controls">
+      <div class="host-preview-bar" title="Simulate Host / Subdomain Routing">
+        <button type="button" class="host-pill-btn active" data-host="portal.agentangel.io">portal.agentangel.io</button>
+        <button type="button" class="host-pill-btn" data-host="portal.aiagentangel.com">portal.aiagentangel.com</button>
+        <button type="button" class="host-pill-btn" data-host="dhv.agentangel.io">dhv.agentangel.io</button>
+        <button type="button" class="host-pill-btn" data-host="gainsco.aiagentangel.com">gainsco.aiagentangel.com</button>
+        <button type="button" class="host-pill-btn" data-host="lonestar.aiagentangel.com">lonestar.aiagentangel.com</button>
+      </div>
+      <button type="button" class="lang-btn" id="langToggleBtn">🌐 ES</button>
+    </div>
+  </header>
+
+  <main class="main-stage">
+    <div class="login-shell">
+      <!-- Left Column: Identifier-First Zero-Dropdown Login Flow -->
+      <section class="login-pane" aria-label="Customer Portal Authentication">
+        <div>
+          <div class="surface-badge" id="surfaceBadge">
+            <svg class="trust-badge-svg" id="trustBadgeSvg" viewBox="0 0 24 24" role="img" aria-label="Verified secure connection" focusable="false">
+              <path d="M12 2l8 3.5v5.3c0 5.1-3.4 8.8-8 10.2-4.6-1.4-8-5.1-8-10.2V5.5L12 2z" fill="#4F6BD8" stroke="#0F1E4A" stroke-width="0.6"/>
+              <path d="M8.3 12.2l2.5 2.5 5-5.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span id="surfaceBadgeText">SMB TRADES &amp; COMMERCIAL DISPATCH PORTAL</span>
+          </div>
+
+          <h1 class="portal-title" id="portalHeading">Sign in to Your Partner Portal</h1>
+          <p class="portal-subtitle" id="portalSubheading">
+            Enter your verified 10-digit mobile phone number or corporate email. No passwords or public business lists required.
+          </p>
+
+          <div class="vanity-banner" id="vanityTenantBanner">
+            <strong id="vanityTenantName">Dedicated Enterprise Workspace</strong>
+            <div id="vanityTenantMeta" style="font-size:12px;color:#475569;margin-top:2px;"></div>
+          </div>
+
+          <!-- STEP 1: Identifier Input (Phone or Work Email — Zero Business Dropdown) -->
+          <div id="stepIdentifier" class="step-section active">
+            <form id="identifierForm" novalidate>
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label class="field-label" for="identifierInput" id="identifierLabel">
+                    Mobile Phone Number or Work Email
+                  </label>
+                  <span class="detected-mode-tag" id="detectedModeTag">AUTO-DETECT</span>
+                </div>
+                <input
+                  type="text"
+                  id="identifierInput"
+                  class="identifier-input"
+                  placeholder="(214) 555-0144 or name@company.com"
+                  autocomplete="username tel email"
+                  autofocus
+                  required
+                />
+              </div>
+
+              <button type="submit" class="primary-btn" id="sendCodeBtn">
+                <span id="sendCodeBtnText">Send 6-Digit Verification Code</span>
+                <span>→</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- STEP 2: 6-Digit WebOTP Verification -->
+          <div id="stepOtp" class="step-section">
+            <form id="otpForm" novalidate>
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label class="field-label" for="otpCodeInput" id="otpLabel">
+                    Enter 6-Digit Verification Code
+                  </label>
+                  <span class="detected-mode-tag" id="otpTargetTag">SMS / EMAIL OTP</span>
+                </div>
+                <input
+                  type="text"
+                  id="otpCodeInput"
+                  class="otp-input"
+                  placeholder="000000"
+                  inputmode="numeric"
+                  autocomplete="one-time-code"
+                  maxlength="6"
+                  required
+                />
+              </div>
+
+              <button type="submit" class="primary-btn" id="verifyCodeBtn">
+                <span id="verifyCodeBtnText">Verify &amp; Open Portal</span>
+                <span>✓</span>
+              </button>
+              <button type="button" class="secondary-link-btn" id="backToIdentifierBtn">
+                ← Use a different phone number or email
+              </button>
+            </form>
+          </div>
+
+          <!-- STEP 3: Post-Authentication Multi-Shop Workspace Switcher -->
+          <div id="stepWorkspace" class="step-section">
+            <div class="field-label" id="workspacePromptLabel" style="margin-bottom:6px;">
+              Verified Identity · Select Your Location Workspace:
+            </div>
+            <p style="font-size:12px;color:#475569;margin-bottom:10px;" id="workspacePromptSub">
+              Your mobile number is authorized across multiple locations. Choose which workspace to open:
+            </p>
+            <div class="workspace-list" id="workspaceCardsContainer"></div>
+            <button type="button" class="secondary-link-btn" id="workspaceBackBtn">
+              ← Sign in with a different account
+            </button>
+          </div>
+
+          <div id="statusMessageBox" class="status-box" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="security-footer">
+          <span id="privacyFootNote">🛡️ Zero Public Tenant Directory (OWASP Anti-Enumeration)</span>
+          <span style="font-family:'JetBrains Mono',monospace;">NIST SP 800-63B</span>
+        </div>
+      </section>
+
+      <!-- Right Column: Collision-Free Identity & Subdomain Architecture Proof -->
+      <aside class="visual-pane" aria-label="Multi-Tenant Identity Architecture">
+        <div>
+          <h3 id="rhsTitle">Collision-Free Multi-Tenant Access</h3>
+          <p id="rhsSub">
+            Built so three &ldquo;Joe&rsquo;s Plumbing&rdquo; shops in Dallas and national insurance carriers log in effortlessly with zero tenant leakage.
+          </p>
+
+          <div class="arch-card">
+            <div class="arch-card-title">
+              <span>1. Phone &amp; DID Disambiguation (Trades)</span>
+              <span>E.164</span>
+            </div>
+            <div class="arch-card-body">
+              Even if three Dallas plumbers share the name <strong>Joe&rsquo;s Plumbing</strong>, each owner&rsquo;s 10-digit mobile number routes deterministically to their isolated container (<code>..._tx_dallas_0144</code>, <code>..._0899</code>, <code>..._0312</code>).
+            </div>
+          </div>
+
+          <div class="arch-card">
+            <div class="arch-card-title">
+              <span>2. Post-Auth Franchise Workspace Switcher</span>
+              <span>1 &rarr; N</span>
+            </div>
+            <div class="arch-card-body">
+              Own multiple locations under one mobile number? Verify your 6-digit SMS code once, then pick which shop or rollup dashboard to manage.
+            </div>
+          </div>
+
+          <div class="arch-card">
+            <div class="arch-card-title">
+              <span>3. Carrier Vanity Subdomains &amp; SSO</span>
+              <span>OIDC / HRD</span>
+            </div>
+            <div class="arch-card-body">
+              Carriers and TPAs sign in via <code>portal.aiagentangel.com</code> or dedicated vanity URLs (<code>gainsco.aiagentangel.com</code>, <code>dhv.agentangel.io</code>). Unknown subdomains silently redirect to prevent enumeration.
+            </div>
+          </div>
+        </div>
+
+        <!-- 1-Click Interactive UAT Fixtures -->
+        <div class="quick-demo-strip">
+          <div class="quick-demo-title">1-Click Interactive Identity Fixtures (UAT)</div>
+          <div class="demo-chip-grid">
+            <button type="button" class="demo-chip" data-fill="(214) 555-0144" data-host="portal.agentangel.io">
+              Joe's #1 (North Dallas · 0144)
+            </button>
+            <button type="button" class="demo-chip" data-fill="(972) 555-0899" data-host="portal.agentangel.io">
+              Joe's #2 (South Dallas · 0899)
+            </button>
+            <button type="button" class="demo-chip" data-fill="(469) 555-0312" data-host="portal.agentangel.io">
+              Joe's #3 (Lakewood · 0312)
+            </button>
+            <button type="button" class="demo-chip" data-fill="(214) 555-0999" data-host="portal.agentangel.io">
+              Multi-Shop Owner (2 Dallas Shops)
+            </button>
+            <button type="button" class="demo-chip" data-fill="adjuster@gainsco.com" data-host="gainsco.aiagentangel.com">
+              Gainsco Claims (adjuster@gainsco.com)
+            </button>
+            <button type="button" class="demo-chip" data-fill="(972) 309-9156" data-host="dhv.agentangel.io">
+              DHV Command (dhv.agentangel.io)
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const COPY = {
+        en: {
+          tradesBadge: 'SMB TRADES & COMMERCIAL DISPATCH PORTAL',
+          claimsBadge: 'INSURANCE CARRIER & TPA CLAIMS PORTAL',
+          tradesHeading: 'Sign in to Your Partner Portal',
+          claimsHeading: 'Carrier & TPA Adjuster Sign-In',
+          tradesSub: 'Enter your verified 10-digit mobile phone number or work email. No passwords or public business lists required.',
+          claimsSub: 'Enter your corporate carrier email (@carrier.com) for Home Realm Discovery or your authorized mobile number.',
+          identifierLabelTrades: 'Owner Mobile Phone Number or Work Email',
+          identifierLabelClaims: 'Corporate Work Email or Authorized Mobile Phone',
+          sendCodeBtn: 'Send 6-Digit Verification Code',
+          verifyCodeBtn: 'Verify & Open Portal'
+        },
+        es: {
+          tradesBadge: 'PORTAL DE OPERACIONES Y DESPACHO COMERCIAL',
+          claimsBadge: 'PORTAL DE RECLAMOS PARA ASEGURADORAS Y TPA',
+          tradesHeading: 'Inicie Sesión en su Portal de Socio',
+          claimsHeading: 'Acceso para Ajustadores y Aseguradoras',
+          tradesSub: 'Ingrese su número móvil verificado de 10 dígitos o correo corporativo. Sin listas públicas de empresas.',
+          claimsSub: 'Ingrese su correo corporativo (@aseguradora.com) o número móvil autorizado.',
+          identifierLabelTrades: 'Teléfono Móvil del Propietario o Correo',
+          identifierLabelClaims: 'Correo Corporativo o Teléfono Autorizado',
+          sendCodeBtn: 'Enviar Código de Verificación de 6 Dígitos',
+          verifyCodeBtn: 'Verificar y Abrir Portal'
+        }
+      };
+
+      const HOST_META = {
+        'portal.agentangel.io': {
+          surface: 'TRADES',
+          brand: 'AgentAngel.io',
+          vanityName: null,
+          vanityMeta: null
+        },
+        'portal.aiagentangel.com': {
+          surface: 'CLAIMS',
+          brand: 'AIAgentAngel.com',
+          vanityName: null,
+          vanityMeta: null
+        },
+        'dhv.agentangel.io': {
+          surface: 'TRADES',
+          brand: 'DHV.AgentAngel.io',
+          vanityName: 'Dub Hujar Ventures LLC — Sovereign Command',
+          vanityMeta: 'Dedicated Executive Subdomain · Tenant ID: tenant_dhv_corp'
+        },
+        'gainsco.aiagentangel.com': {
+          surface: 'CLAIMS',
+          brand: 'Gainsco · AIAgentAngel.com',
+          vanityName: 'Gainsco Auto Insurance — Claims Operations Portal',
+          vanityMeta: 'Dedicated Carrier Subdomain · Okta OIDC / Corporate Email (@gainsco.com)'
+        },
+        'lonestar.aiagentangel.com': {
+          surface: 'CLAIMS',
+          brand: 'LoneStar · AIAgentAngel.com',
+          vanityName: 'Lone Star Risk & Claims Management TPA',
+          vanityMeta: 'Dedicated TPA Subdomain · Texas Insurance Code §4101 Compliant'
+        }
+      };
+
+      const hasWindow = typeof window !== 'undefined' && window.location;
+      let currentLang = 'en';
+      const urlParams = hasWindow ? new URLSearchParams(window.location.search) : new URLSearchParams('');
+      let activeHost = urlParams.get('host') || (hasWindow ? window.location.hostname : '') || 'portal.agentangel.io';
+      if (!HOST_META[activeHost]) {
+        activeHost = activeHost.includes('aiagentangel') ? 'portal.aiagentangel.com' : 'portal.agentangel.io';
+      }
+
+      let currentIdentifier = '';
+      let activePreAuthToken = null;
+
+      // Pass 2 — End-to-End Customer Journey hardening.
+      // Voice/webchat intake hands the caller/buyer off to this page via a short
+      // SMS link carrying ?identifier=&intake=&ref=&fulfillment=&t=. These seams
+      // must survive both auth steps so the post-auth redirect lands the buyer on
+      // the correct preliminary ACORD / dispatch-ticket / Stripe-Gumroad surface
+      // instead of a generic portal link that drops the call/chat context.
+      const SMS_HANDOFF_SLA_MS = 5000;
+      const FULFILLMENT_ROUTES = {
+        acord: '/intake/acord-prefill',
+        dispatch: '/dispatch/ticket/new',
+        stripe: '/checkout/stripe/session',
+        gumroad: '/checkout/gumroad/session'
+      };
+      const journeyContext = {
+        intake: urlParams.get('intake') || '',
+        ref: urlParams.get('ref') || '',
+        fulfillment: urlParams.get('fulfillment') || '',
+        linkIssuedAt: urlParams.get('t') ? parseInt(urlParams.get('t'), 10) : null
+      };
+
+      function journeyHandoffLatencyMs() {
+        if (!journeyContext.linkIssuedAt || isNaN(journeyContext.linkIssuedAt)) {
+          return null;
+        }
+        return Date.now() - journeyContext.linkIssuedAt;
+      }
+
+      function appendJourneyParams(url) {
+        if (!url) {
+          return url;
+        }
+        const extra = [];
+        if (journeyContext.ref) {
+          extra.push('ref=' + encodeURIComponent(journeyContext.ref));
+        }
+        if (journeyContext.intake) {
+          extra.push('intake=' + encodeURIComponent(journeyContext.intake));
+        }
+        if (!extra.length) {
+          return url;
+        }
+        const sep = url.indexOf('?') === -1 ? '?' : '&';
+        return url + sep + extra.join('&');
+      }
+
+      function buildFulfillmentRedirect(tenantId) {
+        const route = FULFILLMENT_ROUTES[journeyContext.fulfillment];
+        const base = (route || '/portal') + '?tenant=' + encodeURIComponent(tenantId);
+        return appendJourneyParams(base);
+      }
+
+      function isHandoffSlaBreached() {
+        const ms = journeyHandoffLatencyMs();
+        return ms !== null && ms > SMS_HANDOFF_SLA_MS;
+      }
+
+      // The caller/buyer's SMS link already encodes which fulfillment surface
+      // (preliminary ACORD intake, dispatch ticket, Stripe/Gumroad checkout)
+      // they were routed toward during voice/webchat intake. That intent must
+      // win over a generic backend redirectUrl, or the journey silently drops
+      // the buyer back onto a context-free portal landing page post-auth.
+      function resolveRedirect(apiRedirectUrl, tenantId) {
+        if (journeyContext.fulfillment && FULFILLMENT_ROUTES.hasOwnProperty(journeyContext.fulfillment)) {
+          return buildFulfillmentRedirect(tenantId);
+        }
+        if (apiRedirectUrl) {
+          return appendJourneyParams(apiRedirectUrl);
+        }
+        return buildFulfillmentRedirect(tenantId);
+      }
+
+      if (typeof module !== 'undefined' && module.exports) {
+        module.exports = {
+          normalizeNoisyIdentifier: normalizeNoisyIdentifier,
+          spokenWordsToDigits: spokenWordsToDigits,
+          keepTextAfterLastCorrection: keepTextAfterLastCorrection,
+          appendJourneyParams: appendJourneyParams,
+          buildFulfillmentRedirect: buildFulfillmentRedirect,
+          resolveRedirect: resolveRedirect,
+          journeyHandoffLatencyMs: journeyHandoffLatencyMs,
+          isHandoffSlaBreached: isHandoffSlaBreached,
+          journeyContext: journeyContext,
+          FULFILLMENT_ROUTES: FULFILLMENT_ROUTES,
+          SMS_HANDOFF_SLA_MS: SMS_HANDOFF_SLA_MS
+        };
+      }
+
+      const handoffLatencyMs = journeyHandoffLatencyMs();
+      if (isHandoffSlaBreached()) {
+        console.warn('[journey] SMS link handoff exceeded SLA: ' + handoffLatencyMs + 'ms (target <' + SMS_HANDOFF_SLA_MS + 'ms)');
+      }
+
+      // Pass 4 — Adversarial Persona & Multi-Turn Stress hardening.
+      // Dispatchers often paste live call-center transcripts (interrupted speech,
+      // mid-sentence digit corrections, EN/ES code-switching, noisy roadside audio)
+      // straight into this field, so the identifier must be normalized defensively
+      // before it is ever sent to /api/auth/request-code.
+      const SPOKEN_DIGIT_WORDS = {
+        zero: '0', oh: '0', cero: '0',
+        one: '1', uno: '1', un: '1',
+        two: '2', dos: '2',
+        three: '3', tres: '3',
+        four: '4', cuatro: '4',
+        five: '5', cinco: '5',
+        six: '6', seis: '6',
+        seven: '7', siete: '7',
+        eight: '8', ocho: '8',
+        nine: '9', nueve: '9'
+      };
+
+      const CORRECTION_MARKER_PATTERN = /\b(?:wait no|actually|i mean|let me correct that|hold on|perd[oó]n|mejor dicho|corrijo|no espera|espera no)\b/gi;
+
+      const PRICE_OBJECTION_PATTERN = /\btoo (?:expensive|much)\b|\bcan'?t afford\b|\bno (?:thanks|gracias)\b.*\bprice\b|\bdemasiado caro\b|\bmuy caro\b|\bno puedo pagar\b/i;
+
+      function spokenWordsToDigits(text) {
+        return text
+          .toLowerCase()
+          .split(/[\s,.-]+/)
+          .map((tok) => (SPOKEN_DIGIT_WORDS.hasOwnProperty(tok) ? SPOKEN_DIGIT_WORDS[tok] : tok))
+          .join(' ');
+      }
+
+      // Mid-sentence corrections ("...five five wait no, five four...") mean only the
+      // text AFTER the final correction marker reflects the caller's true intent.
+      function keepTextAfterLastCorrection(raw) {
+        const segments = raw.split(CORRECTION_MARKER_PATTERN);
+        return segments[segments.length - 1];
+      }
+
+      function normalizeNoisyIdentifier(raw) {
+        const trimmed = (raw || '').trim();
+        if (!trimmed || trimmed.includes('@')) {
+          return trimmed;
+        }
+        const finalSegment = keepTextAfterLastCorrection(trimmed);
+        const digits = spokenWordsToDigits(finalSegment).replace(/\D/g, '');
+        if (digits.length >= 10) {
+          return digits.slice(-10);
+        }
+        return trimmed;
+      }
+
+      if (typeof document === 'undefined') {
+        return;
+      }
+
+      const topBrandName = document.getElementById('topBrandName');
+      const activeHostBadge = document.getElementById('activeHostBadge');
+      const surfaceBadgeText = document.getElementById('surfaceBadgeText');
+      const portalHeading = document.getElementById('portalHeading');
+      const portalSubheading = document.getElementById('portalSubheading');
+      const vanityBanner = document.getElementById('vanityTenantBanner');
+      const vanityTenantName = document.getElementById('vanityTenantName');
+      const vanityTenantMeta = document.getElementById('vanityTenantMeta');
+      const identifierLabel = document.getElementById('identifierLabel');
+      const identifierInput = document.getElementById('identifierInput');
+      const detectedModeTag = document.getElementById('detectedModeTag');
+      const sendCodeBtnText = document.getElementById('sendCodeBtnText');
+      const verifyCodeBtnText = document.getElementById('verifyCodeBtnText');
+      const statusBox = document.getElementById('statusMessageBox');
+
+      const stepIdentifier = document.getElementById('stepIdentifier');
+      const stepOtp = document.getElementById('stepOtp');
+      const stepWorkspace = document.getElementById('stepWorkspace');
+      const otpCodeInput = document.getElementById('otpCodeInput');
+      const workspaceCardsContainer = document.getElementById('workspaceCardsContainer');
+
+      function showStep(stepName) {
+        stepIdentifier.classList.toggle('active', stepName === 'identifier');
+        stepOtp.classList.toggle('active', stepName === 'otp');
+        stepWorkspace.classList.toggle('active', stepName === 'workspace');
+      }
+
+      function showStatus(msg, type) {
+        if (!msg) {
+          statusBox.className = 'status-box';
+          statusBox.textContent = '';
+          return;
+        }
+        statusBox.className = 'status-box ' + (type || 'info');
+        statusBox.textContent = msg;
+      }
+
+      function renderHostState() {
+        const meta = HOST_META[activeHost] || HOST_META['portal.agentangel.io'];
+        const t = COPY[currentLang];
+        const isClaims = meta.surface === 'CLAIMS';
+
+        topBrandName.textContent = meta.brand;
+        activeHostBadge.textContent = activeHost;
+        surfaceBadgeText.textContent = isClaims ? t.claimsBadge : t.tradesBadge;
+        portalHeading.textContent = meta.vanityName ? meta.vanityName : (isClaims ? t.claimsHeading : t.tradesHeading);
+        portalSubheading.textContent = isClaims ? t.claimsSub : t.tradesSub;
+        identifierLabel.textContent = isClaims ? t.identifierLabelClaims : t.identifierLabelTrades;
+        identifierInput.placeholder = isClaims
+          ? 'adjuster@gainsco.com or (214) 555-0400'
+          : '(214) 555-0144 or owner@shop.com';
+        sendCodeBtnText.textContent = t.sendCodeBtn;
+        verifyCodeBtnText.textContent = t.verifyCodeBtn;
+
+        if (meta.vanityName) {
+          vanityBanner.classList.add('visible');
+          vanityTenantName.textContent = meta.vanityName;
+          vanityTenantMeta.textContent = meta.vanityMeta;
+        } else {
+          vanityBanner.classList.remove('visible');
+        }
+
+        document.querySelectorAll('.host-pill-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-host') === activeHost);
+        });
+      }
+
+      // Live phone / email auto-detection & phone formatting
+      identifierInput.addEventListener('input', function () {
+        const raw = identifierInput.value.trim();
+        if (raw.includes('@')) {
+          detectedModeTag.textContent = 'WORK EMAIL / SSO';
+          return;
+        }
+        const digits = raw.replace(/\D/g, '');
+        if (digits.length >= 3 && !/[a-zA-Z]/.test(raw)) {
+          detectedModeTag.textContent = 'MOBILE SMS OTP';
+          if (digits.length <= 10) {
+            let formatted = digits;
+            if (digits.length > 6) {
+              formatted = '(' + digits.slice(0, 3) + ') ' + digits.slice(3, 6) + '-' + digits.slice(6, 10);
+            } else if (digits.length > 3) {
+              formatted = '(' + digits.slice(0, 3) + ') ' + digits.slice(3);
+            }
+            if (formatted !== identifierInput.value) {
+              identifierInput.value = formatted;
+            }
+          }
+        } else {
+          detectedModeTag.textContent = 'AUTO-DETECT';
+        }
+      });
+
+      // Step 1 Submit: Request OTP Code
+      document.getElementById('identifierForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const rawEntry = identifierInput.value.trim();
+        if (PRICE_OBJECTION_PATTERN.test(rawEntry)) {
+          showStatus('This field is only for your mobile number or work email. For pricing questions, please contact your dispatcher directly.', 'error');
+          return;
+        }
+        currentIdentifier = normalizeNoisyIdentifier(rawEntry);
+        if (!currentIdentifier) {
+          showStatus('Please enter your 10-digit mobile number or work email.', 'error');
+          return;
+        }
+
+        try {
+          const res = await fetch('/api/auth/request-code', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              identifier: currentIdentifier,
+              host: activeHost,
+              lang: currentLang,
+              intake: journeyContext.intake,
+              ref: journeyContext.ref,
+              fulfillment: journeyContext.fulfillment
+            })
+          });
+          const data = await res.json();
+          if (!data.ok) {
+            showStatus(data.error || 'Unable to send verification code.', 'error');
+            return;
+          }
+          showStep('otp');
+          const demoHint = data._testOtpCode ? ' [UAT Demo Code: ' + data._testOtpCode + ']' : '';
+          if (data._testOtpCode) {
+            otpCodeInput.value = data._testOtpCode;
+          }
+          showStatus(data.uniformMessage + demoHint, 'info');
+        } catch (err) {
+          // Offline static preview fallback
+          showStep('otp');
+          otpCodeInput.value = '482910';
+          showStatus(
+            'If an active workspace matches this phone number or work email, a 6-digit verification code has been sent. [Static Preview Code: 482910]',
+            'info'
+          );
+        }
+      });
+
+      // Step 2 Submit: Verify 6-Digit OTP
+      document.getElementById('otpForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const code = otpCodeInput.value.trim();
+        try {
+          const res = await fetch('/api/auth/verify-code', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              identifier: currentIdentifier,
+              code: code,
+              host: activeHost,
+              intake: journeyContext.intake,
+              ref: journeyContext.ref,
+              fulfillment: journeyContext.fulfillment
+            })
+          });
+          const data = await res.json();
+          if (!data.ok) {
+            showStatus(data.error || 'Invalid or expired 6-digit code.', 'error');
+            return;
+          }
+
+          if (data.status === 'SELECT_WORKSPACE') {
+            activePreAuthToken = data.preAuthToken;
+            renderWorkspaceCards(data.workspaces || []);
+            showStep('workspace');
+            showStatus('Identity verified. Please select which location workspace to open.', 'info');
+            return;
+          }
+
+          showStatus(
+            'Authenticated: ' + data.businessName + ' (' + data.locationLabel + '). Redirecting to portal...',
+            'info'
+          );
+          setTimeout(function () {
+            window.location.href = resolveRedirect(data.redirectUrl, data.tenantId);
+          }, 600);
+        } catch (err) {
+          showStatus('Verified session in preview mode.', 'info');
+        }
+      });
+
+      function renderWorkspaceCards(workspaces) {
+        workspaceCardsContainer.innerHTML = '';
+        workspaces.forEach(function (ws) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'workspace-card';
+
+          const textCol = document.createElement('div');
+          const nameEl = document.createElement('div');
+          nameEl.className = 'ws-name';
+          nameEl.textContent = ws.businessName;
+          const metaEl = document.createElement('div');
+          metaEl.className = 'ws-meta';
+          metaEl.textContent = ws.locationLabel + ' · DID: ' + (ws.dedicatedDid || 'Assigned');
+          textCol.appendChild(nameEl);
+          textCol.appendChild(metaEl);
+
+          const badgeEl = document.createElement('span');
+          badgeEl.className = 'ws-badge';
+          badgeEl.textContent = '#' + ws.last4Phone + ' →';
+
+          btn.appendChild(textCol);
+          btn.appendChild(badgeEl);
+
+          btn.addEventListener('click', async function () {
+            const res = await fetch('/api/auth/select-workspace', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                preAuthToken: activePreAuthToken,
+                tenantId: ws.tenantId
+              })
+            });
+            const selData = await res.json();
+            if (selData.ok) {
+              showStatus('Opening ' + selData.businessName + ' (' + selData.locationLabel + ')...', 'info');
+              setTimeout(function () {
+                window.location.href = resolveRedirect(selData.redirectUrl, ws.tenantId);
+              }, 500);
+            }
+          });
+          workspaceCardsContainer.appendChild(btn);
+        });
+      }
+
+      document.getElementById('backToIdentifierBtn').addEventListener('click', function () {
+        showStep('identifier');
+        showStatus('', 'info');
+      });
+
+      document.getElementById('workspaceBackBtn').addEventListener('click', function () {
+        showStep('identifier');
+        showStatus('', 'info');
+      });
+
+      document.querySelectorAll('.host-pill-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeHost = btn.getAttribute('data-host');
+          showStep('identifier');
+          showStatus('', 'info');
+          renderHostState();
+        });
+      });
+
+      document.querySelectorAll('.demo-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeHost = chip.getAttribute('data-host') || activeHost;
+          renderHostState();
+          showStep('identifier');
+          identifierInput.value = chip.getAttribute('data-fill') || '';
+          identifierInput.dispatchEvent(new Event('input'));
+          showStatus('Loaded fixture: ' + chip.textContent.trim() + '. Click "Send 6-Digit Verification Code".', 'info');
+        });
+      });
+
+      document.getElementById('langToggleBtn').addEventListener('click', function () {
+        currentLang = currentLang === 'en' ? 'es' : 'en';
+        document.getElementById('langToggleBtn').textContent = currentLang === 'en' ? '🌐 ES' : '🌐 EN';
+        renderHostState();
+      });
+
+      renderHostState();
+
+      // Surface SLA breaches on a data attribute so QA/tests can assert on the
+      // real end-to-end handoff timing instead of only a console warning.
+      document.body.setAttribute('data-handoff-sla-breached', String(isHandoffSlaBreached()));
+
+      // Pass 2 — land the buyer pre-filled from the SMS link so the end-to-end
+      // voice/webchat -> SMS -> login journey does not force a re-type of the
+      // identifier the caller already gave the voice agent / webchat bot.
+      const prefillIdentifier = urlParams.get('identifier') || urlParams.get('id') || '';
+      if (prefillIdentifier) {
+        identifierInput.value = prefillIdentifier;
+        identifierInput.dispatchEvent(new Event('input'));
+      }
+    })();
+  </script>
+</body>
+</html>

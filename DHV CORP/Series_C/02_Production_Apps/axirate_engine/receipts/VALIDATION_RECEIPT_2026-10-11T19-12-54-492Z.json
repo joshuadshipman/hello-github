@@ -1,0 +1,89 @@
+{
+  "run_at": "2026-10-11T19:12:54.492Z",
+  "runner": "validate_axirate_all.mjs",
+  "cwd": "c:\\Users\\17549\\antigravity\\DHV CORP\\Series_C\\02_Production_Apps\\axirate_engine",
+  "overall": "FAIL",
+  "gates": [
+    {
+      "gate": "G1-DASHBOARD",
+      "command": "node _test_axirate_dashboard.js",
+      "exit_code": 0,
+      "verdict": "PASS",
+      "error": null,
+      "tail": "Test 3: GET /api/whitelabel => status: 200 PASS\nTest 4: POST /api/whitelabel => status: 200 PASS\nTest 5: POST /api/simulation/instant => total_audited: 100 PASS\nTest 6: GET /api/portfolio => audited calls count: 6 PASS\nTest 7: GET /api/call?id=FNOL-LIVE-0002 => has transcript field + audio.url: PASS\nTest 8: GET /api/call-audio?id=FNOL-LIVE-0002 => status: 200 bytes: 887821 PASS\nTest 9: POST /api/call-review Open->Reviewed->Rescued persists + rejects backward move: PASS\n✅ ALL AXIRATE DASHBOARD API TESTS PASSED SUCCESSFULLY!\n(node:40656) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///c:/Users/17549/antigravity/DHV%20CORP/Series_C/02_Production_Apps/axirate_engine/_test_axirate_dashboard.js is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to c:\\Users\\17549\\antigravity\\DHV CORP\\Series_C\\02_Production_Apps\\package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "gate": "G2-SCORE",
+      "command": "node score_engine.mjs --rulepack rulepacks/insurance_fnol_v1.json --transcript samples/sample_fnol_call_01.txt --out out/score_sample_01.json",
+      "exit_code": 0,
+      "verdict": "PASS",
+      "error": null,
+      "tail": "AxiScore 34/100 [WEAK] · 75 rules · 20 met / 55 missed\n  A Identification & ACORD Notice-of-Loss Capture: 8.42/16 (52.6%)\n  B Policy & Coverage Verification: 4/12 (33.3%)\n  C Loss Facts — Date/Time/Location/Cause: 3.68/14 (26.3%)\n  D Vehicle / Property Details: 3.08/10 (30.8%)\n  E Liability & Fault Determination: 7.5/10 (75%)\n  F Bodily Injury & Medical: 0/10 (0%)\n  G Empathy, Tone & CX Quality: 7.69/10 (76.9%)\n  H Compliance & Required Disclosures: 0/10 (0%)\n  I Next Steps, Expectations & Resolution: 0/8 (0%)\n  briefing source: template-fallback\n  wrote out/score_sample_01.json"
+    },
+    {
+      "gate": "G2-PRESETS",
+      "command": "node validate_presets.mjs",
+      "exit_code": 1,
+      "verdict": "FAIL",
+      "error": null,
+      "tail": "PASS  plumbing_restoration_v2  (41 rules, weights=100, samples=3: 59/14/95)\n      note: never-met across samples: C04, C08, E05\nPASS  property_cat_claims_v1  (43 rules, weights=100, samples=2: 100/22)\nPASS  realestate_leasing_v1  (32 rules, weights=100, samples=1: 68)\n      note: never-met across samples: A04, A05, B01, B03, B05, B06, C03, C04, C05, E04, E05, G01\nSKIP  (no rulepack_id)  (not a rulepack — no categories/rules)\nFAIL  trade_operations_intake_v1  (25 rules, weights=100, samples=0)\n      - SAMPLES: no sample calls on file for this vertical — §3.6 validation impossible\nPASS  workers_comp_fnol_v1  (45 rules, weights=100, samples=2: 98/27)\n      note: never-met across samples: C04\n\n14/18 packs pass · receipt: c:\\Users\\17549\\antigravity\\DHV CORP\\Series_C\\02_Production_Apps\\axirate_engine\\out\\preset_validation.json"
+    },
+    {
+      "gate": "G2-FNOL100",
+      "command": "node fnol_100_simulation.mjs",
+      "exit_code": 0,
+      "verdict": "PASS",
+      "error": null,
+      "tail": ""
+    },
+    {
+      "gate": "G3-ES-PARITY",
+      "command": "node es_parity_selftest.mjs",
+      "exit_code": 0,
+      "verdict": "PASS",
+      "error": null,
+      "tail": "  PASS  ES audit WITHHOLDS the score (no false mass-failure)\n  PASS  ES audit band is NOT_AUDITABLE, not WEAK\n  PASS  ES audit still exposes the uncertified number for engineering\n  PASS  EN audit is unaffected — still scores normally\n  PASS  EN audit band is a real band\n  PASS  language field exists on every audit (schema fix)\n  PASS  forced language overrides detection\n  PASS  fully translated pack passes the coverage guard\n  PASS  Spanish cue matches despite missing accents in the cue\n  PASS  matched cue is tagged as Spanish\n\n27/27 assertions passed."
+    },
+    {
+      "gate": "G4-NO-EXTERNAL-CDN",
+      "verdict": "FAIL",
+      "error": null,
+      "hits": [
+        {
+          "line": 369,
+          "kind": "external-asset",
+          "text": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">"
+        },
+        {
+          "line": 370,
+          "kind": "external-asset",
+          "text": "<link href=\"https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap\" rel=\""
+        },
+        {
+          "line": 1913,
+          "kind": "eruda",
+          "text": "<!-- ERUDA UAT DEBUGGER — gated behind ?debug=1, zero CDN on default load -->"
+        },
+        {
+          "line": 1917,
+          "kind": "eruda",
+          "text": "s.src = 'https://cdn.jsdelivr.net/npm/eruda';"
+        },
+        {
+          "line": 1918,
+          "kind": "eruda",
+          "text": "s.onload = function() { if (window.eruda) window.eruda.init(); };"
+        },
+        {
+          "line": 1922,
+          "kind": "eruda",
+          "text": "<!-- /ERUDA -->"
+        }
+      ]
+    }
+  ],
+  "not_covered": [
+    "G5-MERGE: lane/gemini/AXIRATE-CONV-01 merge state is a git fact, not a test — verify by hand.",
+    "G6-VISUAL: 390px / 1440px eyeball is human-only. This runner does not and will not assert it."
+  ]
+}

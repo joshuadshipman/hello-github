@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Listing Truth Audit — Live Demo</title>
+  <meta name="description" content="Audit a digital-product listing's claims against the payload the buyer actually downloads. Runs entirely in your browser.">
+  <style>
+    /* Self-hosted only. No remote font origin. */
+    @font-face { font-family: 'Barlow'; src: none format('woff2'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Barlow'; src: none format('woff2'); font-weight: 600; font-display: swap; }
+    @font-face { font-family: 'Public Sans'; src: none format('woff2'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Public Sans'; src: none format('woff2'); font-weight: 600; font-display: swap; }
+    :root {
+      --bg: #EEF0F4; --panel: #FFFFFF; --ink: #172554; --muted: #55607a;
+      --accent: #4F6BD8; --line: #d8dde8; --display: 'Barlow'; --sans: 'Public Sans';
+      --ok: #166534; --okbg: #ecfdf5; --fail: #991b1b; --failbg: #fef2f2; --unk: #92400e; --unkbg: #fffbeb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.6; padding: 3rem 1rem; }
+    .container { max-width: 1060px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 2.5rem; }
+    h1 { font-family: var(--display); font-weight: 700; font-size: 2.3rem; line-height: 1.15; margin-bottom: 0.75rem; }
+    p.subtitle { font-size: 1.05rem; color: var(--muted); max-width: 640px; margin: 0 auto; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 1.75rem; }
+    .panel h2 { font-family: var(--display); font-weight: 600; font-size: 1.2rem; margin-bottom: 0.35rem; }
+    .panel p.hint { color: var(--muted); font-size: 0.88rem; margin-bottom: 1rem; }
+    label { display: block; font-family: var(--display); font-weight: 600; font-size: 0.9rem; margin: 0.9rem 0 0.3rem; }
+    input[type=text], input[type=number], textarea {
+      width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 0.65rem 0.8rem;
+      font-family: var(--sans); font-size: 0.92rem; color: var(--ink); background: #fbfcfe;
+    }
+    textarea { font-family: Consolas, 'Courier New', monospace; font-size: 0.82rem; line-height: 1.45; resize: vertical; }
+    #listingText { height: 220px; }
+    #payloadText { height: 320px; }
+    .runbar { text-align: center; margin: 2rem 0; }
+    .btn {
+      display: inline-block; background: var(--accent); color: #fff; text-decoration: none; border: 0; cursor: pointer;
+      padding: 0.95rem 2.6rem; border-radius: 10px; font-family: var(--display); font-weight: 600; font-size: 1.1rem;
+    }
+    .btn:hover { opacity: 0.92; }
+    #results { display: none; }
+    .verdict-banner { border-radius: 12px; padding: 1rem 1.4rem; font-family: var(--display); font-weight: 700; font-size: 1.3rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.6rem; }
+    .verdict-banner.pass { background: var(--okbg); color: var(--ok); border: 1px solid #bbe7cf; }
+    .verdict-banner.fail { background: var(--failbg); color: var(--fail); border: 1px solid #f3c6c6; }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.25rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th { font-family: var(--display); font-weight: 600; text-align: left; padding: 0.55rem 0.7rem; border-bottom: 2px solid var(--line); }
+    td { padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    td.ev { color: var(--muted); }
+    .tag { display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 999px; padding: 0.12rem 0.65rem; font-family: var(--display); font-weight: 600; font-size: 0.76rem; white-space: nowrap; }
+    .tag.v { background: var(--okbg); color: var(--ok); }
+    .tag.c { background: var(--failbg); color: var(--fail); }
+    .tag.u { background: var(--unkbg); color: var(--unk); }
+    .kind { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    h3.sec { font-family: var(--display); font-weight: 600; font-size: 1.05rem; margin: 1.5rem 0 0.5rem; }
+    ul.fails { margin: 0.25rem 0 0 1.2rem; color: var(--fail); font-size: 0.9rem; }
+    .note { text-align: center; color: var(--muted); font-size: 0.88rem; margin-top: 2.25rem; }
+    footer { text-align: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+    svg.ic { width: 14px; height: 14px; flex: none; }
+  
+/* ENTERPRISE ABOVE-THE-FOLD & IMAGE HEIGHT GOVERNANCE (LAW T3.16 / JD FOLD RULING) */
+main { max-width: 1120px !important; padding: 28px 24px 36px !important; }
+.kicker { margin-bottom: 8px !important; font-size: 0.78rem !important; }
+h1 { font-size: clamp(2.0rem, 4.2vw, 3.1rem) !important; line-height: 1.06 !important; margin: 0 auto 12px !important; max-width: 820px; }
+.sub { font-size: 1.0rem !important; max-width: 720px !important; margin: 0 auto 18px !important; line-height: 1.52 !important; }
+figure { max-width: 720px !important; margin: 14px auto 20px !important; }
+figure img, .workflow-figure img {
+  max-height: 320px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
+  border-radius: 14px !important;
+}
+.callback-widget { padding: 20px 24px !important; margin: 18px auto !important; max-width: 760px !important; }
+
+</style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 id="pageH1">Listing Truth Audit — live demo</h1>
+      <button class="btn" id="langBtn" type="button" style="font-size:0.78rem;padding:0.4rem 1.1rem;margin-bottom:0.75rem;">Ver en Español</button>
+      <p class="subtitle">Marketplace listings drift away from their payloads. This tool extracts every
+      checkable claim from your listing copy and tells you which ones the download actually supports.
+      This demo runs the real audit engine entirely in your browser — nothing is uploaded anywhere.
+      It is preloaded with a real listing and the real file contents of the product it sells.</p>
+    </header>
+
+    <div class="cols">
+      <div class="panel">
+        <h2 id="col1H2">1 — The listing</h2>
+        <p class="hint" id="col1Hint">What the buyer is promised. Preloaded: the live B2B AI Workflow Engine listing from this store.</p>
+        <label for="titleIn">Title</label>
+        <input type="text" id="titleIn">
+        <label for="priceIn">Listed price (USD, used for price-conflict and value-floor checks)</label>
+        <input type="number" id="priceIn" min="0">
+        <label for="listingText">Description and bullets</label>
+        <textarea id="listingText" spellcheck="false"></textarea>
+      </div>
+      <div class="panel">
+        <h2 id="col2H2">2 — The payload</h2>
+        <p class="hint">What the buyer actually downloads. Format: <code>=== path/to/file ===</code> then that
+        file's contents. A path line with no contents is checked by path only. Preloaded: the real
+        11 files inside <code>b2b_ai_workflow_v2.zip</code>, exactly as shipped.</p>
+        <label for="payloadText">Files</label>
+        <textarea id="payloadText" spellcheck="false"></textarea>
+      </div>
+    </div>
+
+    <div class="runbar">
+      <button class="btn" id="runBtn" type="button">Run audit</button>
+    </div>
+
+    <div class="panel" id="results">
+      <div class="verdict-banner" id="verdictBanner"></div>
+      <div class="meta" id="metaLine"></div>
+      <h3 class="sec">Claims extracted from the listing copy</h3>
+      <table>
+        <thead><tr><th style="width:110px">Verdict</th><th style="width:90px">Kind</th><th style="width:220px">Claim</th><th>Evidence</th></tr></thead>
+        <tbody id="claimsBody"></tbody>
+      </table>
+      <div id="extraChecks"></div>
+    </div>
+
+    <p class="note">The full tool is a zero-dependency Node.js CLI (exit 0 = PASS, 1 = FAIL) that reads
+    your actual .zip archive, so it drops straight into a release script. This page ports the same
+    claim-extraction and verification engine to the browser.</p>
+
+    <footer>
+      <p><a href="../../../index.html">Digital Asset Vault</a> — small, honest developer tools.</p>
+    </footer>
+  </div>
+
+  <script id="preload" type="application/json">{"listing":{"title":"B2B AI Workflow Engine","price":97,"text":"Three ready-to-run back-office AI workflows as declarative JSON, on any OpenAI-compatible API (OpenAI, Groq, or local Ollama). Node 18+, zero npm install.\n\n- Lead qualification, RFP analysis, and invoice-to-PO matching workflows\n- Step engine: schema-validated JSON outputs with one automatic repair pass\n- Provider client with 429/5xx backoff, timeouts, and token accounting\n- CLI with a token-free --dry-run validation mode\n- 19-test offline suite - proves the kit works with no API key"},"payloadText":"=== .env.example ===\n# Copy this file to .env and fill in your endpoint. run.js loads it automatically\n# (no dotenv package needed). Real environment variables always win over .env.\n\n# Any OpenAI-compatible chat-completions endpoint works. Examples:\n#   OpenAI      https://api.openai.com/v1\n#   Groq        https://api.groq.com/openai/v1\n#   Together    https://api.together.xyz/v1\n#   OpenRouter  https://openrouter.ai/api/v1\n#   Ollama      http://localhost:11434/v1        (local, no key needed)\nAI_BASE_URL=https://api.groq.com/openai/v1\n\n# API key for the endpoint above. Leave empty for a local Ollama.\nAI_API_KEY=\n\n# Default model. Any step can override this with its own \"model\" field.\n#   OpenAI: gpt-4o-mini   Groq: llama-3.3-70b-versatile   Ollama: llama3.1\nAI_MODEL=llama-3.3-70b-versatile\n\n\n=== LICENSE.txt ===\nSingle-Purchaser Commercial License\n\nCopyright (c) 2026. Licensed to the original purchaser of this kit.\n\nGrant. Upon purchase, the purchaser (one individual, or one legal entity and\nits employees) is granted a perpetual, worldwide, non-exclusive license to\nuse, copy, modify, and extend this software, and to incorporate it — in\noriginal or modified form — into the purchaser's own products, internal\ntools, and client deliverables, including commercial and white-labeled ones,\nwithout attribution and without royalties.\n\nRestrictions. The purchaser may NOT resell, sublicense, publish, or\nredistribute this kit itself — in original or modified form — as a starter\nkit, template, boilerplate, course material, or competing product, and may\nnot share the kit with any party other than contractors working on the\npurchaser's own projects. Each purchase licenses one purchaser; a team or\ncompany using the kit across multiple projects needs only one purchase, but\na second company needs its own.\n\nApplications built with the kit are the purchaser's property outright: the\npurchaser may ship, sell, and license them freely, and nothing built with\nthe kit owes anything to the licensor.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER\nDEALINGS IN THE SOFTWARE.\n\n\n=== README.md ===\n# B2B AI Workflow Engine v2\n\nRun multi-step AI back-office jobs — lead qualification, RFP analysis, invoice-to-PO\nmatching — as **declarative JSON workflows** with schema-validated outputs, automatic\nrepair, step caching, and retry/backoff. **Zero npm dependencies**: everything runs on\nNode.js builtins, against any OpenAI-compatible endpoint (OpenAI, Groq, Together,\nOpenRouter, vLLM, local Ollama).\n\nWhat's in the box:\n\n| Path | What it is |\n|---|---|\n| `lib/provider.js` | HTTP client for any OpenAI-compatible chat endpoint: backoff on 429/5xx, `Retry-After` support, timeouts, token accounting |\n| `lib/workflow.js` | The step engine: templating, schema validation, one-shot repair, content-hash step cache, `when` conditions, run log |\n| `workflows/lead_qualification.json` | Score an inbound lead against your ICP, route it, draft the first reply |\n| `workflows/rfp_requirements.json` | Turn an RFP into a requirement matrix, gap-analyse it, give a bid/no-bid |\n| `workflows/invoice_extract.json` | Extract an AP invoice, match it to purchase orders, route for approval or exception review |\n| `run.js` | CLI runner with `--dry-run` and built-in `.env` loading |\n| `test.js` | Offline self-test suite (stubbed transport — no network, no API key, $0) |\n\n## Quickstart\n\nRequires Node.js 18+. No install step — there are no dependencies.\n\n```bash\n# 1. Prove everything works, offline and free:\nnode test.js\n\n# 2. Configure your endpoint:\ncp .env.example .env     # then edit .env (see below)\n\n# 3. Create an input file, e.g. lead.json:\n#    { \"lead\": \"Dana, VP Ops at Acme (220 staff): we keep missing after-hours calls.\",\n#      \"icp\": \"B2B services companies, 50-500 employees, phone-heavy operations.\" }\n\n# 4. Run a workflow:\nnode run.js workflows/lead_qualification.json --input lead.json\n```\n\nThe runner prints a per-step log, the structured output of every step as JSON, and a\ntoken/cost accounting block (model calls, retries, cache hits, prompt/completion tokens).\n\nAdd `--dry-run` to validate the workflow and your input file **without making a single\nmodel call**. Add `--no-cache` to force every step to re-run.\n\n## .env setup\n\n`run.js` reads `.env` from its own directory — plain `KEY=VALUE` lines, no dotenv\npackage. Real environment variables always take precedence.\n\n| Variable | Meaning | Example |\n|---|---|---|\n| `AI_BASE_URL` | Base URL of the API, up to and including `/v1` | `https://api.groq.com/openai/v1` |\n| `AI_API_KEY` | Bearer token. Leave empty for local Ollama | `gsk_...` |\n| `AI_MODEL` | Default model for every step | `llama-3.3-70b-versatile` |\n\n### Provider compatibility\n\nAny endpoint that speaks the OpenAI chat-completions protocol works unchanged:\n\n| Provider | `AI_BASE_URL` | Notes |\n|---|---|---|\n| OpenAI | `https://api.openai.com/v1` | |\n| Groq | `https://api.groq.com/openai/v1` | Generous free tier |\n| Together | `https://api.together.xyz/v1` | |\n| OpenRouter | `https://openrouter.ai/api/v1` | One key, many models |\n| Ollama (local) | `http://localhost:11434/v1` | No API key, fully offline |\n| vLLM / LM Studio | your server's `/v1` | Self-hosted |\n\n## Workflow JSON schema reference\n\nA workflow is one JSON file:\n\n```jsonc\n{\n  \"id\": \"my_workflow\",              // required, unique\n  \"description\": \"What it does\",    // optional\n  \"input\": [\"field_a\", \"field_b\"],  // required input keys; the run fails fast if missing\n  \"steps\": [ /* one or more steps, run in order */ ]\n}\n```\n\nEach **step** is one model call:\n\n```jsonc\n{\n  \"id\": \"extract\",                  // required, unique within the workflow\n  \"system\": \"You are ...\",          // optional system prompt (templated)\n  \"prompt\": \"Text:\\n{{input.field_a}}\\nPrevious: {{steps.other_step.field}}\",  // required (templated)\n  \"output\": \"json\",                 // \"json\" (validated) or \"text\" (default)\n  \"schema\": { /* required when output is \"json\" */ },\n  \"when\": \"steps.extract.route != reject\",  // optional condition; step is skipped when false\n  \"temperature\": 0,                 // optional, default 0.2\n  \"max_tokens\": 3000,               // optional\n  \"model\": \"gpt-4o\"                 // optional per-step model override\n}\n```\n\n**Templating.** `{{input.x}}` refers to your input; `{{steps.<id>}}` or\n`{{steps.<id>.<field>}}` refers to earlier step outputs. Objects are serialized as\nJSON. A reference to a missing value fails the run loudly — no silent blanks.\n\n**Schema.** A pragmatic structural subset of JSON Schema: `type` (`object`, `array`,\n`string`, `number`, `boolean`), `required`, `properties`, `items`, `enum`, `minimum`,\n`maximum`, `minItems`. All violations are reported at once.\n\n**Repair pass.** When a JSON step's output fails its schema, the engine re-asks the\nmodel **once**, quoting the exact validation errors. Two model calls per step, worst\ncase — never an unbounded loop. If the repair also fails, the run returns\n`ok: false` with the step id and every error.\n\n**`when` conditions.** `steps.x.y == \"value\"`, `steps.x.y != value`, or a bare path\nfor truthiness. False means the step is skipped and logged as skipped.\n\n**Step cache.** Each step result is cached under a hash of (workflow id, step id,\nresolved prompts, schema, model). Re-running with unchanged inputs costs zero model\ncalls; change one input and only the affected steps re-run. Cache lives in `.cache/`\nnext to `run.js` — delete the folder or pass `--no-cache` to bypass.\n\n## Writing a custom workflow\n\n1. Copy the closest existing file in `workflows/` and change `id`, `description`,\n   and `input`.\n2. Write each step's prompt. Extraction steps: temperature `0`, `output: \"json\"`,\n   and a schema listing every field you rely on downstream in `required`.\n3. Chain steps with `{{steps.<id>}}` references; branch with `when`.\n4. Validate for free: `node run.js workflows/my_workflow.json --input in.json --dry-run`\n   lints the workflow and checks your input before any token is spent.\n5. Run it. Structural mistakes (duplicate step ids, JSON output without a schema)\n   are caught at load time, before the first model call.\n\n## Using the engine as a library\n\n```js\nconst { Provider } = require('./lib/provider');\nconst { WorkflowRunner } = require('./lib/workflow');\n\nconst provider = new Provider({ baseUrl, apiKey, model });\nconst runner = new WorkflowRunner({ provider, cacheDir: '.cache' });\nconst wf = WorkflowRunner.load('workflows/invoice_extract.json');\nconst result = await runner.run(wf, { invoice, purchase_orders });\n// result: { ok, steps, log, ms, usage } — or { ok:false, failed_step, errors, ... }\n```\n\n## Testing\n\n`node test.js` (or `npm test`) runs the full suite against a **stubbed transport\ninjected into the provider** — no network access, no API key, no cost. It covers\ntemplating, schema validation, the repair pass, caching, `when` skips, 429\nbackoff/Retry-After behavior, and an end-to-end run of all three shipped workflows.\nExit code 0 means everything passed.\n\n## License\n\nSingle-purchaser commercial license — use it in as many of your own products and\nclient projects as you like; don't resell the kit itself. See `LICENSE.txt`.\n\n\n=== lib/provider.js ===\n'use strict';\n/**\n * Chat provider — any OpenAI-compatible endpoint, over node:https. No SDK, no deps.\n *\n * Works unchanged against OpenAI, Groq, Together, Fireworks, OpenRouter, vLLM and\n * a local Ollama (`/v1` mode). Point AI_BASE_URL at the host; nothing else changes.\n *\n * Handles the three things that actually break batch jobs in production:\n *   - 429 / 5xx with exponential backoff and Retry-After\n *   - request timeouts (a hung socket otherwise stalls the whole run)\n *   - token accounting, so a run reports what it cost\n */\nconst https = require('https');\nconst http = require('http');\nconst { URL } = require('url');\n\nconst RETRYABLE = new Set([408, 409, 429, 500, 502, 503, 504]);\n\nfunction sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }\n\nclass Provider {\n  /**\n   * @param {object} opts\n   * @param {string} opts.baseUrl   e.g. https://api.groq.com/openai/v1\n   * @param {string} opts.apiKey\n   * @param {string} opts.model\n   * @param {number} [opts.timeoutMs=120000]\n   * @param {number} [opts.maxRetries=4]\n   * @param {function} [opts.transport] injected for tests; must match `request(opts, cb)`\n   */\n  constructor(opts = {}) {\n    this.baseUrl = (opts.baseUrl || process.env.AI_BASE_URL || 'https://api.openai.com/v1').replace(/\\/$/, '');\n    this.apiKey = opts.apiKey !== undefined ? opts.apiKey : (process.env.AI_API_KEY || '');\n    this.model = opts.model || process.env.AI_MODEL || 'gpt-4o-mini';\n    this.timeoutMs = opts.timeoutMs || 120000;\n    this.maxRetries = opts.maxRetries === undefined ? 4 : opts.maxRetries;\n    this.transport = opts.transport || null;\n    this.usage = { calls: 0, prompt_tokens: 0, completion_tokens: 0, retries: 0 };\n  }\n\n  _request(body) {\n    const url = new URL(`${this.baseUrl}/chat/completions`);\n    const payload = Buffer.from(JSON.stringify(body));\n    const lib = this.transport ? { request: this.transport } : (url.protocol === 'http:' ? http : https);\n    return new Promise((resolve, reject) => {\n      const req = lib.request({\n        protocol: url.protocol,\n        hostname: url.hostname,\n        port: url.port || undefined,\n        path: url.pathname + url.search,\n        method: 'POST',\n        headers: {\n          'Content-Type': 'application/json',\n          'Content-Length': payload.length,\n          ...(this.apiKey ? { Authorization: `Bearer ${this.apiKey}` } : {}),\n        },\n      }, (res) => {\n        let data = '';\n        res.on('data', (c) => { data += c; });\n        res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: data }));\n      });\n      req.setTimeout(this.timeoutMs, () => { req.destroy(new Error('provider_timeout')); });\n      req.on('error', reject);\n      req.end(payload);\n    });\n  }\n\n  /**\n   * @returns {Promise<{text:string, usage:object, raw:object}>}\n   * @throws on a non-retryable error or after maxRetries\n   */\n  async chat(messages, { temperature = 0.2, maxTokens, jsonMode = false, model } = {}) {\n    const body = {\n      model: model || this.model,\n      messages,\n      temperature,\n      ...(maxTokens ? { max_tokens: maxTokens } : {}),\n      ...(jsonMode ? { response_format: { type: 'json_object' } } : {}),\n    };\n\n    let lastErr;\n    for (let attempt = 0; attempt <= this.maxRetries; attempt++) {\n      if (attempt > 0) {\n        this.usage.retries++;\n        await sleep(Math.min(2 ** attempt * 500, 16000));\n      }\n      let res;\n      try {\n        res = await this._request(body);\n      } catch (err) {\n        lastErr = err;                       // network error / timeout — retry\n        continue;\n      }\n\n      if (res.status >= 200 && res.status < 300) {\n        let json;\n        try { json = JSON.parse(res.body); } catch { lastErr = new Error('provider: non-JSON response'); continue; }\n        const choice = (json.choices || [])[0];\n        if (!choice) { lastErr = new Error('provider: no choices in response'); continue; }\n        this.usage.calls++;\n        this.usage.prompt_tokens += (json.usage && json.usage.prompt_tokens) || 0;\n        this.usage.completion_tokens += (json.usage && json.usage.completion_tokens) || 0;\n        return { text: (choice.message && choice.message.content) || '', usage: json.usage || {}, raw: json };\n      }\n\n      if (RETRYABLE.has(res.status)) {\n        const wait = Number(res.headers['retry-after']);\n        if (wait > 0) await sleep(Math.min(wait * 1000, 30000));\n        lastErr = new Error(`provider: HTTP ${res.status}`);\n        continue;\n      }\n\n      // 400/401/403/404 — retrying cannot help; surface it with the body intact.\n      throw Object.assign(new Error(`provider: HTTP ${res.status} ${res.body.slice(0, 300)}`), { status: res.status });\n    }\n    throw lastErr || new Error('provider: exhausted retries');\n  }\n}\n\nmodule.exports = { Provider };\n\n\n=== lib/workflow.js ===\n'use strict';\n/**\n * Workflow engine — runs a declarative multi-step AI job and returns structured data.\n *\n * A workflow is JSON: { id, description, input, steps[] }. Each step is one model\n * call whose output is validated and then made available to later steps as\n * `{{steps.<id>.<field>}}`. Nothing about a step is hard-coded here, so a new\n * workflow is a new JSON file, not new code.\n *\n * What the engine does that a bare prompt does not:\n *   - validates the model's JSON against the step's declared schema\n *   - on a validation failure, re-asks ONCE with the error text (repair pass)\n *   - caches by (step, resolved prompt) so a re-run costs nothing for steps that\n *     did not change — the difference between a $0.40 iteration and a $0.00 one\n *   - `when` conditions, so branches are declarative\n *   - writes a full run log: every prompt, every response, tokens, timings\n */\nconst crypto = require('crypto');\nconst fs = require('fs');\nconst path = require('path');\n\n// ---- template ---------------------------------------------------------------\n/** Resolves {{a.b.c}} against a context object. Missing paths throw — silent blanks hide bugs. */\nfunction render(template, ctx) {\n  return String(template).replace(/\\{\\{\\s*([\\w.[\\]]+)\\s*\\}\\}/g, (_, expr) => {\n    const value = expr.split('.').reduce((acc, key) => (acc == null ? acc : acc[key]), ctx);\n    if (value === undefined || value === null) {\n      throw new Error(`template: \"${expr}\" is not defined in this step's context`);\n    }\n    return typeof value === 'object' ? JSON.stringify(value) : String(value);\n  });\n}\n\n// ---- validation -------------------------------------------------------------\n/**\n * Minimal structural validator: type, required keys, enum, array item type, min/max.\n * Deliberately not a full JSON Schema implementation — it covers what extraction\n * workflows actually declare, and it reports every failure at once so the repair\n * pass can fix them in a single retry.\n * @returns {string[]} list of human-readable errors, empty when valid\n */\nfunction validate(value, schema, pathStr = '$') {\n  const errors = [];\n  if (!schema) return errors;\n\n  const actual = Array.isArray(value) ? 'array' : (value === null ? 'null' : typeof value);\n  if (schema.type && schema.type !== actual) {\n    errors.push(`${pathStr}: expected ${schema.type}, got ${actual}`);\n    return errors;                          // no point checking members of the wrong type\n  }\n  if (schema.enum && !schema.enum.includes(value)) {\n    errors.push(`${pathStr}: \"${value}\" is not one of ${schema.enum.join(', ')}`);\n  }\n  if (schema.type === 'number') {\n    if (schema.minimum !== undefined && value < schema.minimum) errors.push(`${pathStr}: ${value} < minimum ${schema.minimum}`);\n    if (schema.maximum !== undefined && value > schema.maximum) errors.push(`${pathStr}: ${value} > maximum ${schema.maximum}`);\n  }\n  if (schema.type === 'object') {\n    for (const key of schema.required || []) {\n      if (value[key] === undefined) errors.push(`${pathStr}.${key}: required field is missing`);\n    }\n    for (const [key, sub] of Object.entries(schema.properties || {})) {\n      if (value[key] === undefined) continue;\n      // Workflow prompts say \"use null for anything not stated\" — a null in an\n      // OPTIONAL property is absence, not a type error. Null in a required\n      // property still fails its type check below.\n      if (value[key] === null && !(schema.required || []).includes(key)) continue;\n      errors.push(...validate(value[key], sub, `${pathStr}.${key}`));\n    }\n  }\n  if (schema.type === 'array') {\n    if (schema.minItems !== undefined && value.length < schema.minItems) {\n      errors.push(`${pathStr}: ${value.length} items, need at least ${schema.minItems}`);\n    }\n    if (schema.items) value.forEach((item, i) => errors.push(...validate(item, schema.items, `${pathStr}[${i}]`)));\n  }\n  return errors;\n}\n\n/** Models wrap JSON in prose or fences more often than not. Pull it out. */\nfunction extractJson(text) {\n  const fenced = /```(?:json)?\\s*([\\s\\S]*?)```/.exec(text);\n  const candidate = (fenced ? fenced[1] : text).trim();\n  try { return { ok: true, value: JSON.parse(candidate) }; } catch { /* fall through */ }\n  const start = candidate.search(/[[{]/);\n  const end = Math.max(candidate.lastIndexOf('}'), candidate.lastIndexOf(']'));\n  if (start !== -1 && end > start) {\n    try { return { ok: true, value: JSON.parse(candidate.slice(start, end + 1)) }; } catch { /* fall through */ }\n  }\n  return { ok: false, error: 'response was not parseable JSON' };\n}\n\n// ---- cache ------------------------------------------------------------------\nclass Cache {\n  constructor(dir) {\n    this.dir = dir;\n    this.hits = 0;\n    this.misses = 0;\n    if (dir) fs.mkdirSync(dir, { recursive: true });\n  }\n\n  _file(key) { return path.join(this.dir, `${key}.json`); }\n\n  get(key) {\n    if (!this.dir) return null;\n    try {\n      const hit = JSON.parse(fs.readFileSync(this._file(key), 'utf8'));\n      this.hits++;\n      return hit;\n    } catch { this.misses++; return null; }\n  }\n\n  set(key, value) {\n    if (!this.dir) return;\n    fs.writeFileSync(this._file(key), JSON.stringify(value));\n  }\n}\n\n// ---- engine -----------------------------------------------------------------\nclass WorkflowRunner {\n  /**\n   * @param {object} opts\n   * @param {import('./provider').Provider} opts.provider\n   * @param {string|null} [opts.cacheDir] null disables caching\n   * @param {function} [opts.onEvent] progress callback\n   */\n  constructor({ provider, cacheDir = null, onEvent = () => {} }) {\n    this.provider = provider;\n    this.cache = new Cache(cacheDir);\n    this.onEvent = onEvent;\n  }\n\n  static load(file) {\n    const wf = JSON.parse(fs.readFileSync(file, 'utf8'));\n    const problems = WorkflowRunner.lint(wf);\n    if (problems.length) throw new Error(`workflow ${path.basename(file)} is invalid:\\n  - ${problems.join('\\n  - ')}`);\n    return wf;\n  }\n\n  /** Structural check of a workflow definition — run before any model call is paid for. */\n  static lint(wf) {\n    const problems = [];\n    if (!wf.id) problems.push('missing \"id\"');\n    if (!Array.isArray(wf.steps) || !wf.steps.length) problems.push('\"steps\" must be a non-empty array');\n    const seen = new Set();\n    for (const [i, step] of (wf.steps || []).entries()) {\n      const where = `step ${i}${step.id ? ` (${step.id})` : ''}`;\n      if (!step.id) problems.push(`${where}: missing \"id\"`);\n      if (seen.has(step.id)) problems.push(`${where}: duplicate step id`);\n      seen.add(step.id);\n      if (!step.prompt) problems.push(`${where}: missing \"prompt\"`);\n      if (step.output === 'json' && !step.schema) problems.push(`${where}: output is json but no \"schema\" is declared`);\n    }\n    return problems;\n  }\n\n  /**\n   * @returns {Promise<{ok:boolean, workflow:string, output:object, steps:object, log:object[], usage:object}>}\n   */\n  async run(wf, input = {}) {\n    for (const key of wf.input || []) {\n      // null is treated as absent here on purpose: a required input that is null\n      // would only fail later, mid-run, inside a template. Fail before any model call.\n      if (input[key] == null) throw new Error(`run: required input \"${key}\" was not provided (missing or null)`);\n    }\n\n    // Inputs are addressable both bare ({{icp}}) and namespaced ({{input.icp}});\n    // the reserved keys `input` and `steps` always win over a colliding input name.\n    const ctx = { ...input, input, steps: {} };\n    const log = [];\n    const started = Date.now();\n\n    for (const step of wf.steps) {\n      if (step.when && !this._condition(step.when, ctx)) {\n        this.onEvent({ type: 'skip', step: step.id, why: step.when });\n        log.push({ step: step.id, skipped: true, when: step.when });\n        continue;\n      }\n\n      const prompt = render(step.prompt, ctx);\n      const system = step.system ? render(step.system, ctx) : null;\n      const key = crypto.createHash('sha256')\n        .update(JSON.stringify([wf.id, step.id, system, prompt, step.schema || null, this.provider.model]))\n        .digest('hex').slice(0, 32);\n\n      const cached = this.cache.get(key);\n      if (cached) {\n        ctx.steps[step.id] = cached.value;\n        this.onEvent({ type: 'cached', step: step.id });\n        log.push({ step: step.id, cached: true, ms: 0 });\n        continue;\n      }\n\n      this.onEvent({ type: 'start', step: step.id });\n      const t0 = Date.now();\n      const messages = [\n        ...(system ? [{ role: 'system', content: system }] : []),\n        { role: 'user', content: prompt },\n      ];\n\n      let value;\n      let attempts = 0;\n      let errors = [];\n      // One repair pass: the model is told exactly what it got wrong. Two model\n      // calls at worst per step, never an unbounded loop.\n      for (attempts = 1; attempts <= 2; attempts++) {\n        const res = await this.provider.chat(messages, {\n          temperature: step.temperature === undefined ? 0.2 : step.temperature,\n          maxTokens: step.max_tokens,\n          jsonMode: step.output === 'json',\n          model: step.model,\n        });\n\n        if (step.output !== 'json') { value = res.text.trim(); errors = []; break; }\n\n        const parsed = extractJson(res.text);\n        if (!parsed.ok) {\n          errors = [parsed.error];\n        } else {\n          errors = validate(parsed.value, step.schema);\n          if (!errors.length) { value = parsed.value; break; }\n        }\n        if (attempts === 2) break;\n        this.onEvent({ type: 'repair', step: step.id, errors });\n        messages.push({ role: 'assistant', content: res.text });\n        messages.push({\n          role: 'user',\n          content: `That response was rejected by the schema validator:\\n${errors.map((e) => `- ${e}`).join('\\n')}\\n\\nReturn ONLY corrected JSON that satisfies the schema. No prose, no code fence.`,\n        });\n      }\n\n      if (errors.length) {\n        const failure = { ok: false, workflow: wf.id, failed_step: step.id, errors, log, usage: this.usage() };\n        this.onEvent({ type: 'fail', step: step.id, errors });\n        return failure;\n      }\n\n      ctx.steps[step.id] = value;\n      this.cache.set(key, { value });\n      const ms = Date.now() - t0;\n      this.onEvent({ type: 'done', step: step.id, ms, repaired: attempts > 1 });\n      log.push({ step: step.id, ms, repaired: attempts > 1 });\n    }\n\n    const output = wf.output ? render(wf.output, ctx) : ctx.steps;\n    return {\n      ok: true,\n      workflow: wf.id,\n      output: typeof output === 'string' ? output : ctx.steps,\n      steps: ctx.steps,\n      log,\n      ms: Date.now() - started,\n      usage: this.usage(),\n    };\n  }\n\n  /** `steps.x.y == \"value\"`, `!= `, or bare truthiness. */\n  _condition(expr, ctx) {\n    const m = /^(.+?)\\s*(==|!=)\\s*(.+)$/.exec(expr);\n    const read = (p) => p.trim().split('.').reduce((a, k) => (a == null ? a : a[k]), ctx);\n    if (!m) return Boolean(read(expr));\n    const left = read(m[1]);\n    const right = m[3].trim().replace(/^[\"']|[\"']$/g, '');\n    const equal = String(left) === right;\n    return m[2] === '==' ? equal : !equal;\n  }\n\n  usage() {\n    return { ...this.provider.usage, cache_hits: this.cache.hits, cache_misses: this.cache.misses };\n  }\n}\n\nmodule.exports = { WorkflowRunner, render, validate, extractJson, Cache };\n\n\n=== package.json ===\n{\n  \"name\": \"b2b-ai-workflow-engine\",\n  \"version\": \"2.0.0\",\n  \"description\": \"Declarative multi-step AI workflow engine for B2B back-office jobs: schema-validated outputs, one-shot repair, step caching, retry/backoff. Zero dependencies — Node builtins only.\",\n  \"main\": \"lib/workflow.js\",\n  \"bin\": {\n    \"ai-workflow\": \"./run.js\"\n  },\n  \"scripts\": {\n    \"test\": \"node test.js\",\n    \"start\": \"node run.js\"\n  },\n  \"engines\": {\n    \"node\": \">=18\"\n  },\n  \"dependencies\": {},\n  \"license\": \"SEE LICENSE IN LICENSE.txt\",\n  \"private\": true\n}\n\n\n=== run.js ===\n#!/usr/bin/env node\n'use strict';\n/**\n * CLI runner for the workflow engine.\n *\n *   node run.js <workflow.json> --input <file.json> [--dry-run] [--no-cache]\n *\n * Examples:\n *   node run.js workflows/lead_qualification.json --input examples/lead.json\n *   node run.js workflows/invoice_extract.json --input invoice.json --dry-run\n *\n * Reads .env from this directory itself (KEY=VALUE lines, no dotenv package).\n * Exit codes: 0 = run ok, 1 = workflow failed, 2 = bad usage / bad input.\n */\nconst fs = require('fs');\nconst path = require('path');\nconst { Provider } = require('./lib/provider');\nconst { WorkflowRunner } = require('./lib/workflow');\n\n// ---- .env loader (no deps) --------------------------------------------------\nfunction loadEnv(file) {\n  let text;\n  try { text = fs.readFileSync(file, 'utf8'); } catch { return; }\n  for (const line of text.split(/\\r?\\n/)) {\n    const m = /^\\s*(?:export\\s+)?([A-Za-z_][A-Za-z0-9_]*)\\s*=\\s*(.*)\\s*$/.exec(line);\n    if (!m || line.trim().startsWith('#')) continue;\n    const value = m[2].replace(/^[\"']|[\"']$/g, '');\n    if (process.env[m[1]] === undefined) process.env[m[1]] = value; // real env wins\n  }\n}\nloadEnv(path.join(__dirname, '.env'));\n\n// ---- args -------------------------------------------------------------------\nfunction usage(code) {\n  console.error('usage: node run.js <workflow.json> --input <file.json> [--dry-run] [--no-cache]');\n  process.exit(code);\n}\n\nconst argv = process.argv.slice(2);\nlet wfPath = null, inputPath = null, dryRun = false, noCache = false;\nfor (let i = 0; i < argv.length; i++) {\n  const a = argv[i];\n  if (a === '--input') { inputPath = argv[++i]; if (!inputPath) usage(2); }\n  else if (a === '--dry-run') dryRun = true;\n  else if (a === '--no-cache') noCache = true;\n  else if (a === '--help' || a === '-h') usage(0);\n  else if (a.startsWith('-')) { console.error(`unknown flag: ${a}`); usage(2); }\n  else if (!wfPath) wfPath = a;\n  else { console.error(`unexpected argument: ${a}`); usage(2); }\n}\nif (!wfPath) usage(2);\n\n// ---- load workflow + input --------------------------------------------------\nlet wf;\ntry { wf = WorkflowRunner.load(wfPath); } catch (err) { console.error(err.message); process.exit(2); }\n\nlet input = {};\nif (inputPath) {\n  try { input = JSON.parse(fs.readFileSync(inputPath, 'utf8')); }\n  catch (err) { console.error(`--input ${inputPath}: ${err.message}`); process.exit(2); }\n}\n\nconst missing = (wf.input || []).filter((k) => input[k] == null); // null counts as missing\n\n// ---- dry run: prove the plan without spending a token -----------------------\nif (dryRun) {\n  console.log(`workflow  ${wf.id}`);\n  if (wf.description) console.log(`          ${wf.description}`);\n  console.log(`inputs    ${(wf.input || []).map((k) => `${k}${input[k] != null ? ' [provided]' : ' [MISSING]'}`).join(', ') || '(none)'}`);\n  console.log('steps');\n  for (const step of wf.steps) {\n    const bits = [step.output || 'text'];\n    if (step.when) bits.push(`when: ${step.when}`);\n    if (step.model) bits.push(`model: ${step.model}`);\n    console.log(`  - ${step.id}  (${bits.join(' | ')})`);\n  }\n  if (missing.length) { console.error(`\\ndry-run FAIL: missing required input(s): ${missing.join(', ')}`); process.exit(2); }\n  console.log('\\ndry-run OK: workflow is valid and all required inputs are present. No model calls made.');\n  process.exit(0);\n}\n\nif (missing.length) { console.error(`missing required input(s): ${missing.join(', ')} — pass them via --input <file.json>`); process.exit(2); }\nif (!process.env.AI_API_KEY) {\n  console.error('warning: AI_API_KEY is not set (fine for a local endpoint like Ollama, fatal for hosted APIs)');\n}\n\n// ---- run --------------------------------------------------------------------\n(async () => {\n  const provider = new Provider({});\n  const runner = new WorkflowRunner({\n    provider,\n    cacheDir: noCache ? null : path.join(__dirname, '.cache'),\n    onEvent: (e) => {\n      if (e.type === 'start') process.stderr.write(`  > ${e.step}\\n`);\n      if (e.type === 'cached') process.stderr.write(`  = ${e.step} (cache hit, $0)\\n`);\n      if (e.type === 'skip') process.stderr.write(`  - ${e.step} skipped (${e.why})\\n`);\n      if (e.type === 'repair') process.stderr.write(`  ! ${e.step} failed validation, one repair pass\\n`);\n      if (e.type === 'done') process.stderr.write(`  * ${e.step} ${e.ms}ms${e.repaired ? ' (repaired)' : ''}\\n`);\n      if (e.type === 'fail') process.stderr.write(`  x ${e.step} failed after repair pass\\n`);\n    },\n  });\n\n  const result = await runner.run(wf, input);\n\n  console.log('\\n=== run log ===');\n  for (const row of result.log) {\n    if (row.skipped) console.log(`  ${row.step}: skipped (${row.when})`);\n    else if (row.cached) console.log(`  ${row.step}: cache hit`);\n    else console.log(`  ${row.step}: ${row.ms}ms${row.repaired ? ' (1 repair pass)' : ''}`);\n  }\n\n  if (!result.ok) {\n    console.error(`\\nFAILED at step \"${result.failed_step}\":`);\n    for (const e of result.errors) console.error(`  - ${e}`);\n  } else {\n    console.log('\\n=== output ===');\n    console.log(JSON.stringify(result.steps, null, 2));\n  }\n\n  const u = result.usage;\n  console.log('\\n=== tokens ===');\n  console.log(`  model calls: ${u.calls}   retries: ${u.retries}   cache: ${u.cache_hits} hit / ${u.cache_misses} miss`);\n  console.log(`  prompt tokens: ${u.prompt_tokens}   completion tokens: ${u.completion_tokens}   total: ${u.prompt_tokens + u.completion_tokens}`);\n  process.exit(result.ok ? 0 : 1);\n})().catch((err) => { console.error(err.message); process.exit(1); });\n\n\n=== test.js ===\n#!/usr/bin/env node\n'use strict';\n/**\n * Self-test — runs entirely offline against a stub transport injected into\n * Provider. No network, no API key, $0. Covers:\n *   - template resolution (incl. missing-path failure)\n *   - schema validation pass and fail\n *   - the one-repair-pass path\n *   - step cache hit\n *   - when-condition skip\n *   - backoff / Retry-After handling with fake 429 responses\n *   - end-to-end run of all 3 shipped workflow JSONs through the stub\n *\n * Exit 0 = all pass, exit 1 = at least one failure. Counts printed either way.\n */\nconst assert = require('assert');\nconst fs = require('fs');\nconst os = require('os');\nconst path = require('path');\nconst { EventEmitter } = require('events');\nconst { Provider } = require('./lib/provider');\nconst { WorkflowRunner, render, validate, extractJson } = require('./lib/workflow');\n\n// ---- stub transport ---------------------------------------------------------\n/**\n * Returns a function with the same shape as https.request(opts, cb).\n * `handler(requestBody)` -> { status, headers, body } decides each response.\n */\nfunction stubTransport(handler) {\n  return function request(_opts, cb) {\n    let sent = null;\n    const req = {\n      setTimeout() { return req; },\n      on() { return req; },\n      destroy() {},\n      end(payload) {\n        sent = JSON.parse(payload.toString('utf8'));\n        const out = handler(sent);\n        const res = new EventEmitter();\n        res.statusCode = out.status;\n        res.headers = out.headers || {};\n        process.nextTick(() => {\n          cb(res);\n          res.emit('data', out.body || '');\n          res.emit('end');\n        });\n      },\n    };\n    return req;\n  };\n}\n\n/** 200 response in OpenAI chat-completions shape. */\nfunction ok(content, usage = { prompt_tokens: 10, completion_tokens: 5 }) {\n  const text = typeof content === 'string' ? content : JSON.stringify(content);\n  return {\n    status: 200,\n    headers: {},\n    body: JSON.stringify({ choices: [{ message: { content: text } }], usage }),\n  };\n}\n\n/** Provider wired to a scripted queue of responses. */\nfunction stubProvider(responses, opts = {}) {\n  const calls = [];\n  const transport = stubTransport((body) => {\n    calls.push(body);\n    if (!responses.length) throw new Error('stub: response queue exhausted');\n    const next = responses.shift();\n    return typeof next === 'function' ? next(body) : next;\n  });\n  const provider = new Provider({\n    transport,\n    baseUrl: 'https://stub.invalid/v1',\n    apiKey: 'test-key',\n    model: 'stub-model',\n    maxRetries: opts.maxRetries === undefined ? 2 : opts.maxRetries,\n  });\n  return { provider, calls };\n}\n\n// ---- tiny harness -----------------------------------------------------------\nconst results = [];\nasync function t(name, fn) {\n  try {\n    await fn();\n    results.push({ name, pass: true });\n    console.log(`  PASS  ${name}`);\n  } catch (err) {\n    results.push({ name, pass: false, err });\n    console.log(`  FAIL  ${name}\\n        ${err.message}`);\n  }\n}\n\nconst WF_DIR = path.join(__dirname, 'workflows');\n\n(async () => {\n  console.log('b2b_ai_workflow_v2 self-test (stub transport, no network)\\n');\n\n  // ---- template resolution --------------------------------------------------\n  await t('render: substitutes nested paths and stringifies objects', () => {\n    const ctx = { input: { name: 'Acme' }, steps: { a: { score: 7, tags: ['x', 'y'] } } };\n    assert.strictEqual(render('Hi {{input.name}}, score {{steps.a.score}}', ctx), 'Hi Acme, score 7');\n    assert.strictEqual(render('{{steps.a.tags}}', ctx), '[\"x\",\"y\"]');\n  });\n\n  await t('render: missing path throws instead of emitting a silent blank', () => {\n    assert.throws(() => render('{{steps.nope.field}}', { steps: {} }), /not defined/);\n  });\n\n  // ---- schema validation ----------------------------------------------------\n  await t('validate: conforming object passes with zero errors', () => {\n    const schema = {\n      type: 'object',\n      required: ['tier', 'score', 'reasons'],\n      properties: {\n        tier: { type: 'string', enum: ['A', 'B'] },\n        score: { type: 'number', minimum: 0, maximum: 100 },\n        reasons: { type: 'array', minItems: 1, items: { type: 'string' } },\n      },\n    };\n    assert.deepStrictEqual(validate({ tier: 'A', score: 50, reasons: ['fits ICP'] }, schema), []);\n  });\n\n  await t('validate: reports type, required, enum, range and minItems failures', () => {\n    const schema = {\n      type: 'object',\n      required: ['tier', 'score', 'reasons'],\n      properties: {\n        tier: { type: 'string', enum: ['A', 'B'] },\n        score: { type: 'number', minimum: 0, maximum: 100 },\n        reasons: { type: 'array', minItems: 2, items: { type: 'string' } },\n      },\n    };\n    const errors = validate({ tier: 'Z', score: 150, reasons: [42] }, schema);\n    assert.ok(errors.some((e) => e.includes('not one of')), 'enum failure reported');\n    assert.ok(errors.some((e) => e.includes('> maximum')), 'maximum failure reported');\n    assert.ok(errors.some((e) => e.includes('need at least')), 'minItems failure reported');\n    assert.ok(errors.some((e) => e.includes('expected string, got number')), 'item type failure reported');\n    const missing = validate({}, schema);\n    assert.ok(missing.some((e) => e.includes('required field is missing')), 'required failure reported');\n    assert.deepStrictEqual(validate('text', { type: 'object' }), ['$: expected object, got string']);\n  });\n\n  await t('extractJson: parses bare, fenced, and prose-wrapped JSON', () => {\n    assert.deepStrictEqual(extractJson('{\"a\":1}').value, { a: 1 });\n    assert.deepStrictEqual(extractJson('```json\\n{\"a\":1}\\n```').value, { a: 1 });\n    assert.deepStrictEqual(extractJson('Sure! Here you go: {\"a\":1} Hope that helps.').value, { a: 1 });\n    assert.strictEqual(extractJson('no json here').ok, false);\n  });\n\n  // ---- one repair pass ------------------------------------------------------\n  await t('repair pass: invalid first answer is repaired in exactly one retry', async () => {\n    const wf = {\n      id: 'repair_test',\n      steps: [{\n        id: 'only',\n        prompt: 'return json',\n        output: 'json',\n        schema: { type: 'object', required: ['n'], properties: { n: { type: 'number' } } },\n      }],\n    };\n    const { provider, calls } = stubProvider([\n      ok({ wrong_key: true }),         // fails schema: \"n\" missing\n      ok({ n: 42 }),                   // repaired\n    ]);\n    const runner = new WorkflowRunner({ provider });\n    const result = await runner.run(wf, {});\n    assert.strictEqual(result.ok, true);\n    assert.deepStrictEqual(result.steps.only, { n: 42 });\n    assert.strictEqual(calls.length, 2, 'exactly two model calls');\n    assert.strictEqual(result.log[0].repaired, true, 'log marks the repair');\n    // The repair message must quote the validator errors back to the model.\n    const repairMsg = calls[1].messages[calls[1].messages.length - 1].content;\n    assert.ok(/required field is missing/.test(repairMsg), 'repair prompt cites the schema error');\n  });\n\n  await t('repair pass: second bad answer fails the run — never a third call', async () => {\n    const wf = {\n      id: 'repair_fail_test',\n      steps: [{\n        id: 'only',\n        prompt: 'return json',\n        output: 'json',\n        schema: { type: 'object', required: ['n'], properties: { n: { type: 'number' } } },\n      }],\n    };\n    const { provider, calls } = stubProvider([ok({ bad: 1 }), ok({ still: 'bad' })]);\n    const runner = new WorkflowRunner({ provider });\n    const result = await runner.run(wf, {});\n    assert.strictEqual(result.ok, false);\n    assert.strictEqual(result.failed_step, 'only');\n    assert.ok(result.errors.length >= 1);\n    assert.strictEqual(calls.length, 2, 'hard cap of two calls per step');\n  });\n\n  // ---- step cache -----------------------------------------------------------\n  await t('cache: identical re-run hits the cache and makes zero model calls', async () => {\n    const cacheDir = fs.mkdtempSync(path.join(os.tmpdir(), 'wf-cache-'));\n    try {\n      const wf = {\n        id: 'cache_test',\n        steps: [{\n          id: 'only',\n          prompt: 'stable prompt',\n          output: 'json',\n          schema: { type: 'object', required: ['v'], properties: { v: { type: 'number' } } },\n        }],\n      };\n      const first = stubProvider([ok({ v: 1 })]);\n      const r1 = await new WorkflowRunner({ provider: first.provider, cacheDir }).run(wf, {});\n      assert.strictEqual(r1.ok, true);\n      assert.strictEqual(first.calls.length, 1);\n\n      const second = stubProvider([]);   // any call would throw: queue is empty\n      const r2 = await new WorkflowRunner({ provider: second.provider, cacheDir }).run(wf, {});\n      assert.strictEqual(r2.ok, true);\n      assert.deepStrictEqual(r2.steps.only, { v: 1 });\n      assert.strictEqual(second.calls.length, 0, 'no model call on cache hit');\n      assert.strictEqual(r2.log[0].cached, true);\n      assert.strictEqual(r2.usage.cache_hits, 1);\n    } finally {\n      fs.rmSync(cacheDir, { recursive: true, force: true });\n    }\n  });\n\n  // ---- when-condition skip --------------------------------------------------\n  await t('when: false condition skips the step without a model call', async () => {\n    const wf = {\n      id: 'when_test',\n      steps: [\n        {\n          id: 'gate',\n          prompt: 'classify',\n          output: 'json',\n          schema: { type: 'object', required: ['route'], properties: { route: { type: 'string' } } },\n        },\n        { id: 'follow_up', when: 'steps.gate.route != reject', prompt: 'write reply', output: 'text' },\n      ],\n    };\n    const { provider, calls } = stubProvider([ok({ route: 'reject' })]);\n    const result = await new WorkflowRunner({ provider }).run(wf, {});\n    assert.strictEqual(result.ok, true);\n    assert.strictEqual(calls.length, 1, 'skipped step made no call');\n    assert.strictEqual(result.log[1].skipped, true);\n    assert.strictEqual(result.steps.follow_up, undefined);\n  });\n\n  // ---- backoff / Retry-After ------------------------------------------------\n  await t('backoff: 429 with Retry-After is honored, then the retry succeeds', async () => {\n    const t0 = Date.now();\n    const { provider, calls } = stubProvider([\n      { status: 429, headers: { 'retry-after': '0.05' }, body: '{\"error\":\"rate limited\"}' },\n      ok('recovered'),\n    ], { maxRetries: 2 });\n    const res = await provider.chat([{ role: 'user', content: 'hi' }]);\n    assert.strictEqual(res.text, 'recovered');\n    assert.strictEqual(calls.length, 2);\n    assert.strictEqual(provider.usage.retries, 1, 'retry counted in token accounting');\n    assert.ok(Date.now() - t0 >= 50, 'waited at least the Retry-After interval');\n  });\n\n  await t('backoff: retries are exhausted after maxRetries consecutive 429s', async () => {\n    const fake429 = { status: 429, headers: { 'retry-after': '0.01' }, body: '{\"error\":\"rate limited\"}' };\n    const { provider, calls } = stubProvider([fake429, fake429], { maxRetries: 1 });\n    await assert.rejects(() => provider.chat([{ role: 'user', content: 'hi' }]), /HTTP 429/);\n    assert.strictEqual(calls.length, 2, 'initial attempt + 1 retry');\n  });\n\n  await t('backoff: 400 is NOT retried — it surfaces immediately with the body', async () => {\n    const { provider, calls } = stubProvider([\n      { status: 400, headers: {}, body: '{\"error\":\"bad request\"}' },\n    ], { maxRetries: 3 });\n    await assert.rejects(\n      () => provider.chat([{ role: 'user', content: 'hi' }]),\n      (err) => err.status === 400 && /bad request/.test(err.message),\n    );\n    assert.strictEqual(calls.length, 1, 'no retry on a non-retryable status');\n  });\n\n  // ---- end-to-end: the 3 shipped workflows ----------------------------------\n  await t('e2e lead_qualification: extract -> score -> reply, all steps run', async () => {\n    const wf = WorkflowRunner.load(path.join(WF_DIR, 'lead_qualification.json'));\n    const { provider, calls } = stubProvider([\n      ok({ company: 'Acme Logistics', contact_name: 'Dana', role: 'VP Ops', industry: 'logistics', employee_count: 220, stated_problem: 'missed after-hours calls', budget_signal: null, timeline_signal: 'this quarter' }),\n      ok({ fit_score: 82, tier: 'A', reasons: ['220 employees fits ICP band', 'stated problem matches offer'], missing_info: ['current call volume'], route: 'book_call' }),\n      ok('Thanks for the note about missed after-hours calls. What is your current call volume? Happy to book a short call this week.'),\n    ]);\n    const result = await new WorkflowRunner({ provider }).run(wf, {\n      lead: 'Dana, VP Ops at Acme Logistics (220 staff): we keep missing after-hours calls. Want to fix this quarter.',\n      icp: 'B2B services companies, 50-500 employees, phone-heavy operations.',\n    });\n    assert.strictEqual(result.ok, true);\n    assert.strictEqual(calls.length, 3);\n    assert.strictEqual(result.steps.score.tier, 'A');\n    assert.ok(result.steps.reply.length > 0, 'reply step produced text');\n    // Prompt templating actually carried step outputs forward:\n    assert.ok(calls[1].messages.some((m) => m.content.includes('Acme Logistics')), 'score prompt contains extract output');\n    assert.ok(calls[2].messages.some((m) => m.content.includes('book_call')), 'reply prompt contains route');\n  });\n\n  await t('e2e lead_qualification: route=reject skips the reply step', async () => {\n    const wf = WorkflowRunner.load(path.join(WF_DIR, 'lead_qualification.json'));\n    const { provider, calls } = stubProvider([\n      ok({ company: 'One Man Shop', contact_name: null, role: 'Owner', industry: null, employee_count: 1, stated_problem: 'curious', budget_signal: null, timeline_signal: null }),\n      ok({ fit_score: 5, tier: 'DISQUALIFY', reasons: ['solo shop, ICP starts at 50', 'no stated problem'], missing_info: [], route: 'reject' }),\n    ]);\n    const result = await new WorkflowRunner({ provider }).run(wf, { lead: 'just curious', icp: '50-500 employees' });\n    assert.strictEqual(result.ok, true);\n    assert.strictEqual(calls.length, 2, 'reply step made no model call');\n    assert.strictEqual(result.log.find((r) => r.step === 'reply').skipped, true);\n  });\n\n  await t('e2e rfp_requirements: requirements -> gaps with nested array schemas', async () => {\n    const wf = WorkflowRunner.load(path.join(WF_DIR, 'rfp_requirements.json'));\n    const { provider, calls } = stubProvider([\n      ok({ requirements: [\n        { ref: 'R1', text: 'Provider must answer 95% of calls within 30 seconds', category: 'operational', mandatory: true, source_quote: 'answer 95% of calls within 30 seconds' },\n        { ref: 'R2', text: 'SOC 2 Type II required', category: 'security', mandatory: true, source_quote: 'SOC 2 Type II' },\n      ] }),\n      ok({ assessment: [\n        { ref: 'R1', coverage: 'full', evidence: '24/7 automated answering meets the SLA', risk: 'low' },\n        { ref: 'R2', coverage: 'none', evidence: 'no SOC 2 report held', risk: 'high' },\n      ], bid_recommendation: 'bid_with_partner', rationale: 'Operational fit is strong but the mandatory SOC 2 requirement is uncovered. Partnering closes the gap.' }),\n    ]);\n    const result = await new WorkflowRunner({ provider }).run(wf, {\n      document: 'RFP: answer 95% of calls within 30 seconds. SOC 2 Type II required.',\n      capabilities: '24/7 automated answering, 15s median pickup.',\n    });\n    assert.strictEqual(result.ok, true);\n    assert.strictEqual(calls.length, 2);\n    assert.strictEqual(result.steps.gaps.bid_recommendation, 'bid_with_partner');\n    assert.strictEqual(result.steps.requirements.requirements.length, 2);\n  });\n\n  await t('e2e invoice_extract: clean match auto-approves and skips the exception note', async () => {\n    const wf = WorkflowRunner.load(path.join(WF_DIR, 'invoice_extract.json'));\n    const { provider, calls } = stubProvider([\n      ok({ vendor: 'Northline Supply', invoice_number: 'INV-4471', invoice_date: '2026-08-01', po_reference: 'PO-2209', currency: 'USD', subtotal: 1800, tax: 148.5, total: 1948.5, line_items: [{ description: 'Safety gloves, case', quantity: 30, unit_price: 60, amount: 1800 }] }),\n      ok({ po_match: 'matched', matched_po_number: 'PO-2209', total_variance: 0, line_discrepancies: [], approval: 'auto_approve' }),\n    ]);\n    const result = await new WorkflowRunner({ provider }).run(wf, {\n      invoice: 'Northline Supply INV-4471 ... total $1,948.50 ref PO-2209',\n      purchase_orders: 'PO-2209: Northline Supply, 30x case safety gloves @ $60, total $1,948.50 incl tax',\n    });\n    assert.strictEqual(result.ok, true);\n    assert.strictEqual(calls.length, 2, 'exception_note skipped on auto_approve');\n    assert.strictEqual(result.log.find((r) => r.step === 'exception_note').skipped, true);\n    assert.strictEqual(result.steps.match.approval, 'auto_approve');\n  });\n\n  await t('e2e invoice_extract: discrepancy routes to review and writes the exception note', async () => {\n    const wf = WorkflowRunner.load(path.join(WF_DIR, 'invoice_extract.json'));\n    const { provider, calls } = stubProvider([\n      ok({ vendor: 'Northline Supply', invoice_number: 'INV-4482', invoice_date: '2026-08-10', po_reference: 'PO-2214', currency: 'USD', subtotal: 2100, tax: 173.25, total: 2273.25, line_items: [{ description: 'Safety gloves, case', quantity: 35, unit_price: 60, amount: 2100 }] }),\n      ok({ po_match: 'partial', matched_po_number: 'PO-2214', total_variance: 324.75, line_discrepancies: [{ line: 'Safety gloves, case', issue: 'quantity over PO', invoice_value: '35', po_value: '30' }], approval: 'needs_review' }),\n      ok('Invoice INV-4482 from Northline Supply matched PO-2214 partially: quantity 35 vs 30 on PO, total variance $324.75. Action: confirm the extra 5 cases were received before payment.'),\n    ]);\n    const result = await new WorkflowRunner({ provider }).run(wf, {\n      invoice: 'Northline Supply INV-4482 ... 35 cases ... total $2,273.25 ref PO-2214',\n      purchase_orders: 'PO-2214: Northline Supply, 30x case safety gloves @ $60',\n    });\n    assert.strictEqual(result.ok, true);\n    assert.strictEqual(calls.length, 3);\n    assert.ok(/INV-4482/.test(result.steps.exception_note), 'note names the invoice');\n    // Token accounting rolled up across the run:\n    assert.strictEqual(result.usage.calls, 3);\n    assert.strictEqual(result.usage.prompt_tokens, 30);\n    assert.strictEqual(result.usage.completion_tokens, 15);\n  });\n\n  await t('workflow lint: every shipped workflow file is structurally valid', () => {\n    for (const file of fs.readdirSync(WF_DIR).filter((f) => f.endsWith('.json'))) {\n      const wf = JSON.parse(fs.readFileSync(path.join(WF_DIR, file), 'utf8'));\n      const problems = WorkflowRunner.lint(wf);\n      assert.deepStrictEqual(problems, [], `${file}: ${problems.join('; ')}`);\n    }\n  });\n\n  await t('run: missing required input throws before any model call', async () => {\n    const wf = WorkflowRunner.load(path.join(WF_DIR, 'invoice_extract.json'));\n    const { provider, calls } = stubProvider([]);\n    await assert.rejects(\n      () => new WorkflowRunner({ provider }).run(wf, { invoice: 'text only' }),\n      /required input \"purchase_orders\"/,\n    );\n    // A null required input is absence too — it must fail here, not mid-run in a template.\n    await assert.rejects(\n      () => new WorkflowRunner({ provider }).run(wf, { invoice: 'text only', purchase_orders: null }),\n      /required input \"purchase_orders\"/,\n    );\n    assert.strictEqual(calls.length, 0);\n  });\n\n  // ---- summary --------------------------------------------------------------\n  const pass = results.filter((r) => r.pass).length;\n  const fail = results.length - pass;\n  console.log(`\\n${pass} passed, ${fail} failed, ${results.length} total`);\n  process.exit(fail ? 1 : 0);\n})().catch((err) => { console.error('test harness crashed:', err); process.exit(1); });\n\n\n=== workflows/invoice_extract.json ===\n{\n  \"id\": \"invoice_extract\",\n  \"description\": \"Extract structured data from a raw AP invoice, match it against open purchase orders, and route it for approval or exception review.\",\n  \"input\": [\"invoice\", \"purchase_orders\"],\n  \"steps\": [\n    {\n      \"id\": \"extract\",\n      \"system\": \"You extract accounts-payable data from raw invoice text. You never guess a value. If a field is not stated on the invoice, use null. Amounts are plain numbers with no currency symbols.\",\n      \"prompt\": \"Raw invoice text:\\n{{invoice}}\\n\\nExtract the invoice as JSON with keys: vendor, invoice_number, invoice_date, po_reference, currency, subtotal, tax, total, line_items (array of { description, quantity, unit_price, amount }). Use null for anything not stated.\",\n      \"output\": \"json\",\n      \"temperature\": 0,\n      \"max_tokens\": 3000,\n      \"schema\": {\n        \"type\": \"object\",\n        \"required\": [\"vendor\", \"invoice_number\", \"total\", \"line_items\"],\n        \"properties\": {\n          \"vendor\": { \"type\": \"string\" },\n          \"invoice_number\": { \"type\": \"string\" },\n          \"invoice_date\": { \"type\": \"string\" },\n          \"po_reference\": { \"type\": \"string\" },\n          \"currency\": { \"type\": \"string\" },\n          \"subtotal\": { \"type\": \"number\" },\n          \"tax\": { \"type\": \"number\" },\n          \"total\": { \"type\": \"number\", \"minimum\": 0 },\n          \"line_items\": {\n            \"type\": \"array\",\n            \"minItems\": 1,\n            \"items\": {\n              \"type\": \"object\",\n              \"required\": [\"description\", \"amount\"],\n              \"properties\": {\n                \"description\": { \"type\": \"string\" },\n                \"quantity\": { \"type\": \"number\" },\n                \"unit_price\": { \"type\": \"number\" },\n                \"amount\": { \"type\": \"number\" }\n              }\n            }\n          }\n        }\n      }\n    },\n    {\n      \"id\": \"match\",\n      \"system\": \"You are a meticulous AP three-way-match analyst. You compare an extracted invoice against the buyer's open purchase orders. A discrepancy is any difference in vendor, item, quantity, unit price, or total. You never round a discrepancy away.\",\n      \"prompt\": \"Open purchase orders:\\n{{purchase_orders}}\\n\\nExtracted invoice:\\n{{steps.extract}}\\n\\nMatch the invoice to a purchase order. Return JSON: po_match (matched, partial or no_po_found), matched_po_number (the PO number, or \\\"none\\\"), total_variance (invoice total minus PO total, as a number), line_discrepancies (array of { line, issue, invoice_value, po_value }, empty array if none), approval (auto_approve only when po_match is matched AND total_variance is 0 AND line_discrepancies is empty; needs_review for any discrepancy or partial match; reject when no_po_found or the vendor does not match the PO).\",\n      \"output\": \"json\",\n      \"temperature\": 0,\n      \"max_tokens\": 3000,\n      \"schema\": {\n        \"type\": \"object\",\n        \"required\": [\"po_match\", \"matched_po_number\", \"total_variance\", \"line_discrepancies\", \"approval\"],\n        \"properties\": {\n          \"po_match\": { \"type\": \"string\", \"enum\": [\"matched\", \"partial\", \"no_po_found\"] },\n          \"matched_po_number\": { \"type\": \"string\" },\n          \"total_variance\": { \"type\": \"number\" },\n          \"line_discrepancies\": {\n            \"type\": \"array\",\n            \"items\": {\n              \"type\": \"object\",\n              \"required\": [\"line\", \"issue\"],\n              \"properties\": {\n                \"line\": { \"type\": \"string\" },\n                \"issue\": { \"type\": \"string\" },\n                \"invoice_value\": { \"type\": \"string\" },\n                \"po_value\": { \"type\": \"string\" }\n              }\n            }\n          },\n          \"approval\": { \"type\": \"string\", \"enum\": [\"auto_approve\", \"needs_review\", \"reject\"] }\n        }\n      }\n    },\n    {\n      \"id\": \"exception_note\",\n      \"when\": \"steps.match.approval != auto_approve\",\n      \"system\": \"You write short, factual exception notes for an accounts-payable reviewer. State only what the match found. No speculation about intent, no filler. 100 words maximum.\",\n      \"prompt\": \"Extracted invoice:\\n{{steps.extract}}\\n\\nMatch result:\\n{{steps.match}}\\n\\nWrite the exception note for the AP reviewer: name the vendor and invoice number, state the match outcome and each discrepancy with its figures, and end with the single action the reviewer must take. Return the note text only.\",\n      \"output\": \"text\",\n      \"temperature\": 0.2\n    }\n  ]\n}\n\n\n=== workflows/lead_qualification.json ===\n{\n  \"id\": \"lead_qualification\",\n  \"description\": \"Score an inbound lead against your ICP, decide the route, and draft the first reply.\",\n  \"input\": [\"lead\", \"icp\"],\n  \"steps\": [\n    {\n      \"id\": \"extract\",\n      \"system\": \"You extract firmographic facts from raw inbound lead text. You never guess. If a field is not stated, use null.\",\n      \"prompt\": \"Ideal customer profile:\\n{{icp}}\\n\\nRaw inbound lead:\\n{{lead}}\\n\\nExtract the firmographics as JSON with keys: company, contact_name, role, industry, employee_count, stated_problem, budget_signal, timeline_signal. Use null for anything not stated.\",\n      \"output\": \"json\",\n      \"temperature\": 0,\n      \"schema\": {\n        \"type\": \"object\",\n        \"required\": [\"company\", \"role\", \"stated_problem\"],\n        \"properties\": {\n          \"company\": { \"type\": \"string\" },\n          \"contact_name\": { \"type\": \"string\" },\n          \"role\": { \"type\": \"string\" },\n          \"industry\": { \"type\": \"string\" },\n          \"employee_count\": { \"type\": \"number\" },\n          \"stated_problem\": { \"type\": \"string\" }\n        }\n      }\n    },\n    {\n      \"id\": \"score\",\n      \"system\": \"You are a pragmatic B2B sales operations analyst. You score against the stated ICP only, never against your own opinion of a good customer.\",\n      \"prompt\": \"ICP:\\n{{icp}}\\n\\nExtracted lead facts:\\n{{steps.extract}}\\n\\nScore this lead. Return JSON: fit_score (0-100), tier (A, B, C or DISQUALIFY), reasons (array of 2-4 short strings, each citing a specific fact), missing_info (array of the questions you would need answered to raise confidence), route (one of: book_call, nurture, self_serve, reject).\",\n      \"output\": \"json\",\n      \"temperature\": 0.1,\n      \"schema\": {\n        \"type\": \"object\",\n        \"required\": [\"fit_score\", \"tier\", \"reasons\", \"route\"],\n        \"properties\": {\n          \"fit_score\": { \"type\": \"number\", \"minimum\": 0, \"maximum\": 100 },\n          \"tier\": { \"type\": \"string\", \"enum\": [\"A\", \"B\", \"C\", \"DISQUALIFY\"] },\n          \"reasons\": { \"type\": \"array\", \"minItems\": 2, \"items\": { \"type\": \"string\" } },\n          \"missing_info\": { \"type\": \"array\", \"items\": { \"type\": \"string\" } },\n          \"route\": { \"type\": \"string\", \"enum\": [\"book_call\", \"nurture\", \"self_serve\", \"reject\"] }\n        }\n      }\n    },\n    {\n      \"id\": \"reply\",\n      \"when\": \"steps.score.route != reject\",\n      \"system\": \"You write short, plain, specific B2B replies. No greetings-and-fluff, no exclamation marks, no 'I hope this finds you well'. 120 words maximum.\",\n      \"prompt\": \"Lead facts:\\n{{steps.extract}}\\n\\nQualification:\\n{{steps.score}}\\n\\nWrite the first reply email. Reference their stated problem in their own words, ask at most two of the missing_info questions, and propose the next step implied by route \\\"{{steps.score.route}}\\\". Return the email body only — no subject line, no signature block.\",\n      \"output\": \"text\",\n      \"temperature\": 0.4\n    }\n  ]\n}\n\n\n=== workflows/rfp_requirements.json ===\n{\n  \"id\": \"rfp_requirements\",\n  \"description\": \"Turn an RFP or contract into a numbered requirement matrix, then gap-analyse it against your capabilities and give a bid/no-bid.\",\n  \"input\": [\"document\", \"capabilities\"],\n  \"steps\": [\n    {\n      \"id\": \"requirements\",\n      \"system\": \"You are a bid manager. You extract requirements faithfully and never invent an obligation that is not in the text.\",\n      \"prompt\": \"Source document:\\n{{document}}\\n\\nExtract every requirement, obligation and evaluation criterion. Return JSON:\\n{ \\\"requirements\\\": [ { \\\"ref\\\": \\\"R1\\\", \\\"text\\\": \\\"...\\\", \\\"category\\\": \\\"technical|commercial|legal|operational|security\\\", \\\"mandatory\\\": true, \\\"source_quote\\\": \\\"the exact phrase in the document that creates this requirement\\\" } ] }\",\n      \"output\": \"json\",\n      \"temperature\": 0,\n      \"max_tokens\": 4000,\n      \"schema\": {\n        \"type\": \"object\",\n        \"required\": [\"requirements\"],\n        \"properties\": {\n          \"requirements\": {\n            \"type\": \"array\",\n            \"minItems\": 1,\n            \"items\": {\n              \"type\": \"object\",\n              \"required\": [\"ref\", \"text\", \"category\", \"mandatory\", \"source_quote\"],\n              \"properties\": {\n                \"ref\": { \"type\": \"string\" },\n                \"text\": { \"type\": \"string\" },\n                \"category\": { \"type\": \"string\", \"enum\": [\"technical\", \"commercial\", \"legal\", \"operational\", \"security\"] },\n                \"mandatory\": { \"type\": \"boolean\" },\n                \"source_quote\": { \"type\": \"string\" }\n              }\n            }\n          }\n        }\n      }\n    },\n    {\n      \"id\": \"gaps\",\n      \"system\": \"You are an honest bid/no-bid analyst. Overstating a capability loses the account after signature, so anything unproven is a gap.\",\n      \"prompt\": \"Our capabilities:\\n{{capabilities}}\\n\\nExtracted requirements:\\n{{steps.requirements}}\\n\\nAssess coverage of each requirement. Return JSON:\\n{ \\\"assessment\\\": [ { \\\"ref\\\": \\\"R1\\\", \\\"coverage\\\": \\\"full|partial|none|unclear\\\", \\\"evidence\\\": \\\"which capability covers it, or why it does not\\\", \\\"risk\\\": \\\"low|medium|high\\\" } ], \\\"bid_recommendation\\\": \\\"bid|bid_with_partner|no_bid\\\", \\\"rationale\\\": \\\"2-3 sentences\\\" }\",\n      \"output\": \"json\",\n      \"temperature\": 0.1,\n      \"max_tokens\": 4000,\n      \"schema\": {\n        \"type\": \"object\",\n        \"required\": [\"assessment\", \"bid_recommendation\", \"rationale\"],\n        \"properties\": {\n          \"assessment\": {\n            \"type\": \"array\",\n            \"minItems\": 1,\n            \"items\": {\n              \"type\": \"object\",\n              \"required\": [\"ref\", \"coverage\", \"evidence\", \"risk\"],\n              \"properties\": {\n                \"ref\": { \"type\": \"string\" },\n                \"coverage\": { \"type\": \"string\", \"enum\": [\"full\", \"partial\", \"none\", \"unclear\"] },\n                \"evidence\": { \"type\": \"string\" },\n                \"risk\": { \"type\": \"string\", \"enum\": [\"low\", \"medium\", \"high\"] }\n              }\n            }\n          },\n          \"bid_recommendation\": { \"type\": \"string\", \"enum\": [\"bid\", \"bid_with_partner\", \"no_bid\"] },\n          \"rationale\": { \"type\": \"string\" }\n        }\n      }\n    }\n  ]\n}\n"}</script>
+  <script>
+  'use strict';
+  /* Listing Truth Audit engine — browser port of lib/claims.js + lib/audit.js (same regexes, same verdicts).
+     Adaptation for the paste-based demo: a path-only file (no pasted contents) is checked by path only
+     and is never counted as "unreadable", because the user chose not to paste it. */
+
+  /* ---- Pass 7: EN/ES bilingual parity ---- */
+  var I18N = {
+    en: {
+      h1: 'Listing Truth Audit — live demo',
+      runBtn: 'Run audit',
+      langBtn: 'Ver en Español',
+      col1h2: '1 — The listing', col1hint: 'What the buyer is promised. Preloaded: the live B2B AI Workflow Engine listing from this store.',
+      col2h2: '2 — The payload',
+    },
+    es: {
+      h1: 'Auditoría de Veracidad de la Publicación — demo en vivo',
+      runBtn: 'Ejecutar auditoría',
+      langBtn: 'View in English',
+      col1h2: '1 — La publicación', col1hint: 'Lo que se le promete al comprador. Precargado: la publicación real del B2B AI Workflow Engine de esta tienda.',
+      col2h2: '2 — El contenido descargable',
+    },
+  };
+  var currentLang = 'en';
+  function t(key) { return (I18N[currentLang] || I18N.en)[key]; }
+  function applyLang(lang) {
+    currentLang = (I18N[lang] ? lang : 'en');
+    document.documentElement.lang = currentLang;
+    var h1 = document.getElementById('pageH1'); if (h1) h1.textContent = t('h1');
+    var run = document.getElementById('runBtn'); if (run) run.textContent = t('runBtn');
+    var langBtn = document.getElementById('langBtn'); if (langBtn) langBtn.textContent = t('langBtn');
+    var c1h2 = document.getElementById('col1H2'); if (c1h2) c1h2.textContent = t('col1h2');
+    var c1hint = document.getElementById('col1Hint'); if (c1hint) c1hint.textContent = t('col1hint');
+    var c2h2 = document.getElementById('col2H2'); if (c2h2) c2h2.textContent = t('col2h2');
+  }
+
+  var STACK = {
+    'next.js': { files: [/(^|\/)(pages|app)\//i, /next\.config\./i], text: [/\bnext\/(link|router|image|head|server)\b/, /"next"\s*:/] },
+    react: { files: [/\.(jsx|tsx)$/], text: [/from\s+['"]react['"]/, /"react"\s*:/, /React\.(createElement|useState|Component)/] },
+    vue: { files: [/\.vue$/], text: [/from\s+['"]vue['"]/, /"vue"\s*:/] },
+    svelte: { files: [/\.svelte$/], text: [/"svelte"\s*:/] },
+    angular: { files: [/\.component\.ts$/, /angular\.json$/], text: [/"@angular\//] },
+    typescript: { files: [/\.(ts|tsx)$/, /tsconfig\.json$/], text: [/"typescript"\s*:/] },
+    python: { files: [/\.py$/, /requirements\.txt$/, /pyproject\.toml$/], text: [] },
+    django: { files: [/manage\.py$/, /settings\.py$/], text: [/from\s+django/] },
+    flask: { files: [], text: [/from\s+flask\s+import/, /Flask\(__name__\)/] },
+    express: { files: [], text: [/require\(['"]express['"]\)/, /from\s+['"]express['"]/, /"express"\s*:/] },
+    tailwind: { files: [/tailwind\.config\./], text: [/"tailwindcss"\s*:/, /@tailwind\s+(base|components|utilities)/] },
+    bootstrap: { files: [/bootstrap(\.min)?\.css$/], text: [/"bootstrap"\s*:/, /cdn\.jsdelivr\.net\/npm\/bootstrap/] },
+    docker: { files: [/(^|\/)Dockerfile$/i, /docker-compose\.ya?ml$/i], text: [] },
+    kubernetes: { files: [/\.ya?ml$/], text: [/apiVersion:\s*apps\/v1/, /kind:\s*Deployment/] },
+    postgres: { files: [], text: [/postgres(ql)?:\/\//i, /"pg"\s*:/, /\bPOSTGRES_/] },
+    mysql: { files: [], text: [/mysql:\/\//i, /"mysql2?"\s*:/] },
+    mongodb: { files: [], text: [/mongodb(\+srv)?:\/\//i, /"mongoose"\s*:/, /"mongodb"\s*:/] },
+    redis: { files: [], text: [/redis:\/\//i, /"(redis|ioredis)"\s*:/, /\bREDIS_URL\b/] },
+    supabase: { files: [], text: [/supabase/i] },
+    firebase: { files: [], text: [/firebase/i] },
+    stripe: { files: [], text: [/\bstripe\b/i, /\bsk_(test|live)_/, /checkout\.stripe\.com/] },
+    graphql: { files: [/\.graphql$/], text: [/\bgql`/, /"graphql"\s*:/, /type\s+Query\s*\{/] },
+    wordpress: { files: [/(^|\/)(functions|style)\.php$/], text: [/add_action\(/, /wp_enqueue_/] },
+    php: { files: [/\.php$/], text: [] },
+    excel: { files: [/\.(xlsx|xlsm|xls|csv)$/], text: [/"xlsx"\s*:/, /"exceljs"\s*:/] },
+    notion: { files: [], text: [/notion\.so/i, /"@notionhq\//] },
+    figma: { files: [/\.fig$/], text: [/figma\.com/i] },
+  };
+
+  var CAPABILITY = {
+    authentication: {
+      words: [/\bauth(entication|orisation|orization)?\b/i, /\blog[ -]?in\b/i, /\bsign[ -]?in\b/i, /\buser accounts?\b/i, /\bsso\b/i],
+      text: [/createHmac|scrypt|bcrypt|pbkdf2|argon2/i, /\bjwt\b|jsonwebtoken/i, /session|passport|oauth/i, /password/i],
+    },
+    'webhook verification': {
+      words: [/\bwebhooks?\b/i, /\bsignature[- ]verif/i, /\bsigned (events?|payloads?)\b/i],
+      text: [/webhook/i, /timingSafeEqual|constructEvent|Stripe-Signature|X-Hub-Signature|createHmac/i],
+    },
+    'rate limiting': {
+      words: [/\brate[- ]limit/i, /\bthrottl/i, /\btoken bucket\b/i],
+      text: [/rate.?limit/i, /token.?bucket/i, /\b429\b/, /Retry-After/i],
+    },
+    tests: {
+      words: [/\btests?\b/i, /\btest suite\b/i, /\bunit test/i, /\btest coverage\b/i],
+      text: [/\bassert\b/, /\bdescribe\(|\bit\(|\btest\(/, /expect\(/, /"(jest|mocha|vitest|ava|pytest)"/i],
+    },
+    'dark mode': {
+      words: [/\bdark[- ](mode|theme)\b/i],
+      text: [/prefers-color-scheme\s*:\s*dark/i, /\[data-theme=["']?dark/i, /\.dark\b/],
+    },
+    responsive: {
+      words: [/\bresponsive\b/i, /\bmobile[- ]friendly\b/i, /\bmobile[- ]first\b/i],
+      text: [/@media[^{]*\((max|min)-width/i, /viewport/i],
+    },
+    'design tokens': {
+      words: [/\bdesign tokens?\b/i, /\bcss (custom properties|variables)\b/i, /\btheme(able|ing) tokens?\b/i],
+      text: [/[{;\s]--[a-z0-9-]+\s*:/, /var\(--/],
+    },
+    accessibility: {
+      words: [/\baccessib(le|ility)\b/i, /\ba11y\b/i, /\bwcag\b/i, /\bscreen[- ]reader\b/i],
+      text: [/aria-[a-z]+=/i, /role="/i, /alt="/i],
+    },
+    api: {
+      words: [/\bapi\b/i, /\bendpoints?\b/i, /\brest(ful)?\b/i],
+      text: [/fetch\(|https?\.request|axios|urllib|requests\./i, /app\.(get|post|put|delete)\(/i, /createServer/],
+    },
+    database: {
+      words: [/\bdatabase\b/i, /\bsql\b/i, /\bschema\b/i, /\bmigrations?\b/i],
+      text: [/\b(SELECT|INSERT INTO|CREATE TABLE|ALTER TABLE)\b/, /CREATE POLICY/i, /\.query\(/],
+    },
+    caching: {
+      words: [/\bcach(e|ing)\b/i],
+      text: [/cache/i, /Cache-Control/i, /\bttl\b/i],
+    },
+    logging: {
+      words: [/\blogging\b/i, /\baudit (log|trail)\b/i, /\bobservabilit/i],
+      text: [/console\.(log|error|warn)/, /\blogger\b/i, /appendFileSync|createWriteStream/],
+    },
+    'error handling': {
+      words: [/\berror handling\b/i, /\bretry|retries\b/i, /\bbackoff\b/i],
+      text: [/try\s*\{|catch\s*\(/, /retr(y|ies)/i, /backoff/i],
+    },
+    deployment: {
+      words: [/\bdeploy(ment|able)?\b/i, /\bci\/cd\b/i, /\bone[- ]click deploy\b/i],
+      text: [/vercel|netlify|heroku|fly\.io|render\.com/i, /\.github\/workflows/, /Dockerfile/],
+    },
+    documentation: {
+      words: [/\bdocumentation\b/i, /\bdocumented\b/i, /\bsetup guide\b/i, /\bread ?me\b/i],
+      text: [/^#\s+/m],
+    },
+  };
+
+  var NOUN_TO_EXT = {
+    file: null, files: null,
+    script: /\.(js|mjs|cjs|ts|sh|py|ps1)$/i, scripts: /\.(js|mjs|cjs|ts|sh|py|ps1)$/i,
+    component: /\.(jsx|tsx|vue|svelte)$/i, components: /\.(jsx|tsx|vue|svelte)$/i,
+    stylesheet: /\.(css|scss|less)$/i, stylesheets: /\.(css|scss|less)$/i,
+    page: /\.(html|htm)$/i, pages: /\.(html|htm)$/i,
+    image: /\.(png|jpe?g|gif|webp|svg)$/i, images: /\.(png|jpe?g|gif|webp|svg)$/i,
+    icon: /\.(svg|ico|png)$/i, icons: /\.(svg|ico|png)$/i,
+    spreadsheet: /\.(xlsx|xlsm|xls|csv)$/i, spreadsheets: /\.(xlsx|xlsm|xls|csv)$/i,
+  };
+
+  var NUM_WORDS = { ten: 10, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, hundred: 100 };
+  var COUNT_RE = /\b(?:over|more than|up to|at least)?\s*(\d{1,5}|ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)\s*\+?\s+([a-z][a-z-]{2,30}(?:\s+[a-z][a-z-]{2,30}){0,2})/gi;
+
+  var MODIFIER = new Set(['production','professional','premium','ready','grade','quality','custom','high','battle','tested','proven','real','world','ready-made','done','plug','play','copy','paste','fully','fill','in-the-blank','best','top','new','unique','different','distinct','separate','individual','complete','full','detailed']);
+  var NOT_COUNTABLE = new Set(['minute','minutes','hour','hours','day','days','week','weeks','month','months','year','years','second','seconds','percent','dollar','dollars','star','stars','time','times','people','customer','customers','user','users','developer','developers','team','teams','company','companies','business','businesses','plus','and','the','for','with','from','into','more','less','other','others','version','versions','line','lines','byte','bytes','kb','mb']);
+
+  function nounOf(phrase) {
+    var tokens = phrase.toLowerCase().split(/\s+/).filter(Boolean);
+    for (var i = 0; i < tokens.length; i++) {
+      var tok = tokens[i];
+      if (tok.indexOf('-') !== -1) continue;
+      if (MODIFIER.has(tok)) continue;
+      if (NOT_COUNTABLE.has(tok)) return null;
+      if (tok.length < 3) continue;
+      return tok;
+    }
+    return null;
+  }
+
+  function extract(listing) {
+    var text = [listing.title || '', listing.description || ''].concat(listing.bullets || []).filter(Boolean).join('\n');
+    var claims = [], seen = new Set();
+    function push(c) { var k = c.kind + ':' + c.subject; if (seen.has(k)) return; seen.add(k); claims.push(c); }
+    var m;
+    COUNT_RE.lastIndex = 0;
+    while ((m = COUNT_RE.exec(text)) !== null) {
+      var rawN = m[1].toLowerCase();
+      var n = NUM_WORDS[rawN] !== undefined ? NUM_WORDS[rawN] : parseInt(rawN, 10);
+      var noun = nounOf(m[2]);
+      if (!noun) continue;
+      if (!isFinite(n) || n <= 1) continue;
+      if (NOT_COUNTABLE.has(noun)) continue;
+      var before = text.slice(Math.max(0, m.index - 2), m.index);
+      if (/[$v.]/i.test(before)) continue;
+      push({ kind: 'count', subject: noun, n: n, raw: m[0].trim() });
+    }
+    Object.keys(STACK).forEach(function (tech) {
+      var re = new RegExp('(^|[^a-z0-9])' + tech.replace(/[.]/g, '\\.') + '([^a-z0-9]|$)', 'i');
+      if (re.test(text)) push({ kind: 'stack', subject: tech, sig: STACK[tech], raw: tech });
+    });
+    Object.keys(CAPABILITY).forEach(function (cap) {
+      var sig = CAPABILITY[cap];
+      var hit = null;
+      for (var i = 0; i < sig.words.length; i++) if (sig.words[i].test(text)) { hit = sig.words[i]; break; }
+      if (hit) push({ kind: 'capability', subject: cap, sig: sig, raw: (text.match(hit) || [cap])[0] });
+    });
+    return claims;
+  }
+
+  var PLACEHOLDER = [
+    { re: /\bTODO\b/, label: 'TODO' }, { re: /\bFIXME\b/, label: 'FIXME' },
+    { re: /<insert[^>]{0,40}>/i, label: '<insert ...>' },
+    { re: /\[(your|insert|placeholder|todo)[^\]]{0,40}\]/i, label: '[placeholder]' },
+    { re: /\blorem ipsum\b/i, label: 'lorem ipsum' }, { re: /\bcoming soon\b/i, label: 'coming soon' },
+    { re: /\bTBD\b/, label: 'TBD' }, { re: /\bXXX+\b/, label: 'XXX' }, { re: /\bplaceholder\b/i, label: 'placeholder' },
+  ];
+  var PLACEHOLDER_EXEMPT = /(template|example|sample|\.env\.example|boilerplate)/i;
+
+  function textFiles(payload) { return payload.files.filter(function (f) { return f.text !== null; }); }
+
+  function anyHit(payload, regexes, alsoNames) {
+    for (var i = 0; i < payload.files.length; i++) {
+      var f = payload.files[i];
+      if (alsoNames && regexes.some(function (r) { return r.test(f.name); })) return 'path ' + f.name;
+      if (f.text === null) continue;
+      for (var j = 0; j < regexes.length; j++) {
+        var m = f.text.match(regexes[j]);
+        if (m) return f.name + ': ' + String(m[0]).replace(/\s+/g, ' ').trim().slice(0, 60);
+      }
+    }
+    return null;
+  }
+
+  function countItems(payload, noun) {
+    var stem = noun.replace(/s$/, '');
+    var nounRe = new RegExp('\\b' + stem + 's?\\b', 'gi');
+    var occurrences = 0, bestStructural = 0;
+    textFiles(payload).forEach(function (f) {
+      occurrences += (f.text.match(nounRe) || []).length;
+      var headings = (f.text.match(/^#{1,6}\s+\S/gm) || []).length;
+      var numbered = (f.text.match(/^\s{0,3}\d{1,3}[.)]\s+\S/gm) || []).length;
+      var bullets = (f.text.match(/^\s{0,3}[-*]\s+\S/gm) || []).length;
+      bestStructural = Math.max(bestStructural, headings, numbered, bullets);
+    });
+    return { occurrences: occurrences, bestStructural: bestStructural, best: Math.max(occurrences, bestStructural) };
+  }
+
+  function checkCount(claim, payload) {
+    var noun = claim.subject;
+    if (Object.prototype.hasOwnProperty.call(NOUN_TO_EXT, noun)) {
+      var ext = NOUN_TO_EXT[noun];
+      var got = (ext ? payload.files.filter(function (f) { return ext.test(f.name); }) : payload.files).length;
+      return { verdict: got >= claim.n ? 'VERIFIED' : 'CONTRADICTED',
+        evidence: 'counted ' + got + ' matching file' + (got === 1 ? '' : 's') + ' against a claim of ' + claim.n };
+    }
+    var c = countItems(payload, noun);
+    if (c.best >= claim.n) return { verdict: 'VERIFIED', evidence: 'found ' + c.best + ' candidate "' + noun + '" item' + (c.best === 1 ? '' : 's') + ' (' + c.occurrences + ' word occurrences, ' + c.bestStructural + ' structural items in one file)' };
+    if (c.occurrences === 0) return { verdict: 'CONTRADICTED', evidence: 'the word "' + noun + '" does not appear anywhere in the payload, so there is nothing that even claims to be one of the ' + claim.n + ' promised' };
+    return { verdict: 'UNVERIFIED', evidence: 'claim of ' + claim.n + ' "' + noun + '"; best measurable count is ' + c.best + ' (' + c.occurrences + ' word occurrences, ' + c.bestStructural + ' structural items). Count them by hand before you publish this number.' };
+  }
+
+  function checkStack(claim, payload) {
+    var hit = anyHit(payload, claim.sig.files, true) || anyHit(payload, claim.sig.text, false);
+    return hit ? { verdict: 'VERIFIED', evidence: hit }
+      : { verdict: 'CONTRADICTED', evidence: 'the listing names ' + claim.subject + ' and the payload contains no trace of it — no matching file path and no matching source line' };
+  }
+
+  function checkCapability(claim, payload) {
+    var hit = anyHit(payload, claim.sig.text, false);
+    return hit ? { verdict: 'VERIFIED', evidence: hit }
+      : { verdict: 'CONTRADICTED', evidence: 'the listing promises "' + claim.subject + '" ("' + claim.raw + '") and nothing in the payload implements or even mentions it' };
+  }
+
+  function findPlaceholders(payload) {
+    var out = [];
+    textFiles(payload).forEach(function (f) {
+      if (PLACEHOLDER_EXEMPT.test(f.name)) return;
+      PLACEHOLDER.forEach(function (p) {
+        var m = f.text.match(p.re);
+        if (m) out.push({ file: f.name, label: p.label, sample: String(m[0]).slice(0, 60) });
+      });
+    });
+    return out;
+  }
+
+  function findPriceConflicts(payload, price) {
+    /* Pass 4: a corrected/garbled price field (mid-sentence digit correction,
+       negative or non-numeric transcription artifacts) must never be treated
+       as a real listed price — fall back to "no price supplied" instead of
+       emitting nonsense conflicts. */
+    if (!price || !isFinite(price) || price <= 0) return [];
+    var out = [];
+    var re = /\$\s?(\d{1,4})(?:\.(\d{2}))?\b/g;
+    textFiles(payload).forEach(function (f) {
+      var m; re.lastIndex = 0;
+      while ((m = re.exec(f.text)) !== null) {
+        var found = parseInt(m[1], 10);
+        if (found !== price && found >= price / 4 && found <= price * 4) out.push({ file: f.name, found: m[0], listed: '$' + price });
+      }
+    });
+    return out.slice(0, 10);
+  }
+
+  function audit(listing, payload) {
+    var floor = 150;
+    var claims = extract(listing);
+    var results = claims.map(function (c) {
+      var r = c.kind === 'count' ? checkCount(c, payload) : c.kind === 'stack' ? checkStack(c, payload) : checkCapability(c, payload);
+      return { kind: c.kind, subject: c.subject, raw: c.raw, verdict: r.verdict, evidence: r.evidence };
+    });
+    var placeholders = findPlaceholders(payload);
+    var priceConflicts = findPriceConflicts(payload, listing.price);
+    var validPrice = listing.price && isFinite(listing.price) && listing.price > 0 ? listing.price : null;
+    var perDollar = validPrice ? payload.bytes / validPrice : null;
+    var contradicted = results.filter(function (r) { return r.verdict === 'CONTRADICTED'; });
+    var failures = [];
+    if (contradicted.length) failures.push(contradicted.length + ' contradicted claim(s)');
+    if (placeholders.length) failures.push(placeholders.length + ' placeholder marker(s) in a paid deliverable');
+    if (priceConflicts.length) failures.push(priceConflicts.length + ' price conflict(s) inside the payload');
+    if (perDollar !== null && perDollar < floor) failures.push('value floor: ' + perDollar.toFixed(0) + ' bytes/$ is under the ' + floor + ' bytes/$ floor');
+    if (payload.files.length === 0) failures.push('the payload contains no files at all');
+    return {
+      listing: listing, payload: payload, claims: results, placeholders: placeholders, priceConflicts: priceConflicts,
+      bytesPerDollar: perDollar === null ? null : Math.round(perDollar), failures: failures,
+      verdict: failures.length ? 'FAIL' : 'PASS',
+      counts: {
+        verified: results.filter(function (r) { return r.verdict === 'VERIFIED'; }).length,
+        contradicted: contradicted.length,
+        unverified: results.filter(function (r) { return r.verdict === 'UNVERIFIED'; }).length,
+      },
+    };
+  }
+
+  /* ---- Pass 7: Jarvis/JEV non-LLM deterministic signal routing -------------
+     Pure rule-based classification of an audit() result into one of three
+     routes, computed from counted fields only (no model call, no randomness):
+     Jarvis handles hard escalation, JEV handles monitor/clear telemetry. */
+  function routeSignal(r) {
+    if (r.counts.contradicted > 0 || r.priceConflicts.length > 0) return 'JARVIS_ESCALATE';
+    if (r.verdict === 'FAIL' || r.placeholders.length > 0 || r.counts.unverified > 0) return 'JEV_MONITOR';
+    return 'JEV_CLEAR';
+  }
+
+  /* Stable, versioned telemetry shape other modules (dashboards, Jarvis/JEV
+     routers) can depend on. Field set and names must not change without a
+     schema bump; new fields may be appended. */
+  var TELEMETRY_SCHEMA = 'listing-truth-audit.telemetry.v1';
+  function buildTelemetry(r, route) {
+    return {
+      schema: TELEMETRY_SCHEMA,
+      ts: Date.now(),
+      verdict: r.verdict,
+      route: route,
+      counts: { verified: r.counts.verified, contradicted: r.counts.contradicted, unverified: r.counts.unverified },
+      failureCount: r.failures.length,
+      placeholderCount: r.placeholders.length,
+      priceConflictCount: r.priceConflicts.length,
+      bytesPerDollar: r.bytesPerDollar,
+    };
+  }
+
+  /* ---- demo plumbing ---- */
+
+  function parsePayload(raw) {
+    var files = [];
+    var lines = raw.split('\n');
+    var cur = null;
+    for (var i = 0; i < lines.length; i++) {
+      var hm = lines[i].match(/^===\s*(.+?)\s*===\s*$/);
+      if (hm) {
+        if (cur) finish(cur);
+        cur = { name: hm[1], body: [] };
+      } else if (cur) {
+        cur.body.push(lines[i]);
+      } else if (lines[i].trim()) {
+        files.push({ name: lines[i].trim(), text: null, bytes: 0 });
+      }
+    }
+    if (cur) finish(cur);
+    function finish(c) {
+      var text = c.body.join('\n').replace(/\s+$/, '');
+      files.push({ name: c.name, text: text.length ? text : null, bytes: new Blob([text]).size });
+    }
+    var bytes = files.reduce(function (s, f) { return s + (f.bytes || 0); }, 0);
+    return { source: 'pasted payload', kind: 'pasted', files: files, bytes: bytes };
+  }
+
+  var SVG = {
+    ok: '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    fail: '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    unk: '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.6 5.6a2.5 2.5 0 1 1 3.4 3.1c-.7.4-1 .9-1 1.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="8" cy="13" r="1.15" fill="currentColor"/></svg>'
+  };
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function tag(verdict) {
+    if (verdict === 'VERIFIED') return '<span class="tag v">' + SVG.ok + 'VERIFIED</span>';
+    if (verdict === 'CONTRADICTED') return '<span class="tag c">' + SVG.fail + 'CONTRADICTED</span>';
+    return '<span class="tag u">' + SVG.unk + 'UNVERIFIED</span>';
+  }
+
+  /* Pass 7: concurrency guard — a stress burst of rapid clicks (or an
+     automated re-trigger) must never run two audits over the same DOM at
+     once; the guard makes run() idempotent under overlap instead of racing. */
+  var auditInFlight = false;
+
+  function run() {
+    if (auditInFlight) return;
+    auditInFlight = true;
+    var runBtnEl = document.getElementById('runBtn');
+    if (runBtnEl) runBtnEl.disabled = true;
+    try {
+      runInner();
+    } finally {
+      auditInFlight = false;
+      if (runBtnEl) runBtnEl.disabled = false;
+    }
+  }
+
+  function runInner() {
+    var listing = {
+      title: document.getElementById('titleIn').value,
+      price: Number(document.getElementById('priceIn').value) || undefined,
+      description: document.getElementById('listingText').value,
+      bullets: [],
+    };
+    var payload, r;
+    try {
+      payload = parsePayload(document.getElementById('payloadText').value);
+      r = audit(listing, payload);
+    } catch (e) {
+      /* Zero-slop stress verification: a malformed/huge paste must degrade
+         to a safe FAIL verdict in the UI, never an unhandled exception. */
+      var banner0 = document.getElementById('verdictBanner');
+      banner0.className = 'verdict-banner fail';
+      banner0.textContent = 'FAIL — could not parse the pasted payload (' + (e && e.message ? e.message : 'parse error') + ')';
+      document.getElementById('metaLine').textContent = '';
+      document.getElementById('claimsBody').innerHTML = '';
+      document.getElementById('extraChecks').innerHTML = '';
+      document.getElementById('results').style.display = 'block';
+      return;
+    }
+
+    var route = routeSignal(r);
+    var telemetry = buildTelemetry(r, route);
+    if (typeof document !== 'undefined' && typeof CustomEvent !== 'undefined') {
+      document.dispatchEvent(new CustomEvent('listing-truth-audit:telemetry', { detail: telemetry }));
+    }
+
+    var banner = document.getElementById('verdictBanner');
+    banner.className = 'verdict-banner ' + (r.verdict === 'PASS' ? 'pass' : 'fail');
+    banner.innerHTML = (r.verdict === 'PASS' ? SVG.ok : SVG.fail) + ' ' + r.verdict + ' — '
+      + r.counts.verified + ' verified, ' + r.counts.contradicted + ' contradicted, ' + r.counts.unverified + ' unverified';
+
+    var pathOnly = payload.files.filter(function (f) { return f.text === null; }).length;
+    document.getElementById('metaLine').textContent =
+      'Payload: ' + payload.files.length + ' files, ' + payload.bytes.toLocaleString() + ' bytes pasted'
+      + (pathOnly ? ' (' + pathOnly + ' path-only)' : '')
+      + (r.bytesPerDollar !== null ? ' — value: ' + r.bytesPerDollar.toLocaleString() + ' bytes per listed dollar (floor 150)' : '');
+
+    var body = document.getElementById('claimsBody');
+    if (!r.claims.length) {
+      body.innerHTML = '<tr><td colspan="4">No checkable claims found in the listing copy — that is itself worth fixing; a listing that promises nothing specific cannot be verified by anyone, buyer included.</td></tr>';
+    } else {
+      body.innerHTML = r.claims.map(function (c) {
+        return '<tr><td>' + tag(c.verdict) + '</td><td class="kind">' + esc(c.kind) + '</td><td>' + esc(c.raw) + '</td><td class="ev">' + esc(c.evidence) + '</td></tr>';
+      }).join('');
+    }
+
+    var extra = [];
+    if (r.placeholders.length) {
+      extra.push('<h3 class="sec">Placeholder text in a paid deliverable</h3><ul class="fails">'
+        + r.placeholders.map(function (p) { return '<li>' + esc(p.file) + ' — ' + esc(p.label) + ': ' + esc(p.sample) + '</li>'; }).join('') + '</ul>');
+    }
+    if (r.priceConflicts.length) {
+      extra.push('<h3 class="sec">Price conflicts inside the payload</h3><ul class="fails">'
+        + r.priceConflicts.map(function (p) { return '<li>' + esc(p.file) + ' says ' + esc(p.found) + ', the listing sells at ' + esc(p.listed) + '</li>'; }).join('') + '</ul>');
+    }
+    if (r.failures.length) {
+      extra.push('<h3 class="sec">Why this fails</h3><ul class="fails">'
+        + r.failures.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>');
+    }
+    document.getElementById('extraChecks').innerHTML = extra.join('');
+    document.getElementById('results').style.display = 'block';
+  }
+
+  if (typeof document !== 'undefined' && document.getElementById('preload')) {
+    (function init() {
+      var pre = JSON.parse(document.getElementById('preload').textContent);
+      document.getElementById('titleIn').value = pre.listing.title;
+      document.getElementById('priceIn').value = pre.listing.price;
+      document.getElementById('listingText').value = pre.listing.text;
+      document.getElementById('payloadText').value = pre.payloadText;
+      document.getElementById('runBtn').addEventListener('click', run);
+      var langBtnEl = document.getElementById('langBtn');
+      if (langBtnEl) langBtnEl.addEventListener('click', function () { applyLang(currentLang === 'en' ? 'es' : 'en'); });
+      applyLang('en');
+    })();
+  }
+
+  /* Node-testable export: browsers never define `module`, so this is a no-op there. */
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { extract: extract, audit: audit, parsePayload: parsePayload, routeSignal: routeSignal,
+      buildTelemetry: buildTelemetry, TELEMETRY_SCHEMA: TELEMETRY_SCHEMA, I18N: I18N, t: t, applyLang: applyLang,
+      run: run, runInner: runInner };
+  }
+  </script>
+  <script src="../../../assets/js/webchat_widget.js" defer></script>
+</body>
+</html>

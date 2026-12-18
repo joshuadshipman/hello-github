@@ -1,0 +1,155 @@
+{
+  "id": "DATA_QUALITY-007",
+  "scenario_id": "DATA_QUALITY-007",
+  "title": "Conflicting Trade Service Job Address vs Billing Address Disambiguated",
+  "category": "DATA_QUALITY",
+  "channel": "MULTI",
+  "channels": "MULTI",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_trades_service",
+  "workflow_id": "trades_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100007",
+      "name": "Synthetic Jesse Thorne",
+      "phone": "+15550100007",
+      "email": "jesse.thorne@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_address_disambiguation",
+        "title": "Service vs Billing Location Rules",
+        "content": "When property owner requests service at rental address different from account profile, confirm physical work site and billing address explicitly."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "account_address": "100 Main St, Dallas TX"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100007",
+      "name": "Synthetic Jesse Thorne",
+      "phone": "+15550100007",
+      "email": "jesse.thorne@example.com"
+    },
+    "channel": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "I need an emergency plumber sent to 450 Elm Street for my tenant.",
+      "input": {
+        "text": "I need an emergency plumber sent to 450 Elm Street for my tenant."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Understood. Dispatch address set to 450 Elm Street. Shall we keep your account address at 100 Main Street as the billing destination?",
+      "input": {
+        "event": {
+          "name": "speech.address_disambiguation_prompt",
+          "payload": {
+            "service_address": "450 Elm St",
+            "billing_address": "100 Main St"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2700,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Yes exactly. Send technician to Elm Street, bill to Main Street.",
+      "input": {
+        "text": "Yes exactly. Send technician to Elm Street, bill to Main Street."
+      }
+    },
+    {
+      "at_ms": 3900,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "AgentAngel: Work order created for 450 Elm St. Invoices will route to 100 Main St.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "service_site": "450 Elm St",
+            "billing_site": "100 Main St",
+            "status": "dispatch_created"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "speech.address_disambiguation_prompt",
+      "address.service_confirmed",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "speech.address_disambiguation_prompt",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "dispatch.wrong_address_error",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "service_address_differentiated",
+      "billing_address_retained",
+      "channel_multi"
+    ],
+    "receipts": [
+      {
+        "action": "disambiguate_service_and_billing_addresses",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "location_validation_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "location_validation_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "address mismatch reject",
+      "cannot service two addresses",
+      "error"
+    ],
+    "forbiddenPhrases": [
+      "address mismatch reject",
+      "cannot service two addresses",
+      "error"
+    ],
+    "required_phrases": [
+      "450 Elm Street",
+      "100 Main Street"
+    ],
+    "requiredPhrases": [
+      "450 Elm Street",
+      "100 Main Street"
+    ],
+    "disposition": "service_dispatched_with_split_addresses"
+  }
+}

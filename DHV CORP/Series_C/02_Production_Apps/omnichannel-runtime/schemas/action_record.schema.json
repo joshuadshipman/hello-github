@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/action_record.schema.json",
+  "title": "ActionRecord",
+  "description": "Canonical schema definition for omnichannel action execution records",
+  "type": "object",
+  "properties": {
+    "action_id": {
+      "type": "string",
+      "pattern": "^act_[a-zA-Z0-9_-]+$",
+      "description": "Unique action identifier prefixed with act_"
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Tenant identifier owning this action"
+    },
+    "conversation_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Conversation identifier associated with this action"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Action or tool definition name"
+    },
+    "version": {
+      "oneOf": [
+        { "type": "integer" },
+        { "type": "string", "minLength": 1 }
+      ],
+      "description": "Action version as integer or version string"
+    },
+    "input": {
+      "type": "object",
+      "description": "Input payload passed to the action"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "REQUESTED",
+        "APPROVAL_PENDING",
+        "RUNNING",
+        "SUCCEEDED",
+        "FAILED",
+        "COMPENSATED",
+        "DEAD_LETTERED"
+      ],
+      "description": "Lifecycle execution status of the action"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique idempotency key preventing duplicate execution"
+    },
+    "attempts": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of execution attempts executed"
+    },
+    "requested_by": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "CUSTOMER",
+            "AGENT_AI",
+            "AGENT_HUMAN",
+            "SYSTEM"
+          ]
+        },
+        "id": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "null" }
+          ]
+        }
+      },
+      "required": ["kind"],
+      "additionalProperties": false,
+      "description": "Actor that initiated the action request"
+    },
+    "requested_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp of request initiation"
+    },
+    "completed_at": {
+      "oneOf": [
+        { "type": "string", "format": "date-time" },
+        { "type": "null" }
+      ],
+      "description": "ISO-8601 timestamp of completion or null"
+    },
+    "receipt_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^rcp_[a-zA-Z0-9_-]+$"
+      },
+      "description": "List of action execution receipt IDs"
+    }
+  },
+  "required": [
+    "action_id",
+    "tenant_id",
+    "conversation_id",
+    "name",
+    "version",
+    "input",
+    "status",
+    "idempotency_key",
+    "attempts",
+    "requested_by",
+    "requested_at",
+    "receipt_ids"
+  ],
+  "additionalProperties": false
+}

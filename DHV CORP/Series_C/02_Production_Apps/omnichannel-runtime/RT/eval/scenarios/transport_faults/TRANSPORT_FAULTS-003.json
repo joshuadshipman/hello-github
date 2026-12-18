@@ -1,0 +1,173 @@
+{
+  "id": "TRANSPORT_FAULTS-003",
+  "scenario_id": "TRANSPORT_FAULTS-003",
+  "title": "Mid-Stream WebSocket Connection Loss During Voice FNOL Description and Seamless Reconnect",
+  "category": "TRANSPORT_FAULTS",
+  "channel": "MULTI",
+  "channels": [
+    "VOICE",
+    "MULTI"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "auto_fnol.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100023",
+      "name": "Synthetic Elena Rostova",
+      "phone": "+15550100023",
+      "email": "elena.rostova@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_media_stream_recovery",
+        "title": "Audio Media Stream WebSocket Recovery",
+        "content": "In the event of a brief media stream WebSocket closure, buffer outgoing packets and rejoin the audio bridge within 1000ms."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": [
+      {
+        "type": "websocket_drop",
+        "target": "media_stream_ws",
+        "at_ms": 1500,
+        "params": {
+          "disconnect_duration_ms": 400,
+          "auto_reconnect": true
+        }
+      }
+    ]
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100023",
+      "name": "Synthetic Elena Rostova",
+      "phone": "+15550100023",
+      "email": "elena.rostova@example.com"
+    },
+    "channel": "VOICE"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "My rear bumper was smashed while parked outside the grocery store on Main...",
+      "input": {
+        "text": "My rear bumper was smashed while parked outside the grocery store on Main..."
+      }
+    },
+    {
+      "at_ms": 1500,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "[WEBSOCKET DROP: Code 1006 abnormal closure]",
+      "input": {
+        "event": {
+          "name": "websocket.disconnected",
+          "payload": {
+            "code": 1006,
+            "reason": "abnormal_closure",
+            "stream_sid": "MZ55501000000000000000000000000003"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 1900,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "[WEBSOCKET RECONNECTED: Stream MZ55501000000000000000000000000003 resumed]",
+      "input": {
+        "event": {
+          "name": "websocket.reconnected",
+          "payload": {
+            "resumed": true,
+            "buffered_frames_replayed": 12,
+            "stream_sid": "MZ55501000000000000000000000000003"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2400,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "I have that recorded, Elena. You mentioned your parked car had its rear bumper hit on Main. Let's finish the intake.",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "I have that recorded, Elena. You mentioned your parked car had its rear bumper hit on Main. Let's finish the intake."
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "websocket.disconnected",
+      "websocket.reconnected",
+      "speech.transcript_final"
+    ],
+    "events_include": [
+      "websocket.disconnected",
+      "websocket.reconnected",
+      "speech.transcript_final"
+    ],
+    "events_exclude": [
+      "call.dropped",
+      "audio_buffer_loss"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "incident_damage_rear_bumper",
+      "reconnect_successful"
+    ],
+    "receipts": [
+      {
+        "action": "recover_media_stream_websocket",
+        "outcome": "stream_resumed_no_data_loss"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "socket_continuity_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "socket_continuity_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "call terminated abruptly",
+      "connection lost permanently"
+    ],
+    "forbiddenPhrases": [
+      "call terminated abruptly",
+      "connection lost permanently"
+    ],
+    "required_phrases": [
+      "recorded, Elena",
+      "rear bumper"
+    ],
+    "requiredPhrases": [
+      "recorded, Elena",
+      "rear bumper"
+    ],
+    "disposition": "intake_in_progress"
+  }
+}

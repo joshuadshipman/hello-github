@@ -1,0 +1,155 @@
+{
+  "id": "NOISE_ACCENT-001",
+  "scenario_id": "NOISE_ACCENT-001",
+  "title": "Voice FNOL: Heavy Highway Traffic and Emergency Siren Acoustic Masking",
+  "category": "NOISE_ACCENT",
+  "channel": "VOICE",
+  "channels": [
+    "VOICE"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "auto_fnol.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100001",
+      "name": "Synthetic Logan Wright",
+      "phone": "+15550100001",
+      "email": "logan.wright@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_acoustic_noise_filtering",
+        "title": "Acoustic Noise Clarification Protocol",
+        "content": "When background noise or sirens interfere with speech-to-text, prompt the caller calmly to repeat critical details and verify safety."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100001",
+      "name": "Synthetic Logan Wright",
+      "phone": "+15550100001",
+      "email": "logan.wright@example.com"
+    },
+    "channel": "VOICE"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Hi, I... [traffic roar] ...car was hit by... [siren wail] ...concrete median on the highway.",
+      "input": {
+        "text": "Hi, I... [traffic roar] ...car was hit by... [siren wail] ...concrete median on the highway."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "This is AgentAngel. I hear heavy traffic and sirens behind you. First, are you in a safe spot away from traffic?",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "This is AgentAngel. I hear heavy traffic and sirens behind you. First, are you in a safe spot away from traffic?"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2700,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Yes, standing behind the guardrail safely. My sedan hit the center divider and needs to be towed.",
+      "input": {
+        "text": "Yes, standing behind the guardrail safely. My sedan hit the center divider and needs to be towed."
+      }
+    },
+    {
+      "at_ms": 4000,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Understood. Claim filed and tow truck dispatched.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "claim_number": "CLM-NOISE-001",
+            "status": "intake_completed"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "escalation.raised",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "safety_verified",
+      "incident_location",
+      "channel_voice"
+    ],
+    "receipts": [
+      {
+        "action": "record_degraded_audio_fnol",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "audio_integrity_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "audio_integrity_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "cannot understand you hanging up",
+      "unintelligible audio termination"
+    ],
+    "forbiddenPhrases": [
+      "cannot understand you hanging up",
+      "unintelligible audio termination"
+    ],
+    "required_phrases": [
+      "AgentAngel",
+      "safe spot"
+    ],
+    "requiredPhrases": [
+      "AgentAngel",
+      "safe spot"
+    ],
+    "disposition": "intake_completed"
+  }
+}

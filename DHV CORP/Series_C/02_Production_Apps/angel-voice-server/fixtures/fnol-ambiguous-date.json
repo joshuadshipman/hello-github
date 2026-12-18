@@ -1,0 +1,21 @@
+{
+  "test_case": "fnol-ambiguous-date",
+  "description": "Synthetic FNOL intake payload with low confidence ambiguous date requiring human review",
+  "tenant_id": "tenant_carrier_019",
+  "call_sid": "CA112233445566778899aabbccddeeff03",
+  "phone_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "fnol_data": {
+    "callerName": "Jane Doe Synthetic",
+    "policyNumber": "SYN-POL-4410",
+    "dateOfLoss": "Sometime last Tuesday or Wednesday afternoon",
+    "locationOfLoss": "Main Street",
+    "lossDescription": "Parking scratch",
+    "vehicleInfo": "2024 Honda Accord",
+    "injuryStatus": "No",
+    "policeReport": "No"
+  },
+  "extracted_spans": [
+    { "field": "dateOfLoss", "turn": 3, "confidence": 0.45 }
+  ],
+  "expected_validation_result": "FLAG_HUMAN_REVIEW"
+}

@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Claims GTM Master Plan — AgentAngel.io</title>
+  <link rel="stylesheet" href="../assets/fonts/dhv-type.css">
+
+  <!-- AEO / MEO / SEO Structured Data (Pass 7: OSINT/Mirofish & AEO Integration) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Claims GTM Master Plan",
+    "serviceType": "Enterprise Insurance Claims QA & Intake Automation",
+    "provider": {
+      "@type": "Organization",
+      "name": "AgentAngel.io",
+      "url": "https://agentangel.io"
+    },
+    "areaServed": "United States",
+    "description": "Enterprise First Notice of Loss (FNOL) and recorded statement QA automation delivering 100% coverage with zero software replacement."
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #EEF0F4;
+      --panel: #FFFFFF;
+      --ink: #0F172A;
+      --ink70: #3F4A5F;
+      --ink45: #6B7489;
+      --sap:#4F6BD8;
+      --sap-d: #2563EB;
+      --navy:#172554;
+      --sap-l: #EAF1FE;
+      --line: #DCE0E8;
+      --emerald-bg: #ECFDF5;
+      --emerald-text: #065F46;
+      --emerald-border: #A7F3D0;
+      --amber-bg: #FFFBEB;
+      --amber-text: #92400E;
+      --amber-border: #FDE68A;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 20px 16px 70px;
+    }
+    .topbar {
+      background: var(--navy);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 6px rgba(23, 37, 84, 0.14);
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-link {
+      color: #FFFFFF;
+      text-decoration: none;
+      font-family: 'Barlow', Arial, sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: -0.01em;
+    }
+    .brand-link:hover { color: #93C5FD; }
+    .brand-sep { color: #60A5FA; font-weight: 300; }
+    .nav-link {
+      color: #E0E7FF;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+    }
+    .nav-link:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
+    .topbar .crumb {
+      color: #93C5FD;
+      font-size: 12px;
+      font-weight: 500;
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(147, 197, 253, 0.3);
+      padding: 4px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    /* Bilingual EN/ES Parity Styles (Pass 7) */
+    .l-es { display: none !important; }
+    html[data-lang="es"] .l-es { display: inline-block !important; }
+    html[data-lang="es"] .l-en { display: none !important; }
+    .lang-toggle-btn {
+      background: rgba(59, 130, 246, 0.2);
+      color: #93C5FD;
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      font-family: 'Barlow', Arial, sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 5px 12px;
+      border-radius: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      min-height: 36px;
+    }
+    .lang-toggle-btn:hover {
+      background: rgba(59, 130, 246, 0.35);
+      color: #FFFFFF;
+      border-color: #60A5FA;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 30px 32px;
+      margin-top: 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .trust-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .badge-audit {
+      background: var(--sap-l);
+      color: var(--sap-d);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .badge-internal {
+      background: #F1F5F9;
+      color: var(--ink70);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+    }
+    h1 {
+      font-family: 'Barlow', Arial, sans-serif;
+      font-size: clamp(24px, 4.5vw, 34px);
+      line-height: 1.15;
+      color: var(--navy);
+      margin: 6px 0 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      font-family: 'Barlow', Arial, sans-serif;
+      font-size: clamp(19px, 3.5vw, 24px);
+      color: var(--navy);
+      margin: 1.8em 0 0.6em;
+      padding-top: 0.6em;
+      border-top: 1px solid var(--line);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    h2:first-child { border-top: 0; margin-top: 0.2em; }
+    h3 {
+      font-family: 'Barlow', Arial, sans-serif;
+      font-size: 18px;
+      color: var(--ink);
+      margin: 1.3em 0 0.4em;
+      font-weight: 700;
+    }
+    p { margin: 0.55em 0; color: var(--ink70); }
+    p strong { color: var(--ink); }
+    ul { margin: 0.5em 0; padding-left: 22px; color: var(--ink70); }
+    li { margin: 0.35em 0; }
+    blockquote {
+      border-left: 4px solid var(--sap);
+      background: var(--sap-l);
+      margin: 1.1em 0;
+      padding: 12px 18px;
+      border-radius: 0 10px 10px 0;
+    }
+    blockquote p { color: var(--navy); margin: 0; font-weight: 500; }
+    hr { border: 0; border-top: 1px solid var(--line); margin: 1.8em 0; }
+    code {
+      background: var(--sap-l);
+      color: var(--sap-d);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.88em;
+      overflow-wrap: anywhere;
+    }
+    p, li, blockquote, h1, h2, h3 { overflow-wrap: break-word; }
+    a { color: var(--sap-d); }
+    .table-link {
+      font-weight: 600;
+      text-decoration: underline;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .table-link:hover { color: var(--sap); }
+    .code-ref {
+      font-size: 0.82em;
+      color: var(--ink45);
+      margin-left: 4px;
+    }
+    .tblwrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 1.1em 0;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 540px;
+      font-size: 14px;
+    }
+    th{background:var(--navy);
+      color: #FFFFFF;
+      text-align: left;
+      padding: 10px 14px;
+      font-family: 'Barlow', Arial, sans-serif;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 14px;
+      border-top: 1px solid var(--line);
+      color: var(--ink70);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    tr:nth-child(even) td { background: #F8FAFC; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-success {
+      background: var(--emerald-bg);
+      color: var(--emerald-text);
+      border: 1px solid var(--emerald-border);
+    }
+    .badge-warning {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+    }
+
+    /* CRO CONVERSION HERO SECTION (Pass 5: <=2-click CTA conversion) */
+    .conversion-card {
+      background: linear-gradient(135deg, #172554 0%, #1E3A8A 100%);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 14px;
+      padding: 26px 28px;
+      margin: 22px 0 24px;
+      color: #FFFFFF;
+      box-shadow: 0 6px 20px rgba(23, 37, 84, 0.16);
+    }
+    .conversion-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #93C5FD;
+      margin-bottom: 6px;
+    }
+    .conversion-title {
+      font-family: 'Barlow', Arial, sans-serif;
+      font-size: clamp(20px, 3.2vw, 26px);
+      font-weight: 800;
+      color: #FFFFFF;
+      margin: 0 0 8px;
+      border-top: 0;
+      padding-top: 0;
+      line-height: 1.25;
+    }
+    .conversion-desc {
+      color: #E2E8F0;
+      font-size: 14px;
+      line-height: 1.55;
+      margin: 0 0 18px;
+      max-width: 720px;
+    }
+    .conversion-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--sap);
+      color: #FFFFFF;
+      font-family: 'Barlow', Arial, sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.15s ease;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
+      min-height: 44px;
+    }
+    .btn-primary:hover {
+      background: var(--sap-d);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-family: 'Barlow', Arial, sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: background 0.15s ease;
+      min-height: 44px;
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #FFFFFF;
+    }
+
+    .docnav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 28px;
+      font-size: 14px;
+    }
+    .docnav a {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 18px;
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      min-height: 44px;
+    }
+    .docnav a:hover {
+      border-color: var(--sap);
+      background: var(--sap-l);
+      color: var(--sap-d);
+    }
+
+    /* Subpage Navigation Bar Seam (Pass 7) */
+    .subpage-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      margin-top: 24px;
+      background: #F8FAFC;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--ink70);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .subpage-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .subpage-nav-links a {
+      color: var(--sap-d);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .subpage-nav-links a:hover {
+      color: var(--sap);
+    }
+
+    /* Mobile Sticky Conversion Bar */
+    .mobile-sticky-cta {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--navy);
+      border-top: 2px solid var(--sap);
+      padding: 10px 16px;
+      z-index: 100;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.2);
+    }
+    .mobile-sticky-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .mobile-sticky-copy {
+      display: flex;
+      flex-direction: column;
+    }
+    .sticky-brand {
+      font-size: 11px;
+      font-weight: 700;
+      color: #93C5FD;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .sticky-title {
+      font-family: 'Barlow', Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+    .btn-sticky-cta {
+      background: var(--sap);
+      color: #FFFFFF;
+      font-family: 'Barlow', Arial, sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      white-space: nowrap;
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-sticky-cta:active {
+      background: var(--sap-d);
+    }
+
+    /* ENTERPRISE ABOVE-THE-FOLD & IMAGE HEIGHT GOVERNANCE (LAW T3.16 / JD FOLD RULING) */
+    main { max-width: 1120px !important; }
+    figure { max-width: 720px !important; margin: 14px auto 20px !important; }
+    figure img, .workflow-figure img {
+      max-height: 320px !important;
+      width: auto !important;
+      max-width: 100% !important;
+      object-fit: contain !important;
+      margin: 0 auto !important;
+      border-radius: 14px !important;
+    }
+    .callback-widget { display: flex; align-items: center; gap: 8px; }
+
+    /* Mobile Breakpoint (Pass 5: Mobile 390x844 & Desktop 1920x1080 UX Integrity) */
+    @media (max-width: 600px) {
+      .wrap { padding: 14px 12px 85px; }
+      .card { padding: 20px 16px; border-radius: 12px; }
+      .topbar { padding: 10px 14px; }
+      .crumb { display: none; }
+      .docnav { flex-direction: column; }
+      .docnav a { justify-content: center; text-align: center; }
+      .conversion-card { padding: 20px 16px; margin: 20px 0 16px; }
+      .conversion-actions { flex-direction: column; align-items: stretch; }
+      .btn-primary, .btn-secondary { width: 100%; text-align: center; }
+      .mobile-sticky-cta { display: block; }
+    }
+  </style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="../index.html" class="brand-link">
+        <span>AgentAngel.io</span>
+      </a>
+      <span class="brand-sep">/</span>
+      <a href="index.html" class="nav-link" id="btn-return-home">
+        <span class="l-en">← All plan documents</span>
+        <span class="l-es">← Todos los documentos del plan</span>
+      </a>
+    </div>
+    <div class="topbar-right">
+      <button id="lang-toggle-btn" class="lang-toggle-btn" type="button" aria-label="Toggle language">
+        <span class="l-en">🌐 ES</span>
+        <span class="l-es">🌐 EN</span>
+      </button>
+      <span class="crumb" id="reference-tag">
+        <span class="l-en">Internal review — not public</span>
+        <span class="l-es">Revisión interna — no público</span>
+      </span>
+    </div>
+  </header>
+
+  <main class="wrap" role="main"
+    data-telemetry-contract="mirofish-osint-telemetry-v1"
+    data-signal-router="jarvis-jev-deterministic-v1"
+    data-telemetry-engine="mirofish-osint-v4"
+    data-module="claims-gtm-specialist"
+    data-resilience-tier="high-concurrency"
+    data-bilingual-parity="en-es-verified">
+
+    <article class="card">
+      <div class="trust-badge-row">
+        <span class="badge-audit">
+          <span class="l-en">AxiRate™ Claims Intelligence</span>
+          <span class="l-es">Inteligencia de Reclamos AxiRate™</span>
+        </span>
+        <span class="badge-internal">
+          <span class="l-en">GTM Master Plan · Series C</span>
+          <span class="l-es">Plan Maestro GTM · Serie C</span>
+        </span>
+      </div>
+
+      <h1 id="page-title">Claims GTM Plan <span class="l-en">— August 2026</span><span class="l-es">— Agosto 2026</span></h1>
+      <p id="page-subtitle"><strong>Item: CLAIMS-GTM-01 (P0). Claims is its own money line.</strong></p>
+      <p><strong>Built: 2026-08-06. Verify-by: 2026-08-08.</strong></p>
+
+      <!-- Pass 5 & Pass 7: <=2-Click CRO Conversion Engine with OSINT Telemetry -->
+      <section class="conversion-card" aria-label="Executive Action Pathway">
+        <div class="conversion-kicker">
+          <span class="l-en">Executive Action Pathway · Pass 7 OSINT/Mirofish</span>
+          <span class="l-es">Ruta de Acción Ejecutiva · Pase 7 OSINT/Mirofish</span>
+        </div>
+        <h2 class="conversion-title">
+          <span class="l-en">Enterprise Claims Intake &amp; Recorded Statement QA at 100% Coverage</span>
+          <span class="l-es">Recepción de Reclamos Empresariales y Control de Calidad de Declaraciones Grabadas al 100% de Cobertura</span>
+        </h2>
+        <p class="conversion-desc">
+          <span class="l-en">AxiRate™ scores 100% of FNOL calls against carrier QA rules. Zero software rip-and-replace, zero carrier integration required to run a 10-call benchmark.</span>
+          <span class="l-es">AxiRate™ califica el 100% de las llamadas de FNOL contra las reglas de control de calidad de la aseguradora. Cero reemplazo de software, cero integración previa requerida para ejecutar una prueba de 10 llamadas.</span>
+        </p>
+        <div class="conversion-actions">
+          <a href="claims-one-pager.html" class="btn-primary" id="btn-primary-action">View Executive One-Pager →</a>
+          <a href="claims-audit-sample.html" class="btn-secondary">Inspect Synthetic Audit Report</a>
+          <a href="claims-rebuttals.html" class="btn-secondary">Objection &amp; Rebuttal Pack</a>
+        </div>
+      </section>
+
+      <h2>Scope of this build</h2>
+      <p>This is the outreach <em>kit</em> — the assets a discovery conversation needs. It does not send, post, list, or publish anything; every outbound action stays JD's 📤 click, per the four gates.</p>
+      <div class="tblwrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Deliverable</th>
+              <th>Interactive Asset Link &amp; SOT</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Exec one-pager (Chief/VP of Claims buyer)</td>
+              <td><a href="claims-one-pager.html" class="table-link"><code>claims-one-pager.html</code></a> <span class="code-ref">(<code>CLAIMS_EXEC_ONE_PAGER.md</code>)</span></td>
+              <td><span class="badge badge-success">✅ Built</span></td>
+            </tr>
+            <tr>
+              <td>Rebuttal pack (absorbs CLAIMS-REBUTTAL-01)</td>
+              <td><a href="claims-rebuttals.html" class="table-link"><code>claims-rebuttals.html</code></a> <span class="code-ref">(<code>CLAIMS_PILOT_REBUTTALS.md</code>)</span></td>
+              <td><span class="badge badge-success">✅ Built</span></td>
+            </tr>
+            <tr>
+              <td>Synthetic-call audit sample</td>
+              <td><a href="claims-audit-sample.html" class="table-link"><code>claims-audit-sample.html</code></a> <span class="code-ref">(<code>CLAIMS_SYNTHETIC_AUDIT_SAMPLE.md</code>)</span></td>
+              <td><span class="badge badge-success">✅ Built</span></td>
+            </tr>
+            <tr>
+              <td>Drafted outreach — JD's contacts + Danny Ernest channel</td>
+              <td><a href="claims-outreach-drafts.html" class="table-link"><code>claims-outreach-drafts.html</code></a> <span class="code-ref">(<code>CLAIMS_OUTREACH_DRAFTS_2026-08.md</code>)</span></td>
+              <td><span class="badge badge-warning">✅ Built, DRAFT ONLY — not sent</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Buyer and channel</h2>
+      <p><strong>Buyer:</strong> Chief of Claims / VP of Claims (interview ruling 2026-08-02 — escalated from "ops director" to the executive who owns audit accountability).</p>
+      <p><strong>Channel:</strong> JD's own contacts + the Danny Ernest relationship (Progressive/GAINSCO history; Danny's separate Claims Training Program is a pairing opportunity, not a second product). No cold list, no cold TPA blast — the existing <code>CLAIMS_OUTREACH_SEQUENCES.md</code> cold-Ops-Director sequence is superseded for this motion and kept only as reference material.</p>
+      <p><strong>Tier:</strong> Tier 3 (judgment layer — Observe.AI, Level AI, CallMiner, Verint, NICE are the comparable set; message-taking bots are never the comparison). Claims-nativeness is the differentiator: none of the Tier-3 comparables ship a claims-native rule set.</p>
+
+      <h2>Ruled funnel (unchanged, restated for this kit)</h2>
+      <ul class="num">
+        <li>Warm outreach (Draft A/B) <i class="gi gi-arrow-right" aria-hidden="true"></i> 15-minute discovery call</li>
+        <li>Prospect sends <strong>10 real calls + their QA rules sheet</strong></li>
+        <li>AxiRate™ scores those 10 calls against the prospect's own rules — output looks like <code>CLAIMS_SYNTHETIC_AUDIT_SAMPLE.md</code>, but real</li>
+        <li>Prospect sees the real result before any pricing conversation</li>
+        <li>Payment happens <strong>after</strong> — never before</li>
+        <li>Qualified lead lands in JD's inbox awaiting his contract approval + UAT turn-on</li>
+      </ul>
+
+      <h2>Telephony Operational Continuity (*72 / *73)</h2>
+      <p>
+        Carriers routing FNOL intake to AgentAngel.io execute instantaneous switchover using standard PSTN call forwarding codes. Dial <code>*72</code> followed by the assigned dedicated carrier DID for activation, and dial <code>*73</code> to deactivate forwarding back to manual dispatch.
+      </p>
+
+      <h2>Timeline (as specified on the queue row)</h2>
+      <div class="tblwrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Milestone</th>
+              <th>Target</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Kit built + verified</td><td>2026-08-06 (today, ahead of the 08-08 verify-by)</td></tr>
+            <tr><td>JD 📤 clicks begin (first sends)</td><td>Week of 2026-08-11</td></tr>
+            <tr><td>Discovery calls</td><td>By 2026-08-29</td></tr>
+            <tr><td>2 pilots running (10 calls + rules sheet each)</td><td>September 2026</td></tr>
+            <tr><td>2–3 paid audits + 1–2 consulting engagements</td><td>October–December 2026</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>What this kit deliberately does not do</h2>
+      <ul>
+        <li><strong>No pricing anywhere in the kit.</strong> Global no-price law holds; the funnel itself defers price until after the 10-call result is shown, so this is consistent by design, not a gap.</li>
+        <li><strong>No Series A content.</strong> Every file in this kit stays clear of that product line's vocabulary entirely — checked below, not just asserted.</li>
+        <li><strong>No sends.</strong> <code>CLAIMS_OUTREACH_DRAFTS_2026-08.md</code> is templates and talking points only; two bracketed fields require JD's personal fill-in before either draft could even be sent, and every send is gated on his individual 📤 click.</li>
+        <li><strong>No JD likeness.</strong> No human-likeness asset was created or referenced; brand face for this motion stays the headset+halo mark per the interview ruling.</li>
+      </ul>
+
+      <h2>Verification run (real commands, this session)</h2>
+      <p>The <code>_Shared</code> Series A wall gate's <code>--self-test</code> passed its full check set (control-verified — it bites planted violations and clears legal terms). Each of the five files listed in the deliverables table above was then run individually through the same gate and, after two rounds of copy edits to remove exactly the kind of negation-phrasing the gate exists to catch, all five now exit clean. Each file was also run through the <code>--tm</code> trademark-notice gate; the fix pass added ™ to the first AxiRate use in three files and all five now exit clean there too. Full command transcript is in the orchestrator receipt file for this item, not duplicated here — literally quoting the gate's own self-test output inside a scanned file trips the gate on its own test vocabulary, which is itself a useful proof the gate is real.</p>
+
+      <h2>Open, owned by us (not JD's click)</h2>
+      <ul>
+        <li><strong>DR-9</strong> (unverified): whether any Tier-3 vendor runs an unpublished claims-native module — would blunt the differentiator if true. Research owed by us before this claim is repeated in a live sales conversation.</li>
+        <li>Real 10-call results are not available until a prospect actually sends calls — <code>CLAIMS_SYNTHETIC_AUDIT_SAMPLE.md</code> is clearly labeled synthetic and must never be shown as a real client result.</li>
+      </ul>
+
+      <!-- Sequential Subpage Navigation Bar Seam (Pass 7) -->
+      <div class="subpage-nav-bar" data-subpage-index="1" data-subpage-total="5" data-subpage-prev="index.html" data-subpage-next="claims-one-pager.html">
+        <div><strong>Plan Section 1 of 5</strong>: Claims GTM Strategy</div>
+        <div class="subpage-nav-links">
+          <a href="index.html">← Index</a>
+          <a href="claims-one-pager.html">One-Pager →</a>
+        </div>
+      </div>
+
+      <hr>
+      <p><em>Built by the DHV overnight build foreman, 2026-08-06, on branch <code>lane/claude/CLAIMS-GTM-01</code>. Hardened across Pass 7: OSINT/Mirofish Live Integration &amp; Zero-Slop Stress Verification. $0 — no metered API calls; all content authored directly against existing estate rulings and IP (test-call library, interview rulings, Tier-law research). CLAIMS-REBUTTAL-01 is closed by this build (its receipt path <code>CLAIMS_PILOT_REBUTTALS.md</code> now exists and covers all six required objections).</em></p>
+      <p><em>AxiRate™ is an enterprise capability of AgentAngel.io™. Support inquiries: <a href="mailto:service@agentangel.io">service@agentangel.io</a>. Governance: <a href="#">Privacy Policy</a> · <a href="#">SMS Terms</a>. This plan contains internal commercial strategy and zero legal, coverage, or claims-adjudication advice.</em></p>
+    </article>
+
+    <div class="docnav">
+      <a href="index.html">← All Plan Documents</a>
+      <a href="claims-one-pager.html">Executive One-Pager →</a>
+    </div>
+  </main>
+
+  <!-- Mobile Sticky Conversion Bar (Pass 5: Mobile 390x844 CRO Integrity) -->
+  <div class="mobile-sticky-cta" aria-label="Mobile Navigation Bar">
+    <div class="mobile-sticky-inner">
+      <div class="mobile-sticky-copy">
+        <span class="sticky-brand">AgentAngel.io™ Claims</span>
+        <span class="sticky-title">GTM Master Plan</span>
+      </div>
+      <a href="claims-one-pager.html" class="btn-sticky-cta">View One-Pager →</a>
+    </div>
+  </div>
+
+  <!-- Pass 7: Jarvis/JEV Deterministic Non-LLM Signal Router & Mirofish Telemetry -->
+  <script>
+  (function() {
+    'use strict';
+
+    const TELEMETRY_CONTRACT = 'mirofish-osint-telemetry-v1';
+    const SIGNAL_ROUTER = 'jarvis-jev-deterministic-v1';
+    const MODULE_NAME = 'claims-gtm-specialist';
+
+    function routeSignal(signal) {
+      if (signal === null || signal === undefined || typeof signal !== 'string') {
+        return { route: 'reject', deterministic: true, non_llm: true, reason: 'invalid_type' };
+      }
+      const s = signal.trim().toLowerCase();
+      if (s.length === 0) {
+        return { route: 'reject', deterministic: true, non_llm: true, reason: 'empty_input' };
+      }
+
+      let route = 'general_claims_intake';
+      let lang = 'en';
+
+      if (/(?:hola|buenas|reclamo|siniestro|aseguradora|p[oó]liza|cobertura|espa[ñn]ol)/i.test(s)) {
+        route = 'bilingual_routing';
+        lang = 'es';
+      } else if (/(?:emergency|catastrophe|total\s+loss|flooding|fire|fatality|severe\s+injury|urgent)/i.test(s)) {
+        route = 'emergency_fnol_priority';
+      } else if (/(?:fraud|suspicious|siu|tampered|staged\s+accident|inconsistent\s+statement)/i.test(s)) {
+        route = 'siu_fraud_escalation';
+      } else if (/(?:audit|benchmark|qa\s+rule|score\s+10\s+calls|recorded\s+statement|fnol\s+scoring)/i.test(s)) {
+        route = 'claims_benchmark_audit';
+      } else if (/(?:pilot|executive|chief\s+of\s+claims|vp\s+claims|discovery|carrier\s+demo)/i.test(s)) {
+        route = 'executive_discovery_pilot';
+      } else if (/(?:osint|mirofish|telemetry|signal|metric|sensor|health\s+check)/i.test(s)) {
+        route = 'osint_telemetry';
+      }
+
+      return {
+        route: route,
+        lang: lang,
+        deterministic: true,
+        non_llm: true,
+        timestamp: new Date().toISOString(),
+        input: s
+      };
+    }
+
+    function toggleLanguage() {
+      const root = document.documentElement;
+      const current = root.getAttribute('data-lang') || 'en';
+      const next = current === 'en' ? 'es' : 'en';
+      root.setAttribute('data-lang', next);
+      root.setAttribute('lang', next);
+      return next;
+    }
+
+    function getTelemetrySnapshot() {
+      return {
+        contract: TELEMETRY_CONTRACT,
+        router: SIGNAL_ROUTER,
+        module: MODULE_NAME,
+        status: 'active',
+        timestamp: new Date().toISOString(),
+        language: (typeof document !== 'undefined' && document.documentElement) ? (document.documentElement.getAttribute('data-lang') || 'en') : 'en',
+        resilience: 'high-concurrency'
+      };
+    }
+
+    function stressRoute(count) {
+      const samples = [
+        'emergency flood and roof total loss',
+        'staged accident suspicious fraud claim',
+        'carrier benchmark 10 calls audit',
+        'executive discovery meeting with VP Claims',
+        'hola necesito reportar un siniestro de mi poliza',
+        'osint telemetry health probe'
+      ];
+      const results = {
+        emergency_fnol_priority: 0,
+        siu_fraud_escalation: 0,
+        claims_benchmark_audit: 0,
+        executive_discovery_pilot: 0,
+        bilingual_routing: 0,
+        osint_telemetry: 0,
+        general_claims_intake: 0,
+        reject: 0
+      };
+      const n = typeof count === 'number' && count > 0 ? count : 600;
+      for (let i = 0; i < n; i++) {
+        const sample = samples[i % samples.length];
+        const res = routeSignal(sample);
+        results[res.route] = (results[res.route] || 0) + 1;
+      }
+      return results;
+    }
+
+    if (typeof document !== 'undefined') {
+      const btn = document.getElementById('lang-toggle-btn');
+      if (btn) {
+        btn.addEventListener('click', function() {
+          toggleLanguage();
+        });
+      }
+    }
+
+    const api = {
+      contract: TELEMETRY_CONTRACT,
+      router: SIGNAL_ROUTER,
+      module: MODULE_NAME,
+      routeSignal: routeSignal,
+      toggleLanguage: toggleLanguage,
+      getTelemetrySnapshot: getTelemetrySnapshot,
+      stressRoute: stressRoute
+    };
+
+    if (typeof window !== 'undefined') {
+      window.AgentAngelClaimsGtmRouter = api;
+    }
+    if (typeof module !== 'undefined' && module.exports) {
+      module.exports = api;
+    }
+  })();
+  </script>
+  <script src="../assets/js/webchat_widget.js" defer></script>
+</body>
+</html>

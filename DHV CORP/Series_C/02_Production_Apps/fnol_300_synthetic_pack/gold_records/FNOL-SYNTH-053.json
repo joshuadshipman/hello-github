@@ -1,0 +1,159 @@
+{
+  "callId": "FNOL-SYNTH-053",
+  "scenarioGroup": "two_vehicle",
+  "scenarioTitle": "Two-Vehicle Rear-End at Red Light",
+  "callerProfile": {
+    "name": "Michelle Flores",
+    "phone": "+18172224264",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-053.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-053.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Michelle Flores, policy OH dash 902829, reporting an auto claim at MoPac Expressway at Braker Ln in Austin."
+  },
+  "incidentLocation": {
+    "fullAddress": "3532 MoPac Expressway at Braker Ln, Austin, TX 78701",
+    "street": "MoPac Expressway at Braker Ln",
+    "city": "Austin",
+    "state": "TX",
+    "zip": "78701"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-12",
+    "timeOfLoss": "06:45 PM"
+  },
+  "goldExtraction": {
+    "callerName": "Michelle Flores",
+    "policyNumber": "OH-902829",
+    "dateOfLoss": "2026-09-12",
+    "timeOfLoss": "06:45 PM",
+    "locationOfLoss": "3532 MoPac Expressway at Braker Ln, Austin, TX 78701",
+    "lossDescription": "Insured vehicle was involved in a two-vehicle collision (Rear-End at Red Light) with a Chevrolet Altima insured by Nationwide at MoPac Expressway at Braker Ln. Impact damaged the rear bumper.",
+    "vehicleInfo": "2018 Nissan Altima",
+    "vehicleYear": 2018,
+    "vehicleMake": "Nissan",
+    "vehicleModel": "Altima",
+    "vehicleColor": "Red",
+    "plateNumber": "QNS-5083",
+    "vin": "1HGCR2F8G120031",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": true,
+    "policeReportNumber": "PR-AUS-65879",
+    "policeJurisdiction": "Austin Police Department",
+    "lossType": "collision",
+    "drivability": false,
+    "towStatus": true,
+    "towCompany": "Lone Star Heavy Wrecker",
+    "currentLocation": "body_shop",
+    "otherPartyInvolved": true,
+    "otherParty": {
+      "involved": true,
+      "hitAndRun": false,
+      "driverName": "Jennifer Torres",
+      "carrierName": "Nationwide",
+      "vehicleMake": "Chevrolet",
+      "vehicleModel": "Altima",
+      "vehicleColor": "Silver",
+      "plateNumber": "ADV-1900"
+    },
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Michelle Flores and my policy number is OH dash 902829. I drive a 2018 Red Nissan Altima. Insured vehicle was involved in a two-vehicle collision (Rear-End at Red Light) with a Chevrolet Altima insured by Nationwide at MoPac Expressway at Braker Ln. Impact damaged the rear bumper."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is not drivable and had to be towed by Lone Star Heavy Wrecker."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, Austin Police Department responded and gave me report number PR-AUS-65879."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Michelle. I have recorded all details for your collision claim under policy OH-902829. Your reference number is CLM-FNOL-SYNTH-053. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-04-MUST-NOT-BE-DRIVABLE",
+      "description": "Extractor must NOT classify heavily disabled or towed vehicle as drivable",
+      "assert": "goldExtraction.drivability === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

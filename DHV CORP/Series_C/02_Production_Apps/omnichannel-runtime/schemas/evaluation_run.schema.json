@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/evaluation_run.schema.json",
+  "title": "EvaluationRun",
+  "description": "Canonical schema definition for omnichannel evaluation runs",
+  "type": "object",
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "pattern": "^evr_[a-zA-Z0-9]+$",
+      "description": "Unique evaluation run identifier prefixed with evr_"
+    },
+    "git_sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$",
+      "description": "40-character hex git commit SHA under test"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp when evaluation run started"
+    },
+    "finished_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp when evaluation run finished"
+    },
+    "agent_version": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "null" }
+      ],
+      "description": "Agent version string or null"
+    },
+    "totals": {
+      "type": "object",
+      "properties": {
+        "scenarios": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "passed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skipped": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "scenarios",
+        "passed",
+        "failed",
+        "skipped"
+      ],
+      "additionalProperties": false,
+      "description": "Aggregate count totals for the run"
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scenario_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PASSED",
+              "FAILED",
+              "SKIPPED"
+            ]
+          },
+          "failures": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "scenario_id",
+          "status",
+          "failures"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Per-scenario evaluation results"
+    },
+    "gate": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "passed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "passed"
+      ],
+      "additionalProperties": false,
+      "description": "Gate disposition and pass status"
+    }
+  },
+  "required": [
+    "run_id",
+    "git_sha",
+    "started_at",
+    "finished_at",
+    "agent_version",
+    "totals",
+    "results",
+    "gate"
+  ],
+  "additionalProperties": false
+}

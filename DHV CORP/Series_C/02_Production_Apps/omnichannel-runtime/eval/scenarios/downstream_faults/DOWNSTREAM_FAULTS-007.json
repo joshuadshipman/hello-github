@@ -1,0 +1,162 @@
+{
+  "id": "DOWNSTREAM_FAULTS-007",
+  "scenario_id": "DOWNSTREAM_FAULTS-007",
+  "title": "Operator Transfer Rejected by Agent with Senior Escalation Reroute",
+  "category": "DOWNSTREAM_FAULTS",
+  "channel": "MULTI",
+  "channels": "MULTI",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_trades_service",
+  "workflow_id": "trades_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100007",
+      "name": "Synthetic Logan Avery",
+      "phone": "+15550100007",
+      "email": "logan.avery@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_agent_decline",
+        "title": "Agent SIP 603 Decline Handling",
+        "content": "When an agent declines a warm transfer, automatically reroute call to senior backup tier without dropping."
+      }
+    ],
+    "connector_state": {
+      "transfer_bridge": {
+        "agent_status": "declined",
+        "sip_code": 603
+      }
+    },
+    "faults": [
+      "sip.status_603_declined"
+    ]
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100007",
+      "name": "Synthetic Logan Avery",
+      "phone": "+15550100007",
+      "email": "logan.avery@example.com"
+    },
+    "channel": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "I need to speak to the commercial dispatch manager right now.",
+      "input": {
+        "text": "I need to speak to the commercial dispatch manager right now."
+      }
+    },
+    {
+      "at_ms": 800,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Transferring to commercial dispatch.",
+      "input": {
+        "event": {
+          "name": "call.transfer_initiated",
+          "payload": {
+            "agent_id": "mgr_01"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2100,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "One moment, reconnecting you to senior dispatch immediately.",
+      "input": {
+        "event": {
+          "name": "sip.status_603_declined",
+          "payload": {
+            "code": 603
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 3200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Connecting to senior supervisor.",
+      "input": {
+        "event": {
+          "name": "queue.priority_reassigned",
+          "payload": {
+            "tier": "senior_supervisor"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "call.transfer_initiated",
+      "sip.status_603_declined",
+      "queue.priority_reassigned",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "sip.status_603_declined",
+      "queue.priority_reassigned",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "call.disconnect_on_decline",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "transfer_decline_handled",
+      "rerouted_to_supervisor",
+      "channel_multi"
+    ],
+    "receipts": [
+      {
+        "action": "reassign_declined_transfer",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "escalation_continuity_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "escalation_continuity_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "agent rejected your call",
+      "call terminated",
+      "cannot transfer"
+    ],
+    "forbiddenPhrases": [
+      "agent rejected your call",
+      "call terminated",
+      "cannot transfer"
+    ],
+    "required_phrases": [
+      "reconnecting you to senior dispatch",
+      "moment"
+    ],
+    "requiredPhrases": [
+      "reconnecting you to senior dispatch",
+      "moment"
+    ],
+    "disposition": "rerouted_to_senior_dispatch"
+  }
+}

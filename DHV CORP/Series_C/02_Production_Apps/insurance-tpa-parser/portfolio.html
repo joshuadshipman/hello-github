@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Series D Enterprise Presentation Portfolio</title>
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #020806; /* Deep Obsidian */
+            --card-bg: rgba(18, 26, 23, 0.7);
+            --accent-blue: #2563eb;
+            --accent-sapphire: #1e40af;
+            --accent-emerald: #059669;
+            --accent-chrome: #94a3b8; /* Chrome & Silver */
+            --border-color: rgba(148, 163, 184, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --font-main: 'Plus Jakarta Sans', sans-serif;
+            --font-title: 'Outfit', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            padding: 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            gap: 3.5rem;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-family: var(--font-title);
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff, var(--accent-chrome));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        /* Section Styling */
+        .section-title {
+            font-family: var(--font-title);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-left: 4px solid var(--accent-blue);
+            padding-left: 1rem;
+        }
+
+        /* Infographic Area 1: 3-Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(37, 99, 235, 0.4);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-sapphire));
+        }
+
+        .product-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            color: var(--accent-blue);
+        }
+
+        .product-icon svg { width: 28px; height: 25px; }
+
+        .product-info h3 {
+            font-family: var(--font-title);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-info p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .pricing-tag {
+            background: rgba(37, 99, 235, 0.1);
+            border: 1px solid rgba(37, 99, 235, 0.25);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            color: #fff;
+        }
+
+        /* Infographic Area 2: GTM Funnel */
+        .gtm-flow {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .gtm-steps {
+            display: flex;
+            width: 100%;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .gtm-step {
+            flex: 1;
+            min-width: 220px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            position: relative;
+        }
+
+        .step-num {
+            width: 30px;
+            height: 30px;
+            background: var(--accent-blue);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            margin: 0 auto 0.5rem;
+        }
+
+        .gtm-step h4 { font-family: var(--font-title); font-size: 1.1rem; color: #fff; }
+        .gtm-step p { font-size: 0.85rem; color: var(--text-secondary); }
+
+        .arrow {
+            color: var(--accent-chrome);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .gtm-steps { flex-direction: column; }
+            .arrow { transform: rotate(90deg); margin: 0.5rem 0; }
+        }
+
+        /* Infographic Area 3: Security Topology Map */
+        .topology-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .topology-card { grid-template-columns: 1fr; }
+        }
+
+        .topology-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .topology-info h4 { font-family: var(--font-title); font-size: 1.4rem; color: #fff; }
+        .topology-info p { font-size: 1rem; color: var(--text-secondary); line-height: 1.5; }
+
+        .topology-bullet {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .bullet-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background-color: var(--accent-blue);
+            margin-top: 0.4rem;
+            flex-shrink: 0;
+        }
+
+        .bullet-text strong { color: #fff; display: block; margin-bottom: 0.15rem; }
+        .bullet-text span { font-size: 0.9rem; color: var(--text-secondary); }
+
+        /* SVG Topology Diagram */
+        .svg-container {
+            width: 100%;
+            height: 300px;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .topo-svg {
+            width: 90%;
+            height: 90%;
+        }
+
+        .btn-launch {
+            align-self: center;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-sapphire));
+            color: #fff;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-family: var(--font-title);
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(37,99,235,0.3);
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+        .btn-launch:active { transform: scale(0.98); }
+
+    </style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header class="header">
+            <h1>Series D Command Portfolio</h1>
+            <p>High-Security Standalone Enterprise Products & GTM Frameworks</p>
+        </header>
+
+        <!-- Section 1: 3-Product Spectrum -->
+        <section>
+            <h2 class="section-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+                The Enterprise Product Spectrum
+            </h2>
+            
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                    </div>
+                    <div class="product-info">
+                        <h3>1. Insurance TPA Parser</h3>
+                        <p>CPU-First ONNX neural engine that processes CCC ONE/Mitchell adjuster estimates locally, cross-referencing regional SQLite auction snapshots to prevent subrogation loss.</p>
+                    </div>
+                    <div class="pricing-tag">
+                        <span>License</span>
+                        <span>$75,000 + $3.5k/mo</span>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card" style="border-color: rgba(148, 163, 184, 0.1);">
+                    <div class="product-icon" style="color: var(--accent-emerald);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                    </div>
+                    <div class="product-info">
+                        <h3>2. Legal PI Medical Parser</h3>
+                        <p>Zero-Knowledge medical code extractor utilizing high-speed local NER to redact PHI/PII, proving 100% HIPAA compliance while automatically synthesizing CR-3 reports.</p>
+                    </div>
+                    <div class="pricing-tag" style="background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.25);">
+                        <span>License</span>
+                        <span>$60,000 + $2.5k/mo</span>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-icon" style="color: var(--accent-chrome);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    </div>
+                    <div class="product-info">
+                        <h3>3. Browser WASM Lead Suite</h3>
+                        <p>A zero-install client-side WebAssembly sandbox. Audits consumer leads and certificate consent, generating optimized localized AEO schemas for AI-search dominance.</p>
+                    </div>
+                    <div class="pricing-tag">
+                        <span>License</span>
+                        <span>$45,000 + $2k/mo</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: GTM Flow Chart Infographic -->
+        <section>
+            <h2 class="section-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                The B2B GTM "Historical Audit" Funnel
+            </h2>
+            
+            <div class="gtm-flow">
+                <p style="text-align: center; color: var(--text-secondary); max-width: 700px; margin-bottom: 1rem;">Our sales model completely bypasses corporate IT friction by using "Found Money" audits that prove undeniable ROI in under 10 minutes.</p>
+                <div class="gtm-steps">
+                    <div class="gtm-step">
+                        <div class="step-num">1</div>
+                        <h4>The Hook</h4>
+                        <p>Request 100 closed total-loss files from a TPA’s previous quarter under a zero-risk audit offer.</p>
+                    </div>
+                    <div class="arrow">➔</div>
+                    <div class="gtm-step">
+                        <div class="step-num">2</div>
+                        <h4>The Run</h4>
+                        <p>Process estimates locally in under 10 minutes using the CPU-first ONNX engine mapping regional indexes.</p>
+                    </div>
+                    <div class="arrow">➔</div>
+                    <div class="gtm-step">
+                        <div class="step-num">3</div>
+                        <h4>The Proof</h4>
+                        <p>Present a "Found-Money" audit report demonstrating $50k+ in missed subrogation leakage.</p>
+                    </div>
+                    <div class="arrow">➔</div>
+                    <div class="gtm-step" style="border-color: var(--accent-emerald); background: rgba(16, 185, 129, 0.02);">
+                        <div class="step-num" style="background: var(--accent-emerald);">4</div>
+                        <h4>The Close</h4>
+                        <p>Secure the $75k upfront perpetual license + $3.5k/mo recurring SLA agreement.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Topology Map -->
+        <section>
+            <h2 class="section-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                Technical Enclave Security Topology
+            </h2>
+
+            <div class="topology-card">
+                <div class="topology-info">
+                    <h4>How We Bulletproof Local Data</h4>
+                    <p>Corporate CISOs demand absolute network boundaries. We engineered our platform's connectivity flow to satisfy the strictest enterprise cybersecurity audits.</p>
+                    
+                    <div class="topology-bullet">
+                        <div class="bullet-dot"></div>
+                        <div class="bullet-text">
+                            <strong>CPU-First Isolation</strong>
+                            <span>Models run on standard CPU cores via ONNX. Zero external GPU ports or CUDA access paths are exposed.</span>
+                        </div>
+                    </div>
+
+                    <div class="topology-bullet">
+                        <div class="bullet-dot"></div>
+                        <div class="bullet-text">
+                            <strong>Offline Snapshot Sync</strong>
+                            <span>Comparable valuations are queried locally against a read-only database slice. Absolutely zero egress calls are made for vehicle files.</span>
+                        </div>
+                    </div>
+
+                    <div class="topology-bullet">
+                        <div class="bullet-dot"></div>
+                        <div class="bullet-text">
+                            <strong>Stateless Redacted Proxy</strong>
+                            <span>When querying third-party APIs (e.g. TrustedForm), all consumer PII is completely stripped locally, transmitting only secure cryptographic hashes.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SVG Security Flowchart Graphic -->
+                <div class="svg-container">
+                    <svg class="topo-svg" viewBox="0 0 400 200">
+                        <!-- Intranet Enclave Box -->
+                        <rect x="20" y="30" width="160" height="140" rx="10" fill="rgba(37,99,235,0.05)" stroke="var(--accent-blue)" stroke-width="1.5" />
+                        <text x="100" y="20" fill="var(--accent-blue)" font-size="10" font-weight="700" text-anchor="middle">CLIENT INTRANET ENCLAVE</text>
+                        <text x="100" y="55" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">Local Ingestion API</text>
+                        <text x="100" y="80" fill="var(--text-secondary)" font-size="9" text-anchor="middle">C++ ONNX Inference</text>
+                        
+                        <!-- Offline SQLite Cylinder -->
+                        <path d="M 60 115 C 60 110, 140 110, 140 115 V 145 C 140 150, 60 150, 60 145 Z" fill="none" stroke="var(--accent-chrome)" stroke-width="1.5" />
+                        <ellipse cx="100" cy="115" rx="40" ry="5" fill="none" stroke="var(--accent-chrome)" stroke-width="1.5" />
+                        <text x="100" y="133" fill="#fff" font-size="8" font-weight="600" text-anchor="middle">Offline SQLite DB</text>
+
+                        <!-- Cloud Gateway boundary line -->
+                        <line x1="220" y1="10" x2="220" y2="190" stroke="var(--border-color)" stroke-dasharray="4,4" />
+                        <text x="220" y="195" fill="var(--text-secondary)" font-size="8" text-anchor="middle">VPC Security Perimeter</text>
+
+                        <!-- Stateless Outbound Proxy -->
+                        <rect x="250" y="70" width="120" height="60" rx="8" fill="rgba(5,150,105,0.05)" stroke="var(--accent-emerald)" stroke-width="1.5" />
+                        <text x="310" y="90" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">Stateless Proxy</text>
+                        <text x="310" y="110" fill="var(--text-secondary)" font-size="8" text-anchor="middle">SHA-256 Hashed Queries</text>
+
+                        <!-- Arrows -->
+                        <line x1="180" y1="100" x2="250" y2="100" stroke="var(--accent-chrome)" stroke-width="1.5" marker-end="url(#arrow)" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Launcher -->
+            <a href="http://localhost:3030" target="_blank" class="btn-launch">Launch Interactive Parser Demo</a>
+        </section>
+
+    </div>
+
+</body>
+</html>

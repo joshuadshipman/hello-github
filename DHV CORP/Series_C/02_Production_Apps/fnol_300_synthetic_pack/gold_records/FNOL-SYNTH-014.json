@@ -1,0 +1,154 @@
+{
+  "callId": "FNOL-SYNTH-014",
+  "scenarioGroup": "two_vehicle",
+  "scenarioTitle": "Two-Vehicle T-Bone at Intersection",
+  "callerProfile": {
+    "name": "Christopher Jones",
+    "phone": "+18323243972",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-014.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-014.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Christopher Jones, policy IL dash 244597, reporting an auto claim at Bowen Rd at Park Row Dr in Arlington."
+  },
+  "incidentLocation": {
+    "fullAddress": "2608 Bowen Rd at Park Row Dr, Arlington, TX 76010",
+    "street": "Bowen Rd at Park Row Dr",
+    "city": "Arlington",
+    "state": "TX",
+    "zip": "76010"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-13",
+    "timeOfLoss": "06:00 PM"
+  },
+  "goldExtraction": {
+    "callerName": "Christopher Jones",
+    "policyNumber": "IL-244597",
+    "dateOfLoss": "2026-09-13",
+    "timeOfLoss": "06:00 PM",
+    "locationOfLoss": "2608 Bowen Rd at Park Row Dr, Arlington, TX 76010",
+    "lossDescription": "Insured vehicle was involved in a two-vehicle collision (T-Bone at Intersection) with a Toyota Silverado insured by State Farm at Bowen Rd at Park Row Dr. Impact damaged the driver side door.",
+    "vehicleInfo": "2019 Nissan Pathfinder",
+    "vehicleYear": 2019,
+    "vehicleMake": "Nissan",
+    "vehicleModel": "Pathfinder",
+    "vehicleColor": "Navy Blue",
+    "plateNumber": "CZQ-5196",
+    "vin": "1HGCR2F8X286219",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": true,
+    "policeReportNumber": "PR-ARL-93512",
+    "policeJurisdiction": "Arlington Police Department",
+    "lossType": "collision",
+    "drivability": true,
+    "towStatus": false,
+    "towCompany": "None",
+    "currentLocation": "home_driveway",
+    "otherPartyInvolved": true,
+    "otherParty": {
+      "involved": true,
+      "hitAndRun": false,
+      "driverName": "Joshua Johnson",
+      "carrierName": "State Farm",
+      "vehicleMake": "Toyota",
+      "vehicleModel": "Silverado",
+      "vehicleColor": "White",
+      "plateNumber": "ADV-8944"
+    },
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Christopher Jones and my policy number is IL dash 244597. I drive a 2019 Navy Blue Nissan Pathfinder. Insured vehicle was involved in a two-vehicle collision (T-Bone at Intersection) with a Toyota Silverado insured by State Farm at Bowen Rd at Park Row Dr. Impact damaged the driver side door."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is still drivable."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, Arlington Police Department responded and gave me report number PR-ARL-93512."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Christopher. I have recorded all details for your collision claim under policy IL-244597. Your reference number is CLM-FNOL-SYNTH-014. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "item_id": "TAIL-UAT-SERIESC-20260929-C5",
+  "swept_at": "2026-09-29T00:00:00Z",
+  "pages": [
+    {
+      "page": "index.html",
+      "console_errors": 0,
+      "image_mandate_gate": {
+        "cmd": "node _Shared/image_mandate_gate.js --page Series_C/02_Production_Apps/agentangel-io/index.html",
+        "pass": false,
+        "violations": [
+          "NO_8K_MASTER: assets/brand/hero_headset_halo_cutout.png served at 1024x1024; no >=7680px master exists",
+          "NO_8K_MASTER: assets/brand/hero_headset_halo_master_1024.png served at 1024x1024; no >=7680px master exists",
+          "NO_IMAGERY: 11 content sections and zero legal images"
+        ]
+      },
+      "brand_law_gate_flagship": { "cmd": "node _Shared/brand_law_gate.js --file <index.html> --tier flagship", "pass": true },
+      "brand_law_gate_tm": { "cmd": "node _Shared/brand_law_gate.js --tm <index.html>", "pass": true },
+      "surface_light": { "pass": true, "value": "--bg-surface: #EEF0F4" },
+      "type_law": { "pass": false, "expected": "Outfit/Inter", "found": "Barlow (display), Public Sans (body)" },
+      "no_price_hold": { "pass": true }
+    },
+    {
+      "page": "painting.html",
+      "console_errors": 0,
+      "image_mandate_gate": {
+        "cmd": "node _Shared/image_mandate_gate.js --page Series_C/02_Production_Apps/agentangel-io/painting.html",
+        "pass": false,
+        "violations": [
+          "NO_IMAGERY: 25 content sections and zero legal images"
+        ]
+      },
+      "brand_law_gate_flagship": { "cmd": "node _Shared/brand_law_gate.js --file <painting.html> --tier flagship", "pass": true },
+      "brand_law_gate_tm": { "cmd": "node _Shared/brand_law_gate.js --tm <painting.html>", "pass": true },
+      "surface_light": { "pass": true, "value": "--bg: #EEF0F4" },
+      "type_law": {
+        "pass": false,
+        "expected": "Outfit/Inter",
+        "found": "references Inter via ./assets/fonts/dhv-type.css, but that URL returns HTTP 404 (file missing) so Inter never loads",
+        "evidence": "curl -s -o /dev/null -w '%{http_code}' http://localhost:8931/assets/fonts/dhv-type.css -> 404; also ./favicon.svg -> 404"
+      },
+      "no_price_hold": { "pass": false, "evidence": "line 119: <h3>$4,200</h3>" }
+    }
+  ],
+  "ai_fix_queue_rows_filed": [
+    "TAIL-UAT-C5-IMGGATE-INDEX-01",
+    "TAIL-UAT-C5-IMGGATE-PAINTING-01",
+    "TAIL-UAT-C5-PRICE-PAINTING-01",
+    "TAIL-UAT-C5-BROKENASSET-PAINTING-01",
+    "TAIL-UAT-C5-FONTLAW-INDEX-01"
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/knowledge_source.schema.json",
+  "title": "KnowledgeSource",
+  "description": "Canonical schema definition for structured and unstructured knowledge sources",
+  "type": "object",
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "pattern": "^kns_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "Canonical knowledge source identifier prefixed with kns_"
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Tenant identifier owning this knowledge source"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable title or label for the knowledge source"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "STRUCTURED",
+        "UNSTRUCTURED"
+      ],
+      "description": "Category of knowledge data"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Monotonically increasing version number"
+    },
+    "effective_from": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp when this knowledge source becomes effective"
+    },
+    "expires_at": {
+      "description": "Optional ISO-8601 expiration timestamp or null if indefinite",
+      "oneOf": [
+        { "type": "string", "format": "date-time" },
+        { "type": "null" }
+      ]
+    },
+    "priority": {
+      "type": "integer",
+      "description": "Relative precedence priority for conflict resolution"
+    },
+    "permissions": {
+      "type": "object",
+      "description": "Access control and audience permissions",
+      "properties": {
+        "audiences": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "PUBLIC",
+              "VERIFIED_CUSTOMER",
+              "INTERNAL"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Permitted audiences authorized to receive knowledge citations"
+        }
+      },
+      "required": [
+        "audiences"
+      ],
+      "additionalProperties": false
+    },
+    "contains_protected_data": {
+      "type": "boolean",
+      "description": "Flag indicating whether source contains sensitive or protected information"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ACTIVE",
+        "RETIRED"
+      ],
+      "description": "Operational lifecycle status"
+    }
+  },
+  "required": [
+    "source_id",
+    "tenant_id",
+    "title",
+    "kind",
+    "version",
+    "effective_from",
+    "expires_at",
+    "priority",
+    "permissions",
+    "contains_protected_data",
+    "status"
+  ],
+  "additionalProperties": false
+}

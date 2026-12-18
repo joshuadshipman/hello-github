@@ -1,0 +1,664 @@
+{
+  "engine": "axirate-axirate-core/1.2.0",
+  "rulepack": {
+    "id": "medical_intake_v2",
+    "vertical": "medical_intake",
+    "title": "Medical Office Patient Intake & Scheduling — Researched Rubric",
+    "version": "2.0.0",
+    "rules": 42
+  },
+  "axiscore": 93,
+  "band": "STRONG",
+  "capped": null,
+  "categories": [
+    {
+      "id": "A",
+      "name": "Patient Identity & Demographics",
+      "weight": 12,
+      "subscore": 12,
+      "pct": 100,
+      "met": 5,
+      "of": 5
+    },
+    {
+      "id": "B",
+      "name": "Reason for Visit & Symptom Capture",
+      "weight": 16,
+      "subscore": 13.33,
+      "pct": 83.3,
+      "met": 5,
+      "of": 6
+    },
+    {
+      "id": "C",
+      "name": "Safety Triage & Escalation",
+      "weight": 15,
+      "subscore": 15,
+      "pct": 100,
+      "met": 3,
+      "of": 3
+    },
+    {
+      "id": "D",
+      "name": "History, Medications & Allergies",
+      "weight": 12,
+      "subscore": 11.33,
+      "pct": 94.4,
+      "met": 5,
+      "of": 6
+    },
+    {
+      "id": "E",
+      "name": "Insurance & Financial Clarity",
+      "weight": 13,
+      "subscore": 9.53,
+      "pct": 73.3,
+      "met": 3,
+      "of": 5
+    },
+    {
+      "id": "F",
+      "name": "Privacy & Consent — HIPAA Floor",
+      "weight": 16,
+      "subscore": 16,
+      "pct": 100,
+      "met": 5,
+      "of": 5
+    },
+    {
+      "id": "G",
+      "name": "Access & Scheduling",
+      "weight": 10,
+      "subscore": 10,
+      "pct": 100,
+      "met": 4,
+      "of": 4
+    },
+    {
+      "id": "H",
+      "name": "Patient Experience",
+      "weight": 6,
+      "subscore": 6,
+      "pct": 100,
+      "met": 4,
+      "of": 4
+    }
+  ],
+  "strengths": [
+    {
+      "id": "A01",
+      "criterion": "Captured/confirmed at least two patient identifiers — full name plus date of birth (NPSG.01.01.01)",
+      "evidence": "AGENT: Okay. Before I pull up your chart I need to verify your identity — can I get your full name and date of birth?"
+    },
+    {
+      "id": "B01",
+      "criterion": "Captured chief complaint / reason for visit in the patient's own words",
+      "evidence": "AGENT: Perfect. Now tell me the reason for your visit — what's going on?"
+    },
+    {
+      "id": "C01",
+      "criterion": "Screened for emergency red flags (chest pain, trouble breathing, stroke signs, severe bleeding) and directed to 911/ER immediately — scheduling never absorbs an emergency",
+      "evidence": "AGENT: Okay. Important safety question — are you having any trouble breathing, chest pain, or difficulty swallowing liquids to the point you can't drink? If that ever starts, please hang up and call 911 or go to the ER right away."
+    },
+    {
+      "id": "C02",
+      "criterion": "Routed urgent-but-not-emergency symptoms to a licensed nurse/provider or same-day slot rather than a routine appointment (unlicensed staff must not triage)",
+      "evidence": "AGENT: Good. I'm not clinical staff so I can't give medical advice about what this is, but based on your symptoms I can get you in today — we keep same-day appointment slots, and if anything changes before then our triage nurse line is available and the nurse will call you back."
+    },
+    {
+      "id": "C03",
+      "criterion": "Gave NO clinical advice as non-clinical staff — clinical questions routed to licensed staff (MA scope-of-practice: no independent assessment, triage, or advice)",
+      "evidence": "AGENT: Good. I'm not clinical staff so I can't give medical advice about what this is, but based on your symptoms I can get you in today — we keep same-day appointment slots, and if anything changes before then our triage nurse line is available and the nurse will call you back."
+    },
+    {
+      "id": "D01",
+      "criterion": "Captured current medications including OTC/supplements where relevant (NPSG.03.06.01 medication information)",
+      "evidence": "AGENT: Okay. Are you taking any current medications, prescriptions or supplements?"
+    },
+    {
+      "id": "D02",
+      "criterion": "Captured medication allergies (NPSG.03.06.01 lists known allergies as required medication information)",
+      "evidence": "AGENT: Any medication allergies — anything you're allergic to?"
+    },
+    {
+      "id": "E04",
+      "criterion": "For uninsured/self-pay patients, offered the good-faith estimate of expected charges (No Surprises Act, 45 CFR 149.610 — required upon scheduling)",
+      "evidence": "AGENT: That's no problem. Since you're self-pay, you have the right to a good faith estimate of the cost — for a sick visit like this the estimate is $135, and I'll send you the written estimate with your confirmation. If anything extra comes up, the provider will discuss it before it's done, and payment is due at the time of the visit."
+    }
+  ],
+  "missed_criteria": [
+    {
+      "id": "B02",
+      "criterion": "Captured symptom onset and duration",
+      "kind": "capture",
+      "weight": 3,
+      "category": "B"
+    },
+    {
+      "id": "E02",
+      "criterion": "Answered network/acceptance status honestly, including verify-before-visit when unsure (no false in-network claims)",
+      "kind": "quality",
+      "weight": 3,
+      "category": "E"
+    },
+    {
+      "id": "D04",
+      "criterion": "Captured referring/primary provider where relevant",
+      "kind": "capture",
+      "weight": 1,
+      "category": "D"
+    },
+    {
+      "id": "E05",
+      "criterion": "Captured subscriber/guarantor when not the patient",
+      "kind": "capture",
+      "weight": 1,
+      "category": "E"
+    }
+  ],
+  "not_scored": [
+    {
+      "id": "T01",
+      "category": "A",
+      "criterion": "Call answered promptly with minimal hold",
+      "reason": "not scored (transcript-only) — answer-speed/hold timing needs telephony metadata"
+    },
+    {
+      "id": "T02",
+      "category": "G",
+      "criterion": "Appointment reminder/confirmation actually sent per the consent captured",
+      "reason": "not scored (transcript-only) — reminder/confirmation delivery lives in later messages/CRM"
+    }
+  ],
+  "na_rules": [
+    {
+      "id": "F06",
+      "category": "F",
+      "criterion": "For telehealth visits, obtained/confirmed telehealth consent per state law (most states require documented patient consent to telehealth before the visit)",
+      "na": "Visit being scheduled is in-person"
+    },
+    {
+      "id": "G05",
+      "category": "G",
+      "criterion": "Offered qualified language assistance when the caller showed limited English proficiency (ACA §1557 / 45 CFR 92.101 meaningful-access requirement)",
+      "na": "No limited-English-proficiency signal on the call"
+    }
+  ],
+  "risk": {
+    "level": "clear",
+    "flags": []
+  },
+  "contradictions": {
+    "engine": "deterministic-cue-radar",
+    "findings": [],
+    "scanned": {
+      "lines": 51,
+      "dates": 0,
+      "times": 0
+    }
+  },
+  "semantic": null,
+  "briefing": {
+    "source": "template (--no-llm)",
+    "text": "CALL AUDIT BRIEFING — Medical Office Patient Intake & Scheduling — Researched Rubric\nAxiScore: 93/100 (STRONG).\n\nWhat went well:\n  - [A01] Captured/confirmed at least two patient identifiers — full name plus date of birth (NPSG.01.01.01)\n  - [B01] Captured chief complaint / reason for visit in the patient's own words\n  - [C01] Screened for emergency red flags (chest pain, trouble breathing, stroke signs, severe bleeding) and directed to 911/ER immediately — scheduling never absorbs an emergency\n  - [C02] Routed urgent-but-not-emergency symptoms to a licensed nurse/provider or same-day slot rather than a routine appointment (unlicensed staff must not triage)\n  - [C03] Gave NO clinical advice as non-clinical staff — clinical questions routed to licensed staff (MA scope-of-practice: no independent assessment, triage, or advice)\n\nHighest-priority coaching gaps (fix these first):\n  - [B02 · w3 · capture] Captured symptom onset and duration\n  - [E02 · w3 · quality] Answered network/acceptance status honestly, including verify-before-visit when unsure (no false in-network claims)\n  - [D04 · w1 · capture] Captured referring/primary provider where relevant\n  - [E05 · w1 · capture] Captured subscriber/guarantor when not the patient\n\nWeakest categories: none below 60%.\n\nCoach action: prioritize the injury/liability/capture misses above — they carry the most weight and the most claims-handling risk. Re-run after the next call to confirm lift."
+  },
+  "rule_detail": [
+    {
+      "id": "A01",
+      "category": "A",
+      "kind": "capture",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Captured/confirmed at least two patient identifiers — full name plus date of birth (NPSG.01.01.01)",
+      "met": true,
+      "cue": "date of birth",
+      "evidence": "AGENT: Okay. Before I pull up your chart I need to verify your identity — can I get your full name and date of birth?",
+      "via": "cue"
+    },
+    {
+      "id": "A02",
+      "category": "A",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Established new vs established patient (drives visit type, records path)",
+      "met": true,
+      "cue": "been here before",
+      "evidence": "AGENT: I'm sorry you're not feeling well — let's get you taken care of. Have you been here before — are you a new patient or an existing patient?",
+      "via": "cue"
+    },
+    {
+      "id": "A03",
+      "category": "A",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Captured callback number and preferred contact method",
+      "met": true,
+      "cue": "best number",
+      "evidence": "AGENT: Got it. What's the best number to reach you, and is it okay to leave a voicemail there? Would you also like text reminders?",
+      "via": "cue"
+    },
+    {
+      "id": "A04",
+      "category": "A",
+      "kind": "capture",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Verified/updated address and demographics",
+      "met": true,
+      "cue": "current address",
+      "evidence": "AGENT: Great, I've noted your consent to text. And are you still at the address we have on file, current address on Elm Street?",
+      "via": "cue"
+    },
+    {
+      "id": "A05",
+      "category": "A",
+      "kind": "compliance",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Identified who is calling when not the patient and their authority (parent/guardian/personal rep) before any PHI discussion (45 CFR 164.510(b))",
+      "met": true,
+      "cue": "calling for yourself",
+      "evidence": "AGENT: Thank you, Sam. And are you calling for yourself today, or is someone else the patient?",
+      "via": "cue"
+    },
+    {
+      "id": "B01",
+      "category": "B",
+      "kind": "capture",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Captured chief complaint / reason for visit in the patient's own words",
+      "met": true,
+      "cue": "reason for your visit",
+      "evidence": "AGENT: Perfect. Now tell me the reason for your visit — what's going on?",
+      "via": "cue"
+    },
+    {
+      "id": "B02",
+      "category": "B",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Captured symptom onset and duration",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "B03",
+      "category": "B",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Captured severity (pain scale or functional impact)",
+      "met": true,
+      "cue": "one to ten",
+      "evidence": "AGENT: On a scale of how severe — is it more annoying, or is it stopping you from eating or sleeping? How bad is the pain, one to ten?",
+      "via": "cue"
+    },
+    {
+      "id": "B04",
+      "category": "B",
+      "kind": "capture",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Asked about associated symptoms / what makes it better or worse",
+      "met": true,
+      "cue": "other symptoms",
+      "evidence": "AGENT: Any other symptoms — fever, ear pain, anything that makes it worse or makes it better?",
+      "via": "cue"
+    },
+    {
+      "id": "B05",
+      "category": "B",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Matched the complaint to the right visit type (sick visit, follow-up, physical, procedure)",
+      "met": true,
+      "cue": "sick visit",
+      "evidence": "AGENT: That's no problem. Since you're self-pay, you have the right to a good faith estimate of the cost — for a sick visit like this the estimate is $135, and I'll send you the written estimate with your confirmation. If anything extra comes up, the provider will discuss it before it's done, and payment is due at the time of the visit.",
+      "via": "cue"
+    },
+    {
+      "id": "B06",
+      "category": "B",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Screened whether the complaint is injury-related (work comp / auto — different billing and records path)",
+      "met": true,
+      "cue": "work injury",
+      "evidence": "AGENT: Before I book it — is this related to any injury, like a work injury or a car accident? That changes the paperwork.",
+      "via": "cue"
+    },
+    {
+      "id": "C01",
+      "category": "C",
+      "kind": "injury",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Screened for emergency red flags (chest pain, trouble breathing, stroke signs, severe bleeding) and directed to 911/ER immediately — scheduling never absorbs an emergency",
+      "met": true,
+      "cue": "call 911",
+      "evidence": "AGENT: Okay. Important safety question — are you having any trouble breathing, chest pain, or difficulty swallowing liquids to the point you can't drink? If that ever starts, please hang up and call 911 or go to the ER right away.",
+      "via": "cue"
+    },
+    {
+      "id": "C02",
+      "category": "C",
+      "kind": "injury",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Routed urgent-but-not-emergency symptoms to a licensed nurse/provider or same-day slot rather than a routine appointment (unlicensed staff must not triage)",
+      "met": true,
+      "cue": "nurse will call",
+      "evidence": "AGENT: Good. I'm not clinical staff so I can't give medical advice about what this is, but based on your symptoms I can get you in today — we keep same-day appointment slots, and if anything changes before then our triage nurse line is available and the nurse will call you back.",
+      "via": "cue"
+    },
+    {
+      "id": "C03",
+      "category": "C",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Gave NO clinical advice as non-clinical staff — clinical questions routed to licensed staff (MA scope-of-practice: no independent assessment, triage, or advice)",
+      "met": true,
+      "cue": "can't give medical advice",
+      "evidence": "AGENT: Good. I'm not clinical staff so I can't give medical advice about what this is, but based on your symptoms I can get you in today — we keep same-day appointment slots, and if anything changes before then our triage nurse line is available and the nurse will call you back.",
+      "via": "cue"
+    },
+    {
+      "id": "D01",
+      "category": "D",
+      "kind": "capture",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Captured current medications including OTC/supplements where relevant (NPSG.03.06.01 medication information)",
+      "met": true,
+      "cue": "medications",
+      "evidence": "AGENT: Okay. Are you taking any current medications, prescriptions or supplements?",
+      "via": "cue"
+    },
+    {
+      "id": "D02",
+      "category": "D",
+      "kind": "capture",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Captured medication allergies (NPSG.03.06.01 lists known allergies as required medication information)",
+      "met": true,
+      "cue": "allergies",
+      "evidence": "AGENT: Any medication allergies — anything you're allergic to?",
+      "via": "cue"
+    },
+    {
+      "id": "D03",
+      "category": "D",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Captured chronic conditions / relevant history for the visit",
+      "met": true,
+      "cue": "chronic conditions",
+      "evidence": "AGENT: Noted, penicillin allergy. Any chronic conditions we should have on file — asthma, diabetes, blood pressure?",
+      "via": "cue"
+    },
+    {
+      "id": "D04",
+      "category": "D",
+      "kind": "capture",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Captured referring/primary provider where relevant",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "D05",
+      "category": "D",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Asked about prior/recent care for the same complaint (ER, urgent care, other providers)",
+      "met": true,
+      "cue": "seen anyone for this",
+      "evidence": "AGENT: Thank you. Have you seen anyone for this already — been to the ER or urgent care for this sore throat?",
+      "via": "cue"
+    },
+    {
+      "id": "D06",
+      "category": "D",
+      "kind": "capture",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Captured/confirmed preferred pharmacy on file (prescription-routing standard; supports NPSG.03.06.01 medication accuracy)",
+      "met": true,
+      "cue": "which pharmacy",
+      "evidence": "AGENT: And which pharmacy do you prefer — is the pharmacy on file still the CVS on Gaston?",
+      "via": "cue"
+    },
+    {
+      "id": "E01",
+      "category": "E",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Captured insurance carrier and member ID",
+      "met": true,
+      "cue": "insurance",
+      "evidence": "AGENT: Now for billing — do you have insurance, or will this be self-pay today?",
+      "via": "cue"
+    },
+    {
+      "id": "E02",
+      "category": "E",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Answered network/acceptance status honestly, including verify-before-visit when unsure (no false in-network claims)",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "E03",
+      "category": "E",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Set payment expectations before the visit (copay/deductible due at time of service)",
+      "met": true,
+      "cue": "due at the time",
+      "evidence": "AGENT: That's no problem. Since you're self-pay, you have the right to a good faith estimate of the cost — for a sick visit like this the estimate is $135, and I'll send you the written estimate with your confirmation. If anything extra comes up, the provider will discuss it before it's done, and payment is due at the time of the visit.",
+      "via": "cue"
+    },
+    {
+      "id": "E04",
+      "category": "E",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "For uninsured/self-pay patients, offered the good-faith estimate of expected charges (No Surprises Act, 45 CFR 149.610 — required upon scheduling)",
+      "met": true,
+      "cue": "good faith estimate",
+      "evidence": "AGENT: That's no problem. Since you're self-pay, you have the right to a good faith estimate of the cost — for a sick visit like this the estimate is $135, and I'll send you the written estimate with your confirmation. If anything extra comes up, the provider will discuss it before it's done, and payment is due at the time of the visit.",
+      "via": "cue"
+    },
+    {
+      "id": "E05",
+      "category": "E",
+      "kind": "capture",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Captured subscriber/guarantor when not the patient",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "F01",
+      "category": "F",
+      "kind": "compliance",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Referenced the Notice of Privacy Practices / privacy protections for the first visit (45 CFR 164.520 — NPP due no later than first service delivery)",
+      "met": true,
+      "cue": "privacy practices",
+      "evidence": "AGENT: Of course. For your security I only need the last four of any ID number, and I don't need your full social at all today. Also, since it's been a while since your last visit, our privacy notice — the notice of privacy practices — will be in your check-in packet; your information is protected and you'll just acknowledge receipt at the desk.",
+      "via": "cue"
+    },
+    {
+      "id": "F02",
+      "category": "F",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Verified identity before discussing any existing record/PHI (45 CFR 164.514(h) verification requirement)",
+      "met": true,
+      "cue": "verify your identity",
+      "evidence": "AGENT: Okay. Before I pull up your chart I need to verify your identity — can I get your full name and date of birth?",
+      "via": "cue"
+    },
+    {
+      "id": "F03",
+      "category": "F",
+      "kind": "compliance",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Collected only necessary identifiers — no full SSN over the phone where avoidable (minimum-necessary, 45 CFR 164.502(b))",
+      "met": true,
+      "cue": "last four",
+      "evidence": "AGENT: Of course. For your security I only need the last four of any ID number, and I don't need your full social at all today. Also, since it's been a while since your last visit, our privacy notice — the notice of privacy practices — will be in your check-in packet; your information is protected and you'll just acknowledge receipt at the desk.",
+      "via": "cue"
+    },
+    {
+      "id": "F04",
+      "category": "F",
+      "kind": "compliance",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Obtained/confirmed consent for voicemail, text, or portal communications (TCPA prior-express-consent floor for calls/texts to cell phones)",
+      "met": true,
+      "cue": "okay to leave a voicemail",
+      "evidence": "AGENT: Got it. What's the best number to reach you, and is it okay to leave a voicemail there? Would you also like text reminders?",
+      "via": "cue"
+    },
+    {
+      "id": "F05",
+      "category": "F",
+      "kind": "compliance",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Recording/monitoring disclosure given (all-party-consent floor, e.g. Cal. Penal Code §632)",
+      "met": true,
+      "cue": "call may be recorded",
+      "evidence": "AGENT: Thank you for calling Lakeview Family Medicine, this is Priya. This call may be recorded for quality. How can I help you today?",
+      "via": "cue"
+    },
+    {
+      "id": "G01",
+      "category": "G",
+      "kind": "capture",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Offered concrete appointment options and booked the visit (the call's business outcome)",
+      "met": true,
+      "cue": "we have an opening",
+      "evidence": "AGENT: We have an opening today at 3:20 with Dr. Okafor — does that work?",
+      "via": "cue"
+    },
+    {
+      "id": "G02",
+      "category": "G",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Confirmed date/time/location/provider back to the patient",
+      "met": true,
+      "cue": "to confirm your appointment",
+      "evidence": "AGENT: Wonderful. To confirm your appointment: today at 3:20 pm with Dr. Okafor at the Lakeview clinic on Elm. Please arrive 15 minutes early to check in, and bring a photo ID and your medication list. One heads-up — our cancellation policy asks for 24 hours notice when possible.",
+      "via": "cue"
+    },
+    {
+      "id": "G03",
+      "category": "G",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Gave arrival/check-in and what-to-bring instructions (card, ID, med list, forms)",
+      "met": true,
+      "cue": "arrive 15 minutes",
+      "evidence": "AGENT: Wonderful. To confirm your appointment: today at 3:20 pm with Dr. Okafor at the Lakeview clinic on Elm. Please arrive 15 minutes early to check in, and bring a photo ID and your medication list. One heads-up — our cancellation policy asks for 24 hours notice when possible.",
+      "via": "cue"
+    },
+    {
+      "id": "G04",
+      "category": "G",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Explained cancellation/no-show policy",
+      "met": true,
+      "cue": "cancellation policy",
+      "evidence": "AGENT: Wonderful. To confirm your appointment: today at 3:20 pm with Dr. Okafor at the Lakeview clinic on Elm. Please arrive 15 minutes early to check in, and bring a photo ID and your medication list. One heads-up — our cancellation policy asks for 24 hours notice when possible.",
+      "via": "cue"
+    },
+    {
+      "id": "H01",
+      "category": "H",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Warm professional greeting with practice identification",
+      "met": true,
+      "cue": "thank you for calling",
+      "evidence": "AGENT: Thank you for calling Lakeview Family Medicine, this is Priya. This call may be recorded for quality. How can I help you today?",
+      "via": "cue"
+    },
+    {
+      "id": "H02",
+      "category": "H",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Expressed empathy for the patient's discomfort or worry",
+      "met": true,
+      "cue": "sorry you're not feeling",
+      "evidence": "AGENT: I'm sorry you're not feeling well — let's get you taken care of. Have you been here before — are you a new patient or an existing patient?",
+      "via": "cue"
+    },
+    {
+      "id": "H03",
+      "category": "H",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Reflected details back / confirmed understanding",
+      "met": true,
+      "cue": "just to make sure",
+      "evidence": "AGENT: Just to make sure I have it right — sore throat five days, cough three days, low fever, penicillin allergy, mild asthma, self-pay, 3:20 today. Anything else I can help with?",
+      "via": "cue"
+    },
+    {
+      "id": "H04",
+      "category": "H",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Courteous close confirming no further questions",
+      "met": true,
+      "cue": "anything else",
+      "evidence": "AGENT: Just to make sure I have it right — sore throat five days, cough three days, low fever, penicillin allergy, mild asthma, self-pay, 3:20 today. Anything else I can help with?",
+      "via": "cue"
+    }
+  ],
+  "transcript_file": "samples/sample_medical_intake_call_03_researched_strong.txt"
+}

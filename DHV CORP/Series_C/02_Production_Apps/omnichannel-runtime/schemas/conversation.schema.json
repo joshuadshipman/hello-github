@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/conversation.schema.json",
+  "title": "Conversation",
+  "description": "Canonical schema definition for conversation record in omnichannel runtime",
+  "type": "object",
+  "required": [
+    "conversation_id",
+    "tenant_id",
+    "customer_id",
+    "channel",
+    "status",
+    "priority",
+    "created_at",
+    "updated_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "conversation_id": {
+      "type": "string",
+      "pattern": "^conv_[a-zA-Z0-9]+$",
+      "description": "Unique conversation identifier prefixed with conv_"
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Owning tenant identifier"
+    },
+    "customer_id": {
+      "type": "string",
+      "pattern": "^cus_[a-zA-Z0-9]+$",
+      "description": "Associated customer record ID prefixed with cus_"
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "PHONE",
+        "SMS",
+        "CHAT",
+        "WHATSAPP",
+        "EMAIL"
+      ],
+      "description": "Communication channel"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "OPEN",
+        "PENDING",
+        "RESOLVED",
+        "CLOSED"
+      ],
+      "description": "Lifecycle state of the conversation"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "LOW",
+        "NORMAL",
+        "HIGH",
+        "URGENT"
+      ],
+      "description": "Conversation priority level"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

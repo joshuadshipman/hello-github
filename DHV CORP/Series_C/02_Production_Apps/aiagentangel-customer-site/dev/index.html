@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIAgentAngel.com/dev — 6-Phase P&amp;C Claims Lifecycle Tools &amp; Enterprise Contract Funnel</title>
+  <meta name="description" content="Dedicated AIAgentAngel.com/dev hub housing all 14 Insurance Claims, TPA Multi-Carrier QA, Pre-Pay Compliance, FNOL Triage/Coding, PPO Medical Bill/SIU Scrubbing, Mailroom OCR/DMS, Escheatment, Positive-Pay, Subrogation, Total Loss, and Legal PI Demand tools.">
+  <style>
+    :root { --midnight:#0F1E4A; --navy:#172554; --periwinkle:#4F6BD8; --periwinkle-light:#93ADFF; --emerald:#10B981; --amber:#F59E0B; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body { max-width:100%; overflow-x:hidden; }
+    body { background:var(--midnight); color:#F8FAFC; font-family:'Public Sans',system-ui,sans-serif; line-height:1.5; padding-bottom:4rem; }
+    header { background:#0B1536; border-bottom:2px solid var(--periwinkle); padding:1.15rem 2rem; }
+    .wrap { max-width:1440px; margin:0 auto; padding:0 1.5rem; }
+    h1, h2, h3 { font-family:'Barlow',sans-serif; }
+    .banner { background:rgba(79,107,216,0.18); border-left:4px solid #34D399; padding:0.9rem 1.2rem; border-radius:6px; margin:1.15rem 0; font-size:0.92rem; }
+    .kpi-strip { display:grid; grid-template-columns:repeat(6,1fr); gap:0.8rem; margin-bottom:1.4rem; }
+    @media (max-width:1080px) { .kpi-strip { grid-template-columns:repeat(3,1fr); } }
+    @media (max-width:640px) { .kpi-strip { grid-template-columns:repeat(2,1fr); } }
+    .kpi { background:var(--navy); border:1px solid #3B5598; border-top:3px solid var(--periwinkle); border-radius:8px; padding:0.85rem; }
+    .kpi .num { font-family:'Barlow',sans-serif; font-size:1.55rem; font-weight:800; color:#fff; }
+    .kpi .lbl { font-size:0.75rem; color:#CBD5E1; margin-top:0.15rem; }
+    .section-box { background:var(--navy); border:1px solid #3B5598; border-radius:10px; padding:1.25rem; margin-bottom:1.5rem; overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; margin-top:0.75rem; }
+    th, td { text-align:left; padding:0.65rem 0.7rem; border-bottom:1px solid #2A3F7E; font-size:0.82rem; vertical-align:top; }
+    th { color:#93ADFF; background:#0B1536; font-size:0.77rem; text-transform:uppercase; letter-spacing:0.04em; }
+    .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.15rem; }
+    @media (max-width:960px) { .grid { grid-template-columns:1fr; } }
+    .tool-card { background:var(--navy); border:1px solid #3B5598; border-radius:10px; padding:1.25rem; display:flex; flex-direction:column; gap:0.75rem; }
+    .tool-card h3 { font-size:1.18rem; color:#fff; }
+    .desc { font-size:0.86rem; color:#E2E8F0; background:#0B1536; padding:0.7rem; border-radius:6px; border:1px solid #2A3F7E; }
+    .meta-box { font-size:0.79rem; color:#CBD5E1; display:flex; flex-direction:column; gap:0.3rem; }
+    .badge, .pill { display:inline-block; padding:0.2rem 0.55rem; border-radius:4px; font-size:0.7rem; font-weight:700; text-transform:uppercase; margin-right:0.35rem; }
+    .btn-bar { display:flex; flex-wrap:wrap; gap:0.45rem; margin-top:auto; padding-top:0.4rem; }
+    .btn-main { background:var(--periwinkle); color:#fff; text-decoration:none; padding:0.45rem 0.85rem; border-radius:6px; font-size:0.8rem; font-weight:700; }
+    .btn-sub { background:#0B1536; border:1px solid #3B5598; color:#CBD5E1; text-decoration:none; padding:0.42rem 0.65rem; border-radius:6px; font-size:0.75rem; }
+    .nav-pills { display:flex; gap:0.5rem; flex-wrap:wrap; }
+    .nav-pills a { color:#93ADFF; text-decoration:none; font-size:0.8rem; background:#172554; border:1px solid #3B5598; padding:0.35rem 0.7rem; border-radius:5px; font-weight:600; }
+    .roi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:0.75rem; margin-top:0.75rem; align-items:stretch; }
+    @media (max-width:960px) { .roi-grid { grid-template-columns:repeat(2,1fr); } }
+    .roi-grid > div { display:flex; flex-direction:column; justify-content:space-between; }
+    .roi-grid label { display:block; font-size:0.74rem; font-weight:700; color:#CBD5E1; margin-bottom:0.25rem; }
+    .roi-grid input, .roi-grid select { width:100%; height:38px; background:#0B1536; border:1px solid #3B5598; color:#fff; padding:0.45rem 0.6rem; border-radius:6px; font-size:0.86rem; margin-top:auto; }
+    .roi-out { display:grid; grid-template-columns:repeat(3,1fr); gap:0.75rem; margin-top:0.85rem; }
+    @media (max-width:860px) { .roi-out { grid-template-columns:1fr; } }
+    .roi-stat { background:#0B1536; border:1px solid #3B5598; border-radius:8px; padding:0.75rem; }
+    .roi-stat .v { font-size:1.3rem; font-weight:800; color:#34D399; }
+    .roi-stat .k { font-size:0.74rem; color:#CBD5E1; }
+  </style>
+<link rel="preload" href="../assets/fonts/Barlow-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/PublicSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<style id="claims-3viewport-production-shield-2026">
+
+  /* Self-Hosted Barlow & Public Sans Typography Lock (Preloaded + Zero-CLS font-display: optional) */
+  @font-face {
+    font-family: 'Barlow';
+    src: url('../assets/fonts/Barlow-Bold.woff2') format('woff2');
+    font-weight: 700 900;
+    font-style: normal;
+    font-display: optional;
+  }
+  @font-face {
+    font-family: 'Barlow';
+    src: url('../assets/fonts/Barlow-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: optional;
+  }
+  @font-face {
+    font-family: 'Public Sans';
+    src: url('../assets/fonts/PublicSans-Variable.woff2') format('woff2');
+    font-weight: 400 800;
+    font-style: normal;
+    font-display: optional;
+  }
+  /* Natural Aspect-Ratio & Anti-Distortion Lock Across All Viewports */
+  img[width][height] { height: auto; max-width: 100%; }
+  .vsc-img-wrap { height: auto !important; aspect-ratio: auto !important; background: #091330 !important; }
+  .vsc-img-wrap img { width: 100% !important; height: auto !important; object-fit: contain !important; display: block !important; }
+  .flip-banner { width: 100% !important; height: auto !important; max-height: 220px !important; object-fit: contain !important; background: #091330 !important; }
+  .p-media-img, .dw-thumb, .gtka-st3-img, .pom-card img { height: auto !important; object-fit: contain !important; }
+  img[src*="INFOGRAPHIC_"], img[src*="POMELLI_"] { object-fit: contain !important; background: #091330 !important; }
+  .table-scroll-wrap { width: 100% !important; max-width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
+  .aa-locked-banner { flex-wrap: wrap !important; height: auto !important; min-height: 0 !important; max-height: none !important; padding: 10px 16px !important; gap: 8px !important; max-width: 100% !important; box-sizing: border-box !important; }
+  .aa-locked-nav { flex-wrap: wrap !important; gap: 6px !important; max-width: 100% !important; }
+  #spatial-tour-anchor { perspective: none !important; isolation: isolate !important; }
+  #spatial-tour-anchor > div[style*="top:12px"] { z-index: 80 !important; transform: none !important; pointer-events: auto !important; }
+  #gtka-hud-telemetry-bar { z-index: 75 !important; transform: none !important; }
+  #gtka-spatial-stage { z-index: 1 !important; overflow: hidden !important; perspective: 1400px !important; isolation: isolate !important; }
+  #demo-5stage-bar { position: relative !important; z-index: 50 !important; }
+  #claims-demo-walkthrough-zui { overflow: hidden !important; max-width: 100% !important; }
+  #claims-demo-walkthrough-zui .demo-5stage-grid { position: relative !important; z-index: 1 !important; transform: none !important; }
+
+  /* WCAG 2.2 AA Keyboard Focus-Visible Ring & Prefers-Reduced-Motion Safety */
+  a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid #6EE7B7 !important;
+    outline-offset: 2px !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Header Wrap Breakpoint (<= 1240px: Prevents 1100px+ nowrap header from zooming out Mobile/Tablet viewports) */
+  @media screen and (max-width: 1240px) {
+    header, .locked-banner-dark, .aa-locked-banner, .top-header, .top-nav, .site-header, .top-banner, .app-topbar, .top-navbar,
+    .banner-bar-light, .banner-bar-dark, .subpage-header-bar,
+    [style*="position:sticky"], [style*="position: sticky"] {
+      position: relative !important;
+      top: auto !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      padding: 10px 14px !important;
+      flex-wrap: wrap !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      gap: 8px !important;
+    }
+    .header-inner, .lb-nav-cluster, .nav-cluster, .nav-row, .nav-links, .nav-bar, .topbar-right, .demo-tabs-group, .nav-pills {
+      flex-wrap: wrap !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      gap: 6px !important;
+      justify-content: flex-start !important;
+    }
+    .lb-nav-pill, .lb-home-pill, .lb-lang-pill, .lb-cta-demo, .nav-btn, .nav-pill, .slide-tab, .home-btn {
+      height: auto !important;
+      min-height: 34px !important;
+      max-height: none !important;
+      padding: 5px 9px !important;
+      white-space: normal !important;
+    }
+  }
+
+  /* Tablet (768x1024) & Mobile (390x844) Full-Width Responsive Layout Lock */
+  @media screen and (max-width: 1060px) {
+    html, body {
+      width: 100% !important;
+      max-width: 100% !important;
+      overflow-x: clip !important;
+    }
+    main, .page-shell, .page-wrap, .container, .deck-shell, .wrap {
+      width: 100% !important;
+      max-width: 100% !important;
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+      box-sizing: border-box !important;
+    }
+    .hero-merged-card {
+      display: flex !important;
+      flex-direction: column !important;
+      min-height: auto !important;
+      padding: 18px 14px !important;
+      gap: 14px !important;
+    }
+    .hero-merged-gradient { display: none !important; }
+    .hero-merged-claims-scene {
+      position: relative !important;
+      top: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      left: auto !important;
+      width: 100% !important;
+      height: auto !important;
+      order: 2 !important;
+      border-radius: 12px !important;
+      overflow: hidden !important;
+      background: #091330 !important;
+      border: 1.5px solid rgba(147, 173, 255, 0.38) !important;
+      margin: 6px 0 0 0 !important;
+      pointer-events: auto !important;
+    }
+    .hero-merged-claims-scene img, .hero-merged-claims-scene video {
+      width: 100% !important;
+      height: auto !important;
+      max-height: none !important;
+      object-fit: contain !important;
+    }
+    .hero-content-grid {
+      order: 1 !important;
+      grid-template-columns: 1fr !important;
+      width: 100% !important;
+      gap: 10px !important;
+    }
+    .hero-content-grid > div:empty { display: none !important; }
+    .hero-2col, .matrix-2col, .matrix-split-grid, .visual-cards-3,
+    .portal-3col-cockpit, .portal-3col-cockpit.opt-2-grid, .portal-3col-cockpit.opt-3-grid,
+    .two-col, .svg-dual-grid, .above-fold-2col-grid, .login-split-container, .auth-Dual-cards,
+    .pomelli-gallery-grid, .exec-ceo-2col, .shorts-3col-grid, .hiw-6flip-grid, .pi-3col-grid,
+    .flip-grid, .flip-groups-grid, .flip-groups-grid.single-pillar-mode,
+    #subpage-axirate-dashboard-and-axi-diagram, .report-grid {
+      display: grid !important;
+      grid-template-columns: 1fr !important;
+      gap: 14px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    .hero-2col > *, .matrix-2col > *, .matrix-split-grid > *, .visual-cards-3 > *,
+    .portal-3col-cockpit > *, .two-col > *, .svg-dual-grid > *, .above-fold-2col-grid > *,
+    .login-split-container > *, .auth-Dual-cards > *, .pomelli-gallery-grid > *,
+    .exec-ceo-2col > *, .shorts-3col-grid > *, .hiw-6flip-grid > *, .pi-3col-grid > *,
+    .midnight-card, .slate-card, .card, .hero-panel, .tool-card, .p-col-card, .diag-card {
+      min-width: 0 !important;
+      max-width: 100% !important;
+      grid-column: 1 / -1 !important;
+      grid-row: auto !important;
+      box-sizing: border-box !important;
+    }
+    .hero-fold-card {
+      min-height: auto !important;
+      margin-bottom: 18px !important;
+      padding: 16px 14px !important;
+    }
+    .slide-panel {
+      height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+      padding: 16px 14px !important;
+    }
+    .eyebrow-badge, .eyebrow-pill, .brand-motto, .lb-tagline-row, .always-line, .brand-tagline, .tagline-single-line,
+    .top-nav-main, .brand-cluster, .brand-title-line, .brand-domain-sub,
+    .brand-lockup, .brand-wordmark-row, .tagline-row-light, .tagline-row-dark {
+      flex-wrap: wrap !important;
+      flex-shrink: 1 !important;
+      min-width: 0 !important;
+      white-space: normal !important;
+      max-width: 100% !important;
+      overflow-wrap: anywhere !important;
+    }
+    header div, .flip-card, .flip-inner, .flip-front, .flip-back {
+      min-width: 0 !important;
+      max-width: 100% !important;
+    }
+    .lookbook-section, .subpage-showcase-section, .banner-card,
+    section#claims-faq-100-hub, section#pomelli-bilingual-campaign-suite {
+      max-width: 100% !important;
+      overflow-x: clip !important;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+    }
+    #claims-faq-100-hub *, #pomelli-bilingual-campaign-suite * {
+      min-width: 0 !important;
+      max-width: 100% !important;
+    }
+    .demo-5stage-grid, .fnol-flip-grid-5, .faq-role-grid, .fic-visual-row, .pomelli-campaign-grid, .pom-4format-grid {
+      transform: none !important;
+      display: grid !important;
+      grid-template-columns: 1fr !important;
+    }
+    :not(pre) > code {
+      overflow-wrap: anywhere !important;
+      word-break: break-word !important;
+      white-space: normal !important;
+    }
+    h1, h2, h3, h4, p, span, a, button, label, select {
+      max-width: 100% !important;
+      overflow-wrap: break-word !important;
+    }
+    select, input {
+      flex: 1 1 100% !important;
+      min-width: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    /* Mobile App Workspace Sidebar Stack on <= 1060px */
+    .app-body-grid, .workspace-shell, .portal-layout {
+      display: flex !important;
+      flex-direction: column !important;
+      width: 100% !important;
+    }
+    aside, .left-sidebar, .portal-sidebar {
+      width: 100% !important;
+      max-width: 100% !important;
+      position: relative !important;
+      height: auto !important;
+    }
+  }
+
+  @media screen and (max-width: 640px) {
+    [style*="grid-template-columns"]:not(.grid-10x10) { grid-template-columns: 1fr !important; }
+    .grid-10x10 { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 4px !important; }
+    .kpi-strip, .meta-grid, .lbmt-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+    select { font-size: 12px !important; padding-right: 22px !important; text-overflow: ellipsis !important; }
+  }
+</style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+      <div style="display:flex;align-items:center;gap:0.9rem;">
+        <img width="512" height="512" src="../assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png" alt="AIAgentAngel.com" style="width:48px;height:48px;object-fit:contain;">
+        <div>
+          <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;color:#93ADFF;font-weight:700;">AIAgentAngel.com/dev &middot; Full 6-Phase P&amp;C Claims Lifecycle &amp; Contract Conversion Hub</div>
+          <div class="always-line" style="font-size:0.78rem;font-weight:800;color:#FFFFFF;margin:2px 0 4px;"><span style="color:#93ADFF;">Always</span> There &middot; <span style="color:#93ADFF;">Always</span> Listening &middot; <span style="color:#93ADFF;">Always</span> Helpful</div>
+          <h1>AIAgentAngel.com/dev &mdash; 14 Claims &amp; Legal PI Modular Tools (Phases 1&ndash;6 Ranked by Sales Conversion)</h1>
+        </div>
+      </div>
+      <div class="nav-pills">
+        <a href="../claims.html">&larr; Main Claims Platform</a>
+        <a href="../v1_regional_tpa/index.html">TPA Multi-Carrier Specialist</a>
+        <a href="../v4_pi_prelit_intake/index.html">Legal PI Pre-Lit Sidebar</a>
+        <a href="../holistic_file_review.html">Holistic File Review</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="banner">
+      <strong>Strict Domain Isolation &amp; TX &sect;4101 Compliance (CEO Ruling 2026-11-16):</strong> All P&amp;C Claims, TPA, Mailroom IDP, ICD-10 Coding, PPO/SIU Scrubbing, Pre-Pay QA, Disbursement/OFAC, Escheatment, Subrogation, Total Loss, and Legal PI Demand tools live exclusively here on <strong><code>AIAgentAngel.com/dev</code></strong>. Every pack outputs <code>Record Type: Preliminary</code> per Texas Insurance Code &sect;4101, and <strong>100% of any purchase on AIAgentAngel.com/dev can be applied directly toward your AIAgentAngel.com set-up fee or 1st month&rsquo;s invoice</strong> (code <code>CREDIT100</code>).
+    </div>
+
+    <div style="background:#091330;border:1.5px solid #4F6BD8;border-radius:12px;padding:10px;margin-bottom:1.25rem;">
+        <img width="1920" height="918" src="../assets/INFOGRAPHIC_CLAIMS_EXECUTIVE_ROLE_VALUE_MATRIX.png" alt="AIAgentAngel.com 6-Phase P&C Claims Lifecycle & Executive ROI Matrix" style="width:100%;height:auto;object-fit:contain;border-radius:8px;display:block;" />
+      </div>
+      <div class="kpi-strip">
+      <div class="kpi"><div class="num">14</div><div class="lbl">Claims &amp; Legal PI Modular Tools on <code>AIAgentAngel.com/dev</code> (8 Core + 6 Lifecycle)</div></div>
+      <div class="kpi"><div class="num">84 / 84</div><div class="lbl">Verified Buyer Files (<code>01_START_HERE.pdf</code> .. <code>06_MANIFEST.pdf</code> per Tool)</div></div>
+      <div class="kpi"><div class="num">6 Phases</div><div class="lbl">End-to-End P&amp;C Coverage: Mailroom &rarr; Triage &rarr; Adjust &rarr; QA &rarr; Pay &rarr; Escheatment</div></div>
+      <div class="kpi"><div class="num">Rank #1: QA</div><div class="lbl">Phase 4 Pre-Pay QA (94%) &amp; Phase 2 Coding (91%) Fastest to Pilot &amp; Production</div></div>
+      <div class="kpi"><div class="num">100% Credit</div><div class="lbl">Any Purchase Applies 100% Toward Your AIAgentAngel.com Set-Up or 1st Month&rsquo;s Invoice</div></div>
+      <div class="kpi"><div class="num">0</div><div class="lbl">Claims Tools Mixed Into General SMB Series D Storefront (100% Isolated)</div></div>
+    </div>
+
+    <section class="section-box">
+      <h2 style="font-size:1.3rem;">Ranked Creation, Testing &amp; Contract Conversion Order (Phases 1&ndash;6: Mailroom to Escheatment)</h2>
+      <p style="font-size:0.85rem;color:#CBD5E1;margin-top:0.25rem;">Ordered from #1 (highest <code>AIAgentAngel.com</code> sales contract velocity &amp; zero core-system IT lock-in) to #6 (treasury bank-rail boundary).</p>
+      <div class="table-scroll-wrap"><table>
+        <thead>
+          <tr>
+            <th>Order &amp; Score</th>
+            <th>P&amp;C Phase &amp; Dept</th>
+            <th>Modular Pack SKU</th>
+            <th>Technical Requirements</th>
+            <th>Local / Un-Automatable HITL</th>
+            <th>Why It Converts Contracts</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+        <tr>
+          <td><span class="pill" style="background:rgba(79,107,216,0.28);border:1px solid #10B981;color:#FFFFFF;">#1 (94%)</span></td>
+          <td><strong>Phase 4: Quality Assurance (QA) & Compliance</strong><br/><span style="font-size:0.74rem;color:#93ADFF;">Risk & Compliance / Claims QA</span></td>
+          <td><code>CLAIMS-DEV-09-PREPAY-QA-RESERVE-COMPLIANCE</code><br/><span style="font-size:0.75rem;color:#CBD5E1;">$99 Pre-Pay QA Pack (AIAgentAngel.com/dev)</span></td>
+          <td style="font-size:0.78rem;color:#E2E8F0;">NLP 100% file-note compliance screening, speech-to-text call scoring (AxiRate™ 108/72-CS), automated Ch. 542 statutory checklist rules, and pre-payout exception dashboard.</td>
+          <td style="font-size:0.76rem;color:#FDE68A;">Qualitative 1-on-1 coaching conversations with underperforming adjusters; Complex legal interpretation of ambiguous state-specific bad-faith case law</td>
+          <td style="font-size:0.77rem;color:#A7F3D0;">Rank #1 (94/100): Zero core-system write integration required. Directly targets the VP of Claims / QA Director for AIAgentAngel.com AxiRate™ deployments, with 100% of any purchase applied toward set-up or 1st month's invoice.</td>
+          <td><a class="btn-main" style="display:inline-block;white-space:nowrap;" href="/dev/packages/CLAIMS-DEV-09-PREPAY-QA-RESERVE-COMPLIANCE/03_PRODUCT.html" target="_blank">Launch Tool</a></td>
+        </tr>
+
+        <tr>
+          <td><span class="pill" style="background:rgba(79,107,216,0.28);border:1px solid #10B981;color:#FFFFFF;">#2 (91%)</span></td>
+          <td><strong>Phase 2: Triage, Data Entry & Coding</strong><br/><span style="font-size:0.74rem;color:#93ADFF;">Claims Intake / Central Operations</span></td>
+          <td><code>CLAIMS-DEV-10-TRIAGE-EXPOSURE-AUTO-ASSIGN</code><br/><span style="font-size:0.75rem;color:#CBD5E1;">$89 Triage & Coding Pack (AIAgentAngel.com/dev)</span></td>
+          <td style="font-size:0.78rem;color:#E2E8F0;">Multimodal IDP with LLM narrative extraction, RPA/API entry payloads, deterministic auto-assignment rules engine, and medical coding NLP models.</td>
+          <td style="font-size:0.76rem;color:#FDE68A;">Ambiguous bodily injury narratives requiring licensed nurse triage review; Complex multi-vehicle disputed liability needing seasoned adjuster interpretation</td>
+          <td style="font-size:0.77rem;color:#A7F3D0;">Rank #2 (91/100): Natural Phase 2 handoff from AIAgentAngel.com Voice FNOL & PDF scanning, slashing manual Central Ops keying minutes while isolating nurse/adjuster HITL queues.</td>
+          <td><a class="btn-main" style="display:inline-block;white-space:nowrap;" href="/dev/packages/CLAIMS-DEV-10-TRIAGE-EXPOSURE-AUTO-ASSIGN/03_PRODUCT.html" target="_blank">Launch Tool</a></td>
+        </tr>
+
+        <tr>
+          <td><span class="pill" style="background:rgba(79,107,216,0.28);border:1px solid #4F6BD8;color:#FFFFFF;">#3 (86%)</span></td>
+          <td><strong>Phase 3: Investigation, Adjustment & Adjudication</strong><br/><span style="font-size:0.74rem;color:#93ADFF;">Adjusting / Special Investigation Units (SIU)</span></td>
+          <td><code>CLAIMS-DEV-11-PPO-BILL-SCRUBBER-ESTIMATE-SIU</code><br/><span style="font-size:0.75rem;color:#CBD5E1;">$129 Leakage & SIU Pack (AIAgentAngel.com/dev)</span></td>
+          <td style="font-size:0.78rem;color:#E2E8F0;">Connectors for ISO ClaimSearch, Verisk, DMV/MVR, telematics pipelines, ML SIU contradiction scoring, and repair/photo variance analytics.</td>
+          <td style="font-size:0.76rem;color:#FDE68A;">In-person physical field inspections for structural or heavy equipment losses; Complex recorded statements requiring psychological/behavioral nuance</td>
+          <td style="font-size:0.77rem;color:#A7F3D0;">Rank #3 (86/100): Delivers immediate hard-dollar PPO and supplement savings proof while strictly isolating negotiation, field inspection, and formal adjudication to licensed staff (§4101).</td>
+          <td><a class="btn-main" style="display:inline-block;white-space:nowrap;" href="/dev/packages/CLAIMS-DEV-11-PPO-BILL-SCRUBBER-ESTIMATE-SIU/03_PRODUCT.html" target="_blank">Launch Tool</a></td>
+        </tr>
+
+        <tr>
+          <td><span class="pill" style="background:rgba(79,107,216,0.28);border:1px solid #4F6BD8;color:#FFFFFF;">#4 (82%)</span></td>
+          <td><strong>Phase 1: Intake & Mailroom</strong><br/><span style="font-size:0.74rem;color:#93ADFF;">Operations / Mail Services</span></td>
+          <td><code>CLAIMS-DEV-12-MAILROOM-OCR-DMS-CLASSIFIER</code><br/><span style="font-size:0.75rem;color:#CBD5E1;">$89 Mailroom IDP Pack (AIAgentAngel.com/dev)</span></td>
+          <td style="font-size:0.78rem;color:#E2E8F0;">High-speed OCR/ICR engines, Computer Vision document classification, handwriting OCR, secure DMS ingestion, and Guidewire ClaimCenter / Duck Creek API wrappers.</td>
+          <td style="font-size:0.76rem;color:#FDE68A;">Handling water-damaged, wet, or torn physical mail and mutilated paper checks; Manual physical verification of original wet-signature subpoenas and legal affidavits</td>
+          <td style="font-size:0.77rem;color:#A7F3D0;">Rank #4 (82/100): Solves massive 500k–1M page intake drag and integrates upstream with CLAIMS-DEV-07 (ACORD/LOR/FNOL-as-Demand) without touching core claims settlement.</td>
+          <td><a class="btn-main" style="display:inline-block;white-space:nowrap;" href="/dev/packages/CLAIMS-DEV-12-MAILROOM-OCR-DMS-CLASSIFIER/03_PRODUCT.html" target="_blank">Launch Tool</a></td>
+        </tr>
+
+        <tr>
+          <td><span class="pill" style="background:rgba(79,107,216,0.28);border:1px solid #F59E0B;color:#FFFFFF;">#5 (78%)</span></td>
+          <td><strong>Phase 6: Returned Checks & Escheatment</strong><br/><span style="font-size:0.74rem;color:#93ADFF;">Finance / Regulatory Compliance</span></td>
+          <td><code>CLAIMS-DEV-13-RETURNED-CHECKS-ESCHEATMENT</code><br/><span style="font-size:0.75rem;color:#CBD5E1;">$119 Escheatment Compliance Pack (AIAgentAngel.com/dev)</span></td>
+          <td style="font-size:0.78rem;color:#E2E8F0;">Skip-tracing APIs, automated 50-state stale-date & dormancy rules engine, NAUPA II state reporting batch generators, and immutable regulatory audit trail logging.</td>
+          <td style="font-size:0.76rem;color:#FDE68A;">Manual outreach and verification for deceased claimants or dissolved corporate entities; Coordinating with bankrupt claimants’ court-appointed trustees and legal representatives</td>
+          <td style="font-size:0.77rem;color:#A7F3D0;">Rank #5 (78/100): Uncontested back-office compliance Trojan Horse using simple CSV exports. Opens Finance/Compliance buyers and cross-sells automated AIAgentAngel.com skip-trace outreach.</td>
+          <td><a class="btn-main" style="display:inline-block;white-space:nowrap;" href="/dev/packages/CLAIMS-DEV-13-RETURNED-CHECKS-ESCHEATMENT/03_PRODUCT.html" target="_blank">Launch Tool</a></td>
+        </tr>
+
+        <tr>
+          <td><span class="pill" style="background:rgba(79,107,216,0.28);border:1px solid #F59E0B;color:#FFFFFF;">#6 (68%)</span></td>
+          <td><strong>Phase 5: Financial Disbursement & Payment Processing</strong><br/><span style="font-size:0.74rem;color:#93ADFF;">Accounting / Treasury</span></td>
+          <td><code>CLAIMS-DEV-14-DISBURSEMENT-OFAC-POSITIVE-PAY</code><br/><span style="font-size:0.75rem;color:#CBD5E1;">$99 Treasury Pre-Flight Pack (AIAgentAngel.com/dev)</span></td>
+          <td style="font-size:0.78rem;color:#E2E8F0;">Encrypted tokenization, OFAC/SDN payee validation, banking Positive-Pay batch verification, ERP/claim ledger matching, and PCI-DSS scoped pre-flight boundary.</td>
+          <td style="font-size:0.76rem;color:#FDE68A;">Exception handling and verification for disputed or newly altered payee banking details; Physical execution of certified or bond-backed emergency manual settlement checks</td>
+          <td style="font-size:0.77rem;color:#A7F3D0;">Rank #6 (68/100): Built last among the 6 phases because direct bank/ERP custody involves PCI-DSS & treasury security cycles. Framing as an upstream non-custodial pre-flight gate removes friction.</td>
+          <td><a class="btn-main" style="display:inline-block;white-space:nowrap;" href="/dev/packages/CLAIMS-DEV-14-DISBURSEMENT-OFAC-POSITIVE-PAY/03_PRODUCT.html" target="_blank">Launch Tool</a></td>
+        </tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="section-box">
+      <h2 style="font-size:1.25rem;">Carrier &amp; TPA Full-Lifecycle ROI Estimator (100% Purchase Credit Applied to Set-Up or 1st Month&rsquo;s Invoice)</h2>
+      <div class="roi-grid">
+        <div><label for="lc_claims">Annual P&amp;C Claims Volume</label><input id="lc_claims" type="number" value="100000" oninput="calcLifecycleRoi()"></div>
+        <div><label for="lc_docs">Docs per Claim (5&ndash;10 avg)</label><input id="lc_docs" type="number" value="7" oninput="calcLifecycleRoi()"></div>
+        <div><label for="lc_qa">Current Manual QA Sample (%)</label><input id="lc_qa" type="number" value="5" oninput="calcLifecycleRoi()"></div>
+        <div><label for="lc_escheat">Stale / Uncashed Check Rate (%)</label><input id="lc_escheat" type="number" value="2" oninput="calcLifecycleRoi()"></div>
+      </div>
+      <div class="roi-out">
+        <div class="roi-stat"><div class="v" id="ro_docs">700,000</div><div class="k">Annual Inbound Mailroom Docs Routed</div></div>
+        <div class="roi-stat"><div class="v" id="ro_unheard">95,000</div><div class="k">Claims Moved from Unaudited to 100% QA</div></div>
+        <div class="roi-stat"><div class="v" id="ro_savings">$3,420,000</div><div class="k">Est. Annual Leakage, Coding &amp; Penalty Savings</div></div>
+      </div>
+      <p id="lc_bridge_note" style="font-size:0.82rem;color:#A7F3D0;margin-top:0.65rem;">100% Upgrade Credit Guarantee: Any purchase on AIAgentAngel.com/dev can be applied 100% directly toward your AIAgentAngel.com set-up fee or 1st month&rsquo;s invoice.</p>
+    </section>
+
+    <h2 style="font-size:1.35rem;margin-bottom:0.85rem;border-bottom:1px solid #334E8F;padding-bottom:0.4rem;">All 14 Claims-Only &amp; Legal-PI Modular Tools &amp; Pilot Packs (Click Any Tool to Launch 03_PRODUCT.html)</h2>
+    <div class="grid">
+      
+      <div class="tool-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
+          <div>
+            <span class="badge" style="background:rgba(245,158,11,0.22);color:#FBBF24;border:1px solid #F59E0B;">MOVED_FROM_SERIES_D (DIAG-04-CLAIMS-QA-SNAPSHOT)</span>
+            <span class="badge" style="background:#0B1536;color:#E2E8F0;border:1px solid #3B5598;">$0 Free Diagnostic (AIAgentAngel.com/dev)</span>
+          </div>
+          <code style="font-size:0.75rem;color:#93ADFF;">CLAIMS-DEV-01-QA-SNAPSHOT</code>
+        </div>
+        <h3>1. Claims Intake QA Snapshot (TPA Per-Carrier Custom Rubric vs. Carrier FNOL Express)</h3>
+        <p class="desc">Grades a 5-call historical sample locally in your browser while switching between Carrier FNOL Express QA (rapid Call-1 intake & FCR rubric) and TPA Multi-Carrier QA (where each TPA’s Carrier defines its own custom question set, SLA/SIR criteria, and grading weights).</p>
+        <div class="meta-box">
+          <div><strong>Target Buyer:</strong> Insurance Carriers (FNOL Express), TPAs (Multi-Carrier Custom Rubrics) & Claims QA Directors</div>
+          <div><strong>Included Presets:</strong> Carrier FNOL Express QA (Rapid Single-Call Question Set & Call-1 FCR Rubric) · TPA Multi-Carrier QA — Carrier A: Personal Auto/HO Mutual (18d Tow Cap / 74.0 Cap) · TPA Multi-Carrier QA — Carrier B: Commercial Trucking MGA (USDOT/Trailer VIN / 68.0 Cap)</div>
+          <div><strong>6-File Buyer Bundle:</strong> <code>01_START_HERE.pdf</code> · <code>02_HOW_TO_GUIDE.pdf</code> · <code>03_PRODUCT.html</code> · <code>04_WORKED_EXAMPLE.pdf</code> · <code>05_TROUBLESHOOTING_AND_SUPPORT.pdf</code> · <code>06_LICENSE_PRIVACY_AND_MANIFEST.pdf</code></div>
+        </div>
+        <div class="btn-bar">
+          <a class="btn-main" href="/dev/packages/CLAIMS-DEV-01-QA-SNAPSHOT/03_PRODUCT.html" target="_blank">Launch Interactive 03_PRODUCT.html</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-01-QA-SNAPSHOT/01_START_HERE.pdf" target="_blank">01_START_HERE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-01-QA-SNAPSHOT/02_HOW_TO_GUIDE.pdf" target="_blank">02_HOW_TO_GUIDE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-01-QA-SNAPSHOT/04_WORKED_EXAMPLE.pdf" target="_blank">04_WORKED_EXAMPLE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-01-QA-SNAPSHOT/05_TROUBLESHOOTING_AND_SUPPORT.pdf" target="_blank">05_TROUBLESHOOTING.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-01-QA-SNAPSHOT/06_LICENSE_PRIVACY_AND_MANIFEST.pdf" target="_blank">06_MANIFEST.pdf</a>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
+          <div>
+            <span class="badge" style="background:rgba(245,158,11,0.22);color:#FBBF24;border:1px solid #F59E0B;">MOVED_FROM_SERIES_D (CAND-EPROD-15 & Claims/Legal Mode of DIAG-03)</span>
+            <span class="badge" style="background:#0B1536;color:#E2E8F0;border:1px solid #3B5598;">$0 Free Diagnostic / $49 Standalone Pack (AIAgentAngel.com/dev)</span>
+          </div>
+          <code style="font-size:0.75rem;color:#93ADFF;">CLAIMS-DEV-02-FNOL-PI-HANDOFF-AUDIT</code>
+        </div>
+        <h3>2. Preliminary FNOL & Legal PI Intake Handoff Friction Audit (Rule 192.5 & ACORD Checker)</h3>
+        <p class="desc">Measures missing ACORD 1/2/125/126 fields, adjuster/paralegal callback rework, and Tex. R. Civ. P. 192.5 Privileged Sidebar disposition readiness (1. Treatment, 2. Referral, 3. More Info Needed, 4. Drop/Decline).</p>
+        <div class="meta-box">
+          <div><strong>Target Buyer:</strong> Carrier/TPA FNOL Operations & Texas Personal Injury Pre-Litigation Paralegals</div>
+          <div><strong>Included Presets:</strong> Carrier / TPA Preliminary FNOL to Guidewire/ClaimCenter Handoff · Texas PI Legal Intake -> Paralegal Rule 192.5 Privileged Sidebar Triage</div>
+          <div><strong>6-File Buyer Bundle:</strong> <code>01_START_HERE.pdf</code> · <code>02_HOW_TO_GUIDE.pdf</code> · <code>03_PRODUCT.html</code> · <code>04_WORKED_EXAMPLE.pdf</code> · <code>05_TROUBLESHOOTING_AND_SUPPORT.pdf</code> · <code>06_LICENSE_PRIVACY_AND_MANIFEST.pdf</code></div>
+        </div>
+        <div class="btn-bar">
+          <a class="btn-main" href="/dev/packages/CLAIMS-DEV-02-FNOL-PI-HANDOFF-AUDIT/03_PRODUCT.html" target="_blank">Launch Interactive 03_PRODUCT.html</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-02-FNOL-PI-HANDOFF-AUDIT/01_START_HERE.pdf" target="_blank">01_START_HERE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-02-FNOL-PI-HANDOFF-AUDIT/02_HOW_TO_GUIDE.pdf" target="_blank">02_HOW_TO_GUIDE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-02-FNOL-PI-HANDOFF-AUDIT/04_WORKED_EXAMPLE.pdf" target="_blank">04_WORKED_EXAMPLE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-02-FNOL-PI-HANDOFF-AUDIT/05_TROUBLESHOOTING_AND_SUPPORT.pdf" target="_blank">05_TROUBLESHOOTING.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-02-FNOL-PI-HANDOFF-AUDIT/06_LICENSE_PRIVACY_AND_MANIFEST.pdf" target="_blank">06_MANIFEST.pdf</a>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
+          <div>
+            <span class="badge" style="background:rgba(79,107,216,0.28);color:#93ADFF;border:1px solid #4F6BD8;">NEW_AIAA_DEV_CLAIMS_TOOL</span>
+            <span class="badge" style="background:#0B1536;color:#E2E8F0;border:1px solid #3B5598;">$99 / 10-Demand Pack (AIAgentAngel.com/dev)</span>
+          </div>
+          <code style="font-size:0.75rem;color:#93ADFF;">CLAIMS-DEV-03-DEMAND-SUMMARY-LEGAL-PI</code>
+        </div>
+        <h3>3. Demand Summary Engine (Legal PI Demand, Medical Specials & Stowers Package Analyzer)</h3>
+        <p class="desc">Summarizes multi-page Legal PI Demand & Texas Stowers packages into an executive Demand Evaluation Matrix: itemizes medical specials (billed vs. paid/incurred under Tex. Civ. Prac. & Rem. Code §41.0105), flags treatment gaps >10 days, maps ICD-10/CPT chronologies, and computes comparative liability & reserve ranges.</p>
+        <div class="meta-box">
+          <div><strong>Target Buyer:</strong> Texas PI Pre-Litigation Law Firms, Carrier BI Desk Adjusters & TPA Litigation Supervisors</div>
+          <div><strong>Included Presets:</strong> Rear-End Commercial Box Truck BI Demand (Clear Liability, 3T MRI Herniation) · Disputed Intersection BI Demand (14-Day Treatment Gap + 15% Shared Fault) · Minor Bumper Scuff with Inflated LOP Specials (Red-Flag Defense Review)</div>
+          <div><strong>6-File Buyer Bundle:</strong> <code>01_START_HERE.pdf</code> · <code>02_HOW_TO_GUIDE.pdf</code> · <code>03_PRODUCT.html</code> · <code>04_WORKED_EXAMPLE.pdf</code> · <code>05_TROUBLESHOOTING_AND_SUPPORT.pdf</code> · <code>06_LICENSE_PRIVACY_AND_MANIFEST.pdf</code></div>
+        </div>
+        <div class="btn-bar">
+          <a class="btn-main" href="/dev/packages/CLAIMS-DEV-03-DEMAND-SUMMARY-LEGAL-PI/03_PRODUCT.html" target="_blank">Launch Interactive 03_PRODUCT.html</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-03-DEMAND-SUMMARY-LEGAL-PI/01_START_HERE.pdf" target="_blank">01_START_HERE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-03-DEMAND-SUMMARY-LEGAL-PI/02_HOW_TO_GUIDE.pdf" target="_blank">02_HOW_TO_GUIDE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-03-DEMAND-SUMMARY-LEGAL-PI/04_WORKED_EXAMPLE.pdf" target="_blank">04_WORKED_EXAMPLE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-03-DEMAND-SUMMARY-LEGAL-PI/05_TROUBLESHOOTING_AND_SUPPORT.pdf" target="_blank">05_TROUBLESHOOTING.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-03-DEMAND-SUMMARY-LEGAL-PI/06_LICENSE_PRIVACY_AND_MANIFEST.pdf" target="_blank">06_MANIFEST.pdf</a>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
+          <div>
+            <span class="badge" style="background:rgba(79,107,216,0.28);color:#93ADFF;border:1px solid #4F6BD8;">NEW_AIAA_DEV_CLAIMS_TOOL</span>
+            <span class="badge" style="background:#0B1536;color:#E2E8F0;border:1px solid #3B5598;">$79 Standalone Tool / Pack (AIAgentAngel.com/dev)</span>
+          </div>
+          <code style="font-size:0.75rem;color:#93ADFF;">CLAIMS-DEV-04-TOTAL-LOSS-ACV-SALVAGE</code>
+        </div>
+        <h3>4. Total Loss ACV / Salvage Review & >20-Day Tow Storage Interception Auditor</h3>
+        <p class="desc">Evaluates Day-1 Total Loss threshold (Repair Estimate + Expected Supplement vs. Pre-Loss ACV & Salvage Bid), routes non-drivable vehicles to Copart/IAA vs. Shop-of-Choice, and intercepts >20-Day tow yard storage accrual ($65–$125/day leakage).</p>
+        <div class="meta-box">
+          <div><strong>Target Buyer:</strong> Auto Physical Damage (APD) Desk Adjusters, Total Loss Specialists & TPA Fleet Managers</div>
+          <div><strong>Included Presets:</strong> Day-1 Likely Total Loss + >20-Day Tow Yard Storage Alert (Immediate Copart Move) · Repairable Shop-of-Choice Claim (Drivable, 0 Tow Storage Days) · EV High-Voltage Battery / Airbag Deployment Total Loss (DM-007 Flatbed Rule)</div>
+          <div><strong>6-File Buyer Bundle:</strong> <code>01_START_HERE.pdf</code> · <code>02_HOW_TO_GUIDE.pdf</code> · <code>03_PRODUCT.html</code> · <code>04_WORKED_EXAMPLE.pdf</code> · <code>05_TROUBLESHOOTING_AND_SUPPORT.pdf</code> · <code>06_LICENSE_PRIVACY_AND_MANIFEST.pdf</code></div>
+        </div>
+        <div class="btn-bar">
+          <a class="btn-main" href="/dev/packages/CLAIMS-DEV-04-TOTAL-LOSS-ACV-SALVAGE/03_PRODUCT.html" target="_blank">Launch Interactive 03_PRODUCT.html</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-04-TOTAL-LOSS-ACV-SALVAGE/01_START_HERE.pdf" target="_blank">01_START_HERE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-04-TOTAL-LOSS-ACV-SALVAGE/02_HOW_TO_GUIDE.pdf" target="_blank">02_HOW_TO_GUIDE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-04-TOTAL-LOSS-ACV-SALVAGE/04_WORKED_EXAMPLE.pdf" target="_blank">04_WORKED_EXAMPLE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-04-TOTAL-LOSS-ACV-SALVAGE/05_TROUBLESHOOTING_AND_SUPPORT.pdf" target="_blank">05_TROUBLESHOOTING.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-04-TOTAL-LOSS-ACV-SALVAGE/06_LICENSE_PRIVACY_AND_MANIFEST.pdf" target="_blank">06_MANIFEST.pdf</a>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
+          <div>
+            <span class="badge" style="background:rgba(79,107,216,0.28);color:#93ADFF;border:1px solid #4F6BD8;">NEW_AIAA_DEV_CLAIMS_TOOL</span>
+            <span class="badge" style="background:#0B1536;color:#E2E8F0;border:1px solid #3B5598;">$89 Subrogation Recovery Pack (AIAgentAngel.com/dev)</span>
+          </div>
+          <code style="font-size:0.75rem;color:#93ADFF;">CLAIMS-DEV-05-SUBROGATION-20-TO-50-FAULT</code>
+        </div>
+        <h3>5. Subrogation Potential Review (Less Than 50% But 20%+ Fault Uncaught Subro Recovery)</h3>
+        <p class="desc">Catches the #1 missed subrogation band in P&C claims: files where our insured has LESS than 50% fault (eligible for recovery under 50%/51% Modified Comparative Negligence) but MORE than 20%+ shared fault—where desk adjusters routinely close the file without pursuing the 51%–80% adverse recovery.</p>
+        <div class="meta-box">
+          <div><strong>Target Buyer:</strong> Carrier Subrogation Units, TPA Recovery Supervisors & Claims Audit Directors</div>
+          <div><strong>Included Presets:</strong> 30% Insured / 70% Adverse Intersection Merge (Uncaught 70% Proportional Subro) · 40% Insured / 60% Adverse Parking Lot Dual-Backing (Uncaught 60% Subro) · 25% Insured / 75% Adverse Commercial Lane Change (High-Severity Fleet Subro)</div>
+          <div><strong>6-File Buyer Bundle:</strong> <code>01_START_HERE.pdf</code> · <code>02_HOW_TO_GUIDE.pdf</code> · <code>03_PRODUCT.html</code> · <code>04_WORKED_EXAMPLE.pdf</code> · <code>05_TROUBLESHOOTING_AND_SUPPORT.pdf</code> · <code>06_LICENSE_PRIVACY_AND_MANIFEST.pdf</code></div>
+        </div>
+        <div class="btn-bar">
+          <a class="btn-main" href="/dev/packages/CLAIMS-DEV-05-SUBROGATION-20-TO-50-FAULT/03_PRODUCT.html" target="_blank">Launch Interactive 03_PRODUCT.html</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-05-SUBROGATION-20-TO-50-FAULT/01_START_HERE.pdf" target="_blank">01_START_HERE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-05-SUBROGATION-20-TO-50-FAULT/02_HOW_TO_GUIDE.pdf" target="_blank">02_HOW_TO_GUIDE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-05-SUBROGATION-20-TO-50-FAULT/04_WORKED_EXAMPLE.pdf" target="_blank">04_WORKED_EXAMPLE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-05-SUBROGATION-20-TO-50-FAULT/05_TROUBLESHOOTING_AND_SUPPORT.pdf" target="_blank">05_TROUBLESHOOTING.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-05-SUBROGATION-20-TO-50-FAULT/06_LICENSE_PRIVACY_AND_MANIFEST.pdf" target="_blank">06_MANIFEST.pdf</a>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
+          <div>
+            <span class="badge" style="background:rgba(79,107,216,0.28);color:#93ADFF;border:1px solid #4F6BD8;">NEW_AIAA_DEV_CLAIMS_TOOL</span>
+            <span class="badge" style="background:#0B1536;color:#E2E8F0;border:1px solid #3B5598;">$99 Medical Coding & Bill Audit Pack (AIAgentAngel.com/dev)</span>
+          </div>
+          <code style="font-size:0.75rem;color:#93ADFF;">CLAIMS-DEV-06-MEDICAL-CODING-PDF-SCAN</code>
+        </div>
+        <h3>6. Medical Coding — PDF Scan & Structured Data Entry (ICD-10 / CPT / CMS-1500 / UB-04)</h3>
+        <p class="desc">Scans and structures raw medical PDF packets (CMS-1500, UB-04, ER charts, 3T MRI radiology reports, chiro SOAP notes) into clean ICD-10 diagnosis codes, CPT/HCPCS procedure lines, modifiers, fee-schedule benchmarks, and duplicate/unbundled billing alerts—eliminating manual data entry.</p>
+        <div class="meta-box">
+          <div><strong>Target Buyer:</strong> PIP / MedPay / BI Claims Examiners, Nurse Reviewers, TPAs & PI Pre-Litigation Paralegals</div>
+          <div><strong>Included Presets:</strong> Auto PIP / MedPay & BI CMS-1500 / UB-04 Batch Extraction · Texas PI Law Firm Pre-Litigation Medical Chronology & Specials Builder</div>
+          <div><strong>6-File Buyer Bundle:</strong> <code>01_START_HERE.pdf</code> · <code>02_HOW_TO_GUIDE.pdf</code> · <code>03_PRODUCT.html</code> · <code>04_WORKED_EXAMPLE.pdf</code> · <code>05_TROUBLESHOOTING_AND_SUPPORT.pdf</code> · <code>06_LICENSE_PRIVACY_AND_MANIFEST.pdf</code></div>
+        </div>
+        <div class="btn-bar">
+          <a class="btn-main" href="/dev/packages/CLAIMS-DEV-06-MEDICAL-CODING-PDF-SCAN/03_PRODUCT.html" target="_blank">Launch Interactive 03_PRODUCT.html</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-06-MEDICAL-CODING-PDF-SCAN/01_START_HERE.pdf" target="_blank">01_START_HERE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-06-MEDICAL-CODING-PDF-SCAN/02_HOW_TO_GUIDE.pdf" target="_blank">02_HOW_TO_GUIDE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-06-MEDICAL-CODING-PDF-SCAN/04_WORKED_EXAMPLE.pdf" target="_blank">04_WORKED_EXAMPLE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-06-MEDICAL-CODING-PDF-SCAN/05_TROUBLESHOOTING_AND_SUPPORT.pdf" target="_blank">05_TROUBLESHOOTING.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-06-MEDICAL-CODING-PDF-SCAN/06_LICENSE_PRIVACY_AND_MANIFEST.pdf" target="_blank">06_MANIFEST.pdf</a>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
+          <div>
+            <span class="badge" style="background:rgba(79,107,216,0.28);color:#93ADFF;border:1px solid #4F6BD8;">NEW_AIAA_DEV_CLAIMS_TOOL</span>
+            <span class="badge" style="background:#0B1536;color:#E2E8F0;border:1px solid #3B5598;">$89 Non-Voice Claim Creation Pack (AIAgentAngel.com/dev)</span>
+          </div>
+          <code style="font-size:0.75rem;color:#93ADFF;">CLAIMS-DEV-07-CLAIMS-CREATION-ACORD-LOR-DEMAND</code>
+        </div>
+        <h3>7. Claims Creation Entry from ACORD Forms / Attorney Mail (LOR) / FNOL-as-Demand</h3>
+        <p class="desc">Automates new claim shell creation when First Notice of Loss arrives via document rather than phone: (1) Agent/Broker ACORD 1/2/125/126 PDFs, (2) Attorney Letter of Representation (LOR) mail, and (3) FNOL-as-Demand (where an attorney submits a full Demand Package as the Carrier’s very first notice of the claim).</p>
+        <div class="meta-box">
+          <div><strong>Target Buyer:</strong> Insurance Carriers, TPAs, MGAs & Claims Mailroom / Intake Operations</div>
+          <div><strong>Included Presets:</strong> Mixed Mailroom Intake: Broker ACORD 2/125 + Attorney LOR + FNOL-as-Demand · FNOL-as-Demand Surge Triage (First Notice Is a Time-Limited Policy Limits Demand)</div>
+          <div><strong>6-File Buyer Bundle:</strong> <code>01_START_HERE.pdf</code> · <code>02_HOW_TO_GUIDE.pdf</code> · <code>03_PRODUCT.html</code> · <code>04_WORKED_EXAMPLE.pdf</code> · <code>05_TROUBLESHOOTING_AND_SUPPORT.pdf</code> · <code>06_LICENSE_PRIVACY_AND_MANIFEST.pdf</code></div>
+        </div>
+        <div class="btn-bar">
+          <a class="btn-main" href="/dev/packages/CLAIMS-DEV-07-CLAIMS-CREATION-ACORD-LOR-DEMAND/03_PRODUCT.html" target="_blank">Launch Interactive 03_PRODUCT.html</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-07-CLAIMS-CREATION-ACORD-LOR-DEMAND/01_START_HERE.pdf" target="_blank">01_START_HERE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-07-CLAIMS-CREATION-ACORD-LOR-DEMAND/02_HOW_TO_GUIDE.pdf" target="_blank">02_HOW_TO_GUIDE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-07-CLAIMS-CREATION-ACORD-LOR-DEMAND/04_WORKED_EXAMPLE.pdf" target="_blank">04_WORKED_EXAMPLE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-07-CLAIMS-CREATION-ACORD-LOR-DEMAND/05_TROUBLESHOOTING_AND_SUPPORT.pdf" target="_blank">05_TROUBLESHOOTING.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-07-CLAIMS-CREATION-ACORD-LOR-DEMAND/06_LICENSE_PRIVACY_AND_MANIFEST.pdf" target="_blank">06_MANIFEST.pdf</a>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
+          <div>
+            <span class="badge" style="background:rgba(79,107,216,0.28);color:#93ADFF;border:1px solid #4F6BD8;">NEW_AIAA_DEV_CLAIMS_TOOL (10-FILE PILOT TEST PACK)</span>
+            <span class="badge" style="background:#0B1536;color:#E2E8F0;border:1px solid #3B5598;">$149 — Pack of 10 Claims for Testing (AIAgentAngel.com/dev)</span>
+          </div>
+          <code style="font-size:0.75rem;color:#93ADFF;">CLAIMS-DEV-08-HOLISTIC-FILE-DIAGRAM-10PACK</code>
+        </div>
+        <h3>8. Holistic File Review & True-Scale "Axi" Collision Diagram — Pack of 10 Claims for Testing</h3>
+        <p class="desc">Low-friction "Pack of 10 Claims" test bundle allowing any Carrier or TPA to test the full 152-Rule Holistic File Review (Documented-vs-Heard audio vs. written file audit, Two-Call Contradiction Matrix, 5-Photo EXIF/NOAA radar swath verification, and True-Scale SVG Vehicle Collision "Axi" Diagram) on 10 claim files before signing an annual agreement.</p>
+        <div class="meta-box">
+          <div><strong>Target Buyer:</strong> Carrier Claims VPs, TPA Operations Directors, SIU Leaders & IA Firms Evaluating AIAgentAngel.com</div>
+          <div><strong>Included Presets:</strong> Standard 10-Claim Carrier / TPA Pilot Test Pack (Auto + Property Mix) · Commercial Trucking & Heavy Fleet 10-Claim Test Pack</div>
+          <div><strong>6-File Buyer Bundle:</strong> <code>01_START_HERE.pdf</code> · <code>02_HOW_TO_GUIDE.pdf</code> · <code>03_PRODUCT.html</code> · <code>04_WORKED_EXAMPLE.pdf</code> · <code>05_TROUBLESHOOTING_AND_SUPPORT.pdf</code> · <code>06_LICENSE_PRIVACY_AND_MANIFEST.pdf</code></div>
+        </div>
+        <div class="btn-bar">
+          <a class="btn-main" href="/dev/packages/CLAIMS-DEV-08-HOLISTIC-FILE-DIAGRAM-10PACK/03_PRODUCT.html" target="_blank">Launch Interactive 03_PRODUCT.html</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-08-HOLISTIC-FILE-DIAGRAM-10PACK/01_START_HERE.pdf" target="_blank">01_START_HERE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-08-HOLISTIC-FILE-DIAGRAM-10PACK/02_HOW_TO_GUIDE.pdf" target="_blank">02_HOW_TO_GUIDE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-08-HOLISTIC-FILE-DIAGRAM-10PACK/04_WORKED_EXAMPLE.pdf" target="_blank">04_WORKED_EXAMPLE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-08-HOLISTIC-FILE-DIAGRAM-10PACK/05_TROUBLESHOOTING_AND_SUPPORT.pdf" target="_blank">05_TROUBLESHOOTING.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-08-HOLISTIC-FILE-DIAGRAM-10PACK/06_LICENSE_PRIVACY_AND_MANIFEST.pdf" target="_blank">06_MANIFEST.pdf</a>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
+          <div>
+            <span class="badge" style="background:rgba(16,185,129,0.22);color:#34D399;border:1px solid #10B981;">PC_LIFECYCLE_RANK_1_PHASE_4</span>
+            <span class="badge" style="background:#0B1536;color:#E2E8F0;border:1px solid #3B5598;">$99 Pre-Pay QA Pack (AIAgentAngel.com/dev)</span>
+          </div>
+          <code style="font-size:0.75rem;color:#93ADFF;">CLAIMS-DEV-09-PREPAY-QA-RESERVE-COMPLIANCE</code>
+        </div>
+        <h3>9. Pre-Payment QA, Unfair Settlement Practices (TX Ch. 542) & Reserve Adequacy Auditor</h3>
+        <p class="desc">Moves carrier/TPA QA from 5% random post-payment call sampling to 100% pre-payment file-note, reserve adequacy, and Unfair Claims Settlement Practices (TX Ch. 541/542) screening prior to payout—directly unlocking AxiRate™ 108/72-CS enterprise contracts.</p>
+        <div class="meta-box">
+          <div><strong>Target Buyer:</strong> VP of Claims, Risk & Compliance Directors & TPA QA Supervisors</div>
+          <div><strong>Included Presets:</strong> Carrier Auto & BI Pre-Payment QA Gate (5% Sample -> 100% Screening) · TPA Multi-Carrier Client SLA & Reserve Authority Gate · CAT Surge Pre-Pay & Unfair Settlement Shield</div>
+          <div><strong>6-File Buyer Bundle:</strong> <code>01_START_HERE.pdf</code> · <code>02_HOW_TO_GUIDE.pdf</code> · <code>03_PRODUCT.html</code> · <code>04_WORKED_EXAMPLE.pdf</code> · <code>05_TROUBLESHOOTING_AND_SUPPORT.pdf</code> · <code>06_LICENSE_PRIVACY_AND_MANIFEST.pdf</code></div>
+        </div>
+        <div class="btn-bar">
+          <a class="btn-main" href="/dev/packages/CLAIMS-DEV-09-PREPAY-QA-RESERVE-COMPLIANCE/03_PRODUCT.html" target="_blank">Launch Interactive 03_PRODUCT.html</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-09-PREPAY-QA-RESERVE-COMPLIANCE/01_START_HERE.pdf" target="_blank">01_START_HERE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-09-PREPAY-QA-RESERVE-COMPLIANCE/02_HOW_TO_GUIDE.pdf" target="_blank">02_HOW_TO_GUIDE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-09-PREPAY-QA-RESERVE-COMPLIANCE/04_WORKED_EXAMPLE.pdf" target="_blank">04_WORKED_EXAMPLE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-09-PREPAY-QA-RESERVE-COMPLIANCE/05_TROUBLESHOOTING_AND_SUPPORT.pdf" target="_blank">05_TROUBLESHOOTING.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-09-PREPAY-QA-RESERVE-COMPLIANCE/06_LICENSE_PRIVACY_AND_MANIFEST.pdf" target="_blank">06_MANIFEST.pdf</a>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
+          <div>
+            <span class="badge" style="background:rgba(16,185,129,0.22);color:#34D399;border:1px solid #10B981;">PC_LIFECYCLE_RANK_2_PHASE_2</span>
+            <span class="badge" style="background:#0B1536;color:#E2E8F0;border:1px solid #3B5598;">$89 Triage & Coding Pack (AIAgentAngel.com/dev)</span>
+          </div>
+          <code style="font-size:0.75rem;color:#93ADFF;">CLAIMS-DEV-10-TRIAGE-EXPOSURE-AUTO-ASSIGN</code>
+        </div>
+        <h3>10. FNOL Triage, Policy Matching, Exposure Creation & Preliminary ICD-10/CPT Router</h3>
+        <p class="desc">Extracts unstructured FNOL narratives, matches policies, creates preliminary exposures, applies initial ICD-10/CPT/legal loss codes, and routes ambiguous injury descriptions to human nurse review—pairing directly with live Voice FNOL (+1-469-916-6767).</p>
+        <div class="meta-box">
+          <div><strong>Target Buyer:</strong> Central Operations Directors, FNOL Intake Leaders & Multi-Line TPAs</div>
+          <div><strong>Included Presets:</strong> Carrier Central Operations FNOL-to-Exposure Triage · Auto PIP / BI Exposure & Preliminary ICD-10/CPT Coding · TPA High-Speed Multi-Carrier Auto-Assignment Engine</div>
+          <div><strong>6-File Buyer Bundle:</strong> <code>01_START_HERE.pdf</code> · <code>02_HOW_TO_GUIDE.pdf</code> · <code>03_PRODUCT.html</code> · <code>04_WORKED_EXAMPLE.pdf</code> · <code>05_TROUBLESHOOTING_AND_SUPPORT.pdf</code> · <code>06_LICENSE_PRIVACY_AND_MANIFEST.pdf</code></div>
+        </div>
+        <div class="btn-bar">
+          <a class="btn-main" href="/dev/packages/CLAIMS-DEV-10-TRIAGE-EXPOSURE-AUTO-ASSIGN/03_PRODUCT.html" target="_blank">Launch Interactive 03_PRODUCT.html</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-10-TRIAGE-EXPOSURE-AUTO-ASSIGN/01_START_HERE.pdf" target="_blank">01_START_HERE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-10-TRIAGE-EXPOSURE-AUTO-ASSIGN/02_HOW_TO_GUIDE.pdf" target="_blank">02_HOW_TO_GUIDE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-10-TRIAGE-EXPOSURE-AUTO-ASSIGN/04_WORKED_EXAMPLE.pdf" target="_blank">04_WORKED_EXAMPLE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-10-TRIAGE-EXPOSURE-AUTO-ASSIGN/05_TROUBLESHOOTING_AND_SUPPORT.pdf" target="_blank">05_TROUBLESHOOTING.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-10-TRIAGE-EXPOSURE-AUTO-ASSIGN/06_LICENSE_PRIVACY_AND_MANIFEST.pdf" target="_blank">06_MANIFEST.pdf</a>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
+          <div>
+            <span class="badge" style="background:rgba(16,185,129,0.22);color:#34D399;border:1px solid #10B981;">PC_LIFECYCLE_RANK_3_PHASE_3</span>
+            <span class="badge" style="background:#0B1536;color:#E2E8F0;border:1px solid #3B5598;">$129 Leakage & SIU Pack (AIAgentAngel.com/dev)</span>
+          </div>
+          <code style="font-size:0.75rem;color:#93ADFF;">CLAIMS-DEV-11-PPO-BILL-SCRUBBER-ESTIMATE-SIU</code>
+        </div>
+        <h3>11. Preliminary Medical Bill Scrubber (PPO Repricing), CCC/Xactimate Variance & SIU Scorer</h3>
+        <p class="desc">Delivers hard-dollar indemnity savings by flagging PPO repricing deltas, duplicate/unbundled CPTs, Mitchell/CCC/Xactimate estimate anomalies, and ISO/telematics SIU fraud indicators—strictly stamped Record Type: Preliminary so licensed adjusters own all adjudication.</p>
+        <div class="meta-box">
+          <div><strong>Target Buyer:</strong> Claims Adjusting VPs, SIU Directors, Medical Audit Units & APD Managers</div>
+          <div><strong>Included Presets:</strong> Auto PIP/BI Medical Bill Scrubber + PPO Repricing Audit · APD Mitchell / CCC ONE Supplement & Telematics SIU Scorer · CAT Property Xactimate Line-Item & Swath Fraud Triage</div>
+          <div><strong>6-File Buyer Bundle:</strong> <code>01_START_HERE.pdf</code> · <code>02_HOW_TO_GUIDE.pdf</code> · <code>03_PRODUCT.html</code> · <code>04_WORKED_EXAMPLE.pdf</code> · <code>05_TROUBLESHOOTING_AND_SUPPORT.pdf</code> · <code>06_LICENSE_PRIVACY_AND_MANIFEST.pdf</code></div>
+        </div>
+        <div class="btn-bar">
+          <a class="btn-main" href="/dev/packages/CLAIMS-DEV-11-PPO-BILL-SCRUBBER-ESTIMATE-SIU/03_PRODUCT.html" target="_blank">Launch Interactive 03_PRODUCT.html</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-11-PPO-BILL-SCRUBBER-ESTIMATE-SIU/01_START_HERE.pdf" target="_blank">01_START_HERE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-11-PPO-BILL-SCRUBBER-ESTIMATE-SIU/02_HOW_TO_GUIDE.pdf" target="_blank">02_HOW_TO_GUIDE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-11-PPO-BILL-SCRUBBER-ESTIMATE-SIU/04_WORKED_EXAMPLE.pdf" target="_blank">04_WORKED_EXAMPLE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-11-PPO-BILL-SCRUBBER-ESTIMATE-SIU/05_TROUBLESHOOTING_AND_SUPPORT.pdf" target="_blank">05_TROUBLESHOOTING.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-11-PPO-BILL-SCRUBBER-ESTIMATE-SIU/06_LICENSE_PRIVACY_AND_MANIFEST.pdf" target="_blank">06_MANIFEST.pdf</a>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
+          <div>
+            <span class="badge" style="background:rgba(16,185,129,0.22);color:#34D399;border:1px solid #10B981;">PC_LIFECYCLE_RANK_4_PHASE_1</span>
+            <span class="badge" style="background:#0B1536;color:#E2E8F0;border:1px solid #3B5598;">$89 Mailroom IDP Pack (AIAgentAngel.com/dev)</span>
+          </div>
+          <code style="font-size:0.75rem;color:#93ADFF;">CLAIMS-DEV-12-MAILROOM-OCR-DMS-CLASSIFIER</code>
+        </div>
+        <h3>12. Omnichannel Mailroom OCR/ICR Classifier, Subpoena Gate & Guidewire/Duck Creek DMS Router</h3>
+        <p class="desc">Handles the 500,000–1,000,000 annual inbound document tsunami across physical mail scans, fax, email, and portals—auto-classifying documents for Guidewire/Duck Creek DMS while routing damaged paper, torn checks, and wet-signature subpoenas to local mailroom HITL.</p>
+        <div class="meta-box">
+          <div><strong>Target Buyer:</strong> Claims Operations VPs, Mail Services Directors & Core-Systems Integration Leads</div>
+          <div><strong>Included Presets:</strong> Mid-Sized Carrier (100,000 Claims/Yr = ~65,000 Docs/Month) · National TPA Multi-Channel Fax, Portal & Lockbox Mailroom · Legal Subpoena, Affidavit & Physical Check Priority Queue</div>
+          <div><strong>6-File Buyer Bundle:</strong> <code>01_START_HERE.pdf</code> · <code>02_HOW_TO_GUIDE.pdf</code> · <code>03_PRODUCT.html</code> · <code>04_WORKED_EXAMPLE.pdf</code> · <code>05_TROUBLESHOOTING_AND_SUPPORT.pdf</code> · <code>06_LICENSE_PRIVACY_AND_MANIFEST.pdf</code></div>
+        </div>
+        <div class="btn-bar">
+          <a class="btn-main" href="/dev/packages/CLAIMS-DEV-12-MAILROOM-OCR-DMS-CLASSIFIER/03_PRODUCT.html" target="_blank">Launch Interactive 03_PRODUCT.html</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-12-MAILROOM-OCR-DMS-CLASSIFIER/01_START_HERE.pdf" target="_blank">01_START_HERE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-12-MAILROOM-OCR-DMS-CLASSIFIER/02_HOW_TO_GUIDE.pdf" target="_blank">02_HOW_TO_GUIDE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-12-MAILROOM-OCR-DMS-CLASSIFIER/04_WORKED_EXAMPLE.pdf" target="_blank">04_WORKED_EXAMPLE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-12-MAILROOM-OCR-DMS-CLASSIFIER/05_TROUBLESHOOTING_AND_SUPPORT.pdf" target="_blank">05_TROUBLESHOOTING.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-12-MAILROOM-OCR-DMS-CLASSIFIER/06_LICENSE_PRIVACY_AND_MANIFEST.pdf" target="_blank">06_MANIFEST.pdf</a>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
+          <div>
+            <span class="badge" style="background:rgba(16,185,129,0.22);color:#34D399;border:1px solid #10B981;">PC_LIFECYCLE_RANK_5_PHASE_6</span>
+            <span class="badge" style="background:#0B1536;color:#E2E8F0;border:1px solid #3B5598;">$119 Escheatment Compliance Pack (AIAgentAngel.com/dev)</span>
+          </div>
+          <code style="font-size:0.75rem;color:#93ADFF;">CLAIMS-DEV-13-RETURNED-CHECKS-ESCHEATMENT</code>
+        </div>
+        <h3>13. Returned Check Skip-Tracer, Stale-Date Tracker & 50-State NAUPA Escheatment Engine</h3>
+        <p class="desc">Ingests stale-dated (>90d) and USPS Return-to-Sender check registers from CSV, automates state-by-state dormancy tracking and NAUPA II unclaimed-property batches, triggers AIAgentAngel.com voice/SMS skip-tracing, and flags deceased/probate/bankrupt estates for local handling.</p>
+        <div class="meta-box">
+          <div><strong>Target Buyer:</strong> Carrier Controllers, Unclaimed Property Managers, Finance VPs & Compliance Officers</div>
+          <div><strong>Included Presets:</strong> Carrier Stale-Dated (>90d) & Return-to-Sender Check Register · Multi-State TPA Pre-Escheatment Due-Diligence & NAUPA Batch · Probate, Deceased Claimant & Dissolved Vendor HITL Queue</div>
+          <div><strong>6-File Buyer Bundle:</strong> <code>01_START_HERE.pdf</code> · <code>02_HOW_TO_GUIDE.pdf</code> · <code>03_PRODUCT.html</code> · <code>04_WORKED_EXAMPLE.pdf</code> · <code>05_TROUBLESHOOTING_AND_SUPPORT.pdf</code> · <code>06_LICENSE_PRIVACY_AND_MANIFEST.pdf</code></div>
+        </div>
+        <div class="btn-bar">
+          <a class="btn-main" href="/dev/packages/CLAIMS-DEV-13-RETURNED-CHECKS-ESCHEATMENT/03_PRODUCT.html" target="_blank">Launch Interactive 03_PRODUCT.html</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-13-RETURNED-CHECKS-ESCHEATMENT/01_START_HERE.pdf" target="_blank">01_START_HERE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-13-RETURNED-CHECKS-ESCHEATMENT/02_HOW_TO_GUIDE.pdf" target="_blank">02_HOW_TO_GUIDE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-13-RETURNED-CHECKS-ESCHEATMENT/04_WORKED_EXAMPLE.pdf" target="_blank">04_WORKED_EXAMPLE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-13-RETURNED-CHECKS-ESCHEATMENT/05_TROUBLESHOOTING_AND_SUPPORT.pdf" target="_blank">05_TROUBLESHOOTING.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-13-RETURNED-CHECKS-ESCHEATMENT/06_LICENSE_PRIVACY_AND_MANIFEST.pdf" target="_blank">06_MANIFEST.pdf</a>
+        </div>
+      </div>
+
+      <div class="tool-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
+          <div>
+            <span class="badge" style="background:rgba(16,185,129,0.22);color:#34D399;border:1px solid #10B981;">PC_LIFECYCLE_RANK_6_PHASE_5</span>
+            <span class="badge" style="background:#0B1536;color:#E2E8F0;border:1px solid #3B5598;">$99 Treasury Pre-Flight Pack (AIAgentAngel.com/dev)</span>
+          </div>
+          <code style="font-size:0.75rem;color:#93ADFF;">CLAIMS-DEV-14-DISBURSEMENT-OFAC-POSITIVE-PAY</code>
+        </div>
+        <h3>14. Pre-Disbursement OFAC/Sanctions Payee Screener, Lienholder Guard & Positive-Pay Reconciler</h3>
+        <p class="desc">Validates payment batches prior to check print, ACH/EFT, or virtual card release—screening OFAC/Sanctions lists, checking lienholder/co-payee & W-9 alignment, reconciling Positive-Pay exceptions, and routing disputed bank changes or emergency manual checks to local dual-auth.</p>
+        <div class="meta-box">
+          <div><strong>Target Buyer:</strong> Claims Treasury Managers, Accounting Controllers & Payment Operations Leads</div>
+          <div><strong>Included Presets:</strong> Carrier Treasury Positive-Pay & OFAC Pre-Disbursement Gate · Auto Total Loss Lienholder / Co-Payee & W-9 Alignment Audit · Bank-Change Wire Fraud & Dual-Auth Manual Check Exception Queue</div>
+          <div><strong>6-File Buyer Bundle:</strong> <code>01_START_HERE.pdf</code> · <code>02_HOW_TO_GUIDE.pdf</code> · <code>03_PRODUCT.html</code> · <code>04_WORKED_EXAMPLE.pdf</code> · <code>05_TROUBLESHOOTING_AND_SUPPORT.pdf</code> · <code>06_LICENSE_PRIVACY_AND_MANIFEST.pdf</code></div>
+        </div>
+        <div class="btn-bar">
+          <a class="btn-main" href="/dev/packages/CLAIMS-DEV-14-DISBURSEMENT-OFAC-POSITIVE-PAY/03_PRODUCT.html" target="_blank">Launch Interactive 03_PRODUCT.html</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-14-DISBURSEMENT-OFAC-POSITIVE-PAY/01_START_HERE.pdf" target="_blank">01_START_HERE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-14-DISBURSEMENT-OFAC-POSITIVE-PAY/02_HOW_TO_GUIDE.pdf" target="_blank">02_HOW_TO_GUIDE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-14-DISBURSEMENT-OFAC-POSITIVE-PAY/04_WORKED_EXAMPLE.pdf" target="_blank">04_WORKED_EXAMPLE.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-14-DISBURSEMENT-OFAC-POSITIVE-PAY/05_TROUBLESHOOTING_AND_SUPPORT.pdf" target="_blank">05_TROUBLESHOOTING.pdf</a>
+          <a class="btn-sub" href="/dev/packages/CLAIMS-DEV-14-DISBURSEMENT-OFAC-POSITIVE-PAY/06_LICENSE_PRIVACY_AND_MANIFEST.pdf" target="_blank">06_MANIFEST.pdf</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    function calcLifecycleRoi() {
+      const claims = Math.max(0, Number(document.getElementById('lc_claims').value) || 0);
+      const docsPer = Math.max(0, Number(document.getElementById('lc_docs').value) || 0);
+      const qaPct = Math.min(100, Math.max(0, Number(document.getElementById('lc_qa').value) || 0));
+      const escheatPct = Math.max(0, Number(document.getElementById('lc_escheat').value) || 0);
+      const totalDocs = claims * docsPer;
+      const unaudited = Math.round(claims * ((100 - qaPct) / 100));
+      const mailSavings = totalDocs * 1.15;
+      const codingAndBillSavings = claims * 19.5;
+      const qaAndEscheatShield = (unaudited * 4.5) + (claims * (escheatPct / 100) * 110);
+      const totalAnnual = mailSavings + codingAndBillSavings + qaAndEscheatShield;
+      document.getElementById('ro_docs').textContent = totalDocs.toLocaleString('en-US');
+      document.getElementById('ro_unheard').textContent = unaudited.toLocaleString('en-US');
+      document.getElementById('ro_savings').textContent = '$' + Math.round(totalAnnual).toLocaleString('en-US');
+    }
+    calcLifecycleRoi();
+  </script>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <footer class="unified-claims-footer" style="background:#091330;color:#CBD5E1;border-top:2px solid #2A3C72;padding:22px 24px;margin-top:28px;font-family:'Public Sans',sans-serif;font-size:13px;">
+    <div style="max-width:1380px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <div>
+        <strong style="color:#FFFFFF;">AIAgentAngel.com &middot; Dub Hujar Ventures LLC</strong> &middot; 24/7 First-Ring Claims FNOL &amp; AxiRate&trade; 108-Rule Call &amp; File Auditing &middot; <code>Record Type: Preliminary</code> (TX Ins. Code &sect;4101.001(a)(1)(G))
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;">
+        <a href="../index.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">1. 100% Call QA</a>
+        <a href="../v1_regional_tpa/index.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">2. Regional TPA &amp; CAT</a>
+        <a href="../v2_national_carrier/index.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">3. National Carrier &sect;4101</a>
+        <a href="../v3_axirate_siu_qa/index.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">4. SIU &amp; 108 Rules</a>
+        <a href="../v4_pi_prelit_intake/pi_prelit_suite.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">5. Legal PI Pre-Lit</a>
+        <a href="../holistic_file_review.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">Holistic Portal</a>
+        <a href="../customer_portal.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">QA Workspace</a>
+        <a href="../dev/index.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">/dev Packs</a>
+        <a href="tel:+14699166767" style="color:#6EE7B7;text-decoration:none;font-weight:800;">+1 (469) 916-6767</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/js/webchat_widget.js" defer></script>
+  <script id="claims-a11y-keyboard-flip-2026">
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('.hiw-flip-item, .flip-card').forEach(function(card) {
+        if (!card.hasAttribute('tabindex')) card.setAttribute('tabindex', '0');
+        if (!card.hasAttribute('role')) card.setAttribute('role', 'button');
+        card.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.classList.toggle('flipped'); }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

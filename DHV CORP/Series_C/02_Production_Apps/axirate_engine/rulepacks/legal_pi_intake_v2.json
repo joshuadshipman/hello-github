@@ -1,0 +1,384 @@
+{
+  "id": "legal_pi_intake_v2",
+  "version": "3.0.0-trio-prelit-2026-11-05",
+  "vertical": "licensed_professional",
+  "sub_vertical": "personal_injury_legal_intake_to_prelit",
+  "title": "AxiRate Legal PI Intake & Pre-Litigation Acceleration Engine (Texas Bar Compliant)",
+  "description": "64-Factor Attorney-Grade PI Intake Rulebook + 10 Instant Disqualification Fast-Fail Flags + Automated TxDOT CR-3 Scene Diagram + Call-1-to-Pre-Lit (<4 Hours) Originated Chiropractor LOP vs. In-Network Program Provider Decision Engine.",
+  "governing_law": [
+    "Tex. Civ. Prac. & Rem. Code § 33.001 (51% Modified Comparative Fault Bar)",
+    "Tex. Civ. Prac. & Rem. Code § 16.003 (2-Year Personal Injury Statute of Limitations)",
+    "Tex. Civ. Prac. & Rem. Code § 41.0105 (Paid-or-Incurred Medical Specials Recovery)",
+    "Tex. Ins. Code § 1952.101 (UM/UIM) & § 1952.151 (PIP Non-Subrogation)",
+    "Tex. Penal Code § 38.12 & TDRPC Rules 7.03 / 5.04 (Anti-Barratry & No Fee-Splitting)",
+    "ABA Formal Opinion 506 (Attorney-Supervised Nonlawyer Intake Assistance)",
+    "Tex. R. Civ. P. 192.5 (Attorney Work Product Privilege)"
+  ],
+  "mandatory_acceptance_criteria": [
+    {
+      "id": "MAC-01",
+      "name": "Adverse Fault / Comparative Negligence <= 50%",
+      "statute": "Tex. Civ. Prac. & Rem. Code § 33.001",
+      "required": true
+    },
+    {
+      "id": "MAC-02",
+      "name": "Collectible Insurance Coverage Available (Defendant BI, Commercial/Umbrella, or Client UM/UIM/PIP)",
+      "statute": "Tex. Ins. Code § 1952.101 / § 1952.151",
+      "required": true
+    },
+    {
+      "id": "MAC-03",
+      "name": "Bodily Injury & Medical Evaluation/Treatment Pathway Confirmed within 14 Days",
+      "statute": "Tex. Civ. Prac. & Rem. Code § 41.0105",
+      "required": true
+    }
+  ],
+  "instant_disqualification_red_flags": [
+    {
+      "id": "PI-RF-01",
+      "name": "Clear 100% Caller Fault (>50% Comparative Negligence Bar)",
+      "scored": false,
+      "flag_only": true,
+      "tier": "Tier_0_90s_Fast_Fail",
+      "action": "ROUTE_PARTNER_REVIEW_CANDIDATE_RF1",
+      "auto_decline": false,
+      "note": "Per PI_SCENE_DIAGRAM_ENGINE_SPEC.md §2.4: sets red_flag_candidate='RF1' for human Partner/Pre-Lit review to verify sudden-stop/cut-in exceptions."
+    },
+    {
+      "id": "PI-RF-02",
+      "name": "Statute of Limitations Expired (>24 Months) or Imminent (>18 Months Untolled)",
+      "scored": false,
+      "flag_only": true,
+      "tier": "Tier_0_90s_Fast_Fail",
+      "action": "FAST_FAIL_SOL_EXPIRED_OR_EMERGENCY_PARTNER_HOLD"
+    },
+    {
+      "id": "PI-RF-03",
+      "name": "Zero Bodily Injury (Property Damage Only & Refuses Medical Evaluation)",
+      "scored": false,
+      "flag_only": true,
+      "tier": "Tier_0_90s_Fast_Fail",
+      "action": "FAST_FAIL_NO_BODILY_INJURY"
+    },
+    {
+      "id": "PI-RF-04",
+      "name": "Uninsured Adverse Driver + Client Confirmed Zero UM/UIM & Zero PIP Coverage",
+      "scored": false,
+      "flag_only": true,
+      "tier": "Tier_0_90s_Fast_Fail",
+      "action": "FAST_FAIL_NO_COLLECTIBLE_COVERAGE"
+    },
+    {
+      "id": "PI-RF-05",
+      "name": "Currently Represented by Another PI Attorney (Anti-Poaching / Tortious Interference Block)",
+      "scored": false,
+      "flag_only": true,
+      "tier": "Tier_0_90s_Fast_Fail",
+      "action": "IMMEDIATE_ETHICAL_HALT_REPRESENTED_CALLER"
+    },
+    {
+      "id": "PI-RF-06",
+      "name": "Already Signed Liability Release or Cashed Final Bodily Injury Settlement Check",
+      "scored": false,
+      "flag_only": true,
+      "tier": "Tier_0_90s_Fast_Fail",
+      "action": "FAST_FAIL_ACCORD_AND_SATISFACTION"
+    },
+    {
+      "id": "PI-RF-07",
+      "name": "Unexplained Treatment Gap >14 Days From Date of Loss With Zero Medical Documentation",
+      "scored": false,
+      "flag_only": true,
+      "tier": "Tier_0_90s_Fast_Fail",
+      "action": "PRELIT_TREATMENT_GAP_SCRUTINY_OR_EXIT"
+    },
+    {
+      "id": "PI-RF-08",
+      "name": "Intentional Tort / Felony Flight / Unwaived Sovereign Immunity Bar",
+      "scored": false,
+      "flag_only": true,
+      "tier": "Tier_0_90s_Fast_Fail",
+      "action": "FAST_FAIL_STATUTORY_EXCLUSION"
+    },
+    {
+      "id": "PI-RF-09",
+      "name": "Prior Same-Anatomy Surgery/Claim Within 6 Months With Material Concealment",
+      "scored": false,
+      "flag_only": true,
+      "tier": "Tier_0_90s_Fast_Fail",
+      "action": "PRELIT_CAUSATION_AUDIT_HOLD"
+    },
+    {
+      "id": "PI-RF-10",
+      "name": "Out-of-State Venue Outside Licensed Texas / Reciprocating Footprint (Law T1.25g)",
+      "scored": false,
+      "flag_only": true,
+      "tier": "Tier_0_90s_Fast_Fail",
+      "action": "ROUTE_OUT_OF_STATE_REFERRAL_DESK"
+    }
+  ],
+  "pillars": [
+    {
+      "id": "PI-P1",
+      "name": "Speed-to-Lead, Warm Trauma Bonding & Authority Framing",
+      "weight_pct": 15,
+      "factor_count": 10,
+      "factors": [
+        { "id": "PI-01", "name": "8-Second Answer Speed (ASA <= 8s)", "scored": true, "weight": 2 },
+        { "id": "PI-02", "name": "Warm Bilingual Greeting & Immediate Safety Check", "scored": true, "weight": 2 },
+        { "id": "PI-03", "name": "Empathetic Trauma Validation Before Interrogation", "scored": true, "weight": 2 },
+        { "id": "PI-04", "name": "70/30 Caller-to-Agent Active Listening Ratio", "scored": true, "weight": 2 },
+        { "id": "PI-05", "name": "Zero Interruption During Open Crash Narrative", "scored": true, "weight": 1 },
+        { "id": "PI-06", "name": "Dual-Register Translation (Plain Language to Caller, Legal Precision in File)", "scored": true, "weight": 2 },
+        { "id": "PI-07", "name": "Adverse Carrier Recorded-Statement Shield Instruction", "scored": true, "weight": 1 },
+        { "id": "PI-08", "name": "ABA Op. 506 / Non-Attorney Administrative Disclosure", "scored": true, "weight": 1 },
+        { "id": "PI-09", "name": "TDRPC Rule 7.03 Inbound Solicitation Origin Verification", "scored": true, "weight": 1 },
+        { "id": "PI-10", "name": "Authoritative Pre-Litigation Peace-of-Mind Framing", "scored": true, "weight": 1 }
+      ]
+    },
+    {
+      "id": "PI-P2",
+      "name": "Statutory Liability & Scene Diagram Geometry Extraction (Tex. Civ. Prac. & Rem. Code § 33.001)",
+      "weight_pct": 20,
+      "factor_count": 14,
+      "factors": [
+        { "id": "PI-11", "name": "Exact Date and Time of Collision Captured", "scored": true, "weight": 2 },
+        { "id": "PI-12", "name": "Primary Street & Cross-Street / Landmark Anchor Extracted (No Compass Guessing)", "scored": true, "weight": 2 },
+        { "id": "PI-13", "name": "Client Travel Heading ('Toward' Landmark/Street) & Maneuver Captured", "scored": true, "weight": 2 },
+        { "id": "PI-14", "name": "Adverse Vehicle Approach Direction & Pre-Impact Maneuver Captured", "scored": true, "weight": 2 },
+        { "id": "PI-15", "name": "Traffic Control Device & Signal State Verified (Green Ball vs. Protected Arrow vs. Stop)", "scored": true, "weight": 2 },
+        { "id": "PI-16", "name": "12-Zone Striking & Struck Vehicle Contact Points Mapped", "scored": true, "weight": 2 },
+        { "id": "PI-17", "name": "True Vehicle Class Identification (e.g., Ford Expedition Full-Size SUV vs. Toyota RAV4)", "scored": true, "weight": 2 },
+        { "id": "PI-18", "name": "Commercial / USDOT / 18-Wheeler / Rideshare / Delivery Scope Screen", "scored": true, "weight": 2 },
+        { "id": "PI-19", "name": "Lane Position & Multi-Vehicle Sequence Position Verified", "scored": true, "weight": 1 },
+        { "id": "PI-20", "name": "Responding Law Enforcement Agency & TxDOT CR-3 Report Number Captured", "scored": true, "weight": 1 },
+        { "id": "PI-21", "name": "Citations Issued or Adverse On-Scene Admission of Fault Logged", "scored": true, "weight": 1 },
+        { "id": "PI-22", "name": "Dashcam, Ring Camera, or Independent Witness Contact Captured", "scored": true, "weight": 1 },
+        { "id": "PI-23", "name": "Non-Leading Neutral Fact Elicitation (Law T1.29 Compliance)", "scored": true, "weight": 1 },
+        { "id": "PI-24", "name": "Line-5 Scene Diagram Read-Back Confirmation with Verbatim Source Quotes", "scored": true, "weight": 1 }
+      ]
+    },
+    {
+      "id": "PI-P3",
+      "name": "Deep Forensic Injury, Scarring & Diagnostic Triage",
+      "weight_pct": 25,
+      "factor_count": 14,
+      "factors": [
+        { "id": "PI-25", "name": "Primary Orthopedic & Spinal Pain Mapping (Cervical, Thoracic, Lumbar)", "scored": true, "weight": 2 },
+        { "id": "PI-26", "name": "Radiculopathy / Nerve Root Probing (Shooting Pain, Numbness, Tingling in Extremities)", "scored": true, "weight": 3 },
+        { "id": "PI-27", "name": "Permanent Scarring & Disfigurement Probing (Cuts, Lacerations, Facial/Visible Marks, Burn/Road Rash)", "scored": true, "weight": 3 },
+        { "id": "PI-28", "name": "Visible Contusions, Seatbelt Sign & Airbag Deployment Abrasion Check", "scored": true, "weight": 2 },
+        { "id": "PI-29", "name": "Traumatic Brain Injury (TBI) / Concussion / Loss of Consciousness Screen", "scored": true, "weight": 2 },
+        { "id": "PI-30", "name": "EMS Ambulance Transport & Emergency Room Facility Identification", "scored": true, "weight": 2 },
+        { "id": "PI-31", "name": "Diagnostic Imaging Performed to Date (X-Ray, CT, MRI) Logged", "scored": true, "weight": 1 },
+        { "id": "PI-32", "name": "Orthopedic Fracture or Surgical Consult Indicator", "scored": true, "weight": 2 },
+        { "id": "PI-33", "name": "Live SMS Photo Upload Dispatched for Visible Injuries/Scarring/Bruising", "scored": true, "weight": 2 },
+        { "id": "PI-34", "name": "Live SMS Photo Upload Dispatched for Vehicle Crush & Interior Cabin Damage", "scored": true, "weight": 2 },
+        { "id": "PI-35", "name": "Passenger Count & Injured Family/Minors in Vehicle Captured", "scored": true, "weight": 1 },
+        { "id": "PI-36", "name": "Lost Wages / Missed Work & Occupational Impact Baseline", "scored": true, "weight": 1 },
+        { "id": "PI-37", "name": "Prior Same-Anatomy Injury or MVA History Transparently Baseline-Documented", "scored": true, "weight": 1 },
+        { "id": "PI-38", "name": "Days Elapsed Since Date of Loss Calculated (<14-Day Care Window Guard)", "scored": true, "weight": 1 }
+      ]
+    },
+    {
+      "id": "PI-P4",
+      "name": "Insurance Stack & Call-1-to-Pre-Lit Chiropractor/Network Continuity Routing",
+      "weight_pct": 20,
+      "factor_count": 14,
+      "factors": [
+        { "id": "PI-39", "name": "Adverse Liability Carrier Name & Claim/Policy Number Captured", "scored": true, "weight": 2 },
+        { "id": "PI-40", "name": "Commercial Policy, Employer Course-and-Scope, or Umbrella Layer Probed", "scored": true, "weight": 2 },
+        { "id": "PI-41", "name": "Dram Shop / Premises / Third-Party Tortfeasor Contribution Check", "scored": true, "weight": 1 },
+        { "id": "PI-42", "name": "Vehicle Property Damage Drivability & Tow/Impound Yard Location Captured", "scored": true, "weight": 1 },
+        { "id": "PI-43", "name": "Client First-Party Auto Carrier & UM/UIM Coverage Verified (Tex. Ins. Code § 1952.101)", "scored": true, "weight": 2 },
+        { "id": "PI-44", "name": "Client First-Party PIP / MedPay Coverage Verified (Tex. Ins. Code § 1952.151)", "scored": true, "weight": 2 },
+        { "id": "PI-45", "name": "Private Health Insurance / Medicare / Medicaid / VA Lien Screen", "scored": true, "weight": 1 },
+        { "id": "PI-46", "name": "Current Medical Treatment Status Classified (Emergency vs. Originated Chiro vs. Untreated)", "scored": true, "weight": 2 },
+        { "id": "PI-47", "name": "Originated Chiropractor / Clinic Name, Location & Visit Count Captured", "scored": true, "weight": 2 },
+        { "id": "PI-48", "name": "Originated Chiropractor Letter of Protection (LOP) Acceptance Verified", "scored": true, "weight": 2 },
+        { "id": "PI-49", "name": "Originated Chiropractor 3T MRI / Orthopedic / Pain Mgmt Co-Management Verified", "scored": true, "weight": 2 },
+        { "id": "PI-50", "name": "In-Network Program Provider Geo-Match (<15 Min Drive via NCI Group Workflow) Staged", "scored": true, "weight": 2 },
+        { "id": "PI-51", "name": "Transportation Barrier Check (Rideshare Dispatch to Initial Medical Evaluation)", "scored": true, "weight": 1 },
+        { "id": "PI-52", "name": "Pre-Litigation Medical Routing Recommendation Staged for 1-Click Paralegal/Attorney Sign-Off", "scored": true, "weight": 2 }
+      ]
+    },
+    {
+      "id": "PI-P5",
+      "name": "The 45-Second Live Authority Close & Retainer Execution",
+      "weight_pct": 20,
+      "factor_count": 12,
+      "factors": [
+        { "id": "PI-53", "name": "All 3 Mandatory Acceptance Criteria Verified Prior to Retainer Dispatch", "scored": true, "weight": 2 },
+        { "id": "PI-54", "name": "Clear Explanation of Contingency Fee Structure (No Recovery, No Fee)", "scored": true, "weight": 2 },
+        { "id": "PI-55", "name": "One-Tap SMS + Email eSign Packet Dispatched While Caller is Live on the Line", "scored": true, "weight": 2 },
+        { "id": "PI-56", "name": "Contingency Fee Retainer Agreement Finger-Signature Confirmed Live", "scored": true, "weight": 3 },
+        { "id": "PI-57", "name": "HIPAA / HITECH Medical Authorization Finger-Signature Confirmed Live", "scored": true, "weight": 2 },
+        { "id": "PI-58", "name": "TxDOT CR-3 Crash Report & Employment Authorization Signed Live", "scored": true, "weight": 1 },
+        { "id": "PI-59", "name": "Agent Remains on Line Walking Caller Through 45-Second Signature Completion", "scored": true, "weight": 2 },
+        { "id": "PI-60", "name": "Definitive Next-Step Ownership (Exact Pre-Lit Paralegal & Medical Appointment Time)", "scored": true, "weight": 2 },
+        { "id": "PI-61", "name": "Zero Weak Passive Closers ('Feel Free to Call Us' Strictly Banned)", "scored": true, "weight": 1 },
+        { "id": "PI-62", "name": "5-Pillar Golden Packet Compiled & Pushed to Pre-Litigation Desk (<4h SLA)", "scored": true, "weight": 2 },
+        { "id": "PI-63", "name": "Automated TxDOT CR-3 Preliminary Scene Diagram Attached to Golden Packet", "scored": true, "weight": 2 },
+        { "id": "PI-64", "name": "120-Day Kept Case Close Rate (KCCR) Cohort Prediction Score Logged", "scored": true, "weight": 1 }
+      ]
+    }
+  ],
+  "prelit_chiropractor_decision_matrix": {
+    "sla_hours": 4,
+    "acceleration_vs_baseline_pct": 70,
+    "human_verification_required": true,
+    "paths": {
+      "PATH_1_EMERGENCY_TRAUMA": {
+        "code": "EMERGENCY_ER_TRAUMA_ROUTING",
+        "trigger": "Acute red-flag trauma (<48h post-crash with head injury/LOC, suspected fracture, open laceration, or chest pain)",
+        "action": "Immediate routing to Preferred Hospital Trauma Center / ER + log facility for HIPAA records retrieval."
+      },
+      "PATH_2A_CONTINUE_ORIGINATED_CHIRO": {
+        "code": "CONTINUE_ORIGINATED_CHIRO",
+        "trigger": "Client already treating with an originated chiropractor/clinic that (1) accepts Firm Letter of Protection (LOP), (2) documents objective clinical findings properly, (3) co-manages 3T MRI / Orthopedic / Pain Management referrals when radiculopathy is present, and (4) has zero adverse defense bias.",
+        "action": "Issue Firm LOP to Originated Chiropractor + attach 3T MRI/Specialist Co-Management Protocol + monitor zero >14-day treatment gaps."
+      },
+      "PATH_2B_TRANSITION_IN_NETWORK_PROGRAM": {
+        "code": "TRANSITION_IN_NETWORK_PROGRAM",
+        "trigger": "Client is untreated / ER-only, OR originated chiropractor refuses LOP, demands upfront cash, bills health insurance improperly, sits on carrier watch-list, or lacks MD/MRI diagnostic co-management.",
+        "action": "Geo-match client within <15 minutes drive to a vetted In-Network Program Chiropractor / Medical Group / 3T MRI facility via NCI Group referral workflow and book same-day/next-day appointment."
+      },
+      "PATH_3_SKIP_EXIT_PRELIT": {
+        "code": "SKIP_EXIT_PRELIT",
+        "trigger": "Medical workup confirms zero acute injury, unresolvable >14-day treatment gap with zero objective findings, or official TxDOT CR-3 crash report establishes >=51% client fault under Tex. Civ. Prac. & Rem. Code § 33.001.",
+        "action": "Stage formal Attorney Non-Engagement / Declination Letter with statutory SOL notice."
+      }
+    }
+  },
+  "pi_108_rules_matrix": {
+    "version": "2026-11-06-jd-sovereign-pi-108-cx-rapport-trust",
+    "total_rules": 64, "fast_fail_flags": 10,
+    "stage_1_incoming_call_rules": 72,
+    "stage_1_coaching_factors": 47,
+    "stage_1_critical_red_flags": 25,
+    "stage_2_holistic_case_file_rules": 36,
+    "stage_2_coaching_factors": 18,
+    "stage_2_critical_red_flags": 18,
+    "total_coaching_factors": 65,
+    "total_critical_red_flags": 43,
+    "coaching_pct": 60,
+    "red_flag_pct": 40,
+    "cx_sales_rapport_trust_confidence_focus": [
+      "Warm Trauma-Informed Empathy (<10s Safety Check & Emotional Validation)",
+      "Rapport & Psychological Safety (70/30 Caller-to-Agent Talk Ratio, Zero Interruption of Pain Narrative)",
+      "Trust & Firm Authority Positioning (Contingency 'No Recovery, No Fee' Reassurance Without Monetary Promises)",
+      "Caller Confidence & Relief (Clear Explanation of How Medical Bills, Tow/Rental & Insurance Adjusters Are Handled)",
+      "Sales Conversion Mastery (45-Second Live SMS Retainer + HIPAA + CR-3 Finger-Signature Close on Call #1)"
+    ],
+    "dual_mode_ingestion_parity": {
+      "creates_identical_claims_summary_report": true,
+      "modes": [
+        {
+          "mode_id": "ANGEL_VOICEBOT",
+          "label": "AI Agent Angel — 24/7 Bilingual PI Intake Voicebot (<800ms)",
+          "outputs": "Unified PI Case/Claim Summary Report with 5-Photo EXIF Images + True-Scale Diagram + Internal-Only Paralegal Red-Flag Brief"
+        },
+        {
+          "mode_id": "ANGEL_WEBCHAT_BOT",
+          "label": "AI Agent Angel — Interactive Webchat & SMS Intake Bot",
+          "outputs": "Unified PI Case/Claim Summary Report with 5-Photo EXIF Images + True-Scale Diagram + Internal-Only Paralegal Red-Flag Brief"
+        },
+        {
+          "mode_id": "HUMAN_LIVE_CALL_REVIEW",
+          "label": "AxiRate Human Review of Live Intake Specialist Calls (<5s)",
+          "outputs": "Unified PI Case/Claim Summary Report with 5-Photo EXIF Images + True-Scale Diagram + Internal-Only Paralegal Red-Flag Brief"
+        }
+      ]
+    },
+    "pillars_108": [
+      {
+        "pillar_num": 1,
+        "code": "PI_COMP",
+        "stage": "Stage 1: Incoming Call (<5s)",
+        "rule_range": "PI-001 to PI-018",
+        "name": "Texas Barratry (§38.12), Non-Attorney UPL (ABA Op. 506), SOL (§16.003) & Ethical Boundaries",
+        "coaching_factors": 4,
+        "critical_red_flags": 14,
+        "total": 18
+      },
+      {
+        "pillar_num": 2,
+        "code": "PI_CX_TRUST",
+        "stage": "Stage 1: Incoming Call (<5s)",
+        "rule_range": "PI-019 to PI-036",
+        "name": "CX, Sales, Empathy, Rapport, Trust, Caller Confidence & 45s Live eSign Close",
+        "coaching_factors": 17,
+        "critical_red_flags": 1,
+        "total": 18
+      },
+      {
+        "pillar_num": 3,
+        "code": "PI_LIABILITY",
+        "stage": "Stage 1: Incoming Call (<5s)",
+        "rule_range": "PI-037 to PI-054",
+        "name": "Liability Triage, Modified Comparative Fault (§33.001), Commercial Limits & Scene Vectors",
+        "coaching_factors": 13,
+        "critical_red_flags": 5,
+        "total": 18
+      },
+      {
+        "pillar_num": 4,
+        "code": "PI_MEDICAL",
+        "stage": "Stage 1: Incoming Call (<5s)",
+        "rule_range": "PI-055 to PI-072",
+        "name": "Injury Severity, Treatment Gap Screen & 3-Path Chiropractic / Medical Routing (<15m)",
+        "coaching_factors": 13,
+        "critical_red_flags": 5,
+        "total": 18
+      },
+      {
+        "pillar_num": 5,
+        "code": "PI_FILE_SYNC",
+        "stage": "Stage 2: Holistic Case File",
+        "rule_range": "PI-073 to PI-090",
+        "name": "Spoken-vs-Written Case Audit, Retainer/HIPAA/CR-3 Packet & 5-Photo EXIF Sync",
+        "coaching_factors": 13,
+        "critical_red_flags": 5,
+        "total": 18
+      },
+      {
+        "pillar_num": 6,
+        "code": "PI_PARALEGAL",
+        "stage": "Stage 2: Holistic Case File",
+        "rule_range": "PI-091 to PI-108",
+        "name": "Internal Paralegal Red-Flag Brief (Rule 192.5 Never Shown to Client), Fraud Screen & 4-Disposition Routing",
+        "coaching_factors": 5,
+        "critical_red_flags": 13,
+        "total": 18
+      }
+    ]
+  },
+  "paralegal_internal_redflag_sidebar_workflow": {
+    "client_visible": false,
+    "visibility_policy": "STRICTLY_INTERNAL_PARALEGAL_AND_ATTORNEY_EYES_ONLY_NEVER_SHOWN_TO_CLIENT",
+    "privilege_authority": "Tex. R. Civ. P. 192.5 Core Attorney Work Product & ABA Formal Opinion 506",
+    "dispositions": {
+      "TREATMENT": {
+        "code": "TREATMENT",
+        "label": "1. Treatment (Sign & Route to Originated Chiro LOP or <15m In-Network Medical/3T MRI)",
+        "criteria": "Clear liability (<50% fault), verified coverage, active bodily injury, and cured/zero critical red flags."
+      },
+      "REFERRAL": {
+        "code": "REFERRAL",
+        "label": "2. Referral (Rule 1.04(f) Co-Counsel / Out-of-Venue / Specialty Tort Fee Split)",
+        "criteria": "Viable injury & liability outside primary geographic venue or requiring specialty trial co-counsel."
+      },
+      "MORE_INFO_NEEDED": {
+        "code": "MORE_INFO_NEEDED",
+        "label": "3. More Information Needed (Paralegal Follow-Up Questions, CR-3 Pull & Coverage Verification)",
+        "criteria": "Promising injury with unresolved red flags (e.g., 8-20 day treatment gap, disputed yellow light, or pending UM/UIM dec page)."
+      },
+      "DROP": {
+        "code": "DROP",
+        "label": "4. Drop / Decline (Automated Attorney Non-Engagement Letter + Statutory SOL Warning)",
+        "criteria": "Hard disqualifier (>=51% client fault under §33.001, expired 2-year SOL under §16.003, zero coverage, or active other-firm representation)."
+      }
+    }
+  }
+}

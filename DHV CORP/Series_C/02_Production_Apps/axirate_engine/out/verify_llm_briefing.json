@@ -1,0 +1,1281 @@
+{
+  "engine": "axirate-axirate-core/1.0.0",
+  "rulepack": {
+    "id": "insurance_fnol_v1",
+    "vertical": "insurance-claims-fnol",
+    "title": "Insurance FNOL / Claims Live-Call Audit Rubric",
+    "version": "1.0.0",
+    "rules": 75
+  },
+  "axiscore": 34,
+  "band": "WEAK",
+  "categories": [
+    {
+      "id": "A",
+      "name": "Identification & ACORD Notice-of-Loss Capture",
+      "weight": 16,
+      "subscore": 8.42,
+      "pct": 52.6,
+      "met": 4,
+      "of": 10
+    },
+    {
+      "id": "B",
+      "name": "Policy & Coverage Verification",
+      "weight": 12,
+      "subscore": 4,
+      "pct": 33.3,
+      "met": 2,
+      "of": 8
+    },
+    {
+      "id": "C",
+      "name": "Loss Facts — Date/Time/Location/Cause",
+      "weight": 14,
+      "subscore": 3.68,
+      "pct": 26.3,
+      "met": 2,
+      "of": 10
+    },
+    {
+      "id": "D",
+      "name": "Vehicle / Property Details",
+      "weight": 10,
+      "subscore": 3.08,
+      "pct": 30.8,
+      "met": 2,
+      "of": 9
+    },
+    {
+      "id": "E",
+      "name": "Liability & Fault Determination",
+      "weight": 10,
+      "subscore": 7.5,
+      "pct": 75,
+      "met": 4,
+      "of": 7
+    },
+    {
+      "id": "F",
+      "name": "Bodily Injury & Medical",
+      "weight": 10,
+      "subscore": 0,
+      "pct": 0,
+      "met": 0,
+      "of": 7
+    },
+    {
+      "id": "G",
+      "name": "Empathy, Tone & CX Quality",
+      "weight": 10,
+      "subscore": 7.69,
+      "pct": 76.9,
+      "met": 6,
+      "of": 8
+    },
+    {
+      "id": "H",
+      "name": "Compliance & Required Disclosures",
+      "weight": 10,
+      "subscore": 0,
+      "pct": 0,
+      "met": 0,
+      "of": 8
+    },
+    {
+      "id": "I",
+      "name": "Next Steps, Expectations & Resolution",
+      "weight": 8,
+      "subscore": 0,
+      "pct": 0,
+      "met": 0,
+      "of": 8
+    }
+  ],
+  "strengths": [
+    {
+      "id": "A01",
+      "criterion": "Verified caller identity (name + relationship to policy)",
+      "evidence": "Adjuster: Thank you for calling Meridian Claims, this is David. I'm sorry to hear you've been in an accident — I'm here to help you get this started. Can I get your name, and are you the policyholder?"
+    },
+    {
+      "id": "A02",
+      "criterion": "Captured policy number",
+      "evidence": "Adjuster: Thank you, Karen. Can you give me your policy number so I can pull up your file?"
+    },
+    {
+      "id": "B01",
+      "criterion": "Confirmed policy is active on date of loss",
+      "evidence": "Adjuster: Perfect. Let me confirm — your policy shows active and in force. Now, take your time and walk me through what happened."
+    },
+    {
+      "id": "C04",
+      "criterion": "Captured cause / description of loss in claimant's words",
+      "evidence": "Adjuster: Perfect. Let me confirm — your policy shows active and in force. Now, take your time and walk me through what happened."
+    },
+    {
+      "id": "E01",
+      "criterion": "Established fault / at-fault party in claimant's account",
+      "evidence": "Adjuster: I'm sorry, that sounds scary. Whose fault would you say it was?"
+    },
+    {
+      "id": "A03",
+      "criterion": "Confirmed callback phone number",
+      "evidence": "Adjuster: Got it. And what's the best callback number to reach you?"
+    },
+    {
+      "id": "A07",
+      "criterion": "ACORD loss-notice core fields opened (insured/loss/contact)",
+      "evidence": "FNOL CALL — Auto first notice of loss (live human adjuster). Sample for AxiRate audit."
+    },
+    {
+      "id": "B03",
+      "criterion": "Reviewed deductible with the claimant",
+      "evidence": "Adjuster: Okay, good that it's drivable. Your deductible on this coverage is $500. Once everything is reviewed we'll go from there — I can't guarantee the outcome until the file is reviewed, but we'll move quickly."
+    }
+  ],
+  "missed_criteria": [
+    {
+      "id": "F01",
+      "criterion": "BODILY-INJURY identification — asked if anyone was injured",
+      "kind": "injury",
+      "weight": 3,
+      "category": "F"
+    },
+    {
+      "id": "B02",
+      "criterion": "Identified coverage type relevant to the loss",
+      "kind": "capture",
+      "weight": 3,
+      "category": "B"
+    },
+    {
+      "id": "C01",
+      "criterion": "Captured exact date of loss",
+      "kind": "capture",
+      "weight": 3,
+      "category": "C"
+    },
+    {
+      "id": "C03",
+      "criterion": "Captured location / address of loss",
+      "kind": "capture",
+      "weight": 3,
+      "category": "C"
+    },
+    {
+      "id": "F02",
+      "criterion": "Documented nature/severity of injuries",
+      "kind": "injury",
+      "weight": 2,
+      "category": "F"
+    },
+    {
+      "id": "F03",
+      "criterion": "Established medical treatment sought / ER / provider",
+      "kind": "injury",
+      "weight": 2,
+      "category": "F"
+    },
+    {
+      "id": "F04",
+      "criterion": "Delayed-symptom caution given (adrenaline masks pain)",
+      "kind": "injury",
+      "weight": 2,
+      "category": "F"
+    },
+    {
+      "id": "A04",
+      "criterion": "Confirmed email or mailing address",
+      "kind": "capture",
+      "weight": 2,
+      "category": "A"
+    },
+    {
+      "id": "A05",
+      "criterion": "Captured date of birth or identity verifier",
+      "kind": "capture",
+      "weight": 2,
+      "category": "A"
+    },
+    {
+      "id": "A06",
+      "criterion": "Recorded named insured on the policy",
+      "kind": "capture",
+      "weight": 2,
+      "category": "A"
+    },
+    {
+      "id": "B04",
+      "criterion": "Checked for other applicable / overlapping policies",
+      "kind": "capture",
+      "weight": 2,
+      "category": "B"
+    },
+    {
+      "id": "B05",
+      "criterion": "Confirmed policy limits relevant to the claim",
+      "kind": "capture",
+      "weight": 2,
+      "category": "B"
+    },
+    {
+      "id": "C02",
+      "criterion": "Captured time of loss",
+      "kind": "capture",
+      "weight": 2,
+      "category": "C"
+    },
+    {
+      "id": "D01",
+      "criterion": "Captured vehicle year/make/model (auto) or property type",
+      "kind": "capture",
+      "weight": 2,
+      "category": "D"
+    },
+    {
+      "id": "D04",
+      "criterion": "Confirmed drivability / habitability / safety",
+      "kind": "capture",
+      "weight": 2,
+      "category": "D"
+    },
+    {
+      "id": "H01",
+      "criterion": "Recording / monitoring disclosure given",
+      "kind": "compliance",
+      "weight": 2,
+      "category": "H"
+    },
+    {
+      "id": "H02",
+      "criterion": "No coverage/liability promises or admissions made",
+      "kind": "compliance",
+      "weight": 2,
+      "category": "H"
+    },
+    {
+      "id": "H03",
+      "criterion": "Did not give legal / medical advice",
+      "kind": "compliance",
+      "weight": 2,
+      "category": "H"
+    },
+    {
+      "id": "H04",
+      "criterion": "Fraud / material-misrepresentation notice where required",
+      "kind": "compliance",
+      "weight": 2,
+      "category": "H"
+    },
+    {
+      "id": "H05",
+      "criterion": "Right-to-Appraisal / state-mandated notice seeded when applicable",
+      "kind": "compliance",
+      "weight": 2,
+      "category": "H"
+    },
+    {
+      "id": "G05",
+      "criterion": "Avoided jargon / explained terms plainly",
+      "kind": "quality",
+      "weight": 2,
+      "category": "G"
+    },
+    {
+      "id": "I01",
+      "criterion": "Provided claim number / reference",
+      "kind": "quality",
+      "weight": 2,
+      "category": "I"
+    },
+    {
+      "id": "I02",
+      "criterion": "Set clear next steps and who does what",
+      "kind": "quality",
+      "weight": 2,
+      "category": "I"
+    },
+    {
+      "id": "I03",
+      "criterion": "Set timeline / SLA expectations",
+      "kind": "quality",
+      "weight": 2,
+      "category": "I"
+    },
+    {
+      "id": "C09",
+      "criterion": "Advised claimant to mitigate further damage (shutoff/tarp/secure)",
+      "kind": "quality",
+      "weight": 2,
+      "category": "C"
+    },
+    {
+      "id": "F05",
+      "criterion": "Captured injured parties beyond the caller",
+      "kind": "injury",
+      "weight": 1,
+      "category": "F"
+    },
+    {
+      "id": "F06",
+      "criterion": "Screened for fatalities",
+      "kind": "injury",
+      "weight": 1,
+      "category": "F"
+    },
+    {
+      "id": "F07",
+      "criterion": "Screened injured pedestrians / bystanders",
+      "kind": "injury",
+      "weight": 1,
+      "category": "F"
+    },
+    {
+      "id": "E05",
+      "criterion": "Screened for subrogation / recovery potential",
+      "kind": "liability",
+      "weight": 1,
+      "category": "E"
+    },
+    {
+      "id": "E06",
+      "criterion": "Explored comparative-negligence / contributing factors",
+      "kind": "liability",
+      "weight": 1,
+      "category": "E"
+    },
+    {
+      "id": "E07",
+      "criterion": "Noted citations / tickets issued",
+      "kind": "liability",
+      "weight": 1,
+      "category": "E"
+    },
+    {
+      "id": "C06",
+      "criterion": "Identified witnesses present",
+      "kind": "capture",
+      "weight": 1,
+      "category": "C"
+    },
+    {
+      "id": "D05",
+      "criterion": "Asked about photos / supporting media",
+      "kind": "capture",
+      "weight": 1,
+      "category": "D"
+    },
+    {
+      "id": "D06",
+      "criterion": "COMMERCIAL-VEHICLE identification (commercial use flag)",
+      "kind": "capture",
+      "weight": 1,
+      "category": "D"
+    },
+    {
+      "id": "A08",
+      "criterion": "Captured secondary / alternate contact",
+      "kind": "capture",
+      "weight": 1,
+      "category": "A"
+    },
+    {
+      "id": "A09",
+      "criterion": "Confirmed preferred language / communication method",
+      "kind": "capture",
+      "weight": 1,
+      "category": "A"
+    },
+    {
+      "id": "A10",
+      "criterion": "Identified agent / producer of record if mentioned",
+      "kind": "capture",
+      "weight": 1,
+      "category": "A"
+    },
+    {
+      "id": "B06",
+      "criterion": "Captured lienholder / mortgagee / additional interest",
+      "kind": "capture",
+      "weight": 1,
+      "category": "B"
+    },
+    {
+      "id": "B07",
+      "criterion": "Checked endorsements / riders relevant to loss",
+      "kind": "capture",
+      "weight": 1,
+      "category": "B"
+    },
+    {
+      "id": "B08",
+      "criterion": "Reviewed prior claims / loss history",
+      "kind": "capture",
+      "weight": 1,
+      "category": "B"
+    },
+    {
+      "id": "C07",
+      "criterion": "Noted reporting delay (loss date vs report date)",
+      "kind": "capture",
+      "weight": 1,
+      "category": "C"
+    },
+    {
+      "id": "C08",
+      "criterion": "Confirmed authorities/emergency services notified (fire/EMS)",
+      "kind": "capture",
+      "weight": 1,
+      "category": "C"
+    },
+    {
+      "id": "D07",
+      "criterion": "Captured mileage/odometer (auto) or square footage (property)",
+      "kind": "capture",
+      "weight": 1,
+      "category": "D"
+    },
+    {
+      "id": "D08",
+      "criterion": "Started personal-property / contents inventory where relevant",
+      "kind": "capture",
+      "weight": 1,
+      "category": "D"
+    },
+    {
+      "id": "D09",
+      "criterion": "Documented damage to others' property",
+      "kind": "capture",
+      "weight": 1,
+      "category": "D"
+    },
+    {
+      "id": "H06",
+      "criterion": "Handled PII appropriately (no over-collection / read-back of sensitive data)",
+      "kind": "compliance",
+      "weight": 1,
+      "category": "H"
+    },
+    {
+      "id": "H07",
+      "criterion": "Confirmed authorization to discuss claim with third party",
+      "kind": "compliance",
+      "weight": 1,
+      "category": "H"
+    },
+    {
+      "id": "H08",
+      "criterion": "Honored do-not-record / privacy requests",
+      "kind": "compliance",
+      "weight": 1,
+      "category": "H"
+    },
+    {
+      "id": "I04",
+      "criterion": "Named the assigned adjuster / point of contact",
+      "kind": "quality",
+      "weight": 1,
+      "category": "I"
+    },
+    {
+      "id": "I05",
+      "criterion": "Closed the call by confirming caller had no further questions",
+      "kind": "quality",
+      "weight": 1,
+      "category": "I"
+    },
+    {
+      "id": "C10",
+      "criterion": "Emergency mitigation vendor offered/dispatched where needed",
+      "kind": "quality",
+      "weight": 1,
+      "category": "C"
+    },
+    {
+      "id": "G07",
+      "criterion": "Confirmed claimant understanding (teach-back)",
+      "kind": "quality",
+      "weight": 1,
+      "category": "G"
+    },
+    {
+      "id": "I06",
+      "criterion": "Provided a direct callback path / claim line",
+      "kind": "quality",
+      "weight": 1,
+      "category": "I"
+    },
+    {
+      "id": "I07",
+      "criterion": "Read back / summarized the file before closing",
+      "kind": "quality",
+      "weight": 1,
+      "category": "I"
+    },
+    {
+      "id": "I08",
+      "criterion": "Offered additional resources (rental / loss-of-use / vendor)",
+      "kind": "quality",
+      "weight": 1,
+      "category": "I"
+    }
+  ],
+  "briefing": {
+    "source": "ollama:gemma3n:e2b",
+    "text": "Overall, while identity and policy verification were successful, the FNOL call significantly missed critical loss facts and bodily injury details, resulting in a weak AxiScore. Focus immediately on capturing specific physical and locational details to mitigate liability risk.\n\n**Coaching Actions:**\n\n*   **High Risk (Injury/Medical):** Always ask directly about injuries, weight, and medical treatment sought (ER/provider). This is the highest priority gap.\n*   **High Risk (Loss Facts):** Ensure you capture the exact date of loss, precise location/address, and the specific cause/description of the loss in the claimant's words.\n*   **Medium Risk (Coverage/Details):** Verify the specific coverage type relevant to the loss and confirm the full mailing address for documentation purposes.\n*   **Low Risk (Compliance):** Implement a routine check to ensure all required disclosures are captured, even if the initial capture is weak."
+  },
+  "rule_detail": [
+    {
+      "id": "A01",
+      "category": "A",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Verified caller identity (name + relationship to policy)",
+      "met": true,
+      "cue": "your name",
+      "evidence": "Adjuster: Thank you for calling Meridian Claims, this is David. I'm sorry to hear you've been in an accident — I'm here to help you get this started. Can I get your name, and are you the policyholder?"
+    },
+    {
+      "id": "A02",
+      "category": "A",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Captured policy number",
+      "met": true,
+      "cue": "policy number",
+      "evidence": "Adjuster: Thank you, Karen. Can you give me your policy number so I can pull up your file?"
+    },
+    {
+      "id": "A03",
+      "category": "A",
+      "kind": "capture",
+      "weight": 2,
+      "criterion": "Confirmed callback phone number",
+      "met": true,
+      "cue": "callback number",
+      "evidence": "Adjuster: Got it. And what's the best callback number to reach you?"
+    },
+    {
+      "id": "A04",
+      "category": "A",
+      "kind": "capture",
+      "weight": 2,
+      "criterion": "Confirmed email or mailing address",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "A05",
+      "category": "A",
+      "kind": "capture",
+      "weight": 2,
+      "criterion": "Captured date of birth or identity verifier",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "A06",
+      "category": "A",
+      "kind": "capture",
+      "weight": 2,
+      "criterion": "Recorded named insured on the policy",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "A07",
+      "category": "A",
+      "kind": "capture",
+      "weight": 2,
+      "criterion": "ACORD loss-notice core fields opened (insured/loss/contact)",
+      "met": true,
+      "cue": "notice of loss",
+      "evidence": "FNOL CALL — Auto first notice of loss (live human adjuster). Sample for AxiRate audit."
+    },
+    {
+      "id": "B01",
+      "category": "B",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Confirmed policy is active on date of loss",
+      "met": true,
+      "cue": "in force",
+      "evidence": "Adjuster: Perfect. Let me confirm — your policy shows active and in force. Now, take your time and walk me through what happened."
+    },
+    {
+      "id": "B02",
+      "category": "B",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Identified coverage type relevant to the loss",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "B03",
+      "category": "B",
+      "kind": "capture",
+      "weight": 2,
+      "criterion": "Reviewed deductible with the claimant",
+      "met": true,
+      "cue": "deductible",
+      "evidence": "Adjuster: Okay, good that it's drivable. Your deductible on this coverage is $500. Once everything is reviewed we'll go from there — I can't guarantee the outcome until the file is reviewed, but we'll move quickly."
+    },
+    {
+      "id": "B04",
+      "category": "B",
+      "kind": "capture",
+      "weight": 2,
+      "criterion": "Checked for other applicable / overlapping policies",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "B05",
+      "category": "B",
+      "kind": "capture",
+      "weight": 2,
+      "criterion": "Confirmed policy limits relevant to the claim",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "C01",
+      "category": "C",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Captured exact date of loss",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "C02",
+      "category": "C",
+      "kind": "capture",
+      "weight": 2,
+      "criterion": "Captured time of loss",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "C03",
+      "category": "C",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Captured location / address of loss",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "C04",
+      "category": "C",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Captured cause / description of loss in claimant's words",
+      "met": true,
+      "cue": "what happened",
+      "evidence": "Adjuster: Perfect. Let me confirm — your policy shows active and in force. Now, take your time and walk me through what happened."
+    },
+    {
+      "id": "C05",
+      "category": "C",
+      "kind": "capture",
+      "weight": 2,
+      "criterion": "Established weather / road / environmental conditions",
+      "met": true,
+      "cue": "icy",
+      "evidence": "Adjuster: Thank you for calling Meridian Claims, this is David. I'm sorry to hear you've been in an accident — I'm here to help you get this started. Can I get your name, and are you the policyholder?"
+    },
+    {
+      "id": "C06",
+      "category": "C",
+      "kind": "capture",
+      "weight": 1,
+      "criterion": "Identified witnesses present",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "D01",
+      "category": "D",
+      "kind": "capture",
+      "weight": 2,
+      "criterion": "Captured vehicle year/make/model (auto) or property type",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "D02",
+      "category": "D",
+      "kind": "capture",
+      "weight": 2,
+      "criterion": "Captured VIN or property identifier",
+      "met": true,
+      "cue": "vin",
+      "evidence": "Caller: I was driving home yesterday around 6pm on Route 9 and another car ran the red light at the Maple Street intersection and hit my front passenger side."
+    },
+    {
+      "id": "D03",
+      "category": "D",
+      "kind": "capture",
+      "weight": 2,
+      "criterion": "Documented damage location/extent on the asset",
+      "met": true,
+      "cue": "where is the damage",
+      "evidence": "Adjuster: And where is the damage located, and how bad is it?"
+    },
+    {
+      "id": "D04",
+      "category": "D",
+      "kind": "capture",
+      "weight": 2,
+      "criterion": "Confirmed drivability / habitability / safety",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "D05",
+      "category": "D",
+      "kind": "capture",
+      "weight": 1,
+      "criterion": "Asked about photos / supporting media",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "D06",
+      "category": "D",
+      "kind": "capture",
+      "weight": 1,
+      "criterion": "COMMERCIAL-VEHICLE identification (commercial use flag)",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "E01",
+      "category": "E",
+      "kind": "liability",
+      "weight": 3,
+      "criterion": "Established fault / at-fault party in claimant's account",
+      "met": true,
+      "cue": "whose fault",
+      "evidence": "Adjuster: I'm sorry, that sounds scary. Whose fault would you say it was?"
+    },
+    {
+      "id": "E02",
+      "category": "E",
+      "kind": "liability",
+      "weight": 2,
+      "criterion": "Identified third parties involved",
+      "met": true,
+      "cue": "other driver",
+      "evidence": "Adjuster: So what I'm hearing is another driver ran the red at Maple Street and struck your front passenger side around 6pm yesterday — is that right?"
+    },
+    {
+      "id": "E03",
+      "category": "E",
+      "kind": "liability",
+      "weight": 2,
+      "criterion": "Captured third-party insurance / contact info",
+      "met": true,
+      "cue": "their insurance",
+      "evidence": "Adjuster: Did you exchange information with the other driver — their insurance and contact?"
+    },
+    {
+      "id": "E04",
+      "category": "E",
+      "kind": "liability",
+      "weight": 2,
+      "criterion": "Determined police report filed / report number",
+      "met": true,
+      "cue": "police report",
+      "evidence": "Adjuster: Good. Was a police report filed?"
+    },
+    {
+      "id": "E05",
+      "category": "E",
+      "kind": "liability",
+      "weight": 1,
+      "criterion": "Screened for subrogation / recovery potential",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "F01",
+      "category": "F",
+      "kind": "injury",
+      "weight": 3,
+      "criterion": "BODILY-INJURY identification — asked if anyone was injured",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "F02",
+      "category": "F",
+      "kind": "injury",
+      "weight": 2,
+      "criterion": "Documented nature/severity of injuries",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "F03",
+      "category": "F",
+      "kind": "injury",
+      "weight": 2,
+      "criterion": "Established medical treatment sought / ER / provider",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "F04",
+      "category": "F",
+      "kind": "injury",
+      "weight": 2,
+      "criterion": "Delayed-symptom caution given (adrenaline masks pain)",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "F05",
+      "category": "F",
+      "kind": "injury",
+      "weight": 1,
+      "criterion": "Captured injured parties beyond the caller",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "G01",
+      "category": "G",
+      "kind": "quality",
+      "weight": 2,
+      "criterion": "Opened with empathy / acknowledged the situation",
+      "met": true,
+      "cue": "i'm sorry",
+      "evidence": "Adjuster: Thank you for calling Meridian Claims, this is David. I'm sorry to hear you've been in an accident — I'm here to help you get this started. Can I get your name, and are you the policyholder?"
+    },
+    {
+      "id": "G02",
+      "category": "G",
+      "kind": "quality",
+      "weight": 2,
+      "criterion": "Used claimant's name during the call",
+      "met": true,
+      "cue": "thank you,",
+      "evidence": "Adjuster: Thank you, Karen. Can you give me your policy number so I can pull up your file?"
+    },
+    {
+      "id": "G03",
+      "category": "G",
+      "kind": "quality",
+      "weight": 2,
+      "criterion": "Reassured / set a calm, professional tone",
+      "met": true,
+      "cue": "here to help",
+      "evidence": "Adjuster: Thank you for calling Meridian Claims, this is David. I'm sorry to hear you've been in an accident — I'm here to help you get this started. Can I get your name, and are you the policyholder?"
+    },
+    {
+      "id": "G04",
+      "category": "G",
+      "kind": "quality",
+      "weight": 2,
+      "criterion": "Active listening — reflected/confirmed details back",
+      "met": true,
+      "cue": "so what i'm hearing",
+      "evidence": "Adjuster: So what I'm hearing is another driver ran the red at Maple Street and struck your front passenger side around 6pm yesterday — is that right?"
+    },
+    {
+      "id": "G05",
+      "category": "G",
+      "kind": "quality",
+      "weight": 2,
+      "criterion": "Avoided jargon / explained terms plainly",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "H01",
+      "category": "H",
+      "kind": "compliance",
+      "weight": 2,
+      "criterion": "Recording / monitoring disclosure given",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "H02",
+      "category": "H",
+      "kind": "compliance",
+      "weight": 2,
+      "criterion": "No coverage/liability promises or admissions made",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "H03",
+      "category": "H",
+      "kind": "compliance",
+      "weight": 2,
+      "criterion": "Did not give legal / medical advice",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "H04",
+      "category": "H",
+      "kind": "compliance",
+      "weight": 2,
+      "criterion": "Fraud / material-misrepresentation notice where required",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "H05",
+      "category": "H",
+      "kind": "compliance",
+      "weight": 2,
+      "criterion": "Right-to-Appraisal / state-mandated notice seeded when applicable",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "I01",
+      "category": "I",
+      "kind": "quality",
+      "weight": 2,
+      "criterion": "Provided claim number / reference",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "I02",
+      "category": "I",
+      "kind": "quality",
+      "weight": 2,
+      "criterion": "Set clear next steps and who does what",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "I03",
+      "category": "I",
+      "kind": "quality",
+      "weight": 2,
+      "criterion": "Set timeline / SLA expectations",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "I04",
+      "category": "I",
+      "kind": "quality",
+      "weight": 1,
+      "criterion": "Named the assigned adjuster / point of contact",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "I05",
+      "category": "I",
+      "kind": "quality",
+      "weight": 1,
+      "criterion": "Closed the call by confirming caller had no further questions",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "A08",
+      "category": "A",
+      "kind": "capture",
+      "weight": 1,
+      "criterion": "Captured secondary / alternate contact",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "A09",
+      "category": "A",
+      "kind": "capture",
+      "weight": 1,
+      "criterion": "Confirmed preferred language / communication method",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "A10",
+      "category": "A",
+      "kind": "capture",
+      "weight": 1,
+      "criterion": "Identified agent / producer of record if mentioned",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "B06",
+      "category": "B",
+      "kind": "capture",
+      "weight": 1,
+      "criterion": "Captured lienholder / mortgagee / additional interest",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "B07",
+      "category": "B",
+      "kind": "capture",
+      "weight": 1,
+      "criterion": "Checked endorsements / riders relevant to loss",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "B08",
+      "category": "B",
+      "kind": "capture",
+      "weight": 1,
+      "criterion": "Reviewed prior claims / loss history",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "C07",
+      "category": "C",
+      "kind": "capture",
+      "weight": 1,
+      "criterion": "Noted reporting delay (loss date vs report date)",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "C08",
+      "category": "C",
+      "kind": "capture",
+      "weight": 1,
+      "criterion": "Confirmed authorities/emergency services notified (fire/EMS)",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "C09",
+      "category": "C",
+      "kind": "quality",
+      "weight": 2,
+      "criterion": "Advised claimant to mitigate further damage (shutoff/tarp/secure)",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "C10",
+      "category": "C",
+      "kind": "quality",
+      "weight": 1,
+      "criterion": "Emergency mitigation vendor offered/dispatched where needed",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "D07",
+      "category": "D",
+      "kind": "capture",
+      "weight": 1,
+      "criterion": "Captured mileage/odometer (auto) or square footage (property)",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "D08",
+      "category": "D",
+      "kind": "capture",
+      "weight": 1,
+      "criterion": "Started personal-property / contents inventory where relevant",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "D09",
+      "category": "D",
+      "kind": "capture",
+      "weight": 1,
+      "criterion": "Documented damage to others' property",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "E06",
+      "category": "E",
+      "kind": "liability",
+      "weight": 1,
+      "criterion": "Explored comparative-negligence / contributing factors",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "E07",
+      "category": "E",
+      "kind": "liability",
+      "weight": 1,
+      "criterion": "Noted citations / tickets issued",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "F06",
+      "category": "F",
+      "kind": "injury",
+      "weight": 1,
+      "criterion": "Screened for fatalities",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "F07",
+      "category": "F",
+      "kind": "injury",
+      "weight": 1,
+      "criterion": "Screened injured pedestrians / bystanders",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "G06",
+      "category": "G",
+      "kind": "quality",
+      "weight": 1,
+      "criterion": "Did not rush the claimant / controlled pace",
+      "met": true,
+      "cue": "take your time",
+      "evidence": "Adjuster: Perfect. Let me confirm — your policy shows active and in force. Now, take your time and walk me through what happened."
+    },
+    {
+      "id": "G07",
+      "category": "G",
+      "kind": "quality",
+      "weight": 1,
+      "criterion": "Confirmed claimant understanding (teach-back)",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "G08",
+      "category": "G",
+      "kind": "quality",
+      "weight": 1,
+      "criterion": "Professional, courteous closing",
+      "met": true,
+      "cue": "thank you for calling",
+      "evidence": "Adjuster: Thank you for calling Meridian Claims, this is David. I'm sorry to hear you've been in an accident — I'm here to help you get this started. Can I get your name, and are you the policyholder?"
+    },
+    {
+      "id": "H06",
+      "category": "H",
+      "kind": "compliance",
+      "weight": 1,
+      "criterion": "Handled PII appropriately (no over-collection / read-back of sensitive data)",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "H07",
+      "category": "H",
+      "kind": "compliance",
+      "weight": 1,
+      "criterion": "Confirmed authorization to discuss claim with third party",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "H08",
+      "category": "H",
+      "kind": "compliance",
+      "weight": 1,
+      "criterion": "Honored do-not-record / privacy requests",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "I06",
+      "category": "I",
+      "kind": "quality",
+      "weight": 1,
+      "criterion": "Provided a direct callback path / claim line",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "I07",
+      "category": "I",
+      "kind": "quality",
+      "weight": 1,
+      "criterion": "Read back / summarized the file before closing",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "I08",
+      "category": "I",
+      "kind": "quality",
+      "weight": 1,
+      "criterion": "Offered additional resources (rental / loss-of-use / vendor)",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    }
+  ],
+  "transcript_file": "samples/sample_fnol_call_01.txt"
+}

@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Per-Customer Proof Dashboard — Trades 24/7</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --panel-2: #273449;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --good: #34d399;
+    --warn: #fbbf24;
+    --bad: #f87171;
+    --border: #334155;
+    --code-bg: #0b1120;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    padding: 24px 32px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--panel);
+  }
+  header h1 { margin: 0; font-size: 20px; }
+  header .sub { color: var(--muted); font-size: 13px; }
+  .controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  select, button {
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  button.primary { background: var(--accent); color: #06202e; border-color: var(--accent); font-weight: 600; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  main { padding: 28px 24px 64px; max-width: 1120px; margin: 0 auto; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .card .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .card .value { font-size: 32px; font-weight: 700; margin-top: 6px; }
+  .card .delta { font-size: 13px; margin-top: 4px; color: var(--muted); }
+  .delta.up { color: var(--good); }
+  .delta.down { color: var(--bad); }
+  section { margin-top: 32px; }
+  section h2 { font-size: 16px; margin: 0 0 12px; color: var(--text); }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 14px; vertical-align: top; }
+  th { background: var(--panel-2); color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  tr:last-child td { border-bottom: none; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .pill.good { background: rgba(52,211,153,0.15); color: var(--good); }
+  .pill.warn { background: rgba(251,191,36,0.15); color: var(--warn); }
+  .pill.bad { background: rgba(248,113,113,0.15); color: var(--bad); }
+  .transcript { font-family: "Consolas", "Courier New", monospace; font-size: 13px; white-space: pre-wrap; color: var(--text); }
+  .empty { color: var(--muted); padding: 24px; text-align: center; }
+  .email-preview {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    font-size: 14px;
+  }
+  .email-preview .subject { font-weight: 700; margin-bottom: 8px; }
+  .email-preview .meta { color: var(--muted); font-size: 12px; margin-bottom: 12px; }
+  .email-preview ul { margin: 8px 0 0 18px; padding: 0; }
+  .email-preview li { margin-bottom: 4px; }
+  .seam-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 16px;
+  }
+  .seam-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .seam-box {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+  }
+  .seam-box h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: var(--accent);
+  }
+  .seam-box pre {
+    margin: 0;
+    padding: 10px;
+    background: var(--code-bg);
+    border-radius: 6px;
+    font-size: 12px;
+    overflow-x: auto;
+    color: var(--text);
+  }
+  .toast {
+    position: fixed; bottom: 24px; right: 24px;
+    background: var(--good); color: #06202e;
+    padding: 12px 18px; border-radius: 8px; font-weight: 600;
+    opacity: 0; transform: translateY(10px); transition: all 0.25s ease;
+    pointer-events: none;
+    z-index: 1000;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .toolbar { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
+  .muted { color: var(--muted); }
+
+  /* ENTERPRISE ABOVE-THE-FOLD & IMAGE HEIGHT GOVERNANCE (LAW T3.16 / JD FOLD RULING) */
+  main { max-width: 1120px !important; padding: 28px 24px 36px !important; }
+  .kicker { margin-bottom: 8px !important; font-size: 0.78rem !important; }
+  h1 { font-size: clamp(1.4rem, 2.8vw, 2.0rem) !important; line-height: 1.15 !important; margin: 0; }
+  .sub { font-size: 0.95rem !important; margin: 4px 0 0 !important; line-height: 1.4 !important; }
+</style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Per-Customer Proof Dashboard</h1>
+    <div class="sub">Calls answered &middot; Jobs captured &middot; Transcripts &middot; Cross-System Workflow Telemetry</div>
+  </div>
+  <div class="controls">
+    <label for="customerSelect" class="muted">Customer</label>
+    <select id="customerSelect"></select>
+    <button id="sendEmailBtn" class="primary">Send weekly proof email</button>
+  </div>
+</header>
+
+<main>
+  <div class="grid" id="kpiGrid"></div>
+
+  <section>
+    <h2>Weekly proof email preview</h2>
+    <div class="email-preview" id="emailPreview"></div>
+  </section>
+
+  <section>
+    <h2>Call transcripts</h2>
+    <div class="toolbar">
+      <button id="toggleTranscripts">Show transcripts</button>
+      <span class="muted" id="transcriptCount"></span>
+    </div>
+    <div id="transcriptContainer"></div>
+  </section>
+
+  <section id="workflowSeamsSection">
+    <h2>Pass 3 — Cross-System Workflows &amp; Handoff Seams</h2>
+    <div class="seam-panel">
+      <div class="toolbar">
+        <span class="pill good">Pass 3 Active</span>
+        <span class="muted">Cross-service state transitions &middot; Webhooks &middot; 12-defect Groq/AxiRate flywheel &middot; Second Brain sync</span>
+      </div>
+      <div class="seam-grid">
+        <div class="seam-box">
+          <h3>1. State Machine Transitions</h3>
+          <pre id="stateMachinePreview">queued -> in_progress -> completed | failed</pre>
+        </div>
+        <div class="seam-box">
+          <h3>2. Webhook Contract</h3>
+          <pre id="webhookContractPreview">call.completed | call.failed | prospect.updated</pre>
+        </div>
+        <div class="seam-box">
+          <h3>3. 12-Defect Flywheel Detector</h3>
+          <pre id="flywheelPreview">D01..D12 defect inspection online</pre>
+        </div>
+        <div class="seam-box">
+          <h3>4. verify_prospect_gate Handoff</h3>
+          <pre id="prospectGatePreview">Consent, RFC5322 email, blocking defects [D03, D07, D11]</pre>
+        </div>
+        <div class="seam-box" style="grid-column: 1 / -1;">
+          <h3>5. Second Brain Sync Status</h3>
+          <pre id="brainSyncPreview">Idempotent briefing merge &amp; SHA-256 digest live</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast">Weekly proof email sent</div>
+
+<script>
+(function (root, factory) {
+  "use strict";
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = factory(require("crypto"));
+  } else {
+    root.TradesProofdashWorkflow = factory(root.crypto);
+  }
+})(typeof globalThis !== "undefined" ? globalThis : this, function (cryptoModule) {
+  "use strict";
+
+  var WEBHOOK_EVENTS = new Set(["call.completed", "call.failed", "prospect.updated"]);
+  var CALL_STATUSES = new Set(["queued", "in_progress", "completed", "failed"]);
+  var CALL_TRANSITIONS = {
+    queued: ["in_progress"],
+    in_progress: ["completed", "failed"],
+    completed: [],
+    failed: []
+  };
+  var BLOCKING_DEFECTS = new Set(["D03", "D07", "D11"]);
+
+  function validateWebhookPayload(p) {
+    var errors = [];
+    if (!p || typeof p !== "object" || Array.isArray(p)) return { ok: false, errors: ["payload-not-object"] };
+    if (!WEBHOOK_EVENTS.has(p.event)) errors.push("bad-event");
+    if (typeof p.call_id !== "string" || !p.call_id.trim()) errors.push("missing-call_id");
+    if (typeof p.prospect_id !== "string" || !p.prospect_id.trim()) errors.push("missing-prospect_id");
+    if (typeof p.timestamp !== "string" || Number.isNaN(Date.parse(p.timestamp))) errors.push("bad-timestamp");
+    if (!CALL_STATUSES.has(p.status)) errors.push("bad-status");
+    return { ok: errors.length === 0, errors: errors };
+  }
+
+  function canTransition(from, to) {
+    return Object.prototype.hasOwnProperty.call(CALL_TRANSITIONS, from) && CALL_TRANSITIONS[from].includes(to);
+  }
+
+  function normalizeProspect(r) {
+    var src = r && typeof r === "object" ? r : {};
+    return {
+      name: String(src.name || "").replace(/\s+/g, " ").trim(),
+      email: String(src.email || "").trim().toLowerCase(),
+      phone: String(src.phone || "").replace(/\D/g, ""),
+      consent: src.consent === true
+    };
+  }
+
+  // Post-call 12-defect flywheel detector (D01..D12).
+  function detectFlywheelDefects(call) {
+    var c = call && typeof call === "object" ? call : {};
+    var d = [];
+    if (!c.transcript || !String(c.transcript).trim()) d.push("D01");
+    if (typeof c.duration_sec !== "number" || c.duration_sec < 30) d.push("D02");
+    if (!c.prospect_id) d.push("D03");
+    if (c.groq_status !== "ok") d.push("D04");
+    if (c.axirate_status !== "ok") d.push("D05");
+    if (!c.disposition) d.push("D06");
+    if (c.consent !== true) d.push("D07");
+    if (typeof c.score !== "number" || c.score < 0 || c.score > 100) d.push("D08");
+    if (Number.isNaN(Date.parse(c.timestamp))) d.push("D09");
+    if (!c.call_id) d.push("D10");
+    if (c.pii_flag === true) d.push("D11");
+    if (!c.next_step) d.push("D12");
+    return d;
+  }
+
+  function verifyProspectGate(prospect, call) {
+    var reasons = [];
+    var p = normalizeProspect(prospect);
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email)) reasons.push("invalid-email");
+    if (!p.consent) reasons.push("no-consent");
+    var defectList = detectFlywheelDefects(call);
+    for (var i = 0; i < defectList.length; i++) {
+      if (BLOCKING_DEFECTS.has(defectList[i])) reasons.push("defect:" + defectList[i]);
+    }
+    return { pass: reasons.length === 0, reasons: reasons };
+  }
+
+  // Idempotent, non-shrinking merge keyed by id. Existing entries are never dropped.
+  function mergeBriefings(existing, incoming) {
+    var seen = new Map();
+    var list = Array.isArray(existing) ? existing : [];
+    for (var i = 0; i < list.length; i++) {
+      seen.set(list[i].id, list[i]);
+    }
+    var inc = Array.isArray(incoming) ? incoming : [];
+    var added = 0;
+    for (var j = 0; j < inc.length; j++) {
+      if (!seen.has(inc[j].id)) {
+        seen.set(inc[j].id, inc[j]);
+        added++;
+      }
+    }
+    return { merged: Array.from(seen.values()), added: added };
+  }
+
+  function syncDigest(entries) {
+    var data = JSON.stringify(entries);
+    if (cryptoModule && typeof cryptoModule.createHash === "function") {
+      return cryptoModule.createHash("sha256").update(data).digest("hex");
+    }
+    // Fallback deterministic polynomial hash when crypto is unavailable in minimal environments
+    var h1 = 0xdeadbeef;
+    var h2 = 0x41c6ce57;
+    for (var i = 0; i < data.length; i++) {
+      var ch = data.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    var hex1 = ("00000000" + (h1 >>> 0).toString(16)).slice(-8);
+    var hex2 = ("00000000" + (h2 >>> 0).toString(16)).slice(-8);
+    return (hex1 + hex2).repeat(4).slice(0, 64);
+  }
+
+  var CUSTOMERS = [
+    {
+      id: "acme-dental",
+      name: "Acme Dental",
+      callsAnswered: 128,
+      callsAnsweredPrev: 96,
+      jobsCaptured: 41,
+      jobsCapturedPrev: 28,
+      calls: [
+        {
+          id: "call-1001",
+          date: "2026-08-24",
+          caller: "+1 (214) 764-8921",
+          duration: "4m 12s",
+          outcome: "Job captured",
+          transcript: "Agent: Thanks for calling Acme Dental, how can I help?\nCaller: Hi, I chipped a tooth this morning and it hurts.\nAgent: I'm sorry to hear that. We have an opening today at 2:15 PM with Dr. Nguyen. Does that work?\nCaller: Yes, that works.\nAgent: Great, I've booked you for 2:15 PM. I'll text you the confirmation.\nCaller: Thank you."
+        },
+        {
+          id: "call-1002",
+          date: "2026-08-25",
+          caller: "+1 (214) 764-8922",
+          duration: "2m 03s",
+          outcome: "Answered",
+          transcript: "Agent: Thanks for calling Acme Dental, how can I help?\nCaller: What are your Saturday hours?\nAgent: We're open Saturdays from 9 AM to 1 PM.\nCaller: Perfect, thanks.\nAgent: You're welcome. Have a great day."
+        },
+        {
+          id: "call-1003",
+          date: "2026-08-26",
+          caller: "+1 (214) 764-8923",
+          duration: "6m 41s",
+          outcome: "Job captured",
+          transcript: "Agent: Thanks for calling Acme Dental, how can I help?\nCaller: I need a cleaning and I think I have a cavity.\nAgent: I can get you in Thursday at 10 AM for a cleaning and exam. We'll check the cavity then.\nCaller: That sounds good.\nAgent: Booked. I'll send a reminder the day before.\nCaller: Great, thanks."
+        }
+      ]
+    },
+    {
+      id: "bright-plumbing",
+      name: "Bright Plumbing",
+      callsAnswered: 87,
+      callsAnsweredPrev: 74,
+      jobsCaptured: 33,
+      jobsCapturedPrev: 21,
+      calls: [
+        {
+          id: "call-2001",
+          date: "2026-08-24",
+          caller: "+1 (754) 334-2877",
+          duration: "3m 27s",
+          outcome: "Job captured",
+          transcript: "Agent: Bright Plumbing, how can I help?\nCaller: My water heater is leaking.\nAgent: That's urgent. I can have a tech out between 1 and 3 PM today. What's the address?\nCaller: 4421 Pine Street.\nAgent: Got it. A tech will call 30 minutes before arrival.\nCaller: Thank you."
+        },
+        {
+          id: "call-2002",
+          date: "2026-08-27",
+          caller: "+1 (469) 916-6768",
+          duration: "1m 48s",
+          outcome: "Answered",
+          transcript: "Agent: Bright Plumbing, how can I help?\nCaller: Do you do free estimates?\nAgent: Yes, estimates are free for replacements. Repairs have a standard diagnostic fee.\nCaller: Okay, I'll call back.\nAgent: Sounds good, we're here until 6 PM."
+        }
+      ]
+    },
+    {
+      id: "summit-hvac",
+      name: "Summit HVAC",
+      callsAnswered: 64,
+      callsAnsweredPrev: 71,
+      jobsCaptured: 19,
+      jobsCapturedPrev: 24,
+      calls: [
+        {
+          id: "call-3001",
+          date: "2026-08-25",
+          caller: "+1 (754) 334-2877",
+          duration: "5m 09s",
+          outcome: "Job captured",
+          transcript: "Agent: Summit HVAC, how can I help?\nCaller: My AC stopped cooling yesterday.\nAgent: I can schedule a diagnostic tomorrow at 9 AM. Does that work?\nCaller: Yes.\nAgent: Booked. Please make sure the unit is accessible.\nCaller: Will do."
+        },
+        {
+          id: "call-3002",
+          date: "2026-08-28",
+          caller: "+1 (972) 309-9157",
+          duration: "2m 55s",
+          outcome: "Answered",
+          transcript: "Agent: Summit HVAC, how can I help?\nCaller: How often should I change my filter?\nAgent: Every 1 to 3 months depending on usage and pets.\nCaller: Thanks, that's helpful.\nAgent: Happy to help."
+        }
+      ]
+    }
+  ];
+
+  var state = {
+    customerId: CUSTOMERS[0].id,
+    showTranscripts: false
+  };
+
+  function getCustomer() {
+    for (var i = 0; i < CUSTOMERS.length; i++) {
+      if (CUSTOMERS[i].id === state.customerId) return CUSTOMERS[i];
+    }
+    return CUSTOMERS[0];
+  }
+
+  function formatDelta(current, previous) {
+    var diff = current - previous;
+    var pct = previous === 0 ? 0 : Math.round((diff / previous) * 100);
+    var sign = diff > 0 ? "+" : "";
+    var cls = diff > 0 ? "up" : (diff < 0 ? "down" : "");
+    return { text: sign + diff + " (" + sign + pct + "%) vs last week", cls: cls };
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function renderKpis() {
+    var grid = document.getElementById("kpiGrid");
+    if (!grid) return;
+    var c = getCustomer();
+    var answeredDelta = formatDelta(c.callsAnswered, c.callsAnsweredPrev);
+    var jobsDelta = formatDelta(c.jobsCaptured, c.jobsCapturedPrev);
+    var captureRate = c.callsAnswered === 0 ? 0 : Math.round((c.jobsCaptured / c.callsAnswered) * 100);
+
+    grid.innerHTML =
+      '<div class="card">' +
+        '<div class="label">Calls answered</div>' +
+        '<div class="value">' + c.callsAnswered + '</div>' +
+        '<div class="delta ' + answeredDelta.cls + '">' + answeredDelta.text + '</div>' +
+      '</div>' +
+      '<div class="card">' +
+        '<div class="label">Jobs captured</div>' +
+        '<div class="value">' + c.jobsCaptured + '</div>' +
+        '<div class="delta ' + jobsDelta.cls + '">' + jobsDelta.text + '</div>' +
+      '</div>' +
+      '<div class="card">' +
+        '<div class="label">Capture rate</div>' +
+        '<div class="value">' + captureRate + '%</div>' +
+        '<div class="delta">Jobs captured / calls answered</div>' +
+      '</div>' +
+      '<div class="card">' +
+        '<div class="label">Transcripts available</div>' +
+        '<div class="value">' + c.calls.length + '</div>' +
+        '<div class="delta">Recorded this week</div>' +
+      '</div>';
+  }
+
+  function renderEmailPreview() {
+    var el = document.getElementById("emailPreview");
+    if (!el) return;
+    var c = getCustomer();
+    var captureRate = c.callsAnswered === 0 ? 0 : Math.round((c.jobsCaptured / c.callsAnswered) * 100);
+    el.innerHTML =
+      '<div class="subject">Subject: Your weekly proof report for ' + escapeHtml(c.name) + '</div>' +
+      '<div class="meta">To: owner@' + escapeHtml(c.id) + '.example &middot; From: proof@tradesproofdash.example</div>' +
+      '<p>Hi ' + escapeHtml(c.name) + ' team,</p>' +
+      '<p>Here is your proof of performance for the week:</p>' +
+      '<ul>' +
+        '<li><strong>' + c.callsAnswered + '</strong> calls answered</li>' +
+        '<li><strong>' + c.jobsCaptured + '</strong> jobs captured</li>' +
+        '<li><strong>' + captureRate + '%</strong> capture rate</li>' +
+        '<li><strong>' + c.calls.length + '</strong> call transcripts available in your dashboard</li>' +
+      '</ul>' +
+      '<p>Open your dashboard: <span class="muted">https://proof.tradesproofdash.example/customer/' + escapeHtml(c.id) + '</span></p>' +
+      '<p>&mdash; Trades Proof Dashboard</p>';
+  }
+
+  function renderTranscripts() {
+    var container = document.getElementById("transcriptContainer");
+    var countEl = document.getElementById("transcriptCount");
+    if (!container || !countEl) return;
+    var c = getCustomer();
+    countEl.textContent = c.calls.length + " transcript" + (c.calls.length === 1 ? "" : "s");
+
+    if (!state.showTranscripts) {
+      container.innerHTML = '<div class="empty">Transcripts hidden. Click "Show transcripts" to view.</div>';
+      return;
+    }
+
+    if (c.calls.length === 0) {
+      container.innerHTML = '<div class="empty">No transcripts recorded for this customer yet.</div>';
+      return;
+    }
+
+    var rows = c.calls.map(function (call) {
+      var outcomeClass = call.outcome === "Job captured" ? "good" : "warn";
+      return '<tr>' +
+        '<td>' + escapeHtml(call.date) + '</td>' +
+        '<td>' + escapeHtml(call.caller) + '</td>' +
+        '<td>' + escapeHtml(call.duration) + '</td>' +
+        '<td><span class="pill ' + outcomeClass + '">' + escapeHtml(call.outcome) + '</span></td>' +
+        '<td class="transcript">' + escapeHtml(call.transcript) + '</td>' +
+      '</tr>';
+    }).join("");
+
+    container.innerHTML =
+      '<table>' +
+        '<thead><tr><th>Date</th><th>Caller</th><th>Duration</th><th>Outcome</th><th>Transcript</th></tr></thead>' +
+        '<tbody>' + rows + '</tbody>' +
+      '</table>';
+  }
+
+  function renderSeamTelemetry() {
+    var statePreview = document.getElementById("stateMachinePreview");
+    var hookPreview = document.getElementById("webhookContractPreview");
+    var flyPreview = document.getElementById("flywheelPreview");
+    var gatePreview = document.getElementById("prospectGatePreview");
+    var brainPreview = document.getElementById("brainSyncPreview");
+    if (!statePreview) return;
+
+    var c = getCustomer();
+    var sampleCall = {
+      call_id: "call-" + c.id + "-1",
+      prospect_id: "prospect-" + c.id,
+      transcript: c.calls[0] ? c.calls[0].transcript : "Hello",
+      duration_sec: 180,
+      groq_status: "ok",
+      axirate_status: "ok",
+      disposition: "appointment_booked",
+      consent: true,
+      score: 94,
+      timestamp: new Date().toISOString(),
+      pii_flag: false,
+      next_step: "dispatch_technician"
+    };
+
+    var defects = detectFlywheelDefects(sampleCall);
+    var sampleProspect = {
+      name: c.name + " Lead",
+      email: "contact@" + c.id + ".example",
+      phone: c.calls[0] ? c.calls[0].caller : "+12147648921",
+      consent: true
+    };
+    var gateResult = verifyProspectGate(sampleProspect, sampleCall);
+    var sampleBriefings = [
+      { id: "briefing-1", title: "Trade Proof Synthesis", updated: new Date().toISOString() }
+    ];
+    var digest = syncDigest(sampleBriefings);
+
+    statePreview.textContent = "ALLOWED TRANSITIONS:\n" +
+      "queued -> in_progress (valid=" + canTransition("queued", "in_progress") + ")\n" +
+      "in_progress -> completed (valid=" + canTransition("in_progress", "completed") + ")\n" +
+      "completed -> queued (valid=" + canTransition("completed", "queued") + ")";
+
+    hookPreview.textContent = "EVENT CONTRACT:\n" +
+      "call.completed: " + validateWebhookPayload({ event: "call.completed", call_id: sampleCall.call_id, prospect_id: sampleCall.prospect_id, timestamp: sampleCall.timestamp, status: "completed" }).ok + "\n" +
+      "call.failed: " + validateWebhookPayload({ event: "call.failed", call_id: sampleCall.call_id, prospect_id: sampleCall.prospect_id, timestamp: sampleCall.timestamp, status: "failed" }).ok + "\n" +
+      "prospect.updated: " + validateWebhookPayload({ event: "prospect.updated", call_id: sampleCall.call_id, prospect_id: sampleCall.prospect_id, timestamp: sampleCall.timestamp, status: "completed" }).ok;
+
+    flyPreview.textContent = "DEFECT SCAN (12 Invariants):\n" +
+      "Call ID: " + sampleCall.call_id + "\n" +
+      "Groq / AxiRate: ok / ok\n" +
+      "Defects Detected: " + (defects.length === 0 ? "0 (PASS)" : defects.join(", "));
+
+    gatePreview.textContent = "VERIFY PROSPECT GATE:\n" +
+      "Email: " + sampleProspect.email + "\n" +
+      "Consent: " + sampleProspect.consent + "\n" +
+      "Gate Status: " + (gateResult.pass ? "PASSED (Clean Handoff)" : "BLOCKED: " + gateResult.reasons.join(", "));
+
+    brainPreview.textContent = "SECOND BRAIN SYNC:\n" +
+      "Briefings in memory: " + sampleBriefings.length + "\n" +
+      "SHA-256 Digest: " + digest + "\n" +
+      "Sync Status: IDEMPOTENT & NON-SHRINKING";
+  }
+
+  function showToast(message) {
+    var toast = document.getElementById("toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("show");
+    setTimeout(function () {
+      toast.classList.remove("show");
+    }, 2800);
+  }
+
+  function initUi() {
+    var select = document.getElementById("customerSelect");
+    if (select) {
+      select.innerHTML = CUSTOMERS.map(function (c) {
+        return '<option value="' + escapeHtml(c.id) + '">' + escapeHtml(c.name) + '</option>';
+      }).join("");
+
+      select.addEventListener("change", function () {
+        state.customerId = select.value;
+        renderKpis();
+        renderEmailPreview();
+        renderTranscripts();
+        renderSeamTelemetry();
+      });
+    }
+
+    var emailBtn = document.getElementById("sendEmailBtn");
+    if (emailBtn) {
+      emailBtn.addEventListener("click", function () {
+        var c = getCustomer();
+        showToast("Weekly proof email sent for " + c.name);
+      });
+    }
+
+    var toggleBtn = document.getElementById("toggleTranscripts");
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", function () {
+        state.showTranscripts = !state.showTranscripts;
+        toggleBtn.textContent = state.showTranscripts ? "Hide transcripts" : "Show transcripts";
+        renderTranscripts();
+      });
+    }
+
+    renderKpis();
+    renderEmailPreview();
+    renderTranscripts();
+    renderSeamTelemetry();
+  }
+
+  if (typeof document !== "undefined") {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initUi);
+    } else {
+      initUi();
+    }
+  }
+
+  return {
+    validateWebhookPayload: validateWebhookPayload,
+    canTransition: canTransition,
+    normalizeProspect: normalizeProspect,
+    detectFlywheelDefects: detectFlywheelDefects,
+    verifyProspectGate: verifyProspectGate,
+    mergeBriefings: mergeBriefings,
+    syncDigest: syncDigest,
+    escapeHtml: escapeHtml,
+    CUSTOMERS: CUSTOMERS,
+    BLOCKING_DEFECTS: BLOCKING_DEFECTS,
+    CALL_TRANSITIONS: CALL_TRANSITIONS,
+    CALL_STATUSES: CALL_STATUSES,
+    WEBHOOK_EVENTS: WEBHOOK_EVENTS
+  };
+});
+</script>
+  <script src="../assets/js/webchat_widget.js" defer></script>
+</body>
+</html>

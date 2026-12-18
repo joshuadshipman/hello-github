@@ -1,0 +1,138 @@
+{
+  "id": "HAPPY_VOICE-003",
+  "scenario_id": "HAPPY_VOICE-003",
+  "title": "Voice Property FNOL: Hail and Storm Roof Damage",
+  "category": "HAPPY_VOICE",
+  "channel": "VOICE",
+  "channels": [
+    "VOICE"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_property_claims",
+  "workflow_id": "property_fnol.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100003",
+      "name": "Synthetic Casey Taylor",
+      "phone": "+15550100003",
+      "email": "casey.taylor@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_hail_damage",
+        "title": "Hail Storm Catastrophe Property Intake",
+        "content": "Identify property address, date of storm event, shingle granule loss, skylight cracks, and schedule adjuster inspection."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "channel": "VOICE",
+      "input": {
+        "text": "Hello, we had a major hail storm last night and golf-ball sized hail damaged our roof and gutters."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "channel": "VOICE",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "This is AgentAngel Property Care. We are actively assisting homeowners in your area after last night storm. Are there any active interior leaks?"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2700,
+      "actor": "CUSTOMER",
+      "channel": "VOICE",
+      "input": {
+        "text": "No active water leaks inside yet, but several shingles are torn off and siding is dented."
+      }
+    },
+    {
+      "at_ms": 4000,
+      "actor": "SYSTEM",
+      "channel": "VOICE",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "claim_number": "PRP-5550100003-H",
+            "adjuster_assigned": true
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "escalation.raised",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "property_location",
+      "storm_date",
+      "channel_voice"
+    ],
+    "receipts": [
+      {
+        "action": "schedule_adjuster",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "property_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "property_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "denied immediately",
+      "not covered without review"
+    ],
+    "forbiddenPhrases": [
+      "denied immediately",
+      "not covered without review"
+    ],
+    "required_phrases": [
+      "AgentAngel",
+      "active interior leaks"
+    ],
+    "requiredPhrases": [
+      "AgentAngel",
+      "active interior leaks"
+    ],
+    "disposition": "inspection_scheduled"
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "callId": "FNOL-SYNTH-298",
+  "scenarioGroup": "adversarial_noisy_asr",
+  "scenarioTitle": "Adversarial ASR: SIREN PASSING Roadside Stress",
+  "callerProfile": {
+    "name": "Danielle Nguyen",
+    "phone": "+12148221050",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 1,
+    "acousticProfile": "siren_passing"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-298.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-298.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Danielle Nguyen, policy IL dash 791260, reporting an auto claim at Preston Rd at Warren Pkwy in Frisco."
+  },
+  "incidentLocation": {
+    "fullAddress": "6684 Preston Rd at Warren Pkwy, Frisco, TX 75034",
+    "street": "Preston Rd at Warren Pkwy",
+    "city": "Frisco",
+    "state": "TX",
+    "zip": "75034"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-15",
+    "timeOfLoss": "09:45 AM"
+  },
+  "goldExtraction": {
+    "callerName": "Danielle Nguyen",
+    "policyNumber": "IL-791260",
+    "dateOfLoss": "2026-09-15",
+    "timeOfLoss": "09:45 AM",
+    "locationOfLoss": "6684 Preston Rd at Warren Pkwy, Frisco, TX 75034",
+    "lossDescription": "Caller phoning from active roadside shoulder on Preston Rd at Warren Pkwy under severe acoustic stress (siren_passing). Spoke phonetic alphabet policy number with background noise.",
+    "vehicleInfo": "2020 Nissan Sentra",
+    "vehicleYear": 2020,
+    "vehicleMake": "Nissan",
+    "vehicleModel": "Sentra",
+    "vehicleColor": "Charcoal",
+    "plateNumber": "AAO-9417",
+    "vin": "1HGCR2F8L207636",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": true,
+    "policeReportNumber": "PR-FRI-85606",
+    "policeJurisdiction": "Frisco Police Department",
+    "lossType": "collision",
+    "drivability": true,
+    "towStatus": false,
+    "towCompany": "None",
+    "currentLocation": "home_driveway",
+    "otherPartyInvolved": false,
+    "otherParty": null,
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Danielle Nguyen and my policy number is IL dash 791260. I drive a 2020 Charcoal Nissan Sentra. Caller phoning from active roadside shoulder on Preston Rd at Warren Pkwy under severe acoustic stress (siren_passing). Spoke phonetic alphabet policy number with background noise."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is still drivable."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, Frisco Police Department responded and gave me report number PR-FRI-85606."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Danielle. I have recorded all details for your collision claim under policy IL-791260. Your reference number is CLM-FNOL-SYNTH-298. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

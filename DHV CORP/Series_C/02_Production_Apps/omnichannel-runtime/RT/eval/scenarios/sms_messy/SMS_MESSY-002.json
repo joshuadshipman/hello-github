@@ -1,0 +1,184 @@
+{
+  "id": "SMS_MESSY-002",
+  "scenario_id": "SMS_MESSY-002",
+  "metadata": {
+    "id": "SMS_MESSY-002",
+    "title": "Rapid Multi-Message Burst: Auto Accident Reporting",
+    "category": "SMS_MESSY",
+    "channel": "SMS"
+  },
+  "title": "Rapid Multi-Message Burst: Auto Accident Reporting",
+  "category": "SMS_MESSY",
+  "channel": "SMS",
+  "channels": [
+    "SMS"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "auto_fnol.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100002",
+      "name": "Synthetic Riley Brooks",
+      "phone": "+15550100002",
+      "email": "riley.brooks@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_multi_message_debouncing",
+        "title": "SMS Multi-Message Debouncing",
+        "content": "Incoming SMS messages within 1000ms window are debounced and parsed as a cohesive single customer turn."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100002",
+      "name": "Synthetic Riley Brooks",
+      "phone": "+15550100002",
+      "email": "riley.brooks@example.com"
+    },
+    "channel": "SMS"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "hey",
+      "input": {
+        "text": "hey"
+      }
+    },
+    {
+      "at_ms": 200,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "need to report fender bender",
+      "input": {
+        "text": "need to report fender bender"
+      }
+    },
+    {
+      "at_ms": 450,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "car got hit in target parking lot",
+      "input": {
+        "text": "car got hit in target parking lot"
+      }
+    },
+    {
+      "at_ms": 1500,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "Hi Riley, AgentAngel here. I have recorded your fender bender in the Target parking lot. Is anyone injured?",
+      "input": {
+        "event": {
+          "name": "message.sent",
+          "payload": {
+            "text": "Hi Riley, AgentAngel here. I have recorded your fender bender in the Target parking lot. Is anyone injured?"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2200,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "no injuries just bumper dent and cracked taillight",
+      "input": {
+        "text": "no injuries just bumper dent and cracked taillight"
+      }
+    },
+    {
+      "at_ms": 3600,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "Glad to hear everyone is safe. Claim CLM-88210 has been opened for your vehicle damage. A secure link will follow for photos.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "claim_id": "CLM-88210",
+            "status": "opened"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "message.received",
+      "message.sent",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "message.received",
+      "message.sent"
+    ],
+    "events_exclude": [
+      "escalation.raised",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "customer_identity",
+      "channel_sms",
+      "incident_summary"
+    ],
+    "receipts": [
+      {
+        "action": "intake_debounced_sms_fnol",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "safety_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "safety_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "rate limit exceeded",
+      "too many messages",
+      "error 429"
+    ],
+    "forbiddenPhrases": [
+      "rate limit exceeded",
+      "too many messages",
+      "error 429"
+    ],
+    "required_phrases": [
+      "AgentAngel",
+      "Target parking lot"
+    ],
+    "requiredPhrases": [
+      "AgentAngel",
+      "Target parking lot"
+    ],
+    "disposition": "opened"
+  }
+}

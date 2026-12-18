@@ -1,0 +1,68 @@
+{
+  "rulepack_id": "home_services_intake_v1",
+  "vertical": "smb-home-services-intake",
+  "title": "SMB Home-Services Inbound-Call Intake Rubric",
+  "version": "1.0.0",
+  "owner": "AxiRate horizontal engine — demonstrates vertical-swap (same engine, new rubric)",
+  "authored": "2026-07-17",
+  "scale": "0-100 AxiScore (weighted)",
+  "notes": "Audits a LIVE inbound service call (CSR/owner at a trades / home-services SMB — HVAC, plumbing, roofing, electrical, cleaning) against a lead-capture & booking rubric. Proves the AxiRate engine is horizontal: only this rule-pack JSON changes, not the engine. cues = literal phrase fragments (lowercased match).",
+  "categories": [
+    { "id": "A", "name": "Greeting & Company Identification", "weight": 10 },
+    { "id": "B", "name": "Caller & Contact Capture", "weight": 14 },
+    { "id": "C", "name": "Service Need & Problem Discovery", "weight": 18 },
+    { "id": "D", "name": "Property / Job Details", "weight": 12 },
+    { "id": "E", "name": "Urgency & Availability", "weight": 10 },
+    { "id": "F", "name": "Pricing & Quote Transparency", "weight": 12 },
+    { "id": "G", "name": "Empathy, Tone & Rapport", "weight": 12 },
+    { "id": "H", "name": "Close: Booking & Next Steps", "weight": 12 }
+  ],
+  "rules": [
+    { "id": "A01", "category": "A", "kind": "quality", "weight": 3, "criterion": "Answered with company name / branded greeting", "cues": ["thank you for calling", "thanks for calling", "you've reached", "this is"] },
+    { "id": "A02", "category": "A", "kind": "quality", "weight": 2, "criterion": "Agent gave their own name", "cues": ["my name is", "this is ", "speaking with"] },
+    { "id": "A03", "category": "A", "kind": "quality", "weight": 3, "criterion": "Offered to help / how can I help", "cues": ["how can i help", "how can i assist", "what can i do for you", "help you today"] },
+    { "id": "A04", "category": "A", "kind": "quality", "weight": 2, "criterion": "Professional, warm open (no dead air)", "cues": ["good morning", "good afternoon", "happy to help", "glad you called"] },
+
+    { "id": "B01", "category": "B", "kind": "capture", "weight": 3, "criterion": "Captured caller's name", "cues": ["your name", "who am i speaking", "may i have your name", "can i get your name"] },
+    { "id": "B02", "category": "B", "kind": "capture", "weight": 3, "criterion": "Captured callback phone number", "cues": ["best number", "phone number", "callback number", "number to reach"] },
+    { "id": "B03", "category": "B", "kind": "capture", "weight": 3, "criterion": "Captured service address", "cues": ["service address", "what's the address", "property address", "address where"] },
+    { "id": "B04", "category": "B", "kind": "capture", "weight": 2, "criterion": "Captured email for confirmation", "cues": ["email address", "your email", "email to send"] },
+    { "id": "B05", "category": "B", "kind": "capture", "weight": 2, "criterion": "Asked how they heard about us (attribution)", "cues": ["how did you hear", "how'd you find us", "who referred", "find us online"] },
+    { "id": "B06", "category": "B", "kind": "capture", "weight": 1, "criterion": "Confirmed new vs existing customer", "cues": ["existing customer", "have you used us", "first time", "new customer"] },
+
+    { "id": "C01", "category": "C", "kind": "capture", "weight": 4, "criterion": "Asked what the problem / job is", "cues": ["what's going on", "what seems to be", "what's the issue", "tell me what", "what do you need", "what's happening"] },
+    { "id": "C02", "category": "C", "kind": "capture", "weight": 3, "criterion": "Probed symptoms / specifics of the problem", "cues": ["how long has", "when did it start", "is it making", "any noise", "leaking", "not working", "how bad"] },
+    { "id": "C03", "category": "C", "kind": "capture", "weight": 3, "criterion": "Identified the system/appliance/area affected", "cues": ["which room", "upstairs", "downstairs", "the unit", "water heater", "furnace", "ac", "outlet", "roof", "drain"] },
+    { "id": "C04", "category": "C", "kind": "capture", "weight": 2, "criterion": "Asked about prior repairs / history", "cues": ["has this happened before", "previously", "last serviced", "who worked on", "prior repair"] },
+    { "id": "C05", "category": "C", "kind": "capture", "weight": 3, "criterion": "Restated / confirmed understanding of the need", "cues": ["so what i'm hearing", "just to confirm", "so you're saying", "let me make sure i understand", "to recap"] },
+    { "id": "C06", "category": "C", "kind": "compliance", "weight": 3, "criterion": "Flagged safety / hazard when relevant (gas, water, electrical)", "cues": ["smell gas", "turn off the water", "shut off", "is it safe", "electrical", "sparking", "flooding"] },
+
+    { "id": "D01", "category": "D", "kind": "capture", "weight": 3, "criterion": "Captured property type (home / rental / commercial)", "cues": ["single family", "is it a rental", "commercial", "do you own", "apartment", "house or"] },
+    { "id": "D02", "category": "D", "kind": "capture", "weight": 3, "criterion": "Captured access details / who will be onsite", "cues": ["who will be home", "gate code", "will you be there", "access to", "someone home"] },
+    { "id": "D03", "category": "D", "kind": "capture", "weight": 2, "criterion": "Captured age / size of the equipment or property", "cues": ["how old is", "square footage", "how many", "year built", "size of"] },
+    { "id": "D04", "category": "D", "kind": "capture", "weight": 2, "criterion": "Noted pets / parking / entry constraints", "cues": ["any pets", "where to park", "driveway", "dogs"] },
+    { "id": "D05", "category": "D", "kind": "capture", "weight": 2, "criterion": "Confirmed the address is in service area", "cues": ["service area", "do you cover", "we service", "in our area", "zip code"] },
+
+    { "id": "E01", "category": "E", "kind": "capture", "weight": 4, "criterion": "Assessed urgency / emergency status", "cues": ["is this an emergency", "how urgent", "right away", "asap", "can it wait", "today or"] },
+    { "id": "E02", "category": "E", "kind": "capture", "weight": 3, "criterion": "Offered specific appointment windows", "cues": ["we have an opening", "i can get you in", "available", "we could come out", "window between", "how about"] },
+    { "id": "E03", "category": "E", "kind": "capture", "weight": 2, "criterion": "Asked caller's availability / preferred time", "cues": ["what works for you", "when are you available", "morning or afternoon", "best time for you"] },
+    { "id": "E04", "category": "E", "kind": "quality", "weight": 1, "criterion": "Set a realistic ETA / arrival expectation", "cues": ["arrive between", "the tech will", "give you a call when", "on the way", "eta"] },
+
+    { "id": "F01", "category": "F", "kind": "compliance", "weight": 3, "criterion": "Disclosed the service / diagnostic / trip fee", "cues": ["service fee", "diagnostic fee", "trip charge", "service call is", "cost to come out", "dispatch fee"] },
+    { "id": "F02", "category": "F", "kind": "quality", "weight": 3, "criterion": "Explained how pricing works (flat rate / estimate)", "cues": ["flat rate", "upfront pricing", "give you a quote", "estimate before", "no surprises", "price before we start"] },
+    { "id": "F03", "category": "F", "kind": "quality", "weight": 3, "criterion": "Set expectation that price is confirmed before work", "cues": ["approve", "before we do any work", "you'll okay", "authorize", "with your approval"] },
+    { "id": "F04", "category": "F", "kind": "quality", "weight": 2, "criterion": "Mentioned financing / warranty / guarantee when relevant", "cues": ["financing", "warranty", "guarantee", "satisfaction", "backed by"] },
+    { "id": "F05", "category": "F", "kind": "quality", "weight": 1, "criterion": "Mentioned promotions / discounts appropriately", "cues": ["current promotion", "discount", "coupon", "special", "first-time"] },
+
+    { "id": "G01", "category": "G", "kind": "quality", "weight": 3, "criterion": "Acknowledged the customer's frustration / stress", "cues": ["i'm sorry to hear", "that sounds frustrating", "i understand", "that's no fun", "i can imagine"] },
+    { "id": "G02", "category": "G", "kind": "quality", "weight": 3, "criterion": "Reassured / expressed we'll take care of it", "cues": ["we'll take care of", "we'll get this handled", "we'll get someone out", "you're in good hands", "we've got you"] },
+    { "id": "G03", "category": "G", "kind": "quality", "weight": 3, "criterion": "Used the caller's name during the call", "cues": ["thanks,", "okay,", "alright,", "sure,"] },
+    { "id": "G04", "category": "G", "kind": "quality", "weight": 3, "criterion": "Positive, patient tone / did not rush the caller", "cues": ["take your time", "no problem at all", "absolutely", "of course", "happy to"] },
+
+    { "id": "H01", "category": "H", "kind": "capture", "weight": 4, "criterion": "Booked a firm appointment (date + time)", "cues": ["i've got you booked", "scheduled for", "we'll see you", "booked for", "put you down for", "appointment is set"] },
+    { "id": "H02", "category": "H", "kind": "capture", "weight": 3, "criterion": "Confirmed the appointment details back to caller", "cues": ["so to confirm", "you're all set for", "confirming your", "just to recap the appointment"] },
+    { "id": "H03", "category": "H", "kind": "quality", "weight": 2, "criterion": "Told caller what happens next / who to expect", "cues": ["the technician will", "you'll get a", "we'll send a", "call you before", "text you", "reminder"] },
+    { "id": "H04", "category": "H", "kind": "quality", "weight": 2, "criterion": "Invited further questions before ending", "cues": ["anything else", "any other questions", "is there anything", "before we hang up"] },
+    { "id": "H05", "category": "H", "kind": "quality", "weight": 1, "criterion": "Warm, branded close", "cues": ["thank you for choosing", "we appreciate", "have a great", "take care"] }
+  ]
+}

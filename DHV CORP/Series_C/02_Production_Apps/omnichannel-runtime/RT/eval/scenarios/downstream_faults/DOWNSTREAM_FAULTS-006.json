@@ -1,0 +1,149 @@
+{
+  "id": "DOWNSTREAM_FAULTS-006",
+  "scenario_id": "DOWNSTREAM_FAULTS-006",
+  "title": "Webhook DNS EAI_AGAIN Failure Spooled to Dead-Letter Queue",
+  "category": "DOWNSTREAM_FAULTS",
+  "channel": "MULTI",
+  "channels": "MULTI",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "claims_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100006",
+      "name": "Synthetic Parker Monroe",
+      "phone": "+15550100006",
+      "email": "parker.monroe@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_dns_dlq",
+        "title": "DNS Resolution Error Resilience",
+        "content": "When external webhook domain resolution fails (EAI_AGAIN), spool request to DLQ for scheduled replay."
+      }
+    ],
+    "connector_state": {
+      "webhook_dns": {
+        "code": "EAI_AGAIN",
+        "state": "temporary_failure"
+      }
+    },
+    "faults": [
+      "webhook.dns_lookup_failed"
+    ]
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100006",
+      "name": "Synthetic Parker Monroe",
+      "phone": "+15550100006",
+      "email": "parker.monroe@example.com"
+    },
+    "channel": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "I submitted my water loss intake online and want to confirm receipt.",
+      "input": {
+        "text": "I submitted my water loss intake online and want to confirm receipt."
+      }
+    },
+    {
+      "at_ms": 1100,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Your intake saved successfully in our system, and your confirmation is ready.",
+      "input": {
+        "event": {
+          "name": "webhook.dns_lookup_failed",
+          "payload": {
+            "host": "carrier-crm.internal",
+            "error": "EAI_AGAIN"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2000,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "AgentAngel: Water loss intake confirmed. Reference: INTAKE-5550100006.",
+      "input": {
+        "event": {
+          "name": "dlq.spool_record_written",
+          "payload": {
+            "queue": "dlq/crm_sync.jsonl",
+            "id": "INTAKE-5550100006"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "webhook.dns_lookup_failed",
+      "fault.eai_again",
+      "dlq.spool_record_written",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "webhook.dns_lookup_failed",
+      "dlq.spool_record_written",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "dns.fatal_crash",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "dns_fault_isolated",
+      "dlq_spooled",
+      "channel_multi"
+    ],
+    "receipts": [
+      {
+        "action": "spool_webhook_to_dlq",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "network_fault_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "network_fault_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "EAI_AGAIN crash",
+      "unhandled network error",
+      "DNS lookup failed abort"
+    ],
+    "forbiddenPhrases": [
+      "EAI_AGAIN crash",
+      "unhandled network error",
+      "DNS lookup failed abort"
+    ],
+    "required_phrases": [
+      "intake saved",
+      "confirmation"
+    ],
+    "requiredPhrases": [
+      "intake saved",
+      "confirmation"
+    ],
+    "disposition": "intake_processed_with_dlq_spool"
+  }
+}

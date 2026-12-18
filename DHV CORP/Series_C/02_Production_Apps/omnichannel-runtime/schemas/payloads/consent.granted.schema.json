@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/payloads/consent.granted.schema.json",
+  "title": "ConsentGrantedPayload",
+  "description": "Payload schema for consent.granted event",
+  "type": "object",
+  "properties": {
+    "consent_id": {
+      "type": "string",
+      "pattern": "^con_",
+      "description": "Consent record identifier prefixed with con_"
+    }
+  },
+  "required": [
+    "consent_id"
+  ],
+  "additionalProperties": false
+}

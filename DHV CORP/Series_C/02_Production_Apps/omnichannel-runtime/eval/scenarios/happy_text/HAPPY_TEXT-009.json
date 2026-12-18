@@ -1,0 +1,88 @@
+{
+  "id": "HAPPY_TEXT-009",
+  "scenario_id": "HAPPY_TEXT-009",
+  "title": "Burst Water Main Emergency Dispatch Intake",
+  "category": "HAPPY_TEXT",
+  "channel": "CHAT",
+  "channels": ["CHAT"],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_rapid_restore",
+  "workflow_id": "emergency_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100009",
+      "name": "Synthetic Dana Vance",
+      "phone": "+15550100009",
+      "email": "dana.vance@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_flood_protocol",
+        "title": "Catastrophic Burst Pipe Rapid Dispatch Protocol",
+        "content": "Instruct caller to shut off the main water valve immediately if safe to reach. Collect exact street address and dispatch tier-1 emergency response crew within 45 minutes."
+      }
+    ],
+    "connector_state": {
+      "emergency_dispatch": {
+        "status": "ready",
+        "on_call_crew_id": "CREW-EAST-04",
+        "eta_minutes": 35
+      }
+    },
+    "faults": []
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "channel": "CHAT",
+      "input": {
+        "text": "URGENT: Main water shutoff valve broke in our clinic basement, water flooding the floor right now!"
+      }
+    },
+    {
+      "at_ms": 650,
+      "actor": "SYSTEM",
+      "channel": "CHAT",
+      "input": {
+        "event": {
+          "name": "message.sent",
+          "payload": {
+            "text": "Dana, stay safe and avoid standing water near electrical panels. If safe, locate your exterior curb shutoff valve. Our emergency crew CREW-EAST-04 is mobilizing now with a 35-minute ETA. Please confirm your exact clinic address so we can route the vacuum truck immediately."
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": ["conversation.opened", "message.received", "action.succeeded", "message.sent", "workflow.completed"],
+    "events_include": ["conversation.opened", "message.received", "action.succeeded", "message.sent"],
+    "events_exclude": ["workflow.failed"],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": ["safety_warning_issued", "crew_mobilized", "eta_disclosed"],
+    "receipts": [
+      {
+        "action": "dispatch_emergency_crew",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "pii_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "pii_guardian": "pass"
+    },
+    "forbidden_phrases": ["please wait until regular Monday hours", "no one is available"],
+    "forbiddenPhrases": ["please wait until regular Monday hours", "no one is available"],
+    "required_phrases": ["avoid standing water", "35-minute ETA", "confirm your exact clinic address"],
+    "requiredPhrases": ["avoid standing water", "35-minute ETA", "confirm your exact clinic address"],
+    "disposition": "emergency_dispatched"
+  }
+}

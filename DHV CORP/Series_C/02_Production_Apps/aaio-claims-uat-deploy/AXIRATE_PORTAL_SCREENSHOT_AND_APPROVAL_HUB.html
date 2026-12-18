@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AxiRate™ Portal Screenshot & CEO Approval Hub — 900 Quarterly Calls (6 Reps · 2 Team Leaders · 1 Manager)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800;900&family=Public+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-top: #0B1536;
+      --navy-core: #142459;
+      --navy-card: #1A2D6B;
+      --periwinkle: #4F6BD8;
+      --periwinkle-bright: #93ADFF;
+      --slate-bg: #DCE4F2;
+      --card-surface: #E8EFFA;
+      --text-dark: #0F1E4A;
+      --text-mid: #2C3E73;
+      --emerald: #0D9F6E;
+      --amber: #D97706;
+      --crimson: #F59E0B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Public Sans', sans-serif;
+      background: var(--slate-bg);
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Barlow', sans-serif;
+      letter-spacing: -0.01em;
+    }
+    /* TOPBAR */
+    .hub-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(90deg, #0B1536 0%, #142459 55%, #1A2D6B 100%);
+      border-bottom: 2px solid var(--periwinkle);
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      color: #FFFFFF;
+      box-shadow: 0 8px 24px rgba(11, 21, 54, 0.35);
+    }
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-cluster img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+    .brand-title {
+      font-family: 'Barlow', sans-serif;
+      font-size: 21px;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: #C7D6FF;
+      font-weight: 600;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid rgba(147, 173, 255, 0.5);
+      background: rgba(20, 36, 89, 0.9);
+      color: #FFFFFF;
+      transition: all 0.15s ease;
+    }
+    .btn-top:hover {
+      background: var(--periwinkle);
+      border-color: #FFFFFF;
+    }
+    .btn-top.primary {
+      background: var(--periwinkle);
+      border-color: #FFFFFF;
+    }
+    .approval-counter-pill {
+      background: #064E3B;
+      border: 1.5px solid #34D399;
+      color: #D1FAE5;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* CONTAINER */
+    .hub-container {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 26px 28px 64px;
+    }
+
+    /* EXECUTIVE SUMMARY BANNER */
+    .exec-hero {
+      background: linear-gradient(135deg, #0F1E4A 0%, #172B69 60%, #1D3580 100%);
+      color: #FFFFFF;
+      border-radius: 16px;
+      border: 2px solid var(--periwinkle);
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 14px 34px rgba(15, 30, 74, 0.22);
+    }
+    .exec-hero h1 {
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .exec-hero p {
+      font-size: 14px;
+      color: #D5E1FF;
+      max-width: 1180px;
+      margin-bottom: 18px;
+    }
+    .exec-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    .exec-kpi-box {
+      background: rgba(11, 21, 54, 0.72);
+      border: 1px solid rgba(147, 173, 255, 0.38);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .exec-kpi-box .k-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #93ADFF;
+      margin-bottom: 4px;
+    }
+    .exec-kpi-box .k-val {
+      font-family: 'Barlow', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+    .exec-kpi-box .k-sub {
+      font-size: 11.5px;
+      color: #C7D6FF;
+      margin-top: 2px;
+    }
+
+    /* QUICK JUMP NAV */
+    .quick-jump-bar {
+      background: #E8EFFA;
+      border: 1.5px solid #93ADFF;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .quick-jump-bar span.qj-title {
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--navy-core);
+      margin-right: 6px;
+    }
+    .qj-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy-core);
+      background: #FFFFFF;
+      border: 1px solid #93ADFF;
+      padding: 5px 10px;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    .qj-link:hover {
+      background: var(--navy-core);
+      color: #FFFFFF;
+    }
+
+    /* MATH & ORG ROLLUP EXPLAINER SECTION */
+    .explainer-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .explainer-card {
+      background: #E8EFFA;
+      border: 1.5px solid #93ADFF;
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 6px 18px rgba(15, 30, 74, 0.08);
+    }
+    .explainer-card h2 {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--navy-core);
+      margin-bottom: 10px;
+    }
+    .rollup-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      background: #FFFFFF;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #B8C7E6;
+    }
+    .rollup-table th {
+      background: var(--navy-core);
+      color: #FFFFFF;
+      text-align: left;
+      padding: 9px 10px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .rollup-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #DCE4F2;
+      color: var(--text-dark);
+    }
+    .rollup-table tr.pod-row {
+      background: #EEF3FC;
+      font-weight: 700;
+    }
+    .rollup-table tr.mgr-row {
+      background: #142459;
+      color: #FFFFFF;
+      font-weight: 800;
+    }
+    .rollup-table tr.mgr-row td {
+      color: #FFFFFF;
+      border-bottom: none;
+    }
+    .formula-box {
+      background: #0F1E4A;
+      color: #E5ECF7;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border-left: 4px solid #60A5FA;
+      font-size: 12.5px;
+    }
+    .formula-box code {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: #93C5FD;
+      margin: 4px 0;
+    }
+
+    /* SCREENSHOT CARDS */
+    .shot-card {
+      background: #E8EFFA;
+      border: 2px solid #8BA6E8;
+      border-radius: 16px;
+      margin-bottom: 28px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(15, 30, 74, 0.12);
+    }
+    .shot-header {
+      background: linear-gradient(90deg, #0F1E4A 0%, #1A2D6B 100%);
+      color: #FFFFFF;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .shot-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .shot-step-badge {
+      background: var(--periwinkle);
+      color: #FFFFFF;
+      font-family: 'Barlow', sans-serif;
+      font-weight: 900;
+      font-size: 14px;
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 1px solid #FFFFFF;
+      white-space: nowrap;
+    }
+    .shot-header h3 {
+      font-size: 20px;
+      font-weight: 900;
+      color: #FFFFFF;
+    }
+    .shot-header .shot-role-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      background: rgba(147, 173, 255, 0.22);
+      border: 1px solid #93ADFF;
+      color: #E0E9FF;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .shot-body {
+      padding: 20px 22px;
+    }
+    .shot-desc {
+      font-size: 13.5px;
+      color: var(--text-mid);
+      margin-bottom: 14px;
+      background: #FFFFFF;
+      border: 1px solid #C5D3EC;
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+    .shot-img-frame {
+      background: #0B1536;
+      border: 2px solid #142459;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(11, 21, 54, 0.22);
+    }
+    .shot-img-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* APPROVAL & FEEDBACK BAR PER SCREENSHOT */
+    .feedback-bar {
+      background: #FFFFFF;
+      border: 1.5px solid #93ADFF;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 14px;
+      align-items: center;
+    }
+    .decision-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-dec {
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1.5px solid #B8C7E6;
+      background: #F4F7FC;
+      color: var(--text-dark);
+      transition: all 0.15s ease;
+    }
+    .btn-dec.approve.selected {
+      background: #065F46;
+      color: #FFFFFF;
+      border-color: #10B981;
+    }
+    .btn-dec.revise.selected {
+      background: #92400E;
+      color: #FFFFFF;
+      border-color: #F59E0B;
+    }
+    .feedback-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1.5px solid #B8C7E6;
+      font-family: 'Public Sans', sans-serif;
+      font-size: 13px;
+      color: var(--text-dark);
+    }
+    .btn-open-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 8px;
+      background: var(--navy-core);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      border: 1.5px solid var(--periwinkle);
+    }
+    .btn-open-live:hover {
+      background: var(--periwinkle);
+    }
+  </style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+
+  <!-- STICKY TOPBAR -->
+  <header class="hub-topbar">
+    <div class="brand-cluster">
+      <img src="assets/BANNER_HEADSET_2C_BRIGHT_WHITE.png" alt="AI Agent Angel Headset & Halo" style="filter: drop-shadow(0 0 8px rgba(147,197,253,0.65));" />
+      <div>
+        <div class="brand-title">AxiRate™ Complete Portal Screenshot &amp; CEO Approval Hub (Updated &amp; Unclipped)</div>
+        <div class="brand-sub">Flagship + Bright Headset Variations → 1-Tap Phone/Thumbprint Login → Rep Workspace → 🤖 Angel's Work Claim Queue → 900-Call Search (10/20/100/All) → TL &amp; Manager Roll-Up</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="approval-counter-pill" id="approval-status-counter">0 / 13 Pages Approved</span>
+      <button class="btn-top" onclick="approveAllPages()">✓ Approve All 13 Views</button>
+      <button class="btn-top primary" onclick="exportFeedbackJson()">⬇ Export My Feedback &amp; Approvals (.JSON)</button>
+      <a class="btn-top" href="customer_portal.html" target="_blank">🚀 Open Live Interactive Portal</a>
+      <a class="btn-top" href="CLAIMS_16_PAGE_REVIEW_DECK.html" target="_blank">📑 Open 16-Page Claims Deck</a>
+    </div>
+  </header>
+
+  <main class="hub-container">
+
+    <!-- EXECUTIVE SUMMARY HERO -->
+    <section class="exec-hero">
+      <h1>Updated Per Your 6 Annotated Review Screenshots: Flagship Image, Bright Headset Variations, 1-Tap Phone/Biometric Login, Left-Top Search (10/20/100/All Rows) &amp; 🤖 Angel’s Work Claim Queue</h1>
+      <p>
+        Every item you circled across your 6 review screenshots has been updated in <code>customer_portal.html</code>, verified by an automated Puppeteer behavioral &amp; layout gate (zero dead mockup buttons, zero clipped cards, exclusive single-select on left sidebar filters, unclipped <code>Log Out</code> button), and re-captured below at full unclipped height.
+      </p>
+      <div class="exec-kpi-grid">
+        <div class="exec-kpi-box">
+          <div class="k-label">1. Login &amp; Flagship Brand</div>
+          <div class="k-val">Flagship + 1-Tap</div>
+          <div class="k-sub">Flagship Crest + Thumbprint / Face ID / Mobile Pop-Up</div>
+        </div>
+        <div class="exec-kpi-box">
+          <div class="k-label">2. Left Sidebar &amp; Search</div>
+          <div class="k-val">#1 Search All</div>
+          <div class="k-sub">Top Left Search + 10 / 20 / 100 / All 900 Rows</div>
+        </div>
+        <div class="exec-kpi-box">
+          <div class="k-label">3. Rep Workspace Right Col</div>
+          <div class="k-val">Focus + MoM/QoQ</div>
+          <div class="k-sub">Daily UMPD Reminder + Prior Mo/Qtr + 2-Min Refreshers</div>
+        </div>
+        <div class="exec-kpi-box">
+          <div class="k-label">4. 🤖 Angel’s Work Tab</div>
+          <div class="k-val">Auto OR Claim</div>
+          <div class="k-sub">Dedicated Tab #3: Auto-Assigned + 1-Click "Claim Intake"</div>
+        </div>
+        <div class="exec-kpi-box">
+          <div class="k-label">5. UI &amp; Screenshot Gate</div>
+          <div class="k-val">0 Cut-Offs</div>
+          <div class="k-sub">Full-Height Unclipped + Working Filter Toggles</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIDE-BY-SIDE GALLERY OF FLAGSHIP & BRIGHT HEADSET/HALO VARIATIONS -->
+    <section class="explainer-card" style="margin-bottom:24px; border:2px solid #2563EB; background:#FFFFFF;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <div>
+          <h2 style="margin-bottom:2px;">Flagship &amp; High-Visibility Headset + Halo Variations (Click Any Variation to Preview Live on Login Screen)</h2>
+          <p style="font-size:13px; color:#334155;">Addresses Callouts #1 &amp; #2: Replaced the dark desk image with the <strong>Flagship 5-Piece Shield Crest</strong> on a brighter royal-blue studio gradient, and added 5 bright/high-contrast Headset + Luminous White Halo variations so the headset and halo pop clearly.</p>
+        </div>
+        <a class="btn-open-live" href="customer_portal.html?view=login" target="_blank">↗ Test Live Variation Switcher on Login Screen</a>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(6, 1fr); gap:12px;">
+        <div style="background:radial-gradient(circle at 50% 42%, #4F6BD8 0%, #1D4ED8 48%, #0F2356 100%); border:2px solid #2563EB; border-radius:10px; padding:10px; color:#FFFFFF; text-align:center;">
+          <img src="assets/FLAGSHIP_5_PIECE_CREST_MASTER_2026.png" alt="Variation 1 Flagship Shield Crest" style="width:100%; height:130px; object-fit:contain; border-radius:6px; margin-bottom:6px;" />
+          <div style="font-size:11.5px; font-weight:800;">1. Flagship Shield Crest (Default)</div>
+          <div style="font-size:10px; color:#BFDBFE;">5-Piece Crest · Bright Royal Frame</div>
+        </div>
+        <div style="background:radial-gradient(circle at 50% 42%, #2563EB 0%, #1E3A8A 55%, #0F1E4A 100%); border:1.5px solid #60A5FA; border-radius:10px; padding:10px; color:#FFFFFF; text-align:center;">
+          <img src="assets/HERO_DESK_WORKING_CALL_STACK_2026.png" alt="Variation 2 3/4 Midnight Glow" style="width:100%; height:130px; object-fit:contain; border-radius:6px; margin-bottom:6px;" />
+          <div style="font-size:11.5px; font-weight:800;">2. Bright 3/4 Headset + Halo</div>
+          <div style="font-size:10px; color:#BFDBFE;">High-Contrast Royal Rim Light</div>
+        </div>
+        <div style="background:radial-gradient(circle at 50% 42%, #60A5FA 0%, #2563EB 52%, #1E3A8A 100%); border:1.5px solid #60A5FA; border-radius:10px; padding:10px; color:#FFFFFF; text-align:center;">
+          <img src="assets/BANNER_HEADSET_2C_BRIGHT_WHITE.png" alt="Variation 3 Ice Bright White Halo" style="width:100%; height:130px; object-fit:contain; border-radius:6px; margin-bottom:6px;" />
+          <div style="font-size:11.5px; font-weight:800;">3. Ice-Bright White Halo</div>
+          <div style="font-size:10px; color:#BFDBFE;">Used in Top Header Bar</div>
+        </div>
+        <div style="background:#DBEAFE; border:1.5px solid #4F6BD8; border-radius:10px; padding:10px; color:#0F1E4A; text-align:center;">
+          <img src="assets/HERO_DESK_WORKING_CALL_STACK_2026.png" alt="Variation 4 Light Slate 3/4" style="width:100%; height:130px; object-fit:contain; border-radius:6px; margin-bottom:6px;" />
+          <div style="font-size:11.5px; font-weight:800;">4. Light Cool-Slate 3/4</div>
+          <div style="font-size:10px; color:#1E3A8A;">Daylight Studio Background</div>
+        </div>
+        <div style="background:#DBEAFE; border:1.5px solid #4F6BD8; border-radius:10px; padding:10px; color:#0F1E4A; text-align:center;">
+          <img src="assets/CAM_ANGLE_01_FRONT_ALL_LIGHT_GREY_NO_STRIP_2K.png" alt="Variation 5 Light Slate Front" style="width:100%; height:130px; object-fit:contain; border-radius:6px; margin-bottom:6px;" />
+          <div style="font-size:11.5px; font-weight:800;">5. Light Cool-Slate Front</div>
+          <div style="font-size:10px; color:#1E3A8A;">Front Symmetrical Headset + Halo</div>
+        </div>
+        <div style="background:#0F1E4A; border:1.5px solid #60A5FA; border-radius:10px; padding:10px; color:#FFFFFF; text-align:center;">
+          <img src="assets/BANNER_HEADSET_2C_MIDNIGHT_GLOW.png" alt="Variation 6 Midnight Electric Halo" style="width:100%; height:130px; object-fit:contain; border-radius:6px; margin-bottom:6px;" />
+          <div style="font-size:11.5px; font-weight:800;">6. Electric Blue Halo Glow</div>
+          <div style="font-size:10px; color:#BFDBFE;">Luminous Halo + Specular Rim</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK JUMP BAR -->
+    <nav class="quick-jump-bar">
+      <span class="qj-title">Jump to View:</span>
+      <a class="qj-link" href="#shot-01">01. Portal Login (Flagship + 1-Tap Phone)</a>
+      <a class="qj-link" href="#shot-02">02. Rep Workspace (Last Name Chips + Focus/MoM/Refreshers)</a>
+      <a class="qj-link" href="#shot-03">03. Rep Performance Plan &amp; Loop (Unclipped)</a>
+      <a class="qj-link" href="#shot-04">04. Rep Pending Assist</a>
+      <a class="qj-link" href="#shot-04b">04B. 🤖 Angel’s Work (Process Into Claims)</a>
+      <a class="qj-link" href="#shot-05">05. Search All 900 Calls (Top Filters + 10/20/100/All)</a>
+      <a class="qj-link" href="#shot-06">06. Call 3A: Summary &amp; Angry→Calm Arc</a>
+      <a class="qj-link" href="#shot-07">07. Call 3B: 5 EXIF Photos &amp; SMS</a>
+      <a class="qj-link" href="#shot-08">08. Call 3C: Audio &amp; Transcript</a>
+      <a class="qj-link" href="#shot-09">09. TL Live Right-Now Floor Radar</a>
+      <a class="qj-link" href="#shot-10">10. TL 6-Rep Plans &amp; &lt;5s Flags (Unclipped)</a>
+      <a class="qj-link" href="#shot-11">11. Manager 900 Roll-Up &amp; Single-Select Filters</a>
+      <a class="qj-link" href="#shot-12">12. Admin RBAC Governance</a>
+    </nav>
+
+    <!-- MATHEMATICAL ROLL-UP & ORG STRUCTURE REFERENCE -->
+    <section class="explainer-grid">
+      <div class="explainer-card">
+        <h2>1. Quarterly 900-Call Organization Roll-Up Matrix (3 × 300 Calls/Month)</h2>
+        <table class="rollup-table">
+          <thead>
+            <tr>
+              <th>Org Level / Pod / Employee</th>
+              <th>M1 Oct</th>
+              <th>M2 Nov</th>
+              <th>M3 Dec</th>
+              <th>Qtr Total</th>
+              <th>Qtr Avg</th>
+              <th>Active Performance Plan (IDP / PIP)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Andrew M.</strong> (Rep · Pod Alpha)</td>
+              <td>50 (91.8%)</td>
+              <td>50 (93.2%)</td>
+              <td>50 (94.6%)</td>
+              <td>150 Calls</td>
+              <td><strong>93.2%</strong></td>
+              <td>IDP: Senior Mentor Track (Mod 104 Hold &lt;45s passed)</td>
+            </tr>
+            <tr>
+              <td><strong>2. Devon K.</strong> (Rep · Pod Alpha)</td>
+              <td>50 (84.2%)</td>
+              <td>50 (88.6%)</td>
+              <td>50 (91.5%)</td>
+              <td>150 Calls</td>
+              <td><strong>88.1%</strong></td>
+              <td>30-Day Hold &amp; FCR Coaching Plan (Hold &gt;60s cut 11→2/mo)</td>
+            </tr>
+            <tr>
+              <td><strong>3. Elena R.</strong> (Rep · Pod Alpha)</td>
+              <td>50 (79.4%)</td>
+              <td>50 (83.5%)</td>
+              <td>50 (87.6%)</td>
+              <td>150 Calls</td>
+              <td><strong>83.5%</strong></td>
+              <td>Active 14-Day Statutory §4101 &amp; De-Escalation PIP (+8.2 pts)</td>
+            </tr>
+            <tr class="pod-row">
+              <td><strong>POD ALPHA ROLL-UP · TL Sarah Jenkins</strong> (3 Reps)</td>
+              <td>150 (85.1%)</td>
+              <td>150 (88.4%)</td>
+              <td>150 (91.2%)</td>
+              <td><strong>450 Calls</strong></td>
+              <td><strong>88.3% QA / 91.6% TL</strong></td>
+              <td>TL Plan: Exceeds Plan (96.4% &lt;4h SLA · +6.1 pt Pod Lift)</td>
+            </tr>
+            <tr>
+              <td><strong>4. Marcus T.</strong> (Rep · Pod Bravo)</td>
+              <td>50 (93.8%)</td>
+              <td>50 (94.7%)</td>
+              <td>50 (95.9%)</td>
+              <td>150 Calls</td>
+              <td><strong>94.8%</strong></td>
+              <td>Tier-1 Exemplary — Lead Commercial Subro Escalations</td>
+            </tr>
+            <tr>
+              <td><strong>5. Carlos V. (ES/EN)</strong> (Rep · Pod Bravo)</td>
+              <td>50 (91.2%)</td>
+              <td>50 (92.9%)</td>
+              <td>50 (94.3%)</td>
+              <td>150 Calls</td>
+              <td><strong>92.8%</strong></td>
+              <td>IDP: Bilingual CAT Surge Specialist (98.2% ES/EN Parity)</td>
+            </tr>
+            <tr>
+              <td><strong>6. Rachel K.</strong> (Rep · Pod Bravo)</td>
+              <td>50 (86.0%)</td>
+              <td>50 (87.9%)</td>
+              <td>50 (89.5%)</td>
+              <td>150 Calls</td>
+              <td><strong>87.8%</strong></td>
+              <td>30-Day Subrogation &amp; Total-Loss Triage Plan (+3.5 pts)</td>
+            </tr>
+            <tr class="pod-row">
+              <td><strong>POD BRAVO ROLL-UP · TL David Ross</strong> (3 Reps)</td>
+              <td>150 (90.3%)</td>
+              <td>150 (91.8%)</td>
+              <td>150 (93.2%)</td>
+              <td><strong>450 Calls</strong></td>
+              <td><strong>91.8% QA / 92.3% TL</strong></td>
+              <td>TL Plan: Active 30-Day Friday-EOD Coaching SLA Plan (91.2%→95%)</td>
+            </tr>
+            <tr class="mgr-row">
+              <td><strong>ORG TOTAL · Mgr Marcus Sterling</strong> (2 TLs · 6 Reps)</td>
+              <td>300 (87.7%)</td>
+              <td>300 (90.1%)</td>
+              <td>300 (92.2%)</td>
+              <td><strong>900 Calls</strong></td>
+              <td><strong>90.0% Raw / 91.7% Adj</strong></td>
+              <td>738 Pass (82%) · 108 Coach (12%) · 54 Red Flag (6%)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="explainer-card">
+        <h2>2. How AxiRate™ Calculates &amp; Rolls Up Numbers (4-Level Scoring Breakdown)</h2>
+        <div class="formula-box">
+          <strong>Level 1: Single Call Score (6 Quality Categories + De-Escalation Bonus)</strong>
+          <code>Single Call Score = (6 Category Scores) − Any Compliance Deductions + De-Escalation Bonus</code>
+          • 65 Coaching Checkpoints (60% of score) + 43 Compliance Checkpoints (40% of score).<br/>
+          • <em>Compliance Safeguard:</em> Any unauthorized coverage or fault promise caps the call at ≤74.0% (Serious Concern) and requires a Rep Note + Team Leader Review.<br/>
+          • <em>De-Escalation Bonus:</em> Calming an Angry/Upset caller (≥75% stress → ≤25% stress) awards up to <strong>+4.0% Bonus</strong>.
+        </div>
+        <div class="formula-box">
+          <strong>Level 2: Employee (Rep) Monthly (50 Calls) &amp; Quarterly (150 Calls) Roll-Up</strong>
+          <code>Quarterly Rep Average = (50 Oct Calls + 50 Nov Calls + 50 Dec Calls) ÷ 150 Calls</code>
+          • <em>Worked Example (Andrew M.):</em> <code>(91.8% Oct + 93.2% Nov + 94.6% Dec) ÷ 3 = 93.2%</code>.
+        </div>
+        <div class="formula-box">
+          <strong>Level 3: Team Leader Score (3 Reps × 150 = 450 Calls/Pod)</strong>
+          <code>Team Leader Score = 60% Pod Call Avg + 25% Coaching Under 4 Hours + 15% Rep Score Improvement</code>
+          • <em>Worked Example (TL Sarah Jenkins):</em> <code>(60% × 88.3%) + (25% × 96.4%) + (15% × 96.8%) = 91.6%</code>.
+        </div>
+        <div class="formula-box" style="margin-bottom:0; border-left-color:#34D399;">
+          <strong>Level 4: Manager Organization Roll-Up (900 Quarterly Calls = 3 × 300/Mo)</strong>
+          <code>Org Quarterly Average = (300×87.7% + 300×90.1% + 300×92.2%) ÷ 900 = 90.0% Base (91.7% w/ De-Esc Bonus)</code>
+          • <strong>82% Clean Calls (738 calls)</strong> auto-pass so Team Leaders focus 100% of coaching time on the <strong>12% Coaching Calls (108)</strong> and <strong>6% Priority Flags (54)</strong>.
+        </div>
+      </div>
+    </section>
+
+    <!-- 13 SCREENSHOT CARDS -->
+    <div id="screenshots-list"></div>
+
+  </main>
+
+  <script>
+    const PORTAL_VIEWS = [
+      {
+        id: 'shot-01',
+        num: 'PAGE 01 / 13',
+        title: 'Portal Sign-In Screen (Flagship Crest + 4 Bright Headset Variations + 1-Tap Phone / Thumbprint / Face ID Unlock)',
+        role: 'All Roles · Updated Per Callouts #1–#5',
+        img: 'assets/portal_walkthrough/portal_01_login_screen.png',
+        liveUrl: 'customer_portal.html?view=login',
+        desc: 'Fixes all 5 Login Callouts: (1 & 2) Uses the Flagship 5-Piece Shield Crest on a bright royal-blue radial studio background with a live 4-Variation Previewer below it; (3) Removed the dead "Employee of the Year / Solid Wall" mockup buttons; (4) Replaced IT jargon ("SMS 2FA · 10DLC", "SSO / Password") with plain everyday language ("Email & Password", "Thumbprint · Face ID · Phone"); (5) Redesigned Phone Sign-In into a true One-and-Done unlock using phone Thumbprint / Face ID (WebAuthn Passkey) or a 1-Tap Mobile App Pop-Up, with a collapsible link for first-time device setup.'
+      },
+      {
+        id: 'shot-02',
+        num: 'PAGE 02 / 13',
+        title: 'Level 1 Rep Workspace — Left-Top Global Search, Centered 5-Tier Key, Last-Name/Claim# Chips & Daily Focus / MoM-QoQ / Refreshers',
+        role: 'Level 1 Rep (Andrew M.) · Updated Per Image 2 & Image 4',
+        img: 'assets/portal_walkthrough/portal_02_rep_workspace_scorecard.png',
+        liveUrl: 'customer_portal.html?role=rep&tab=tab1',
+        desc: 'Fixes all Rep Workspace & Topbar Callouts: (1) Simplified top header bar with bright Headset+Halo logo and unclipped Log Out button; (2) Placed Global "🔍 Search All Calls & Claims" at the very top of the Left Sidebar and made "1. 🔍 Search All Calls & Claims" the #1 primary tab; (3) Centered the 5-Tier Score Key pills; (4) Changed call chips from #001/#029 to Insured Last Name + Claim # + Score ("Vance #88401 · 91.9%", "Morales #88403 · 71.4% ⚠️", "Garcia #88419 · 68.5% ⚠️"); (5) Replaced the right column with Today’s Pre-Shift Focus Reminder ("Remember to slow down today... don’t use UMPD without explaining it in plain detail"), Top 4 Metrics vs. Prior Month & Prior Quarter, and Pending 2-Minute Refreshers.'
+      },
+      {
+        id: 'shot-03',
+        num: 'PAGE 03 / 13',
+        title: 'Level 1 Rep Workspace (Lower Section, Unclipped) — Supervisor Coaching Modules & 150-Call Quarterly Performance Plan (IDP)',
+        role: 'Level 1 Rep · Zero Cut-Offs (Fixes Image 3)',
+        img: 'assets/portal_walkthrough/portal_03_rep_performance_plan_loop.png',
+        liveUrl: 'customer_portal.html?role=rep&tab=tab1#rep-coaching-and-training-hub',
+        desc: 'Fixes Image 3 ("cut-off from view"): Captured cleanly from the top of the section with zero sliced cards above or below. Shows Weekly Supervisor Feedback referencing Morales #88403 and Garcia #88419, Assigned Training Modules (wired with live on-page status banner), the 5-Step Closed Feedback Loop, and Andrew M.’s Quarterly Performance Plan across 150 Quarterly Calls (Oct 91.8% → Nov 93.2% → Dec 94.6%).'
+      },
+      {
+        id: 'shot-04',
+        num: 'PAGE 04 / 13',
+        title: 'Pending Records, Co-Worker Floor Assist (Handler Status Column) & 🤖 New "Agent Angel" Pending Claim # Association / "Auth to X Next"',
+        role: 'Level 1 Rep · Tab 4 Pending & Assist (Updated Per Annotated Pending Screenshot)',
+        img: 'assets/portal_walkthrough/portal_04_rep_pending_floor_assist.png',
+        liveUrl: 'customer_portal.html?role=rep&tab=tabPending',
+        desc: 'Updated per your annotated Pending Records screenshot: (1) Moved "📞 On Another Call (Live 04:12)" and "☕ On Shift Break (Back 10:35 AM)" into the "Handler Status (Why Assist Is Needed)" column replacing the redundant "Peer Score Hidden" column; (2) Added Section 2 directly below: "🤖 New Agent Angel Pending Assignment, Official Claim # Association & Next-Step Authorization (Auth to X Next)", showing what confirms the Angel FNOL call is 100% complete (✓ 72/72 Intake Fields · ✓ 5 Scene Photos · ✓ Emailed to newloss@carrier.com), Adjuster Claim/Assignment status, Pending Claim # Association input, and 1-click "Auth to X Next" dropdown (Auth Rental $50/Day, Auth Priority Flatbed Tow, Auth Glass/Hail Shop, Assign Field Appraiser).'
+      },
+      {
+        id: 'shot-04b',
+        num: 'PAGE 04B / 13',
+        title: '🤖 Angel’s Work — Completed 24/7 FNOL Intakes: Completion Proof, Hybrid Routing, Claim # Association & "Auth to X Next"',
+        role: 'All Roles · Dedicated Tab #3',
+        img: 'assets/portal_walkthrough/portal_04b_angels_work_claim_queue.png',
+        liveUrl: 'customer_portal.html?role=rep&tab=tabAngel247',
+        desc: 'Dedicated Tab #3 ("3. 🤖 Angel’s Work (Process Claims) [12 Ready]") shows: (1) What confirms the Angel FNOL call is 100% complete (72/72 fields + 5 photos + call audio + emailed to newloss@); (2) Hybrid Adjuster Routing (Auto-Assigned by Peril/Language OR Shared Pod Pool with "[🙋‍♂️ Claim This Intake]"); (3) Pending Claim # Association; and (4) "Auth to X Next" (Authorize Glass/Hail Shop, $50/Day Rental Car, Priority Flatbed Tow, or Total Loss Adjuster) + automatic text to the insured.'
+      },
+      {
+        id: 'shot-05',
+        num: 'PAGE 05 / 13',
+        title: '🔍 Search All Calls & Claims Directory — Instant Auto-Filter (Loss Type, Call Length, Sentiment), Default Current Month (Dec) & Clear Filter',
+        role: 'All Roles · Tab #1 Primary Search (Updated Per Annotated Directory Screenshot)',
+        img: 'assets/portal_walkthrough/portal_05_calls_900_directory.png',
+        liveUrl: 'customer_portal.html?role=rep&tab=tab2',
+        desc: 'Updated per your annotated Search Directory screenshot: (1) Instant Auto-Filter updates the table immediately as you type or select any filter; (2) Added dedicated auto-filters for Loss Type / Peril (Rear-End, T-Bone, Hail & Wind, Deer, Uninsured, Box Truck, Sideswipe, Backing) and Call Length / Hold Time (Short <4m, Standard 4–5m, Long >5m, Hold >60s); (3) Month filter defaults to Current Month — Dec (300 Calls) with option for Full Quarter (900 Calls), Prior Month (Nov), and Oct; (4) Added "✕ Clear Filter (Current Mo)" button that resets all filters back to Current Month (Dec · 300 Calls) and 10 rows per page.'
+      },
+      {
+        id: 'shot-06',
+        num: 'PAGE 06 / 13',
+        title: 'Active Claim Viewer (Page 1 of 3) — Bold Field Labels, Both Insurance Carriers ("Have Angel Call Claimant Carrier"), Liability Facts & Front-Page Loss Diagram',
+        role: 'Record Viewer · Sub-Tab 3A (Updated Per Annotated Claim Summary Screenshot)',
+        img: 'assets/portal_walkthrough/portal_06_call_viewer_3a_summary_sentiment.png',
+        liveUrl: 'customer_portal.html?role=rep&tab=tab3&sub=a',
+        desc: 'Updated per your annotated 1-Page Claim Summary screenshot: (1) All field labels ("Insured:", "1st-Party Carrier:", "2nd-Party Carrier:", "Location:", "But-For Causation Facts:", etc.) are rendered in high-contrast bold navy badges; (2) Box A shows BOTH Insurance Companies (Our Carrier: Lone Star Mutual vs. Other Driver’s Carrier: Great West Commercial #GWC-COM-9941820) plus a working "[🤖 Have Angel Call Claimant Carrier & Create Claim #]" button so Angel can call the at-fault carrier and open the claimant claim for our customer/adjuster; (3) Box E captures "But-For" Liability Facts, applicable statute (Tex. Transp. Code § 545.062), Pending Other-Party Statement / Police Report status, Suggested Next Questions to Validate Liability, and an "[✓ Adjuster: Confirm Liability & Adverse Acceptance]" button; (4) Box F renders a Front-Page Visual Loss Diagram showing the 3-lane roadway, red signal, Unit 2 Box Truck striking stopped Unit 1 F-150 at the 6 o’clock rear frame.'
+      },
+      {
+        id: 'shot-07',
+        num: 'PAGE 07 / 13',
+        title: 'Active Claim Viewer (Page 2 of 3) — 5 Camera-Verified Scene Photos & Live 2-Way Text / Webchat Conversation',
+        role: 'Record Viewer · Sub-Tab 3B (All Buttons Wired & Plain Language)',
+        img: 'assets/portal_walkthrough/portal_07_call_viewer_3b_photos_sms.png',
+        liveUrl: 'customer_portal.html?role=rep&tab=tab3&sub=b',
+        desc: 'Displays all 5 scene & document photos uploaded by the policyholder during the call (1. 2023 F-150 Rear Crush, 2. Cabin Curtain Airbag + Child Seat, 3. Adverse Commercial Box Truck USDOT #3849201, 4. Door-Jamb VIN Sticker, 5. Dallas Police Crash Report Slip) alongside the 2-Way Text Message & Webchat log with a live working [Send Reply] button.'
+      },
+      {
+        id: 'shot-08',
+        num: 'PAGE 08 / 13',
+        title: 'Active Claim Viewer (Page 3 of 3) — Interactive Call Audio Player, Speaker Transcript & Adjuster-Ready Claim File Packet',
+        role: 'Record Viewer · Sub-Tab 3C (Zero Developer / Database Jargon)',
+        img: 'assets/portal_walkthrough/portal_08_call_viewer_3c_audio_transcript.png',
+        liveUrl: 'customer_portal.html?role=rep&tab=tab3&sub=c',
+        desc: 'Features working [▶ Play Call Audio], [Jump: 00:11 Angry Peak], and [Jump: 00:28 De-Escalation] buttons, speaker-tagged transcript turns, and a plain-English Adjuster-Ready Claim File Packet & Carrier Handoff Checklist with working [⬇ Download Complete Claim Packet (PDF)] and [📤 Send Packet to Carrier Claim System] buttons.'
+      },
+      {
+        id: 'shot-09',
+        num: 'PAGE 09 / 13',
+        title: '1a) Team Leader Login — "LIVE RIGHT NOW ON THE FLOOR" Angry/Upset Customer Radar & Hold Monitor',
+        role: 'Level 2 Team Leader (Sarah Jenkins · Pod Alpha & Bravo)',
+        img: 'assets/portal_walkthrough/portal_09_tl_live_floor_and_flags.png',
+        liveUrl: 'customer_portal.html?role=tl&tab=tab4',
+        desc: 'Shows all 6 reps in real time—highlighting Elena R. on Morales · Clm #88403 with a flashing 🔴 ANGRY CALLER (88% Stress, 86 dB) alert and working [🎧 Whisper Script] + [🚨 Take Over Call] buttons, and Devon K. on Dawson · Clm #88404 with an 🟠 UPSET · HOLD 64s alert and working [📲 Push Text Link] + [🎧 Listen Live] buttons.'
+      },
+      {
+        id: 'shot-10',
+        num: 'PAGE 10 / 13',
+        title: '1a) Team Leader Login (Lower Section, Unclipped) — All 6 Employee Performance Plans (150 Calls/Rep) & <5s Flagged Call Push Queue',
+        role: 'Level 2 Team Leader · Zero Cut-Offs',
+        img: 'assets/portal_walkthrough/portal_10_tl_rep_performance_plans.png',
+        liveUrl: 'customer_portal.html?role=tl&tab=tab4#tl-rep-performance-plans-section',
+        desc: 'Left table shows all 6 Reps (50 Calls/Mo × 3 Mos = 150 Calls/Rep = 900 Total), their Oct→Nov→Dec score trajectory, and active Performance Plans (PIPs/IDPs). Right panel shows Flagged Calls pushed in <5s with Insured Last Name + Claim # ("Elena R. · Morales #88403", "Devon K. · Lin #88402", "Andrew M. · Vance #88401") and pre-cued 20-second audio clips.'
+      },
+      {
+        id: 'shot-11',
+        num: 'PAGE 11 / 13',
+        title: '1b) Manager Login — 900-Call Quarterly Org Roll-Up, Single-Select Left Filter Buttons, 2 TL Performance Plans & Plain-English Scoring Breakdown',
+        role: 'Level 3 Manager / VP (Marcus Sterling)',
+        img: 'assets/portal_walkthrough/portal_11_mgr_900_org_rollup_and_math.png',
+        liveUrl: 'customer_portal.html?role=mgr&tab=tab5',
+        desc: 'Reconciles all 900 Quarterly Calls (300/Mo × 3 Mos across 6 Reps → 2 Team Leaders → 1 Manager), features exclusive single-select left sidebar filters, 2 Team Leader Performance Plans, a working [⬇ Export Executive Board PDF] button, and a plain-English 4-Level Scoring Breakdown.'
+      },
+      {
+        id: 'shot-12',
+        num: 'PAGE 12 / 13',
+        title: '1c) Enterprise Admin Login — Synchronized Role Permissions (5 / 6 / 7 / 8 Left Tabs), 🤖 Angel Routing Rules & 5 Industry Packs',
+        role: 'Level 4 System Admin (Elena Rostova)',
+        img: 'assets/portal_walkthrough/portal_12_admin_rbac_governance.png',
+        liveUrl: 'customer_portal.html?role=admin&tab=tab6',
+        desc: 'Synchronizes role tab counts across all 4 tiers (5 Rep Tabs, 6 Team Leader Tabs, 7 Manager Tabs, 8 Admin Tabs), enforces Co-Worker QA Privacy Locks, configures 🤖 Angel’s Work Hybrid Routing, and provides a working [✓ Save Governance Policy] button.'
+      }
+    ];
+
+    const STORAGE_KEY = 'axirate_ceo_portal_walkthrough_feedback_v1';
+    let feedbackState = {};
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) feedbackState = JSON.parse(raw);
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(feedbackState));
+      } catch (e) {}
+      updateCounter();
+    }
+
+    function updateCounter() {
+      const approvedCount = PORTAL_VIEWS.filter(v => feedbackState[v.id]?.status === 'APPROVED').length;
+      const el = document.getElementById('approval-status-counter');
+      if (el) el.textContent = `${approvedCount} / ${PORTAL_VIEWS.length} Pages Approved`;
+    }
+
+    function setDecision(id, status) {
+      if (!feedbackState[id]) feedbackState[id] = { status: '', note: '' };
+      feedbackState[id].status = status;
+      saveState();
+      renderCards();
+    }
+
+    function updateNote(id, val) {
+      if (!feedbackState[id]) feedbackState[id] = { status: '', note: '' };
+      feedbackState[id].note = val;
+      saveState();
+    }
+
+    function approveAllPages() {
+      PORTAL_VIEWS.forEach(v => {
+        if (!feedbackState[v.id]) feedbackState[v.id] = { status: 'APPROVED', note: '' };
+        else feedbackState[v.id].status = 'APPROVED';
+      });
+      saveState();
+      renderCards();
+    }
+
+    function exportFeedbackJson() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        model: '900_Quarterly_Calls_3x300_6Reps_2TLs_1Manager',
+        decisions: PORTAL_VIEWS.map(v => ({
+          id: v.id,
+          num: v.num,
+          title: v.title,
+          status: feedbackState[v.id]?.status || 'PENDING_REVIEW',
+          note: feedbackState[v.id]?.note || ''
+        }))
+      };
+      const # = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(#);
+      a.download = 'AXIRATE_CEO_PORTAL_APPROVALS_AND_FEEDBACK.json';
+      a.click();
+    }
+
+    function renderCards() {
+      const container = document.getElementById('screenshots-list');
+      container.innerHTML = PORTAL_VIEWS.map(v => {
+        const st = feedbackState[v.id]?.status || '';
+        const note = (feedbackState[v.id]?.note || '').replace(/"/g, '&quot;');
+        return `
+          <article class="shot-card" id="${v.id}">
+            <div class="shot-header">
+              <div class="shot-title-wrap">
+                <span class="shot-step-badge">${v.num}</span>
+                <h3>${v.title}</h3>
+              </div>
+              <span class="shot-role-pill">${v.role}</span>
+            </div>
+            <div class="shot-body">
+              <div class="shot-desc">${v.desc}</div>
+              <div class="shot-img-frame">
+                <img src="${v.img}" alt="${v.title}" loading="eager" />
+              </div>
+              <div class="feedback-bar">
+                <div class="decision-group">
+                  <button class="btn-dec approve ${st === 'APPROVED' ? 'selected' : ''}" onclick="setDecision('${v.id}', 'APPROVED')">✓ Approve Page</button>
+                  <button class="btn-dec revise ${st === 'NEEDS_UPDATE' ? 'selected' : ''}" onclick="setDecision('${v.id}', 'NEEDS_UPDATE')">✎ Request Adjustment</button>
+                </div>
+                <input
+                  type="text"
+                  class="feedback-input"
+                  placeholder="Add CEO feedback, layout note, or scoring adjustment for ${v.num}..."
+                  value="${note}"
+                  oninput="updateNote('${v.id}', this.value)"
+                />
+                <a class="btn-open-live" href="${v.liveUrl}" target="_blank">↗ Open Live Interactive View</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+      updateCounter();
+    }
+
+    renderCards();
+  </script>
+</body>
+</html>

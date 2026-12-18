@@ -1,0 +1,81 @@
+{
+  "id": "GOV-NONPROFIT-INTAKE-MATRIX-01",
+  "site": "AIAgentAngel.com",
+  "series": "C",
+  "specialist": "Government & Non-Profit Intake Specialist",
+  "source_directive": "CHAT-SYNC-29A7C485-GOV-NONPROFIT-INTAKE-AGENT-01",
+  "status": "STAGED - not deployed (deploy gate held; web render is a preview artifact only)",
+  "zero_invented_stats_guarantee": true,
+  "verification_note": "No dollar thresholds, win rates, or market sizes are asserted here. Any procurement threshold must be read from the current solicitation or acquisition.gov at research time.",
+  "segments": [
+    {
+      "key": "federal",
+      "label": "Federal agency / sub-agency",
+      "buyer_role": "Contracting Officer (CO) / Contract Specialist named in the solicitation",
+      "discovery_sources": ["sam_gov_contract_opportunities"],
+      "required_intake_fields": ["caller_full_name", "callback_number", "program_or_office", "request_type", "case_or_reference_number", "preferred_language", "accessibility_need", "consent_to_record"],
+      "compliance_requirements": [
+        "Section 508 accessible web/webchat surface",
+        "Records retention follows the agency's records schedule (configurable retention window, no default deletion)",
+        "No PII in outbound SMS bodies; reference number only",
+        "Call recording disclosure read before any intake question"
+      ],
+      "vendor_prerequisites": ["Active SAM.gov entity registration (UEI)", "NAICS code alignment with the solicitation"],
+      "escalation_rule": "Any caller reporting an emergency or threat is routed to a human/911 instruction immediately; intake stops."
+    },
+    {
+      "key": "state",
+      "label": "State agency",
+      "buyer_role": "Procurement officer / purchaser named in the state solicitation",
+      "discovery_sources": ["state_procurement_portal"],
+      "required_intake_fields": ["caller_full_name", "callback_number", "county", "program_or_office", "request_type", "case_or_reference_number", "preferred_language", "consent_to_record"],
+      "compliance_requirements": [
+        "Public-information-act awareness: transcripts may be disclosable; no off-record promises to callers",
+        "Accessible web/webchat surface (WCAG 2.1 AA target)",
+        "Bilingual EN/ES intake parity",
+        "Call recording disclosure read before any intake question"
+      ],
+      "vendor_prerequisites": ["State vendor registration on the state's procurement portal", "HUB/MWBE subcontracting plan if the solicitation requires one"],
+      "escalation_rule": "Emergency or threat -> human/911 instruction immediately; intake stops."
+    },
+    {
+      "key": "local",
+      "label": "City / county / special district",
+      "buyer_role": "Purchasing agent / buyer named in the bid notice",
+      "discovery_sources": ["local_bid_portal", "state_procurement_portal"],
+      "required_intake_fields": ["caller_full_name", "callback_number", "service_address", "department", "request_type", "preferred_language", "consent_to_record"],
+      "compliance_requirements": [
+        "311-style service-request routing by department",
+        "Public-information-act awareness on transcripts",
+        "Bilingual EN/ES intake parity",
+        "Call recording disclosure read before any intake question"
+      ],
+      "vendor_prerequisites": ["Local vendor registration", "Certificate of insurance per bid terms"],
+      "escalation_rule": "Emergency or threat -> human/911 instruction immediately; intake stops."
+    },
+    {
+      "key": "nonprofit",
+      "label": "501(c)(3) non-profit / community services organization",
+      "buyer_role": "Executive Director / Operations Director / grant-funded program manager",
+      "discovery_sources": ["grants_gov_partner_signal", "foundation_rfp_listing"],
+      "required_intake_fields": ["caller_full_name", "callback_number", "zip_code", "service_needed", "household_size_optional", "preferred_language", "consent_to_record"],
+      "compliance_requirements": [
+        "Client-confidentiality first: collect minimum necessary data",
+        "No eligibility determinations by the agent - intake and routing only",
+        "Grant reporting fields exportable (counts by service type, language)",
+        "Call recording disclosure read before any intake question"
+      ],
+      "vendor_prerequisites": ["W-9 on file", "Data-handling addendum if the funder requires one"],
+      "escalation_rule": "Crisis language (self-harm, abuse, emergency) -> crisis-line/911 instruction immediately; intake stops."
+    }
+  ],
+  "naics_watchlist": [
+    { "code": "561421", "title": "Telephone Answering Services" },
+    { "code": "561422", "title": "Telemarketing Bureaus and Other Contact Centers" },
+    { "code": "541512", "title": "Computer Systems Design Services" },
+    { "code": "541519", "title": "Other Computer Related Services" },
+    { "code": "518210", "title": "Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services" }
+  ],
+  "keyword_watchlist": ["answering service", "contact center", "call center", "intake", "311", "virtual agent", "conversational AI", "IVR", "after-hours", "bilingual", "chatbot", "helpline"],
+  "disqualifiers": ["on-site staffing required", "security clearance required", "set-aside the entity does not qualify for", "question deadline passed", "response deadline passed"]
+}

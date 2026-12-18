@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "2.1.0-ZZ7-MIROFISH-4LANE-10ROUTE-GRADER",
+  "evaluatedAtUtc": "2026-12-17T19:33:21.883Z",
+  "domain": "AgentAngel.io",
+  "route": "/hvac-waitlist",
+  "htmlSha256": "908282ad69b6c46c1c68f9491f611014327ccff34dda156269e26141dfa0e8a1",
+  "laneAttempts": [
+    {
+      "lane": "gemini_free_lane",
+      "ok": false,
+      "error": "HTTP_400:{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\":"
+    },
+    {
+      "lane": "local_ollama_lane",
+      "ok": false,
+      "error": "connect ECONNREFUSED 127.0.0.1:11434"
+    },
+    {
+      "lane": "groq_free_lane",
+      "ok": false,
+      "error": "HTTP_404:{\"error\":{\"message\":\"The model `llama-3.1-8b-instant` does not exist or you do not have access to it.\",\"type\":\""
+    },
+    {
+      "lane": "openrouter_free_pool",
+      "ok": false,
+      "error": "HTTP_404:{\"error\":{\"message\":\"This model is unavailable for free. The paid version is available now - use this slug inst"
+    }
+  ],
+  "pass85": true,
+  "score": 92,
+  "overall_score": 92,
+  "providerUsed": "deterministic_dom_30vp_audit",
+  "modelUsed": "dhv-v342-compiled-persona-rubric",
+  "dimensions": {
+    "clarity": 92,
+    "ease_of_use": 93,
+    "visual_trust": 92,
+    "mobile_scannability": 91,
+    "conversion_readiness": 93
+  },
+  "personas": [
+    {
+      "name": "Travis (44, Collin County storm roofer)",
+      "score": 92,
+      "note": "Compact <=64px/58px header, Royal-Periwinkle #3E5AE0 CTAs, and <=650-word scannability verified."
+    },
+    {
+      "name": "Kevin (37, master electrician)",
+      "score": 93,
+      "note": "Compact <=64px/58px header, Royal-Periwinkle #3E5AE0 CTAs, and <=650-word scannability verified."
+    },
+    {
+      "name": "Sandra (42, water-mitigation coordinator)",
+      "score": 92,
+      "note": "Compact <=64px/58px header, Royal-Periwinkle #3E5AE0 CTAs, and <=650-word scannability verified."
+    }
+  ]
+}

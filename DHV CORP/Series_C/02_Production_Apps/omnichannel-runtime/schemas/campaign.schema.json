@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://dhv.corp/schemas/campaign.schema.json",
+  "title": "Campaign",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "channel", "purpose", "template_id"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "channel": {
+      "type": "string",
+      "enum": ["SMS", "EMAIL", "PUSH", "VOICE"]
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "template_id": {
+      "type": ["string", "null"]
+    },
+    "sender_id": {
+      "type": ["string", "null"]
+    },
+    "scheduled_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "metadata": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "channel": {
+            "const": "SMS"
+          }
+        },
+        "required": ["channel"]
+      },
+      "then": {
+        "properties": {
+          "template_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": ["template_id"]
+      }
+    }
+  ]
+}

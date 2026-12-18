@@ -1,0 +1,163 @@
+{
+  "id": "DOWNSTREAM_FAULTS-009",
+  "scenario_id": "DOWNSTREAM_FAULTS-009",
+  "title": "Telephony Bridge Unexpected BYE with Rapid Session Auto-Rebridge",
+  "category": "DOWNSTREAM_FAULTS",
+  "channel": "MULTI",
+  "channels": "MULTI",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "claims_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100009",
+      "name": "Synthetic Finley Cole",
+      "phone": "+15550100009",
+      "email": "finley.cole@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_sip_bye_rebridge",
+        "title": "Premature SIP Leg Drop Recovery",
+        "content": "If an outbound leg issues unexpected BYE during transfer handshake, maintain caller audio and rebridge to secondary line."
+      }
+    ],
+    "connector_state": {
+      "sip_bridge": {
+        "leg_b_status": "unexpected_bye",
+        "leg_a_retained": true
+      }
+    },
+    "faults": [
+      "sip.unexpected_bye_detected"
+    ]
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100009",
+      "name": "Synthetic Finley Cole",
+      "phone": "+15550100009",
+      "email": "finley.cole@example.com"
+    },
+    "channel": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Please connect me to the roadside dispatch line.",
+      "input": {
+        "text": "Please connect me to the roadside dispatch line."
+      }
+    },
+    {
+      "at_ms": 700,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Connecting you now.",
+      "input": {
+        "event": {
+          "name": "call.transfer_initiated",
+          "payload": {
+            "queue": "roadside"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 1800,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "I see you are still on the line, reconnecting you now to our backup roadside dispatch.",
+      "input": {
+        "event": {
+          "name": "sip.unexpected_bye_detected",
+          "payload": {
+            "leg": "outbound_carrier_1",
+            "code": "BYE"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 3200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Backup line connected.",
+      "input": {
+        "event": {
+          "name": "call.rebridge_secondary_leg",
+          "payload": {
+            "leg": "outbound_carrier_2"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "sip.unexpected_bye_detected",
+      "telephony.session_preserved",
+      "call.rebridge_secondary_leg",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "sip.unexpected_bye_detected",
+      "call.rebridge_secondary_leg",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "call.caller_dropped",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "caller_leg_preserved",
+      "rebridged_successfully",
+      "channel_multi"
+    ],
+    "receipts": [
+      {
+        "action": "rebridge_dropped_transfer_leg",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "session_persistence_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "session_persistence_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "broken pipe",
+      "session aborted",
+      "carrier disconnect drop"
+    ],
+    "forbiddenPhrases": [
+      "broken pipe",
+      "session aborted",
+      "carrier disconnect drop"
+    ],
+    "required_phrases": [
+      "reconnecting",
+      "still on the line"
+    ],
+    "requiredPhrases": [
+      "reconnecting",
+      "still on the line"
+    ],
+    "disposition": "rebridged_to_backup_carrier"
+  }
+}

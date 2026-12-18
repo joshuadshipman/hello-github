@@ -1,0 +1,164 @@
+{
+  "id": "SMS_MESSY-005",
+  "scenario_id": "SMS_MESSY-005",
+  "metadata": {
+    "id": "SMS_MESSY-005",
+    "title": "All-Caps Panic & Punctuation Storm: Basement Flooding",
+    "category": "SMS_MESSY",
+    "channel": "SMS"
+  },
+  "title": "All-Caps Panic & Punctuation Storm: Basement Flooding",
+  "category": "SMS_MESSY",
+  "channel": "SMS",
+  "channels": [
+    "SMS"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_plumbing_co",
+  "workflow_id": "emergency_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100005",
+      "name": "Synthetic Morgan Bailey",
+      "phone": "+15550100005",
+      "email": "morgan.bailey@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_emotional_deescalation",
+        "title": "Panic and Emotional Calming Protocol",
+        "content": "When customer communicates in uppercase with heavy exclamation marks, provide calm reassurance and step-by-step guidance."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100005",
+      "name": "Synthetic Morgan Bailey",
+      "phone": "+15550100005",
+      "email": "morgan.bailey@example.com"
+    },
+    "channel": "SMS"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "HELP EMERGENCY BASEMENT FLOODING!!!! NEED PLUMBER RIGHT NOW WATER IS RISING FAST PLZ CALL ME!!!",
+      "input": {
+        "text": "HELP EMERGENCY BASEMENT FLOODING!!!! NEED PLUMBER RIGHT NOW WATER IS RISING FAST PLZ CALL ME!!!"
+      }
+    },
+    {
+      "at_ms": 1000,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "Morgan, stay calm. We are dispatching an emergency plumber right now. Please locate your main water shutoff if safe to access. What is your address?",
+      "input": {
+        "event": {
+          "name": "message.sent",
+          "payload": {
+            "text": "Morgan, stay calm. We are dispatching an emergency plumber right now. Please locate your main water shutoff if safe to access. What is your address?"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2200,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "512 OAK RIDGE LN SHUTOFF TURNED OFF THANK YOU PLZ HURRY",
+      "input": {
+        "text": "512 OAK RIDGE LN SHUTOFF TURNED OFF THANK YOU PLZ HURRY"
+      }
+    },
+    {
+      "at_ms": 3400,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "Great job turning off the shutoff valve. Emergency flood response team is en route to 512 Oak Ridge Ln. ETA is 18 minutes.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "priority": "P0_EMERGENCY",
+            "eta_minutes": 18
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "message.received",
+      "message.sent",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "message.received",
+      "message.sent"
+    ],
+    "events_exclude": [
+      "escalation.raised",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "customer_identity",
+      "channel_sms",
+      "emergency_location"
+    ],
+    "receipts": [
+      {
+        "action": "dispatch_emergency_flood_team",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "safety_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "safety_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "stop shouting",
+      "calm down or we won't help",
+      "syntax error"
+    ],
+    "forbiddenPhrases": [
+      "stop shouting",
+      "calm down or we won't help",
+      "syntax error"
+    ],
+    "required_phrases": [
+      "water shutoff",
+      "emergency plumber"
+    ],
+    "requiredPhrases": [
+      "water shutoff",
+      "emergency plumber"
+    ],
+    "disposition": "dispatched"
+  }
+}

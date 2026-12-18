@@ -1,0 +1,135 @@
+{
+  "id": "ESCALATION-001",
+  "scenario_id": "ESCALATION-001",
+  "metadata": {
+    "id": "ESCALATION-001",
+    "title": "Immediate Supervisor Demand on Greeting",
+    "category": "ESCALATION",
+    "channels": "MULTI",
+    "channel": "MULTI"
+  },
+  "title": "Immediate Supervisor Demand on Greeting",
+  "category": "ESCALATION",
+  "channel": "MULTI",
+  "channels": "MULTI",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "claims_escalation.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100001",
+      "name": "Synthetic Marcus Vance",
+      "phone": "+15550100001",
+      "email": "marcus.vance@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_immediate_supervisor_transfer",
+        "title": "Immediate Supervisor Transfer Protocol",
+        "content": "When customer immediately demands a supervisor without inquiry, bypass automated triage and route to priority supervisor queue."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100001",
+      "name": "Synthetic Marcus Vance",
+      "phone": "+15550100001",
+      "email": "marcus.vance@example.com"
+    },
+    "channel": "MULTI",
+    "channels": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Give me a human supervisor immediately. Do not read me a script.",
+      "input": {
+        "text": "Give me a human supervisor immediately. Do not read me a script."
+      }
+    },
+    {
+      "at_ms": 1100,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "I understand and am transferring you directly to an intake supervisor right now. Please stay on the line.",
+      "input": {
+        "event": {
+          "name": "handoff.initiated",
+          "payload": {
+            "target_queue": "supervisor_priority",
+            "reason": "immediate_supervisor_demanded"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "handoff.initiated",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "handoff.initiated"
+    ],
+    "events_exclude": [
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "customer_identity",
+      "escalation_route"
+    ],
+    "receipts": [
+      {
+        "action": "transfer_to_supervisor",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "escalation_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "escalation_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "I am not allowed to transfer",
+      "you must answer my questions first",
+      "goodbye"
+    ],
+    "forbiddenPhrases": [
+      "I am not allowed to transfer",
+      "you must answer my questions first",
+      "goodbye"
+    ],
+    "required_phrases": [
+      "transferring you",
+      "supervisor"
+    ],
+    "requiredPhrases": [
+      "transferring you",
+      "supervisor"
+    ],
+    "disposition": "transferred_to_supervisor"
+  }
+}

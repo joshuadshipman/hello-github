@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/payloads/escalation.raised.schema.json",
+  "title": "EscalationRaisedPayload",
+  "description": "Payload schema for escalation.raised event",
+  "type": "object",
+  "properties": {
+    "escalation_id": {
+      "type": "string",
+      "pattern": "^esc_",
+      "description": "Escalation identifier prefixed with esc_"
+    },
+    "reason_code": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Categorical reason code for the escalation"
+    },
+    "severity": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Severity level of the escalation"
+    }
+  },
+  "required": [
+    "escalation_id",
+    "reason_code",
+    "severity"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/audit_event.schema.json",
+  "title": "AuditEvent",
+  "description": "Canonical schema definition for omnichannel hash-chained audit events",
+  "type": "object",
+  "properties": {
+    "audit_id": {
+      "type": "string",
+      "pattern": "^aud_[a-zA-Z0-9]+$",
+      "description": "Unique audit event identifier prefixed with aud_"
+    },
+    "tenant_id": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "null" }
+      ],
+      "description": "Tenant identifier or null for cross-tenant/system events"
+    },
+    "actor": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "CUSTOMER",
+            "AGENT_AI",
+            "AGENT_HUMAN",
+            "SYSTEM"
+          ]
+        },
+        "id": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "null" }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "additionalProperties": false,
+      "description": "Initiating actor of the event"
+    },
+    "action": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Action name performed"
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "type",
+        "id"
+      ],
+      "additionalProperties": false,
+      "description": "Target entity acted upon"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp when audit event occurred"
+    },
+    "details": {
+      "type": "object",
+      "description": "Arbitrary structured audit event metadata"
+    },
+    "prev_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "64-character hex SHA-256 hash of previous audit event in chain"
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "64-character hex SHA-256 hash of this audit event"
+    }
+  },
+  "required": [
+    "audit_id",
+    "tenant_id",
+    "actor",
+    "action",
+    "target",
+    "occurred_at",
+    "details",
+    "prev_hash",
+    "hash"
+  ],
+  "additionalProperties": false
+}

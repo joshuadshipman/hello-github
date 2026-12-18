@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/sms_template.schema.json",
+  "title": "SmsTemplate",
+  "description": "Validated SMS template schema supporting bilingual content and variable substitution",
+  "type": "object",
+  "properties": {
+    "template_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique template identifier"
+    },
+    "version": {
+      "type": ["string", "integer"],
+      "description": "Template version indicator"
+    },
+    "purpose": {
+      "type": "string",
+      "enum": [
+        "TRANSACTIONAL",
+        "MARKETING"
+      ],
+      "description": "Communication purpose classification"
+    },
+    "locale": {
+      "type": "string",
+      "pattern": "^[a-z]{2}(-[a-zA-Z0-9]+)?$",
+      "description": "Language and optional region locale code"
+    },
+    "body": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Template body text with {{var}} placeholders"
+    },
+    "required_vars": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of required variable names"
+    }
+  },
+  "required": [
+    "template_id",
+    "version",
+    "purpose",
+    "locale",
+    "body",
+    "required_vars"
+  ],
+  "additionalProperties": false
+}

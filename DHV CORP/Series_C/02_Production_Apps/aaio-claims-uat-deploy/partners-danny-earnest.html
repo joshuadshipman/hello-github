@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Danny Earnest &times; AIAgentAngel.com — Executive Claims &amp; QA Advisory Preview</title>
+<style>
+  :root {
+    --midnight: #0F1E4A;
+    --midnight-card: #131F47;
+    --cool-slate: #CFD8E8;
+    --cool-slate-light: #DCE4F2;
+    --periwinkle: #4F6BD8;
+    --periwinkle-bright: #93ADFF;
+    --ink-dark: #0F1E4A;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: var(--midnight);
+    color: var(--cool-slate-light);
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  .topbar {
+    background: var(--midnight-card);
+    border-bottom: 1px solid rgba(147, 173, 255, 0.28);
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .brand {
+    font-family: Georgia, serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #F8FAFC;
+    text-decoration: none;
+  }
+  .brand span { color: var(--periwinkle-bright); }
+  .tagline {
+    font-size: 0.85rem;
+    white-space: nowrap;
+    color: #F8FAFC;
+  }
+  .tagline b { color: var(--periwinkle-bright); font-weight: 700; }
+  .nav-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    height: 38px;
+    padding: 0 0.9rem;
+    border-radius: 8px;
+    background: rgba(79, 107, 216, 0.22);
+    border: 1px solid var(--periwinkle-bright);
+    color: #F8FAFC;
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+  .preview-banner {
+    display: inline-block;
+    background: var(--periwinkle);
+    color: #FFFFFF;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+    margin-bottom: 0.9rem;
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 1.5rem;
+    align-items: stretch;
+    margin-bottom: 2rem;
+  }
+  h1 {
+    font-family: 'Barlow', system-ui, sans-serif;
+    font-size: 2.15rem;
+    line-height: 1.18;
+    color: #FFFFFF;
+    margin: 0 0 0.8rem;
+  }
+  h2 {
+    font-family: 'Barlow', system-ui, sans-serif;
+    font-size: 1.38rem;
+    color: #FFFFFF;
+    margin: 0 0 0.65rem;
+  }
+  h3 {
+    font-size: 1.05rem;
+    color: var(--periwinkle-bright);
+    margin: 0 0 0.45rem;
+  }
+  .lead { font-size: 1.04rem; color: var(--cool-slate); margin: 0 0 1.2rem; }
+  .cta-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
+  .btn-primary, .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.65rem 1.2rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    border: none;
+  }
+  .btn-primary { background: var(--periwinkle); color: #FFFFFF; }
+  .btn-secondary {
+    background: transparent;
+    color: #F8FAFC;
+    border: 1px solid var(--cool-slate);
+  }
+  .slate-section {
+    background: var(--cool-slate);
+    color: var(--ink-dark);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.75rem;
+  }
+  .slate-section h2, .slate-section h3 { color: var(--ink-dark); }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 1.75rem;
+  }
+  .card-dark {
+    background: var(--midnight-card);
+    border: 1px solid rgba(207, 216, 232, 0.26);
+    border-radius: 12px;
+    padding: 1.35rem;
+  }
+  .card-light {
+    background: var(--cool-slate-light);
+    color: var(--ink-dark);
+    border: 1px solid rgba(15, 30, 74, 0.16);
+    border-radius: 10px;
+    padding: 1.15rem;
+  }
+  .score-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.75rem;
+    font-size: 0.88rem;
+  }
+  .score-table th, .score-table td {
+    border: 1px solid rgba(207, 216, 232, 0.24);
+    padding: 0.55rem 0.65rem;
+    text-align: left;
+  }
+  .score-table th { background: rgba(79, 107, 216, 0.25); color: #FFFFFF; }
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+  }
+  label { display: block; font-size: 0.86rem; font-weight: 700; margin-bottom: 0.3rem; }
+  input, select {
+    width: 100%;
+    padding: 0.55rem 0.65rem;
+    border-radius: 6px;
+    border: 1px solid var(--periwinkle);
+    background: #FFFFFF;
+    color: var(--ink-dark);
+    font-size: 0.95rem;
+  }
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.85rem;
+    margin-top: 1rem;
+  }
+  .kpi-box {
+    background: var(--midnight);
+    color: #FFFFFF;
+    border-radius: 8px;
+    padding: 0.9rem;
+    border-left: 4px solid var(--periwinkle-bright);
+  }
+  .kpi-box .num { font-size: 1.45rem; font-weight: 800; color: var(--periwinkle-bright); }
+  .kpi-box .lbl { font-size: 0.8rem; color: var(--cool-slate); }
+  .status-msg {
+    margin-top: 0.8rem;
+    font-weight: 700;
+    color: var(--periwinkle-bright);
+    min-height: 1.4em;
+  }
+  .compliance {
+    font-size: 0.82rem;
+    color: var(--cool-slate);
+    border-top: 1px solid rgba(207, 216, 232, 0.25);
+    padding-top: 1rem;
+    margin-top: 2rem;
+  }
+  @media (max-width: 860px) {
+    .hero, .grid-3, .grid-2, .calc-grid, .kpi-strip { grid-template-columns: 1fr; }
+    .tagline { font-size: 0.76rem; }
+    h1 { font-size: 1.65rem; }
+  }
+</style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Primary Navigation">
+    <a class="brand" href="#top">AI Agent&#8201;Angel <span>.com</span></a>
+    <div class="tagline"><b>Always</b> There &middot; <b>Always</b> Listening &middot; <b>Always</b> Helpful</div>
+    <div class="nav-links">
+      <a class="nav-pill" href="#calculator">QA Coverage Math</a>
+      <a class="nav-pill" href="pilot-500-call-audit.html">500-Call Pilot</a>
+      <a class="nav-pill" href="#request-pricing">Request Pricing</a>
+    </div>
+  </nav>
+
+  <main class="wrap" id="top">
+    <span class="preview-banner">Non-Production Executive Preview &middot; Pending R4b Consent &amp; Gate 2</span>
+
+    <section class="hero">
+      <div class="card-dark">
+        <h1>100% Claims QA Visibility &amp; Bilingual Preliminary FNOL — Built for Carrier &amp; TPA Operators</h1>
+        <p class="lead">
+          In strategic partnership with <strong>Danny Earnest (DRE Armor Up)</strong>: pair decades of carrier executive leadership and adjuster coaching with <strong>AIAgentAngel.com</strong> bilingual 24/7 preliminary intake and <strong>AxiRate&trade;</strong> census call auditing.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="pilot-500-call-audit.html">Explore 30-Day 500-Call Audit Pilot</a>
+          <a class="btn-secondary" href="#request-pricing">Request Scoped Pricing</a>
+        </div>
+      </div>
+
+      <div class="card-dark">
+        <h2>90-Second Live Proof (+1-469-916-6767)</h2>
+        <p style="margin-top:0;font-size:0.92rem;">Test real-time English &amp; Spanish preliminary FNOL intake and see how Dual-Listener verification protects every file:</p>
+        <ul style="padding-left:1.15rem;margin:0.5rem 0;font-size:0.9rem;">
+          <li><strong>Pre-Recording Disclosure First:</strong> Statutory notice plays before recording begins.</li>
+          <li><strong>Dual-Listener Slot Lock:</strong> Prevents phonetic peril slips and street-address clobbering.</li>
+          <li><strong>In-Call A2P Photo Link:</strong> Claimant receives SMS photo link in under 5 seconds.</li>
+          <li><strong>TX Ins. Code &sect;4101 Ringfence:</strong> Every export stamped <code>Record Type: Preliminary</code> — we confirm and flag, we never adjudicate.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slate-section">
+      <h2>Closing the 95%–98% Claims QA Blind Spot</h2>
+      <div class="grid-3">
+        <div class="card-light">
+          <h3>1. The Manual Spot-Check Gap</h3>
+          <p style="margin:0;font-size:0.9rem;">Grading 2 to 5 calls per adjuster per month leaves 95%+ of recorded statements unchecked for leading questions, missed subrogation, and vague voicemails.</p>
+        </div>
+        <div class="card-light">
+          <h3>2. Calibrated Census Auditing</h3>
+          <p style="margin:0;font-size:0.9rem;">AxiRate&trade; maps directly to your existing TPA or carrier scorecard, surfacing timestamped discrepancies alongside your human QA leads.</p>
+        </div>
+        <div class="card-light">
+          <h3>3. Private-First Adjuster Coaching</h3>
+          <p style="margin:0;font-size:0.9rem;">Adjusters receive private coaching snippets, due-process review options, and Danny Earnest's <em>Open &rarr; Narrow &rarr; Confirm</em> statement drills.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card-dark" id="sample-scorecard">
+        <h2>Redacted Sample AxiRate&trade; Call Audit Summary</h2>
+        <p style="margin-top:0;font-size:0.88rem;">File Ref: <code>FNOL-REDACTED-0419</code> &middot; Peril: Auto Rear-End &middot; Record Type: Preliminary</p>
+        <table class="score-table">
+          <thead>
+            <tr><th>Audit Category</th><th>Score</th><th>Timestamped Coaching Note</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Compliance &amp; Pre-Recording Disclosure</td><td>100%</td><td>Disclosure spoken at 00:02 prior to capture; preliminary boundary preserved.</td></tr>
+            <tr><td>Liability Fact Discovery (Open &rarr; Narrow)</td><td>92%</td><td>Open narrative captured; follow up on lane position &amp; dashcam presence at 02:14.</td></tr>
+            <tr><td>Communication, Empathy &amp; Plain English</td><td>88%</td><td>Flagged acronym <code>UMPD</code> at 03:41 — translate to plain policyholder terms.</td></tr>
+            <tr><td>Expectation Setting &amp; Voicemail Prevention</td><td>96%</td><td>Specific inspection window stated; in-call photo SMS confirmed delivered.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card-dark" id="calculator">
+        <h2>Interactive QA Blind-Spot &amp; Coverage Calculator</h2>
+        <div class="calc-grid">
+          <div>
+            <label for="monthlyCalls">Monthly Claims Calls</label>
+            <input type="number" id="monthlyCalls" min="100" step="100" value="10000">
+          </div>
+          <div>
+            <label for="manualSamplePct">Current Manual QA (%)</label>
+            <input type="number" id="manualSamplePct" min="1" max="100" step="1" value="3">
+          </div>
+          <div>
+            <label for="minsPerAudit">Manual Mins / Audit</label>
+            <input type="number" id="minsPerAudit" min="5" max="60" step="5" value="20">
+          </div>
+        </div>
+        <button type="button" class="btn-primary" id="runCalcBtn">Recalculate Unaudited Exposure</button>
+        <div class="kpi-strip" aria-live="polite">
+          <div class="kpi-box">
+            <div class="num" id="outUnaudited">9,700</div>
+            <div class="lbl">Unaudited Calls / Month Today</div>
+          </div>
+          <div class="kpi-box">
+            <div class="num" id="outAxiCoverage">10,000</div>
+            <div class="lbl">Calls Audited w/ AxiRate&trade; (100%)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="num" id="outHours">3,233 hrs</div>
+            <div class="lbl">Equivalent Manual QA Hours Covered</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card-dark" id="request-pricing">
+      <h2>Request Scoped Enterprise Pricing or Executive Walkthrough</h2>
+      <p style="margin-top:0;font-size:0.92rem;">All carrier and TPA engagements use transparent flat-tier scoping — request pricing below for a tailored walkthrough with Danny Earnest.</p>
+      <form id="partnerLeadForm">
+        <div class="calc-grid">
+          <div>
+            <label for="orgName">Carrier / TPA Organization</label>
+            <input type="text" id="orgName" name="organization" placeholder="Regional Mutual / TPA" required>
+          </div>
+          <div>
+            <label for="workEmail">Executive Work Email</label>
+            <input type="email" id="workEmail" name="email" placeholder="name@carrier-example.org" required>
+          </div>
+          <div>
+            <label for="interestScope">Primary Focus</label>
+            <select id="interestScope" name="scope">
+              <option value="pilot_500">30-Day 500-Call Historical QA Calibration Pilot</option>
+              <option value="bilingual_fnol">24/7 Bilingual Preliminary FNOL Intake (+1-469-916-6767)</option>
+              <option value="full_suite">Full AIAgentAngel.com + AxiRate&trade; + Coaching Suite</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" id="submitLeadBtn">Request Pricing &amp; Executive Brief</button>
+        <p class="status-msg" id="leadStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <footer class="compliance">
+      <p>
+        <strong>Compliance &amp; Preliminary Intake Boundary:</strong> AIAgentAngel.com captures preliminary First Notice of Loss facts only (<code>Record Type: Preliminary</code>) in strict accordance with Texas Insurance Code &sect;4101 — we confirm and flag facts and never adjudicate coverage, fault, or liability. Pricing available upon request only. Non-production preview held under R4b &amp; Gate 2.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var callsEl = document.getElementById('monthlyCalls');
+      var pctEl = document.getElementById('manualSamplePct');
+      var minsEl = document.getElementById('minsPerAudit');
+      var outUnaudited = document.getElementById('outUnaudited');
+      var outAxi = document.getElementById('outAxiCoverage');
+      var outHours = document.getElementById('outHours');
+      var runBtn = document.getElementById('runCalcBtn');
+
+      function updateCalc() {
+        var calls = Math.max(0, Number(callsEl.value) || 0);
+        var pct = Math.min(100, Math.max(0, Number(pctEl.value) || 0));
+        var mins = Math.max(1, Number(minsEl.value) || 20);
+        var manualCount = Math.round(calls * (pct / 100));
+        var unaudited = Math.max(0, calls - manualCount);
+        var equivHours = Math.round((unaudited * mins) / 60);
+        outUnaudited.textContent = unaudited.toLocaleString();
+        outAxi.textContent = calls.toLocaleString();
+        outHours.textContent = equivHours.toLocaleString() + ' hrs';
+      }
+
+      runBtn.addEventListener('click', updateCalc);
+      callsEl.addEventListener('input', updateCalc);
+      pctEl.addEventListener('input', updateCalc);
+      minsEl.addEventListener('input', updateCalc);
+      updateCalc();
+
+      var form = document.getElementById('partnerLeadForm');
+      var statusEl = document.getElementById('leadStatus');
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var org = document.getElementById('orgName').value.trim() || 'Prospective Carrier/TPA';
+        statusEl.textContent = 'Scoped inquiry staged for ' + org + ' (non-production preview mode — outbound held under Gate 3).';
+      });
+    })();
+  </script>
+</body>
+</html>

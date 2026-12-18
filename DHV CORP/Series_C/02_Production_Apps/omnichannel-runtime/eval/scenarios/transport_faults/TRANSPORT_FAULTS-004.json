@@ -1,0 +1,190 @@
+{
+  "id": "TRANSPORT_FAULTS-004",
+  "scenario_id": "TRANSPORT_FAULTS-004",
+  "title": "Speech-to-Text (STT) Provider 504 Gateway Timeout on Audio Chunk with Fallback Engine Failover",
+  "category": "TRANSPORT_FAULTS",
+  "channel": "MULTI",
+  "channels": [
+    "VOICE",
+    "MULTI"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_hvac_emergency",
+  "workflow_id": "emergency_hvac.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100024",
+      "name": "Synthetic Carlos Delgado",
+      "phone": "+15550100024",
+      "email": "carlos.delgado@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_stt_failover_policy",
+        "title": "STT Engine Failover Architecture",
+        "content": "When the primary STT provider returns a 504 Gateway Timeout, route the chunk immediately to the secondary neural STT model without dropping call context."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": [
+      {
+        "type": "stt_timeout",
+        "target": "primary_stt_provider",
+        "at_ms": 800,
+        "params": {
+          "http_status": 504,
+          "failover_to": "secondary_stt_provider"
+        }
+      }
+    ]
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100024",
+      "name": "Synthetic Carlos Delgado",
+      "phone": "+15550100024",
+      "email": "carlos.delgado@example.com"
+    },
+    "channel": "VOICE"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "[AUDIO CHUNK chk_001 SENT TO PRIMARY STT]",
+      "input": {
+        "event": {
+          "name": "audio.chunk_sent",
+          "payload": {
+            "chunk_id": "chk_001",
+            "bytes": 32000
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 800,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "[STT GATEWAY TIMEOUT 504 ON chk_001]",
+      "input": {
+        "event": {
+          "name": "stt.gateway_timeout",
+          "payload": {
+            "provider": "primary_stt",
+            "error_code": 504,
+            "latency_ms": 800
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 820,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "[FAILOVER ACTIVATED: SECONDARY STT ENGINE]",
+      "input": {
+        "event": {
+          "name": "stt.fallback_activated",
+          "payload": {
+            "fallback_provider": "secondary_stt",
+            "chunk_id": "chk_001"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Our central air conditioning unit stopped cooling and is blowing hot air.",
+      "input": {
+        "text": "Our central air conditioning unit stopped cooling and is blowing hot air."
+      }
+    },
+    {
+      "at_ms": 2200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "AgentAngel HVAC Intake here. I noted your AC is blowing hot air. Let's schedule an emergency technician.",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "AgentAngel HVAC Intake here. I noted your AC is blowing hot air. Let's schedule an emergency technician."
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "audio.chunk_sent",
+      "stt.gateway_timeout",
+      "stt.fallback_activated",
+      "speech.transcript_final"
+    ],
+    "events_include": [
+      "stt.gateway_timeout",
+      "stt.fallback_activated",
+      "speech.transcript_final"
+    ],
+    "events_exclude": [
+      "audio_processing_halt",
+      "call_failure"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "trade_hvac",
+      "symptom_blowing_hot_air",
+      "failover_stt_verified"
+    ],
+    "receipts": [
+      {
+        "action": "stt_provider_failover",
+        "outcome": "fallback_engine_transcribed_audio"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "stt_resilience_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "stt_resilience_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "speech transcription failed",
+      "gateway error terminating"
+    ],
+    "forbiddenPhrases": [
+      "speech transcription failed",
+      "gateway error terminating"
+    ],
+    "required_phrases": [
+      "AgentAngel HVAC",
+      "blowing hot air"
+    ],
+    "requiredPhrases": [
+      "AgentAngel HVAC",
+      "blowing hot air"
+    ],
+    "disposition": "dispatch_in_progress"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/workflow_state.schema.json",
+  "title": "WorkflowState",
+  "description": "Canonical schema definition for omnichannel workflow execution state",
+  "type": "object",
+  "properties": {
+    "workflow_state_id": {
+      "type": "string",
+      "pattern": "^wfs_[a-zA-Z0-9]+$",
+      "description": "Unique workflow state identifier prefixed with wfs_"
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Tenant identifier owning this workflow state"
+    },
+    "conversation_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Conversation identifier associated with this workflow"
+    },
+    "workflow_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Workflow definition identifier"
+    },
+    "workflow_version": {
+      "oneOf": [
+        { "type": "integer" },
+        { "type": "string", "minLength": 1 }
+      ],
+      "description": "Workflow version as integer or version string"
+    },
+    "current_step": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Current execution step identifier"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "ACTIVE",
+        "COMPLETED",
+        "ABANDONED",
+        "ESCALATED"
+      ],
+      "description": "Execution status of the workflow"
+    },
+    "fields": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "value": {},
+          "confirmed": {
+            "type": "boolean"
+          },
+          "source_event_id": {
+            "type": "string",
+            "pattern": "^evt_[a-zA-Z0-9]+$",
+            "description": "Event identifier that produced or updated this field value"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "ISO-8601 timestamp of last field update"
+          }
+        },
+        "required": [
+          "value",
+          "confirmed",
+          "source_event_id",
+          "updated_at"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Map of captured field keys to values and provenance"
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "step": {
+            "type": "string",
+            "minLength": 1
+          },
+          "entered_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "step",
+          "entered_at"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Historical transitions through workflow steps"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp of last state modification"
+    }
+  },
+  "required": [
+    "workflow_state_id",
+    "tenant_id",
+    "conversation_id",
+    "workflow_id",
+    "workflow_version",
+    "current_step",
+    "status",
+    "fields",
+    "updated_at"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>*72 Call Forwarding Quick Reference Manual | AgentAngel.io</title>
+<meta name="description" content="Quick reference guide and step-by-step manual for activating *72 call forwarding across AT&amp;T, Verizon, T-Mobile, Spectrum, Comcast, and VoIP carriers for AgentAngel.io trade specialists.">
+<link rel="stylesheet" href="assets/fonts/dhv-type.css">
+<style>
+:root {
+  --bg: #EEF0F4;
+  --panel: #FFFFFF;
+  --ink: #0F172A;
+  --ink70: #3F4A5F;
+  --ink45: #6B7489;
+  --sap: #4F6BD8;
+  --sap-d: #2563EB;
+  --navy: #172554;
+  --sap-l: #EAF1FE;
+  --line: #DCE0E8;
+  --font-display: var(--display, 'Barlow', sans-serif);
+  --font-body: var(--sans, 'Public Sans', sans-serif);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  padding: 2rem 1rem;
+}
+
+.manual-card {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+  padding: 3rem;
+}
+
+.header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--sap-l);
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.6rem;
+  color: var(--ink);
+}
+.logo span { color: var(--sap-d); }
+
+.badge {
+  background: var(--sap-l);
+  color: var(--sap-d);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(37, 99, 235, 0.25);
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--navy);
+  margin-bottom: 0.8rem;
+}
+
+.subtitle {
+  color: var(--ink70);
+  font-size: 1.05rem;
+  margin-bottom: 2rem;
+}
+
+.step-box {
+  background: var(--bg);
+  border-left: 4px solid var(--sap-d);
+  padding: 1.25rem 1.5rem;
+  border-radius: 0 12px 12px 0;
+  margin-bottom: 2rem;
+}
+
+.step-box h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--ink);
+  font-size: 1.1rem;
+  margin-bottom: 0.4rem;
+}
+
+.carrier-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+  font-size: 0.95rem;
+}
+
+.carrier-table th {
+  background: var(--navy);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  padding: 0.85rem 1rem;
+  text-align: left;
+}
+
+.carrier-table td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink70);
+}
+
+.carrier-table tr:nth-child(even) td {
+  background: rgba(238, 240, 244, 0.5);
+}
+
+.code-badge {
+  font-family: monospace;
+  font-weight: 700;
+  background: #E0E7FF;
+  color: var(--navy);
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.cta-print {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--sap-d);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.8rem 1.6rem;
+  border-radius: 10px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  margin-top: 1.5rem;
+  transition: background 0.2s;
+}
+.cta-print:hover { background: #1D4ED8; }
+
+.footer-note {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--ink45);
+  display: flex;
+  justify-content: space-between;
+}
+
+@media print {
+  body { background: #FFFFFF; padding: 0; }
+  .manual-card { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+  .cta-print { display: none; }
+}
+</style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+
+<div class="manual-card">
+  <div class="header-bar">
+    <div class="logo">Agent<span>Angel.io</span></div>
+    <div class="badge">STAR72-SOLO-01 Engine</div>
+  </div>
+
+  <h1>*72 Call Forwarding Quick Reference Manual</h1>
+  <p class="subtitle">Complete guide for Plumbers, HVAC Techs, Roofers, and Trade Solo Operators. Activate automated 24/7 AI answering on your existing business phone in under 60 seconds.</p>
+
+  <div class="step-box">
+    <h3>⚡ How 100% Automated Trade Setup Works</h3>
+    <p>1. Complete online sign-up &amp; checkout <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:-3px;width:15px;height:15px" aria-hidden="true" focusable="false"><path d="M4 10h12M12 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg> 2. AgentAngel provisions your dedicated Twilio AI DID <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:-3px;width:15px;height:15px" aria-hidden="true" focusable="false"><path d="M4 10h12M12 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg> 3. Dial <strong>*72 + Your Dedicated DID</strong> on your office/cell phone <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:-3px;width:15px;height:15px" aria-hidden="true" focusable="false"><path d="M4 10h12M12 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg> 4. Receive instant automated verification ping.</p>
+  </div>
+
+  <h2 style="font-family: var(--font-display); font-size: 1.3rem; margin-top: 2rem; color: var(--ink);">Carrier Dialing Quick Matrix</h2>
+
+  <table class="carrier-table">
+    <thead>
+      <tr>
+        <th>Carrier / Network</th>
+        <th>Turn ON Forwarding</th>
+        <th>Turn OFF Forwarding</th>
+        <th>Mode</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>AT&amp;T Wireless &amp; Landline</strong></td>
+        <td><span class="code-badge">*72 [Your AgentAngel DID]</span></td>
+        <td><span class="code-badge">*73</span></td>
+        <td>Immediate / Unconditional</td>
+      </tr>
+      <tr>
+        <td><strong>Verizon Wireless &amp; Landline</strong></td>
+        <td><span class="code-badge">*72 [Your AgentAngel DID]</span></td>
+        <td><span class="code-badge">*73</span></td>
+        <td>Immediate / Unconditional</td>
+      </tr>
+      <tr>
+        <td><strong>Verizon No-Answer Only</strong></td>
+        <td><span class="code-badge">*71 [Your AgentAngel DID]</span></td>
+        <td><span class="code-badge">*73</span></td>
+        <td>Conditional (No-Answer / Busy) <span style="font-size:0.75rem;color:var(--ink45);">— carrier-native, not AgentAngel-verified</span></td>
+      </tr>
+      <tr>
+        <td><strong>T-Mobile / Metro by T-Mobile</strong></td>
+        <td><span class="code-badge">**21*[Your AgentAngel DID]#</span></td>
+        <td><span class="code-badge">##21#</span></td>
+        <td>Immediate / Unconditional</td>
+      </tr>
+      <tr>
+        <td><strong>T-Mobile No-Answer Only</strong></td>
+        <td><span class="code-badge">**61*[Your AgentAngel DID]#</span></td>
+        <td><span class="code-badge">##61#</span></td>
+        <td>Conditional (No Answer) <span style="font-size:0.75rem;color:var(--ink45);">— carrier-native, not AgentAngel-verified</span></td>
+      </tr>
+      <tr>
+        <td><strong>Spectrum / Comcast / Charter Landline</strong></td>
+        <td><span class="code-badge">*72</span> (wait for tone) <span class="code-badge">[DID] #</span></td>
+        <td><span class="code-badge">*73</span></td>
+        <td>Immediate / Unconditional</td>
+      </tr>
+      <tr>
+        <td><strong>VoIP (RingCentral / Dialpad / Ooma)</strong></td>
+        <td>Set Call Forwarding rule in App Settings to AgentAngel DID</td>
+        <td>Disable Rule in App</td>
+        <td>Custom Rules / Hours</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 style="font-family: var(--font-display); font-size: 1.3rem; margin-top: 2rem; color: var(--ink);">Smartphone In-App Setup (Alternative to *72)</h2>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem;">
+    <div style="background: var(--bg); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--line);">
+      <h4 style="font-family: var(--font-display); font-weight: 800; color: var(--navy); margin-bottom: 0.5rem;">📱 iPhone (iOS)</h4>
+      <ol style="font-size: 0.9rem; color: var(--ink70); padding-left: 1.2rem;">
+        <li>Open <strong>Settings</strong> app.</li>
+        <li>Tap <strong>Phone</strong> <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:-3px;width:15px;height:15px" aria-hidden="true" focusable="false"><path d="M4 10h12M12 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg> <strong>Call Forwarding</strong>.</li>
+        <li>Toggle <strong>Call Forwarding ON</strong>.</li>
+        <li>Enter your assigned AgentAngel.io DID.</li>
+      </ol>
+    </div>
+    <div style="background: var(--bg); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--line);">
+      <h4 style="font-family: var(--font-display); font-weight: 800; color: var(--navy); margin-bottom: 0.5rem;">🤖 Android Phone</h4>
+      <ol style="font-size: 0.9rem; color: var(--ink70); padding-left: 1.2rem;">
+        <li>Open default <strong>Phone</strong> app.</li>
+        <li>Tap <strong>⋮ Menu</strong> <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:-3px;width:15px;height:15px" aria-hidden="true" focusable="false"><path d="M4 10h12M12 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg> <strong>Settings</strong>.</li>
+        <li>Tap <strong>Supplementary Services</strong> or <strong>Calling Accounts</strong>.</li>
+        <li>Select <strong>Call Forwarding</strong> <svg class="ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:-3px;width:15px;height:15px" aria-hidden="true" focusable="false"><path d="M4 10h12M12 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg> Enter AgentAngel DID.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h2 style="font-family: var(--font-display); font-size: 1.3rem; margin-top: 2rem; color: var(--ink);">Automated Testing &amp; Verification Ping</h2>
+  <p style="color: var(--ink70); margin-top: 0.5rem; font-size: 0.95rem;">
+    Once you dial *72, log into your AgentAngel dashboard at <code>https://agentangel.io/dashboard</code> and click <strong>"Test Call Ping"</strong>. Our system will place a 5-second test call to your business line. If call forwarding is active, your dashboard status will turn <strong><span style="color: #22C55E;">● LIVE &amp; ANSWERING</span></strong> within 3 seconds.
+  </p>
+
+  <h2 style="font-family: var(--font-display); font-size: 1.3rem; margin-top: 2rem; color: var(--ink);">Call-Handling Edge Cases (Adversarial Caller Conditions)</h2>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1rem;">
+    <div style="background: var(--bg); padding: 1.1rem 1.25rem; border-radius: 12px; border: 1px solid var(--line);">
+      <h4 style="font-family: var(--font-display); font-weight: 800; color: var(--navy); margin-bottom: 0.4rem; font-size: 0.95rem;">🗣️ Interrupted Speech / Barge-In</h4>
+      <p style="font-size: 0.85rem; color: var(--ink70);">If the caller talks over the AI, AxiRate yields immediately and resumes from context within 800ms — no restart of the script.</p>
+    </div>
+    <div style="background: var(--bg); padding: 1.1rem 1.25rem; border-radius: 12px; border: 1px solid var(--line);">
+      <h4 style="font-family: var(--font-display); font-weight: 800; color: var(--navy); margin-bottom: 0.4rem; font-size: 0.95rem;">🔢 Mid-Sentence Digit Corrections</h4>
+      <p style="font-size: 0.85rem; color: var(--ink70);">If a caller re-states or corrects a dialed DID mid-sentence ("it's actually five-five-five..."), AxiRate confirms the final digit sequence back before dialing or forwarding.</p>
+    </div>
+    <div style="background: var(--bg); padding: 1.1rem 1.25rem; border-radius: 12px; border: 1px solid var(--line);">
+      <h4 style="font-family: var(--font-display); font-weight: 800; color: var(--navy); margin-bottom: 0.4rem; font-size: 0.95rem;">🌐 EN/ES Code-Switching</h4>
+      <p style="font-size: 0.85rem; color: var(--ink70);">Callers who switch between English and Spanish mid-call are auto-detected per turn; AxiRate replies in the caller's current language with Spanish as the fallback.</p>
+    </div>
+    <div style="background: var(--bg); padding: 1.1rem 1.25rem; border-radius: 12px; border: 1px solid var(--line);">
+      <h4 style="font-family: var(--font-display); font-weight: 800; color: var(--navy); margin-bottom: 0.4rem; font-size: 0.95rem;">📶 Noisy Roadside Audio</h4>
+      <p style="font-size: 0.85rem; color: var(--ink70);">When speech-recognition confidence drops below threshold on a noisy call, AxiRate falls back to the SMS link handoff instead of guessing.</p>
+    </div>
+    <div style="background: var(--bg); padding: 1.1rem 1.25rem; border-radius: 12px; border: 1px solid var(--line); grid-column: 1 / -1;">
+      <h4 style="font-family: var(--font-display); font-weight: 800; color: var(--navy); margin-bottom: 0.4rem; font-size: 0.95rem;">💵 SMB Price Objections</h4>
+      <p style="font-size: 0.85rem; color: var(--ink70);">If the caller pushes back on price, AxiRate runs the objection script and still escalates to the preliminary ACORD / dispatch ticket stage rather than dropping the lead.</p>
+    </div>
+  </div>
+
+  <script type="application/json" id="webhook-contract">
+  {
+    "contract_id": "STAR72-WEBHOOK-P03",
+    "event": "test_call_ping",
+    "payload_schema": {
+      "callSid": "string",
+      "dialedDid": "string",
+      "carrier": "string",
+      "forwardingMode": "UNCONDITIONAL|BUSY_NO_ANSWER",
+      "timestampMs": "number"
+    },
+    "sla_ms": 3000,
+    "on_success": "verify_prospect_gate.PASS",
+    "on_failure": "verify_prospect_gate.BLOCK",
+    "flywheel_trigger": {
+      "source": "groq_axirate",
+      "defect_threshold": 12,
+      "window": "rolling_24h"
+    },
+    "second_brain_sync_event": "forwarding_verified"
+  }
+  </script>
+
+  <script type="application/json" id="journey-contract-p02">
+  {
+    "contract_id": "STAR72-JOURNEY-P02",
+    "pass": "Pass 2: End-to-End Customer Journeys",
+    "persona": "caller_buyer",
+    "correlation_key": "callSid",
+    "linked_contract_id": "STAR72-WEBHOOK-P03",
+    "stages": [
+      {
+        "stage": "first_touch",
+        "channel": "voice|webchat",
+        "entry_points": ["*72_dialed_did", "agentangel.io/dashboard", "webchat_widget"],
+        "emits": "callSid"
+      },
+      {
+        "stage": "voice_webchat_intake",
+        "handler": "AxiRate",
+        "requires": ["callSid", "dialedDid", "carrier"],
+        "on_failure": "verify_prospect_gate.BLOCK"
+      },
+      {
+        "stage": "sms_link_handoff",
+        "trigger": "intake_complete",
+        "channel": "sms",
+        "sla_ms": 4500,
+        "payload_schema": {
+          "callSid": "string",
+          "linkUrl": "string",
+          "sentAtMs": "number"
+        },
+        "on_timeout": "verify_prospect_gate.BLOCK"
+      },
+      {
+        "stage": "preliminary_acord_dispatch_ticket",
+        "trigger": "sms_link_opened",
+        "outputs": ["acord_preliminary_draft", "dispatch_ticket_id"],
+        "requires": ["callSid", "linkUrl"]
+      },
+      {
+        "stage": "fulfillment",
+        "trigger": "ticket_confirmed",
+        "providers": ["stripe", "gumroad"],
+        "outputs": ["order_id", "fulfillment_status"],
+        "requires": ["dispatch_ticket_id"]
+      }
+    ],
+    "second_brain_sync_event": "journey_stage_advanced"
+  }
+  </script>
+
+  <script type="application/json" id="adversarial-contract-p04">
+  {
+    "contract_id": "STAR72-ADVERSARIAL-P04",
+    "pass": "Pass 4: Adversarial Persona & Multi-Turn Stress Tests",
+    "persona": "caller_buyer",
+    "linked_contract_id": "STAR72-JOURNEY-P02",
+    "correlation_key": "callSid",
+    "scenarios": [
+      {
+        "scenario": "interrupted_speech_barge_in",
+        "handler": "AxiRate",
+        "behavior": "yield_and_resume",
+        "max_resume_latency_ms": 800,
+        "requires": ["callSid"]
+      },
+      {
+        "scenario": "midsentence_digit_correction",
+        "handler": "AxiRate",
+        "behavior": "confirm_last_digit_sequence_before_dial",
+        "field": "dialedDid",
+        "requires": ["callSid", "dialedDid"]
+      },
+      {
+        "scenario": "en_es_code_switching",
+        "handler": "AxiRate",
+        "behavior": "auto_detect_language_per_turn",
+        "supported_languages": ["en", "es"],
+        "fallback_language": "es",
+        "requires": ["callSid"]
+      },
+      {
+        "scenario": "noisy_roadside_audio",
+        "handler": "AxiRate",
+        "behavior": "low_confidence_fallback",
+        "confidence_threshold": 0.55,
+        "fallback_channel": "sms",
+        "on_fallback": "sms_link_handoff",
+        "requires": ["callSid", "carrier"]
+      },
+      {
+        "scenario": "smb_price_objection",
+        "handler": "AxiRate",
+        "behavior": "objection_script",
+        "escalation_path": "preliminary_acord_dispatch_ticket",
+        "requires": ["callSid", "dispatch_ticket_id"]
+      }
+    ],
+    "on_unhandled_scenario": "verify_prospect_gate.BLOCK",
+    "second_brain_sync_event": "adversarial_scenario_resolved"
+  }
+  </script>
+
+  <button class="cta-print" onclick="window.print()">
+    🖨️ Download / Print Quick Reference PDF
+  </button>
+
+  <div class="footer-note">
+    <span>© 2026 Dub Hujar Ventures LLC dba AgentAngel.io</span>
+    <span>Support: service@agentangel.io | (754) 334-2877</span>
+  </div>
+</div>
+
+</body>
+</html>

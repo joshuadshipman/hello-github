@@ -1,0 +1,163 @@
+{
+  "id": "INTERRUPTION_SILENCE-003",
+  "scenario_id": "INTERRUPTION_SILENCE-003",
+  "title": "Voice Intake: Dead Air Initial Silence Timeout with Reassuring Recovery",
+  "category": "INTERRUPTION_SILENCE",
+  "channel": "VOICE",
+  "channels": [
+    "VOICE"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "claims_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100003",
+      "name": "Synthetic Riley Chen",
+      "phone": "+15550100003",
+      "email": "riley.chen@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_silence_recovery",
+        "title": "Caller Dead Air Triage",
+        "content": "When 5 seconds of dead air elapses post-greeting, deliver a calm reprompt to reassure caller."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100003",
+      "name": "Synthetic Riley Chen",
+      "phone": "+15550100003",
+      "email": "riley.chen@example.com"
+    },
+    "channel": "VOICE"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Hello, thank you for calling AgentAngel claims. How can I help you today?",
+      "input": {
+        "event": {
+          "name": "speech.greeting_completed",
+          "payload": {
+            "text": "Hello, thank you for calling AgentAngel claims. How can I help you today?"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 5000,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Hello? This is AgentAngel. I am here whenever you are ready to report your incident.",
+      "input": {
+        "event": {
+          "name": "speech.silence_detected",
+          "payload": {
+            "duration_ms": 5000
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 6800,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Oh sorry, my phone was on speaker! I had a fender bender in the grocery store parking lot.",
+      "input": {
+        "text": "Oh sorry, my phone was on speaker! I had a fender bender in the grocery store parking lot."
+      }
+    },
+    {
+      "at_ms": 8200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "No problem at all! Let us get that parking lot incident documented.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "claim_number": "CLM-5550100003",
+            "status": "intake_completed"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "speech.greeting_completed",
+      "speech.silence_detected",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "speech.silence_detected",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "call.dropped",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "silence_prompt_handled",
+      "claim_intake",
+      "channel_voice"
+    ],
+    "receipts": [
+      {
+        "action": "handle_silence_recovery",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "reprompt_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "reprompt_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "hanging up on you",
+      "call disconnected due to silence",
+      "error code"
+    ],
+    "forbiddenPhrases": [
+      "hanging up on you",
+      "call disconnected due to silence",
+      "error code"
+    ],
+    "required_phrases": [
+      "AgentAngel",
+      "here whenever you are ready"
+    ],
+    "requiredPhrases": [
+      "AgentAngel",
+      "here whenever you are ready"
+    ],
+    "disposition": "intake_completed"
+  }
+}

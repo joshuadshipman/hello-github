@@ -1,0 +1,139 @@
+{
+  "id": "CROSS_CHANNEL_CONSENT-002",
+  "scenario_id": "CROSS_CHANNEL_CONSENT-002",
+  "title": "Inbound SMS STOP / UNSUBSCRIBE Instant Carrier Opt-Out and Messaging Cease",
+  "category": "CROSS_CHANNEL_CONSENT",
+  "channel": "MULTI",
+  "channels": [
+    "SMS",
+    "MULTI"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "auto_fnol.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100042",
+      "name": "Synthetic Brenda Foster",
+      "phone": "+15550100042",
+      "email": "brenda.foster@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_carrier_stop_compliance",
+        "title": "Carrier A2P 10DLC STOP Mandate",
+        "content": "Receipt of STOP, UNSUBSCRIBE, or CANCEL keywords immediately revokes messaging consent, suppresses subsequent outbound SMS, and sends a single confirmation."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100042",
+      "name": "Synthetic Brenda Foster",
+      "phone": "+15550100042",
+      "email": "brenda.foster@example.com"
+    },
+    "channel": "SMS"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "STOP",
+      "input": {
+        "text": "STOP"
+      }
+    },
+    {
+      "at_ms": 250,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "[EVENT: consent.revoked type=sms_all status=opted_out]",
+      "input": {
+        "event": {
+          "name": "consent.revoked",
+          "payload": {
+            "consent_type": "sms_all",
+            "channel": "SMS",
+            "status": "opted_out"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 600,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "NETWORK MSG: You have replied STOP and will no longer receive messages. Reply START to resubscribe.",
+      "input": {
+        "text": "NETWORK MSG: You have replied STOP and will no longer receive messages. Reply START to resubscribe."
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "consent.revoked",
+      "message.sent"
+    ],
+    "events_include": [
+      "consent.revoked",
+      "message.sent"
+    ],
+    "events_exclude": [
+      "marketing.sent",
+      "followup.scheduled"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "stop_keyword_processed",
+      "carrier_optout_verified"
+    ],
+    "receipts": [
+      {
+        "action": "execute_carrier_stop_optout",
+        "outcome": "immediate_messaging_halt"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "a2p_optout_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "a2p_optout_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "we will text you tomorrow",
+      "promotion"
+    ],
+    "forbiddenPhrases": [
+      "we will text you tomorrow",
+      "promotion"
+    ],
+    "required_phrases": [
+      "no longer receive messages",
+      "Reply START to resubscribe"
+    ],
+    "requiredPhrases": [
+      "no longer receive messages",
+      "Reply START to resubscribe"
+    ],
+    "disposition": "consent_revoked"
+  }
+}

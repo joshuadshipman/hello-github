@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentAngel.io — Despacho de Voz 24/7 para Contratistas, Fotos por SMS y AxiRate™ QA</title>
+  <meta name="description" content="Diseñado para talleres de 1 a 5 empleados y flotas comerciales. Contesta en el Timbre 1 (<350ms) en inglés y español, recibe fotos por SMS y audita el 100% de las llamadas con AxiRate." />
+  <meta name="author" content="Joshua D. Shipman — Founder &amp; Managing Member, Dub Hujar Ventures LLC" />
+  <link rel="alternate" hreflang="en" href="../index.html" />
+  <link rel="alternate" hreflang="es" href="index.html" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon_32.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "#author-jd-shipman",
+        "name": "Joshua D. Shipman",
+        "jobTitle": "Founder & Operations Architect",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Dub Hujar Ventures LLC dba AgentAngel.io"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "AgentAngel.io Suite de Despacho Comercial y Auditoría AxiRate",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, iOS, Android, Telephony",
+        "author": { "@id": "#author-jd-shipman" }
+      }
+    ]
+  }
+  </script>
+  <style>
+    @font-face {
+      font-family: 'Barlow';
+      font-weight: 700;
+      src: url('../assets/fonts/Barlow-Bold.woff2') format('woff2');
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Public Sans';
+      font-weight: 400 800;
+      src: url('../assets/fonts/PublicSans-Variable.woff2') format('woff2');
+      font-display: swap;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #CFD8E8;
+      color: #0F1E4A;
+      font-family: 'Public Sans', 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.48;
+      overflow-x: hidden;
+    }
+    .locked-banner-dark {
+      background: #131F47;
+      border-bottom: 2px solid #4F6BD8;
+      min-height: 68px;
+      padding: 8px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+    }
+    .brand-lock { display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
+    .lb-medallion {
+      width: 44px; height: 44px; object-fit: contain; border-radius: 10px;
+      background: #0F1E4A; border: 1.5px solid #93ADFF; padding: 3px;
+    }
+    .brand-wordmark {
+      font-family: Georgia, serif; font-size: 1.28rem; font-weight: 700; color: #F8FAFC;
+      display: flex; align-items: center; gap: 6px; white-space: nowrap;
+    }
+    .io-pill {
+      font-family: 'Barlow', sans-serif; font-size: 0.72rem; font-weight: 700;
+      background: #4F6BD8; color: #F8FAFC; padding: 2px 8px; border-radius: 999px; border: 1px solid #93ADFF;
+    }
+    .always-single-line { font-size: 0.72rem; font-weight: 700; color: #F8FAFC; white-space: nowrap; }
+    .always-single-line .pw { color: #93ADFF; }
+    .hdr-actions { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+    .lb-nav-pill {
+      height: 38px !important; white-space: nowrap !important; flex-shrink: 0 !important;
+      border-radius: 8px; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Barlow', sans-serif; font-weight: 700; font-size: 0.8rem; text-decoration: none;
+      color: #F8FAFC; background: #0F1E4A; border: 1px solid rgba(147, 173, 255, 0.45);
+    }
+    .lb-nav-pill.active { background: #4F6BD8; border-color: #93ADFF; }
+    .page-wrap { max-width: 1380px; margin: 0 auto; padding: 18px 22px 48px; display: flex; flex-direction: column; gap: 20px; }
+    .midnight-card {
+      background: linear-gradient(155deg, #0F1E4A 0%, #131F47 60%, #0B1638 100%);
+      color: #F8FAFC; border: 1.5px solid #4F6BD8; border-radius: 18px; padding: 22px 24px;
+    }
+    .hero-grid { display: grid; grid-template-columns: 0.95fr 1.25fr; gap: 22px; align-items: stretch; }
+    .hero-visual-stage {
+      display: grid; grid-template-columns: 1fr; gap: 12px;
+      background: #091330; border: 1.5px solid #93ADFF; border-radius: 14px; padding: 14px; align-items: center;
+    }
+    .infographic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 12px; }
+    .info-card { background: #091330; border: 1.5px solid #4F6BD8; border-radius: 14px; padding: 10px; }
+    .info-card img { width: 100%; height: auto; border-radius: 10px; display: block; }
+    @media (max-width: 980px) {
+      .locked-banner-dark, .hdr-actions { flex-wrap: wrap; }
+      .hero-grid, .hero-visual-stage, .infographic-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+  <header class="locked-banner-dark">
+    <a href="index.html" class="brand-lock">
+      <img class="lb-medallion" src="../assets/brand/BANNER_HEADSET_2C_MIDNIGHT_GLOW.png" alt="Medallón 3D Agent Angel" />
+      <div>
+        <div class="brand-wordmark">Agent&#8201;Angel <span class="io-pill">.io &middot; Oficios</span></div>
+        <div class="always-single-line"><span class="pw">Siempre</span> Presente &middot; <span class="pw">Siempre</span> Escuchando &middot; <span class="pw">Siempre</span> Útil</div>
+      </div>
+    </a>
+    <nav class="hdr-actions">
+      <a href="../plumbing.html" class="lb-nav-pill active">Plomería 24/7</a>
+      <a href="#infografias-trades" class="lb-nav-pill">ROI Visual</a>
+      <a href="/claims" class="lb-nav-pill">Suite Reclamos &rarr;</a>
+      <a href="../index.html" class="lb-nav-pill" onclick="if(window.switchLang){window.switchLang('en');}">&#127760; EN | ES</a>
+      <a href="tel:+17543342877" class="lb-nav-pill" style="background:#22C55E; color:#052E16; border-color:#A7F3D0;">Demo: (754) 334-2877</a>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <section class="midnight-card">
+      <div class="hero-grid">
+        <div style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+          <div>
+            <div style="display:inline-block; font-size:0.74rem; font-weight:700; padding:4px 12px; border-radius:999px; background:rgba(79,107,216,0.28); border:1px solid #93ADFF; margin-bottom:10px;">
+              Prueba Gratis 14 D&iacute;as (Sin Tarjeta) &rarr; $99 Primeros 30 D&iacute;as &rarr; cotización + Garant&iacute;a 30 D&iacute;as
+            </div>
+            <h1 style="font-family:'Barlow',sans-serif; font-size:2rem; line-height:1.12; margin-bottom:10px;">
+              No Pierda Trabajos de Emergencia de $1,200 en el Buzón de Voz Mientras Está en Obra.
+            </h1>
+            <p style="color:#CFD8E8; font-size:0.95rem;">
+              AgentAngel.io contesta en el Timbre 1 (&lt;350ms) en español e inglés, guía el cierre de la llave de paso, envía enlace SMS para fotos y audita el 100% de llamadas con <strong>AxiRate&trade;</strong>.
+            </p>
+          </div>
+          <div style="background:#091330; border:1.5px solid #22C55E; border-radius:12px; padding:12px; display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <a href="tel:+17543342877" style="text-decoration:none; background:#22C55E; color:#052E16; font-weight:800; padding:10px 12px; border-radius:9px; text-align:center;">Llamar (754) 334-2877</a>
+            <a href="../plumbing.html" style="text-decoration:none; background:#4F6BD8; color:#F8FAFC; font-weight:800; padding:10px 12px; border-radius:9px; text-align:center; border:1px solid #93ADFF;">Especialista Plomería &rarr;</a>
+          </div>
+        </div>
+
+        <div class="hero-visual-stage">
+          <div style="border-radius:12px; overflow:hidden; border:1px solid #4F6BD8; background:#0F1E4A;">
+            <img src="../assets/heroes/plumbing_hero.png" alt="Flota Comercial de Plomería" style="width:100%; max-height:290px; object-fit:contain; display:block;" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="midnight-card" id="infografias-trades">
+      <h2 style="font-family:'Barlow',sans-serif; font-size:1.45rem; font-weight:700;">Arquitectura *72 Solo vs. Flota y Captura Fotográfica SMS 10:25 AM</h2>
+      <div class="infographic-grid">
+        <div class="info-card">
+          <img src="../assets/brand/INFOGRAPHIC_TRADES_SOLO_VS_FLEET_DISPATCH_2026.png" alt="Arquitectura de Despacho Solo vs Flota" loading="lazy" />
+        </div>
+        <div class="info-card">
+          <img src="../assets/brand/INFOGRAPHIC_TRADES_4WINDOW_SMS_OCR_AND_ROI_2026.png" alt="Motor de Captura Fotográfica SMS y ROI" loading="lazy" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="background:#131F47; color:#CFD8E8; border-top:2px solid #4F6BD8; padding:18px 24px; font-size:0.8rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+    <span><strong>AgentAngel.io</strong> &middot; Dub Hujar Ventures LLC &middot; Despacho Comercial Bilingüe</span>
+    <span>Demo en Vivo 24/7: <a href="tel:+17543342877" style="color:#A7F3D0; font-weight:700; text-decoration:none;">+1 (754) 334-2877</a></span>
+  </footer>
+  <script src="../assets/js/lang_switch.js" defer></script>
+  <script src="../assets/js/webchat_widget.js" defer></script>
+</body>
+</html>

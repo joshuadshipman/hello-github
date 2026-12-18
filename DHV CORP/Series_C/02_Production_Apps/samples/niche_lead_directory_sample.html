@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<body>
+<!--
+  Pass 3 cross-system seam contract (webhook payload / verify_prospect_gate / Second Brain sync):
+  - data-lead-id         : stable id used as the webhook payload "leadId" key, sequential LEAD-NNN.
+  - data-webhook-event   : webhook payload "event" key emitted on capture, must be "lead.captured".
+  - data-flywheel-defect : post-call 12-defect Groq/AxiRate flywheel trigger code (D01-D12).
+  - data-verify-prospect-gate : "passed" only when a contact channel exists, else "blocked".
+  - data-second-brain-sync    : "synced" only when the gate above is "passed", else "pending".
+    (A lead can never sync to Second Brain before verify_prospect_gate passes - that is the
+    cross-service state transition this fixture is hardened to enforce.)
+-->
+<div class="biz" data-lead-id="LEAD-001" data-webhook-event="lead.captured" data-flywheel-defect="D04" data-verify-prospect-gate="passed" data-second-brain-sync="synced">
+  <h2>Summit Roofing Co</h2>
+  <a href="https://summitroofing.example.com">website</a>
+  <span data-niche="roofing"></span>
+  <p class="pain">We keep missing calls during storm season and losing jobs to competitors</p>
+  <span>contact: info@summitroofing.example.com</span>
+</div>
+<div class="biz" data-lead-id="LEAD-002" data-webhook-event="lead.captured" data-flywheel-defect="D07" data-verify-prospect-gate="passed" data-second-brain-sync="synced">
+  <h2>Blue Ridge HVAC</h2>
+  <a href="https://blueridgehvac.example.com">website</a>
+  <span data-niche="hvac"></span>
+  <p class="pain">Our scheduling is all on paper and double-books technicians</p>
+  <span>contact: service@blueridgehvac.example.com</span>
+</div>
+<div class="biz" data-lead-id="LEAD-003" data-webhook-event="lead.captured" data-flywheel-defect="D09" data-verify-prospect-gate="blocked" data-second-brain-sync="pending">
+  <h2>No Email Plumbing</h2>
+  <a href="https://noemailplumbing.example.com">website</a>
+  <span data-niche="plumbing"></span>
+  <p class="pain">Too busy to follow up on quotes</p>
+</div>
+</body>
+</html>

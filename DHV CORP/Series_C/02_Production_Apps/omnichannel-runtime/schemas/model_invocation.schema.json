@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/model_invocation.schema.json",
+  "title": "ModelInvocation",
+  "description": "Schema for LLM model invocation telemetry, latency, token consumption, and cost estimates",
+  "type": "object",
+  "properties": {
+    "invocation_id": {
+      "type": "string",
+      "pattern": "^inv_[a-zA-Z0-9]+$",
+      "description": "Unique model invocation identifier prefixed with inv_"
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Tenant identifier owning this invocation"
+    },
+    "conversation_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Conversation identifier this invocation was part of"
+    },
+    "provider": {
+      "type": "string",
+      "minLength": 1,
+      "description": "LLM hosting provider (e.g. groq, cerebras, ollama)"
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Model architecture / name identifier"
+    },
+    "prompt_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Referenced prompt template identifier"
+    },
+    "prompt_version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Referenced prompt template version"
+    },
+    "input_tokens": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total prompt tokens consumed"
+    },
+    "output_tokens": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total completion tokens generated"
+    },
+    "latency_ms": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Total wall-clock duration in milliseconds"
+    },
+    "first_token_ms": {
+      "description": "Duration until first token generation in milliseconds, or null if non-streaming",
+      "oneOf": [
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "cost_usd_estimate": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Calculated or estimated financial cost in USD"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "OK",
+        "ERROR",
+        "TIMEOUT"
+      ],
+      "description": "Outcome status of the invocation"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 creation timestamp"
+    }
+  },
+  "required": [
+    "invocation_id",
+    "tenant_id",
+    "conversation_id",
+    "provider",
+    "model",
+    "prompt_id",
+    "prompt_version",
+    "input_tokens",
+    "output_tokens",
+    "latency_ms",
+    "first_token_ms",
+    "cost_usd_estimate",
+    "outcome",
+    "created_at"
+  ],
+  "additionalProperties": false
+}

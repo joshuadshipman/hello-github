@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMS Opt-In & Consent Disclosure | AgentAngel.io</title>
+  <link rel="icon" href="assets/brand/favicon.ico" />
+  <style>
+    @font-face {
+      font-family: 'Barlow';
+      src: url('assets/fonts/Barlow-Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Public Sans';
+      src: url('assets/fonts/PublicSans-Variable.woff2') format('woff2');
+      font-weight: 400 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --bg-slate: #CFD8E8;
+      --card-slate: #DCE4F2;
+      --midnight: #0F1E4A;
+      --midnight-header: #131F47;
+      --midnight-deep: #091330;
+      --midnight-panel: #162657;
+      --periwinkle: #4F6BD8;
+      --periwinkle-cta: #314EC9;
+      --periwinkle-soft: #93ADFF;
+      --emerald: #10B981;
+      --emerald-soft: #6EE7B7;
+      --text-dark: #0F1E4A;
+      --text-body: #1E293B;
+      --text-muted: #475569;
+      --border-subtle: rgba(15, 30, 74, 0.14);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-slate);
+      color: var(--text-dark);
+      font-family: 'Public Sans', system-ui;
+      line-height: 1.48;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    a { color: inherit; }
+
+    /* SINGLE-ROW 68PX LOCKED MIDNIGHT BANNER */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: var(--midnight-header);
+      border-bottom: 1px solid rgba(147, 173, 255, 0.28);
+      box-shadow: 0 6px 20px rgba(15, 30, 74, 0.28);
+    }
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: nowrap;
+    }
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .clean-headset-mark,
+    .brand-headset-cutout {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+      background: transparent !important;
+      border: 0 !important;
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.45));
+    }
+    .brand-copy { display: flex; flex-direction: column; gap: 2px; }
+    .brand-word {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.32rem;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: baseline;
+      white-space: nowrap;
+      color: #FFFFFF;
+    }
+    .agent-angel-white { color: #FFFFFF; }
+    .domain-pill {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 4px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: #4F6BD8;
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+      color: #E2E8F0;
+    }
+    .always-pw { color: #93ADFF; font-weight: 700; }
+    .w-white { color: #F8FAFC; }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 38px;
+      padding: 0 13px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid rgba(147, 173, 255, 0.34);
+      background: rgba(255, 255, 255, 0.08);
+      color: #F8FAFC;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .nav-pill.is-current, .nav-pill:hover, .nav-pill:focus-visible {
+      background: #4F6BD8;
+      border-color: #93ADFF;
+      color: #FFFFFF;
+    }
+    .lb-home-pill {
+      background: #1E2E68;
+      border-color: rgba(147, 173, 255, 0.55);
+    }
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 8px;
+      background: rgba(15, 30, 74, 0.9);
+      border: 1px solid rgba(147, 173, 255, 0.45);
+      color: #F8FAFC;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .lang-btn:hover, .lang-btn.active { background: #4F6BD8; border-color: #FFFFFF; }
+    .cta-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 8px;
+      background: #4F6BD8;
+      border: 1px solid #93ADFF;
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .cta-nav-btn:hover { background: #3D58C5; }
+
+    /* CORE LAYOUT BANDS */
+    .container { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
+    .hero-section {
+      padding: 24px 0 26px;
+      background: linear-gradient(180deg, #CFD8E8 0%, #C4CFE4 100%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+      gap: 24px;
+      align-items: center;
+    }
+    .eyebrow-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--midnight);
+      color: #F8FAFC;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      font-family: 'Barlow', system-ui;
+      font-weight: 700;
+      font-size: clamp(1.95rem, 3.1vw, 2.75rem);
+      line-height: 1.08;
+      margin: 0 0 10px;
+      color: var(--midnight);
+    }
+    .hero-lead {
+      font-size: 1rem;
+      color: var(--text-body);
+      margin: 0 0 14px;
+      max-width: 58ch;
+    }
+    .hero-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0 0 16px;
+    }
+    .hero-kpi {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .hero-kpi strong {
+      display: block;
+      font-family: 'Barlow', system-ui;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--midnight);
+      line-height: 1.15;
+    }
+    .hero-kpi span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 9px;
+      background: var(--emerald);
+      color: #052E16;
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1px solid #6EE7B7;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: #34D399; }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 9px;
+      background: var(--midnight);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: 1px solid #4F6BD8;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #1A2F6E; }
+    .compliance-note { font-size: 0.78rem; color: var(--text-muted); margin: 0; }
+    .mobile-quick-links {
+      display: none;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .mobile-quick-links a {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: rgba(15, 30, 74, 0.1);
+      color: var(--midnight);
+      text-decoration: none;
+      border: 1px solid rgba(15, 30, 74, 0.22);
+    }
+
+    .hero-img-stage {
+      background: var(--midnight);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(147, 173, 255, 0.34);
+      box-shadow: 0 18px 40px rgba(15, 30, 74, 0.24);
+      display: flex;
+      flex-direction: column;
+    }
+    .hero-img-stage img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+    .hero-stage-caption {
+      padding: 9px 14px;
+      background: #131F47;
+      color: #E2E8F0;
+      font-size: 0.79rem;
+      font-weight: 600;
+      border-top: 1px solid rgba(147, 173, 255, 0.2);
+    }
+
+    .midnight-band {
+      background: var(--midnight);
+      color: #F8FAFC;
+      padding: 28px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .slate-band {
+      background: var(--bg-slate);
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Barlow', system-ui;
+      font-weight: 700;
+      font-size: clamp(1.42rem, 2.2vw, 1.88rem);
+      margin: 0 0 4px;
+      line-height: 1.15;
+    }
+    .section-sub {
+      margin: 0;
+      font-size: 0.92rem;
+      opacity: 0.9;
+      max-width: 74ch;
+    }
+    .cards-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .cards-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .cards-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+    .dark-card {
+      background: #132357;
+      color: #F8FAFC;
+      border-radius: 14px;
+      border: 1px solid rgba(147, 173, 255, 0.3);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .deep-panel {
+      background: #091330;
+      color: #F8FAFC;
+      border-radius: 14px;
+      border: 1px solid rgba(147, 173, 255, 0.32);
+      padding: 16px;
+      min-width: 0;
+    }
+    .card-badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(79, 107, 216, 0.35);
+      border: 1px solid rgba(147, 173, 255, 0.45);
+      color: #C7D7FF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .card-img-box {
+      background: #0A1432;
+      border: 1px solid rgba(147, 173, 255, 0.24);
+      border-radius: 10px;
+      overflow: hidden;
+      width: 100%;
+    }
+    .card-img-box img, .card-img-box svg {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* INTERACTIVE 3D FLIP CARDS (DIRECTIVE F12) */
+    .flip-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .flip-card { perspective: 1200px; cursor: pointer; min-height: 360px; outline: none; }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      display: grid;
+      grid-template-columns: 1fr;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.is-flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      background: #091330;
+      border: 1.5px solid rgba(147, 173, 255, 0.42);
+      color: #F8FAFC;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(155deg, #122356, #091330);
+      border-color: #34D399;
+    }
+    .flip-front h3, .flip-back h3 {
+      font-family: 'Barlow', system-ui;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 0;
+      color: #FFFFFF;
+    }
+    .flip-kpi-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .flip-kpi-3 > div {
+      background: #132357;
+      border: 1px solid rgba(147, 173, 255, 0.25);
+      border-radius: 7px;
+      padding: 5px 4px;
+      text-align: center;
+    }
+    .flip-kpi-3 strong { display: block; font-size: 0.84rem; color: #6EE7B7; }
+    .flip-kpi-3 span { font-size: 0.68rem; color: #CBD5E1; }
+    .flip-hint { font-size: 0.76rem; font-weight: 700; color: #93ADFF; text-align: right; }
+
+    /* AUDIO PLAYER & STORYBOARD */
+    .audio-track-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(147, 173, 255, 0.36);
+      background: rgba(255, 255, 255, 0.08);
+      color: #F8FAFC;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .audio-track-btn.active { background: #4F6BD8; border-color: #FFFFFF; }
+    audio { width: 100%; height: 40px; border-radius: 8px; margin-top: 4px; }
+
+    /* CALCULATOR & FORMS */
+    .slider-row { margin-bottom: 12px; }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #E2E8F0;
+      margin-bottom: 4px;
+    }
+    input[type="range"] { width: 100%; accent-color: #4F6BD8; cursor: pointer; }
+    .job-preset-btn {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(147, 173, 255, 0.34);
+      background: #132357;
+      color: #F8FAFC;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .job-preset-btn.active { border-color: #34D399; background: #0D3B32; color: #A7F3D0; }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .field label { font-size: 0.78rem; font-weight: 700; color: #C7D7FF; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: #131F47;
+      border: 1px solid rgba(147, 173, 255, 0.45);
+      border-radius: 8px;
+      padding: 9px 11px;
+      color: #FFFFFF;
+      font-family: 'Public Sans', system-ui;
+      font-size: 0.86rem;
+    }
+
+    /* FOOTER */
+    .enterprise-unified-footer {
+      background: #0B1536;
+      color: #CBD5E1;
+      padding: 32px 24px 82px;
+      border-top: 1px solid rgba(147, 173, 255, 0.25);
+    }
+    .footer-grid-4col {
+      max-width: 1320px;
+      margin: 0 auto 20px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 24px;
+    }
+    .footer-brand-title {
+      font-family: 'Barlow', system-ui;
+      font-weight: 700;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: baseline;
+      margin-bottom: 8px;
+      color: #FFFFFF;
+    }
+    .footer-col-title {
+      font-family: 'Barlow', system-ui;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: #FFFFFF;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 0 0 10px;
+    }
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.84rem;
+    }
+    .footer-links a { color: #CBD5E1; text-decoration: none; }
+    .footer-links a:hover { color: #FFFFFF; text-decoration: underline; }
+    .footer-bottom-bar {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding-top: 14px;
+      border-top: 1px solid rgba(147, 173, 255, 0.16);
+      font-size: 0.78rem;
+      color: #94A3B8;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* NEVER set display: block on .desktop-infographic-only globally — preserves grid/flex! */
+    .mobile-infographic-stack { display: none; }
+
+    @media (max-width: 980px) {
+      .desktop-infographic-only { display: none !important; }
+      .mobile-infographic-stack { display: flex !important; flex-direction: column; gap: 10px; margin-top: 8px; }
+      .mobile-quick-links { display: flex !important; }
+      .header-inner { padding: 0 10px; height: 56px; gap: 6px; }
+      .brand-link { gap: 6px; }
+      .clean-headset-mark, .brand-headset-cutout { width: 34px; height: 34px; }
+      .brand-word { font-size: 0.96rem; }
+      .domain-pill { font-size: 0.68rem; padding: 2px 5px; }
+      .nav-pill:not(.lb-home-pill) { display: none; }
+      .brand-sub { display: none; }
+      .nav-row { gap: 5px; }
+      .nav-pill.lb-home-pill, .lang-btn { height: 32px; padding: 0 8px; font-size: 0.74rem; }
+      .cta-nav-btn { display: none; }
+      .hero-grid, .cards-grid-2, .cards-grid-3, .cards-grid-4, .flip-grid-3, .field-grid, .footer-grid-4col, .hero-kpi-strip { grid-template-columns: 1fr !important; }
+      .enterprise-unified-footer { padding: 26px 16px 86px; }
+    }
+</style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="index.html">
+        <img class="clean-headset-mark brand-headset-cutout" src="assets/brand/BANNER_HEADSET_2C_MIDNIGHT_GLOW.png" width="52" height="52" alt="AgentAngel.io 3D Headset and Luminous Halo" />
+        <div class="brand-copy">
+          <div class="brand-word" aria-label="Agent Angel"><span class="agent-angel-white" style="word-spacing:0.15em;">Agent<span class="aa-half-space" aria-hidden="true">&#8201;</span>Angel</span><span class="domain-pill">.io</span></div>
+          <div class="brand-sub"><span class="always-pw">Always</span> <span class="w-white">There</span> &middot; <span class="always-pw">Always</span> <span class="w-white">Listening</span> &middot; <span class="always-pw">Always</span> <span class="w-white">Helpful</span></div>
+        </div>
+      </a>
+      <nav class="nav-row" aria-label="Trades Primary Navigation">
+        <a class="nav-pill " href="plumbing.html" data-en="Plumbing" data-es="Plomer&iacute;a">Plumbing</a>
+        <a class="nav-pill " href="team-axirate.html" data-en="Team &amp; Call QA" data-es="Equipo y QA">Team &amp; Call QA</a>
+        <a class="nav-pill " href="dev/index.html" data-en="Shop Add-Ons" data-es="Complementos">Shop Add-Ons</a>
+        <a class="nav-pill lb-home-pill" href="index.html" data-en="🏠 Home" data-es="🏠 Inicio">🏠 Home</a>
+        <button id="langToggleBtn" class="lang-btn" type="button" aria-label="Switch Language"><span aria-hidden="true">🌐</span> <span id="langLabel">EN | ES</span></button>
+        <a class="cta-nav-btn" href="onboarding.html?trade=plumbing&amp;tier=founding_99" data-en="Start 14-Day Trial" data-es="Prueba 14 D&iacute;as">Start 14-Day Trial</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero-section">
+      <div class="container">
+        <div class="eyebrow-chip">FAIL-CLOSED CONSENT DISCLOSURE</div>
+        <h1 class="hero-title">SMS Opt-In & Consent Disclosure</h1>
+        <p class="hero-lead">AgentAngel.io (Dub Hajar Ventures LLC · Texas LLC Formation Pending) · Licensed Commercial Trades &amp; Plumbing Voice Dispatch ((754) 334-2877).</p>
+      </div>
+    </section>
+    <section class="midnight-band">
+      <div class="container">
+        <div class="deep-panel" style="display:flex;flex-direction:column;gap:14px;font-size:0.9rem;color:#DCE4F2;">
+          
+  <h2 style="color:#FFFFFF;font-family:'Barlow',system-ui;">Voluntary Caller &amp; Contractor SMS Opt-In</h2>
+  <p>Inbound callers and contractor trial signups are never sent automated follow-up texts unless explicit SMS opt-in consent is recorded via an unchecked-by-default web consent checkbox or by texting <strong>START</strong> / <strong>YES</strong> to the contractor's dedicated service number. Every message identifies the Plumbing shop and includes opt-out instructions.</p>
+  <p><strong>Program Frequency, Rates &amp; Opt-Out:</strong> Message frequency varies based on your plumbing service request, dispatch ETA updates, and appointment confirmations. Message and data rates may apply. Reply <strong>STOP</strong> at any time to opt out of further text messages, or reply <strong>HELP</strong> for support (or email <a href="mailto:support@agentangel.io" style="color:#93ADFF;">support@agentangel.io</a>).</p>
+  <p><strong>Privacy &amp; Non-Sharing Commitment:</strong> No mobile information or SMS opt-in consent data will be shared with or sold to third parties or affiliates for marketing or promotional purposes. Review our <a href="privacy.html" style="color:#93ADFF;">Privacy Policy</a>, <a href="terms.html" style="color:#93ADFF;">Terms of Service</a>, and <a href="ai-disclosure.html" style="color:#93ADFF;">AI &amp; Call Recording Notice</a>.</p>
+
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="enterprise-unified-footer">
+    <div class="footer-grid-4col">
+      <div>
+        <div class="footer-brand-title"><span class="agent-angel-white" style="word-spacing:0.15em;">Agent&#8201;Angel</span><span class="domain-pill">.io</span></div>
+        <p style="margin: 0 0 8px; font-size: 0.84rem; color: #CBD5E1;" data-en="24/7 First-Ring Bilingual Trade Dispatch, Consented SMS Photo Capture, and Optional Team + AxiRate™ Call Coaching." data-es="Despacho biling&uuml;e 24/7 al primer timbre, fotos SMS con permiso y auditor&iacute;a opcional Team + AxiRate™.">24/7 First-Ring Bilingual Trade Dispatch, Consented SMS Photo Capture, and Optional Team + AxiRate™ Call Coaching.</p>
+        <p style="margin: 0; font-size: 0.78rem; color: #93ADFF;" data-en="Built for Licensed Trade Contractors · All 50 States Ready · Recorded Test Call Before Go-Live" data-es="Dise&ntilde;ado para contratistas con licencia · 50 estados · Prueba de llamada grabada antes de activar">Built for Licensed Trade Contractors · All 50 States Ready · Recorded Test Call Before Go-Live</p>
+      </div>
+      <div>
+        <h3 class="footer-col-title" data-en="Plumbing &amp; Pricing" data-es="Plomer&iacute;a y Precios">Plumbing &amp; Pricing</h3>
+        <ul class="footer-links">
+          <li><a href="index.html" data-en="Trades Overview" data-es="Resumen de Oficios">Trades Overview</a></li>
+          <li><a href="plumbing.html" data-en="Plumbing Edition ($99 / $249)" data-es="Edici&oacute;n Plomer&iacute;a ($99 / $249)">Plumbing Edition ($99 / $249)</a></li>
+          <li><a href="team-axirate.html" data-en="Team + AxiRate™ ($449)" data-es="Equipo + AxiRate™ ($449)">Team + AxiRate™ ($449)</a></li>
+          <li><a href="team-axirate.html#multi-truck-quote" data-en="Multi-Truck Fleet (Custom Quote)" data-es="Flotas Multi-Cami&oacute;n (Cotizaci&oacute;n)">Multi-Truck Fleet (Custom Quote)</a></li>
+          <li><a href="dev/index.html" data-en="Plumbing Closing Add-Ons" data-es="Complementos de Cierre">Plumbing Closing Add-Ons</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-col-title" data-en="Onboarding &amp; Safety" data-es="Activaci&oacute;n y Seguridad">Onboarding &amp; Safety</h3>
+        <ul class="footer-links">
+          <li><a href="onboarding.html?trade=plumbing&amp;tier=founding_99" data-en="Start 14-Day Free Trial" data-es="Prueba Gratis 14 D&iacute;as">Start 14-Day Free Trial</a></li>
+          <li><a href="security.html" data-en="Security &amp; SOC2-Aligned Controls" data-es="Seguridad y Controles SOC2">Security &amp; SOC2-Aligned Controls</a></li>
+          <li><a href="ai-disclosure.html" data-en="AI Transparency &amp; Recording Notice" data-es="Divulgaci&oacute;n IA y Grabaci&oacute;n">AI Transparency &amp; Recording Notice</a></li>
+          <li><a href="contact.html" data-en="Contact &amp; Support" data-es="Contacto y Soporte">Contact &amp; Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-col-title" data-en="Governance &amp; SMS" data-es="Gobernanza y SMS">Governance &amp; SMS</h3>
+        <ul class="footer-links">
+          <li><a href="privacy.html" data-en="Privacy Policy" data-es="Pol&iacute;tica de Privacidad">Privacy Policy</a></li>
+          <li><a href="terms.html" data-en="Terms of Service" data-es="T&eacute;rminos de Servicio">Terms of Service</a></li>
+          <li><a href="sms-terms.html" data-en="SMS Terms (TCPA / A2P 10DLC)" data-es="T&eacute;rminos SMS (TCPA)">SMS Terms (TCPA / A2P 10DLC)</a></li>
+          <li><a href="sms-opt-in.html" data-en="SMS Opt-In &amp; STOP/HELP" data-es="Consentimiento SMS y STOP">SMS Opt-In &amp; STOP/HELP</a></li>
+          <li><a href="tel:+17543342877" style="color:#6EE7B7;font-weight:700;">Plumbing Line: +1 (754) 334-2877</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+      <span>&copy; 2026 Dub Hajar Ventures LLC (Texas LLC Formation Pending). All rights reserved.</span>
+      <span data-en="14-Day Free Trial (No Card) &middot; 30-Day Money-Back Guarantee &middot; Bilingual EN/ES &middot; Strict Fail-Closed SMS Consent" data-es="Prueba 14 D&iacute;as (Sin Tarjeta) &middot; Garant&iacute;a 30 D&iacute;as &middot; Biling&uuml;e EN/ES &middot; Consentimiento SMS Estricto">14-Day Free Trial (No Card) &middot; 30-Day Money-Back Guarantee &middot; Bilingual EN/ES &middot; Strict Fail-Closed SMS Consent</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var currentLang = 'en';
+      var btn = document.getElementById('langToggleBtn');
+      var lbl = document.getElementById('langLabel');
+      function applyLang(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        document.documentElement.setAttribute('data-lang', lang);
+        if (document.body) document.body.classList.toggle('lang-es', lang === 'es');
+        if (lbl) lbl.textContent = lang === 'en' ? 'EN | ES' : 'ES | EN';
+        if (btn) btn.classList.toggle('active', lang === 'es');
+        document.querySelectorAll('[data-en][data-es]').forEach(function (el) {
+          var v = el.getAttribute('data-' + lang);
+          if (v) el.innerHTML = v;
+        });
+      }
+      if (document.documentElement.getAttribute('data-default-lang') === 'es') applyLang('es');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          applyLang(currentLang === 'en' ? 'es' : 'en');
+        });
+      }
+    })();
+</script>
+  <script src="assets/js/webchat_widget.js" defer></script>
+</body>
+</html>

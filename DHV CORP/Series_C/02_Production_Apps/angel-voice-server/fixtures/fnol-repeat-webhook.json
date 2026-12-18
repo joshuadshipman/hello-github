@@ -1,0 +1,13 @@
+{
+  "test_case": "fnol-repeat-webhook",
+  "description": "Synthetic duplicate Twilio webhook payload sent with identical CallSid to verify idempotency handling",
+  "tenant_id": "tenant_carrier_019",
+  "call_sid": "CA112233445566778899aabbccddeeff01",
+  "phone_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "fnol_data": {
+    "callerName": "Jane Doe Synthetic",
+    "policyNumber": "SYN-POL-4410"
+  },
+  "is_duplicate_delivery": true,
+  "expected_validation_result": "IDEMPOTENT_NOOP"
+}

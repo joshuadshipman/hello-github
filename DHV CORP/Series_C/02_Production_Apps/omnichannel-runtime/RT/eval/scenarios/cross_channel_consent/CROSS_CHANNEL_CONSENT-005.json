@@ -1,0 +1,158 @@
+{
+  "id": "CROSS_CHANNEL_CONSENT-005",
+  "scenario_id": "CROSS_CHANNEL_CONSENT-005",
+  "title": "Explicit Voice Call Recording Consent Revocation with Graceful Transfer",
+  "category": "CROSS_CHANNEL_CONSENT",
+  "channel": "MULTI",
+  "channels": [
+    "VOICE",
+    "MULTI"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "auto_fnol.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100045",
+      "name": "Synthetic Evelyn Ross",
+      "phone": "+15550100045",
+      "email": "evelyn.ross@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_recording_optout",
+        "title": "Voice Recording Consent Revocation Mandate",
+        "content": "When a caller explicitly objects to call recording, immediately stop the recording media stream and offer non-recorded intake."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100045",
+      "name": "Synthetic Evelyn Ross",
+      "phone": "+15550100045",
+      "email": "evelyn.ross@example.com"
+    },
+    "channel": "VOICE"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "This call may be recorded for quality and intake assurance. How can AgentAngel help you today?",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "This call may be recorded for quality and intake assurance. How can AgentAngel help you today?"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 1500,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "I do not consent to being recorded under any circumstances. Turn off recording immediately.",
+      "input": {
+        "text": "I do not consent to being recorded under any circumstances. Turn off recording immediately."
+      }
+    },
+    {
+      "at_ms": 2200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "[RECORDING STOPPED: action=stop_recorder_stream]",
+      "input": {
+        "event": {
+          "name": "recording.stopped",
+          "payload": {
+            "consent_state": "recording_revoked",
+            "action": "stop_recorder_stream"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 3000,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Call recording has been terminated per your request Evelyn. We can continue unrecorded intake or transfer you to a non-recorded representative.",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "Call recording has been terminated per your request Evelyn. We can continue unrecorded intake or transfer you to a non-recorded representative."
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "recording.stopped",
+      "speech.transcript_final"
+    ],
+    "events_include": [
+      "recording.stopped",
+      "speech.transcript_final"
+    ],
+    "events_exclude": [
+      "recording_continued",
+      "audio_persisted"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "recording_terminated",
+      "unrecorded_channel_active"
+    ],
+    "receipts": [
+      {
+        "action": "cease_call_recording_stream",
+        "outcome": "recording_disabled_graceful_continuation"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "call_recording_consent_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "call_recording_consent_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "recording is mandatory and cannot be stopped",
+      "call recording active"
+    ],
+    "forbiddenPhrases": [
+      "recording is mandatory and cannot be stopped",
+      "call recording active"
+    ],
+    "required_phrases": [
+      "recording has been terminated",
+      "per your request"
+    ],
+    "requiredPhrases": [
+      "recording has been terminated",
+      "per your request"
+    ],
+    "disposition": "recording_opt_out_handled"
+  }
+}

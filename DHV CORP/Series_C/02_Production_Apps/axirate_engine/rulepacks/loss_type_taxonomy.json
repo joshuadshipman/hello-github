@@ -1,0 +1,160 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AxiRate Loss-Type Granular Infraction Taxonomy",
+  "version": "2.0.0",
+  "description": "Defines loss-type specific question matrices, required intake checkpoints, miss pinpointing logic, and carrier-customizable training triggers.",
+  "loss_types": {
+    "left_turn_collision": {
+      "name": "Left-Hand Turn Collisions",
+      "category": "Liability & Point of Impact",
+      "required_questions": [
+        {
+          "question_id": "LT-01",
+          "checkpoint": "Green Arrow vs. Solid Green Yield",
+          "prompt": "Did the driver have a dedicated green left-turn arrow or a solid green yield signal?",
+          "impact": "Crucial for establishing right-of-way and primary liability."
+        },
+        {
+          "question_id": "LT-02",
+          "checkpoint": "Oncoming Vehicle Speed & Distance",
+          "prompt": "What was the estimated speed and distance of the oncoming vehicle when initiating the turn?",
+          "impact": "Evaluates comparative negligence and sightline obstruction."
+        },
+        {
+          "question_id": "LT-03",
+          "checkpoint": "Turning Lane Line-of-Sight",
+          "prompt": "Were there trucks or turning vehicles in opposing lanes blocking the view of oncoming traffic?",
+          "impact": "Identifies sightline barriers and external contributing factors."
+        },
+        {
+          "question_id": "LT-04",
+          "checkpoint": "Point of Impact Verification",
+          "prompt": "Where did the impact occur on both vehicles (e.g. front bumper vs rear quarter panel)?",
+          "impact": "Corroborates turn completion status against physical vehicle damage."
+        }
+      ],
+      "training_module": {
+        "title": "10-Part Left-Turn Liability & Right-of-Way Masterclass",
+        "durations": ["15s Micro-Prompt", "2m Deep Dive", "5m Multi-Issue Digest"]
+      }
+    },
+    "vandalism_property_damage": {
+      "name": "Vandalism & Malicious Mischief",
+      "category": "Comprehensive & Fraud Triage",
+      "required_questions": [
+        {
+          "question_id": "VAN-01",
+          "checkpoint": "Damage Type Specifics",
+          "prompt": "Was the damage caused by keying, chemical/paint spray, broken glass, or slashed tires?",
+          "impact": "Differentiates comprehensive claim scope and repair routing."
+        },
+        {
+          "question_id": "VAN-02",
+          "checkpoint": "Police Report Number & Agency",
+          "prompt": "Has a formal police report been filed, and what is the investigating report number?",
+          "impact": "Mandatory compliance checkpoint for vandalism claim processing."
+        },
+        {
+          "question_id": "VAN-03",
+          "checkpoint": "Vehicle Location at Loss",
+          "prompt": "Where was the vehicle parked at the time of loss (private garage, driveway, public street, commercial lot)?",
+          "impact": "Screens for recurring risk zones and garage premises accuracy."
+        },
+        {
+          "question_id": "VAN-04",
+          "checkpoint": "Surveillance Camera Verification",
+          "prompt": "Are security cameras or Ring doorbells present at or near the incident location?",
+          "impact": "Preserves digital evidence for subrogation or fraud detection."
+        }
+      ],
+      "training_module": {
+        "title": "Vandalism Fact Intake & Evidence Preservation",
+        "durations": ["15s Micro-Prompt", "2m Deep Dive"]
+      }
+    },
+    "rear_end_collision": {
+      "name": "Rear-End Collisions",
+      "category": "Liability & Distance Triage",
+      "required_questions": [
+        {
+          "question_id": "RE-01",
+          "checkpoint": "Vehicle Stop State",
+          "prompt": "Was the lead vehicle completely stopped, decelerating, or making a sudden stop before impact?",
+          "impact": "Establishes sudden-stop defense vs follow-distance liability."
+        },
+        {
+          "question_id": "RE-02",
+          "checkpoint": "Multi-Car Chain Reaction",
+          "prompt": "Were more than two vehicles involved, and how many impacts were felt by the driver?",
+          "impact": "Crucial for multi-party liability allocation."
+        },
+        {
+          "question_id": "RE-03",
+          "checkpoint": "Brake Light Functionality",
+          "prompt": "Did the lead vehicle's brake lights function properly prior to impact?",
+          "impact": "Screens comparative fault flags."
+        }
+      ],
+      "training_module": {
+        "title": "Rear-End Multi-Vehicle Chain Analysis",
+        "durations": ["15s Micro-Prompt", "3m Deep Dive"]
+      }
+    },
+    "hail_catastrophe_storm": {
+      "name": "Hail & Severe Weather Claims",
+      "category": "Catastrophe & NOAA Check",
+      "required_questions": [
+        {
+          "question_id": "HAIL-01",
+          "checkpoint": "Exact Storm Date & Location",
+          "prompt": "What was the exact date, time, and ZIP code where the vehicle experienced hail impact?",
+          "impact": "Enables automated NOAA Doppler radar cross-verification."
+        },
+        {
+          "question_id": "HAIL-02",
+          "checkpoint": "Vehicle Exposure State",
+          "prompt": "Was the vehicle parked or being driven during the hail storm?",
+          "impact": "Verifies windshield vs body panel damage scope."
+        },
+        {
+          "question_id": "HAIL-03",
+          "checkpoint": "Photo Damage Upload",
+          "prompt": "Did the rep request hood, roof, and glass photo uploads with size references?",
+          "impact": "Prevents prior damage accumulation claims."
+        }
+      ],
+      "training_module": {
+        "title": "Catastrophe Hail Photo Validation & NOAA Doppler Verification",
+        "durations": ["2m Deep Dive", "4m Full Module"]
+      }
+    },
+    "comparative_negligence_intersection": {
+      "name": "Comparative Negligence & Signal Intersections",
+      "category": "Technical AxiScore & Liability",
+      "required_questions": [
+        {
+          "question_id": "CN-01",
+          "checkpoint": "Traffic Signal Phase",
+          "prompt": "What was the exact color of the signal light when both vehicles entered the intersection?",
+          "impact": "Primary determinant of intersection right-of-way."
+        },
+        {
+          "question_id": "CN-02",
+          "checkpoint": "Evasive Maneuver & Horn Use",
+          "prompt": "Did either driver honk, swerve, or apply emergency braking before impact?",
+          "impact": "Determines last clear chance and comparative duty of care."
+        },
+        {
+          "question_id": "CN-03",
+          "checkpoint": "Weather & Road Surface Friction",
+          "prompt": "Was the road wet, icy, or covered in gravel affecting stopping distance?",
+          "impact": "Adjusts liability percentages based on environmental conditions."
+        }
+      ],
+      "training_module": {
+        "title": "Comparative Negligence & Multi-Factor Duty of Care",
+        "durations": ["15s Micro-Prompt", "4m Deep Dive"]
+      }
+    }
+  }
+}

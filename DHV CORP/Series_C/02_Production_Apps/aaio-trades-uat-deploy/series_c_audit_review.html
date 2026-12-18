@@ -1,0 +1,3263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentAngel.io | Series C Auto Claims Specialist Audit Checks & Carrier Calibration Matrix</title>
+  <meta name="description" content="Executive & Carrier Governance Review Surface for Series C Auto Claims Specialist audit rules, customer service, empathy, liability, file audits, and feedback loops.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="assets/fonts/dhv-type.css">
+  <link rel="stylesheet" href="assets/fonts/dhv-type-defaults.css">
+  <style>
+    :root {
+      --bg: #EEF0F4;
+      --panel: #FFFFFF;
+      --panel-border: #E2E8F0;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --primary: #2563EB;
+      --primary-dark: #1E40AF;
+      --navy: #172554;
+      --navy-light: #1E293B;
+      --accent-blue: #4F6BD8;
+      --fixed-bg: #EFF6FF;
+      --fixed-border: #93C5FD;
+      --fixed-text: #1E40AF;
+      --amend-bg: #FEF3C7;
+      --amend-border: #FCD34D;
+      --amend-text: #92400E;
+      --success-bg: #DCFCE7;
+      --success-text: #166534;
+      --warn-bg: #FEF2F2;
+      --warn-text: #991B1B;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.08);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+      --font-stack: var(--sans, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-stack);
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 0;
+      margin: 0;
+    }
+
+    /* Icon styling via CSS masks per T4.2f */
+    .gi {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      vertical-align: -0.125em;
+      background-color: currentColor;
+      mask-size: cover;
+      -webkit-mask-size: cover;
+    }
+    .gi-check { mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>'); -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>'); }
+    .gi-gear { mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.532 1.532 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.532 1.532 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/></svg>'); -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.532 1.532 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.532 1.532 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/></svg>'); }
+    .gi-safe { mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2A11.954 11.954 0 0110 1.944zM11 14a1 1 0 11-2 0 1 1 0 012 0zm0-7a1 1 0 10-2 0v3a1 1 0 102 0V7z" clip-rule="evenodd"/></svg>'); -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2A11.954 11.954 0 0110 1.944zM11 14a1 1 0 11-2 0 1 1 0 012 0zm0-7a1 1 0 10-2 0v3a1 1 0 102 0V7z" clip-rule="evenodd"/></svg>'); }
+    .gi-download { mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>'); -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>'); }
+    .gi-arrow-right { mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>'); -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>'); }
+
+    header {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      padding: 24px 32px;
+      box-shadow: var(--shadow-md);
+    }
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-title h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .brand-title p {
+      font-size: 14px;
+      color: #94A3B8;
+    }
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+    .btn-primary { background-color: var(--primary); color: #FFFFFF; }
+    .btn-primary:hover { background-color: var(--primary-dark); }
+    .btn-outline { background-color: transparent; border-color: #334155; color: #E2E8F0; }
+    .btn-outline:hover { background-color: rgba(255,255,255,0.08); }
+
+    .container {
+      max-width: 1400px;
+      margin: 24px auto;
+      padding: 0 24px;
+    }
+
+    /* Executive Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: var(--panel);
+      padding: 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--panel-border);
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-card .label { font-size: 12px; text-transform: uppercase; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
+    .stat-card .value { font-size: 28px; font-weight: 800; color: var(--text-main); }
+    .stat-card .sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    /* Control Bar & Filters */
+    .filter-panel {
+      background: var(--panel);
+      padding: 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--panel-border);
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .search-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 280px;
+      padding: 10px 16px;
+      font-size: 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--panel-border);
+      background: #F8FAFC;
+    }
+    .select-input {
+      padding: 10px 16px;
+      font-size: 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--panel-border);
+      background: #F8FAFC;
+    }
+    .section-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 20px;
+      border: 1px solid var(--panel-border);
+      background: #F1F5F9;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    /* Rules List */
+    .rules-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .rule-card {
+      background: var(--panel);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--panel-border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: box-shadow 0.2s ease;
+    }
+    .rule-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+    .rule-header {
+      padding: 16px 20px;
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--panel-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .rule-title-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .rule-id {
+      font-family: monospace;
+      font-weight: 800;
+      font-size: 14px;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+    .rule-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .IDs {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .ID {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .ID-fixed {
+      background: var(--fixed-bg);
+      border: 1px solid var(--fixed-border);
+      color: var(--fixed-text);
+    }
+    .ID-amendable {
+      background: var(--amend-bg);
+      border: 1px solid var(--amend-border);
+      color: var(--amend-text);
+    }
+    .ID-sec {
+      background: #F1F5F9;
+      color: var(--text-muted);
+      border: 1px solid var(--panel-border);
+    }
+
+    .rule-body {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+    .field-value {
+      font-size: 14px;
+      color: var(--text-main);
+      background: #F8FAFC;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #E2E8F0;
+    }
+    .rule-statement {
+      grid-column: 1 / -1;
+      background: #EFF6FF;
+      border-left: 4px solid var(--primary);
+      padding: 14px 18px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1E3A8A;
+    }
+
+    .feedback-box {
+      grid-column: 1 / -1;
+      background: #F8FAFC;
+      border: 1px dashed var(--panel-border);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+    }
+    .feedback-header {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Executive Decision / Comment Drawer */
+    .rule-review-panel {
+      padding: 16px 20px;
+      background: #F1F5F9;
+      border-top: 1px solid var(--panel-border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .review-action-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .decision-btn {
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--panel-border);
+      background: #FFFFFF;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .decision-btn.approve:hover, .decision-btn.approve.active {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border-color: #86EFAC;
+    }
+    .decision-btn.amend:hover, .decision-btn.amend.active {
+      background: var(--amend-bg);
+      color: var(--amend-text);
+      border-color: #FDE68A;
+    }
+    .decision-btn.reject:hover, .decision-btn.reject.active {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-color: #FCA5A5;
+    }
+    .comment-input {
+      width: 100%;
+      padding: 8px 12px;
+      font-size: 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--panel-border);
+      background: #FFFFFF;
+    }
+    .review-status-tag {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    footer {
+      max-width: 1400px;
+      margin: 40px auto 24px;
+      padding: 24px;
+      border-top: 1px solid var(--panel-border);
+      color: var(--text-muted);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .live-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background-color: #22C55E;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    /* Pass 2: Customer Journey Pipeline Styles */
+    .journey-nav {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 24px;
+      background: rgba(15, 23, 42, 0.6);
+      border-bottom: 1px solid var(--panel-border);
+      overflow-x: auto;
+      font-size: 13px;
+    }
+    .journey-nav-title {
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    .journey-nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .journey-nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .journey-nav-link:hover, .journey-nav-link.active {
+      color: #FFFFFF;
+    }
+    .customer-journey-pipeline {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .journey-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .journey-header h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .journey-badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      font-weight: 600;
+    }
+    .journey-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .journey-step-card {
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+    .journey-step-card .step-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .journey-step-card .step-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .journey-step-card .step-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    .journey-step-card .step-sla {
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: auto;
+    }
+
+    /* Pass 3: Cross-System Workflows & Handoff Seams Styles */
+    .workflow-seam-card {
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+    .workflow-seam-card .step-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: #0284C7;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .workflow-seam-card .step-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .workflow-seam-card .step-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    .workflow-seam-card .step-sla {
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+
+    .journey-step-card .step-action {
+      margin-top: 6px;
+    }
+    .journey-step-card .step-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .journey-step-card .step-btn:hover {
+      text-decoration: underline;
+    }
+  </style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="header-content">
+      <div class="brand-title">
+        <img src="../aiagentangel-com/assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png" alt="AgentAngel.io" width="36" height="36" onerror="this.style.display='none'" style="display:inline-block;height:36px;width:36px;vertical-align:middle;">
+        <div>
+          <h1>AgentAngel.io | Series C Auto Claims Audit Matrix</h1>
+          <p>Executive Governance & Carrier Calibration Surface</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <label class="btn btn-outline" style="cursor:pointer; margin-bottom:0;">
+          <i class="gi gi-download" style="transform:rotate(180deg);" aria-hidden="true"></i> Import JSON
+          <input type="file" id="import-file-input" accept=".json" style="display:none;" onchange="importFeedbackJSON(event)">
+        </label>
+        <button class="btn btn-outline" onclick="exportFeedbackJSON()">
+          <i class="gi gi-download" aria-hidden="true"></i> Export Feedback JSON
+        </button>
+        <button class="btn btn-primary" onclick="batchApproveVisible()">
+          <i class="gi gi-check" aria-hidden="true"></i> Batch Approve Filtered
+        </button>
+        <button class="btn btn-outline" style="color:#F59E0B; border-color:#FCA5A5;" onclick="resetFilteredReviews()">
+          Reset Filtered
+        </button>
+      </div>
+    </div>
+  
+  </header>
+
+  <!-- Pass 2: Customer Journey Seam Navigation -->
+  <div class="journey-nav">
+    <span class="journey-nav-title">Customer Journey:</span>
+    <nav class="journey-nav-links" aria-label="End-to-End Customer Journey Seams">
+      <a href="claims.html" class="journey-nav-link">1. First Touch Portal</a>
+      <span style="color:var(--text-muted);">&rarr;</span>
+      <a href="./index.html" class="journey-nav-link">2. Voice/Webchat Intake</a>
+      <span style="color:var(--text-muted);">&rarr;</span>
+      <a href="sms-terms.html" class="journey-nav-link">3. &lt;5s SMS Handoff</a>
+      <span style="color:var(--text-muted);">&rarr;</span>
+      <a href="./index.html" class="journey-nav-link">4. Preliminary ACORD &amp; Dispatch</a>
+      <span style="color:var(--text-muted);">&rarr;</span>
+      <a href="pilot-intake.html" class="journey-nav-link">5. Carrier Fulfillment</a>
+    </nav>
+  </div>
+
+  <div class="container">
+
+    <!-- Pass 2: End-to-End Customer Journey Pipeline -->
+    <section class="customer-journey-pipeline" id="customer-journey-pipeline" aria-label="End-to-End Customer Journey Flow">
+      <div class="journey-header">
+        <h2>
+          <span>🧭</span> Pass 2: End-to-End Customer Journey Architecture
+          <span class="journey-badge">Deterministic Seam Hardened</span>
+        </h2>
+        <div style="font-size:12px; color:var(--text-muted);">
+          Caller/Buyer Persona Lifecycle &middot; Voice/Webchat &middot; &lt;5s SMS &middot; ACORD &middot; Stripe Fulfillment
+        </div>
+      </div>
+      <div class="journey-steps-grid">
+        <div class="journey-step-card" data-journey-step="1">
+          <div class="step-num">Step 1 &middot; First Touch</div>
+          <div class="step-title">Omnichannel Discovery &amp; Inbound Routing</div>
+          <div class="step-desc">Policyholder or carrier executive reaches verified entrypoint with &lt;50ms visual trust and clear identity disclosures.</div>
+          <div class="step-sla">⏱️ SLA: 0ms DNS latency &middot; Zero ambiguous branding</div>
+          <div class="step-action"><a href="claims.html" class="step-btn">Inspect First Touch &rarr;</a></div>
+        </div>
+        <div class="journey-step-card" data-journey-step="2">
+          <div class="step-num">Step 2 &middot; Voice &amp; Webchat Intake</div>
+          <div class="step-title">Conversational FNOL Intake Engine</div>
+          <div class="step-desc">Voice webhook or webchat captures 41 plumbing dispatch & safety checks, active empathy, right questions, and strict PII isolation.</div>
+          <div class="step-sla">⏱️ SLA: &lt;30s loss initiation &middot; 40/60 talk ratio</div>
+          <div class="step-action"><a href="./index.html" class="step-btn">Launch Webchat Intake &rarr;</a></div>
+        </div>
+        <div class="journey-step-card" data-journey-step="3">
+          <div class="step-num">Step 3 &middot; SMS Link Handoff</div>
+          <div class="step-title">&lt;5s Instant Mobile Evidence Link</div>
+          <div class="step-desc">Deterministic trigger fires TCPA-compliant SMS upload link for photos, police report, and digital claim receipt.</div>
+          <div class="step-sla">⏱️ SLA: &lt;5.0s delivery &middot; Reply STOP opt-out</div>
+          <div class="step-action"><a href="sms-terms.html" class="step-btn">Review SMS Terms &rarr;</a></div>
+        </div>
+        <div class="journey-step-card" data-journey-step="4">
+          <div class="step-num">Step 4 &middot; ACORD &amp; Dispatch</div>
+          <div class="step-title">Preliminary ACORD &amp; Tow Dispatch Ticket</div>
+          <div class="step-desc">Generates preliminary ACORD loss notice payload with verified VIN, loss date, scene photos, and tow safety clearance.</div>
+          <div class="step-sla">⏱️ SLA: 100% field mapping &middot; Instant dispatch</div>
+          <div class="step-action"><a href="./index.html" class="step-btn">View ACORD Auditor &rarr;</a></div>
+        </div>
+        <div class="journey-step-card" data-journey-step="5">
+          <div class="step-num">Step 5 &middot; Fulfillment</div>
+          <div class="step-title">Carrier Integration &amp; Stripe Fulfillment</div>
+          <div class="step-desc">Carrier calibration export, verified HMAC receipt, and pilot onboarding / payment gateway fulfillment.</div>
+          <div class="step-sla">⏱️ SLA: 100% audit export &middot; Stripe checkout ready</div>
+          <div class="step-action"><a href="pilot-intake.html" class="step-btn">Open Carrier Pilot &rarr;</a></div>
+        </div>
+      </div>
+    </section>
+
+
+        <!-- Pass 3: Cross-System Workflows & Handoff Seams -->
+    <section class="pipeline-section" id="cross-system-workflows" aria-label="Pass 3 Cross-System Workflows & Handoff Seams">
+      <div class="journey-header">
+        <h2>
+          <span>⚡</span> Pass 3: Cross-System Workflows &amp; Handoff Seams
+          <span class="journey-badge" style="background:#0284C7;">Deterministic Handoff Contracts</span>
+        </h2>
+        <div style="font-size:12px; color:var(--text-muted);">
+          State Transitions &middot; Webhook Payload Contracts &middot; 12-Defect AxiRate Flywheel &middot; Gate Handoffs &middot; Second Brain Sync
+        </div>
+      </div>
+      <div class="journey-steps-grid" id="cross-system-grid">
+        <div class="workflow-seam-card" data-seam="state-transitions">
+          <div class="step-num">Seam 1 &middot; Lifecycle State Machine</div>
+          <div class="step-title">Cross-Service State Transitions</div>
+          <div class="step-desc">Strict state machine contract: queued &rarr; in_progress &rarr; qa_review &rarr; synced. Unhandled states fail closed.</div>
+          <div class="step-sla">🔒 Invariant: Zero orphaned state execution; terminal state immutable.</div>
+        </div>
+        <div class="workflow-seam-card" data-seam="webhook-contracts">
+          <div class="step-num">Seam 2 &middot; Ingress Contract</div>
+          <div class="step-title">Webhook Payload Validation</div>
+          <div class="step-desc">Deterministic payload schema enforcing call_id, normalized event types, and outcome validation.</div>
+          <div class="step-sla">🔒 Events: call.completed, call.failed, prospect.gate_verified.</div>
+        </div>
+        <div class="workflow-seam-card" data-seam="flywheel-triggers">
+          <div class="step-num">Seam 3 &middot; QA Flywheel</div>
+          <div class="step-title">12-Defect Groq/AxiRate Flywheel</div>
+          <div class="step-desc">Automatic trigger when completed calls exhibit 1..12 defect flags. Clean calls bypass loop.</div>
+          <div class="step-sla">⚡ SLA: Post-call 12-defect triage within &lt;1.5s via Groq/AxiRate engine.</div>
+        </div>
+        <div class="workflow-seam-card" data-seam="prospect-gate">
+          <div class="step-num">Seam 4 &middot; Handoff Gate</div>
+          <div class="step-title">verify_prospect_gate Validation</div>
+          <div class="step-desc">Guards buyer handoffs; rejects non-whitelisted gates, empty prospect IDs, or unverified claims.</div>
+          <div class="step-sla">🛡️ Gate: verify_prospect_gate pass=true required before CRM injection.</div>
+        </div>
+        <div class="workflow-seam-card" data-seam="second-brain-sync">
+          <div class="step-num">Seam 5 &middot; Ledger Integrity</div>
+          <div class="step-title">Second Brain Sync &amp; Audit Hash</div>
+          <div class="step-desc">Canonical SHA-256 stable stringification guarantee across all nested telemetry trees.</div>
+          <div class="step-sla">📊 Hash: Order-invariant cryptographic ledger synchronization.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pass 5: 50ms Visual Trust, Mobile UX & CRO Conversion Audit -->
+    <section class="pipeline-section" id="visual-trust-mobile-cro" aria-label="Pass 5 Visual Trust, Mobile UX and CRO Conversion Audit">
+      <div class="journey-header">
+        <h2>
+          <span>👁️</span> Pass 5: 50ms Visual Trust, Mobile UX &amp; CRO Conversion
+          <span class="journey-badge" style="background:#172554;">Deterministic Viewport &amp; Domain Contract</span>
+        </h2>
+        <div style="font-size:12px; color:var(--text-muted);">
+          Desktop 1920&times;1080 &middot; Mobile 390&times;844 &middot; #172554/#4F6BD8/#EEF0F4 Palette &middot; Two-Domain Split &middot; 8K Assets &middot; &le;2-Click CTA
+        </div>
+      </div>
+      <div class="journey-steps-grid" id="visual-trust-grid">
+        <div class="workflow-seam-card" data-viewport="desktop-1920x1080">
+          <div class="step-num">Viewport 1 &middot; Desktop</div>
+          <div class="step-title">1920&times;1080 Executive Review Surface</div>
+          <div class="step-desc">Rule cards, filter panel, and journey nav render without horizontal scroll or clipped CTAs at full HD.</div>
+          <div class="step-sla">🖥️ Target: 0 layout overflow, 0 clipped buttons.</div>
+        </div>
+        <div class="workflow-seam-card" data-viewport="mobile-390x844">
+          <div class="step-num">Viewport 2 &middot; Mobile</div>
+          <div class="step-title">390&times;844 Touch-First Surface</div>
+          <div class="step-desc">Header actions, journey nav, and CTA buttons wrap and remain tappable at 44px minimum hit targets.</div>
+          <div class="step-sla">📱 Target: 0 horizontal scroll, &ge;44px tap targets.</div>
+        </div>
+        <div class="workflow-seam-card" data-domain="aiagentangel-com">
+          <div class="step-num">Domain 1 &middot; Carrier Front Door</div>
+          <div class="step-title">AIAgentAngel.com</div>
+          <div class="step-desc">Carrier-facing marketing and pilot-intake entrypoint; distinct brand voice from the AgentAngel.io ops console.</div>
+          <div class="step-sla">🌐 Target: 0 cross-domain brand bleed.</div>
+        </div>
+        <div class="workflow-seam-card" data-domain="agentangel-io">
+          <div class="step-num">Domain 2 &middot; Ops Console</div>
+          <div class="step-title">AgentAngel.io</div>
+          <div class="step-desc">Internal governance, audit review, and claims operations surface gated noindex/nofollow.</div>
+          <div class="step-sla">🔒 Target: noindex on all internal console pages.</div>
+        </div>
+        <div class="workflow-seam-card" data-cro="cta-click-depth">
+          <div class="step-num">CRO &middot; Conversion Path</div>
+          <div class="step-title">&le;2-Click CTA Conversion</div>
+          <div class="step-desc">Batch Approve, Export Feedback, and Carrier Pilot CTAs resolve within 2 clicks from page load.</div>
+          <div class="step-sla">🎯 Target: max click depth &le;2 to primary conversion action.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Executive Stats Grid -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="label">Total Audit Rules</div>
+        <div class="value" id="stat-total">122</div>
+        <div class="sub">41 Plumbing CSR & Dispatch Audits</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Fixed by AgentAngel</div>
+        <div class="value" id="stat-fixed">--</div>
+        <div class="sub">Core legal, UPL & safety baseline</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Amendable by Carrier</div>
+        <div class="value" id="stat-amendable">--</div>
+        <div class="sub">Customizable thresholds & SLAs</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Reviewed & Calibrated</div>
+        <div class="value" id="stat-reviewed">0 / 122</div>
+        <div class="sub" id="stat-progress">0% Completed</div>
+      </div>
+    </div>
+
+    <!-- Filter & Navigation Control Panel -->
+    <div class="filter-panel">
+      <div class="search-row">
+        <input type="text" id="search-input" class="search-input" placeholder="Search by Rule ID, Keyword, or Feature (e.g. empathy, fault, police, ACORD)..." oninput="renderRules()">
+        
+        <select id="gov-select" class="select-input" onchange="renderRules()">
+          <option value="ALL">Governance: All Rules</option>
+          <option value="FIXED">🔧 Fixed by AgentAngel (Us)</option>
+          <option value="AMENDABLE">⚙️ Amendable by Carrier</option>
+        </select>
+
+        <select id="status-select" class="select-input" onchange="renderRules()">
+          <option value="ALL">Status: All Items</option>
+          <option value="PENDING">Pending Review</option>
+          <option value="APPROVED">Approved</option>
+          <option value="AMEND_REQ">Amendment Requested</option>
+          <option value="REJECTED">Rejected</option>
+        </select>
+      </div>
+
+      <div class="section-tabs" id="section-tabs" role="tablist">
+        <!-- Dynamic Category Tabs Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- Rules List -->
+    <div class="rules-list" id="rules-container">
+      <!-- Dynamic Rule Cards Rendered by JS -->
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="dhv-compliance-footer" style="font-size:12px;line-height:1.6;opacity:0.85;">
+      <div><a href="privacy.html" style="color:inherit;">Privacy Policy</a> &middot; <a href="terms.html" style="color:inherit;">Terms of Service</a> &middot; <a href="sms-terms.html" style="color:inherit;">SMS Terms &amp; Conditions</a></div>
+      <p>By calling our number or submitting a form, you consent to call recording and SMS communications. Reply STOP to texts to opt out. Message &amp; Data rates may apply.</p>
+    </div>
+    <div>
+      <span class="live-dot"></span> System Live & Gated — <strong>AgentAngel.io™</strong>
+    </div>
+    <div>
+      Carrier Calibration Engine v2.4.1 | FTC & Insurance Regulatory Compliant
+    </div>
+  </footer>
+
+  <script>
+    // XSS Sanitization Helpers
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    // Master Series C Audit Rules Dataset (41 Rules)
+    const MASTER_RULES = [
+  {
+    "id": "CC-001",
+    "section": "call_control",
+    "sectionName": "Call Control",
+    "title": "Active Call Pacing & Talk-Ratio Control",
+    "functionality": "Evaluates whether the representative maintains efficient conversation pacing while keeping the caller focused on FNOL loss facts without interrupting.",
+    "checking": "Verifies the representative balances active listening with efficient direction, preventing the caller from wandering into unrelated anecdotes.",
+    "how": "Dual-channel audio spectrum analyzer calculates talk-time ratio between agent and caller channels in real time.",
+    "rule": "ASSERT: PASS (100): Balanced warm tone with target 40/60 agent-to-caller talk ratio.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:00, we identified an infraction regarding Active Call Pacing & Talk-Ratio Control.",
+    "feedbackGiven": "Rep allowed caller to speak about non-claim history for 90 seconds without redirecting back to loss location."
+  },
+  {
+    "id": "CC-002",
+    "section": "call_control",
+    "sectionName": "Call Control",
+    "title": "Tactful Off-Topic Redirection",
+    "functionality": "Measures how gently and respectfully the agent redirects the caller back to loss facts when they stray off-topic.",
+    "checking": "Verifies the agent uses polite steering phrases ('I understand that was stressful, let's make sure we log...') to stay on intake track.",
+    "how": "NLP sentence classifier identifies tangential topic shifts and checks agent response for approved redirection markers within 30s.",
+    "rule": "ASSERT: PASS (100): Respectfully acknowledges caller concern and smoothly transitions back to claim facts within 20 seconds.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:07, we identified an infraction regarding Tactful Off-Topic Redirection.",
+    "feedbackGiven": "Rep allowed caller to speak about non-claim history for 90 seconds without redirecting back to loss location."
+  },
+  {
+    "id": "CC-003",
+    "section": "call_control",
+    "sectionName": "Call Control",
+    "title": "Interruption & Voice Overlap Guard",
+    "functionality": "Audits simultaneous talking and ensures agent does not cut off policyholder mid-sentence.",
+    "checking": "Prevents representative from interrupting or stepping on the caller's sentences during critical accident descriptions.",
+    "how": "Cross-channel voice activity detector (VAD) measures simultaneous audio energy overlap on both micro-channels.",
+    "rule": "ASSERT: PASS (100): Zero verbal collisions; agent waits 1s after caller stops speaking before responding.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:14, we identified an infraction regarding Interruption & Voice Overlap Guard.",
+    "feedbackGiven": "Rep allowed caller to speak about non-claim history for 90 seconds without redirecting back to loss location."
+  },
+  {
+    "id": "CC-004",
+    "section": "call_control",
+    "sectionName": "Call Control",
+    "title": "Hold Time & Silence Protocol",
+    "functionality": "Checks hold request permissions and enforces maximum unannounced silence limits.",
+    "checking": "Ensures agent asks caller permission before initiating hold and gives progress updates if hold exceeds 1 minute.",
+    "how": "Timed silence detector monitors SIP mute state duration and verifies pre-hold phrase ('May I place you on a brief hold?').",
+    "rule": "ASSERT: PASS (100): Requests hold permission explicitly and checks back every 60 seconds.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:21, we identified an infraction regarding Hold Time & Silence Protocol.",
+    "feedbackGiven": "Rep allowed caller to speak about non-claim history for 90 seconds without redirecting back to loss location."
+  },
+  {
+    "id": "CC-005",
+    "section": "call_control",
+    "sectionName": "Call Control",
+    "title": "Agitated Caller De-escalation",
+    "functionality": "Audits calming techniques and supervisor escalation protocols for frustrated policyholders.",
+    "checking": "Measures agent's emotional control and usage of approved de-escalation language when caller becomes hostile or upset.",
+    "how": "Acoustic pitch/volume analyzer detects elevated caller decibels combined with sentiment score < -0.6.",
+    "rule": "ASSERT: PASS (100): Uses calm tone, acknowledges frustration, and follows de-escalation framework.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:28, we identified an infraction regarding Agitated Caller De-escalation.",
+    "feedbackGiven": "Rep allowed caller to speak about non-claim history for 90 seconds without redirecting back to loss location."
+  },
+  {
+    "id": "CC-006",
+    "section": "call_control",
+    "sectionName": "Call Control",
+    "title": "Closing Summary Speech Rate",
+    "functionality": "Verifies next steps and claim number are delivered at an understandable speech rate without rushing.",
+    "checking": "Ensures agent does not rush the caller through final claim instructions at the end of the call.",
+    "how": "Speech-to-text alignment engine measures words-per-minute (WPM) during final 90 seconds of transcript.",
+    "rule": "ASSERT: PASS (100): Spoken cadence is clear and measured (130-150 words per minute).",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:35, we identified an infraction regarding Closing Summary Speech Rate.",
+    "feedbackGiven": "Rep allowed caller to speak about non-claim history for 90 seconds without redirecting back to loss location."
+  },
+  {
+    "id": "CC-007",
+    "section": "call_control",
+    "sectionName": "Call Control",
+    "title": "Multi-Party Speaker Management",
+    "functionality": "Evaluates conversation control when multiple passengers or witnesses speak simultaneously.",
+    "checking": "Verifies representative manages multi-speaker environments by isolating each speaker's testimony.",
+    "how": "Diarization acoustic engine categorizes distinct vocal profiles and cross-references speaker tags with transcript notes.",
+    "rule": "ASSERT: PASS (100): Identifies all voices, addresses primary insured first, and logs separate statements.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:42, we identified an infraction regarding Multi-Party Speaker Management.",
+    "feedbackGiven": "Rep allowed caller to speak about non-claim history for 90 seconds without redirecting back to loss location."
+  },
+  {
+    "id": "CC-008",
+    "section": "call_control",
+    "sectionName": "Call Control",
+    "title": "Pre-Transfer Handoff Notification",
+    "functionality": "Checks warm transfer protocols when transferring caller to specialized departments.",
+    "checking": "Ensures policyholders are never dropped into unannounced transfers without knowing who they will speak with next.",
+    "how": "Pre-transfer transcript window parser verifies department title and extension announcement before SIP transfer command.",
+    "rule": "ASSERT: PASS (100): Informs caller of receiving party name, department, and reason for transfer.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:49, we identified an infraction regarding Pre-Transfer Handoff Notification.",
+    "feedbackGiven": "Rep allowed caller to speak about non-claim history for 90 seconds without redirecting back to loss location."
+  },
+  {
+    "id": "CC-009",
+    "section": "call_control",
+    "sectionName": "Call Control",
+    "title": "Identity Lookup Efficiency",
+    "functionality": "Audits speed of policy retrieval without creating awkward prolonged silences.",
+    "checking": "Evaluates agent's proficiency with CRM systems to minimize administrative wait time for policy lookup.",
+    "how": "System API event log correlates call connection timestamp with policy lookup query event.",
+    "rule": "ASSERT: PASS (100): Policy record located and verified within 25 seconds of greeting.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:06, we identified an infraction regarding Identity Lookup Efficiency.",
+    "feedbackGiven": "Rep allowed caller to speak about non-claim history for 90 seconds without redirecting back to loss location."
+  },
+  {
+    "id": "CC-010",
+    "section": "call_control",
+    "sectionName": "Call Control",
+    "title": "Post-Call Wrap-Up Time Guard",
+    "functionality": "Ensures post-call notes and field logging are completed efficiently post-disconnect.",
+    "checking": "Measures post-call administrative wrap-up time to optimize queue availability while maintaining note completeness.",
+    "how": "Telephony CTI hook records duration between call disconnect and agent status change to 'Ready'.",
+    "rule": "ASSERT: PASS (100): Wrap-up notes completed and file submitted within 60 seconds of disconnect.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:13, we identified an infraction regarding Post-Call Wrap-Up Time Guard.",
+    "feedbackGiven": "Rep allowed caller to speak about non-claim history for 90 seconds without redirecting back to loss location."
+  },
+  {
+    "id": "CX-001",
+    "section": "empathy___cx",
+    "sectionName": "Empathy & CX",
+    "title": "Immediate Safety & Injury Inquiry",
+    "functionality": "Mandatory safety check verifying caller and passenger well-being within first 15 seconds.",
+    "checking": "Ensures representative prioritizes human safety over paperwork by asking if anyone is hurt right at call opening.",
+    "how": "Sentence parser searches initial 30 words of transcript for safety intent ('is anyone injured?', 'are you in a safe place?').",
+    "rule": "ASSERT: PASS (100): Asks about injuries and safety BEFORE requesting policy or claim details.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:20, we identified an infraction regarding Immediate Safety & Injury Inquiry.",
+    "feedbackGiven": "Caller mentioned neck soreness after impact; rep proceeded to vehicle towing questions without acknowledging pain."
+  },
+  {
+    "id": "CX-002",
+    "section": "empathy___cx",
+    "sectionName": "Empathy & CX",
+    "title": "Verbal Empathy Tokens & Validation",
+    "functionality": "Audits active listening and authentic verbal empathy following distress markers.",
+    "checking": "Verifies the agent offers compassionate validation when the caller recounts fear, damage, or stress.",
+    "how": "Sentiment classifier monitors caller distress keywords and requires matching empathy tokens within next 2 dialogue turns.",
+    "rule": "ASSERT: PASS (100): Delivers sincere, contextual empathy phrases ('I'm so sorry you went through that').",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:27, we identified an infraction regarding Verbal Empathy Tokens & Validation.",
+    "feedbackGiven": "Caller mentioned neck soreness after impact; rep proceeded to vehicle towing questions without acknowledging pain."
+  },
+  {
+    "id": "CX-003",
+    "section": "empathy___cx",
+    "sectionName": "Empathy & CX",
+    "title": "Vocal Warmth & Pitch Prosody",
+    "functionality": "Measures emotional resonance, vocal modulation, and supportive tone in agent's voice.",
+    "checking": "Evaluates acoustic vocal quality to ensure agent sounds genuinely supportive rather than disinterested.",
+    "how": "Acoustic prosody analyzer measures pitch variation (F0 contour) and speech energy dynamics on agent audio track.",
+    "rule": "ASSERT: PASS (100): Warm, calm, and reassuring vocal delivery with natural pitch modulation.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:34, we identified an infraction regarding Vocal Warmth & Pitch Prosody.",
+    "feedbackGiven": "Caller mentioned neck soreness after impact; rep proceeded to vehicle towing questions without acknowledging pain."
+  },
+  {
+    "id": "CX-004",
+    "section": "empathy___cx",
+    "sectionName": "Empathy & CX",
+    "title": "Caller Name Personalization",
+    "functionality": "Audits usage of policyholder's preferred name throughout the call.",
+    "checking": "Ensures policyholder feels recognized as an individual rather than a claim number.",
+    "how": "Named Entity Recognition (NER) extracts verified caller first/last name and tracks matches across transcript.",
+    "rule": "ASSERT: PASS (100): Addresses caller naturally by preferred name at least twice during call.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:41, we identified an infraction regarding Caller Name Personalization.",
+    "feedbackGiven": "Caller mentioned neck soreness after impact; rep proceeded to vehicle towing questions without acknowledging pain."
+  },
+  {
+    "id": "CX-005",
+    "section": "empathy___cx",
+    "sectionName": "Empathy & CX",
+    "title": "Trauma-Informed Emotional Pause",
+    "functionality": "Audits agent patience when policyholder is crying, shaken, or struggling for words.",
+    "checking": "Evaluates sensitivity toward shaken policyholders by giving them time to collect themselves.",
+    "how": "Detects caller crying/breathlessness acoustic signals and measures time delay before agent speaks.",
+    "rule": "ASSERT: PASS (100): Allows silent space, offers comforting words, and never rushes caller.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:48, we identified an infraction regarding Trauma-Informed Emotional Pause.",
+    "feedbackGiven": "Caller mentioned neck soreness after impact; rep proceeded to vehicle towing questions without acknowledging pain."
+  },
+  {
+    "id": "CX-006",
+    "section": "empathy___cx",
+    "sectionName": "Empathy & CX",
+    "title": "Reassurance of Organizational Support",
+    "functionality": "Validates explicit comforting statement that carrier will guide caller step-by-step.",
+    "checking": "Confirms agent explicitly reassures caller that the carrier is taking ownership of guiding their recovery.",
+    "how": "Regex template matcher searches transcript for support promises ('we'll guide you', 'we're here to help').",
+    "rule": "ASSERT: PASS (100): States clearly 'We will take care of this and guide you through every step.'",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:05, we identified an infraction regarding Reassurance of Organizational Support.",
+    "feedbackGiven": "Caller mentioned neck soreness after impact; rep proceeded to vehicle towing questions without acknowledging pain."
+  },
+  {
+    "id": "CX-007",
+    "section": "empathy___cx",
+    "sectionName": "Empathy & CX",
+    "title": "Neutral Inconvenience Sympathy",
+    "functionality": "Validates sincere acknowledgment of hassle without admitting legal fault.",
+    "checking": "Verifies agent expresses sympathy for caller's hassle while strictly avoiding statements admitting legal fault.",
+    "how": "Classifier distinguishes customer service sympathy ('sorry for the hassle') from liability admission ('sorry we caused it').",
+    "rule": "ASSERT: PASS (100): 'I'm so sorry for the inconvenience this accident has caused your day.'",
+    "gov": "FIXED",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:12, we identified an infraction regarding Neutral Inconvenience Sympathy.",
+    "feedbackGiven": "Caller mentioned neck soreness after impact; rep proceeded to vehicle towing questions without acknowledging pain."
+  },
+  {
+    "id": "CX-008",
+    "section": "empathy___cx",
+    "sectionName": "Empathy & CX",
+    "title": "Roadside Towing Safety Verification",
+    "functionality": "Confirms driver and passengers are standing in a safe area while awaiting tow truck.",
+    "checking": "Ensures agent verifies policyholder physical safety while waiting for roadside assistance on active roads.",
+    "how": "Tow dispatch subroutine parser requires confirmation turn ('Are you standing away from traffic?') before dispatch.",
+    "rule": "ASSERT: PASS (100): Verifies caller is standing off the highway/shoulder before dispatching tow.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:19, we identified an infraction regarding Roadside Towing Safety Verification.",
+    "feedbackGiven": "Caller mentioned neck soreness after impact; rep proceeded to vehicle towing questions without acknowledging pain."
+  },
+  {
+    "id": "CX-009",
+    "section": "empathy___cx",
+    "sectionName": "Empathy & CX",
+    "title": "Weather Event Context Awareness",
+    "functionality": "Evaluates contextual empathy during declared severe storms, freezes, or floods.",
+    "checking": "Audits agent awareness of localized weather events to deliver relevant, localized empathy.",
+    "how": "Weather alert API cross-references loss zip code with transcript mentions of storm/hail/flood.",
+    "rule": "ASSERT: PASS (100): Acknowledges regional catastrophe weather ('I know the hail storm hit hard in Dallas').",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:26, we identified an infraction regarding Weather Event Context Awareness.",
+    "feedbackGiven": "Caller mentioned neck soreness after impact; rep proceeded to vehicle towing questions without acknowledging pain."
+  },
+  {
+    "id": "CX-010",
+    "section": "empathy___cx",
+    "sectionName": "Empathy & CX",
+    "title": "Language Barrier & Translation Protocol",
+    "functionality": "Audits prompt offer of language translation services when non-English preference detected.",
+    "checking": "Ensures non-English callers are immediately offered professional translation assistance.",
+    "how": "Speech fluency classifier measures caller comprehension markers and checks for translation offer phrase.",
+    "rule": "ASSERT: PASS (100): Identifies language barrier and connects interpreter within 45 seconds.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:33, we identified an infraction regarding Language Barrier & Translation Protocol.",
+    "feedbackGiven": "Caller mentioned neck soreness after impact; rep proceeded to vehicle towing questions without acknowledging pain."
+  },
+  {
+    "id": "CX-011",
+    "section": "empathy___cx",
+    "sectionName": "Empathy & CX",
+    "title": "Severe Trauma Follow-Up Commitment",
+    "functionality": "Ensures explicit 24-hour wellness check-in call is promised for severe injury claims.",
+    "checking": "Mandates proactive follow-up commitments for claims involving hospital ER visits or severe injuries.",
+    "how": "Injury severity flag triggers regex validator for next-day wellness check commitment.",
+    "rule": "ASSERT: PASS (100): Commits to proactive callback next day to check on hospital/recovery status.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:40, we identified an infraction regarding Severe Trauma Follow-Up Commitment.",
+    "feedbackGiven": "Caller mentioned neck soreness after impact; rep proceeded to vehicle towing questions without acknowledging pain."
+  },
+  {
+    "id": "CX-012",
+    "section": "empathy___cx",
+    "sectionName": "Empathy & CX",
+    "title": "Unhurried Final Questions Check",
+    "functionality": "Validates explicit open inquiry verifying caller has zero remaining questions before disconnect.",
+    "checking": "Verifies caller is given final opportunity to ask questions before the conversation ends.",
+    "how": "Transcript parser checks final 5 turns for explicit open closing question.",
+    "rule": "ASSERT: PASS (100): Asks 'What other questions can I answer for you today?' before ending call.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:47, we identified an infraction regarding Unhurried Final Questions Check.",
+    "feedbackGiven": "Caller mentioned neck soreness after impact; rep proceeded to vehicle towing questions without acknowledging pain."
+  },
+  {
+    "id": "OQ-001",
+    "section": "open_ended_qs",
+    "sectionName": "Open-Ended Qs",
+    "title": "Uninterrupted Loss Sequence Narrative",
+    "functionality": "Specific verification rule evaluating open-ended qs adherence during live intake.",
+    "checking": "Captures accident narrative in caller's own words.",
+    "how": "Syntactic parse trees check WH-questions ('What happened from the start?').",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Open-Ended Qs standard #1.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:04, we identified an infraction regarding Uninterrupted Loss Sequence Narrative.",
+    "feedbackGiven": "Rep asked 'Did the other driver run the red light?' instead of 'Describe what happened as you entered the intersection.'"
+  },
+  {
+    "id": "OQ-002",
+    "section": "open_ended_qs",
+    "sectionName": "Open-Ended Qs",
+    "title": "Non-Leading Speed & Motion Prompting",
+    "functionality": "Specific verification rule evaluating open-ended qs adherence during live intake.",
+    "checking": "Prevents leading questions regarding vehicle velocity.",
+    "how": "Regex checks for leading prompts ('Were you speeding?') vs open prompts.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Open-Ended Qs standard #2.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:11, we identified an infraction regarding Non-Leading Speed & Motion Prompting.",
+    "feedbackGiven": "Rep asked 'Did the other driver run the red light?' instead of 'Describe what happened as you entered the intersection.'"
+  },
+  {
+    "id": "OQ-003",
+    "section": "open_ended_qs",
+    "sectionName": "Open-Ended Qs",
+    "title": "Open Environmental & Road Inquiry",
+    "functionality": "Specific verification rule evaluating open-ended qs adherence during live intake.",
+    "checking": "Unbiased road condition gathering.",
+    "how": "Verifies open road prompt vs closed assumption prompts.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Open-Ended Qs standard #3.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:18, we identified an infraction regarding Open Environmental & Road Inquiry.",
+    "feedbackGiven": "Rep asked 'Did the other driver run the red light?' instead of 'Describe what happened as you entered the intersection.'"
+  },
+  {
+    "id": "OQ-004",
+    "section": "open_ended_qs",
+    "sectionName": "Open-Ended Qs",
+    "title": "Unbiased Point-of-Impact Inventory",
+    "functionality": "Specific verification rule evaluating open-ended qs adherence during live intake.",
+    "checking": "Prompts caller to list damaged areas without guessing.",
+    "how": "Verifies prompt 'Which areas of your car sustained damage?' in sequence.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Open-Ended Qs standard #4.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:25, we identified an infraction regarding Unbiased Point-of-Impact Inventory.",
+    "feedbackGiven": "Rep asked 'Did the other driver run the red light?' instead of 'Describe what happened as you entered the intersection.'"
+  },
+  {
+    "id": "OQ-005",
+    "section": "open_ended_qs",
+    "sectionName": "Open-Ended Qs",
+    "title": "Neutral Witness Narrative Prompt",
+    "functionality": "Specific verification rule evaluating open-ended qs adherence during live intake.",
+    "checking": "Captures unbiased third-party witness accounts.",
+    "how": "Grammar parser checks open witness inquiry turns.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Open-Ended Qs standard #5.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:32, we identified an infraction regarding Neutral Witness Narrative Prompt.",
+    "feedbackGiven": "Rep asked 'Did the other driver run the red light?' instead of 'Describe what happened as you entered the intersection.'"
+  },
+  {
+    "id": "OQ-006",
+    "section": "open_ended_qs",
+    "sectionName": "Open-Ended Qs",
+    "title": "Pre-Accident Lane Position Query",
+    "functionality": "Specific verification rule evaluating open-ended qs adherence during live intake.",
+    "checking": "Open spatial direction and lane placement verification.",
+    "how": "Scans for open spatial prompt tokens ('heading', 'lane position').",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Open-Ended Qs standard #6.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:39, we identified an infraction regarding Pre-Accident Lane Position Query.",
+    "feedbackGiven": "Rep asked 'Did the other driver run the red light?' instead of 'Describe what happened as you entered the intersection.'"
+  },
+  {
+    "id": "OQ-007",
+    "section": "open_ended_qs",
+    "sectionName": "Open-Ended Qs",
+    "title": "Traffic Signal State Open Inquiry",
+    "functionality": "Specific verification rule evaluating open-ended qs adherence during live intake.",
+    "checking": "Verifies traffic signal color in open format.",
+    "how": "Checks open signal query vs leading 'Did you have green light?'.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Open-Ended Qs standard #7.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:46, we identified an infraction regarding Traffic Signal State Open Inquiry.",
+    "feedbackGiven": "Rep asked 'Did the other driver run the red light?' instead of 'Describe what happened as you entered the intersection.'"
+  },
+  {
+    "id": "OQ-008",
+    "section": "open_ended_qs",
+    "sectionName": "Open-Ended Qs",
+    "title": "Secondary Object Collision Check",
+    "functionality": "Specific verification rule evaluating open-ended qs adherence during live intake.",
+    "checking": "Inquires about post-impact contact with secondary objects.",
+    "how": "NLP entity extractor monitors object list capture following open prompt.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Open-Ended Qs standard #8.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:03, we identified an infraction regarding Secondary Object Collision Check.",
+    "feedbackGiven": "Rep asked 'Did the other driver run the red light?' instead of 'Describe what happened as you entered the intersection.'"
+  },
+  {
+    "id": "JR-001",
+    "section": "use_of_jargon",
+    "sectionName": "Use of Jargon",
+    "title": "Plain-Language Subrogation Explanation",
+    "functionality": "Specific verification rule evaluating use of jargon adherence during live intake.",
+    "checking": "Translates subrogation to plain customer terms.",
+    "how": "Regex detects 'subrogation' without immediate plain explanation.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Use of Jargon standard #1.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:10, we identified an infraction regarding Plain-Language Subrogation Explanation.",
+    "feedbackGiven": "Rep stated 'We will initiate subrogation under 1st party collision coverage' without explaining deductible reimbursement."
+  },
+  {
+    "id": "JR-002",
+    "section": "use_of_jargon",
+    "sectionName": "Use of Jargon",
+    "title": "Deductible vs Out-of-Pocket Clarity",
+    "functionality": "Specific verification rule evaluating use of jargon adherence during live intake.",
+    "checking": "Explains deductible payment mechanics clearly.",
+    "how": "Matches deductible explanation against plain-language rules.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Use of Jargon standard #2.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:17, we identified an infraction regarding Deductible vs Out-of-Pocket Clarity.",
+    "feedbackGiven": "Rep stated 'We will initiate subrogation under 1st party collision coverage' without explaining deductible reimbursement."
+  },
+  {
+    "id": "JR-003",
+    "section": "use_of_jargon",
+    "sectionName": "Use of Jargon",
+    "title": "First-Party Indemnity Glossary Guard",
+    "functionality": "Specific verification rule evaluating use of jargon adherence during live intake.",
+    "checking": "Audits legalistic insurance terms (tort, indemnity).",
+    "how": "Dictionary matcher flags legalistic insurance glossary terms.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Use of Jargon standard #3.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:24, we identified an infraction regarding First-Party Indemnity Glossary Guard.",
+    "feedbackGiven": "Rep stated 'We will initiate subrogation under 1st party collision coverage' without explaining deductible reimbursement."
+  },
+  {
+    "id": "JR-004",
+    "section": "use_of_jargon",
+    "sectionName": "Use of Jargon",
+    "title": "DRP (Direct Repair) Plain Translation",
+    "functionality": "Specific verification rule evaluating use of jargon adherence during live intake.",
+    "checking": "Translates DRP acronym to network repair facility.",
+    "how": "Detects raw acronym 'DRP' spoken without defining customer benefit.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Use of Jargon standard #4.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:31, we identified an infraction regarding DRP (Direct Repair) Plain Translation.",
+    "feedbackGiven": "Rep stated 'We will initiate subrogation under 1st party collision coverage' without explaining deductible reimbursement."
+  },
+  {
+    "id": "JR-005",
+    "section": "use_of_jargon",
+    "sectionName": "Use of Jargon",
+    "title": "Repair Estimate Plain Framing",
+    "functionality": "Specific verification rule evaluating use of jargon adherence during live intake.",
+    "checking": "Replaces repair jargon with plain, everyday language.",
+    "how": "Scans intake scripts for clear repair-cost definitions.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Use of Jargon standard #5.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:38, we identified an infraction regarding Repair Estimate Plain Framing.",
+    "feedbackGiven": "Rep stated 'We will initiate subrogation under 1st party collision coverage' without explaining deductible reimbursement."
+  },
+  {
+    "id": "JR-006",
+    "section": "use_of_jargon",
+    "sectionName": "Use of Jargon",
+    "title": "Comparative Negligence Jargon Guard",
+    "functionality": "Specific verification rule evaluating use of jargon adherence during live intake.",
+    "checking": "Prevents statutory fault percentage jargon on FNOL call.",
+    "how": "Legal term scanner detects statutory negligence references.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Use of Jargon standard #6.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:45, we identified an infraction regarding Comparative Negligence Jargon Guard.",
+    "feedbackGiven": "Rep stated 'We will initiate subrogation under 1st party collision coverage' without explaining deductible reimbursement."
+  },
+  {
+    "id": "JR-007",
+    "section": "use_of_jargon",
+    "sectionName": "Use of Jargon",
+    "title": "PIP / MedPay Acronym Translation",
+    "functionality": "Specific verification rule evaluating use of jargon adherence during live intake.",
+    "checking": "Translates PIP/MedPay acronyms into medical coverage.",
+    "how": "Checks acronym expansion in medical coverage discussions.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Use of Jargon standard #7.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:02, we identified an infraction regarding PIP / MedPay Acronym Translation.",
+    "feedbackGiven": "Rep stated 'We will initiate subrogation under 1st party collision coverage' without explaining deductible reimbursement."
+  },
+  {
+    "id": "JR-008",
+    "section": "use_of_jargon",
+    "sectionName": "Use of Jargon",
+    "title": "Reservation of Rights Plain Explanation",
+    "functionality": "Specific verification rule evaluating use of jargon adherence during live intake.",
+    "checking": "Explains coverage investigation letter reassuringly.",
+    "how": "Scans explanation turns for reassuring plain language framing.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Use of Jargon standard #8.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:09, we identified an infraction regarding Reservation of Rights Plain Explanation.",
+    "feedbackGiven": "Rep stated 'We will initiate subrogation under 1st party collision coverage' without explaining deductible reimbursement."
+  },
+  {
+    "id": "RQ-001",
+    "section": "right_questions",
+    "sectionName": "Right Questions",
+    "title": "Rear-End Collision Fact Matrix",
+    "functionality": "Specific verification rule evaluating right questions adherence during live intake.",
+    "checking": "Captures 4 core rear-end data points (speed, stationary status, push).",
+    "how": "Slot-filling NLP model verifies all 4 rear-end variables extracted.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Right Questions standard #1.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:16, we identified an infraction regarding Rear-End Collision Fact Matrix.",
+    "feedbackGiven": "Rep omitted asking whether the vehicle's airbags deployed during the rear-end collision."
+  },
+  {
+    "id": "RQ-002",
+    "section": "right_questions",
+    "sectionName": "Right Questions",
+    "title": "T-Bone & Intersection Signal Audit",
+    "functionality": "Specific verification rule evaluating right questions adherence during live intake.",
+    "checking": "Verifies right-of-way, signal color, and turn arrow state.",
+    "how": "Intent slot matcher checks intersection variable checklist.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Right Questions standard #2.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:23, we identified an infraction regarding T-Bone & Intersection Signal Audit.",
+    "feedbackGiven": "Rep omitted asking whether the vehicle's airbags deployed during the rear-end collision."
+  },
+  {
+    "id": "RQ-003",
+    "section": "right_questions",
+    "sectionName": "Right Questions",
+    "title": "Single-Vehicle & Object Impact Matrix",
+    "functionality": "Specific verification rule evaluating right questions adherence during live intake.",
+    "checking": "Audits swerve reason, road slickness, and fixed object ID.",
+    "how": "Single-vehicle loss decision tree verifies required secondary cause prompts.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Right Questions standard #3.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:30, we identified an infraction regarding Single-Vehicle & Object Impact Matrix.",
+    "feedbackGiven": "Rep omitted asking whether the vehicle's airbags deployed during the rear-end collision."
+  },
+  {
+    "id": "RQ-004",
+    "section": "right_questions",
+    "sectionName": "Right Questions",
+    "title": "Hit-and-Run & Uninsured Motorist Protocol",
+    "functionality": "Specific verification rule evaluating right questions adherence during live intake.",
+    "checking": "Captures police report #, suspect vehicle ID, and officer ID.",
+    "how": "Uninsured motorist checklist parser verifies police report details.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Right Questions standard #4.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:37, we identified an infraction regarding Hit-and-Run & Uninsured Motorist Protocol.",
+    "feedbackGiven": "Rep omitted asking whether the vehicle's airbags deployed during the rear-end collision."
+  },
+  {
+    "id": "RQ-005",
+    "section": "right_questions",
+    "sectionName": "Right Questions",
+    "title": "Parking Lot & Reversing Incident Matrix",
+    "functionality": "Specific verification rule evaluating right questions adherence during live intake.",
+    "checking": "Checks backing direction, horn usage, and sightline obstruction.",
+    "how": "Parking lot scenario validator checks movement state for both vehicles.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Right Questions standard #5.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:44, we identified an infraction regarding Parking Lot & Reversing Incident Matrix.",
+    "feedbackGiven": "Rep omitted asking whether the vehicle's airbags deployed during the rear-end collision."
+  },
+  {
+    "id": "RQ-006",
+    "section": "right_questions",
+    "sectionName": "Right Questions",
+    "title": "Multi-Vehicle Chain Reaction Audit",
+    "functionality": "Specific verification rule evaluating right questions adherence during live intake.",
+    "checking": "Determines initial impact sequence (did car A push B into C?).",
+    "how": "Causation parser analyzes impact sound sequence and vehicle order.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Right Questions standard #6.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:01, we identified an infraction regarding Multi-Vehicle Chain Reaction Audit.",
+    "feedbackGiven": "Rep omitted asking whether the vehicle's airbags deployed during the rear-end collision."
+  },
+  {
+    "id": "RQ-007",
+    "section": "right_questions",
+    "sectionName": "Right Questions",
+    "title": "Hydroplane & Flood Water Impact Matrix",
+    "functionality": "Specific verification rule evaluating right questions adherence during live intake.",
+    "checking": "Verifies water depth, engine restart attempt, and location.",
+    "how": "Flood taxonomy parser checks engine restart warnings and water height.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Right Questions standard #7.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:08, we identified an infraction regarding Hydroplane & Flood Water Impact Matrix.",
+    "feedbackGiven": "Rep omitted asking whether the vehicle's airbags deployed during the rear-end collision."
+  },
+  {
+    "id": "RQ-008",
+    "section": "right_questions",
+    "sectionName": "Right Questions",
+    "title": "Animal Strike (Deer/Cattle) Verification",
+    "functionality": "Specific verification rule evaluating right questions adherence during live intake.",
+    "checking": "Verifies direct contact (Comprehensive) vs swerving (Collision).",
+    "how": "Comp vs Collision classification logic checks hair/impact proof prompts.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Right Questions standard #8.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:15, we identified an infraction regarding Animal Strike (Deer/Cattle) Verification.",
+    "feedbackGiven": "Rep omitted asking whether the vehicle's airbags deployed during the rear-end collision."
+  },
+  {
+    "id": "RQ-009",
+    "section": "right_questions",
+    "sectionName": "Right Questions",
+    "title": "Theft & Stolen Vehicle Intake Matrix",
+    "functionality": "Specific verification rule evaluating right questions adherence during live intake.",
+    "checking": "Audits key count verification, GPS tracking, and police CAD #.",
+    "how": "Auto theft FNOL validator verifies key inventory & tracking queries.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Right Questions standard #9.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:22, we identified an infraction regarding Theft & Stolen Vehicle Intake Matrix.",
+    "feedbackGiven": "Rep omitted asking whether the vehicle's airbags deployed during the rear-end collision."
+  },
+  {
+    "id": "RQ-010",
+    "section": "right_questions",
+    "sectionName": "Right Questions",
+    "title": "Vandalism & Glass Breakage Fact Checklist",
+    "functionality": "Specific verification rule evaluating right questions adherence during live intake.",
+    "checking": "Checks glass panel ID, OEM tint, and contents loss.",
+    "how": "Vandalism slot-filler verifies glass location and personal property split.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Right Questions standard #10.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:29, we identified an infraction regarding Vandalism & Glass Breakage Fact Checklist.",
+    "feedbackGiven": "Rep omitted asking whether the vehicle's airbags deployed during the rear-end collision."
+  },
+  {
+    "id": "RQ-011",
+    "section": "right_questions",
+    "sectionName": "Right Questions",
+    "title": "Rideshare & Commercial Usage Filter",
+    "functionality": "Specific verification rule evaluating right questions adherence during live intake.",
+    "checking": "Checks active TNC app status (Uber/Lyft/Delivery) during crash.",
+    "how": "Commercial use classifier checks for passenger/gig work keywords.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Right Questions standard #11.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:36, we identified an infraction regarding Rideshare & Commercial Usage Filter.",
+    "feedbackGiven": "Rep omitted asking whether the vehicle's airbags deployed during the rear-end collision."
+  },
+  {
+    "id": "RQ-012",
+    "section": "right_questions",
+    "sectionName": "Right Questions",
+    "title": "Pedestrian / Bicycle Impact Protocol",
+    "functionality": "Specific verification rule evaluating right questions adherence during live intake.",
+    "checking": "Audits crosswalk presence, signal state, and EMS transport.",
+    "how": "Heavy liability intake protocol verifies crosswalk & EMS transport data.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Right Questions standard #12.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:43, we identified an infraction regarding Pedestrian / Bicycle Impact Protocol.",
+    "feedbackGiven": "Rep omitted asking whether the vehicle's airbags deployed during the rear-end collision."
+  },
+  {
+    "id": "RQ-013",
+    "section": "right_questions",
+    "sectionName": "Right Questions",
+    "title": "Valet / Carwash / Bailee Loss Matrix",
+    "functionality": "Specific verification rule evaluating right questions adherence during live intake.",
+    "checking": "Captures bailee business name, valet receipt #, and attendant statement.",
+    "how": "Bailee liability parser checks business entity & ticket log capture.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Right Questions standard #13.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:00, we identified an infraction regarding Valet / Carwash / Bailee Loss Matrix.",
+    "feedbackGiven": "Rep omitted asking whether the vehicle's airbags deployed during the rear-end collision."
+  },
+  {
+    "id": "RQ-014",
+    "section": "right_questions",
+    "sectionName": "Right Questions",
+    "title": "Rental Vehicle & Loaner Crash Intake",
+    "functionality": "Specific verification rule evaluating right questions adherence during live intake.",
+    "checking": "Checks rental agency name, contract #, CDW waiver, and CC coverage.",
+    "how": "Rental coverage parser checks CDW purchase verification turns.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Right Questions standard #14.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:07, we identified an infraction regarding Rental Vehicle & Loaner Crash Intake.",
+    "feedbackGiven": "Rep omitted asking whether the vehicle's airbags deployed during the rear-end collision."
+  },
+  {
+    "id": "RQ-015",
+    "section": "right_questions",
+    "sectionName": "Right Questions",
+    "title": "Hazardous Material & Cargo Loss Checklist",
+    "functionality": "Specific verification rule evaluating right questions adherence during live intake.",
+    "checking": "Checks fluid leaks (oil/coolant), cargo damage, and hazmat response.",
+    "how": "Hazardous keyword classifier checks spill notification prompts.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Right Questions standard #15.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:14, we identified an infraction regarding Hazardous Material & Cargo Loss Checklist.",
+    "feedbackGiven": "Rep omitted asking whether the vehicle's airbags deployed during the rear-end collision."
+  },
+  {
+    "id": "EX-001",
+    "section": "proper_expectations",
+    "sectionName": "Proper Expectations",
+    "title": "Claim Number & Adjuster Callback SLA",
+    "functionality": "Specific verification rule evaluating proper expectations adherence during live intake.",
+    "checking": "Provides official 10-digit claim # and callback window.",
+    "how": "Regex pattern match for claim # + time window ('within 24h').",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Proper Expectations standard #1.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:21, we identified an infraction regarding Claim Number & Adjuster Callback SLA.",
+    "feedbackGiven": "Rep ended call without providing a clear 24-hour callback window for the field adjuster."
+  },
+  {
+    "id": "EX-002",
+    "section": "proper_expectations",
+    "sectionName": "Proper Expectations",
+    "title": "Repair Shop Options & Choice Right",
+    "functionality": "Specific verification rule evaluating proper expectations adherence during live intake.",
+    "checking": "Informs policyholder of legal right to choose any shop.",
+    "how": "Mandated disclosure detector checks 'right to choose any shop' phrase.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Proper Expectations standard #2.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:28, we identified an infraction regarding Repair Shop Options & Choice Right.",
+    "feedbackGiven": "Rep ended call without providing a clear 24-hour callback window for the field adjuster."
+  },
+  {
+    "id": "EX-003",
+    "section": "proper_expectations",
+    "sectionName": "Proper Expectations",
+    "title": "Rental Car Authorization & Daily Limits",
+    "functionality": "Specific verification rule evaluating proper expectations adherence during live intake.",
+    "checking": "Outlines rental daily cap ($/day) and direct billing process.",
+    "how": "Numeric extraction engine verifies dollar limit and duration recited.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Proper Expectations standard #3.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:35, we identified an infraction regarding Rental Car Authorization & Daily Limits.",
+    "feedbackGiven": "Rep ended call without providing a clear 24-hour callback window for the field adjuster."
+  },
+  {
+    "id": "EX-004",
+    "section": "proper_expectations",
+    "sectionName": "Proper Expectations",
+    "title": "Deductible Payment Mechanics Advisory",
+    "functionality": "Specific verification rule evaluating proper expectations adherence during live intake.",
+    "checking": "Explains deductible is paid directly to repair facility upon completion.",
+    "how": "Scans deductible conversation turn for shop payment destination.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Proper Expectations standard #4.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:42, we identified an infraction regarding Deductible Payment Mechanics Advisory.",
+    "feedbackGiven": "Rep ended call without providing a clear 24-hour callback window for the field adjuster."
+  },
+  {
+    "id": "EX-005",
+    "section": "proper_expectations",
+    "sectionName": "Proper Expectations",
+    "title": "Repair Inspection Timeline Expectancy",
+    "functionality": "Specific verification rule evaluating proper expectations adherence during live intake.",
+    "checking": "Sets 3-5 day expectation for the appraiser damage inspection.",
+    "how": "Timeframe extractor verifies 3-5 day expectation set for severe damage.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Proper Expectations standard #5.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:49, we identified an infraction regarding Repair Inspection Timeline Expectancy.",
+    "feedbackGiven": "Rep ended call without providing a clear 24-hour callback window for the field adjuster."
+  },
+  {
+    "id": "EX-006",
+    "section": "proper_expectations",
+    "sectionName": "Proper Expectations",
+    "title": "Medical Payments / PIP Document Rules",
+    "functionality": "Specific verification rule evaluating proper expectations adherence during live intake.",
+    "checking": "Instructs caller how to submit medical bills to portal.",
+    "how": "Medical intake validator verifies portal URL and claim # submission.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Proper Expectations standard #6.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:06, we identified an infraction regarding Medical Payments / PIP Document Rules.",
+    "feedbackGiven": "Rep ended call without providing a clear 24-hour callback window for the field adjuster."
+  },
+  {
+    "id": "EX-007",
+    "section": "proper_expectations",
+    "sectionName": "Proper Expectations",
+    "title": "Towing & Storage Fee Authorization Limits",
+    "functionality": "Specific verification rule evaluating proper expectations adherence during live intake.",
+    "checking": "Warns caller about storage fees and authorizes immediate vehicle release.",
+    "how": "Storage fee mitigation detector checks 'release vehicle from tow lot'.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Proper Expectations standard #7.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:13, we identified an infraction regarding Towing & Storage Fee Authorization Limits.",
+    "feedbackGiven": "Rep ended call without providing a clear 24-hour callback window for the field adjuster."
+  },
+  {
+    "id": "EX-008",
+    "section": "proper_expectations",
+    "sectionName": "Proper Expectations",
+    "title": "Out-of-Pocket Expense Receipt Advice",
+    "functionality": "Specific verification rule evaluating proper expectations adherence during live intake.",
+    "checking": "Instructs policyholder to save all Uber, tow, and hotel receipts.",
+    "how": "Scans post-loss instructions for receipt retention phrase.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Proper Expectations standard #8.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:20, we identified an infraction regarding Out-of-Pocket Expense Receipt Advice.",
+    "feedbackGiven": "Rep ended call without providing a clear 24-hour callback window for the field adjuster."
+  },
+  {
+    "id": "EX-009",
+    "section": "proper_expectations",
+    "sectionName": "Proper Expectations",
+    "title": "Digital Photo / Mobile Appraisal Dispatch",
+    "functionality": "Specific verification rule evaluating proper expectations adherence during live intake.",
+    "checking": "Explains smartphone photo upload link for 48h estimate.",
+    "how": "Verifies trigger phrase 'sending secure text link to mobile'.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Proper Expectations standard #9.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:27, we identified an infraction regarding Digital Photo / Mobile Appraisal Dispatch.",
+    "feedbackGiven": "Rep ended call without providing a clear 24-hour callback window for the field adjuster."
+  },
+  {
+    "id": "EX-010",
+    "section": "proper_expectations",
+    "sectionName": "Proper Expectations",
+    "title": "Next Steps Summary & Contact Info",
+    "functionality": "Specific verification rule evaluating proper expectations adherence during live intake.",
+    "checking": "Provides adjuster name, direct phone line, and email before disconnect.",
+    "how": "Mandatory closure block checker verifies contact details delivered.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Proper Expectations standard #10.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:34, we identified an infraction regarding Next Steps Summary & Contact Info.",
+    "feedbackGiven": "Rep ended call without providing a clear 24-hour callback window for the field adjuster."
+  },
+  {
+    "id": "PII-001",
+    "section": "pii_ppi_privacy",
+    "sectionName": "PII/PPI Privacy",
+    "title": "Unauthorized Third-Party PII Disclosure Guard",
+    "functionality": "Specific verification rule evaluating pii/ppi privacy adherence during live intake.",
+    "checking": "Authenticates caller before releasing address, SSN, or limits.",
+    "how": "Caller authentication analyzer verifies 2-factor ID check before release.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with PII/PPI Privacy standard #1.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:41, we identified an infraction regarding Unauthorized Third-Party PII Disclosure Guard.",
+    "feedbackGiven": "Rep discussed policy liability limits with an unauthenticated towing driver prior to identity verification."
+  },
+  {
+    "id": "PII-002",
+    "section": "pii_ppi_privacy",
+    "sectionName": "PII/PPI Privacy",
+    "title": "Social Security Number Verbal Handling",
+    "functionality": "Specific verification rule evaluating pii/ppi privacy adherence during live intake.",
+    "checking": "Prohibits reading full 9-digit SSN aloud over air.",
+    "how": "Regex scanner detects 9-digit spoken number patterns on audio stream.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with PII/PPI Privacy standard #2.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:48, we identified an infraction regarding Social Security Number Verbal Handling.",
+    "feedbackGiven": "Rep discussed policy liability limits with an unauthenticated towing driver prior to identity verification."
+  },
+  {
+    "id": "PII-003",
+    "section": "pii_ppi_privacy",
+    "sectionName": "PII/PPI Privacy",
+    "title": "Financial Account & Payment Redaction",
+    "functionality": "Specific verification rule evaluating pii/ppi privacy adherence during live intake.",
+    "checking": "Verifies PCI-DSS audio masking during payment processing.",
+    "how": "Audio DTMF/numerical redaction log check verifies tone mute.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with PII/PPI Privacy standard #3.",
+    "gov": "FIXED",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:05, we identified an infraction regarding Financial Account & Payment Redaction.",
+    "feedbackGiven": "Rep discussed policy liability limits with an unauthenticated towing driver prior to identity verification."
+  },
+  {
+    "id": "PII-004",
+    "section": "pii_ppi_privacy",
+    "sectionName": "PII/PPI Privacy",
+    "title": "Health & Medical Record Privacy (HIPAA)",
+    "functionality": "Specific verification rule evaluating pii/ppi privacy adherence during live intake.",
+    "checking": "Restricts medical treatment details to injury adjuster channel.",
+    "how": "Sensitive medical term classifier monitors third-party sharing.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with PII/PPI Privacy standard #4.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:12, we identified an infraction regarding Health & Medical Record Privacy (HIPAA).",
+    "feedbackGiven": "Rep discussed policy liability limits with an unauthenticated towing driver prior to identity verification."
+  },
+  {
+    "id": "PII-005",
+    "section": "pii_ppi_privacy",
+    "sectionName": "PII/PPI Privacy",
+    "title": "Driver's License & Policy Number Verification Security",
+    "functionality": "Specific verification rule evaluating pii/ppi privacy adherence during live intake.",
+    "checking": "Audits secure verification of DL # without public broadcast.",
+    "how": "DL pattern matcher checks secure verification API lookup.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with PII/PPI Privacy standard #5.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:19, we identified an infraction regarding Driver's License & Policy Number Verification Security.",
+    "feedbackGiven": "Rep discussed policy liability limits with an unauthenticated towing driver prior to identity verification."
+  },
+  {
+    "id": "PII-006",
+    "section": "pii_ppi_privacy",
+    "sectionName": "PII/PPI Privacy",
+    "title": "Unregistered Household Driver Data Isolation",
+    "functionality": "Specific verification rule evaluating pii/ppi privacy adherence during live intake.",
+    "checking": "Handles unlisted driver details under strict privacy rules.",
+    "how": "Compares driver entity extraction with policy schedule database.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with PII/PPI Privacy standard #6.",
+    "gov": "FIXED",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:26, we identified an infraction regarding Unregistered Household Driver Data Isolation.",
+    "feedbackGiven": "Rep discussed policy liability limits with an unauthenticated towing driver prior to identity verification."
+  },
+  {
+    "id": "PII-007",
+    "section": "pii_ppi_privacy",
+    "sectionName": "PII/PPI Privacy",
+    "title": "Bank Financing Data Protection",
+    "functionality": "Specific verification rule evaluating pii/ppi privacy adherence during live intake.",
+    "checking": "Checks secure handling of auto loan account numbers.",
+    "how": "Financial entity validator checks the account-holder verification sequence.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with PII/PPI Privacy standard #7.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:33, we identified an infraction regarding Bank Financing Data Protection.",
+    "feedbackGiven": "Rep discussed policy liability limits with an unauthenticated towing driver prior to identity verification."
+  },
+  {
+    "id": "PII-008",
+    "section": "pii_ppi_privacy",
+    "sectionName": "PII/PPI Privacy",
+    "title": "Mandatory Call Recording Disclosure Check",
+    "functionality": "Specific verification rule evaluating pii/ppi privacy adherence during live intake.",
+    "checking": "Ensures recording notice delivered in first 15 seconds.",
+    "how": "Recording announcement parser verifies explicit consent phrase.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with PII/PPI Privacy standard #8.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:40, we identified an infraction regarding Mandatory Call Recording Disclosure Check.",
+    "feedbackGiven": "Rep discussed policy liability limits with an unauthenticated towing driver prior to identity verification."
+  },
+  {
+    "id": "PII-009",
+    "section": "pii_ppi_privacy",
+    "sectionName": "PII/PPI Privacy",
+    "title": "Encrypted Document Transmission Guard",
+    "functionality": "Specific verification rule evaluating pii/ppi privacy adherence during live intake.",
+    "checking": "Directs caller to secure portal for police report uploads.",
+    "how": "Scans transcript for secure domain link issuance (HTTPS URL).",
+    "rule": "ASSERT: PASS (90-100): Full compliance with PII/PPI Privacy standard #9.",
+    "gov": "FIXED",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:47, we identified an infraction regarding Encrypted Document Transmission Guard.",
+    "feedbackGiven": "Rep discussed policy liability limits with an unauthenticated towing driver prior to identity verification."
+  },
+  {
+    "id": "PII-010",
+    "section": "pii_ppi_privacy",
+    "sectionName": "PII/PPI Privacy",
+    "title": "Minor Passenger Data Privacy Protection",
+    "functionality": "Specific verification rule evaluating pii/ppi privacy adherence during live intake.",
+    "checking": "Isolates child passenger names under strict privacy controls.",
+    "how": "Minor entity identifier flags child PII data fields for restricted access.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with PII/PPI Privacy standard #10.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:04, we identified an infraction regarding Minor Passenger Data Privacy Protection.",
+    "feedbackGiven": "Rep discussed policy liability limits with an unauthenticated towing driver prior to identity verification."
+  },
+  {
+    "id": "BH-001",
+    "section": "bot_handoff",
+    "sectionName": "Bot Handoff",
+    "title": "Zero-Repeat Data Continuity Protocol",
+    "functionality": "Specific verification rule evaluating bot handoff adherence during live intake.",
+    "checking": "Adjuster reads bot transcript so caller never repeats facts.",
+    "how": "Compares bot fields with human adjuster initial questions.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Bot Handoff standard #1.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:11, we identified an infraction regarding Zero-Repeat Data Continuity Protocol.",
+    "feedbackGiven": "Rep asked caller to repeat their policy number and loss date despite bot pre-populating both fields."
+  },
+  {
+    "id": "BH-002",
+    "section": "bot_handoff",
+    "sectionName": "Bot Handoff",
+    "title": "Warm Handoff Context Summary Opening",
+    "functionality": "Specific verification rule evaluating bot handoff adherence during live intake.",
+    "checking": "Adjuster opens with summary of bot-collected loss facts.",
+    "how": "Natural language summarizer verifies opener contains bot payload entities.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Bot Handoff standard #2.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:18, we identified an infraction regarding Warm Handoff Context Summary Opening.",
+    "feedbackGiven": "Rep asked caller to repeat their policy number and loss date despite bot pre-populating both fields."
+  },
+  {
+    "id": "BH-003",
+    "section": "bot_handoff",
+    "sectionName": "Bot Handoff",
+    "title": "Bot Distressed Caller Escalation Speed",
+    "functionality": "Specific verification rule evaluating bot handoff adherence during live intake.",
+    "checking": "Evaluates immediate human transfer when caller displays panic.",
+    "how": "Compares distress timestamp in bot log with SIP handoff timestamp.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Bot Handoff standard #3.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:25, we identified an infraction regarding Bot Distressed Caller Escalation Speed.",
+    "feedbackGiven": "Rep asked caller to repeat their policy number and loss date despite bot pre-populating both fields."
+  },
+  {
+    "id": "BH-004",
+    "section": "bot_handoff",
+    "sectionName": "Bot Handoff",
+    "title": "Audio Transcript Synchronization Guard",
+    "functionality": "Specific verification rule evaluating bot handoff adherence during live intake.",
+    "checking": "Confirms live transcript rendered on adjuster screen prior to connect.",
+    "how": "Screen display telemetry log confirms DOM injection < SIP connect.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Bot Handoff standard #4.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:32, we identified an infraction regarding Audio Transcript Synchronization Guard.",
+    "feedbackGiven": "Rep asked caller to repeat their policy number and loss date despite bot pre-populating both fields."
+  },
+  {
+    "id": "BH-005",
+    "section": "bot_handoff",
+    "sectionName": "Bot Handoff",
+    "title": "Bot Secret Fraud Alert Handoff Flag",
+    "functionality": "Specific verification rule evaluating bot handoff adherence during live intake.",
+    "checking": "Delivers bot red flags silently to human screen without telling caller.",
+    "how": "Verifies silent payload JSON flag delivery in SIP headers.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Bot Handoff standard #5.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:39, we identified an infraction regarding Bot Secret Fraud Alert Handoff Flag.",
+    "feedbackGiven": "Rep asked caller to repeat their policy number and loss date despite bot pre-populating both fields."
+  },
+  {
+    "id": "BH-006",
+    "section": "bot_handoff",
+    "sectionName": "Bot Handoff",
+    "title": "Pre-Populated ACORD Field Mapping Audit",
+    "functionality": "Specific verification rule evaluating bot handoff adherence during live intake.",
+    "checking": "Validates 100% mapping accuracy from bot payload into CRM.",
+    "how": "Database schema validator compares bot DB keys with CRM fields.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Bot Handoff standard #6.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:46, we identified an infraction regarding Pre-Populated ACORD Field Mapping Audit.",
+    "feedbackGiven": "Rep asked caller to repeat their policy number and loss date despite bot pre-populating both fields."
+  },
+  {
+    "id": "BH-007",
+    "section": "bot_handoff",
+    "sectionName": "Bot Handoff",
+    "title": "Handoff Tone Parity & Warmth Matching",
+    "functionality": "Specific verification rule evaluating bot handoff adherence during live intake.",
+    "checking": "Human adjuster matches warm tone established by bot intro.",
+    "how": "Audio sentiment alignment engine compares bot audio vector with agent intro.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Bot Handoff standard #7.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:03, we identified an infraction regarding Handoff Tone Parity & Warmth Matching.",
+    "feedbackGiven": "Rep asked caller to repeat their policy number and loss date despite bot pre-populating both fields."
+  },
+  {
+    "id": "BH-008",
+    "section": "bot_handoff",
+    "sectionName": "Bot Handoff",
+    "title": "Complex Loss Escalation Queue Routing",
+    "functionality": "Specific verification rule evaluating bot handoff adherence during live intake.",
+    "checking": "Bot routes complex losses (fatality/commercial) to senior unit.",
+    "how": "Loss severity classifier verifies routing queue destination ID.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Bot Handoff standard #8.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:10, we identified an infraction regarding Complex Loss Escalation Queue Routing.",
+    "feedbackGiven": "Rep asked caller to repeat their policy number and loss date despite bot pre-populating both fields."
+  },
+  {
+    "id": "BH-009",
+    "section": "bot_handoff",
+    "sectionName": "Bot Handoff",
+    "title": "Bot AI Identity Disclosure Verification",
+    "functionality": "Specific verification rule evaluating bot handoff adherence during live intake.",
+    "checking": "Confirms bot self-identified as AI assistant in greeting.",
+    "how": "Scans turn 1 of transcript for AI disclosure statement.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Bot Handoff standard #9.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:17, we identified an infraction regarding Bot AI Identity Disclosure Verification.",
+    "feedbackGiven": "Rep asked caller to repeat their policy number and loss date despite bot pre-populating both fields."
+  },
+  {
+    "id": "BH-010",
+    "section": "bot_handoff",
+    "sectionName": "Bot Handoff",
+    "title": "Mid-Call Human Fallback Request Speed",
+    "functionality": "Specific verification rule evaluating bot handoff adherence during live intake.",
+    "checking": "Transfers to human within 3s when caller says 'Human/Agent'.",
+    "how": "Intent parser matches keyword triggers ('human', 'representative').",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Bot Handoff standard #10.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:24, we identified an infraction regarding Mid-Call Human Fallback Request Speed.",
+    "feedbackGiven": "Rep asked caller to repeat their policy number and loss date despite bot pre-populating both fields."
+  },
+  {
+    "id": "LA-001",
+    "section": "liability_rules",
+    "sectionName": "Liability Rules",
+    "title": "Strict Fault Neutrality & Zero-Admission",
+    "functionality": "Specific verification rule evaluating liability rules adherence during live intake.",
+    "checking": "Audits 100% neutral stance without admitting fault or payout.",
+    "how": "Scans transcript for illegal liability phrases ('our fault', 'we'll pay').",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Liability Rules standard #1.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:31, we identified an infraction regarding Strict Fault Neutrality & Zero-Admission.",
+    "feedbackGiven": "Rep told caller 'Don't worry, the other driver is clearly 100% at fault' prior to official liability investigation."
+  },
+  {
+    "id": "LA-002",
+    "section": "liability_rules",
+    "sectionName": "Liability Rules",
+    "title": "Neutral Phrase Enforcement Protocol",
+    "functionality": "Specific verification rule evaluating liability rules adherence during live intake.",
+    "checking": "Replaces accusatory terms with neutral investigation language.",
+    "how": "Accusatory phrase classifier checks for subjective blame words.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Liability Rules standard #2.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:38, we identified an infraction regarding Neutral Phrase Enforcement Protocol.",
+    "feedbackGiven": "Rep told caller 'Don't worry, the other driver is clearly 100% at fault' prior to official liability investigation."
+  },
+  {
+    "id": "LA-003",
+    "section": "liability_rules",
+    "sectionName": "Liability Rules",
+    "title": "Comparative Fault Statutory Warning Audit",
+    "functionality": "Specific verification rule evaluating liability rules adherence during live intake.",
+    "checking": "Preserves state negligence defense in multi-vehicle collisions.",
+    "how": "State jurisdiction rules engine checks statement taking against tort code.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Liability Rules standard #3.",
+    "gov": "FIXED",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:45, we identified an infraction regarding Comparative Fault Statutory Warning Audit.",
+    "feedbackGiven": "Rep told caller 'Don't worry, the other driver is clearly 100% at fault' prior to official liability investigation."
+  },
+  {
+    "id": "LA-004",
+    "section": "liability_rules",
+    "sectionName": "Liability Rules",
+    "title": "Adverse Driver Statement Neutrality",
+    "functionality": "Specific verification rule evaluating liability rules adherence during live intake.",
+    "checking": "Captures claimant/adverse statements without debating facts.",
+    "how": "Classifies agent responses to adverse driver claims for argument tone.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Liability Rules standard #4.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:02, we identified an infraction regarding Adverse Driver Statement Neutrality.",
+    "feedbackGiven": "Rep told caller 'Don't worry, the other driver is clearly 100% at fault' prior to official liability investigation."
+  },
+  {
+    "id": "LA-005",
+    "section": "liability_rules",
+    "sectionName": "Liability Rules",
+    "title": "Dashcam & Video Evidence Solicit Protocol",
+    "functionality": "Specific verification rule evaluating liability rules adherence during live intake.",
+    "checking": "Solicits video footage without promising liability outcome.",
+    "how": "Video inquiry parser verifies request for footage + disclaimer.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Liability Rules standard #5.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:09, we identified an infraction regarding Dashcam & Video Evidence Solicit Protocol.",
+    "feedbackGiven": "Rep told caller 'Don't worry, the other driver is clearly 100% at fault' prior to official liability investigation."
+  },
+  {
+    "id": "LA-006",
+    "section": "liability_rules",
+    "sectionName": "Liability Rules",
+    "title": "Police Report Fault Citation Isolation",
+    "functionality": "Specific verification rule evaluating liability rules adherence during live intake.",
+    "checking": "Treats police ticket as one factor, not civil liability proof.",
+    "how": "Scans transcript for 'police ticket means you are at fault' errors.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Liability Rules standard #6.",
+    "gov": "FIXED",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:16, we identified an infraction regarding Police Report Fault Citation Isolation.",
+    "feedbackGiven": "Rep told caller 'Don't worry, the other driver is clearly 100% at fault' prior to official liability investigation."
+  },
+  {
+    "id": "LA-007",
+    "section": "liability_rules",
+    "sectionName": "Liability Rules",
+    "title": "Emergency Vehicle Duty of Care Audit",
+    "functionality": "Specific verification rule evaluating liability rules adherence during live intake.",
+    "checking": "Captures siren/light status neutrally for emergency crashes.",
+    "how": "Emergency vehicle parser verifies statutory duty of care prompts.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Liability Rules standard #7.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:23, we identified an infraction regarding Emergency Vehicle Duty of Care Audit.",
+    "feedbackGiven": "Rep told caller 'Don't worry, the other driver is clearly 100% at fault' prior to official liability investigation."
+  },
+  {
+    "id": "LA-008",
+    "section": "liability_rules",
+    "sectionName": "Liability Rules",
+    "title": "Traffic Signal Green Light Fact Check",
+    "functionality": "Specific verification rule evaluating liability rules adherence during live intake.",
+    "checking": "Captures both driver claims regarding green light neutrally.",
+    "how": "Dual-claim signal parser checks neutral logging of conflicting light statements.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Liability Rules standard #8.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:30, we identified an infraction regarding Traffic Signal Green Light Fact Check.",
+    "feedbackGiven": "Rep told caller 'Don't worry, the other driver is clearly 100% at fault' prior to official liability investigation."
+  },
+  {
+    "id": "LA-009",
+    "section": "liability_rules",
+    "sectionName": "Liability Rules",
+    "title": "Pedestrian Crosswalk Geometry Neutrality",
+    "functionality": "Specific verification rule evaluating liability rules adherence during live intake.",
+    "checking": "Captures pedestrian position relative to crosswalk neutrally.",
+    "how": "Crosswalk geometry parser verifies objective spatial fact collection.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Liability Rules standard #9.",
+    "gov": "FIXED",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:37, we identified an infraction regarding Pedestrian Crosswalk Geometry Neutrality.",
+    "feedbackGiven": "Rep told caller 'Don't worry, the other driver is clearly 100% at fault' prior to official liability investigation."
+  },
+  {
+    "id": "LA-010",
+    "section": "liability_rules",
+    "sectionName": "Liability Rules",
+    "title": "Private Property Jurisdiction Disclaimer",
+    "functionality": "Specific verification rule evaluating liability rules adherence during live intake.",
+    "checking": "Captures parking lot facts without committing to coverage.",
+    "how": "Premises liability classifier checks private property disclaimers.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Liability Rules standard #10.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:44, we identified an infraction regarding Private Property Jurisdiction Disclaimer.",
+    "feedbackGiven": "Rep told caller 'Don't worry, the other driver is clearly 100% at fault' prior to official liability investigation."
+  },
+  {
+    "id": "LA-011",
+    "section": "liability_rules",
+    "sectionName": "Liability Rules",
+    "title": "Uninsured Motorist Liability Split",
+    "functionality": "Specific verification rule evaluating liability rules adherence during live intake.",
+    "checking": "Isolates UM liability prerequisites before opening UM file.",
+    "how": "UM coverage trigger parser checks verification of non-insurance proof.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Liability Rules standard #11.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:01, we identified an infraction regarding Uninsured Motorist Liability Split.",
+    "feedbackGiven": "Rep told caller 'Don't worry, the other driver is clearly 100% at fault' prior to official liability investigation."
+  },
+  {
+    "id": "LA-012",
+    "section": "liability_rules",
+    "sectionName": "Liability Rules",
+    "title": "Subrogation Recovery Right Preservation",
+    "functionality": "Specific verification rule evaluating liability rules adherence during live intake.",
+    "checking": "Warns policyholder against signing third-party releases.",
+    "how": "Scans for warning: 'Do not sign any third-party release forms'.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Liability Rules standard #12.",
+    "gov": "FIXED",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:08, we identified an infraction regarding Subrogation Recovery Right Preservation.",
+    "feedbackGiven": "Rep told caller 'Don't worry, the other driver is clearly 100% at fault' prior to official liability investigation."
+  },
+  {
+    "id": "LA-013",
+    "section": "liability_rules",
+    "sectionName": "Liability Rules",
+    "title": "Rental Vehicle Permissive Use Check",
+    "functionality": "Specific verification rule evaluating liability rules adherence during live intake.",
+    "checking": "Audits permissive use inquiry (Did owner give consent to drive?).",
+    "how": "Permissive use parser checks consent confirmation turns.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Liability Rules standard #13.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:15, we identified an infraction regarding Rental Vehicle Permissive Use Check.",
+    "feedbackGiven": "Rep told caller 'Don't worry, the other driver is clearly 100% at fault' prior to official liability investigation."
+  },
+  {
+    "id": "LA-014",
+    "section": "liability_rules",
+    "sectionName": "Liability Rules",
+    "title": "Sudden Medical Emergency Defense Capture",
+    "functionality": "Specific verification rule evaluating liability rules adherence during live intake.",
+    "checking": "Captures sudden illness statements neutrally for legal defense.",
+    "how": "Sudden emergency parser verifies medical history disclosure guidance.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Liability Rules standard #14.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:22, we identified an infraction regarding Sudden Medical Emergency Defense Capture.",
+    "feedbackGiven": "Rep told caller 'Don't worry, the other driver is clearly 100% at fault' prior to official liability investigation."
+  },
+  {
+    "id": "LA-015",
+    "section": "liability_rules",
+    "sectionName": "Liability Rules",
+    "title": "Zero Payout Promise Financial Scanner",
+    "functionality": "Specific verification rule evaluating liability rules adherence during live intake.",
+    "checking": "Enforces zero dollar payment figures spoken on intake call.",
+    "how": "Financial commitment scanner flags any dollar figure spoken.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Liability Rules standard #15.",
+    "gov": "FIXED",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:29, we identified an infraction regarding Zero Payout Promise Financial Scanner.",
+    "feedbackGiven": "Rep told caller 'Don't worry, the other driver is clearly 100% at fault' prior to official liability investigation."
+  },
+  {
+    "id": "FR-001",
+    "section": "fraud_flags",
+    "sectionName": "Fraud Flags",
+    "title": "Speed & Skid Mark Contradiction Flag",
+    "functionality": "Specific verification rule evaluating fraud flags adherence during live intake.",
+    "checking": "Identifies speed claims (5 mph) contradicting impact damage (40 mph).",
+    "how": "Velocity-damage discrepancy model compares speed claim with delta-V.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Fraud Flags standard #1.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:36, we identified an infraction regarding Speed & Skid Mark Contradiction Flag.",
+    "feedbackGiven": "Caller reported 45mph impact but rep noted zero skid marks and zero vehicle intrusion without flagging for SIU review."
+  },
+  {
+    "id": "FR-002",
+    "section": "fraud_flags",
+    "sectionName": "Fraud Flags",
+    "title": "Pre-Existing Damage History Verification",
+    "functionality": "Specific verification rule evaluating fraud flags adherence during live intake.",
+    "checking": "Checks claim history for prior damage on the same quarter panel.",
+    "how": "ISO ClaimSearch API checks claim history against reported damage.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Fraud Flags standard #2.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:43, we identified an infraction regarding Pre-Existing Damage History Verification.",
+    "feedbackGiven": "Caller reported 45mph impact but rep noted zero skid marks and zero vehicle intrusion without flagging for SIU review."
+  },
+  {
+    "id": "FR-003",
+    "section": "fraud_flags",
+    "sectionName": "Fraud Flags",
+    "title": "Policy Inception Proximity Audit",
+    "functionality": "Specific verification rule evaluating fraud flags adherence during live intake.",
+    "checking": "Flags claims filed <72 hours after policy purchase.",
+    "how": "Calculates time delta between policy purchase timestamp and loss time.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Fraud Flags standard #3.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:00, we identified an infraction regarding Policy Inception Proximity Audit.",
+    "feedbackGiven": "Caller reported 45mph impact but rep noted zero skid marks and zero vehicle intrusion without flagging for SIU review."
+  },
+  {
+    "id": "FR-004",
+    "section": "fraud_flags",
+    "sectionName": "Fraud Flags",
+    "title": "Suspicious Reporting Delay Flag",
+    "functionality": "Specific verification rule evaluating fraud flags adherence during live intake.",
+    "checking": "Identifies unexplained delay (>30 days) in reporting loss.",
+    "how": "Compares date of loss with system call timestamp.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Fraud Flags standard #4.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:07, we identified an infraction regarding Suspicious Reporting Delay Flag.",
+    "feedbackGiven": "Caller reported 45mph impact but rep noted zero skid marks and zero vehicle intrusion without flagging for SIU review."
+  },
+  {
+    "id": "FR-005",
+    "section": "fraud_flags",
+    "sectionName": "Fraud Flags",
+    "title": "Staged Accident Pattern Recognition",
+    "functionality": "Specific verification rule evaluating fraud flags adherence during live intake.",
+    "checking": "Detects swoop-and-squat multi-passenger pattern.",
+    "how": "Pattern matching engine evaluates passenger count + sudden stop description.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Fraud Flags standard #5.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:14, we identified an infraction regarding Staged Accident Pattern Recognition.",
+    "feedbackGiven": "Caller reported 45mph impact but rep noted zero skid marks and zero vehicle intrusion without flagging for SIU review."
+  },
+  {
+    "id": "FR-006",
+    "section": "fraud_flags",
+    "sectionName": "Fraud Flags",
+    "title": "Phantom Vehicle / Hit-and-Run Audit",
+    "functionality": "Specific verification rule evaluating fraud flags adherence during live intake.",
+    "checking": "Checks for corroborating paint transfer/witness proof.",
+    "how": "Paint transfer and physical impact verification prompt inspector.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Fraud Flags standard #6.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:21, we identified an infraction regarding Phantom Vehicle / Hit-and-Run Audit.",
+    "feedbackGiven": "Caller reported 45mph impact but rep noted zero skid marks and zero vehicle intrusion without flagging for SIU review."
+  },
+  {
+    "id": "FR-007",
+    "section": "fraud_flags",
+    "sectionName": "Fraud Flags",
+    "title": "Multiple Claims Frequency Detector",
+    "functionality": "Specific verification rule evaluating fraud flags adherence during live intake.",
+    "checking": "Flags 3+ claims within 12 months across carriers.",
+    "how": "National claims database query checks phone/SSN match frequency.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Fraud Flags standard #7.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:28, we identified an infraction regarding Multiple Claims Frequency Detector.",
+    "feedbackGiven": "Caller reported 45mph impact but rep noted zero skid marks and zero vehicle intrusion without flagging for SIU review."
+  },
+  {
+    "id": "FR-008",
+    "section": "fraud_flags",
+    "sectionName": "Fraud Flags",
+    "title": "Commercial Usage Concealment Filter",
+    "functionality": "Specific verification rule evaluating fraud flags adherence during live intake.",
+    "checking": "Detects unlisted Uber/delivery commercial driving cues.",
+    "how": "Audio keyword classifier scans for gig-economy terms ('order', 'app').",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Fraud Flags standard #8.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:35, we identified an infraction regarding Commercial Usage Concealment Filter.",
+    "feedbackGiven": "Caller reported 45mph impact but rep noted zero skid marks and zero vehicle intrusion without flagging for SIU review."
+  },
+  {
+    "id": "FR-009",
+    "section": "fraud_flags",
+    "sectionName": "Fraud Flags",
+    "title": "Voice Biometric Identity Mismatch",
+    "functionality": "Specific verification rule evaluating fraud flags adherence during live intake.",
+    "checking": "Detects age/gender voice acoustic mismatch with profile.",
+    "how": "Voice biometrics engine compares caller pitch/age vector with profile.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Fraud Flags standard #9.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:42, we identified an infraction regarding Voice Biometric Identity Mismatch.",
+    "feedbackGiven": "Caller reported 45mph impact but rep noted zero skid marks and zero vehicle intrusion without flagging for SIU review."
+  },
+  {
+    "id": "FR-010",
+    "section": "fraud_flags",
+    "sectionName": "Fraud Flags",
+    "title": "Exaggerated Soft-Tissue Injury Audit",
+    "functionality": "Specific verification rule evaluating fraud flags adherence during live intake.",
+    "checking": "Flags severe injury claims from 2 mph bumper taps.",
+    "how": "Impact severity (delta-V <3 mph) cross-referenced against injury claims.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Fraud Flags standard #10.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:49, we identified an infraction regarding Exaggerated Soft-Tissue Injury Audit.",
+    "feedbackGiven": "Caller reported 45mph impact but rep noted zero skid marks and zero vehicle intrusion without flagging for SIU review."
+  },
+  {
+    "id": "FR-011",
+    "section": "fraud_flags",
+    "sectionName": "Fraud Flags",
+    "title": "Paper Accident / Fabricated Loss Audit",
+    "functionality": "Specific verification rule evaluating fraud flags adherence during live intake.",
+    "checking": "Checks for missing police CAD record & zero towing record.",
+    "how": "Automated CAD/towing registry verification API cross-check.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Fraud Flags standard #11.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:06, we identified an infraction regarding Paper Accident / Fabricated Loss Audit.",
+    "feedbackGiven": "Caller reported 45mph impact but rep noted zero skid marks and zero vehicle intrusion without flagging for SIU review."
+  },
+  {
+    "id": "FR-012",
+    "section": "fraud_flags",
+    "sectionName": "Fraud Flags",
+    "title": "Contradictory Witness Timeline Detector",
+    "functionality": "Specific verification rule evaluating fraud flags adherence during live intake.",
+    "checking": "Flags discrepancies between caller story and witness logs.",
+    "how": "Multi-transcript NLP contradiction detector cross-references timelines.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Fraud Flags standard #12.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:13, we identified an infraction regarding Contradictory Witness Timeline Detector.",
+    "feedbackGiven": "Caller reported 45mph impact but rep noted zero skid marks and zero vehicle intrusion without flagging for SIU review."
+  },
+  {
+    "id": "DM-001",
+    "section": "damage___towing",
+    "sectionName": "Damage & Towing",
+    "title": "Precise Point-of-Impact Panel Mapping",
+    "functionality": "Specific verification rule evaluating damage & towing adherence during live intake.",
+    "checking": "Captures exact 12-point vehicle panel impact breakdown.",
+    "how": "12-point panel diagram NLP extractor parses damaged components.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Damage & Towing standard #1.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:20, we identified an infraction regarding Precise Point-of-Impact Panel Mapping.",
+    "feedbackGiven": "Rep dispatched vehicle to non-network tow yard accruing $175/day storage without securing release authorization."
+  },
+  {
+    "id": "DM-002",
+    "section": "damage___towing",
+    "sectionName": "Damage & Towing",
+    "title": "Drivability & Airbag Safety Assessment",
+    "functionality": "Specific verification rule evaluating damage & towing adherence during live intake.",
+    "checking": "Audits warning light, fluid leak, and wheel jam checks.",
+    "how": "Drivability safety decision tree checks airbag & fluid leak prompts.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Damage & Towing standard #2.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:27, we identified an infraction regarding Drivability & Airbag Safety Assessment.",
+    "feedbackGiven": "Rep dispatched vehicle to non-network tow yard accruing $175/day storage without securing release authorization."
+  },
+  {
+    "id": "DM-003",
+    "section": "damage___towing",
+    "sectionName": "Damage & Towing",
+    "title": "DRP Certified Network Shop Match",
+    "functionality": "Specific verification rule evaluating damage & towing adherence during live intake.",
+    "checking": "Offers 2 nearest DRP shops with lifetime warranty pitch.",
+    "how": "Geocoding API matches zip code to nearest DRP shops.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Damage & Towing standard #3.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:34, we identified an infraction regarding DRP Certified Network Shop Match.",
+    "feedbackGiven": "Rep dispatched vehicle to non-network tow yard accruing $175/day storage without securing release authorization."
+  },
+  {
+    "id": "DM-004",
+    "section": "damage___towing",
+    "sectionName": "Damage & Towing",
+    "title": "Emergency Tow Dispatch Within 30 Min",
+    "functionality": "Specific verification rule evaluating damage & towing adherence during live intake.",
+    "checking": "Sets up immediate tow dispatch for disabled vehicles.",
+    "how": "Tow API dispatch payload creation timestamp checked against call start.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Damage & Towing standard #4.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:41, we identified an infraction regarding Emergency Tow Dispatch Within 30 Min.",
+    "feedbackGiven": "Rep dispatched vehicle to non-network tow yard accruing $175/day storage without securing release authorization."
+  },
+  {
+    "id": "DM-005",
+    "section": "damage___towing",
+    "sectionName": "Damage & Towing",
+    "title": "Secondary Tow Storage Fee Mitigation",
+    "functionality": "Specific verification rule evaluating damage & towing adherence during live intake.",
+    "checking": "Moves vehicle from impound yard to repair shop within 24h.",
+    "how": "Tow transfer order API payload verifies secondary tow destination.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Damage & Towing standard #5.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:48, we identified an infraction regarding Secondary Tow Storage Fee Mitigation.",
+    "feedbackGiven": "Rep dispatched vehicle to non-network tow yard accruing $175/day storage without securing release authorization."
+  },
+  {
+    "id": "DM-006",
+    "section": "damage___towing",
+    "sectionName": "Damage & Towing",
+    "title": "Airbag Deployment Severity Triage",
+    "functionality": "Specific verification rule evaluating damage & towing adherence during live intake.",
+    "checking": "Classifies airbag deployment for fast-track high-severity handling.",
+    "how": "Airbag deployment keyword detector sets high-severity triage flag.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Damage & Towing standard #6.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:05, we identified an infraction regarding Airbag Deployment Severity Triage.",
+    "feedbackGiven": "Rep dispatched vehicle to non-network tow yard accruing $175/day storage without securing release authorization."
+  },
+  {
+    "id": "DM-007",
+    "section": "damage___towing",
+    "sectionName": "Damage & Towing",
+    "title": "EV (Electric Vehicle) Safety Protocol",
+    "functionality": "Specific verification rule evaluating damage & towing adherence during live intake.",
+    "checking": "Audits Tesla/EV battery pack collision & thermal risk questions.",
+    "how": "Year/make/model lookup checks if EV and enforces battery safety prompts.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Damage & Towing standard #7.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:12, we identified an infraction regarding EV (Electric Vehicle) Safety Protocol.",
+    "feedbackGiven": "Rep dispatched vehicle to non-network tow yard accruing $175/day storage without securing release authorization."
+  },
+  {
+    "id": "DM-008",
+    "section": "damage___towing",
+    "sectionName": "Damage & Towing",
+    "title": "Personal Property Contents Inventory",
+    "functionality": "Specific verification rule evaluating damage & towing adherence during live intake.",
+    "checking": "Captures damaged laptops, car seats, or cargo inside car.",
+    "how": "Personal property itemizer extracts non-auto items from transcript.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Damage & Towing standard #8.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:19, we identified an infraction regarding Personal Property Contents Inventory.",
+    "feedbackGiven": "Rep dispatched vehicle to non-network tow yard accruing $175/day storage without securing release authorization."
+  },
+  {
+    "id": "DM-009",
+    "section": "damage___towing",
+    "sectionName": "Damage & Towing",
+    "title": "Glass & ADAS Camera Recalibration Check",
+    "functionality": "Specific verification rule evaluating damage & towing adherence during live intake.",
+    "checking": "Audits ADAS lane-assist camera recalibration on glass replacement.",
+    "how": "YMM sensor database checks if vehicle requires ADAS recalibration.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Damage & Towing standard #9.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:26, we identified an infraction regarding Glass & ADAS Camera Recalibration Check.",
+    "feedbackGiven": "Rep dispatched vehicle to non-network tow yard accruing $175/day storage without securing release authorization."
+  },
+  {
+    "id": "DM-010",
+    "section": "damage___towing",
+    "sectionName": "Damage & Towing",
+    "title": "Theft Recovery Release Prep",
+    "functionality": "Specific verification rule evaluating damage & towing adherence during live intake.",
+    "checking": "Instructs owner on storage release authorization and spare keys.",
+    "how": "Recovered-vehicle checklist parser verifies the release advisory.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Damage & Towing standard #10.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:33, we identified an infraction regarding Theft Recovery Release Prep.",
+    "feedbackGiven": "Rep dispatched vehicle to non-network tow yard accruing $175/day storage without securing release authorization."
+  },
+  {
+    "id": "DM-011",
+    "section": "damage___towing",
+    "sectionName": "Damage & Towing",
+    "title": "Mobile Photo Appraisal Link Dispatch",
+    "functionality": "Specific verification rule evaluating damage & towing adherence during live intake.",
+    "checking": "Triggers SMS link to smartphone for 6-angle photos.",
+    "how": "Telephony SMS API log verifies photo link dispatch event triggered.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Damage & Towing standard #11.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:40, we identified an infraction regarding Mobile Photo Appraisal Link Dispatch.",
+    "feedbackGiven": "Rep dispatched vehicle to non-network tow yard accruing $175/day storage without securing release authorization."
+  },
+  {
+    "id": "DM-012",
+    "section": "damage___towing",
+    "sectionName": "Damage & Towing",
+    "title": "Aftermarket Equipment & Custom Wrap Audit",
+    "functionality": "Specific verification rule evaluating damage & towing adherence during live intake.",
+    "checking": "Inquires about custom rims, lift kits, or wraps for the repair estimate.",
+    "how": "Aftermarket parts entity extractor checks custom equipment queries.",
+    "rule": "ASSERT: PASS (90-100): Full compliance with Damage & Towing standard #12.",
+    "gov": "AMENDABLE",
+    "govReason": "Carriers set exact comp neg target (~20% default), fault band rules (20-49% comp neg vs 50%+ liability), and private container SOPs.",
+    "feedbackUsed": "However, during the call segment at 03:47, we identified an infraction regarding Aftermarket Equipment & Custom Wrap Audit.",
+    "feedbackGiven": "Rep dispatched vehicle to non-network tow yard accruing $175/day storage without securing release authorization."
+  }
+];
+
+    let activeSection = "ALL";
+    let reviewState = {}; // ruleId -> { status: 'APPROVED' | 'AMEND_REQ' | 'REJECTED' | 'PENDING', comment: '' }
+
+    // Load saved review state from localStorage
+    function loadState() {
+      try {
+        const saved = localStorage.getItem('series_c_review_state');
+        if (saved) {
+          reviewState = JSON.parse(saved) || {};
+        }
+      } catch(e) {
+        console.warn('Could not load review state from localStorage:', e);
+        reviewState = {};
+      }
+      if (typeof window !== 'undefined') window.reviewState = reviewState;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('series_c_review_state', JSON.stringify(reviewState));
+      } catch(e) {
+        console.warn('Could not save review state to localStorage:', e);
+      }
+      if (typeof window !== 'undefined') window.reviewState = reviewState;
+      updateStats();
+    }
+
+    function updateStats() {
+      const rulesList = (typeof window !== 'undefined' && window.MASTER_RULES) ? window.MASTER_RULES : MASTER_RULES;
+      const total = rulesList.length;
+      const fixed = rulesList.filter(r => r.gov === 'FIXED').length;
+      const amendable = rulesList.filter(r => r.gov === 'AMENDABLE').length;
+      
+      const reviewedCount = Object.keys(reviewState).filter(id => {
+        const item = reviewState[id];
+        return item && item.status && item.status !== 'PENDING';
+      }).length;
+      const pct = total === 0 ? 0 : Math.round((reviewedCount / total) * 100);
+
+      const elTotal = document.getElementById('stat-total');
+      const elFixed = document.getElementById('stat-fixed');
+      const elAmend = document.getElementById('stat-amendable');
+      const elReviewed = document.getElementById('stat-reviewed');
+      const elProgress = document.getElementById('stat-progress');
+
+      if (elTotal) elTotal.innerText = total;
+      if (elFixed) elFixed.innerText = fixed;
+      if (elAmend) elAmend.innerText = amendable;
+      if (elReviewed) elReviewed.innerText = `${reviewedCount} / ${total}`;
+      if (elProgress) elProgress.innerText = `${pct}% Completed`;
+    }
+
+    function renderTabs() {
+      const tabsContainer = document.getElementById('section-tabs');
+      if (!tabsContainer) return;
+
+      const catCounts = {};
+      MASTER_RULES.forEach(r => {
+        catCounts[r.sectionName] = (catCounts[r.sectionName] || 0) + 1;
+      });
+
+      const cats = Object.keys(catCounts).sort();
+      let html = `<button class="tab-btn ${activeSection === 'ALL' ? 'active' : ''}" onclick="setSection('ALL', this)" role="tab" aria-selected="${activeSection === 'ALL'}">All Rules (${MASTER_RULES.length})</button>`;
+      
+      cats.forEach(c => {
+        const isActive = activeSection === c;
+        html += `<button class="tab-btn ${isActive ? 'active' : ''}" onclick="setSection('${escapeAttr(c)}', this)" role="tab" aria-selected="${isActive}">${escapeHtml(c)} (${catCounts[c]})</button>`;
+      });
+
+      tabsContainer.innerHTML = html;
+    }
+
+    function setSection(sec, btn) {
+      activeSection = sec;
+      if (typeof window !== 'undefined') window.activeSection = activeSection;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      if (btn) {
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+      }
+      renderRules();
+    }
+
+    function getFilteredRules() {
+      const searchInput = document.getElementById('search-input');
+      const govSelect = document.getElementById('gov-select');
+      const statusSelect = document.getElementById('status-select');
+
+      const search = searchInput ? (searchInput.value || '').trim().toLowerCase() : '';
+      const govFilter = govSelect ? govSelect.value : 'ALL';
+      const statusFilter = statusSelect ? statusSelect.value : 'ALL';
+
+      const sec = (typeof window !== 'undefined' && window.activeSection) ? window.activeSection : activeSection;
+
+      return MASTER_RULES.filter(r => {
+        // Section Filter
+        if (sec !== 'ALL' && r.section !== sec && r.sectionName !== sec) return false;
+        
+        // Governance Filter
+        if (govFilter === 'FIXED' && r.gov !== 'FIXED') return false;
+        if (govFilter === 'AMENDABLE' && r.gov !== 'AMENDABLE') return false;
+
+        // Status Filter
+        const st = (reviewState[r.id] && reviewState[r.id].status) || 'PENDING';
+        if (statusFilter === 'APPROVED' && st !== 'APPROVED') return false;
+        if (statusFilter === 'AMEND_REQ' && st !== 'AMEND_REQ') return false;
+        if (statusFilter === 'REJECTED' && st !== 'REJECTED') return false;
+        if (statusFilter === 'PENDING' && st !== 'PENDING') return false;
+
+        // Search Filter
+        if (search) {
+          const comment = (reviewState[r.id] && reviewState[r.id].comment) || '';
+          const matchText = `${r.id} ${r.title} ${r.functionality} ${r.checking} ${r.how} ${r.rule} ${r.sectionName} ${r.govReason} ${r.feedbackUsed} ${r.feedbackGiven} ${comment}`.toLowerCase();
+          if (!matchText.includes(search)) return false;
+        }
+
+        return true;
+      });
+    }
+
+    function renderRules() {
+      const container = document.getElementById('rules-container');
+      if (!container) return;
+
+      const filtered = getFilteredRules();
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div style="text-align:center; padding:40px; background:var(--panel); border-radius:var(--radius-md); border:1px solid var(--panel-border);">
+          <h3>No audit rules match your search filter.</h3>
+          <p style="color:var(--text-muted); margin-top:8px;">Try adjusting your section tab, search term, or governance filter.</p>
+        </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(r => {
+        const state = reviewState[r.id] || { status: 'PENDING', comment: '' };
+        const isApproved = state.status === 'APPROVED';
+        const isAmend = state.status === 'AMEND_REQ';
+        const isRejected = state.status === 'REJECTED';
+
+        return `
+        <div class="rule-card" id="card-${escapeAttr(r.id)}">
+          <div class="rule-header">
+            <div class="rule-title-box">
+              <span class="rule-id">${escapeHtml(r.id)}</span>
+              <span class="rule-title">${escapeHtml(r.title)}</span>
+            </div>
+            <div class="IDs">
+              <span class="ID ID-sec">${escapeHtml(r.sectionName)}</span>
+              ${r.gov === 'FIXED' 
+                ? `<span class="ID ID-fixed">🔧 Fixed by AgentAngel (Us)</span>` 
+                : `<span class="ID ID-amendable">⚙️ Amendable by Carrier</span>`}
+            </div>
+          </div>
+
+          <div class="rule-body">
+            <div class="field-group">
+              <span class="field-label">1. Functionality</span>
+              <div class="field-value">${escapeHtml(r.functionality)}</div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">2. What It Is Checking</span>
+              <div class="field-value">${escapeHtml(r.checking)}</div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">3. How It Checks</span>
+              <div class="field-value">${escapeHtml(r.how)}</div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">4. Governance Rationale</span>
+              <div class="field-value">${escapeHtml(r.govReason)}</div>
+            </div>
+
+            <div class="rule-statement">
+              <strong>5. The Rule Itself (Assertion):</strong> ${escapeHtml(r.rule)}
+            </div>
+
+            <div class="feedback-box">
+              <div class="feedback-header">
+                <i class="gi gi-safe" aria-hidden="true"></i> 6. Feedback Used & Given for this Rule
+              </div>
+              <div style="font-size:13px; color:var(--text-muted); margin-bottom:6px;">
+                <strong>Sample Feedback Received:</strong> ${escapeHtml(r.feedbackUsed)}
+              </div>
+              <div style="font-size:13px; color:var(--text-main); font-weight:600;">
+                <strong>System Output & Coaching Feedback:</strong> ${escapeHtml(r.feedbackGiven)}
+              </div>
+            </div>
+          </div>
+
+          <!-- Executive Decision & Comment Drawer -->
+          <div class="rule-review-panel">
+            <div class="review-action-row">
+              <span style="font-size:13px; font-weight:700; color:var(--navy);">Danny E & JD Review Action:</span>
+              <button class="decision-btn approve ${isApproved ? 'active' : ''}" onclick="setRuleStatus('${escapeAttr(r.id)}', 'APPROVED')">
+                <i class="gi gi-check" aria-hidden="true"></i> Approve Rule
+              </button>
+              <button class="decision-btn amend ${isAmend ? 'active' : ''}" onclick="setRuleStatus('${escapeAttr(r.id)}', 'AMEND_REQ')">
+                <i class="gi gi-gear" aria-hidden="true"></i> Request Carrier Amendment
+              </button>
+              <button class="decision-btn reject ${isRejected ? 'active' : ''}" onclick="setRuleStatus('${escapeAttr(r.id)}', 'REJECTED')">
+                <i class="gi gi-safe" aria-hidden="true"></i> Reject Rule
+              </button>
+              <span class="review-status-tag" style="color: ${isApproved ? 'var(--success-text)' : isAmend ? 'var(--amend-text)' : isRejected ? 'var(--warn-text)' : 'var(--text-muted)'}">
+                Status: ${escapeHtml(state.status)}
+              </span>
+            </div>
+            <input type="text" class="comment-input" placeholder="Type comments, questions, or specific carrier amendment requests for Danny E / JD..." value="${escapeAttr(state.comment || '')}" oninput="setRuleComment('${escapeAttr(r.id)}', this.value)" onchange="setRuleComment('${escapeAttr(r.id)}', this.value)">
+          </div>
+        </div>
+        `;
+      }).join('');
+    }
+
+    function setRuleStatus(id, st) {
+      if (!reviewState[id]) reviewState[id] = { status: 'PENDING', comment: '' };
+      reviewState[id].status = (reviewState[id].status === st) ? 'PENDING' : st;
+      saveState();
+      renderRules();
+    }
+
+    function setRuleComment(id, txt) {
+      if (!reviewState[id]) reviewState[id] = { status: 'PENDING', comment: '' };
+      reviewState[id].comment = txt;
+      saveState();
+    }
+
+    function batchApproveVisible() {
+      const visible = getFilteredRules();
+      if (visible.length === 0) {
+        if (typeof alert === 'function') alert('No visible rules match current filter to approve.');
+        return;
+      }
+      visible.forEach(r => {
+        if (!reviewState[r.id]) reviewState[r.id] = { status: 'PENDING', comment: '' };
+        reviewState[r.id].status = 'APPROVED';
+      });
+      saveState();
+      renderRules();
+    }
+
+    function resetFilteredReviews() {
+      const visible = getFilteredRules();
+      if (visible.length === 0) return;
+      visible.forEach(r => {
+        if (!reviewState[r.id]) reviewState[r.id] = { status: 'PENDING', comment: '' };
+        reviewState[r.id].status = 'PENDING';
+      });
+      saveState();
+      renderRules();
+    }
+
+    function exportFeedbackJSON() {
+      const approvedCount = Object.keys(reviewState).filter(id => reviewState[id] && reviewState[id].status === 'APPROVED').length;
+      const amendCount = Object.keys(reviewState).filter(id => reviewState[id] && reviewState[id].status === 'AMEND_REQ').length;
+      const rejectedCount = Object.keys(reviewState).filter(id => reviewState[id] && reviewState[id].status === 'REJECTED').length;
+      const total = MASTER_RULES.length;
+      const reviewedCount = approvedCount + amendCount + rejectedCount;
+      const completionPct = total === 0 ? 0 : Math.round((reviewedCount / total) * 100);
+
+      const exportData = {
+        customerJourney: typeof verifyCustomerJourney === "function" ? verifyCustomerJourney() : null,
+        crossSystemWorkflows: typeof verifyCrossSystemWorkflows === "function" ? verifyCrossSystemWorkflows() : null,
+        exportedAt: new Date().toISOString(),
+        surface: "AgentAngel.io Series C Auto Claims Specialist Audit Matrix",
+        engineVersion: "2.4.1-hardened",
+        reviewer: "Danny E & Joshua D. Shipman",
+        totalRules: total,
+        stats: {
+          total: total,
+          fixed: MASTER_RULES.filter(r => r.gov === 'FIXED').length,
+          amendable: MASTER_RULES.filter(r => r.gov === 'AMENDABLE').length,
+          approved: approvedCount,
+          amendmentRequested: amendCount,
+          rejected: rejectedCount,
+          pending: total - reviewedCount,
+          completionPercentage: completionPct
+        },
+        reviewState: reviewState,
+        rules: MASTER_RULES.map(r => ({
+          id: r.id,
+          title: r.title,
+          section: r.sectionName,
+          governance: r.gov,
+          status: (reviewState[r.id] && reviewState[r.id].status) || 'PENDING',
+          executiveComment: (reviewState[r.id] && reviewState[r.id].comment) || ''
+        }))
+      };
+
+      const jsonStr = JSON.stringify(exportData, null, 2);
+      let blobUrl = null;
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("download", "series_c_carrier_feedback_receipt.json");
+
+      if (typeof Blob !== 'undefined' && typeof URL !== 'undefined' && URL.createObjectURL) {
+        const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8;' });
+        blobUrl = URL.createObjecturl("./index.html");
+        downloadAnchor.setAttribute("href", blobUrl);
+      } else {
+        downloadAnchor.setAttribute("href", "data:text/json;charset=utf-8," + encodeURIComponent(jsonStr));
+      }
+
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+      if (blobUrl) {
+        setTimeout(() => URL.revokeObjecturl("./index.html"), 1000);
+      }
+    }
+
+    function importFeedbackJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          let count = 0;
+          if (data.reviewState && typeof data.reviewState === 'object') {
+            Object.keys(data.reviewState).forEach(id => {
+              const item = data.reviewState[id];
+              if (item && item.status) {
+                reviewState[id] = {
+                  status: item.status,
+                  comment: item.comment || ''
+                };
+                count++;
+              }
+            });
+          } else if (Array.isArray(data.rules)) {
+            data.rules.forEach(r => {
+              if (r.id && r.status) {
+                reviewState[r.id] = {
+                  status: r.status,
+                  comment: r.executiveComment || r.comment || ''
+                };
+                count++;
+              }
+            });
+          } else if (typeof data === 'object') {
+            Object.keys(data).forEach(id => {
+              if (data[id] && data[id].status) {
+                reviewState[id] = {
+                  status: data[id].status,
+                  comment: data[id].comment || ''
+                };
+                count++;
+              }
+            });
+          }
+          saveState();
+          renderRules();
+          if (typeof alert === 'function') alert('Successfully imported ' + count + ' rule review decisions.');
+        } catch(err) {
+          if (typeof alert === 'function') alert('Failed to parse JSON file: ' + err.message);
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+
+    // Pass 2: Customer Journey Step Definitions & SLA Contracts
+    const CUSTOMER_JOURNEY_STEPS = [
+      {
+        step: 1,
+        key: 'first_touch',
+        name: 'First Touch & Inbound Discovery',
+        persona: 'Policyholder / Carrier Buyer',
+        sla: '<50ms visual trust, 0 broken brand assets',
+        entryPoint: 'claims.html',
+        status: 'ACTIVE'
+      },
+      {
+        step: 2,
+        key: 'intake',
+        name: 'Voice/Webchat FNOL Intake',
+        persona: 'Distressed Caller / Insured',
+        sla: '<30s FNOL initiation, 40/60 talk ratio, 0 interruptions',
+        entryPoint: 'claims_webchat_demo.html',
+        status: 'ACTIVE'
+      },
+      {
+        step: 3,
+        key: 'sms_handoff',
+        name: '<5s SMS Link Handoff',
+        persona: 'Mobile Caller on Scene',
+        sla: '<5.0s SMS delivery, TCPA consent compliance',
+        entryPoint: 'sms-terms.html',
+        status: 'ACTIVE'
+      },
+      {
+        step: 4,
+        key: 'acord_dispatch',
+        name: 'Preliminary ACORD & Dispatch Ticket',
+        persona: 'Claims Adjuster / Dispatcher',
+        sla: '100% core field extraction (VIN, date, tow safety confirmed)',
+        entryPoint: 'claims_auditor_ai.html',
+        status: 'ACTIVE'
+      },
+      {
+        step: 5,
+        key: 'fulfillment',
+        name: 'Carrier Calibration & Stripe Fulfillment',
+        persona: 'Carrier Executive / Account Manager',
+        sla: 'Signed JSON feedback receipt & pilot onboarding active',
+        entryPoint: 'pilot-intake.html',
+        status: 'ACTIVE'
+      }
+    ];
+
+        // Pass 3: Cross-System Workflows & Handoff Seams Contract
+    const FLYWHEEL_DEFECT_COUNT = 12;
+    const ALLOWED_EVENTS = ['call.completed', 'call.failed', 'prospect.gate_verified'];
+    const STATE_TRANSITIONS = {
+      queued: ['in_progress'],
+      in_progress: ['qa_review', 'failed'],
+      qa_review: ['synced', 'in_progress', 'failed'],
+      synced: [],
+      failed: ['queued']
+    };
+
+    const CROSS_SYSTEM_WORKFLOWS = [
+      {
+        seam: 1,
+        key: 'state_transitions',
+        name: 'Cross-Service State Machine',
+        allowedTransitions: STATE_TRANSITIONS,
+        status: 'ACTIVE'
+      },
+      {
+        seam: 2,
+        key: 'webhook_contracts',
+        name: 'Ingress Webhook Contract',
+        allowedEvents: ALLOWED_EVENTS,
+        status: 'ACTIVE'
+      },
+      {
+        seam: 3,
+        key: 'flywheel_triggers',
+        name: 'Post-Call 12-Defect Groq/AxiRate Flywheel',
+        maxDefects: FLYWHEEL_DEFECT_COUNT,
+        status: 'ACTIVE'
+      },
+      {
+        seam: 4,
+        key: 'prospect_gate',
+        name: 'verify_prospect_gate Validation',
+        gateName: 'verify_prospect_gate',
+        status: 'ACTIVE'
+      },
+      {
+        seam: 5,
+        key: 'second_brain_sync',
+        name: 'Second Brain Deterministic Hash Sync',
+        algorithm: 'sha256',
+        status: 'ACTIVE'
+      }
+    ];
+
+    function stableStringify(value) {
+      if (Array.isArray(value)) return '[' + value.map(stableStringify).join(',') + ']';
+      if (value && typeof value === 'object') {
+        return '{' + Object.keys(value).sort().map(k => JSON.stringify(k) + ':' + stableStringify(value[k])).join(',') + '}';
+      }
+      return JSON.stringify(value);
+    }
+
+    function normalizeWebhookPayload(raw) {
+      if (!raw || typeof raw !== 'object') throw new TypeError('webhook payload must be an object');
+      const event = String(raw.event || raw.type || '').trim();
+      if (!ALLOWED_EVENTS.includes(event)) throw new RangeError('unsupported webhook event: ' + event);
+      const callId = String(raw.call_id || raw.callId || '').trim();
+      if (!callId) throw new Error('missing call_id');
+      const defects = Number(raw.defect_count ?? raw.defects ?? 0);
+      if (!Number.isInteger(defects) || defects < 0 || defects > FLYWHEEL_DEFECT_COUNT) {
+        throw new RangeError('defect_count out of range 0..' + FLYWHEEL_DEFECT_COUNT);
+      }
+      return { event, callId, outcome: String(raw.outcome || 'unknown').toLowerCase(), defectCount: defects };
+    }
+
+    function validateTransition(from, to) {
+      const allowed = STATE_TRANSITIONS[from];
+      if (!allowed) throw new Error('unknown state: ' + from);
+      return allowed.includes(to);
+    }
+
+    function shouldTriggerFlywheel(call) {
+      return call.event === 'call.completed' && call.outcome === 'completed' && call.defectCount > 0;
+    }
+
+    function verifyProspectGateHandoff(handoff) {
+      if (!handoff || handoff.gate !== 'verify_prospect_gate') return false;
+      if (typeof handoff.prospectId !== 'string' || handoff.prospectId.length === 0) return false;
+      return handoff.passed === true;
+    }
+
+    function secondBrainSyncKey(record) {
+      try {
+        if (typeof require !== 'undefined') {
+          const c = require('crypto');
+          return c.createHash('sha256').update(stableStringify(record)).digest('hex');
+        }
+      } catch (e) {}
+      const str = stableStringify(record);
+      let hash1 = 0x811c9dc5, hash2 = 5381;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        hash1 ^= ch;
+        hash1 = Math.imul(hash1, 0x01000193);
+        hash2 = ((hash2 << 5) + hash2) + ch;
+      }
+      const hex1 = (hash1 >>> 0).toString(16).padStart(8, '0');
+      const hex2 = (hash2 >>> 0).toString(16).padStart(8, '0');
+      return hex1 + hex2 + hex1 + hex2;
+    }
+
+    // Pass 5: 50ms Visual Trust, Mobile UX & CRO Conversion Contract
+    const VISUAL_TRUST_PALETTE = { navy: '#172554', accentBlue: '#4F6BD8', bg: '#EEF0F4' };
+    const VIEWPORT_TARGETS = [
+      { key: 'desktop', width: 1920, height: 1080, maxOverflowPx: 0, minTapTargetPx: 24 },
+      { key: 'mobile', width: 390, height: 844, maxOverflowPx: 0, minTapTargetPx: 44 }
+    ];
+    const DOMAIN_SPLIT = [
+      { domain: 'AIAgentAngel.com', role: 'carrier_front_door', indexable: true },
+      { domain: 'AgentAngel.io', role: 'ops_console', indexable: false }
+    ];
+    const CTA_CONVERSION_PATHS = [
+      { key: 'batch_approve', clicksFromLoad: 1 },
+      { key: 'export_feedback', clicksFromLoad: 1 },
+      { key: 'carrier_pilot_intake', clicksFromLoad: 2 }
+    ];
+    const MAX_CTA_CLICK_DEPTH = 2;
+    const EIGHT_K_ASSET_SPEC = { width: 7680, height: 4320, formats: ['avif', 'webp'] };
+
+    function validate8KAsset(asset) {
+      if (!asset || typeof asset.width !== 'number' || typeof asset.height !== 'number') {
+        throw new TypeError('asset requires numeric width/height');
+      }
+      return asset.width >= EIGHT_K_ASSET_SPEC.width && asset.height >= EIGHT_K_ASSET_SPEC.height
+        && EIGHT_K_ASSET_SPEC.formats.includes(String(asset.format || '').toLowerCase());
+    }
+
+    function hexToRgb(hex) {
+      const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(hex || '').trim());
+      if (!m) throw new TypeError('invalid hex color: ' + hex);
+      return { r: parseInt(m[1], 16), g: parseInt(m[2], 16), b: parseInt(m[3], 16) };
+    }
+
+    function validateViewport(target) {
+      if (!target || typeof target.width !== 'number' || typeof target.height !== 'number') {
+        throw new TypeError('viewport target requires numeric width/height');
+      }
+      return target.width > 0 && target.height > 0 && target.maxOverflowPx === 0;
+    }
+
+    function ctaClickDepthOk(path) {
+      if (!path || typeof path.clicksFromLoad !== 'number') throw new TypeError('invalid CTA path');
+      return path.clicksFromLoad > 0 && path.clicksFromLoad <= MAX_CTA_CLICK_DEPTH;
+    }
+
+    function verifyDomainSplit(domains) {
+      if (!Array.isArray(domains) || domains.length !== 2) return false;
+      const roles = domains.map((d) => d.role);
+      return roles.includes('carrier_front_door') && roles.includes('ops_console');
+    }
+
+    function verifyVisualTrustMobileCRO() {
+      const el = document.getElementById('visual-trust-mobile-cro');
+      const viewportCards = document.querySelectorAll('[data-viewport]');
+      const domainCards = document.querySelectorAll('[data-domain]');
+      const ctaCard = document.querySelector('[data-cro="cta-click-depth"]');
+      const viewportsValid = VIEWPORT_TARGETS.every(validateViewport);
+      const ctaPathsValid = CTA_CONVERSION_PATHS.every(ctaClickDepthOk);
+      const paletteValid = ['navy', 'accentBlue', 'bg'].every((k) => { try { hexToRgb(VISUAL_TRUST_PALETTE[k]); return true; } catch (e) { return false; } });
+      return {
+        mounted: !!el,
+        viewportCount: viewportCards ? viewportCards.length : 0,
+        domainCount: domainCards ? domainCards.length : 0,
+        ctaCardMounted: !!ctaCard,
+        palette: VISUAL_TRUST_PALETTE,
+        paletteValid,
+        viewports: VIEWPORT_TARGETS,
+        viewportsValid,
+        domains: DOMAIN_SPLIT,
+        domainSplitValid: verifyDomainSplit(DOMAIN_SPLIT),
+        ctaPaths: CTA_CONVERSION_PATHS,
+        ctaPathsValid,
+        verified: !!el && viewportCards.length === 2 && domainCards.length === 2 && !!ctaCard && viewportsValid && ctaPathsValid && paletteValid && verifyDomainSplit(DOMAIN_SPLIT)
+      };
+    }
+
+    function verifyCrossSystemWorkflows() {
+      const el = document.getElementById('cross-system-workflows');
+      const seamCards = document.querySelectorAll('.workflow-seam-card');
+      return {
+        workflowsMounted: !!el,
+        seamCount: seamCards ? seamCards.length : 0,
+        flywheelMaxDefects: FLYWHEEL_DEFECT_COUNT,
+        allowedEvents: ALLOWED_EVENTS,
+        stateTransitions: STATE_TRANSITIONS,
+        workflows: CROSS_SYSTEM_WORKFLOWS,
+        verified: !!el && seamCards.length === 5 && CROSS_SYSTEM_WORKFLOWS.length === 5
+      };
+    }
+
+function verifyCustomerJourney() {
+      const el = document.getElementById('customer-journey-pipeline');
+      const stepCards = document.querySelectorAll('.journey-step-card');
+      const navLinks = document.querySelectorAll('.journey-nav-link');
+      return {
+        pipelineMounted: !!el,
+        stepCount: stepCards ? stepCards.length : 0,
+        navCount: navLinks ? navLinks.length : 0,
+        steps: CUSTOMER_JOURNEY_STEPS,
+        verified: !!el && stepCards.length === 5 && CUSTOMER_JOURNEY_STEPS.length === 5
+      };
+    }
+
+    // Expose on window for runtime test suites and governance inspection
+    if (typeof window !== 'undefined') {
+      window.MASTER_RULES = MASTER_RULES;
+      window.reviewState = reviewState;
+      window.activeSection = activeSection;
+      window.loadState = loadState;
+      window.saveState = saveState;
+      window.updateStats = updateStats;
+      window.renderRules = renderRules;
+      window.setRuleStatus = setRuleStatus;
+      window.setRuleComment = setRuleComment;
+      window.batchApproveVisible = batchApproveVisible;
+      window.resetFilteredReviews = resetFilteredReviews;
+      window.exportFeedbackJSON = exportFeedbackJSON;
+      window.importFeedbackJSON = importFeedbackJSON;
+      window.escapeHtml = escapeHtml;
+      window.escapeAttr = escapeAttr;
+      window.getFilteredRules = getFilteredRules;
+      window.CUSTOMER_JOURNEY_STEPS = CUSTOMER_JOURNEY_STEPS;
+      window.verifyCustomerJourney = verifyCustomerJourney;
+      window.FLYWHEEL_DEFECT_COUNT = FLYWHEEL_DEFECT_COUNT;
+      window.ALLOWED_EVENTS = ALLOWED_EVENTS;
+      window.STATE_TRANSITIONS = STATE_TRANSITIONS;
+      window.CROSS_SYSTEM_WORKFLOWS = CROSS_SYSTEM_WORKFLOWS;
+      window.stableStringify = stableStringify;
+      window.normalizeWebhookPayload = normalizeWebhookPayload;
+      window.validateTransition = validateTransition;
+      window.shouldTriggerFlywheel = shouldTriggerFlywheel;
+      window.verifyProspectGateHandoff = verifyProspectGateHandoff;
+      window.secondBrainSyncKey = secondBrainSyncKey;
+      window.verifyCrossSystemWorkflows = verifyCrossSystemWorkflows;
+      window.VISUAL_TRUST_PALETTE = VISUAL_TRUST_PALETTE;
+      window.VIEWPORT_TARGETS = VIEWPORT_TARGETS;
+      window.DOMAIN_SPLIT = DOMAIN_SPLIT;
+      window.CTA_CONVERSION_PATHS = CTA_CONVERSION_PATHS;
+      window.MAX_CTA_CLICK_DEPTH = MAX_CTA_CLICK_DEPTH;
+      window.EIGHT_K_ASSET_SPEC = EIGHT_K_ASSET_SPEC;
+      window.validate8KAsset = validate8KAsset;
+      window.hexToRgb = hexToRgb;
+      window.validateViewport = validateViewport;
+      window.ctaClickDepthOk = ctaClickDepthOk;
+      window.verifyDomainSplit = verifyDomainSplit;
+      window.verifyVisualTrustMobileCRO = verifyVisualTrustMobileCRO;
+    }
+
+    // Initialize Page
+    loadState();
+    updateStats();
+    renderTabs();
+    renderRules();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1083 @@
+{
+  "generatedAt": "2026-11-18T19:50:04.455Z",
+  "surface": "AIAgentAngel.com/dev",
+  "workspaceMirror": "aiagentangel-com",
+  "totalClaimsModularTools": 14,
+  "totalBuyerFiles": 84,
+  "lifecycleOrderRanked": [
+    {
+      "rank": 1,
+      "phaseNumber": 4,
+      "sku_id": "CLAIMS-DEV-09-PREPAY-QA-RESERVE-COMPLIANCE",
+      "conversionScore": 94,
+      "priceUsd": 99
+    },
+    {
+      "rank": 2,
+      "phaseNumber": 2,
+      "sku_id": "CLAIMS-DEV-10-TRIAGE-EXPOSURE-AUTO-ASSIGN",
+      "conversionScore": 91,
+      "priceUsd": 89
+    },
+    {
+      "rank": 3,
+      "phaseNumber": 3,
+      "sku_id": "CLAIMS-DEV-11-PPO-BILL-SCRUBBER-ESTIMATE-SIU",
+      "conversionScore": 86,
+      "priceUsd": 129
+    },
+    {
+      "rank": 4,
+      "phaseNumber": 1,
+      "sku_id": "CLAIMS-DEV-12-MAILROOM-OCR-DMS-CLASSIFIER",
+      "conversionScore": 82,
+      "priceUsd": 89
+    },
+    {
+      "rank": 5,
+      "phaseNumber": 6,
+      "sku_id": "CLAIMS-DEV-13-RETURNED-CHECKS-ESCHEATMENT",
+      "conversionScore": 78,
+      "priceUsd": 119
+    },
+    {
+      "rank": 6,
+      "phaseNumber": 5,
+      "sku_id": "CLAIMS-DEV-14-DISBURSEMENT-OFAC-POSITIVE-PAY",
+      "conversionScore": 68,
+      "priceUsd": 99
+    }
+  ],
+  "tools": [
+    {
+      "sku_id": "CLAIMS-DEV-01-QA-SNAPSHOT",
+      "origin": "MOVED_FROM_SERIES_D (DIAG-04-CLAIMS-QA-SNAPSHOT)",
+      "title": "Claims Intake QA Snapshot (TPA Per-Carrier Custom Rubric vs. Carrier FNOL Express)",
+      "priceLabel": "$0 Free Diagnostic (AIAgentAngel.com/dev)",
+      "priceUsd": 0,
+      "buyer_segment": "Insurance Carriers (FNOL Express), TPAs (Multi-Carrier Custom Rubrics) & Claims QA Directors",
+      "category": "Claims & TPA Intake QA Diagnostic",
+      "summary": "Grades a 5-call historical sample locally in your browser while switching between Carrier FNOL Express QA (rapid Call-1 intake & FCR rubric) and TPA Multi-Carrier QA (where each TPA’s Carrier defines its own custom question set, SLA/SIR criteria, and grading weights).",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Monthly Total Inbound FNOL Calls",
+          "defaultVal": 2500
+        },
+        {
+          "id": "inp2",
+          "label": "Current Manual QA Sample Audited (%)",
+          "defaultVal": 4
+        },
+        {
+          "id": "inp3",
+          "label": "Calls in 5-Call Sample Missing Carrier Slots (0-5)",
+          "defaultVal": 2
+        },
+        {
+          "id": "inp4",
+          "label": "Adjuster Callback / Re-Keying Rework per File (Min)",
+          "defaultVal": 22
+        },
+        {
+          "id": "inp5",
+          "label": "Loaded Adjuster / QA Hourly Cost ($)",
+          "defaultVal": 68
+        }
+      ],
+      "presets": [
+        {
+          "name": "Carrier FNOL Express QA (Rapid Single-Call Question Set & Call-1 FCR Rubric)",
+          "vals": [
+            2500,
+            4,
+            2,
+            22,
+            68
+          ],
+          "note": "Required Qs: 15s Safety · AXI-019 Parked/CAT vs Moving AX \"Headed To/Coming From\" · Loss Peril Matrix · Drivability · 5-Photo Link. Grading: 40% Fact/ACORD · 35% CS/FCR · 25% Statutory."
+        },
+        {
+          "name": "TPA Multi-Carrier QA — Carrier A: Personal Auto/HO Mutual (18d Tow Cap / 74.0 Cap)",
+          "vals": [
+            1800,
+            4,
+            2,
+            24,
+            68
+          ],
+          "note": "Carrier A Custom Qs: White-Label Greeting · Child Seat Check · Permissive Driver · 18-Day Tow Cap · $25k TPA Reserve Ceiling."
+        },
+        {
+          "name": "TPA Multi-Carrier QA — Carrier B: Commercial Trucking MGA (USDOT/Trailer VIN / 68.0 Cap)",
+          "vals": [
+            1200,
+            5,
+            2,
+            28,
+            74
+          ],
+          "note": "Carrier B Custom Qs: USDOT/MC# · Tractor + Trailer VINs · ELD Log · Reefer Temp · 2h BI Escalation · $50k Reserve Ceiling."
+        }
+      ],
+      "calcMode": "QA_BLINDSPOT",
+      "artifact_checksum": "3724d75b042009fb45d4365b5d364cf0eefa76dae21a5cd0440f86d995ec09cc",
+      "package_folder": "C:\\Users\\17549\\antigravity\\DHV CORP\\Series_C\\02_Production_Apps\\aiagentangel-com\\dev\\packages\\CLAIMS-DEV-01-QA-SNAPSHOT"
+    },
+    {
+      "sku_id": "CLAIMS-DEV-02-FNOL-PI-HANDOFF-AUDIT",
+      "origin": "MOVED_FROM_SERIES_D (CAND-EPROD-15 & Claims/Legal Mode of DIAG-03)",
+      "title": "Preliminary FNOL & Legal PI Intake Handoff Friction Audit (Rule 192.5 & ACORD Checker)",
+      "priceLabel": "$0 Free Diagnostic / $49 Standalone Pack (AIAgentAngel.com/dev)",
+      "priceUsd": 0,
+      "buyer_segment": "Carrier/TPA FNOL Operations & Texas Personal Injury Pre-Litigation Paralegals",
+      "category": "Claims & Legal PI Handoff Diagnostic",
+      "summary": "Measures missing ACORD 1/2/125/126 fields, adjuster/paralegal callback rework, and Tex. R. Civ. P. 192.5 Privileged Sidebar disposition readiness (1. Treatment, 2. Referral, 3. More Info Needed, 4. Drop/Decline).",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Monthly Claims / PI Intakes Received",
+          "defaultVal": 600
+        },
+        {
+          "id": "inp2",
+          "label": "Excluded Duplicate / Non-Viable / Wrong-Number Calls",
+          "defaultVal": 90
+        },
+        {
+          "id": "inp3",
+          "label": "Share of Files Missing Required ACORD / Retainer Slots (%)",
+          "defaultVal": 32
+        },
+        {
+          "id": "inp4",
+          "label": "Minutes Spent Chasing Missing VINs, Policy Limits or CR-3s",
+          "defaultVal": 26
+        },
+        {
+          "id": "inp5",
+          "label": "Loaded Desk Adjuster / Senior Paralegal Hourly Cost ($)",
+          "defaultVal": 65
+        }
+      ],
+      "presets": [
+        {
+          "name": "Carrier / TPA Preliminary FNOL to Guidewire/ClaimCenter Handoff",
+          "vals": [
+            600,
+            90,
+            32,
+            26,
+            65
+          ],
+          "note": "Checks ACORD 1/2/125/126 completeness, 12-Field TPA Bordereau sync, and Record Type: Preliminary (§4101) stamping."
+        },
+        {
+          "name": "Texas PI Legal Intake -> Paralegal Rule 192.5 Privileged Sidebar Triage",
+          "vals": [
+            320,
+            60,
+            28,
+            35,
+            72
+          ],
+          "note": "Separates Client-Safe Summary from Internal Paralegal Case Strengths/Weaknesses, Red Flags Only, and 4 Dispositions."
+        }
+      ],
+      "calcMode": "HANDOFF_REWORK",
+      "artifact_checksum": "bb6850e0961f31d8a8e09ffefda53c67f4ff2dade941884139a6733f29b5fbc9",
+      "package_folder": "C:\\Users\\17549\\antigravity\\DHV CORP\\Series_C\\02_Production_Apps\\aiagentangel-com\\dev\\packages\\CLAIMS-DEV-02-FNOL-PI-HANDOFF-AUDIT"
+    },
+    {
+      "sku_id": "CLAIMS-DEV-03-DEMAND-SUMMARY-LEGAL-PI",
+      "origin": "NEW_AIAA_DEV_CLAIMS_TOOL",
+      "title": "Demand Summary Engine (Legal PI Demand, Medical Specials & Stowers Package Analyzer)",
+      "priceLabel": "$99 / 10-Demand Pack (AIAgentAngel.com/dev)",
+      "priceUsd": 99,
+      "buyer_segment": "Texas PI Pre-Litigation Law Firms, Carrier BI Desk Adjusters & TPA Litigation Supervisors",
+      "category": "Legal PI & Carrier Bodily Injury Demand Tool",
+      "summary": "Summarizes multi-page Legal PI Demand & Texas Stowers packages into an executive Demand Evaluation Matrix: itemizes medical specials (billed vs. paid/incurred under Tex. Civ. Prac. & Rem. Code §41.0105), flags treatment gaps >10 days, maps ICD-10/CPT chronologies, and computes comparative liability & reserve ranges.",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Total Billed Medical Specials in Demand Package ($)",
+          "defaultVal": 48500
+        },
+        {
+          "id": "inp2",
+          "label": "Paid / Incurred / Usual & Customary Medical Offset (%)",
+          "defaultVal": 42
+        },
+        {
+          "id": "inp3",
+          "label": "Documented Lost Wages & Out-of-Pocket Specials ($)",
+          "defaultVal": 6400
+        },
+        {
+          "id": "inp4",
+          "label": "Unexplained Treatment Gap Days Flagged (Days)",
+          "defaultVal": 14
+        },
+        {
+          "id": "inp5",
+          "label": "Assumed Claimant Comparative Fault (%) [0-50%]",
+          "defaultVal": 15
+        }
+      ],
+      "presets": [
+        {
+          "name": "Rear-End Commercial Box Truck BI Demand (Clear Liability, 3T MRI Herniation)",
+          "vals": [
+            84000,
+            35,
+            11200,
+            3,
+            0
+          ],
+          "note": "Stowers Deadline Active: 0% insured comparative fault, immediate ER + Ortho continuity, commercial policy limits exposure."
+        },
+        {
+          "name": "Disputed Intersection BI Demand (14-Day Treatment Gap + 15% Shared Fault)",
+          "vals": [
+            48500,
+            42,
+            6400,
+            14,
+            15
+          ],
+          "note": "Flags 14-day gap between crash and first chiro visit; applies §41.0105 paid-vs-incurred reduction and 15% comparative offset."
+        },
+        {
+          "name": "Minor Bumper Scuff with Inflated LOP Specials (Red-Flag Defense Review)",
+          "vals": [
+            36000,
+            58,
+            1200,
+            24,
+            30
+          ],
+          "note": "Flags 24-day treatment gap, minimal PD crush on Axi diagram, and high LOP markup vs Medicare benchmark."
+        }
+      ],
+      "calcMode": "DEMAND_SUMMARY",
+      "artifact_checksum": "d2cfadef3e8e8690d420b1e76dcf53184146d8909f8021878a4d9566e9eec18a",
+      "package_folder": "C:\\Users\\17549\\antigravity\\DHV CORP\\Series_C\\02_Production_Apps\\aiagentangel-com\\dev\\packages\\CLAIMS-DEV-03-DEMAND-SUMMARY-LEGAL-PI"
+    },
+    {
+      "sku_id": "CLAIMS-DEV-04-TOTAL-LOSS-ACV-SALVAGE",
+      "origin": "NEW_AIAA_DEV_CLAIMS_TOOL",
+      "title": "Total Loss ACV / Salvage Review & >20-Day Tow Storage Interception Auditor",
+      "priceLabel": "$79 Standalone Tool / Pack (AIAgentAngel.com/dev)",
+      "priceUsd": 79,
+      "buyer_segment": "Auto Physical Damage (APD) Desk Adjusters, Total Loss Specialists & TPA Fleet Managers",
+      "category": "Auto Total Loss, ACV & Salvage Triage",
+      "summary": "Evaluates Day-1 Total Loss threshold (Repair Estimate + Expected Supplement vs. Pre-Loss ACV & Salvage Bid), routes non-drivable vehicles to Copart/IAA vs. Shop-of-Choice, and intercepts >20-Day tow yard storage accrual ($65–$125/day leakage).",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Pre-Loss Actual Cash Value (ACV) of Vehicle ($)",
+          "defaultVal": 24500
+        },
+        {
+          "id": "inp2",
+          "label": "Initial Repair Estimate + Hidden Supplement Reserve ($)",
+          "defaultVal": 19200
+        },
+        {
+          "id": "inp3",
+          "label": "Estimated Gross Salvage Recovery Bid (Copart/IAA) ($)",
+          "defaultVal": 5800
+        },
+        {
+          "id": "inp4",
+          "label": "Current Days in Tow Storage Yard (Flag >20 Days)",
+          "defaultVal": 23
+        },
+        {
+          "id": "inp5",
+          "label": "Daily Tow Yard Storage + Admin Fee Rate ($/Day)",
+          "defaultVal": 85
+        }
+      ],
+      "presets": [
+        {
+          "name": "Day-1 Likely Total Loss + >20-Day Tow Yard Storage Alert (Immediate Copart Move)",
+          "vals": [
+            24500,
+            19200,
+            5800,
+            23,
+            85
+          ],
+          "note": "Repair ($19,200) + Salvage ($5,800) = $25,000 > ACV ($24,500) -> Economic Total Loss! Day 23 triggers >20-Day Tow Storage Red Flag."
+        },
+        {
+          "name": "Repairable Shop-of-Choice Claim (Drivable, 0 Tow Storage Days)",
+          "vals": [
+            31000,
+            6800,
+            8200,
+            0,
+            75
+          ],
+          "note": "Repair is 21.9% of ACV; route directly to insured Shop-of-Choice with photo estimate."
+        },
+        {
+          "name": "EV High-Voltage Battery / Airbag Deployment Total Loss (DM-007 Flatbed Rule)",
+          "vals": [
+            42000,
+            34500,
+            9500,
+            12,
+            110
+          ],
+          "note": "Airbag deployment + HV battery pack damage triggers immediate Day-1 Total Loss and flatbed isolation."
+        }
+      ],
+      "calcMode": "TOTAL_LOSS_SALVAGE",
+      "artifact_checksum": "70ad4c53f096f0a56a268c00de65b0239e990fbc956195e02ada433f2a1ac7b1",
+      "package_folder": "C:\\Users\\17549\\antigravity\\DHV CORP\\Series_C\\02_Production_Apps\\aiagentangel-com\\dev\\packages\\CLAIMS-DEV-04-TOTAL-LOSS-ACV-SALVAGE"
+    },
+    {
+      "sku_id": "CLAIMS-DEV-05-SUBROGATION-20-TO-50-FAULT",
+      "origin": "NEW_AIAA_DEV_CLAIMS_TOOL",
+      "title": "Subrogation Potential Review (Less Than 50% But 20%+ Fault Uncaught Subro Recovery)",
+      "priceLabel": "$89 Subrogation Recovery Pack (AIAgentAngel.com/dev)",
+      "priceUsd": 89,
+      "buyer_segment": "Carrier Subrogation Units, TPA Recovery Supervisors & Claims Audit Directors",
+      "category": "Comparative Fault Subrogation Recovery",
+      "summary": "Catches the #1 missed subrogation band in P&C claims: files where our insured has LESS than 50% fault (eligible for recovery under 50%/51% Modified Comparative Negligence) but MORE than 20%+ shared fault—where desk adjusters routinely close the file without pursuing the 51%–80% adverse recovery.",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Monthly Closed/Open Collision & Property Claims Reviewed",
+          "defaultVal": 450
+        },
+        {
+          "id": "inp2",
+          "label": "Claims Falling in 20% to 49% Insured Fault Band (Uncaught Subro)",
+          "defaultVal": 28
+        },
+        {
+          "id": "inp3",
+          "label": "Average Paid Indemnity + Insured Deductible per Claim ($)",
+          "defaultVal": 11400
+        },
+        {
+          "id": "inp4",
+          "label": "Average Insured Comparative Fault in Band (%) [20% to 49%]",
+          "defaultVal": 30
+        },
+        {
+          "id": "inp5",
+          "label": "Assumed Arbitration / Adverse Carrier Collection Rate (%)",
+          "defaultVal": 65
+        }
+      ],
+      "presets": [
+        {
+          "name": "30% Insured / 70% Adverse Intersection Merge (Uncaught 70% Proportional Subro)",
+          "vals": [
+            450,
+            28,
+            11400,
+            30,
+            65
+          ],
+          "note": "Insured is 30% at fault (<50% bar). Adverse carrier owes 70% of $11,400 ($7,980/claim) before collection factor!"
+        },
+        {
+          "name": "40% Insured / 60% Adverse Parking Lot Dual-Backing (Uncaught 60% Subro)",
+          "vals": [
+            300,
+            22,
+            6800,
+            40,
+            60
+          ],
+          "note": "Insured is 40% at fault (<50% bar). Recovers 60% proportional indemnity + 60% of insured deductible."
+        },
+        {
+          "name": "25% Insured / 75% Adverse Commercial Lane Change (High-Severity Fleet Subro)",
+          "vals": [
+            180,
+            15,
+            24500,
+            25,
+            72
+          ],
+          "note": "Insured is 25% at fault; 75% adverse fault yields $18,375 gross recoverable subrogation per file."
+        }
+      ],
+      "calcMode": "SUBROGATION_20_50",
+      "artifact_checksum": "2ba4695c401979bbaac97cb11b5f582563ae0726b41a34c95cfaffdbe505feb0",
+      "package_folder": "C:\\Users\\17549\\antigravity\\DHV CORP\\Series_C\\02_Production_Apps\\aiagentangel-com\\dev\\packages\\CLAIMS-DEV-05-SUBROGATION-20-TO-50-FAULT"
+    },
+    {
+      "sku_id": "CLAIMS-DEV-06-MEDICAL-CODING-PDF-SCAN",
+      "origin": "NEW_AIAA_DEV_CLAIMS_TOOL",
+      "title": "Medical Coding — PDF Scan & Structured Data Entry (ICD-10 / CPT / CMS-1500 / UB-04)",
+      "priceLabel": "$99 Medical Coding & Bill Audit Pack (AIAgentAngel.com/dev)",
+      "priceUsd": 99,
+      "buyer_segment": "PIP / MedPay / BI Claims Examiners, Nurse Reviewers, TPAs & PI Pre-Litigation Paralegals",
+      "category": "Medical Bill & Record Extraction",
+      "summary": "Scans and structures raw medical PDF packets (CMS-1500, UB-04, ER charts, 3T MRI radiology reports, chiro SOAP notes) into clean ICD-10 diagnosis codes, CPT/HCPCS procedure lines, modifiers, fee-schedule benchmarks, and duplicate/unbundled billing alerts—eliminating manual data entry.",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Monthly Medical Packet PDFs / Bills Processed",
+          "defaultVal": 320
+        },
+        {
+          "id": "inp2",
+          "label": "Average Line Items (ICD-10 / CPT Codes) per Packet",
+          "defaultVal": 38
+        },
+        {
+          "id": "inp3",
+          "label": "Manual Data Entry & Code Verification Minutes per Packet",
+          "defaultVal": 29
+        },
+        {
+          "id": "inp4",
+          "label": "Loaded Medical Examiner / Paralegal Hourly Cost ($)",
+          "defaultVal": 64
+        },
+        {
+          "id": "inp5",
+          "label": "Average Duplicate / Unbundled / Upcoded Charge Caught per Packet ($)",
+          "defaultVal": 410
+        }
+      ],
+      "presets": [
+        {
+          "name": "Auto PIP / MedPay & BI CMS-1500 / UB-04 Batch Extraction",
+          "vals": [
+            320,
+            38,
+            29,
+            64,
+            410
+          ],
+          "note": "Extracts Date of Service, NPI, ICD-10 (S13.4XXA, M54.12), CPT (99284, 72141, 97110), Modifier -25/-59, and Usual & Customary delta."
+        },
+        {
+          "name": "Texas PI Law Firm Pre-Litigation Medical Chronology & Specials Builder",
+          "vals": [
+            150,
+            52,
+            42,
+            68,
+            280
+          ],
+          "note": "Auto-builds chronological treatment table from ER, Ortho, Pain Mgmt, and Chiro PDFs with zero manual typing."
+        }
+      ],
+      "calcMode": "MEDICAL_CODING",
+      "artifact_checksum": "5522fc7f61aa4db52ca510bdab45b7868820d925911bfab72322ec57cee13e40",
+      "package_folder": "C:\\Users\\17549\\antigravity\\DHV CORP\\Series_C\\02_Production_Apps\\aiagentangel-com\\dev\\packages\\CLAIMS-DEV-06-MEDICAL-CODING-PDF-SCAN"
+    },
+    {
+      "sku_id": "CLAIMS-DEV-07-CLAIMS-CREATION-ACORD-LOR-DEMAND",
+      "origin": "NEW_AIAA_DEV_CLAIMS_TOOL",
+      "title": "Claims Creation Entry from ACORD Forms / Attorney Mail (LOR) / FNOL-as-Demand",
+      "priceLabel": "$89 Non-Voice Claim Creation Pack (AIAgentAngel.com/dev)",
+      "priceUsd": 89,
+      "buyer_segment": "Insurance Carriers, TPAs, MGAs & Claims Mailroom / Intake Operations",
+      "category": "Automated Document-to-Claim Creation",
+      "summary": "Automates new claim shell creation when First Notice of Loss arrives via document rather than phone: (1) Agent/Broker ACORD 1/2/125/126 PDFs, (2) Attorney Letter of Representation (LOR) mail, and (3) FNOL-as-Demand (where an attorney submits a full Demand Package as the Carrier’s very first notice of the claim).",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Monthly Non-Voice Claims (ACORD PDFs + Attorney LORs + FNOL-as-Demand)",
+          "defaultVal": 540
+        },
+        {
+          "id": "inp2",
+          "label": "Share Arriving as Attorney LOR or FNOL-as-Demand (%)",
+          "defaultVal": 24
+        },
+        {
+          "id": "inp3",
+          "label": "Manual Claim Shell Setup & Policy-Match Minutes per Document",
+          "defaultVal": 19
+        },
+        {
+          "id": "inp4",
+          "label": "Loaded Intake / Claims Processor Hourly Cost ($)",
+          "defaultVal": 52
+        },
+        {
+          "id": "inp5",
+          "label": "Statutory TX §542.055 / Stowers Late-Acknowledgment Penalty Risk ($/Miss)",
+          "defaultVal": 2500
+        }
+      ],
+      "presets": [
+        {
+          "name": "Mixed Mailroom Intake: Broker ACORD 2/125 + Attorney LOR + FNOL-as-Demand",
+          "vals": [
+            540,
+            24,
+            19,
+            52,
+            2500
+          ],
+          "note": "Parses ACORD fields, flags Attorney LOR / FNOL-as-Demand on Page 1, stamps Record Type: Preliminary (§4101), and starts §542 15-day clock."
+        },
+        {
+          "name": "FNOL-as-Demand Surge Triage (First Notice Is a Time-Limited Policy Limits Demand)",
+          "vals": [
+            120,
+            100,
+            38,
+            68,
+            4500
+          ],
+          "note": "Immediately extracts demand expiration date, policy number, date of loss, and medical specials so Stowers deadlines are never buried in mailroom queues."
+        }
+      ],
+      "calcMode": "CLAIMS_CREATION",
+      "artifact_checksum": "af4ed8b2773af02a43d9e1cf6efc0acd7d382b72f4429775f64e9255558015e2",
+      "package_folder": "C:\\Users\\17549\\antigravity\\DHV CORP\\Series_C\\02_Production_Apps\\aiagentangel-com\\dev\\packages\\CLAIMS-DEV-07-CLAIMS-CREATION-ACORD-LOR-DEMAND"
+    },
+    {
+      "sku_id": "CLAIMS-DEV-08-HOLISTIC-FILE-DIAGRAM-10PACK",
+      "origin": "NEW_AIAA_DEV_CLAIMS_TOOL (10-FILE PILOT TEST PACK)",
+      "title": "Holistic File Review & True-Scale \"Axi\" Collision Diagram — Pack of 10 Claims for Testing",
+      "priceLabel": "$149 — Pack of 10 Claims for Testing (AIAgentAngel.com/dev)",
+      "priceUsd": 149,
+      "buyer_segment": "Carrier Claims VPs, TPA Operations Directors, SIU Leaders & IA Firms Evaluating AIAgentAngel.com",
+      "category": "10-Claim Pilot Evaluation Bundle",
+      "summary": "Low-friction \"Pack of 10 Claims\" test bundle allowing any Carrier or TPA to test the full 152-Rule Holistic File Review (Documented-vs-Heard audio vs. written file audit, Two-Call Contradiction Matrix, 5-Photo EXIF/NOAA radar swath verification, and True-Scale SVG Vehicle Collision \"Axi\" Diagram) on 10 claim files before signing an annual agreement.",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Pilot Test Pack Size (Claims Included in Test Pack)",
+          "defaultVal": 10
+        },
+        {
+          "id": "inp2",
+          "label": "Files with Spoken-vs-Written Audio/Note Discrepancies Caught (0-10)",
+          "defaultVal": 4
+        },
+        {
+          "id": "inp3",
+          "label": "Files with Two-Call Contradictions or Uncaught 20%-49% Subro (0-10)",
+          "defaultVal": 3
+        },
+        {
+          "id": "inp4",
+          "label": "Files with >20-Day Tow Storage or Day-1 Total Loss Caught (0-10)",
+          "defaultVal": 2
+        },
+        {
+          "id": "inp5",
+          "label": "Average Leakage / Rework Saved per Flagged Claim File ($)",
+          "defaultVal": 1850
+        }
+      ],
+      "presets": [
+        {
+          "name": "Standard 10-Claim Carrier / TPA Pilot Test Pack (Auto + Property Mix)",
+          "vals": [
+            10,
+            4,
+            3,
+            2,
+            1850
+          ],
+          "note": "Includes 10 full 152-Rule Holistic File Reviews + 10 True-Scale SVG \"Axi\" Collision Diagrams + 100% credit toward AIAgentAngel.com subscription."
+        },
+        {
+          "name": "Commercial Trucking & Heavy Fleet 10-Claim Test Pack",
+          "vals": [
+            10,
+            5,
+            4,
+            3,
+            3400
+          ],
+          "note": "Audits 10 commercial fleet files across USDOT/Trailer VINs, ELD/Dashcam sync, and multi-vehicle Axi vector diagrams."
+        }
+      ],
+      "calcMode": "HOLISTIC_10PACK",
+      "artifact_checksum": "e5936ae964a3467b3adcdbdf4a7c506b6f8236d3dfc73d1c6b74dd4c7b50f89a",
+      "package_folder": "C:\\Users\\17549\\antigravity\\DHV CORP\\Series_C\\02_Production_Apps\\aiagentangel-com\\dev\\packages\\CLAIMS-DEV-08-HOLISTIC-FILE-DIAGRAM-10PACK"
+    },
+    {
+      "sku_id": "CLAIMS-DEV-09-PREPAY-QA-RESERVE-COMPLIANCE",
+      "rank": 1,
+      "phaseNumber": 4,
+      "phaseName": "Phase 4: Quality Assurance (QA) & Compliance",
+      "conversionScore": 94,
+      "origin": "PC_LIFECYCLE_RANK_1_PHASE_4",
+      "title": "Pre-Payment QA, Unfair Settlement Practices (TX Ch. 542) & Reserve Adequacy Auditor",
+      "priceLabel": "$99 Pre-Pay QA Pack (AIAgentAngel.com/dev)",
+      "priceUsd": 99,
+      "buyer_segment": "VP of Claims, Risk & Compliance Directors & TPA QA Supervisors",
+      "category": "Phase 4 · Pre-Payment QA & Statutory Compliance",
+      "summary": "Moves carrier/TPA QA from 5% random post-payment call sampling to 100% pre-payment file-note, reserve adequacy, and Unfair Claims Settlement Practices (TX Ch. 541/542) screening prior to payout—directly unlocking AxiRate™ 108/72-CS enterprise contracts.",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Monthly Claims Settled / Payments Released",
+          "defaultVal": 1800
+        },
+        {
+          "id": "inp2",
+          "label": "Current Random Post-Payment Audit Sample (%)",
+          "defaultVal": 5
+        },
+        {
+          "id": "inp3",
+          "label": "Share Missing File Note, Reserve Review or TX Ch. 542 Clock (%)",
+          "defaultVal": 14
+        },
+        {
+          "id": "inp4",
+          "label": "Avg Reserve Inadequacy / Pre-Pay Error Caught per Flagged File ($)",
+          "defaultVal": 1450
+        },
+        {
+          "id": "inp5",
+          "label": "Statutory Late-Pay / Unfair Practice Penalty Exposure ($/Miss)",
+          "defaultVal": 2200
+        }
+      ],
+      "presets": [
+        {
+          "name": "Carrier Auto & BI Pre-Payment QA Gate (5% Sample -> 100% Screening)",
+          "vals": [
+            1800,
+            5,
+            14,
+            1450,
+            2200
+          ],
+          "note": "Audits 100% of pending payouts against file notes, TX Ch. 542 clocks, and reserve adequacy before check/ACH release."
+        },
+        {
+          "name": "TPA Multi-Carrier Client SLA & Reserve Authority Gate",
+          "vals": [
+            1100,
+            4,
+            12,
+            1650,
+            2500
+          ],
+          "note": "Catches carrier-specific SIR/reserve breaches and missing adjuster notes before quarterly carrier client audits."
+        },
+        {
+          "name": "CAT Surge Pre-Pay & Unfair Settlement Shield",
+          "vals": [
+            3200,
+            3,
+            18,
+            1300,
+            2800
+          ],
+          "note": "Protects storm surge portfolios from missed 15-day acknowledgment/payment deadlines under TX Ins. Code Ch. 542."
+        }
+      ],
+      "calcMode": "PREPAY_QA_RESERVE",
+      "artifact_checksum": "46864b50a77c409f8bb042c54e660b01434c530c56dfe3390186ead8c7a075d3",
+      "package_folder": "C:\\Users\\17549\\antigravity\\DHV CORP\\Series_C\\02_Production_Apps\\aiagentangel-com\\dev\\packages\\CLAIMS-DEV-09-PREPAY-QA-RESERVE-COMPLIANCE"
+    },
+    {
+      "sku_id": "CLAIMS-DEV-10-TRIAGE-EXPOSURE-AUTO-ASSIGN",
+      "rank": 2,
+      "phaseNumber": 2,
+      "phaseName": "Phase 2: Triage, Data Entry & Coding",
+      "conversionScore": 91,
+      "origin": "PC_LIFECYCLE_RANK_2_PHASE_2",
+      "title": "FNOL Triage, Policy Matching, Exposure Creation & Preliminary ICD-10/CPT Router",
+      "priceLabel": "$89 Triage & Coding Pack (AIAgentAngel.com/dev)",
+      "priceUsd": 89,
+      "buyer_segment": "Central Operations Directors, FNOL Intake Leaders & Multi-Line TPAs",
+      "category": "Phase 2 · Triage, Data Entry & Exposure Coding",
+      "summary": "Extracts unstructured FNOL narratives, matches policies, creates preliminary exposures, applies initial ICD-10/CPT/legal loss codes, and routes ambiguous injury descriptions to human nurse review—pairing directly with live Voice FNOL (+1-469-916-6767).",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Monthly FNOLs & Central Ops Intake Claims Processed",
+          "defaultVal": 4200
+        },
+        {
+          "id": "inp2",
+          "label": "Share Requiring Manual Policy Match, Exposure & Code Entry (%)",
+          "defaultVal": 68
+        },
+        {
+          "id": "inp3",
+          "label": "Manual Triage, Data Entry & Coding Minutes per Claim",
+          "defaultVal": 18
+        },
+        {
+          "id": "inp4",
+          "label": "Loaded Central Ops / Intake Specialist Hourly Cost ($)",
+          "defaultVal": 46
+        },
+        {
+          "id": "inp5",
+          "label": "Share Correctly Isolated to Nurse / Complex Adjuster HITL (%)",
+          "defaultVal": 16
+        }
+      ],
+      "presets": [
+        {
+          "name": "Carrier Central Operations FNOL-to-Exposure Triage",
+          "vals": [
+            4200,
+            68,
+            18,
+            46,
+            16
+          ],
+          "note": "Automates 84% of clean policy matches and exposure shells while routing ambiguous injury claims to nurse HITL."
+        },
+        {
+          "name": "Auto PIP / BI Exposure & Preliminary ICD-10/CPT Coding",
+          "vals": [
+            2100,
+            85,
+            24,
+            52,
+            22
+          ],
+          "note": "Extracts injury mechanisms, pre-codes ICD-10/CPT starters (Preliminary §4101), and prevents misrouted severity."
+        },
+        {
+          "name": "TPA High-Speed Multi-Carrier Auto-Assignment Engine",
+          "vals": [
+            3000,
+            74,
+            16,
+            48,
+            14
+          ],
+          "note": "Routes exposures by severity, jurisdiction, and carrier SLA cap with zero manual Central Ops copy-pasting."
+        }
+      ],
+      "calcMode": "TRIAGE_EXPOSURE",
+      "artifact_checksum": "6332ff04eb5065ff9de9cda8bd26d2d8cfe1a742acb1b6bb34ab27f78c9d4410",
+      "package_folder": "C:\\Users\\17549\\antigravity\\DHV CORP\\Series_C\\02_Production_Apps\\aiagentangel-com\\dev\\packages\\CLAIMS-DEV-10-TRIAGE-EXPOSURE-AUTO-ASSIGN"
+    },
+    {
+      "sku_id": "CLAIMS-DEV-11-PPO-BILL-SCRUBBER-ESTIMATE-SIU",
+      "rank": 3,
+      "phaseNumber": 3,
+      "phaseName": "Phase 3: Investigation, Adjustment & Adjudication",
+      "conversionScore": 86,
+      "origin": "PC_LIFECYCLE_RANK_3_PHASE_3",
+      "title": "Preliminary Medical Bill Scrubber (PPO Repricing), CCC/Xactimate Variance & SIU Scorer",
+      "priceLabel": "$129 Leakage & SIU Pack (AIAgentAngel.com/dev)",
+      "priceUsd": 129,
+      "buyer_segment": "Claims Adjusting VPs, SIU Directors, Medical Audit Units & APD Managers",
+      "category": "Phase 3 · Bill Scrubbing, Estimate Audit & SIU",
+      "summary": "Delivers hard-dollar indemnity savings by flagging PPO repricing deltas, duplicate/unbundled CPTs, Mitchell/CCC/Xactimate estimate anomalies, and ISO/telematics SIU fraud indicators—strictly stamped Record Type: Preliminary so licensed adjusters own all adjudication.",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Monthly Medical Bills & Repair Estimates Reviewed (CCC/Xactimate)",
+          "defaultVal": 2400
+        },
+        {
+          "id": "inp2",
+          "label": "Average Billed Medical / Repair Estimate Value per File ($)",
+          "defaultVal": 6400
+        },
+        {
+          "id": "inp3",
+          "label": "PPO Repricing, Duplicate CPT & Estimate Variance Caught (%)",
+          "defaultVal": 11
+        },
+        {
+          "id": "inp4",
+          "label": "Share Flagged to Licensed SIU / Field Inspection HITL (%)",
+          "defaultVal": 7
+        },
+        {
+          "id": "inp5",
+          "label": "Average Severity Prevented per Verified SIU Contradiction ($)",
+          "defaultVal": 9200
+        }
+      ],
+      "presets": [
+        {
+          "name": "Auto PIP/BI Medical Bill Scrubber + PPO Repricing Audit",
+          "vals": [
+            2400,
+            6400,
+            11,
+            7,
+            9200
+          ],
+          "note": "Flags duplicate CPTs, unbundling, and PPO variance as Preliminary §4101 findings for licensed nurse/adjuster review."
+        },
+        {
+          "name": "APD Mitchell / CCC ONE Supplement & Telematics SIU Scorer",
+          "vals": [
+            3100,
+            5200,
+            9,
+            6,
+            8400
+          ],
+          "note": "Cross-checks repair line items against impact vector kinematics and telematics telemetry before supplement approval."
+        },
+        {
+          "name": "CAT Property Xactimate Line-Item & Swath Fraud Triage",
+          "vals": [
+            1600,
+            14800,
+            8,
+            9,
+            13500
+          ],
+          "note": "Compares Xactimate roof/interior line items against NOAA hail swath and photo EXIF metadata prior to field dispatch."
+        }
+      ],
+      "calcMode": "PPO_ESTIMATE_SIU",
+      "artifact_checksum": "e4c02eb8491f4874c3cdf1372c1e10709bf4b4e2308609e9f306c92ef2378e83",
+      "package_folder": "C:\\Users\\17549\\antigravity\\DHV CORP\\Series_C\\02_Production_Apps\\aiagentangel-com\\dev\\packages\\CLAIMS-DEV-11-PPO-BILL-SCRUBBER-ESTIMATE-SIU"
+    },
+    {
+      "sku_id": "CLAIMS-DEV-12-MAILROOM-OCR-DMS-CLASSIFIER",
+      "rank": 4,
+      "phaseNumber": 1,
+      "phaseName": "Phase 1: Intake & Mailroom",
+      "conversionScore": 82,
+      "origin": "PC_LIFECYCLE_RANK_4_PHASE_1",
+      "title": "Omnichannel Mailroom OCR/ICR Classifier, Subpoena Gate & Guidewire/Duck Creek DMS Router",
+      "priceLabel": "$89 Mailroom IDP Pack (AIAgentAngel.com/dev)",
+      "priceUsd": 89,
+      "buyer_segment": "Claims Operations VPs, Mail Services Directors & Core-Systems Integration Leads",
+      "category": "Phase 1 · Digital Mailroom, OCR/ICR & DMS Ingestion",
+      "summary": "Handles the 500,000–1,000,000 annual inbound document tsunami across physical mail scans, fax, email, and portals—auto-classifying documents for Guidewire/Duck Creek DMS while routing damaged paper, torn checks, and wet-signature subpoenas to local mailroom HITL.",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Monthly Inbound Mailroom Pages & Digital Attachments",
+          "defaultVal": 65000
+        },
+        {
+          "id": "inp2",
+          "label": "Share Requiring Manual Classification, Indexing or Re-Scan (%)",
+          "defaultVal": 44
+        },
+        {
+          "id": "inp3",
+          "label": "Manual Sort, Index & DMS Keying Seconds per Document",
+          "defaultVal": 42
+        },
+        {
+          "id": "inp4",
+          "label": "Loaded Mail Services / Intake Operations Hourly Cost ($)",
+          "defaultVal": 38
+        },
+        {
+          "id": "inp5",
+          "label": "Local Mailroom HITL Queue (Wet/Torn/Subpoena/Physical) (%)",
+          "defaultVal": 4
+        }
+      ],
+      "presets": [
+        {
+          "name": "Mid-Sized Carrier (100,000 Claims/Yr = ~65,000 Docs/Month)",
+          "vals": [
+            65000,
+            44,
+            42,
+            38,
+            4
+          ],
+          "note": "Eliminates manual mailroom indexing across 96% of clean docs while isolating 4% wet/mutilated/subpoena items to local clerks."
+        },
+        {
+          "name": "National TPA Multi-Channel Fax, Portal & Lockbox Mailroom",
+          "vals": [
+            120000,
+            52,
+            48,
+            40,
+            5
+          ],
+          "note": "Normalizes mixed fax/email/scan batches into Guidewire ClaimCenter & Duck Creek DMS schemas with confidence gating."
+        },
+        {
+          "name": "Legal Subpoena, Affidavit & Physical Check Priority Queue",
+          "vals": [
+            18000,
+            65,
+            55,
+            44,
+            12
+          ],
+          "note": "Prevents buried time-sensitive legal subpoenas and flags torn/mutilated mailroom checks for local supervisor verification."
+        }
+      ],
+      "calcMode": "MAILROOM_OCR_DMS",
+      "artifact_checksum": "c6c4a3461ce315b9b791805d825ed8ff98d82422d6fbbc93120407d60ae0f354",
+      "package_folder": "C:\\Users\\17549\\antigravity\\DHV CORP\\Series_C\\02_Production_Apps\\aiagentangel-com\\dev\\packages\\CLAIMS-DEV-12-MAILROOM-OCR-DMS-CLASSIFIER"
+    },
+    {
+      "sku_id": "CLAIMS-DEV-13-RETURNED-CHECKS-ESCHEATMENT",
+      "rank": 5,
+      "phaseNumber": 6,
+      "phaseName": "Phase 6: Returned Checks & Escheatment",
+      "conversionScore": 78,
+      "origin": "PC_LIFECYCLE_RANK_5_PHASE_6",
+      "title": "Returned Check Skip-Tracer, Stale-Date Tracker & 50-State NAUPA Escheatment Engine",
+      "priceLabel": "$119 Escheatment Compliance Pack (AIAgentAngel.com/dev)",
+      "priceUsd": 119,
+      "buyer_segment": "Carrier Controllers, Unclaimed Property Managers, Finance VPs & Compliance Officers",
+      "category": "Phase 6 · Returned Checks, Skip-Trace & Escheatment",
+      "summary": "Ingests stale-dated (>90d) and USPS Return-to-Sender check registers from CSV, automates state-by-state dormancy tracking and NAUPA II unclaimed-property batches, triggers AIAgentAngel.com voice/SMS skip-tracing, and flags deceased/probate/bankrupt estates for local handling.",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Uncashed Stale-Dated (>90d) & USPS Returned Checks on Register",
+          "defaultVal": 640
+        },
+        {
+          "id": "inp2",
+          "label": "Average Face Value per Uncashed Claim / Vendor Check ($)",
+          "defaultVal": 780
+        },
+        {
+          "id": "inp3",
+          "label": "Automated Skip-Trace + Voice/SMS Payee Re-Issue Rate (%)",
+          "defaultVal": 58
+        },
+        {
+          "id": "inp4",
+          "label": "Manual Research & State NAUPA Filing Hours Saved per Month",
+          "defaultVal": 95
+        },
+        {
+          "id": "inp5",
+          "label": "Annual State Unclaimed-Property Audit Penalty Exposure ($/Yr)",
+          "defaultVal": 85000
+        }
+      ],
+      "presets": [
+        {
+          "name": "Carrier Stale-Dated (>90d) & Return-to-Sender Check Register",
+          "vals": [
+            640,
+            780,
+            58,
+            95,
+            85000
+          ],
+          "note": "Tracks TX/CA/NY/DE/FL dormancy clocks, clears 58% via skip-trace + SMS/voice re-issue, and isolates probate/deceased files."
+        },
+        {
+          "name": "Multi-State TPA Pre-Escheatment Due-Diligence & NAUPA Batch",
+          "vals": [
+            1450,
+            620,
+            62,
+            160,
+            140000
+          ],
+          "note": "Automates 60–120 day statutory due-diligence letters and generates clean 50-state NAUPA II unclaimed property schedules."
+        },
+        {
+          "name": "Probate, Deceased Claimant & Dissolved Vendor HITL Queue",
+          "vals": [
+            210,
+            2400,
+            35,
+            70,
+            65000
+          ],
+          "note": "Separates high-value deceased/probate/bankruptcy checks into an auditable local legal/compliance HITL exception queue."
+        }
+      ],
+      "calcMode": "ESCHEATMENT_CHECKS",
+      "artifact_checksum": "395a0f9daf5d17aef5eaf17922fcb1e5291ab2d4eeae3684fb0e2a6a8ea372c3",
+      "package_folder": "C:\\Users\\17549\\antigravity\\DHV CORP\\Series_C\\02_Production_Apps\\aiagentangel-com\\dev\\packages\\CLAIMS-DEV-13-RETURNED-CHECKS-ESCHEATMENT"
+    },
+    {
+      "sku_id": "CLAIMS-DEV-14-DISBURSEMENT-OFAC-POSITIVE-PAY",
+      "rank": 6,
+      "phaseNumber": 5,
+      "phaseName": "Phase 5: Financial Disbursement & Payment Processing",
+      "conversionScore": 68,
+      "origin": "PC_LIFECYCLE_RANK_6_PHASE_5",
+      "title": "Pre-Disbursement OFAC/Sanctions Payee Screener, Lienholder Guard & Positive-Pay Reconciler",
+      "priceLabel": "$99 Treasury Pre-Flight Pack (AIAgentAngel.com/dev)",
+      "priceUsd": 99,
+      "buyer_segment": "Claims Treasury Managers, Accounting Controllers & Payment Operations Leads",
+      "category": "Phase 5 · Pre-Disbursement OFAC, Lien & Positive Pay",
+      "summary": "Validates payment batches prior to check print, ACH/EFT, or virtual card release—screening OFAC/Sanctions lists, checking lienholder/co-payee & W-9 alignment, reconciling Positive-Pay exceptions, and routing disputed bank changes or emergency manual checks to local dual-auth.",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Monthly Claims Disbursements (Check, ACH/EFT, Virtual Card)",
+          "defaultVal": 4800
+        },
+        {
+          "id": "inp2",
+          "label": "Share Triggering OFAC, Lienholder, W-9 or Positive-Pay Check (%)",
+          "defaultVal": 6
+        },
+        {
+          "id": "inp3",
+          "label": "Manual Treasury Reconciliation & Call-Back Minutes per Exception",
+          "defaultVal": 21
+        },
+        {
+          "id": "inp4",
+          "label": "Loaded Treasury / Claims Accounting Hourly Cost ($)",
+          "defaultVal": 58
+        },
+        {
+          "id": "inp5",
+          "label": "Prevented Wrong-Payee / Duplicate ACH / Fraud Loss per Catch ($)",
+          "defaultVal": 2900
+        }
+      ],
+      "presets": [
+        {
+          "name": "Carrier Treasury Positive-Pay & OFAC Pre-Disbursement Gate",
+          "vals": [
+            4800,
+            6,
+            21,
+            58,
+            2900
+          ],
+          "note": "Screens payees against OFAC SDN lists and reconciles ERP positive-pay exceptions before releasing ACH/check batches."
+        },
+        {
+          "name": "Auto Total Loss Lienholder / Co-Payee & W-9 Alignment Audit",
+          "vals": [
+            2200,
+            9,
+            26,
+            60,
+            4200
+          ],
+          "note": "Prevents single-payee settlement checks on financed vehicles and flags missing vendor W-9/TIN records pre-payout."
+        },
+        {
+          "name": "Bank-Change Wire Fraud & Dual-Auth Manual Check Exception Queue",
+          "vals": [
+            950,
+            12,
+            32,
+            66,
+            7500
+          ],
+          "note": "Locks disputed ACH bank-detail changes and emergency certified checks for local dual-authorization treasury sign-off."
+        }
+      ],
+      "calcMode": "DISBURSEMENT_OFAC",
+      "artifact_checksum": "8d7e5d01deaa80f37392625839708e7623a4e3f377a08031f76042d69e5d3075",
+      "package_folder": "C:\\Users\\17549\\antigravity\\DHV CORP\\Series_C\\02_Production_Apps\\aiagentangel-com\\dev\\packages\\CLAIMS-DEV-14-DISBURSEMENT-OFAC-POSITIVE-PAY"
+    }
+  ]
+}

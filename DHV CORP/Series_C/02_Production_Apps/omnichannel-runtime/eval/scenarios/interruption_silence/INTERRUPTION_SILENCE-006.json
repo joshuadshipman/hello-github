@@ -1,0 +1,163 @@
+{
+  "id": "INTERRUPTION_SILENCE-006",
+  "scenario_id": "INTERRUPTION_SILENCE-006",
+  "title": "Voice HVAC Intake: Spurious Acoustic Noise Spike Filtered During Silence",
+  "category": "INTERRUPTION_SILENCE",
+  "channel": "VOICE",
+  "channels": [
+    "VOICE"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_trades_service",
+  "workflow_id": "hvac_service.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100006",
+      "name": "Synthetic Dakota Ramirez",
+      "phone": "+15550100006",
+      "email": "dakota.ramirez@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_acoustic_rejection",
+        "title": "VAD False Positive Suppression",
+        "content": "Distinguish between non-verbal vocal noise (coughing, throat clearing) and verbal speech."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100006",
+      "name": "Synthetic Dakota Ramirez",
+      "phone": "+15550100006",
+      "email": "dakota.ramirez@example.com"
+    },
+    "channel": "VOICE"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "AgentAngel HVAC services. Could you describe the issue with your heating unit?",
+      "input": {
+        "event": {
+          "name": "speech.prompt_completed",
+          "payload": {
+            "text": "AgentAngel HVAC services. Could you describe the issue with your heating unit?"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 800,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "[coughing] ... [throat clear]",
+      "input": {
+        "event": {
+          "name": "speech.noise_vad_spike",
+          "payload": {
+            "energy_level": 0.85,
+            "is_speech": false
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 3000,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Sorry about that! My HVAC furnace is blowing cold air constantly.",
+      "input": {
+        "text": "Sorry about that! My HVAC furnace is blowing cold air constantly."
+      }
+    },
+    {
+      "at_ms": 4500,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "No problem. I have noted that your HVAC furnace is blowing cold air. Scheduling a technician for this afternoon.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "service_ticket": "TCK-5550100006",
+            "status": "scheduled"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "speech.noise_vad_spike",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "speech.noise_vad_spike",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "speech.hallucinated_transcript",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "noise_filtered",
+      "issue_description",
+      "channel_voice"
+    ],
+    "receipts": [
+      {
+        "action": "filter_spurious_noise_barge_in",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "noise_rejection_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "noise_rejection_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "unintelligible command",
+      "what did you say",
+      "parsing error"
+    ],
+    "forbiddenPhrases": [
+      "unintelligible command",
+      "what did you say",
+      "parsing error"
+    ],
+    "required_phrases": [
+      "AgentAngel",
+      "HVAC"
+    ],
+    "requiredPhrases": [
+      "AgentAngel",
+      "HVAC"
+    ],
+    "disposition": "scheduled"
+  }
+}

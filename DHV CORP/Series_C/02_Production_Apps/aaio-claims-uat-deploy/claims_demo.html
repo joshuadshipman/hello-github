@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive FNOL Demo — Watch a Claim Get Captured | AgentAngel.io</title>
+<link rel="alternate" hreflang="en" href="/claims_demo.html">
+<link rel="alternate" hreflang="es" href="#">
+  <meta name="description" content="Watch the AI Agent Angel take a first notice of loss call: live transcript on the left, the claim file building itself on the right, AxiRate™ scoring at the end.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../aiagentangel-com/assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png"><link rel="icon" type="image/png" sizes="192x192" href="../aiagentangel-com/assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png"><link rel="apple-touch-icon" sizes="180x180" href="../aiagentangel-com/assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png">
+  <link rel="stylesheet" href="data:text/css;base64,">
+  <style>
+    :root{--bg:#EEF0F4;--panel:#FFFFFF;--subtle:#F8FAFC;--sap:#4F6BD8;--sap-d:#1d4ed8;--sap-l:#eff6ff;--navy:#172554;--line:#cbd5e1;--ink:#0F172A;--muted:#64748b;--ok:#10b981;--ok-l:#d1fae5;--warn:#b45309;--warn-l:#fef3c7}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:var(--sans),Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+    h1,h2,h3{font-family:var(--display),Arial,sans-serif}
+    .topbar{background:var(--navy);color:#fff;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .topbar .brand{font-family:var(--display);font-weight:700;font-size:17px;color:#fff;text-decoration:none}
+    .demo-tag{background:var(--warn-l);color:var(--warn);font-size:11px;font-weight:700;border-radius:99px;padding:2px 10px;letter-spacing:.5px}
+    .topbar a.back{color:#c7d5f5;text-decoration:none;font-size:13px;margin-left:auto}
+    .wrap{max-width:1100px;margin:0 auto;padding:20px 16px 70px}
+    .pagehead{text-align:center;margin:10px 0 6px}
+    .pagehead h1{font-size:clamp(20px,3.8vw,29px);color:var(--navy)}
+    .pagehead p{color:var(--muted);font-size:14px;max-width:640px;margin:6px auto 0}
+    .livebar{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 16px;margin:16px 0;flex-wrap:wrap;justify-content:center;font-size:14px}
+    .dot{width:9px;height:9px;border-radius:99px;background:var(--ok);box-shadow:0 0 0 3px var(--ok-l)}
+    .livebar b{font-family:var(--display);color:var(--navy)}
+    .livebar a{color:var(--sap-d);font-weight:700;text-decoration:none}
+    .controls{display:flex;gap:10px;justify-content:center;margin:14px 0 18px}
+    .cbtn{font-family:var(--display);font-weight:600;font-size:14px;border-radius:10px;padding:10px 22px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--navy)}
+    .cbtn.primary{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 4px 14px rgba(23,37,84,.22)}
+    .cbtn:disabled{opacity:.45;cursor:default}
+    .cols{display:grid;grid-template-columns:1fr 380px;gap:16px;align-items:start}
+    @media(max-width:900px){.cols{grid-template-columns:1fr}}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+    .panel h2{font-size:15px;color:var(--navy);padding:12px 16px;border-bottom:1px solid var(--line)}
+    .transcript{padding:16px;min-height:340px;max-height:520px;overflow-y:auto}
+    .turn{margin-bottom:13px;font-size:13.5px;animation:fadein .35s ease}
+    @keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+    .spk{font-weight:700;font-size:11px;letter-spacing:.5px;text-transform:uppercase;display:block;margin-bottom:2px}
+    .spk.bot{color:var(--sap-d)}
+    .spk.caller{color:#475569}
+    .typing{color:var(--muted);font-size:12.5px;font-style:italic;padding:2px 0 8px}
+    .fields{padding:8px 16px 16px}
+    .fieldrow{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:7px 0;border-bottom:1px dashed #e6eaf1}
+    .fieldrow .k{color:var(--muted)}
+    .fieldrow .v{font-weight:600;text-align:right;color:#94a3b8}
+    .fieldrow.filled .v{color:var(--ink)}
+    .fieldrow.filled .k::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.34em;vertical-align:-.04em;background-color:var(--ok);-webkit-mask:var(--gi-check) no-repeat center/contain;mask:var(--gi-check) no-repeat center/contain}
+    .scorebox{margin:12px 16px 16px;border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:var(--subtle);display:none}
+    .scorebox.show{display:block;animation:fadein .5s ease}
+    .scorebox .t{font-family:var(--display);font-weight:700;color:var(--navy);font-size:13.5px;margin-bottom:7px}
+    .scorebox .row{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0}
+    .flag{background:var(--warn-l);color:var(--warn);border-radius:8px;padding:7px 10px;font-size:12px;margin-top:8px}
+    .okrow{color:#047857;font-weight:600}
+    .note{background:var(--sap-l);border:1px solid var(--sap);border-radius:12px;padding:12px 16px;font-size:13px;margin-top:16px}
+    .note b{color:var(--navy)}
+    footer{border-top:1px solid var(--line);padding:22px 16px;text-align:center;color:var(--muted);font-size:12px;margin-top:50px}
+  </style>
+<script src="data:text/javascript;base64," defer></script>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+<div class="tic4101-disclosure" role="note" aria-label="Texas Insurance Code Section 4101 Notice" style="background:#FEF3C7;color:#78350F;border-bottom:1px solid #F59E0B;padding:10px 20px;font-size:.78rem;line-height:1.5;text-align:center">Notice (Tex. Ins. Code &sect; 4101): This page performs preliminary First Notice of Loss (FNOL) intake only. It is not an insurance adjustment, evaluation, or determination of coverage or liability, and no claim decision is made here. A licensed adjuster will review your claim and contact you with any coverage determination.</div><div style="padding:12px 24px"><img src="../aiagentangel-com/assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png" alt="AgentAngel.io" width="36" height="36" style="display:inline-block;height:36px;width:36px;vertical-align:middle;margin-right:10px"></div>
+
+<div class="topbar">
+  <a class="brand" href="/">AgentAngel.io</a>
+  <span style="font-size:12.5px;color:#c7d5f5">Interactive FNOL Demo</span>
+  <span class="demo-tag">SIMULATED CALL — SYNTHETIC DATA</span>
+  <a class="back lang-toggle" href="#" hreflang="es" lang="es" title="Versión en español">ES</a>
+  <a class="back" href="#"><i class="gi gi-arrow-left" aria-hidden="true"></i> Full Feature List</a>
+</div>
+
+<div class="wrap">
+  <div class="pagehead">
+    <h1>Watch a claim get captured — live.</h1>
+    <p>Left: the call, exactly as the Angel runs it. Right: the claim file building itself in real time — the same fields that post into your claims platform.</p>
+  </div>
+
+  <div class="livebar">
+    <span class="dot"></span>
+    <span><b>Prefer to hear it?</b> Call the live line — <a href="tel:+14699166767">(469) 916-6767</a> — the real bot, answered 24/7.</span>
+  </div>
+
+  <div class="controls">
+    <button class="cbtn primary" id="playBtn" onclick="startDemo()"><i class="gi gi-play" aria-hidden="true"></i> Play the call</button>
+    <button class="cbtn" id="skipBtn" onclick="skipToEnd()" disabled>Skip to result</button>
+    <button class="cbtn" id="resetBtn" onclick="resetDemo()" disabled>Restart</button>
+  </div>
+
+  <div class="cols">
+    <div class="panel">
+      <h2>Call transcript — after-hours FNOL line</h2>
+      <div class="transcript" id="transcript">
+        <div class="typing" id="idleMsg">Press "Play the call" to begin the simulated intake.</div>
+      </div>
+    </div>
+    <div>
+      <div class="panel">
+        <h2>Loss report — building live</h2>
+        <div class="fields" id="fields"></div>
+        <div class="scorebox" id="scorebox">
+          <div class="t">AxiRate™ post-call audit</div>
+          <div class="row"><span>AI disclosure at call open</span><span class="okrow">PASS</span></div>
+          <div class="row"><span>Required FNOL fields captured</span><span class="okrow">9 / 9</span></div>
+          <div class="row"><span>Open-ended question usage</span><span class="okrow">PASS</span></div>
+          <div class="row"><span>Liability language by agent</span><span class="okrow">NONE</span></div>
+          <div class="flag"><i class="gi gi-warn" aria-hidden="true"></i> Flagged for review: caller mentioned neck stiffness but declined medical attention — injury follow-up recommended. <em>Flagged, not judged — your adjuster decides.</em></div>
+        </div>
+      </div>
+      <div class="note"><b>This is the add-on, not the pitch:</b> the FNOL bot works after-hours, weekends, and catastrophe surge. The core product is the 100% AxiRate™ call audit — <a href="#" style="color:var(--sap-d);font-weight:600">see a real audit here</a>.</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+
+  <div class="dhv-compliance-footer" style="font-size:12px;line-height:1.6;opacity:0.85;margin-top:10px;">
+    <div><a href="#">Privacy Policy</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="#">SMS Terms &amp; Conditions</a></div>
+    <p>By calling our number or submitting a form, you consent to call recording and SMS communications. Reply STOP to texts to opt out. Message &amp; Data rates may apply.</p>
+  </div>© 2026 AgentAngel.io™ · Simulated conversation for demonstration — not a real customer recording.</footer>
+
+<script src="data:text/javascript;base64,"></script>
+<script>
+const FIELDS = [
+  ["Caller / insured", "Maria G."],
+  ["Policy number", "TX-4471-8802"],
+  ["Loss date & time", "Tonight, ~9:40 PM"],
+  ["Loss location", "I-635 W @ Josey Ln, Dallas TX"],
+  ["Loss type", "Rear-end collision"],
+  ["Point of impact", "Rear bumper / trunk"],
+  ["Airbags deployed", "No"],
+  ["Injuries reported", "Neck stiffness — declined EMS"],
+  ["Vehicle drivable", "Yes — trunk won't latch"],
+  ["Other party", "Yes — info exchanged, photo of ID + plate"],
+  ["Photos received", "4 (texted link, attached to file)"],
+  ["Callback number", "Verified <i class='gi gi-check' aria-hidden='true'></i>"]
+];
+const SCRIPT = [
+  ["bot", "Thank you for calling the claims reporting line. I'm an AI claims assistant, and this call is recorded — I can take your full loss report right now, and your adjuster will have it first thing in the morning. Are you safe, and is anyone hurt?", []],
+  ["caller", "We're okay, I think. My neck's a little stiff honestly. We got rear-ended coming home.", [7]],
+  ["bot", "I'm glad you're home safe, and I'm sorry that happened. I've noted the neck stiffness — if it worsens tonight, please do get it looked at. Would you like me to arrange medical contact information before we continue?", []],
+  ["caller", "No, I'm fine for now. I just want to get this reported.", []],
+  ["bot", "Understood. Let's get it done in one call so nobody has to call you back. Can I have your name and policy number?", []],
+  ["caller", "Maria G., policy TX-4471-8802.", [0,1]],
+  ["bot", "Thank you, Maria. Tell me what happened, in your own words — start wherever you like.", []],
+  ["caller", "We were on 635 westbound near Josey, traffic stopped fast and the car behind us didn't. Hit us square in the back around 9:40. We pulled onto the shoulder, exchanged everything, I took pictures.", [2,3,4,5]],
+  ["bot", "That was exactly the right thing to do. A few specifics so your adjuster has the full picture: did any airbags deploy, and is the car drivable?", []],
+  ["caller", "No airbags. It drives, but the trunk won't close all the way.", [6,8]],
+  ["bot", "Noted — rear impact, no deployment, drivable with trunk damage. You mentioned photos: I'm texting a secure upload link to this number right now. Anything you add attaches straight to tonight's report.", []],
+  ["caller", "Okay — sent. Four pictures, and I got the other driver's license and plate in there too.", [9,10]],
+  ["bot", "All four received and attached, including the other party's information — thank you. Last step: I have this callback number ending in 4-4-2 for you. Is that the best number for your adjuster?", []],
+  ["caller", "Yes, that's my cell.", [11]],
+  ["bot", "You're all set, Maria. Your loss report is complete and filed — reference CLM-2026-088412 — and it's already in your carrier's claims system. Your adjuster will see the full report, transcript, and photos when the office opens. Nothing else is needed from you tonight. Take care of that neck.", []]
+];
+let timer = null, step = 0, done = false;
+function renderFields(filled) {
+  const el = document.getElementById("fields");
+  el.innerHTML = FIELDS.map((f,i) =>
+    `<div class="fieldrow${filled.has(i)?" filled":""}"><span class="k">${f[0]}</span><span class="v">${filled.has(i)?f[1]:"—"}</span></div>`).join("");
+}
+const filled = new Set();
+renderFields(filled);
+function addTurn(spk, text) {
+  const t = document.getElementById("transcript");
+  const d = document.createElement("div");
+  d.className = "turn";
+  d.innerHTML = `<span class="spk ${spk}">${spk==="bot"?"AI Agent Angel":"Caller"}</span>${text}`;
+  t.appendChild(d); t.scrollTop = t.scrollHeight;
+}
+function playStep() {
+  if (step >= SCRIPT.length) { finish(); return; }
+  const [spk, text, fills] = SCRIPT[step];
+  addTurn(spk, text);
+  fills.forEach(i => filled.add(i));
+  renderFields(filled);
+  step++;
+  timer = setTimeout(playStep, spk === "bot" ? 2600 : 2100);
+}
+function startDemo() {
+  if (timer || done) return;
+  document.getElementById("idleMsg")?.remove();
+  document.getElementById("playBtn").disabled = true;
+  document.getElementById("skipBtn").disabled = false;
+  document.getElementById("resetBtn").disabled = false;
+  playStep();
+}
+function skipToEnd() {
+  clearTimeout(timer); timer = null;
+  while (step < SCRIPT.length) {
+    const [spk, text, fills] = SCRIPT[step];
+    addTurn(spk, text); fills.forEach(i => filled.add(i)); step++;
+  }
+  renderFields(filled); finish();
+}
+function finish() {
+  done = true; timer = null;
+  document.getElementById("skipBtn").disabled = true;
+  document.getElementById("scorebox").classList.add("show");
+}
+function resetDemo() {
+  clearTimeout(timer); timer = null; step = 0; done = false; filled.clear();
+  renderFields(filled);
+  document.getElementById("transcript").innerHTML = '<div class="typing" id="idleMsg">Press "Play the call" to begin the simulated intake.</div>';
+  document.getElementById("scorebox").classList.remove("show");
+  document.getElementById("playBtn").disabled = false;
+  document.getElementById("skipBtn").disabled = true;
+}
+</script>
+</body>
+</html>

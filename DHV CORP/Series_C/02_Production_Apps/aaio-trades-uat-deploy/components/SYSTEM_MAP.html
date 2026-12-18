@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master System Topography | Series C AgentAngel.io</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --navy: #0a0f1e;
+            --obsidian: #050810;
+            --royal-blue: #4F6BD8;
+            --vanguard-silver: #94a3b8;
+            --platinum: #f8fafc;
+            --alert: #475569;
+            --emerald: #10b981;
+            --border: rgba(255, 255, 255, 0.1);
+            /* Pass 5: public-facing trust palette (AgentAngel.io brand lock) */
+            --trust-navy: #172554;
+            --trust-sapphire: #4F6BD8;
+            --trust-platinum: #EEF0F4;
+        }
+
+        body {
+            background-color: var(--obsidian);
+            color: var(--platinum);
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            padding: 40px;
+            overflow-x: hidden;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--vanguard-silver);
+            margin-bottom: 10px;
+        }
+
+        .status-header {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--royal-blue);
+        }
+
+        .system-grid {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .map-container {
+            background: rgba(10, 15, 30, 0.6);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        .status-panel {
+            background: rgba(5, 8, 16, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 25px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .process-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .process-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .process-name {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        .status-online { background-color: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+        .status-offline { background-color: var(--alert); box-shadow: 0 0 10px var(--alert); }
+        .status-repairing { background-color: var(--vanguard-silver); box-shadow: 0 0 10px var(--vanguard-silver); }
+
+        .wav-legend {
+            margin-top: 30px;
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .legend-item { display: flex; align-items: center; margin-bottom: 8px; }
+        .wave-line { width: 30px; height: 2px; margin-right: 15px; }
+        .data-flow { background: var(--royal-blue); }
+        .agent-command { background: var(--vanguard-silver); }
+        .validation-pulse { background: var(--emerald); }
+
+        /* Mermaid Styling */
+        .mermaid {
+            background: transparent !important;
+        }
+
+        /* Pass 5: trust CTA — single hop back into the live product journey,
+           styled in the public AgentAngel.io trust palette (not the ops theme)
+           so this stays recognizable when screenshotted for exec/investor trust. */
+        .trust-cta-bar {
+            max-width: 1400px;
+            margin: 40px auto 0;
+            padding: 18px 28px;
+            background: var(--trust-navy);
+            border: 1px solid var(--trust-sapphire);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .trust-cta-bar span {
+            color: var(--trust-platinum);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+        }
+
+        .trust-cta-bar a.btn-primary {
+            display: inline-block;
+            min-height: 44px;
+            min-width: 44px;
+            padding: 12px 24px;
+            background: var(--trust-sapphire);
+            color: var(--trust-platinum);
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            box-sizing: border-box;
+        }
+
+        /* Pass 5: mobile UX — collapse Desktop (1920x1080) grid to Mobile (390x844)
+           without clipping the status panel or breaking the trust CTA tap target. */
+        @media (max-width: 600px) {
+            body { padding: 20px; }
+            h1 { font-size: 1.6rem; letter-spacing: 2px; }
+            .system-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .map-container { padding: 20px; }
+            .trust-cta-bar {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .trust-cta-bar a.btn-primary { width: 100%; }
+            .cro-cta-bar {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .cro-cta-bar a.cta-link { width: 100%; }
+        }
+
+        /* Pass 5: two-domain CRO conversion bar — keeps the consumer handoff
+           (AIAgentAngel.com) and the business/operator handoff (AgentAngel.io)
+           each exactly one click away from this topography view, mirroring the
+           same seam used by personal_intelligence_console.html so the journey
+           contract stays consistent cross-file. No raster/8K imagery is used
+           anywhere on this page (mermaid SVG + CSS only), so there is no 8K
+           asset payload to gate load-time trust on. */
+        .cro-cta-bar {
+            max-width: 1400px;
+            margin: 16px auto 0;
+            padding: 18px 28px;
+            background: var(--trust-navy);
+            border: 1px solid var(--trust-sapphire);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .cro-cta-bar span {
+            color: var(--trust-platinum);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+        }
+
+        .cro-cta-bar a.cta-link {
+            display: inline-block;
+            min-height: 44px;
+            min-width: 44px;
+            padding: 12px 24px;
+            background: var(--trust-sapphire);
+            color: var(--trust-platinum);
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            box-sizing: border-box;
+        }
+
+    </style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Master System Topography</h1>
+    <div class="status-header">SYSTEM_ID: AGENTANGEL-SERIES-C-HUB | STATE: NOMINAL | AgentAngel.io</div>
+</header>
+
+<main class="system-grid">
+    <div class="map-container">
+        <div class="mermaid">
+graph TD
+    subgraph "Infrastructure Layer (The Engine)"
+        STRIPE[agentangel-stripe-webhook]
+        GUARDIAN[webhook-guardian]
+        HEARTBEAT[heartbeat-engine]
+        WATCHDOG[hermes-watchdog]
+    end
+
+    subgraph "Strategic Orchestration (The Hub)"
+        COS[cos-orchestrator]
+        HERMES[hermes-bot]
+        IMPROVER[hermes-improver]
+    end
+
+    subgraph "Service Layer (The Output)"
+        VOICE[voice-server]
+        TUNNEL[tunnel-manager]
+        DAEMON[watchdog-daemon]
+    end
+
+    subgraph "Primary Vault (Series C)"
+        VAULT[(Privacy Vault)]
+        GEMMA[Gemma 4.0 Local AI]
+        SHADOW[Shadow Triage Engine]
+    end
+
+    STRIPE -->|WAV: Provision| VOICE
+    GUARDIAN -->|WAV: Secure| STRIPE
+    HEARTBEAT -->|WAV: Monitor| WATCHDOG
+    WATCHDOG -->|WAV: Recovery| COS
+    WATCHDOG -->|WAV: Recovery| VOICE
+
+    COS -->|WAV: Command| HERMES
+    HERMES -->|WAV: Improve| IMPROVER
+    HERMES -->|WAV: Access| TUNNEL
+
+    VOICE -->|WAV: Voice In| SHADOW
+    SHADOW -->|WAV: Triage| GEMMA
+    GEMMA -->|WAV: Validation| VAULT
+
+    style STRIPE fill:#0a0f1e,stroke:#94a3b8
+    style GUARDIAN fill:#0a0f1e,stroke:#4F6BD8
+    style COS fill:#111,stroke:#e11d48,stroke-width:4px
+    style VOICE fill:#111,stroke:#e11d48,stroke-width:4px
+    style VAULT fill:#0a0f1e,stroke:#94a3b8,stroke-width:2px
+    style GEMMA fill:#0a0f1e,stroke:#4F6BD8,stroke-width:2px
+    style SHADOW fill:#0a0f1e,stroke:#e11d48,stroke-width:2px
+    style HERMES fill:#050810,stroke:#94a3b8,stroke-width:2px
+        </div>
+    </div>
+
+    <aside class="status-panel">
+        <h3>Live Heartbeat</h3>
+        <ul class="process-list" id="process-list">
+            <li class="process-item"><span class="process-name">agentangel-stripe-webhook</span><span><span class="status-indicator status-online"></span>online</span></li>
+            <li class="process-item"><span class="process-name">cos-orchestrator</span><span><span class="status-indicator status-offline"></span>stopped</span></li>
+            <li class="process-item"><span class="process-name">heartbeat-engine</span><span><span class="status-indicator status-online"></span>online</span></li>
+            <li class="process-item"><span class="process-name">hermes-bot</span><span><span class="status-indicator status-online"></span>online</span></li>
+            <li class="process-item"><span class="process-name">hermes-improver</span><span><span class="status-indicator status-online"></span>online</span></li>
+            <li class="process-item"><span class="process-name">hermes-watchdog</span><span><span class="status-indicator status-online"></span>online</span></li>
+            <li class="process-item"><span class="process-name">tunnel-manager</span><span><span class="status-indicator status-online"></span>online</span></li>
+            <li class="process-item"><span class="process-name">voice-server</span><span><span class="status-indicator status-offline"></span>stopped</span></li>
+            <li class="process-item"><span class="process-name">watchdog-daemon</span><span><span class="status-indicator status-online"></span>online</span></li>
+            <li class="process-item"><span class="process-name">webhook-guardian</span><span><span class="status-indicator status-online"></span>online</span></li>
+        </ul>
+
+        <div class="wav-legend">
+            <div class="legend-item"><div class="wave-line data-flow"></div> Data Flow (Shadow)</div>
+            <div class="legend-item"><div class="wave-line agent-command"></div> Agent Command</div>
+            <div class="legend-item"><div class="wave-line validation-pulse"></div> Validation Pulse</div>
+        </div>
+
+        <div style="margin-top: 40px; font-size: 0.7rem; opacity: 0.5;">
+            LAST_HEARTBEAT: 2026-05-22T21:26:15Z
+        </div>
+    </aside>
+</main>
+
+<div class="trust-cta-bar">
+    <span>ONE HOP FROM TOPOGRAPHY TO COMMAND &mdash; AgentAngel.io</span>
+    <a href="./personal_intelligence_console.html" class="btn-primary" data-journey="console">Open Command Console</a>
+</div>
+
+<div class="cro-cta-bar">
+    <span>TWO-DOMAIN HANDOFF &mdash; CONSUMER OR BUSINESS, ONE CLICK FROM THIS MAP</span>
+    <a class="cta-link" href="https://aiagentangel.com" data-journey="consumer">Try AIAgentAngel.com</a>
+    <a class="cta-link" href="https://agentangel.io" data-journey="business">Go to AgentAngel.io</a>
+</div>
+
+<script>
+    mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+</script>
+
+  <script src="../assets/js/webchat_widget.js" defer></script>
+</body>
+</html>

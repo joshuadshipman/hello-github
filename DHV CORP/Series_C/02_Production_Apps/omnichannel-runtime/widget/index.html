@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' http://localhost:3000; frame-ancestors 'none'; base-uri 'none'; object-src 'none'">
+  <title>AgentAngel Production Chat Widget Preview (OMNI-CHAT-020)</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #EEF0F4;
+      color: #0F172A;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 680px;
+      width: 100%;
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    }
+    h1 {
+      color: #172554;
+      margin-top: 0;
+      font-size: 24px;
+    }
+    p {
+      line-height: 1.6;
+      color: #334155;
+    }
+    .badge {
+      display: inline-block;
+      background: #E0E7FF;
+      color: #1D4ED8;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+    .info-box {
+      background: #F8FAFC;
+      border-left: 4px solid #4F6BD8;
+      padding: 16px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 24px;
+      font-size: 14px;
+    }
+    .seam-box {
+      background: #FFFBEB;
+      border-left: 4px solid #D97706;
+      padding: 16px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+  </style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+  <div class="container">
+    <span class="badge">PRODUCTION WIDGET PREVIEW</span>
+    <h1>AgentAngel Vanilla JS Chat Widget</h1>
+    <p>
+      This manual verification page tests the production vanilla JavaScript chat widget
+      isolated inside the Shadow DOM with zero external font or CDN dependencies.
+    </p>
+    <div class="info-box">
+      <strong>Active Configuration:</strong>
+      <ul>
+        <li>Tenant: <code>test_tenant</code></li>
+        <li>API Base: <code>http://localhost:3000</code></li>
+        <li>Encapsulation: Open Shadow DOM</li>
+        <li>XSS Guard: <code>textContent</code> only message rendering</li>
+      </ul>
+    </div>
+    <div class="seam-box" id="cross-system-seams">
+      <strong>Cross-System Workflow &amp; Handoff Seams (Pass 3):</strong>
+      <p>
+        Chat events raised by this widget are not terminal: they cross service
+        boundaries into the omnichannel-runtime backend before any downstream
+        system acts on them. This preview intentionally documents those seams so
+        a widget change cannot silently break a contract it does not render.
+      </p>
+      <ul>
+        <li>
+          Webhook payload contract: outbound events are redacted and shaped by
+          <code>src/security/pii_redact.js</code> before leaving the service boundary.
+        </li>
+        <li>
+          Post-call 12-defect Groq/AxiRate flywheel trigger: fires once per resolved
+          session per <code>console/console.js</code> and <code>src/actions/executor.js</code>.
+        </li>
+        <li>
+          <code>verify_prospect_gate</code> handoff: release-to-automated is fail-closed
+          and blocks on a failed gate result (see <code>console/console.js</code>).
+        </li>
+        <li>
+          Second Brain sync: best-effort sync of the resolved handoff record; sync
+          failure degrades to <code>second_brain_unavailable</code> without blocking the caller.
+        </li>
+      </ul>
+    </div>
+    <div class="seam-box" id="redteam-ntlb-revenue-seams">
+      <strong>Enterprise Red-Team, NTLB &amp; Revenue Conversion Hardening (Pass 6):</strong>
+      <p>
+        This preview carries no Stripe, Gumroad, or Twilio checkout/dispatch secrets or
+        network calls itself (zero CDN, zero third-party script origins -- enforced above
+        by a same-origin Content-Security-Policy). Those integrations live and are hardened
+        one hop downstream, and a change here must not silently widen that contract:
+      </p>
+      <ul>
+        <li>
+          Adversarial red-team edge cases: message rendering stays <code>textContent</code>-only
+          (no <code>innerHTML</code> of remote/user data), so a crafted assistant or customer
+          payload cannot execute as markup; the CSP's <code>script-src 'self'</code> and
+          <code>object-src 'none'</code> are a fail-closed second layer if that invariant ever regresses.
+        </li>
+        <li>
+          Sub-50ms deterministic latency (NTLB): the widget issues no synchronous/blocking
+          network calls during initial paint -- session bootstrap and streaming are async
+          (<code>fetch</code> + <code>ReadableStream</code>), so this static shell's parse and
+          DOM-ready cost stays deterministic and sub-50ms regardless of backend latency.
+        </li>
+        <li>
+          Twilio dispatch resilience: inbound Twilio webhooks that drive handoffs are verified
+          by <code>src/security/twilio_signature.js</code> (<code>verifyTwilioRequest</code> /
+          <code>requireTwilioSignature</code>) before any action tied to a session started here is trusted.
+        </li>
+        <li>
+          Revenue/action dispatch resilience: actions triggered from a resolved chat session are
+          receipted idempotently by <code>src/actions/receipts.js</code>
+          (<code>createReceiptWriter</code>), failed dispatches are quarantined by
+          <code>src/actions/dead_letter.js</code> (<code>markDeadLetter</code> / <code>replayAction</code>)
+          instead of silently dropped, and reversible side effects are unwound by
+          <code>src/actions/compensation.js</code> (<code>compensate</code>) on downstream failure --
+          so a widget-triggered revenue action degrades to a replayable/compensable record, never a silent loss.
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Production Chat Widget Script -->
+  <script src="aa_chat_widget.js" data-tenant="test_tenant" data-api-base="http://localhost:3000"></script>
+</body>
+</html>

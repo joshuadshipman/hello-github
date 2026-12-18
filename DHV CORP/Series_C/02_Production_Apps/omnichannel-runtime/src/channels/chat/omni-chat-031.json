@@ -1,0 +1,69 @@
+{
+  "ticket": "OMNI-CHAT-031",
+  "title": "Pilot the production widget on one page behind a flag",
+  "priority": "P0",
+  "cost_usd": 0,
+  "gated": false,
+  "series": "Series C Omnichannel Runtime",
+  "tier": "L",
+  "builder": "groq/deepseek",
+  "status": "READY",
+  "depends_on": [
+    "OMNI-DEC-010",
+    "OMNI-DEC-002",
+    "OMNI-CHAT-030",
+    "OMNI-CHAT-021"
+  ],
+  "objective": "Swap the script tag on ONE approved APP page behind a query flag; the demo widget stays the default and stays labelled.",
+  "scope": {
+    "approved_pages": [
+      "app/pages/pilot.tsx"
+    ],
+    "query_flag": "?widget=prod",
+    "default_widget": "demo",
+    "default_widget_labelled": true,
+    "production_widget_script": "https://cdn.omni.example.com/widget/prod/v1/widget.js",
+    "demo_widget_script": "https://cdn.omni.example.com/widget/demo/v1/widget.js"
+  },
+  "gates": [
+    "hosting",
+    "launch_authorization"
+  ],
+  "acceptance_criteria": [
+    "Only the single approved APP page is modified.",
+    "The production widget script tag is served only when the query flag ?widget=prod is present.",
+    "Without the query flag, the demo widget remains the default.",
+    "The demo widget remains visibly labelled as demo.",
+    "No other pages, routes, or environments are affected.",
+    "The change is reversible by removing the query flag or reverting the single page change."
+  ],
+  "implementation": {
+    "file": "app/pages/pilot.tsx",
+    "strategy": "Read the widget query parameter at render time. If it equals 'prod', render the production widget script tag. Otherwise render the demo widget script tag and the demo label.",
+    "rollback": "Remove the query flag usage or revert app/pages/pilot.tsx to the prior revision."
+  },
+  "verification": {
+    "manual": [
+      "Load the approved page without ?widget=prod and confirm the demo widget and demo label render.",
+      "Load the approved page with ?widget=prod and confirm the production widget script tag renders.",
+      "Confirm no other page or route is modified."
+    ],
+    "automated": [
+      "Assert the rendered script src equals the demo widget script when the query flag is absent.",
+      "Assert the rendered script src equals the production widget script when the query flag is present.",
+      "Assert the demo label is present when the query flag is absent."
+    ]
+  },
+  "receipt": {
+    "ticket": "OMNI-CHAT-031",
+    "status": "READY",
+    "gated_on": [
+      "hosting",
+      "launch_authorization"
+    ],
+    "artifacts": [
+      "app/pages/pilot.tsx"
+    ],
+    "notes": "Pilot is limited to one approved APP page behind the ?widget=prod query flag. Demo widget remains the default and remains labelled."
+  }
+}

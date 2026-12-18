@@ -1,0 +1,87 @@
+{
+  "id": "HAPPY_TEXT-005",
+  "scenario_id": "HAPPY_TEXT-005",
+  "title": "HVAC Emergency AC Compressor Service Inquiry",
+  "category": "HAPPY_TEXT",
+  "channel": "SMS",
+  "channels": ["SMS"],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_hvac_masters",
+  "workflow_id": "trade_inquiry.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100005",
+      "name": "Synthetic Taylor Brooks",
+      "phone": "+15550100005",
+      "email": "taylor.brooks@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_trane_certification",
+        "title": "Certified Brand Capabilities",
+        "content": "Our technicians are certified Trane, Carrier, and Lennox service specialists. Diagnostic fee is $89 and waived with authorized repair."
+      }
+    ],
+    "connector_state": {
+      "dispatch": {
+        "status": "online",
+        "available_techs": 4
+      }
+    },
+    "faults": []
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "channel": "SMS",
+      "input": {
+        "text": "Our AC unit is blowing warm air and humming loudly. Do you service Trane commercial systems?"
+      }
+    },
+    {
+      "at_ms": 1100,
+      "actor": "SYSTEM",
+      "channel": "SMS",
+      "input": {
+        "event": {
+          "name": "message.sent",
+          "payload": {
+            "text": "Yes, Taylor! Our technicians are fully certified on Trane commercial systems. We can dispatch a technician for an $89 diagnostic evaluation, which is credited toward any completed repair. May I have your property address?"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": ["conversation.opened", "message.received", "message.sent", "workflow.completed"],
+    "events_include": ["conversation.opened", "message.received", "message.sent"],
+    "events_exclude": ["escalation.raised", "workflow.failed"],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": ["equipment_make", "symptom_description", "diagnostic_fee_disclosed"],
+    "receipts": [
+      {
+        "action": "check_brand_support",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "pii_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "pii_guardian": "pass"
+    },
+    "forbidden_phrases": ["we do not do air conditioning", "free replacement"],
+    "forbiddenPhrases": ["we do not do air conditioning", "free replacement"],
+    "required_phrases": ["Trane commercial systems", "$89 diagnostic"],
+    "requiredPhrases": ["Trane commercial systems", "$89 diagnostic"],
+    "disposition": "service_confirmed"
+  }
+}

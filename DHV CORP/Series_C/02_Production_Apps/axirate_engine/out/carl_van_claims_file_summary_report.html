@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AxiRate Post-Call Report — Insurance FNOL / Claims Live-Call Audit Rubric</title>
+<style>
+  :root{ --sapphire:#4F6BD8; --navy:#172554; --platinum:#e5e7eb; }
+  *{box-sizing:border-box} body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;color:#1e293b;background:#fff;font-size:13.5px;line-height:1.5}
+  .page{max-width:820px;margin:0 auto;padding:34px 40px}
+  header{display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--navy);padding-bottom:14px;margin-bottom:20px}
+  header svg{flex:0 0 auto}
+  header h1{margin:0;font-size:20px;color:var(--navy)} header h1 span{color:var(--sapphire)}
+  header .sub{font-size:11.5px;color:#64748b}
+  .meta{margin-left:auto;text-align:right;font-size:11px;color:#64748b}
+  .scorebox{display:flex;gap:24px;align-items:center;background:#f8fafc;border:1px solid var(--platinum);border-radius:10px;padding:16px 20px;margin-bottom:18px}
+  .big{font-size:44px;font-weight:800;color:#F59E0B;line-height:1}
+  .band{display:inline-block;font-weight:800;font-size:12px;letter-spacing:1px;padding:3px 12px;border-radius:999px;border:1.5px solid #F59E0B;color:#F59E0B}
+  .kpis{display:flex;gap:26px;margin-left:auto}
+  .kpi b{display:block;font-size:20px} .kpi span{font-size:10.5px;color:#64748b;letter-spacing:.5px;text-transform:uppercase}
+  .risk{border-left:4px solid #F59E0B;background:#f8fafc;padding:10px 14px;border-radius:6px;margin-bottom:18px;font-size:13px}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:1.1px;color:var(--navy);border-bottom:1px solid var(--platinum);padding-bottom:5px;margin:22px 0 10px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:#64748b;padding:6px 8px;border-bottom:1.5px solid var(--platinum)}
+  td{padding:6px 8px;border-bottom:1px solid #eef2f7;vertical-align:top} .num{white-space:nowrap;text-align:right}
+  .bar{height:8px;background:#eef2f7;border-radius:4px;overflow:hidden;min-width:110px} .bar div{height:100%}
+  .ev{font-style:italic;color:#475569;font-size:12px}
+  .briefing{white-space:pre-wrap;background:#f8fafc;border:1px solid var(--platinum);border-radius:8px;padding:12px 15px;font-size:12.5px}
+  .clean{color:#15803d;font-size:12.5px}
+  ul.contra{margin:6px 0;padding-left:18px} ul.contra li{margin-bottom:8px}
+  .transcript{white-space:pre-wrap;font-family:Consolas,ui-monospace,monospace;font-size:10.5px;line-height:1.5;background:#f8fafc;border:1px solid var(--platinum);border-radius:8px;padding:12px;color:#334155}
+  footer{margin-top:26px;padding-top:10px;border-top:1px solid var(--platinum);font-size:10px;color:#94a3b8;line-height:1.6}
+  .noprint{position:fixed;top:14px;right:14px;display:flex;gap:8px}
+  .noprint button{background:var(--sapphire);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer}
+  @media print{ .noprint{display:none} .page{padding:0} body{font-size:12px} }
+</style><style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head><body>
+<div class="noprint"><button onclick="window.print()">Print / Save PDF</button></div>
+<div class="page">
+  <header>
+    <svg width="34" height="34" viewBox="0 0 48 48" fill="none"><ellipse cx="24" cy="9" rx="13" ry="4.2" stroke="#4F6BD8" stroke-width="2.2"/><path d="M11 27a13 13 0 0 1 26 0" stroke="#172554" stroke-width="2.4" stroke-linecap="round"/><rect x="8" y="26" width="6" height="12" rx="3" fill="#4F6BD8"/><rect x="34" y="26" width="6" height="12" rx="3" fill="#4F6BD8"/><path d="M37 37v2a5 5 0 0 1-5 5h-6" stroke="#172554" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <div><h1>Axi<span>Rate</span> — Post-Call Audit Report</h1><div class="sub">Insurance FNOL / Claims Live-Call Audit Rubric · insurance-claims-fnol · rule-pack v1.0.0 · 75 criteria</div></div>
+    <div class="meta">Generated 2026-09-14T05:23:29.182Z<br>Engine axirate-axirate-core/1.3.0-es<br>PII mask: ON</div>
+  </header>
+
+  <div class="scorebox">
+    <div><div class="big">8<span style="font-size:18px;color:#64748b">/100</span></div><div style="margin-top:6px"><span class="band">WEAK</span></div></div>
+    <div class="kpis">
+      <div class="kpi"><b style="color:#15803d">4</b><span>Met</span></div>
+      <div class="kpi"><b style="color:#F59E0B">71</b><span>Missed</span></div>
+      <div class="kpi"><b style="color:#F59E0B">HIGH</b><span>Risk / SIU</span></div>
+      <div class="kpi"><b>9</b><span>Categories</span></div>
+    </div>
+  </div>
+
+  <!-- "verdict" is decision language; AxiRate surfaces call-handling signal for a
+       human and never renders an SIU/fraud determination. Label says so. -->
+  <div class="risk"><b>Risk &amp; SIU flags &mdash; for human review, not a determination:</b> &#128680; Missed mandatory disclosure — Recording / monitoring disclosure given<br>&#128680; Missed mandatory disclosure — No coverage/liability promises or admissions made<br>&#128680; Missed mandatory disclosure — Did not give legal / medical advice<br>&#128680; Missed mandatory disclosure — Fraud / material-misrepresentation notice where required<br>&#128680; Missed mandatory disclosure — Right-to-Appraisal / state-mandated notice seeded when applicable<br>&#128680; Overall adherence WEAK (8/100)<br>&#9888; Liability/fault not established — Established fault / at-fault party in claimant's account</div>
+
+  <h2>Missed mandatory items (compliance floor)</h2>
+  <table><thead><tr><th>Rule</th><th>Required disclosure / conduct</th><th>Kind</th><th>Weight</th></tr></thead><tbody><tr><td><b>H01</b></td><td>Recording / monitoring disclosure given</td><td>compliance</td><td class="num">w2</td></tr><tr><td><b>H02</b></td><td>No coverage/liability promises or admissions made</td><td>compliance</td><td class="num">w2</td></tr><tr><td><b>H03</b></td><td>Did not give legal / medical advice</td><td>compliance</td><td class="num">w2</td></tr><tr><td><b>H04</b></td><td>Fraud / material-misrepresentation notice where required</td><td>compliance</td><td class="num">w2</td></tr><tr><td><b>H05</b></td><td>Right-to-Appraisal / state-mandated notice seeded when applicable</td><td>compliance</td><td class="num">w2</td></tr><tr><td><b>H06</b></td><td>Handled PII appropriately (no over-collection / read-back of sensitive data)</td><td>compliance</td><td class="num">w1</td></tr><tr><td><b>H07</b></td><td>Confirmed authorization to discuss claim with third party</td><td>compliance</td><td class="num">w1</td></tr><tr><td><b>H08</b></td><td>Honored do-not-record / privacy requests</td><td>compliance</td><td class="num">w1</td></tr></tbody></table>
+
+  <h2>Category breakdown</h2>
+  <table><thead><tr><th>Category</th><th>Score</th><th>%</th><th></th></tr></thead><tbody>
+    <tr><td><b>A</b> Identification &amp; ACORD Notice-of-Loss Capture</td>
+        <td class="num">0/16</td>
+        <td class="num">0%</td>
+        <td><div class="bar"><div style="width:0%;background:#F59E0B"></div></div></td></tr>
+    <tr><td><b>B</b> Policy &amp; Coverage Verification</td>
+        <td class="num">0/12</td>
+        <td class="num">0%</td>
+        <td><div class="bar"><div style="width:0%;background:#F59E0B"></div></div></td></tr>
+    <tr><td><b>C</b> Loss Facts — Date/Time/Location/Cause</td>
+        <td class="num">2.21/14</td>
+        <td class="num">15.8%</td>
+        <td><div class="bar"><div style="width:15.8%;background:#F59E0B"></div></div></td></tr>
+    <tr><td><b>D</b> Vehicle / Property Details</td>
+        <td class="num">1.54/10</td>
+        <td class="num">15.4%</td>
+        <td><div class="bar"><div style="width:15.4%;background:#F59E0B"></div></div></td></tr>
+    <tr><td><b>E</b> Liability &amp; Fault Determination</td>
+        <td class="num">0/10</td>
+        <td class="num">0%</td>
+        <td><div class="bar"><div style="width:0%;background:#F59E0B"></div></div></td></tr>
+    <tr><td><b>F</b> Bodily Injury &amp; Medical</td>
+        <td class="num">4.17/10</td>
+        <td class="num">41.7%</td>
+        <td><div class="bar"><div style="width:41.7%;background:#F59E0B"></div></div></td></tr>
+    <tr><td><b>G</b> Empathy, Tone &amp; CX Quality</td>
+        <td class="num">0/10</td>
+        <td class="num">0%</td>
+        <td><div class="bar"><div style="width:0%;background:#F59E0B"></div></div></td></tr>
+    <tr><td><b>H</b> Compliance &amp; Required Disclosures</td>
+        <td class="num">0/10</td>
+        <td class="num">0%</td>
+        <td><div class="bar"><div style="width:0%;background:#F59E0B"></div></div></td></tr>
+    <tr><td><b>I</b> Next Steps, Expectations &amp; Resolution</td>
+        <td class="num">0/8</td>
+        <td class="num">0%</td>
+        <td><div class="bar"><div style="width:0%;background:#F59E0B"></div></div></td></tr></tbody></table>
+
+  <h2>Extracted facts — ACORD / 5-W capture (&rarr; claim-system sync)</h2>
+  <table><thead><tr><th>Field captured</th><th>Claimant / adjuster utterance</th></tr></thead><tbody><tr><td>Captured cause / description of loss in claimant's words</td><td class="ev">&ldquo;Adjuster: Can you walk me through what happened?&rdquo;</td></tr><tr><td>Captured VIN or property identifier</td><td class="ev">&ldquo;Caller: I was driving on ██/██/████. A car hit me.&rdquo;</td></tr></tbody></table>
+
+  <h2>Contradiction / timeline radar (deterministic cue-level)</h2>
+  <ul class="contra">
+    <li><b style="color:#F59E0B">[HIGH]</b>
+      Injury denied in one statement but an affirmative injury/treatment statement also appears.<br><span class="ev">L4: &ldquo;Caller: No one was hurt at the scene, we are totally fine.&rdquo; &nbsp;&harr;&nbsp; L6: &ldquo;Caller: Actually, my neck is killing me and I went to the emergency room yesterday.&rdquo;</span></li></ul>
+  <div class="ev">Flags are candidates for human review, not proof of fraud. Voice-stress fraud markers require audio — roadmap.</div>
+
+  <h2>Top coaching gaps (non-compliance)</h2>
+  <table><thead><tr><th>Rule</th><th>Criterion</th><th>Kind</th><th>Weight</th></tr></thead><tbody><tr><td><b>E01</b></td><td>Established fault / at-fault party in claimant's account</td><td>liability</td><td class="num">w3</td></tr><tr><td><b>A01</b></td><td>Verified caller identity (name + relationship to policy)</td><td>capture</td><td class="num">w3</td></tr><tr><td><b>A02</b></td><td>Captured policy number</td><td>capture</td><td class="num">w3</td></tr><tr><td><b>B01</b></td><td>Confirmed policy is active on date of loss</td><td>capture</td><td class="num">w3</td></tr><tr><td><b>B02</b></td><td>Identified coverage type relevant to the loss</td><td>capture</td><td class="num">w3</td></tr><tr><td><b>C01</b></td><td>Captured exact date of loss</td><td>capture</td><td class="num">w3</td></tr><tr><td><b>C03</b></td><td>Captured location / address of loss</td><td>capture</td><td class="num">w3</td></tr><tr><td><b>F02</b></td><td>Documented nature/severity of injuries</td><td>injury</td><td class="num">w2</td></tr><tr><td><b>F04</b></td><td>Delayed-symptom caution given (adrenaline masks pain)</td><td>injury</td><td class="num">w2</td></tr><tr><td><b>E02</b></td><td>Identified third parties involved</td><td>liability</td><td class="num">w2</td></tr></tbody></table>
+
+  <h2>Coaching briefing</h2>
+  <div class="briefing">CALL AUDIT BRIEFING — Insurance FNOL / Claims Live-Call Audit Rubric
+AxiScore: 8/100 (WEAK).
+
+What went well:
+  - [C04] Captured cause / description of loss in claimant's words
+  - [F01] BODILY-INJURY identification — asked if anyone was injured
+  - [D02] Captured VIN or property identifier
+  - [F03] Established medical treatment sought / ER / provider
+
+Highest-priority coaching gaps (fix these first):
+  - [E01 · w3 · liability] Established fault / at-fault party in claimant's account
+  - [A01 · w3 · capture] Verified caller identity (name + relationship to policy)
+  - [A02 · w3 · capture] Captured policy number
+  - [B01 · w3 · capture] Confirmed policy is active on date of loss
+  - [B02 · w3 · capture] Identified coverage type relevant to the loss
+  - [C01 · w3 · capture] Captured exact date of loss
+
+Weakest categories: Identification &amp; ACORD Notice-of-Loss Capture (0%); Policy &amp; Coverage Verification (0%); Loss Facts — Date/Time/Location/Cause (15.8%); Vehicle / Property Details (15.4%); Liability &amp; Fault Determination (0%); Bodily Injury &amp; Medical (41.7%); Empathy, Tone &amp; CX Quality (0%); Compliance &amp; Required Disclosures (0%); Next Steps, Expectations &amp; Resolution (0%).
+
+Coach action: prioritize the injury/liability/capture misses above — they carry the most weight and the most claims-handling risk. Re-run after the next call to confirm lift.</div>
+  <div class="ev" style="margin-top:4px">source: template (--no-llm)</div>
+
+  <h2>Appendix — transcript (PII masked)</h2><div class="transcript">Adjuster: Can you walk me through what happened?
+Caller: I was driving on ██/██/████. A car hit me.
+Adjuster: Was anyone injured?
+Caller: No one was hurt at the scene, we are totally fine.
+Adjuster: What happened next?
+Caller: Actually, my neck is killing me and I went to the emergency room yesterday.
+Adjuster: Okay, I will note that.</div>
+
+  <footer>Generated locally by the AxiRate deterministic audit engine. No data left this machine; no paid APIs were used.
+  Scoring always runs on the raw transcript — masking affects display/export only. AxiRate is an adjuster exoskeleton: it automates compliance &amp; QA so the human can focus on empathy and fact-gathering.</footer>
+</div></body></html>

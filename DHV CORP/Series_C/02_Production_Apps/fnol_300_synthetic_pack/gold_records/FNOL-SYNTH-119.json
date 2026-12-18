@@ -1,0 +1,154 @@
+{
+  "callId": "FNOL-SYNTH-119",
+  "scenarioGroup": "parked",
+  "scenarioTitle": "Parked and Unattended Vehicle Impact",
+  "callerProfile": {
+    "name": "Kevin Lewis",
+    "phone": "+15124732146",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-119.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-119.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Kevin Lewis, policy OH dash 749735, reporting an auto claim at Stonebrook Pkwy at 4th Army Dr in Frisco."
+  },
+  "incidentLocation": {
+    "fullAddress": "563 Stonebrook Pkwy at 4th Army Dr, Frisco, TX 75034",
+    "street": "Stonebrook Pkwy at 4th Army Dr",
+    "city": "Frisco",
+    "state": "TX",
+    "zip": "75034"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-15",
+    "timeOfLoss": "11:30 AM"
+  },
+  "goldExtraction": {
+    "callerName": "Kevin Lewis",
+    "policyNumber": "OH-749735",
+    "dateOfLoss": "2026-09-15",
+    "timeOfLoss": "11:30 AM",
+    "locationOfLoss": "563 Stonebrook Pkwy at 4th Army Dr, Frisco, TX 75034",
+    "lossDescription": "Insured vehicle was parked, locked, and unattended in grocery store parking lot when struck. Discovered impact damage to passenger quarter panel. Vehicle was unoccupied at time of impact.",
+    "vehicleInfo": "2023 Chevrolet Malibu",
+    "vehicleYear": 2023,
+    "vehicleMake": "Chevrolet",
+    "vehicleModel": "Malibu",
+    "vehicleColor": "Charcoal",
+    "plateNumber": "GNU-2362",
+    "vin": "1HGCR2F8H964471",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": true,
+    "policeReportNumber": "PR-FRI-69497",
+    "policeJurisdiction": "Frisco Police Department",
+    "lossType": "collision",
+    "drivability": true,
+    "towStatus": false,
+    "towCompany": "None",
+    "currentLocation": "home_driveway",
+    "otherPartyInvolved": true,
+    "otherParty": {
+      "involved": true,
+      "hitAndRun": false,
+      "driverName": "Robert Vance",
+      "carrierName": "State Farm",
+      "vehicleMake": "Ford",
+      "vehicleModel": "F-150",
+      "vehicleColor": "White",
+      "plateNumber": "NT-8821"
+    },
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Kevin Lewis and my policy number is OH dash 749735. I drive a 2023 Charcoal Chevrolet Malibu. Insured vehicle was parked, locked, and unattended in grocery store parking lot when struck. Discovered impact damage to passenger quarter panel. Vehicle was unoccupied at time of impact."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is still drivable."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, Frisco Police Department responded and gave me report number PR-FRI-69497."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Kevin. I have recorded all details for your collision claim under policy OH-749735. Your reference number is CLM-FNOL-SYNTH-119. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

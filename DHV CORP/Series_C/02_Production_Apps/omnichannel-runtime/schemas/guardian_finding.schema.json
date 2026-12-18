@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/guardian_finding.schema.json",
+  "title": "GuardianFinding",
+  "description": "Schema definition for omnichannel safety, policy and compliance Guardian findings",
+  "type": "object",
+  "properties": {
+    "finding_id": {
+      "type": "string",
+      "pattern": "^fnd_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "Canonical finding ID prefixed with fnd_"
+    },
+    "check": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identifier or name of the evaluated Guardian check rule"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "INFO",
+        "WARN",
+        "REPAIR",
+        "REVIEW",
+        "BLOCK"
+      ],
+      "description": "Severity level of the finding"
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable explanation of the finding"
+    },
+    "evidence": {
+      "type": "array",
+      "description": "List of evidence items supporting the finding",
+      "items": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "description": "Associated conversation event identifier"
+          },
+          "receipt_id": {
+            "type": "string",
+            "description": "Associated action receipt identifier"
+          },
+          "source_id": {
+            "type": "string",
+            "description": "Associated document or resource source identifier"
+          },
+          "quote": {
+            "type": "string",
+            "maxLength": 300,
+            "description": "Optional relevant transcript or content excerpt"
+          }
+        },
+        "anyOf": [
+          { "required": ["event_id"] },
+          { "required": ["receipt_id"] },
+          { "required": ["source_id"] }
+        ],
+        "additionalProperties": false
+      }
+    },
+    "suggested_repair": {
+      "description": "Optional suggested automated or human remediation action",
+      "oneOf": [
+        { "type": "string" },
+        { "type": "object" }
+      ]
+    }
+  },
+  "required": [
+    "finding_id",
+    "check",
+    "severity",
+    "message",
+    "evidence"
+  ],
+  "additionalProperties": false
+}

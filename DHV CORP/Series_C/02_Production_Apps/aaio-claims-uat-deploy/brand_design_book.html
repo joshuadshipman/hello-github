@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Active Two-Track Brand &amp; Campaign Studio: Claims (AIAgentAngel.com) &amp; Plumbing (AgentAngel.io)</title>
+  <style>
+    @font-face { font-family: 'Barlow'; src: url('assets/fonts/Barlow-Bold.woff2') format('woff2'); font-weight: 700 900; font-display: swap; }
+    @font-face { font-family: 'Barlow'; src: url('assets/fonts/Barlow-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+    @font-face { font-family: 'Public Sans'; src: url('assets/fonts/PublicSans-Variable.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+
+    :root {
+      --bg-slate: #CFD8E8;
+      --card-slate: #DCE4F2;
+      --midnight: #0F1E4A;
+      --midnight-header: #131F47;
+      --midnight-deep: #091330;
+      --crest-core: #0A1931;
+      --royal-midnight-alt: #172554;
+      --periwinkle: #4F6BD8;
+      --periwinkle-cta: #314EC9;
+      --periwinkle-soft: #93ADFF;
+      --platinum: #E5E7EB;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: hidden; scroll-behavior: smooth; background: var(--bg-slate); color: var(--midnight); font-family: 'Public Sans', sans-serif; line-height: 1.48; }
+    .clean-headset-mark { width: 50px; height: 50px; object-fit: contain; background: transparent; border: none; display: block; flex-shrink: 0; }
+
+    .locked-banner-dark {
+      position: sticky; top: 0; z-index: 200; min-height: 68px;
+      background: var(--midnight-header); border-bottom: 2px solid var(--periwinkle);
+      padding: 8px 20px; display: flex; align-items: center;
+      box-shadow: 0 8px 24px rgba(15, 30, 74, 0.25);
+    }
+    .header-inner { width: 100%; max-width: 1380px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: nowrap; }
+    .brand-lockup { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+    .brand-word { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 20.5px; font-weight: 800; color: #FFFFFF; white-space: nowrap; }
+    .brand-word .angel-accent { color: var(--periwinkle-soft); }
+    .brand-sub { font-size: 11px; font-weight: 700; color: #FFFFFF; white-space: nowrap; }
+    .brand-sub .always-word { color: var(--periwinkle-soft); }
+
+    .nav-row { display: flex; align-items: center; gap: 7px; flex-wrap: nowrap; }
+    .hdr-btn {
+      height: 38px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      text-decoration: none; background: var(--midnight); color: #FFFFFF; border: 1.5px solid var(--periwinkle-soft);
+      font-family: 'Barlow', sans-serif; font-size: 12.5px; font-weight: 800; padding: 0 12px; border-radius: 8px; white-space: nowrap;
+    }
+    .hdr-btn.active, .hdr-btn:hover { background: var(--periwinkle-cta); border-color: #FFFFFF; }
+
+    .wrap { max-width: 1380px; margin: 0 auto; padding: 18px 20px 42px; display: flex; flex-direction: column; gap: 20px; }
+    .chapter-bar { background: var(--card-slate); border: 2px solid rgba(15, 30, 74, 0.2); border-radius: 14px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .chapter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .ch-pill {
+      cursor: pointer; background: var(--midnight); color: #FFFFFF; border: 1px solid var(--periwinkle-soft);
+      font-family: 'Barlow', sans-serif; font-size: 12px; font-weight: 800; padding: 6px 11px; border-radius: 8px;
+    }
+    .ch-pill.active, .ch-pill:hover { background: var(--periwinkle-cta); border-color: #FFFFFF; }
+
+    .book-slide {
+      background: var(--midnight); color: #FFFFFF; border: 2px solid var(--periwinkle);
+      border-radius: 20px; padding: 24px 26px; box-shadow: 0 16px 36px rgba(15, 30, 74, 0.2);
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .book-slide.slate-slide { background: var(--card-slate); color: var(--midnight); border-color: rgba(15, 30, 74, 0.24); }
+    body[data-mode="deck"] .book-slide[data-hidden-slide="true"] { display: none; }
+
+    .kicker { font-family: 'Barlow', sans-serif; font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--periwinkle-soft); margin-bottom: 4px; }
+    .slate-slide .kicker { color: var(--periwinkle-cta); }
+    .ch-h2 { font-family: 'Barlow', sans-serif; font-size: 28px; font-weight: 800; line-height: 1.1; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+    .panel-dark { background: var(--midnight-deep); color: #FFFFFF; border: 1.5px solid rgba(147, 173, 255, 0.42); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; max-width: 100%; }
+    .img-stage-16x9 { width: 100%; aspect-ratio: 16 / 9; background: #091330; border: 1.5px solid rgba(147, 173, 255, 0.42); border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; min-width: 0; max-width: 100%; }
+    .img-stage-16x9 img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .grid-2 > *, .grid-3 > *, .grid-4 > *, .swatch-grid > * { min-width: 0; max-width: 100%; }
+    code { word-break: break-word; overflow-wrap: anywhere; }
+
+    .swatch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .swatch-box { border-radius: 12px; padding: 14px; border: 1.5px solid rgba(147, 173, 255, 0.55); font-family: 'Barlow', sans-serif; }
+    .rule-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .rule-table th, .rule-table td { padding: 10px 12px; border-bottom: 1px solid rgba(147, 173, 255, 0.25); text-align: left; }
+    .rule-table th { font-family: 'Barlow', sans-serif; font-weight: 800; color: var(--periwinkle-soft); text-transform: uppercase; font-size: 11.5px; }
+
+    .suite-link-card {
+      text-decoration: none; background: var(--midnight-deep); color: #FFFFFF;
+      border: 1.5px solid var(--periwinkle-soft); border-radius: 14px; padding: 15px 16px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+      min-width: 0; max-width: 100%;
+    }
+    .suite-link-card:hover { background: #182B66; border-color: #FFFFFF; }
+
+    .site-footer { background: var(--midnight-header); color: #DCE4F2; border-top: 2px solid var(--periwinkle); padding: 22px 20px; font-size: 12px; }
+    .footer-inner { max-width: 1380px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .footer-grid-4col { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 18px; text-align: left; }
+    .footer-brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .footer-logo { width: 44px; height: 44px; object-fit: contain; background: transparent; border: none; display: block; flex-shrink: 0; }
+    .footer-col-title { font-family: 'Barlow', sans-serif; font-size: 12px; font-weight: 800; color: var(--periwinkle-soft); text-transform: uppercase; margin-bottom: 6px; }
+    .footer-links { display: flex; flex-direction: column; gap: 5px; font-size: 12px; }
+    .footer-links a { color: #FFFFFF; text-decoration: none; }
+    .footer-links a:hover { color: var(--periwinkle-soft); }
+    .footer-bottom { border-top: 1px solid rgba(147, 173, 255, 0.25); padding-top: 10px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 11.5px; }
+    .desktop-infographic-only { display: block; }
+    .mobile-infographic-stack { display: none; }
+    .table-scroll { width: 100%; max-width: 100%; overflow-x: auto; }
+    @media (max-width: 1080px) {
+      .locked-banner-dark { position: relative; padding: 8px 10px; }
+      .header-inner, .nav-row { flex-wrap: wrap; max-width: 100%; }
+      .brand-lockup { flex-shrink: 1; min-width: 0; max-width: 100%; }
+      .brand-lockup > div { min-width: 0; max-width: 100%; }
+      .brand-word { font-size: 17px; white-space: normal; word-break: break-word; }
+      .brand-sub, .hdr-btn, .ch-pill { white-space: normal; height: auto; min-height: 36px; padding: 6px 10px; word-break: break-word; }
+      .grid-2, .grid-3, .grid-4, .swatch-grid, .footer-grid-4col { grid-template-columns: 1fr; }
+      .wrap { padding: 12px 10px 24px; }
+      .chapter-bar { padding: 10px 12px; }
+      .ch-h2 { font-size: 21px; word-break: break-word; }
+      .book-slide { padding: 14px 12px; overflow-x: hidden; }
+      .rule-table th, .rule-table td { padding: 6px 5px; font-size: 10.5px; word-break: break-word; overflow-wrap: anywhere; }
+      .desktop-infographic-only { display: none; }
+      .mobile-infographic-stack { display: flex; flex-direction: column; gap: 10px; }
+    }
+  </style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body data-mode="book" data-lang="EN">
+  <header class="locked-banner-dark" role="banner">
+    <div class="header-inner">
+      <a href="#ch-01" class="brand-lockup">
+        <img src="assets/MASTER_HEADSET_HEADER_MARK_512.png" alt="Canonical 3D Headset with Luminous Halo" class="clean-headset-mark brand-icon" width="50" height="50" />
+        <div>
+          <div class="brand-word" aria-label="Agent Angel">AI Agent <span class="angel-accent">Angel</span> &middot; 2-Track Brand Studio</div>
+          <div class="brand-sub"><span class="always-word">Always</span> There &middot; <span class="always-word">Always</span> Listening &middot; <span class="always-word">Always</span> Helpful</div>
+        </div>
+      </a>
+      <nav class="nav-row" aria-label="Brand Design Book & Presentation Controls">
+        <button type="button" id="mode-book-btn" class="hdr-btn active" onclick="setPresentationMode('book')">Full Book View</button>
+        <button type="button" id="mode-deck-btn" class="hdr-btn" onclick="setPresentationMode('deck')">Slide Deck Mode</button>
+        <button type="button" class="hdr-btn" onclick="stepDeckSlide(-1)">Prev Slide</button>
+        <button type="button" class="hdr-btn" onclick="stepDeckSlide(1)">Next Slide</button>
+        <button type="button" id="lang-toggle-btn" class="hdr-btn" onclick="toggleBookLang()">EN | ES</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="chapter-bar" role="navigation" aria-label="Chapter Jump Bar">
+      <div class="chapter-pills">
+        <button type="button" class="ch-pill active" data-ch-idx="0" onclick="jumpToSlide(0)">01 &middot; Three-Track Architecture</button>
+        <button type="button" class="ch-pill" data-ch-idx="1" onclick="jumpToSlide(1)">02 &middot; 16:9 3D Masters &amp; Crest</button>
+        <button type="button" class="ch-pill" data-ch-idx="2" onclick="jumpToSlide(2)">03 &middot; Palette &amp; Typography</button>
+        <button type="button" class="ch-pill" data-ch-idx="3" onclick="jumpToSlide(3)">04 &middot; Front-3/4 Scenes</button>
+        <button type="button" class="ch-pill" data-ch-idx="4" onclick="jumpToSlide(4)">05 &middot; Editorial Ad Suites</button>
+        <button type="button" class="ch-pill" data-ch-idx="5" onclick="jumpToSlide(5)">06 &middot; Spatial &amp; CAD Vehicle Axi</button>
+        <button type="button" class="ch-pill" data-ch-idx="6" onclick="jumpToSlide(6)">07 &middot; Infographics &amp; Team</button>
+      </div>
+      <div id="slide-counter-label" style="font-family:'Barlow',sans-serif;font-size:12.5px;font-weight:800;color:#0F1E4A;">All 7 Chapters Open (Book Mode)</div>
+    </div>
+
+    <!-- CHAPTER 1: THREE-TRACK GTM & TWO-DOMAIN ISOLATION -->
+    <section id="ch-01" class="book-slide" data-slide-idx="0">
+      <div>
+        <div class="kicker" data-i18n-en="CHAPTER 01 · THREE SEPARATED MARKETING PLANS &amp; TWO-DOMAIN ISOLATION (LAW T4.2)" data-i18n-es="CAPITULO 01 · TRES PLANES DE MERCADEO AISLADOS Y DOS DOMINIOS (LEY T4.2)">CHAPTER 01 &middot; THREE SEPARATED MARKETING PLANS &amp; TWO-DOMAIN ISOLATION (LAW T4.2)</div>
+        <h1 class="ch-h2" data-i18n-en="P&amp;C Carriers, Regional TPA Specialists, and Commercial Trades Never Mix Funnels" data-i18n-es="Aseguradoras, Especialistas TPA y Oficios Comerciales Nunca Mezclan Embudos">P&amp;C Carriers, Regional TPA Specialists, and Commercial Trades Never Mix Funnels</h1>
+      </div>
+      <div class="grid-3">
+        <div class="panel-dark">
+          <div class="kicker">TRACK A1 &middot; P&amp;C INSURANCE CARRIERS</div>
+          <h2 style="font-family:'Barlow',sans-serif;font-size:21px;font-weight:800;color:#FFFFFF;">AIAgentAngel.com / Carrier FNOL</h2>
+          <p style="font-size:13px;color:#DCE4F2;">50-State Carrier Ring-1 FNOL Express, 17-Digit Door-Jamb VIN + 5 EXIF Photos, Configurable ACORD 1/2/125 Preliminary Conduit or Express Adjuster Prep, and <strong>152 Master Rules</strong> (112 Live Call + 40 Holistic File).</p>
+          <div style="margin-top:auto;padding-top:10px;border-top:1px solid rgba(147,173,255,0.28);font-size:12px;color:#93ADFF;font-weight:700;">
+            DID: +1 (469) 916-6767 &middot; Dedicated Page: fnol_express/index.html
+          </div>
+        </div>
+        <div class="panel-dark">
+          <div class="kicker">TRACK A2 &middot; REGIONAL TPA SPECIALISTS</div>
+          <h2 style="font-family:'Barlow',sans-serif;font-size:21px;font-weight:800;color:#FFFFFF;">AIAgentAngel.com / TPA Specialist</h2>
+          <p style="font-size:13px;color:#DCE4F2;">Built strictly for multi-client Regional TPAs &amp; MGAs: Dynamic Ring-1 Carrier Playbook Switching, <strong>72-CS Core + 10 Single-Call Flag-Only QA</strong>, and Quarterly Client SLA Penalty Defense protecting $35–$125 per-file margins.</p>
+          <div style="margin-top:auto;padding-top:10px;border-top:1px solid rgba(147,173,255,0.28);font-size:12px;color:#93ADFF;font-weight:700;">
+            DID: +1 (469) 916-6767 &middot; Dedicated Page: v1_regional_tpa/index.html
+          </div>
+        </div>
+        <div class="panel-dark">
+          <div class="kicker">TRACK B &middot; COMMERCIAL TRADES</div>
+          <h2 style="font-family:'Barlow',sans-serif;font-size:21px;font-weight:800;color:#FFFFFF;">Agent<span style="color:#93ADFF;">Angel</span>.io</h2>
+          <p style="font-size:13px;color:#DCE4F2;">Hire the Headset, Not the Headache. 24/7 Ring-1 Dispatch, Solo 1-to-5 Employee *72 Overflow ($199/mo), Multi-Truck Fleet Pro ($499/mo), Two-Way MMS Rating-Plate OCR, and <strong>41-Rule CSR Scoring</strong>.</p>
+          <div style="margin-top:auto;padding-top:10px;border-top:1px solid rgba(147,173,255,0.28);font-size:12px;color:#93ADFF;font-weight:700;">
+            DID: +1 (754) 334-2877 &middot; Strict Zero Cross-Domain Claims Leakage
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: 16:9 3D STUDIO MASTERS & 5-PIECE FLAGSHIP CREST -->
+    <section id="ch-02" class="book-slide slate-slide" data-slide-idx="1">
+      <div>
+        <div class="kicker">CHAPTER 02 &middot; SEAM-FREE 16:9 3D HARDWARE MASTERS &amp; 5-PIECE FLAGSHIP CREST (DIRECTIVES A1–A4 &amp; I1–I10)</div>
+        <h2 class="ch-h2">Royal Midnight V2 Charcoal-Cushion Masters &amp; 5-Piece Flagship Crest</h2>
+      </div>
+      <div class="grid-3">
+        <div class="panel-dark">
+          <div class="img-stage-16x9">
+            <img src="assets/MASTER_HEADSET_FRONT_SLATE_16x9.png" alt="Full-Bleed 16:9 Cool Slate and Royal Midnight 3D Headset Studio Master" width="688" height="384" />
+          </div>
+          <h3 style="font-family:'Barlow',sans-serif;font-size:18px;font-weight:800;">Cool Slate &amp; Royal Midnight Master</h3>
+          <p style="font-size:12.5px;color:#DCE4F2;">Full-bleed 16:9 studio render with glossy Royal Midnight (#0F1E4A) outer earcups, brushed aluminum sliders, dark charcoal cushions, and crisp open-center white stardust halo over a deep slate upper canopy.</p>
+        </div>
+        <div class="panel-dark">
+          <div class="img-stage-16x9">
+            <img src="assets/MASTER_HEADSET_FRONT_MIDNIGHT_16x9.png" alt="Full-Bleed 16:9 Royal Midnight 3D Headset and Luminous Halo Studio Master" width="688" height="384" />
+          </div>
+          <h3 style="font-family:'Barlow',sans-serif;font-size:18px;font-weight:800;">Royal Midnight 16:9 Studio Master</h3>
+          <p style="font-size:12.5px;color:#DCE4F2;">Royal Midnight (#0F1E4A) 16:9 studio light-beam master paired with borderless RGBA header cutouts (&lt;64px) so dark stages display zero side dead-space bars and zero horizontal halo cutoff lines.</p>
+        </div>
+        <div class="panel-dark">
+          <div class="img-stage-16x9">
+            <img src="assets/MASTER_5_PIECE_CREST_MIDNIGHT_16x9.png" alt="Full-Bleed 16:9 5-Piece Flagship Crest Master on Royal Midnight Studio Backdrop" width="688" height="384" />
+          </div>
+          <h3 style="font-family:'Barlow',sans-serif;font-size:18px;font-weight:800;">5-Piece Corporate Crest Master</h3>
+          <p style="font-size:12.5px;color:#DCE4F2;">1. Upright Royal Midnight 3D Headset + 2. Left-Shoulder Starry Halo &amp; Chrome Reflection + 3. Royal Midnight (#07143F) Sapphire PCB Shield + 4. Brushed-Chrome Angelic Wing + 5. Taut Royal Midnight C-Scroll Ribbon.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: COLORIMETRY & SELF-HOSTED TYPOGRAPHY -->
+    <section id="ch-03" class="book-slide" data-slide-idx="2">
+      <div>
+        <div class="kicker">CHAPTER 03 &middot; COLORIMETRY &amp; SELF-HOSTED TYPOGRAPHY LOCK (DIRECTIVES E4 &amp; K2)</div>
+        <h2 class="ch-h2">Cool Slate, Royal Midnight &amp; True Periwinkle + Barlow / Public Sans WOFF2</h2>
+      </div>
+      <div class="swatch-grid">
+        <div class="swatch-box" style="background:#0F1E4A;color:#FFFFFF;"><strong>#0F1E4A</strong><br/>Royal Midnight<br/><span style="font-size:11px;color:#93ADFF;">Core Dark Containers &amp; Lacquer</span></div>
+        <div class="swatch-box" style="background:#131F47;color:#FFFFFF;"><strong>#131F47</strong><br/>Royal Midnight Header<br/><span style="font-size:11px;color:#93ADFF;">Single-Row 68px Top Bars</span></div>
+        <div class="swatch-box" style="background:#4F6BD8;color:#FFFFFF;"><strong>#4F6BD8 / #314EC9</strong><br/>True Periwinkle<br/><span style="font-size:11px;color:#DCE4F2;">Primary Borders &amp; AAA CTAs</span></div>
+        <div class="swatch-box" style="background:#93ADFF;color:#0F1E4A;"><strong>#93ADFF</strong><br/>Soft Periwinkle<br/><span style="font-size:11px;color:#0F1E4A;">"Always" Word &amp; Dark Accents</span></div>
+        <div class="swatch-box" style="background:#CFD8E8;color:#0F1E4A;"><strong>#CFD8E8</strong><br/>Cool Slate Canvas<br/><span style="font-size:11px;color:#131F47;">Page Background (Zero #FFFFFF)</span></div>
+        <div class="swatch-box" style="background:#DCE4F2;color:#0F1E4A;"><strong>#DCE4F2</strong><br/>Cool Slate Card<br/><span style="font-size:11px;color:#131F47;">Elevated Bento Surfaces</span></div>
+        <div class="swatch-box" style="background:#9AA6B8;color:#0F1E4A;"><strong>#9AA6B8–#B8C3D4</strong><br/>Light Slate Chair<br/><span style="font-size:11px;color:#131F47;">Directive B7 Mesh Headrest</span></div>
+        <div class="swatch-box" style="background:#091330;color:#FFFFFF;border-color:#93ADFF;"><strong>1-ASSET-1-SLOT</strong><br/><span style="font-size:11.5px;color:#DCE4F2;">Zero Duplicate Page Images &amp; Zero Sky-Cyan / Emerald / Gold</span></div>
+      </div>
+      <div class="grid-2">
+        <div class="panel-dark">
+          <div class="kicker">DISPLAY &amp; HEADLINE FONT (SELF-HOSTED WOFF2)</div>
+          <div style="font-family:'Barlow',sans-serif;font-size:28px;font-weight:800;line-height:1.1;">Barlow 600 / 700 / 800 — Crisp Industrial Authority</div>
+          <p style="font-size:12.5px;color:#DCE4F2;">Used across all H1–H3 headers, KPI badges, navigation pills, and 3D desk nameplates ("AGENT&#8201;ANGEL").</p>
+        </div>
+        <div class="panel-dark">
+          <div class="kicker">BODY &amp; TELEMETRY UI FONT (SELF-HOSTED WOFF2)</div>
+          <div style="font-family:'Public Sans',sans-serif;font-size:16px;font-weight:500;color:#DCE4F2;">Public Sans 400–700 — High-legibility practitioner copy with zero external Google Fonts CDN calls.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: 3D HEADSET IN FRONT-3/4 WORKSTATION SCENES -->
+    <section id="ch-04" class="book-slide slate-slide" data-slide-idx="3">
+      <div>
+        <div class="kicker">CHAPTER 04 &middot; STAND-IN HUMAN-TO-EMPTY-CHAIR 3D WORKSTATION SCENES (DIRECTIVES B1–B7 &amp; C9)</div>
+        <h2 class="ch-h2">Parallel Chair-to-Monitor Geometry Verified via Seated Stand-In Fit &amp; Removal</h2>
+      </div>
+      <div class="grid-3">
+        <div class="panel-dark">
+          <div class="img-stage-16x9">
+            <img src="assets/SCENE_CARRIER_FNOL_RING1_DESK_16x9.png" alt="Carrier FNOL Express Front-3/4 Workstation Scene" width="688" height="384" />
+          </div>
+          <h3 style="font-family:'Barlow',sans-serif;font-size:17px;font-weight:800;">Carrier Ring-1 FNOL Desk</h3>
+          <p style="font-size:12.5px;color:#DCE4F2;">Light-slate mesh chair facing dual monitors, verified first on a pixel-aligned seated human stand-in (&le;3px shift) and composited onto the empty chair with Royal Midnight bodyFull geometry.</p>
+        </div>
+        <div class="panel-dark">
+          <div class="img-stage-16x9">
+            <img src="assets/SCENE_TPA_SLA_BULLPEN_16x9.png" alt="Regional TPA Operations Front-3/4 Bullpen Workstation Scene" width="688" height="384" />
+          </div>
+          <h3 style="font-family:'Barlow',sans-serif;font-size:17px;font-weight:800;">Regional TPA SLA Workstation</h3>
+          <p style="font-size:12.5px;color:#DCE4F2;">Dedicated TPA workstation with chair and Royal Midnight headset aligned on parallel forward vectors toward the monitors, inner headband &amp; far charcoal cushion visible, and level earcup bottoms.</p>
+        </div>
+        <div class="panel-dark">
+          <div class="img-stage-16x9">
+            <img src="assets/SCENE_CARRIER_CAT_STORM_BULLPEN_16x9.png" alt="Four-Workstation CAT Night-Storm Command Room with Foreground Hero Angel, Team Stations, and Flush Tabletop-Recessed Storm Radar" width="688" height="384" />
+          </div>
+          <h3 style="font-family:'Barlow',sans-serif;font-size:17px;font-weight:800;">Your Entire FNOL CAT Team in One Room</h3>
+          <p style="font-size:12.5px;color:#DCE4F2;">Four Ring-1 CAT workstations in one command room &mdash; featuring simultaneous 1st-ring storm pickup, 17-digit door-jamb VIN + 5 EXIF damage photos, Day-1 total-loss flags, and a flush tabletop-recessed storm radar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: FULL-BLEED 16:9 STUDIO LIGHT-BEAM EDITORIAL AD SUITES -->
+    <section id="ch-05" class="book-slide" data-slide-idx="4">
+      <div>
+        <div class="kicker">CHAPTER 05 &middot; FULL-BLEED 16:9 STUDIO LIGHT-BEAM EDITORIAL AD SUITES (DIRECTIVES K1–K4)</div>
+        <h2 class="ch-h2">20 Isolated Flights Across Carrier Claims (8), TPA Specialist (6) &amp; Commercial Trades (6)</h2>
+      </div>
+      <div class="grid-3">
+        <div class="img-stage-16x9"><img src="assets/HERO_DESK_WORKING_CALL_STACK_2026.png" alt="16:9 Real-Scene Campaign Plate: 100 Percent Call Auditing and Live Coaching Desk" width="688" height="384" /></div>
+        <div class="img-stage-16x9"><img src="assets/HERO_DESK_10S_ANGEL_TURN_DEMO_2026.png" alt="16:9 Real-Scene Campaign Plate: 10-Second Angel Turn and Live 24/7 Demo" width="688" height="384" /></div>
+        <div class="img-stage-16x9"><img src="assets/CARD_FNOL_4CORNER_HAIL_16x9.png" alt="16:9 Real-Scene Campaign Plate: Mid-Call 5-Photo Hail and 4-Corner EXIF Capture" width="688" height="384" /></div>
+      </div>
+      <div class="grid-3">
+        <a href="index.html" class="suite-link-card">
+          <div class="kicker">OPEN CARRIER SUITE (8 FLIGHTS)</div>
+          <div style="font-family:'Barlow',sans-serif;font-size:19px;font-weight:800;">P&amp;C Carrier Claims Editorial Suite</div>
+          <div style="font-size:12.5px;color:#DCE4F2;">152 Master Rules, CAT Surge Floor, 5-Part Prep &amp; Day-1 Tow/Subrogation ROI.</div>
+        </a>
+        <a href="index.html" class="suite-link-card">
+          <div class="kicker">OPEN TPA SUITE (6 FLIGHTS)</div>
+          <div style="font-family:'Barlow',sans-serif;font-size:19px;font-weight:800;">Regional TPA Specialist Editorial Suite</div>
+          <div style="font-size:12.5px;color:#DCE4F2;">Ring-1 Multi-Carrier Playbook Switch, 72-CS + 10 Single-Call QA &amp; SLA Shield.</div>
+        </a>
+        <a href="index.html" class="suite-link-card">
+          <div class="kicker">OPEN TRADES SUITE (6 FLIGHTS)</div>
+          <div style="font-family:'Barlow',sans-serif;font-size:19px;font-weight:800;">AgentAngel.io Commercial Trades Suite</div>
+          <div style="font-size:12.5px;color:#DCE4F2;">Plumbing *72 ($199/mo), Tank MMS, HVAC 105&deg;F, Roofing, Electrical &amp; 41-Rule CSR.</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6: 3-PILLAR CONSTELLATION SPATIAL CAMERA & TOP-DOWN CAD VEHICLE AXI -->
+    <section id="ch-06" class="book-slide slate-slide" data-slide-idx="5">
+      <div>
+        <div class="kicker">CHAPTER 06 &middot; 3-PILLAR SPATIAL CAMERA CONSTELLATION &amp; TOP-DOWN CAD VEHICLE AXI (DIRECTIVES F1, F9, F11, M11, M13)</div>
+        <h2 class="ch-h2">Ordered 3-Pillar Spatial Plunge &amp; Top-Down 3-Lane Highway Collision Geometry</h2>
+      </div>
+      <div class="grid-2">
+        <div class="panel-dark" style="justify-content:center;">
+          <svg viewBox="0 0 680 382" width="100%" style="height:auto;display:block;" role="img" aria-label="Top-Down 3-Lane Highway CAD Ford Expedition vs Toyota RAV4 Collision Standard">
+            
+    <svg x="0" y="0" width="680" height="382" viewBox="0 0 680 382" xmlns="http://www.w3.org/2000/svg">
+      <rect width="680" height="382" rx="10" fill="#091330" stroke="#4F6BD8" stroke-width="2"/>
+      <rect x="14" y="10" width="652" height="34" rx="6" fill="#131F47" stroke="#4F6BD8" stroke-width="1.3"/>
+      <text x="24" y="32" fill="#93ADFF" font-family="Barlow,sans-serif" font-size="15" font-weight="800">3-LANE CAD (0.80 PX/IN) &middot; RAV4 180.9" VS EXPEDITION 210.0"</text>
+      <text x="656" y="32" text-anchor="end" fill="#FFFFFF" font-family="Barlow,sans-serif" font-size="14.5" font-weight="800">5&ndash;7 O'CLOCK</text>
+
+      <!-- 3-Lane Highway Corridor (Exact 0.80 px/in OEM scale: 168.0px / 144.7px = 1.1610 vs 210.0 / 180.9 = 1.1609) -->
+      <g transform="translate(0, 50)">
+        <rect x="16" y="6" width="648" height="242" rx="6" fill="#0F1E4A" stroke="#7D8898" stroke-width="1.8"/>
+        <line x1="22" y1="14" x2="658" y2="14" stroke="#F8FAFC" stroke-width="2.2" stroke-opacity="0.78"/>
+        <line x1="22" y1="242" x2="658" y2="242" stroke="#93ADFF" stroke-width="2.2" stroke-opacity="0.82"/>
+        <line x1="24" y1="86" x2="320" y2="86" stroke="#CFD8E8" stroke-width="1.8" stroke-dasharray="16 12" stroke-opacity="0.72"/>
+        <line x1="606" y1="86" x2="656" y2="86" stroke="#CFD8E8" stroke-width="1.8" stroke-dasharray="16 12" stroke-opacity="0.72"/>
+        <line x1="24" y1="166" x2="118" y2="166" stroke="#CFD8E8" stroke-width="1.8" stroke-dasharray="16 12" stroke-opacity="0.72"/>
+        <line x1="364" y1="166" x2="656" y2="166" stroke="#CFD8E8" stroke-width="1.8" stroke-dasharray="16 12" stroke-opacity="0.72"/>
+
+        <text x="30" y="46" fill="#93ADFF" font-family="Barlow,sans-serif" font-size="15.5" font-weight="800">LANE 1 &middot; OUTER</text>
+        <text x="468" y="46" text-anchor="middle" fill="#FFFFFF" font-family="Barlow,sans-serif" font-size="15.5" font-weight="800">RAV4 &middot; 180.9" (3 BAYS)</text>
+        <text x="30" y="116" fill="#DCE4F2" font-family="Barlow,sans-serif" font-size="15.5" font-weight="800">LANE 2 &middot; INSURED</text>
+        <text x="176" y="230" text-anchor="middle" fill="#FCA5A5" font-family="Barlow,sans-serif" font-size="15.5" font-weight="800">EXPEDITION &middot; 210.0" (4 BAYS)</text>
+        <text x="424" y="230" fill="#93ADFF" font-family="Barlow,sans-serif" font-size="15.5" font-weight="800">LANE 3 &middot; 19&deg; MERGE</text>
+
+        <!-- Trajectory Lines -->
+        <line x1="40" y1="196" x2="128" y2="180" stroke="#FCA5A5" stroke-width="2.6" stroke-dasharray="7 4"/>
+        <line x1="490" y1="126" x2="598" y2="126" stroke="#93ADFF" stroke-width="2.6" stroke-dasharray="7 4"/>
+
+        <!-- INSURED UNIT 1: Toyota RAV4 (180.9" L x 73.0" W, 105.9" WB => exact 0.80 px/in = 144.7px x 58.4px, WB 84.72px [wheels +-42.36], 3 full window bays) -->
+        <g transform="translate(410, 126)">
+          <rect x="-53.36" y="-33.2" width="22" height="5.5" rx="2" fill="#091330" stroke="#CFD8E8" stroke-width="1"/>
+          <rect x="31.36" y="-33.2" width="22" height="5.5" rx="2" fill="#091330" stroke="#CFD8E8" stroke-width="1"/>
+          <rect x="-53.36" y="27.7" width="22" height="5.5" rx="2" fill="#091330" stroke="#CFD8E8" stroke-width="1"/>
+          <rect x="31.36" y="27.7" width="22" height="5.5" rx="2" fill="#091330" stroke="#CFD8E8" stroke-width="1"/>
+          <path d="M -67 -29.2 Q -72.35 -29.2 -72.35 -18 L -72.35 18 Q -72.35 29.2 -67 29.2 L 50 29.2 Q 69 28.0 72.35 14 L 72.35 -14 Q 69 -28.0 50 -29.2 Z" fill="#314EC9" stroke="#FFFFFF" stroke-width="1.8"/>
+          <rect x="-46" y="-19" width="66" height="38" rx="4" fill="#131F47" stroke="#93ADFF" stroke-width="1.2"/>
+          <line x1="-24" y1="-19" x2="-24" y2="19" stroke="#93ADFF" stroke-width="1.2"/>
+          <line x1="-2" y1="-19" x2="-2" y2="19" stroke="#93ADFF" stroke-width="1.2"/>
+          <line x1="20" y1="-19" x2="30" y2="-25" stroke="#93ADFF" stroke-width="1.1"/>
+          <line x1="20" y1="19" x2="30" y2="25" stroke="#93ADFF" stroke-width="1.1"/>
+          <line x1="28" y1="-14" x2="65" y2="-11" stroke="#93ADFF" stroke-width="1" stroke-opacity="0.8"/>
+          <line x1="28" y1="14" x2="65" y2="11" stroke="#93ADFF" stroke-width="1" stroke-opacity="0.8"/>
+          <rect x="-28" y="-9" width="44" height="18" rx="3" fill="#091330" fill-opacity="0.88"/>
+          <text x="-6" y="5" text-anchor="middle" fill="#FFFFFF" font-family="Barlow,sans-serif" font-size="14.5" font-weight="800">RAV4</text>
+        </g>
+
+        <!-- ADVERSE VEHICLE 2: Ford Expedition (210.0" L x 79.9" W, 122.5" WB => exact 0.80 px/in = 168.0px x 63.9px, WB 98.0px [wheels +-49.0] at -19 deg, 4 full window bays) -->
+        <g transform="translate(238, 168) rotate(-19)">
+          <rect x="-61.5" y="-36.0" width="25" height="6.0" rx="2" fill="#091330" stroke="#CFD8E8" stroke-width="1"/>
+          <rect x="36.5" y="-36.0" width="25" height="6.0" rx="2" fill="#091330" stroke="#CFD8E8" stroke-width="1"/>
+          <rect x="-61.5" y="30.0" width="25" height="6.0" rx="2" fill="#091330" stroke="#CFD8E8" stroke-width="1"/>
+          <rect x="36.5" y="30.0" width="25" height="6.0" rx="2" fill="#091330" stroke="#CFD8E8" stroke-width="1"/>
+          <path d="M -82 -31.95 L -84.0 -29.5 L -84.0 29.5 L -82 31.95 L 64 31.95 Q 80 30.5 84.0 16 L 84.0 -16 Q 80 -30.5 64 -31.95 Z" fill="#991B1B" stroke="#FCA5A5" stroke-width="1.8"/>
+          <rect x="-76" y="-21" width="108" height="42" rx="3" fill="#450A0A" stroke="#FCA5A5" stroke-width="1.2"/>
+          <line x1="-50" y1="-21" x2="-50" y2="21" stroke="#FCA5A5" stroke-width="1.2"/>
+          <line x1="-23" y1="-21" x2="-23" y2="21" stroke="#FCA5A5" stroke-width="1.2"/>
+          <line x1="4" y1="-21" x2="4" y2="21" stroke="#FCA5A5" stroke-width="1.2"/>
+          <line x1="32" y1="-21" x2="43" y2="-27" stroke="#FCA5A5" stroke-width="1.1"/>
+          <line x1="32" y1="21" x2="43" y2="27" stroke="#FCA5A5" stroke-width="1.1"/>
+          <line x1="40" y1="-15" x2="76" y2="-12" stroke="#FCA5A5" stroke-width="1" stroke-opacity="0.8"/>
+          <line x1="40" y1="15" x2="76" y2="12" stroke="#FCA5A5" stroke-width="1" stroke-opacity="0.8"/>
+          <rect x="-70" y="-9.5" width="96" height="19" rx="3" fill="#450A0A" fill-opacity="0.9"/>
+          <text x="-22" y="5" text-anchor="middle" fill="#FFFFFF" font-family="Barlow,sans-serif" font-size="14.5" font-weight="800">EXPEDITION</text>
+        </g>
+
+        <!-- 5–7 O'Clock Rear-Quarter Impact Ring -->
+        <g transform="translate(326, 141)">
+          <circle cx="0" cy="0" r="22" fill="rgba(153,27,27,0.42)" stroke="#FFFFFF" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <circle cx="0" cy="0" r="7" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2"/>
+        </g>
+      </g>
+
+      <!-- Bottom Telemetry Bar -->
+      <rect x="16" y="304" width="648" height="64" rx="8" fill="#131F47" stroke="#4F6BD8" stroke-width="1.3"/>
+      <text x="28" y="330" fill="#FFFFFF" font-family="Barlow,sans-serif" font-size="15" font-weight="800">TRUE-SCALE 0.80 PX/IN CAD: 168.0 PX VS 144.7 PX (1.161 RATIO) &middot; 19&deg; POI</text>
+      <text x="28" y="355" fill="#93ADFF" font-family="Public Sans,sans-serif" font-size="14.5" font-weight="700">ACORD Vector Logged Live &middot; Record Type: Preliminary (TX Ins. Code &sect;4101)</text>
+    </svg>
+          </svg>
+          <p style="font-size:12.5px;color:#DCE4F2;"><strong>Directive F11 / M11 Top-Down CAD Standard:</strong> Plots a 3-lane highway corridor distinguishing a 210.0" 3-row 4-bay squared-rear Ford Expedition from a 180.9" 2-row 3-bay angled-C-pillar Toyota RAV4 with 19&deg; 5–7 o'clock rear-quarter impact geometry.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;justify-content:space-between;">
+          <a href="index.html" class="suite-link-card">
+            <div class="kicker">OPEN CARRIER SPATIAL PRESENTATION</div>
+            <div style="font-family:'Barlow',sans-serif;font-size:19px;font-weight:800;">P&amp;C Carrier 3-Pillar Spatial Constellation</div>
+            <div style="font-size:12.5px;color:#DCE4F2;">01 Always There (Ring-1 + EXIF) &rarr; 02 Always Listening (152 Rules) &rarr; 03 Always Helpful (CAD + 5-Part Brief).</div>
+          </a>
+          <a href="index.html" class="suite-link-card">
+            <div class="kicker">OPEN TPA SPECIALIST SPATIAL PRESENTATION</div>
+            <div style="font-family:'Barlow',sans-serif;font-size:19px;font-weight:800;">Regional TPA 3-Pillar Spatial Constellation</div>
+            <div style="font-size:12.5px;color:#DCE4F2;">01 Always There (Playbook Switch) &rarr; 02 Always Listening (72-CS + 10) &rarr; 03 Always Helpful (Client SLA Shield).</div>
+          </a>
+          <a href="index.html" class="suite-link-card">
+            <div class="kicker">OPEN TRADES SPATIAL PRESENTATION</div>
+            <div style="font-family:'Barlow',sans-serif;font-size:19px;font-weight:800;">AgentAngel.io Trades 3-Pillar Spatial Constellation</div>
+            <div style="font-size:12.5px;color:#DCE4F2;">01 Always There (*72 Pickup) &rarr; 02 Always Listening (41 CSR Rules) &rarr; 03 Always Helpful (Tank MMS &amp; Bay Dispatch).</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 7: SPECIALIST INFOGRAPHICS & MARKETING TEAM TOOL MATRIX -->
+    <section id="ch-07" class="book-slide" data-slide-idx="6">
+      <div>
+        <div class="kicker">CHAPTER 07 &middot; GROUNDED SPECIALIST INFOGRAPHICS &amp; 9-ROLE MARKETING TEAM GOVERNANCE</div>
+        <h2 class="ch-h2">Three Isolated Specialist Infographic Suites &amp; Full Marketing Team Tool Mastery</h2>
+      </div>
+      <div class="grid-2">
+        <div class="img-stage-16x9">
+          <img src="assets/SCENE_CARRIER_AXIRATE_QA_DESK_16x9.png" alt="16:9 Executive QA and Waveform Workstation Scene" width="688" height="384" />
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;justify-content:space-between;">
+          <a href="index.html" class="suite-link-card">
+            <div class="kicker">CARRIER CLAIMS INFOGRAPHICS (3 BOARDS)</div>
+            <div style="font-family:'Barlow',sans-serif;font-size:18px;font-weight:800;">Carrier FNOL Express &middot; 152-Rule QA &middot; CAT Hail Surge</div>
+          </a>
+          <a href="index.html" class="suite-link-card">
+            <div class="kicker">TPA SPECIALIST INFOGRAPHICS (3 BOARDS)</div>
+            <div style="font-family:'Barlow',sans-serif;font-size:18px;font-weight:800;">Multi-Carrier Switch &middot; 72-CS + 10 Flags &middot; SLA Penalty Shield</div>
+          </a>
+          <a href="index.html" class="suite-link-card">
+            <div class="kicker">COMMERCIAL TRADES INFOGRAPHICS (3 BOARDS)</div>
+            <div style="font-family:'Barlow',sans-serif;font-size:18px;font-weight:800;">Plumbing *72 &amp; Tank MMS &middot; HVAC 105&deg;F &middot; Roofing &amp; Electrical</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="panel-dark desktop-infographic-only">
+        <svg viewBox="0 0 960 88" width="100%" role="img" aria-label="9-Role Marketing and Brand Gate Chain Vector Overview" style="display:block;background:#131F47;border:1.5px solid #4F6BD8;border-radius:10px;margin-bottom:10px;">
+          <rect x="16" y="14" width="290" height="60" rx="8" fill="#091330" stroke="#4F6BD8" stroke-width="1.4"/><text x="30" y="38" fill="#93ADFF" font-family="Barlow,sans-serif" font-size="11" font-weight="800">01 &middot; 3D ROYAL MIDNIGHT MASTERS</text><text x="30" y="57" fill="#FFFFFF" font-family="Public Sans,sans-serif" font-size="11.5">Stand-In Fit &amp; Dual-Vision Pin-Locked</text>
+          <polygon points="314,40 326,44 314,48" fill="#93ADFF"/>
+          <rect x="334" y="14" width="292" height="60" rx="8" fill="#091330" stroke="#4F6BD8" stroke-width="1.4"/><text x="348" y="38" fill="#93ADFF" font-family="Barlow,sans-serif" font-size="11" font-weight="800">02 &middot; 1-ASSET-1-SLOT 16:9 SUITES</text><text x="348" y="57" fill="#FFFFFF" font-family="Public Sans,sans-serif" font-size="11.5">Carrier &middot; TPA &middot; Trades Isolated</text>
+          <polygon points="634,40 646,44 634,48" fill="#93ADFF"/>
+          <rect x="654" y="14" width="290" height="60" rx="8" fill="#091330" stroke="#93ADFF" stroke-width="1.4"/><text x="668" y="38" fill="#93ADFF" font-family="Barlow,sans-serif" font-size="11" font-weight="800">03 &middot; 3-VIEWPORT CHROMIUM QA</text><text x="668" y="57" fill="#FFFFFF" font-family="Public Sans,sans-serif" font-size="11.5">Desktop &middot; Tablet &middot; Mobile Certified</text>
+        </svg>
+        <div class="table-scroll">
+          <table class="rule-table">
+            <thead>
+              <tr>
+                <th>Marketing / Brand Agent Role</th>
+                <th>Certified Media &amp; Design Engines</th>
+                <th>Mandatory Fail-Closed Gate Chain</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>3D Brand &amp; Hardware Specialist</strong></td><td>Raytraced 3D V2 Master + Stand-In Fit Composer</td><td>Seated Stand-In Fit + Dual-Vision + Zero Back Shots</td></tr>
+              <tr><td><strong>Marketing Agent (a) Research &amp; G0</strong></td><td>3-Track Brand Identity Seeds (Carrier / TPA / Trades)</td><td>26-Policy Design Compiler + Zero-Cliché Gate</td></tr>
+              <tr><td><strong>Marketing Agent (b) Post-Ad &amp; Funnel</strong></td><td>20-Flight 16:9 Studio Light-Beam Editorial Matrix</td><td>1-Asset-1-Slot Uniqueness + Zero Side Dead-Space</td></tr>
+              <tr><td><strong>Marketing Agent (c) CX / IX / UX</strong></td><td>3-Pillar Spatial Constellation + Visual-First 3D Flip Cards</td><td>&le;12w Node Cap + &ge;70% 16:9 Front Visual + Zero Clipping</td></tr>
+              <tr><td><strong>Marketing Agent (d) Content &amp; Copy</strong></td><td>JD Operator Voice Enforcer + Customer-Benefit Punch Engine</td><td>Burstiness &ge;4.5 + Zero Tool/IT Jargon + EN/ES Parity</td></tr>
+              <tr><td><strong>Marketing Agent (f) Directive Validator</strong></td><td>48h Zero-Duplicate Telemetry + Elephant/Birdy Red-Team</td><td>SHA-256 + Basename Uniqueness Across All 16 Surfaces</td></tr>
+              <tr><td><strong>Marketing Agent (g) Web &amp; Layout</strong></td><td>Claims 6-Page Compiler + Real Chromium 3-Viewport QA</td><td>Desktop/Tablet/Mobile Click-Through + Live Vercel UAT</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="mobile-infographic-stack">
+        <svg viewBox="0 0 360 190" width="100%" role="img" aria-label="Mobile 9-Role Marketing Team Certification Stack" style="display:block;background:#091330;border:1.5px solid #4F6BD8;border-radius:12px;">
+          <rect x="12" y="10" width="336" height="50" rx="8" fill="#131F47" stroke="#4F6BD8" stroke-width="1.4"/><text x="22" y="32" fill="#93ADFF" font-family="Barlow,sans-serif" font-size="11" font-weight="800">01 &middot; 3D ROYAL MIDNIGHT MASTERS</text><text x="22" y="49" fill="#FFFFFF" font-family="Public Sans,sans-serif" font-size="11">Stand-In Fit &amp; Dual-Vision Verified</text>
+          <line x1="180" y1="60" x2="180" y2="70" stroke="#93ADFF" stroke-width="2"/>
+          <rect x="12" y="70" width="336" height="50" rx="8" fill="#131F47" stroke="#4F6BD8" stroke-width="1.4"/><text x="22" y="92" fill="#93ADFF" font-family="Barlow,sans-serif" font-size="11" font-weight="800">02 &middot; 1-ASSET-1-SLOT 16:9 UNIQUENESS</text><text x="22" y="109" fill="#FFFFFF" font-family="Public Sans,sans-serif" font-size="11">Carrier, TPA &amp; Trades Strictly Isolated</text>
+          <line x1="180" y1="120" x2="180" y2="130" stroke="#93ADFF" stroke-width="2"/>
+          <rect x="12" y="130" width="336" height="50" rx="8" fill="#131F47" stroke="#93ADFF" stroke-width="1.4"/><text x="22" y="152" fill="#93ADFF" font-family="Barlow,sans-serif" font-size="11" font-weight="800">03 &middot; 9 SPECIALIST ROLES CERTIFIED</text><text x="22" y="169" fill="#FFFFFF" font-family="Public Sans,sans-serif" font-size="11">3-Viewport Real Chromium UI QA</text>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer enterprise-unified-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-grid-4col">
+        <div>
+          <div class="footer-brand-row">
+            <img src="assets/MASTER_HEADSET_HEADER_MARK_512.png" alt="Canonical 3D Headset Emblem" class="footer-logo brand-icon" width="44" height="44" />
+            <div>
+              <div style="font-family:'Barlow',sans-serif;font-size:18px;font-weight:800;color:#FFFFFF;">AIAgentAngel.com &amp; AgentAngel.io</div>
+              <div style="font-size:11px;font-weight:700;color:#93ADFF;">Complete Brand Design Book &amp; Deck</div>
+            </div>
+          </div>
+          <p style="font-size:12px;color:#DCE4F2;">&copy; 2026 <strong>Dub Hujar Ventures LLC (Texas LLC Formation Pending)</strong> &middot; Complete Brand Design Book &amp; Executive Presentation (v2026.6).</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Carrier &amp; TPA Suites (AIAgentAngel.com)</div>
+          <div class="footer-links">
+            <a href="index.html">Carrier Claims Ad Suite (8)</a>
+            <a href="index.html">TPA Specialist Ad Suite (6)</a>
+            <a href="index.html">Carrier 3-Pillar Spatial Presentation</a>
+            <a href="index.html">TPA 3-Pillar Spatial Presentation</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Trades &amp; Infographics</div>
+          <div class="footer-links">
+            <a href="index.html">Trades Ad Suite (6)</a>
+            <a href="index.html">Trades 3-Pillar Spatial Presentation</a>
+            <a href="index.html">Carrier &amp; TPA Infographics</a>
+            <a href="index.html">Trades Specialist Infographics</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Legal, Security &amp; A2P 10DLC</div>
+          <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
+            <a href="sms-terms.html">SMS / MMS TCPA Terms</a>
+            <a href="sms-opt-in.html">SMS Opt-In &amp; STOP/HELP</a>
+            <a href="security.html">Security &amp; Enclave Architecture</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>Self-Hosted Barlow + Public Sans WOFF2 &middot; 7 Interactive Chapters + Slide Deck Mode.</div>
+        <div>A2P 10DLC Compliant: Reply <strong>STOP</strong> to opt out or <strong>HELP</strong> for support.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var activeSlide = 0;
+      var totalSlides = 7;
+
+      function syncDeckView() {
+        var mode = document.body.getAttribute('data-mode') || 'book';
+        var slides = document.querySelectorAll('.book-slide');
+        Array.prototype.forEach.call(slides, function (s, idx) {
+          s.setAttribute('data-hidden-slide', (mode === 'deck' && idx !== activeSlide) ? 'true' : 'false');
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('.ch-pill'), function (b, idx) {
+          b.classList.toggle('active', idx === activeSlide);
+        });
+        var lbl = document.getElementById('slide-counter-label');
+        if (lbl) {
+          lbl.textContent = mode === 'deck'
+            ? ('Slide ' + (activeSlide + 1) + ' of ' + totalSlides + ' (Presentation Mode)')
+            : 'All 7 Chapters Open (Book Mode)';
+        }
+      }
+
+      window.setPresentationMode = function (mode) {
+        document.body.setAttribute('data-mode', mode);
+        var bBook = document.getElementById('mode-book-btn');
+        var bDeck = document.getElementById('mode-deck-btn');
+        if (bBook) bBook.classList.toggle('active', mode === 'book');
+        if (bDeck) bDeck.classList.toggle('active', mode === 'deck');
+        syncDeckView();
+      };
+
+      window.jumpToSlide = function (idx) {
+        activeSlide = (idx + totalSlides) % totalSlides;
+        syncDeckView();
+        if ((document.body.getAttribute('data-mode') || 'book') === 'book') {
+          var el = document.querySelector('[data-slide-idx="' + activeSlide + '"]');
+          if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      };
+
+      window.stepDeckSlide = function (delta) {
+        if ((document.body.getAttribute('data-mode') || 'book') !== 'deck') {
+          document.body.setAttribute('data-mode', 'deck');
+          var bBook = document.getElementById('mode-book-btn');
+          var bDeck = document.getElementById('mode-deck-btn');
+          if (bBook) bBook.classList.remove('active');
+          if (bDeck) bDeck.classList.add('active');
+        }
+        activeSlide = (activeSlide + delta + totalSlides) % totalSlides;
+        syncDeckView();
+      };
+
+      window.bookLang = 'EN';
+      window.toggleBookLang = function () {
+        window.bookLang = window.bookLang === 'EN' ? 'ES' : 'EN';
+        var isEs = window.bookLang === 'ES';
+        document.documentElement.setAttribute('lang', isEs ? 'es' : 'en');
+        var btn = document.getElementById('lang-toggle-btn');
+        if (btn) btn.textContent = isEs ? 'ES | EN' : 'EN | ES';
+        Array.prototype.forEach.call(document.querySelectorAll('[data-i18n-en]'), function (el) {
+          el.textContent = isEs ? el.getAttribute('data-i18n-es') : el.getAttribute('data-i18n-en');
+        });
+      };
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/payloads/conversation.closed.schema.json",
+  "title": "ConversationClosedPayload",
+  "description": "Payload schema for conversation.closed event",
+  "type": "object",
+  "properties": {
+    "disposition": {
+      "type": "string",
+      "enum": [
+        "RESOLVED",
+        "ABANDONED",
+        "ESCALATED",
+        "TRANSFERRED",
+        "TIMEOUT",
+        "OTHER"
+      ],
+      "description": "Resolution disposition of closed conversation"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Optional closing summary text"
+    }
+  },
+  "required": [
+    "disposition"
+  ],
+  "additionalProperties": false
+}

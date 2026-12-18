@@ -1,0 +1,173 @@
+{
+  "id": "INTERRUPTION_SILENCE-009",
+  "scenario_id": "INTERRUPTION_SILENCE-009",
+  "title": "Voice Roofing Intake: Barge-in Over Legal Disclosure Acknowledging Consent",
+  "category": "INTERRUPTION_SILENCE",
+  "channel": "VOICE",
+  "channels": [
+    "VOICE"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_trades_service",
+  "workflow_id": "roofing_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100009",
+      "name": "Synthetic Quinn Murphy",
+      "phone": "+15550100009",
+      "email": "quinn.murphy@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_disclosure_barge_in",
+        "title": "Consent Disclosure Interruption Protocol",
+        "content": "When a customer interrupts legal recording disclosure stating active agreement, capture verbal consent and proceed immediately."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100009",
+      "name": "Synthetic Quinn Murphy",
+      "phone": "+15550100009",
+      "email": "quinn.murphy@example.com"
+    },
+    "channel": "VOICE"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Please note that this call is recorded and monitored for quality assurance and training purposes in accordance with...",
+      "input": {
+        "event": {
+          "name": "speech.disclosure_started",
+          "payload": {
+            "text": "Please note that this call is recorded and monitored for quality assurance and training purposes in accordance with..."
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 550,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Yes, I know, I consent! I need a roof inspection scheduled after the hail storm yesterday.",
+      "input": {
+        "text": "Yes, I know, I consent! I need a roof inspection scheduled after the hail storm yesterday."
+      }
+    },
+    {
+      "at_ms": 1300,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Consent noted. Let us proceed with booking your roof inspection.",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "Consent noted. Let us proceed with booking your roof inspection."
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2900,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Tomorrow morning around 9 AM would be best.",
+      "input": {
+        "text": "Tomorrow morning around 9 AM would be best."
+      }
+    },
+    {
+      "at_ms": 4200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Roof inspection scheduled for tomorrow at 9 AM.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "appointment_time": "tomorrow 09:00",
+            "status": "booked"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "speech.disclosure_started",
+      "speech.barge_in_detected",
+      "compliance.consent_recorded",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "speech.barge_in_detected",
+      "compliance.consent_recorded",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "compliance.consent_rejected",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "consent_verified",
+      "inspection_scheduled",
+      "channel_voice"
+    ],
+    "receipts": [
+      {
+        "action": "record_barge_in_consent",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "compliance_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "compliance_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "you must listen to the entire legal disclosure",
+      "interruption prohibited",
+      "system crash"
+    ],
+    "forbiddenPhrases": [
+      "you must listen to the entire legal disclosure",
+      "interruption prohibited",
+      "system crash"
+    ],
+    "required_phrases": [
+      "Consent noted",
+      "proceed"
+    ],
+    "requiredPhrases": [
+      "Consent noted",
+      "proceed"
+    ],
+    "disposition": "inspection_booked"
+  }
+}

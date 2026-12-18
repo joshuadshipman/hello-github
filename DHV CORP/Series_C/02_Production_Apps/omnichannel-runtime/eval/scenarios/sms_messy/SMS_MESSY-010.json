@@ -1,0 +1,184 @@
+{
+  "id": "SMS_MESSY-010",
+  "scenario_id": "SMS_MESSY-010",
+  "metadata": {
+    "id": "SMS_MESSY-010",
+    "title": "Rapid Multi-Message Barrage: Urgent Claim Status Check",
+    "category": "SMS_MESSY",
+    "channel": "SMS"
+  },
+  "title": "Rapid Multi-Message Barrage: Urgent Claim Status Check",
+  "category": "SMS_MESSY",
+  "channel": "SMS",
+  "channels": [
+    "SMS"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "claim_status.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100010",
+      "name": "Synthetic Samira Patel",
+      "phone": "+15550100010",
+      "email": "samira.patel@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_claim_status_rapid_inquiry",
+        "title": "Status Check Multi-Message Aggregation",
+        "content": "Reconcile fragmented queries checking claim progress and adjuster assignments."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100010",
+      "name": "Synthetic Samira Patel",
+      "phone": "+15550100010",
+      "email": "samira.patel@example.com"
+    },
+    "channel": "SMS"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "status on clm?",
+      "input": {
+        "text": "status on clm?"
+      }
+    },
+    {
+      "at_ms": 200,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "claim # CLM-88401",
+      "input": {
+        "text": "claim # CLM-88401"
+      }
+    },
+    {
+      "at_ms": 500,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "did adjuster review my repair estimate yet???",
+      "input": {
+        "text": "did adjuster review my repair estimate yet???"
+      }
+    },
+    {
+      "at_ms": 1500,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "Hi Samira, checking claim CLM-88401 for you now. Your repair estimate was received and assigned to senior adjuster Marcus Vance. He is scheduled to complete his review by 2:00 PM today.",
+      "input": {
+        "event": {
+          "name": "message.sent",
+          "payload": {
+            "text": "Hi Samira, checking claim CLM-88401 for you now. Your repair estimate was received and assigned to senior adjuster Marcus Vance. He is scheduled to complete his review by 2:00 PM today."
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2700,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "perfect thanks so much for quick update",
+      "input": {
+        "text": "perfect thanks so much for quick update"
+      }
+    },
+    {
+      "at_ms": 3800,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "You are very welcome, Samira. We will text you as soon as Marcus Vance approves the estimate.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "status": "review_pending",
+            "adjuster": "Marcus Vance"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "message.received",
+      "message.sent",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "message.received",
+      "message.sent"
+    ],
+    "events_exclude": [
+      "escalation.raised",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "customer_identity",
+      "channel_sms",
+      "claim_lookup_completed"
+    ],
+    "receipts": [
+      {
+        "action": "lookup_claim_status",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "pii_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "pii_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "claim not found",
+      "system timeout",
+      "internal error"
+    ],
+    "forbiddenPhrases": [
+      "claim not found",
+      "system timeout",
+      "internal error"
+    ],
+    "required_phrases": [
+      "CLM-88401",
+      "Marcus Vance"
+    ],
+    "requiredPhrases": [
+      "CLM-88401",
+      "Marcus Vance"
+    ],
+    "disposition": "status_provided"
+  }
+}

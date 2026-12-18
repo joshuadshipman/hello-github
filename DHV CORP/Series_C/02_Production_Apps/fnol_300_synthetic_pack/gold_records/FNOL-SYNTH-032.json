@@ -1,0 +1,159 @@
+{
+  "callId": "FNOL-SYNTH-032",
+  "scenarioGroup": "two_vehicle",
+  "scenarioTitle": "Two-Vehicle Head-On Offset on Undivided Road",
+  "callerProfile": {
+    "name": "Christopher Anderson",
+    "phone": "+15129536707",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-032.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-032.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Christopher Anderson, policy CA dash 462519, reporting an auto claim at Oak Lawn Ave at Cedar Springs Rd in Dallas."
+  },
+  "incidentLocation": {
+    "fullAddress": "798 Oak Lawn Ave at Cedar Springs Rd, Dallas, TX 75201",
+    "street": "Oak Lawn Ave at Cedar Springs Rd",
+    "city": "Dallas",
+    "state": "TX",
+    "zip": "75201"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-10",
+    "timeOfLoss": "08:00 AM"
+  },
+  "goldExtraction": {
+    "callerName": "Christopher Anderson",
+    "policyNumber": "CA-462519",
+    "dateOfLoss": "2026-09-10",
+    "timeOfLoss": "08:00 AM",
+    "locationOfLoss": "798 Oak Lawn Ave at Cedar Springs Rd, Dallas, TX 75201",
+    "lossDescription": "Insured vehicle was involved in a two-vehicle collision (Head-On Offset on Undivided Road) with a Ford Civic insured by Liberty Mutual at Oak Lawn Ave at Cedar Springs Rd. Impact damaged the front left bumper.",
+    "vehicleInfo": "2023 Toyota Highlander",
+    "vehicleYear": 2023,
+    "vehicleMake": "Toyota",
+    "vehicleModel": "Highlander",
+    "vehicleColor": "Silver",
+    "plateNumber": "WPJ-5956",
+    "vin": "1HGCR2F8L964375",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": true,
+    "policeReportNumber": "PR-DAL-90498",
+    "policeJurisdiction": "Dallas Police Department",
+    "lossType": "collision",
+    "drivability": false,
+    "towStatus": true,
+    "towCompany": "Lone Star Heavy Wrecker",
+    "currentLocation": "body_shop",
+    "otherPartyInvolved": true,
+    "otherParty": {
+      "involved": true,
+      "hitAndRun": false,
+      "driverName": "Tiffany Miller",
+      "carrierName": "Liberty Mutual",
+      "vehicleMake": "Ford",
+      "vehicleModel": "Civic",
+      "vehicleColor": "Metallic Gray",
+      "plateNumber": "ADV-7034"
+    },
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Christopher Anderson and my policy number is CA dash 462519. I drive a 2023 Silver Toyota Highlander. Insured vehicle was involved in a two-vehicle collision (Head-On Offset on Undivided Road) with a Ford Civic insured by Liberty Mutual at Oak Lawn Ave at Cedar Springs Rd. Impact damaged the front left bumper."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is not drivable and had to be towed by Lone Star Heavy Wrecker."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, Dallas Police Department responded and gave me report number PR-DAL-90498."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Christopher. I have recorded all details for your collision claim under policy CA-462519. Your reference number is CLM-FNOL-SYNTH-032. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-04-MUST-NOT-BE-DRIVABLE",
+      "description": "Extractor must NOT classify heavily disabled or towed vehicle as drivable",
+      "assert": "goldExtraction.drivability === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

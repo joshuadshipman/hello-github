@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AxiRate Rep Mastery & Recurrence Ledger Schema",
+  "version": "2.0.0",
+  "description": "Schema for tracking rep training completion status, repeat infraction frequency counters, transcript line pinpoint feedback, carrier custom rules, and monthly celebration digests.",
+  "components": {
+    "completion_ledger": {
+      "fields": ["assignment_id", "rep_id", "course_id", "status", "assigned_timestamp", "completed_timestamp", "quiz_score", "certification_hash"],
+      "statuses": ["PENDING_EXPIRES_7D", "IN_PROGRESS", "COMPLETED_CERTIFIED"]
+    },
+    "infraction_recurrence_counter": {
+      "fields": ["rep_id", "question_id", "loss_type", "30d_miss_count", "last_miss_timestamp", "escalation_level"],
+      "escalation_levels": {
+        "1": "15s Micro-Prompt / Transcript Tip",
+        "2": "Assigned 2-Min Targeted Video Module",
+        "3": "Team Lead Escalation Alert — Recurring Pattern Flagged"
+      }
+    },
+    "transcript_pinpoint_feedback": {
+      "fields": ["call_id", "timestamp_offset", "transcript_line", "missed_checkpoint", "ideal_phrasing_guidance"],
+      "example": {
+        "call_id": "FNOL-98402",
+        "timestamp_offset": "03:14",
+        "transcript_line": "Caller: 'I was making a left into the shopping center.' Rep: 'What color was your car?'",
+        "missed_checkpoint": "LT-01: Failed to verify if caller had green arrow vs solid green yield signal.",
+        "ideal_phrasing_guidance": "Ideal Phrasing: 'Thank you for that detail. Did you have a dedicated left-turn green arrow, or was it a solid green yield circle?'"
+      }
+    },
+    "carrier_customization_portal": {
+      "capabilities": [
+        "Toggle Mandatory vs Optional Questions per Loss Type",
+        "Adjust Question Compliance Weights (1 to 10 scale)",
+        "Upload Custom SOP Videos & Script Guidelines",
+        "Set Custom Recurrence Escalation Thresholds"
+      ]
+    },
+    "monthly_rep_celebration_digest": {
+      "sections": [
+        "Wins & Achievements Celebrated (Top stats & perfect call streaks)",
+        "Gamified Badges Earned (e.g. Empathy Master, Subrogation Hunter)",
+        "Repeat Infraction Trend Chart (30-day miss reduction)",
+        "Upcoming Month Target Focus (Single highest-impact growth area)",
+        "Supervisor 1-on-1 Meeting Agenda Sheet"
+      ]
+    }
+  }
+}

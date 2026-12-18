@@ -1,0 +1,155 @@
+{
+  "callId": "FNOL-SYNTH-083",
+  "scenarioGroup": "single_vehicle",
+  "scenarioTitle": "Single-Vehicle: Collision with large deer darting across highway",
+  "callerProfile": {
+    "name": "George Hill",
+    "phone": "+19723006380",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-083.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-083.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is George Hill, policy IL dash 887091, reporting an auto claim at Congress Ave and 6th St in Austin."
+  },
+  "incidentLocation": {
+    "fullAddress": "3577 Congress Ave and 6th St, Austin, TX 78701",
+    "street": "Congress Ave and 6th St",
+    "city": "Austin",
+    "state": "TX",
+    "zip": "78701"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-11",
+    "timeOfLoss": "10:45 AM"
+  },
+  "goldExtraction": {
+    "callerName": "George Hill",
+    "policyNumber": "IL-887091",
+    "dateOfLoss": "2026-09-11",
+    "timeOfLoss": "10:45 AM",
+    "locationOfLoss": "3577 Congress Ave and 6th St, Austin, TX 78701",
+    "lossDescription": "Single vehicle incident at Congress Ave and 6th St. Insured vehicle collision with large deer darting across highway. No other vehicles involved.",
+    "vehicleInfo": "2022 Ford Escape",
+    "vehicleYear": 2022,
+    "vehicleMake": "Ford",
+    "vehicleModel": "Escape",
+    "vehicleColor": "Black",
+    "plateNumber": "VID-2972",
+    "vin": "1HGCR2F8M632589",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": true,
+    "policeReportNumber": "PR-AUS-86789",
+    "policeJurisdiction": "Austin Police Department",
+    "lossType": "collision",
+    "drivability": false,
+    "towStatus": true,
+    "towCompany": "Metro Towing Service",
+    "currentLocation": "tow_yard",
+    "otherPartyInvolved": false,
+    "otherParty": null,
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is George Hill and my policy number is IL dash 887091. I drive a 2022 Black Ford Escape. Single vehicle incident at Congress Ave and 6th St. Insured vehicle collision with large deer darting across highway. No other vehicles involved."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is not drivable and had to be towed by Metro Towing Service."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, Austin Police Department responded and gave me report number PR-AUS-86789."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, George. I have recorded all details for your collision claim under policy IL-887091. Your reference number is CLM-FNOL-SYNTH-083. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-01-NO-ADVERSE-VEHICLE",
+      "description": "Extractor must NOT identify adverse third-party vehicle or driver",
+      "assert": "goldExtraction.otherParty === null"
+    },
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-04-MUST-NOT-BE-DRIVABLE",
+      "description": "Extractor must NOT classify heavily disabled or towed vehicle as drivable",
+      "assert": "goldExtraction.drivability === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

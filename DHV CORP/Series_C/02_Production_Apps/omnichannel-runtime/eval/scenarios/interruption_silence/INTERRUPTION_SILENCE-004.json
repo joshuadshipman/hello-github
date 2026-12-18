@@ -1,0 +1,157 @@
+{
+  "id": "INTERRUPTION_SILENCE-004",
+  "scenario_id": "INTERRUPTION_SILENCE-004",
+  "title": "Voice Property Claims: Mid-Intake Document Retrieval Silence with Polite Hold",
+  "category": "INTERRUPTION_SILENCE",
+  "channel": "VOICE",
+  "channels": [
+    "VOICE"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "property_claims.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100004",
+      "name": "Synthetic Avery Martinez",
+      "phone": "+15550100004",
+      "email": "avery.martinez@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_customer_hold",
+        "title": "Caller Document Retrieval Delay Management",
+        "content": "When customer requests a moment to find insurance papers, suppress timeout disconnect and provide comfort prompt."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100004",
+      "name": "Synthetic Avery Martinez",
+      "phone": "+15550100004",
+      "email": "avery.martinez@example.com"
+    },
+    "channel": "VOICE"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Hold on, let me grab the property insurance papers and member number from the desk drawer.",
+      "input": {
+        "text": "Hold on, let me grab the property insurance papers and member number from the desk drawer."
+      }
+    },
+    {
+      "at_ms": 4500,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Take your time, I am holding the line for you.",
+      "input": {
+        "event": {
+          "name": "speech.comfort_prompt",
+          "payload": {
+            "text": "Take your time, I am holding the line for you."
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 9000,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Okay got it! Member number is MEM-5550100004.",
+      "input": {
+        "text": "Okay got it! Member number is MEM-5550100004."
+      }
+    },
+    {
+      "at_ms": 10500,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Member number confirmed. Your documentation has been attached to the claim.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "member_id": "MEM-5550100004",
+            "status": "intake_completed"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "speech.comfort_prompt",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "speech.comfort_prompt",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "call.timeout_drop",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "member_confirmed",
+      "customer_hold_accommodated",
+      "channel_voice"
+    ],
+    "receipts": [
+      {
+        "action": "accommodate_caller_hold",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "session_continuity_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "session_continuity_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "timeout disconnect",
+      "you took too long",
+      "call terminated"
+    ],
+    "forbiddenPhrases": [
+      "timeout disconnect",
+      "you took too long",
+      "call terminated"
+    ],
+    "required_phrases": [
+      "Take your time",
+      "holding the line"
+    ],
+    "requiredPhrases": [
+      "Take your time",
+      "holding the line"
+    ],
+    "disposition": "intake_completed"
+  }
+}

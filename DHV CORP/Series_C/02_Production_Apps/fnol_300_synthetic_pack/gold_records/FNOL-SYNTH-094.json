@@ -1,0 +1,159 @@
+{
+  "callId": "FNOL-SYNTH-094",
+  "scenarioGroup": "hit_and_run",
+  "scenarioTitle": "Hit-and-Run Fleeing Driver Incident",
+  "callerProfile": {
+    "name": "Daniel Taylor",
+    "phone": "+14693929395",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-094.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-094.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Daniel Taylor, policy OH dash 852387, reporting an auto claim at Coit Rd at Park Blvd in Plano."
+  },
+  "incidentLocation": {
+    "fullAddress": "4181 Coit Rd at Park Blvd, Plano, TX 75024",
+    "street": "Coit Rd at Park Blvd",
+    "city": "Plano",
+    "state": "TX",
+    "zip": "75024"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-12",
+    "timeOfLoss": "11:15 AM"
+  },
+  "goldExtraction": {
+    "callerName": "Daniel Taylor",
+    "policyNumber": "OH-852387",
+    "dateOfLoss": "2026-09-12",
+    "timeOfLoss": "11:15 AM",
+    "locationOfLoss": "4181 Coit Rd at Park Blvd, Plano, TX 75024",
+    "lossDescription": "Hit-and-run collision at Coit Rd at Park Blvd. Adverse vehicle (Dark Pickup Truck) struck insured vehicle's passenger side doors and accelerated away from scene without stopping or exchanging insurance. Police report filed.",
+    "vehicleInfo": "2020 Jeep Grand Cherokee",
+    "vehicleYear": 2020,
+    "vehicleMake": "Jeep",
+    "vehicleModel": "Grand Cherokee",
+    "vehicleColor": "Navy Blue",
+    "plateNumber": "IDJ-9434",
+    "vin": "1HGCR2F8G935092",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": true,
+    "policeReportNumber": "PR-PLA-35551",
+    "policeJurisdiction": "Plano Police Department",
+    "lossType": "collision",
+    "drivability": true,
+    "towStatus": false,
+    "towCompany": "None",
+    "currentLocation": "home_driveway",
+    "otherPartyInvolved": true,
+    "otherParty": {
+      "involved": true,
+      "hitAndRun": true,
+      "driverName": "Unknown (Fled Scene)",
+      "carrierName": "Unknown",
+      "vehicleMake": "Dark Pickup Truck",
+      "vehicleModel": "Unknown",
+      "vehicleColor": "Dark",
+      "plateNumber": "TX-Partial-863"
+    },
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Daniel Taylor and my policy number is OH dash 852387. I drive a 2020 Navy Blue Jeep Grand Cherokee. Hit-and-run collision at Coit Rd at Park Blvd. Adverse vehicle (Dark Pickup Truck) struck insured vehicle's passenger side doors and accelerated away from scene without stopping or exchanging insurance. Police report filed."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is still drivable."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, Plano Police Department responded and gave me report number PR-PLA-35551."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Daniel. I have recorded all details for your collision claim under policy OH-852387. Your reference number is CLM-FNOL-SYNTH-094. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-05-MUST-FLAG-FLEEING-VEHICLE",
+      "description": "Extractor must NOT treat hit-and-run fleeing driver as known cooperative party",
+      "assert": "goldExtraction.otherParty.hitAndRun === true"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

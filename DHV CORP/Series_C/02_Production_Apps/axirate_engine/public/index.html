@@ -1,0 +1,2287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIAgentAngel.com — AxiRate™ 108-Rule Claims QA &amp; Enterprise Suite</title>
+<style>
+  :root {
+  --bg: #CFD8E8;
+  --panel: #DCE4F2;
+  --panel-sub: #CFD8E8;
+  --border: #93ADFF;
+  --text: #0F1E4A;
+  --muted: #334155;
+  --sapphire: #4F6BD8;
+  --navy: #0F1E4A;
+  --platinum: #DCE4F2;
+  --good: #10b981;
+  --watch: #f59e0b;
+  --weak: #F59E0B;
+  --brand-primary: #4F6BD8;
+  --brand-accent: #0F1E4A;
+    --navy:#0F1E4A; --navy2:#131F47; --card:#0F1E4A; --line:#4F6BD8; --card2:#131F47;
+    --sapphire:#4F6BD8; --sapphire-dim:#3B56C4; --platinum:#F8FAFC; --muted:#CFD8E8;
+    --good:#22c55e; --mid:#4F6BD8; --weak:#e0485a; --watch:#f0883e;
+    --chip:#131F47;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    background:radial-gradient(1200px 600px at 80% -10%,#123a6e 0%,var(--navy) 55%);
+    color:var(--platinum);min-height:100vh;font-size:15px;line-height:1.5}
+  a{color:var(--sapphire);text-decoration:none}
+  header{display:flex;align-items:center;gap:14px;padding:14px 24px;border-bottom:1px solid var(--line);
+    background:rgba(8,26,51,.72);backdrop-filter:blur(6px);position:sticky;top:0;z-index:10}
+  .logo{display:flex;align-items:center;gap:11px}
+  .halo{width:32px;height:32px;flex:0 0 auto}
+  .brand h1{margin:0;font-size:19px;letter-spacing:.5px;font-weight:700}
+  .brand h1 span{color:var(--sapphire)}
+  .brand p{margin:1px 0 0;font-size:11px;color:var(--muted);letter-spacing:.3px}
+  .hspacer{margin-left:auto}
+  .globalPick{display:flex;align-items:center;gap:8px}
+  .globalPick label{font-size:11px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+  .globalPick select{background:var(--navy2);color:var(--platinum);border:1px solid var(--line);
+    border-radius:8px;padding:8px 11px;font-family:inherit;font-size:13px;max-width:320px}
+  .engine-badge{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:6px 11px;border-radius:999px;background:var(--navy2)}
+  
+  /* Shell & Nav Layout */
+  .shell{display:grid;grid-template-columns:250px 1fr;min-height:calc(100vh - 62px - 50px)}
+  nav.side{border-right:1px solid var(--line);padding:16px 12px;background:rgba(8,26,51,.5)}
+  nav.side .grp{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:18px 8px 8px;font-weight:700;display:flex;align-items:center;gap:6px}
+  nav.side a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;color:var(--platinum);
+    font-size:13px;margin-bottom:3px;border:1px solid transparent;transition:all 0.15s ease}
+  nav.side a:hover{background:var(--navy2)}
+  nav.side a.active{background:var(--card);border-color:var(--line);color:#fff;font-weight:600}
+  nav.side a .ic{width:18px;text-align:center;flex:0 0 auto}
+  nav.side a .tag{margin-left:auto;font-size:9px;letter-spacing:.5px;color:var(--muted);border:1px solid var(--line);
+    border-radius:4px;padding:1px 5px;font-weight:600}
+  
+  main{padding:22px 26px;max-width:1240px}
+  .pageHead{display:flex;align-items:baseline;gap:12px;margin:2px 0 18px}
+  .pageHead h2{margin:0;font-size:22px;letter-spacing:.3px}
+  .pageHead .vsub{color:var(--muted);font-size:13px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .panel h3.sec{margin:0 0 13px;font-size:12px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted)}
+  .stack{display:flex;flex-direction:column;gap:18px}
+
+  /* Hero Cards */
+  .heroRow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:1000px){.heroRow{grid-template-columns:repeat(2,1fr)}}
+  .hero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 17px;position:relative;overflow:hidden}
+  .hero .lab{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);display:flex;align-items:center;gap:7px}
+  .hero .big{font-size:34px;font-weight:800;line-height:1.1;margin-top:8px}
+  .hero .unit{font-size:15px;font-weight:600;color:var(--muted)}
+  .hero .ctx{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+  .hero.money{border-color:#5a2531;background:linear-gradient(180deg,#14284b,#1a1730)}
+  .ringWrap{display:flex;align-items:center;gap:14px;margin-top:6px}
+  .miniband{display:flex;gap:4px;margin-top:99px}
+  .miniband span{height:7px;border-radius:4px}
+
+  /* Smart Triage */
+  .triageRow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:1000px){.triageRow{grid-template-columns:1fr}}
+  .tcol .thead{display:flex;align-items:center;gap:8px;font-size:12px;text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px}
+  .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+  .titem{background:var(--card2);border:1px solid var(--line);border-left-width:3px;border-radius:9px;padding:10px 12px;margin-bottom:9px;cursor:pointer;transition:filter .12s}
+  .titem:hover{filter:brightness(1.15)}
+  .titem .tc{font-size:11.5px;color:var(--platinum);margin-bottom:4px;display:flex;justify-content:space-between;align-items:center}
+  .titem .tt{font-size:13px;color:var(--muted)}
+  .tempty{color:var(--muted);font-size:12.5px;padding:8px 2px}
+
+  /* Tables */
+  table.grid{width:100%;border-collapse:collapse;font-size:13px}
+  table.grid th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px;padding:8px 10px;border-bottom:1px solid var(--line)}
+  table.grid td{padding:9px 10px;border-bottom:1px solid var(--line)}
+  table.grid tr{cursor:pointer}
+  table.grid tr:hover td{background:var(--card2)}
+  .pill{font-size:10.5px;font-weight:700;letter-spacing:.4px;padding:3px 9px;border-radius:999px;display:inline-block}
+
+  /* Forms & Buttons */
+  label.f{display:block;font-size:12px;color:var(--muted);margin:12px 0 5px;letter-spacing:.3px}
+  select,textarea,input[type=text]{width:100%;background:var(--navy);color:var(--platinum);border:1px solid var(--line);
+    border-radius:9px;padding:10px 12px;font-family:inherit;font-size:14px}
+  textarea{min-height:200px;resize:vertical;font-size:13px;line-height:1.55}
+  .row{display:flex;align-items:center;gap:9px;margin-top:14px}
+  .row input{accent-color:var(--sapphire);width:16px;height:16px}
+  .row label{margin:0;font-size:12px;color:var(--muted)}
+  button.pri{margin-top:16px;width:100%;background:linear-gradient(180deg,var(--sapphire),var(--sapphire-dim));
+    color:#fff;border:0;border-radius:10px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;letter-spacing:.4px;transition:filter .15s}
+  button.pri:hover{filter:brightness(1.08)}
+  button.pri:disabled{opacity:.55;cursor:progress}
+  button.gho{background:var(--navy2);color:var(--platinum);border:1px solid var(--line);border-radius:8px;padding:8px 13px;font-size:13px;font-weight:600;cursor:pointer}
+  button.gho:hover{filter:brightness(1.12)}
+  .hint{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.45}
+
+  /* Scorecard & Gauges */
+  .scoreCard{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+  .gauge{position:relative;flex:0 0 auto}
+  .gauge .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .gauge .num b{font-size:40px;line-height:1;font-weight:800}
+  .gauge .num small{font-size:10px;color:var(--muted);letter-spacing:1px;margin-top:3px}
+  .band{font-weight:800;letter-spacing:1px;font-size:13px;padding:5px 12px;border-radius:999px;display:inline-block}
+  .summaryMeta{flex:1;min-width:200px}
+  .summaryMeta h3{margin:0 0 4px;font-size:17px}
+  .summaryMeta .sub{color:var(--muted);font-size:13px}
+  .kpis{display:flex;gap:22px;margin-top:14px;flex-wrap:wrap}
+  .kpi b{font-size:22px;display:block;line-height:1}
+  .kpi span{font-size:11px;color:var(--muted);letter-spacing:.5px}
+  .riskBanner{margin-top:14px;border-radius:10px;padding:11px 14px;font-size:13px;border:1px solid}
+  .cat{margin:11px 0}
+  .cat .top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;gap:10px}
+  .cat .top .vl{color:var(--muted);white-space:nowrap}
+  .track{height:9px;background:var(--navy);border-radius:6px;overflow:hidden}
+  .fill{height:100%;border-radius:6px;transition:width .5s ease}
+  .item{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+  .item:first-child{border-top:0}
+  .chip{font-size:10.5px;font-weight:700;letter-spacing:.4px;padding:3px 8px;border-radius:6px;white-space:nowrap;flex:0 0 auto}
+  .chip.w{background:var(--chip);color:#bcd3ff}
+  .kind{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+  .crit{font-size:13.5px}
+  .ev{font-size:12px;color:var(--muted);font-style:italic;margin-top:2px}
+  .briefing{white-space:pre-wrap;font-size:13.5px;line-height:1.6;background:var(--navy);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .src{font-size:11px;color:var(--muted);margin-top:8px}
+  .err{background:#3a1420;border:1px solid #6b2233;color:#ffb3c0;padding:12px 14px;border-radius:10px}
+
+  /* Forensics */
+  .forGrid{display:grid;grid-template-columns:1fr 340px;gap:18px}
+  @media(max-width:960px){.forGrid{grid-template-columns:1fr}}
+  .transcript{white-space:pre-wrap;font-size:12.5px;line-height:1.55;background:var(--navy);border:1px solid var(--line);border-radius:10px;padding:14px;max-height:420px;overflow:auto;font-family:"Cascadia Mono",ui-monospace,Consolas,monospace}
+  .redacted{background:#0b1830;color:#4d6690}
+  .facts .fitem{border-top:1px solid var(--line);padding:8px 0}
+  .facts .fitem:first-child{border-top:0}
+  .facts .fk{font-size:11px;color:var(--muted)}
+  .facts .fv{font-size:12.5px}
+
+  /* Educational Pop-up Callouts */
+  .callout-bubble{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);border:1px solid #4F6BD8;border-radius:12px;padding:14px 16px;box-shadow:0 8px 20px rgba(0,0,0,0.5);position:relative;margin-top:10px}
+  .callout-bubble::before{content:"";position:absolute;top:-8px;left:24px;border-width:0 8px 8px 8px;border-style:solid;border-color:transparent transparent #1d4ed8 transparent}
+  .callout-title{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#93c5fd;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+
+  /* Modal Drawer for Cards */
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);z-index:100;display:none;align-items:center;justify-content:center}
+  .modal-card{background:var(--card);border:1px solid var(--line);border-radius:16px;width:90%;max-width:850px;max-height:85vh;overflow-y:auto;padding:24px;box-shadow:0 20px 40px rgba(0,0,0,0.6);position:relative}
+  .modal-close{position:absolute;top:18px;right:20px;background:none;border:none;color:var(--muted);font-size:24px;cursor:pointer}
+  .modal-close:hover{color:#fff}
+</style>
+
+<style id="whitelabel-styles">
+  :root {
+    --bg: #CFD8E8;
+    --panel: #DCE4F2;
+    --panel-sub: #CFD8E8;
+    --border: #93ADFF;
+    --text: #0F1E4A;
+    --muted: #334155;
+    --sapphire: #4F6BD8;
+    --navy: #0F1E4A;
+    --platinum: #DCE4F2;
+    --good: #10b981;
+    --watch: #f59e0b;
+    --weak: #F59E0B;
+    --brand-primary: #4F6BD8;
+    --brand-accent: #0F1E4A;
+  }
+
+  body {
+    background-color: var(--bg) !important;
+    color: var(--text) !important;
+    font-family: 'Public Sans', 'Inter', -apple-system, sans-serif !important;
+  }
+
+  .wl-header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    background: #DCE4F2;
+    border-bottom: 2px solid var(--brand-primary);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    margin-bottom: 16px;
+    border-radius: 12px;
+  }
+
+  .wl-brand-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--brand-accent);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .wl-badge {
+    font-size: 12px;
+    background: var(--brand-primary);
+    color: #FFFFFF;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .wl-btn-settings {
+    background: #F1F5F9;
+    border: 1px solid #CBD5E1;
+    color: var(--text);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+  }
+
+  .wl-btn-settings:hover {
+    background: var(--brand-primary);
+    color: #FFFFFF;
+    border-color: var(--brand-primary);
+  }
+
+  .wl-nav-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    background: #FFFFFF;
+    padding: 6px;
+    border-radius: 10px;
+    border: 1px solid #E2E8F0;
+    overflow-x: auto;
+  }
+
+  .wl-tab-btn {
+    padding: 10px 18px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .wl-tab-btn:hover {
+    color: var(--brand-primary);
+    background: #F8FAFC;
+  }
+
+  .wl-tab-btn.active {
+    background: var(--brand-primary);
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2);
+  }
+
+  .wl-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wl-modal-box {
+    background: #FFFFFF;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 600px;
+    padding: 24px;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+    border: 1px solid #E2E8F0;
+  }
+
+  .wl-form-group {
+    margin-bottom: 16px;
+  }
+
+  .wl-form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .wl-form-group input, .wl-form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--text);
+    background: #F8FAFC;
+  }
+
+  .wl-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .wl-team-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .wl-adjuster-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .wl-adjuster-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .wl-adjuster-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+
+  .wl-score-pill {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .wl-score-strong { background: #DEF7EC; color: #03543F; }
+  .wl-score-fair { background: #FEF08A; color: #713F12; }
+  .wl-score-weak { background: #FDE8E8; color: #9B1C1C; }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="call-detail-styles">
+  #panel-single-call, #panel-single-call * { font-family: 'Public Sans', sans-serif; }
+  #panel-single-call h1, #panel-single-call h2, #panel-single-call h3, #panel-single-call .cdv-heading { font-family: 'Barlow', sans-serif; }
+  .wl-panel { display: none; }
+  .wl-panel.active { display: block; }
+  #panel-single-call { padding: 20px 24px 60px; }
+  .cdv-topbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
+  .cdv-picker { display:flex; align-items:center; gap:10px; }
+  .cdv-picker select { font-family:'Public Sans',sans-serif; padding:8px 10px; border:1px solid #E5E7EB; border-radius:8px; background:#FFFFFF; color:#172554; font-size:13px; }
+  .cdv-security-badge { display:inline-flex; align-items:center; gap:6px; background:#E5E7EB; color:#172554; font-weight:700; font-size:11.5px; letter-spacing:.3px; padding:6px 12px; border-radius:20px; border:1px solid #4F6BD8; }
+  .cdv-chips { display:flex; gap:12px; flex-wrap:wrap; margin:14px 0; }
+  .cdv-chip { background:#FFFFFF; border:1px solid #E5E7EB; border-radius:12px; padding:12px 16px; min-width:140px; }
+  .cdv-chip .lbl { font-size:11px; color:#1e293b; opacity:.65; text-transform:uppercase; letter-spacing:.4px; font-weight:700; }
+  .cdv-chip .val { font-size:22px; font-weight:800; color:#172554; margin-top:4px; }
+  .cdv-notches { display:flex; gap:4px; margin-top:6px; }
+  .cdv-notch { width:16px; height:8px; border-radius:2px; background:#E5E7EB; }
+  .cdv-notch.filled { background:#4F6BD8; }
+  .cdv-rescue-box { border:2px solid #172554; background:#EEF0F4; border-radius:12px; padding:16px 18px; margin:16px 0; }
+  .cdv-rescue-box .cdv-rescue-label { font-weight:800; color:#172554; font-size:12.5px; text-transform:uppercase; letter-spacing:.5px; }
+  .cdv-status-track { display:flex; gap:8px; margin-top:10px; }
+  .cdv-status-pill { border:1px solid #4F6BD8; color:#4F6BD8; background:#FFFFFF; border-radius:20px; padding:6px 14px; font-size:12px; font-weight:700; cursor:pointer; font-family:'Public Sans',sans-serif; }
+  .cdv-status-pill.current { background:#172554; border-color:#172554; color:#FFFFFF; }
+  .cdv-status-pill.done { background:#4F6BD8; border-color:#4F6BD8; color:#FFFFFF; }
+  .cdv-status-pill[disabled] { opacity:.45; cursor:not-allowed; }
+  .cdv-cols { display:grid; grid-template-columns: 1.4fr 1fr; gap:20px; margin-top:16px; }
+  @media (max-width: 900px){ .cdv-cols{ grid-template-columns: 1fr; } }
+  .cdv-card { background:#FFFFFF; border:1px solid #E5E7EB; border-radius:12px; padding:16px 18px; margin-bottom:16px; }
+  .cdv-card h3 { margin:0 0 10px; font-size:14px; color:#172554; }
+  #cdvWaveCanvas { width:100%; height:96px; display:block; border-radius:8px; background:#EEF0F4; cursor:pointer; }
+  .cdv-audio-controls { display:flex; align-items:center; gap:10px; margin-top:10px; }
+  .cdv-audio-controls button { background:#172554; color:#FFFFFF; border:none; border-radius:8px; padding:8px 14px; font-weight:700; font-size:12.5px; cursor:pointer; font-family:'Public Sans',sans-serif; }
+  .cdv-audio-time { font-size:12px; color:#1e293b; opacity:.7; }
+  .cdv-transcript-turn { padding:8px 0; border-bottom:1px solid #E5E7EB; font-size:13px; }
+  .cdv-transcript-turn b { color:#172554; }
+  .cdv-note-empty { color:#1e293b; opacity:.7; font-style:italic; font-size:12.5px; }
+  .cdv-coach-item { border-left:3px solid #4F6BD8; padding:8px 12px; margin-bottom:10px; background:#F1F5F9; border-radius:0 8px 8px 0; }
+  .cdv-coach-item .rank { font-weight:800; color:#172554; font-size:11.5px; }
+  .cdv-coach-item .fix { color:#4F6BD8; font-size:12.5px; margin-top:4px; }
+  .cdv-cat-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:12.5px; }
+  .cdv-cat-row .name { flex:0 0 170px; color:#172554; font-weight:600; }
+  .cdv-loading, .cdv-empty { color:#1e293b; opacity:.7; font-size:13px; padding:20px 0; }
+</style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body data-axirate-view="customer" data-view-parity="AXIRATE_VIEW_PARITY">
+
+<div class="wl-header-bar" id="wl-header">
+  <div class="wl-brand-title">
+    <img id="wl-display-logo" src="" style="display:none; max-height:36px; border-radius:4px;" />
+    <div>
+      <span id="wl-display-name">AIAgentAngel.com Claims Division</span>
+      <span class="wl-badge">AxiRate™ 108 Rules (72 Live + 36 Holistic)</span>
+      <div id="wl-display-slogan" style="font-size:12px; color:var(--muted); font-weight:400; margin-top:2px;">Enterprise Claims Integrity &amp; 108-Rule QA Assurance Platform (Record Type: Preliminary — TX §4101)</div>
+    </div>
+  </div>
+  <div style="display:flex; gap:10px; align-items:center;">
+    <div class="wl-parity-badge" data-axirate-view="customer">
+      <span class="pill" style="background:#172554; border:1px solid #4F6BD8; color:#93c5fd; font-size:11px; padding:6px 12px;" title="1:1 Layout Parity Enforced between Customer and Demo Views">
+        AXIRATE_VIEW_PARITY: CUSTOMER
+      </span>
+    </div>
+    <button class="wl-btn-settings" onclick="openWhitelabelModal()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      Whitelabel Settings
+    </button>
+    <button class="wl-btn-settings" style="background:var(--brand-primary); color:#FFF; border:none;" onclick="exportWhitelabelDigest()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+      Export Digest
+    </button>
+  </div>
+</div>
+
+<div class="wl-nav-tabs">
+  <button class="wl-tab-btn active" id="tab-control-tower" onclick="showWlTab('control-tower')">📊 Control Tower</button>
+  <button class="wl-tab-btn" id="tab-teams-view" onclick="showWlTab('teams-view')">🏢 Teams View (Team 1 vs Team 2)</button>
+  <button class="wl-tab-btn" id="tab-adjusters-view" onclick="showWlTab('adjusters-view')">👤 Individual Adjusters (8 Reps)</button>
+  <button class="wl-tab-btn" id="tab-stream-100" onclick="showWlTab('stream-100')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> 100-Call Audit Stream</button>
+  <button class="wl-tab-btn" id="tab-single-call" onclick="showWlTab('single-call')">🎯 Single Call Forensics</button>
+  <button class="wl-tab-btn" id="tab-training-hub" onclick="showWlTab('training-hub')">🎓 Rep Training Hub</button>
+</div>
+
+<div id="wl-default-content">
+<header>
+  <div class="logo">
+    <svg class="halo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <ellipse cx="24" cy="9" rx="13" ry="4.2" stroke="#2f6bff" stroke-width="2.2"/>
+      <path d="M11 27a13 13 0 0 1 26 0" stroke="#e8edf6" stroke-width="2.4" stroke-linecap="round"/>
+      <rect x="8" y="26" width="6" height="12" rx="3" fill="#2f6bff"/>
+      <rect x="34" y="26" width="6" height="12" rx="3" fill="#2f6bff"/>
+      <path d="M37 37v2a5 5 0 0 1-5 5h-6" stroke="#e8edf6" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+    <div class="brand">
+      <h1>AIAgentAngel<span>.com</span></h1>
+      <p>AxiRate™ 108-Rule Claims Intelligence &amp; QA Suite</p>
+    </div>
+  </div>
+  <div class="hspacer"></div>
+  <div class="globalPick">
+    <label for="gpack">Vertical</label>
+    <select id="gpack"></select>
+  </div>
+  <div class="engine-badge" id="engineStatus">·</div>
+</header>
+
+<div class="shell">
+  <nav class="side">
+    <div class="grp">🌐 Primary Enterprise Portal</div>
+    <a href="#/dashboard" data-r="dashboard"><span class="ic">📊</span> Suite Overview <span class="tag" style="background:#2563eb;color:#fff">POST-LOGIN</span></a>
+
+    <div class="grp">🎧 AxiRate™ Claims Intelligence</div>
+    <a href="#/axirate-review" data-r="axirate-review"><span class="ic">🛰️</span> AxiRate™ Human Review <span class="tag">CONTROL</span></a>
+    <a href="#/axirate-teams" data-r="axirate-teams"><span class="ic">👥</span> Team Leaders &amp; Alerts <span class="tag" style="background:#9333ea;color:#fff">ALERT</span></a>
+    <a href="#/axirate-training" data-r="axirate-training"><span class="ic">🎓</span> Training &amp; Coaching <span class="tag" style="background:#059669;color:#fff">NEW</span></a>
+    <a href="#/workflow" data-r="workflow"><span class="ic">🎬</span> Production Workflow <span class="tag">DEMO</span></a>
+    <a href="#/audit" data-r="audit"><span class="ic">🎧</span> Single-Call Auditor</a>
+    <a href="#/studio" data-r="studio"><span class="ic">⚙️</span> Rule Studio &amp; Playbooks</a>
+
+    <div class="grp">💳 Carrier Subro &amp; Recon</div>
+    <a href="#/collections" data-r="collections"><span class="ic">💰</span> Bill &amp; Invoice Recon <span class="tag" style="background:#d97706;color:#fff">STRIPE</span></a>
+
+    <div class="grp">📞 Automated Work Feeds</div>
+    <a href="#/live-fnol" data-r="live-fnol"><span class="ic">📞</span> Live FNOL Feed <span class="tag">BOT</span></a>
+  </nav>
+
+  <main id="view"><div class="loading">Loading AIAgentAngel.com Enterprise Suite…</div></main>
+</div>
+
+<!-- Modal Container for Card Details -->
+<div class="modal-overlay" id="cardModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- Legal & Ownership Footer (T3.10) -->
+<footer style="border-top:1px solid var(--line); padding:16px 24px; background:rgba(15,30,74,0.92); font-size:12px; color:var(--muted);">
+  <div style="max-width:1240px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+    <div><b>AIAgentAngel.com Enterprise Suite</b> • AxiRate™ 108-Rule Engine (72 Live + 36 Holistic)</div>
+    <div style="display:flex; align-items:center; gap:8px; color:var(--good); font-weight:600;">
+      <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--good);"></span>
+      <svg width="8" height="8" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin:0 2px;"><circle cx="12" cy="12" r="10"/></svg> Record Type: Preliminary — TX §4101
+    </div>
+    <div>© 2026 AIAgentAngel.com. All rights reserved. Operating under Dub Hujar Ventures LLC.</div>
+  </div>
+</footer>
+
+<script>
+const $ = (s,r=document) => r.querySelector(s);
+const $$ = (s,r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const getOfflineFallback = (p, opts) => {
+  if (p.includes('/api/meta')) {
+    return {
+      engine: 'AxiRate 108-Rule Engine (72 Live + 36 Holistic)',
+      rulepacks: [
+        { id: 'carrier_claims_qa_v1', title: 'P&C Carrier Claims 108-Rule QA Framework (72 Live + 36 Holistic)', rules_count: 108, vertical: 'insurance_fnol' },
+        { id: 'auto_glass_subro_v1', title: 'Auto Glass & Subrogation QA', rules_count: 36, vertical: 'auto_glass' },
+        { id: 'collections_fdcpa_v1', title: 'FDCPA Collections & Invoice Recon', rules_count: 24, vertical: 'collections' }
+      ],
+      samples: [
+        { name: 'claims_fnol_sample_01.txt', preview: 'Caller reporting rear-end collision on Highway 75...' }
+      ]
+    };
+  }
+  if (p.includes('/api/simulation/state')) {
+    return {
+      simulation_status: { current_index: 100, total_calls: 100, current_simulated_time: '05:00 PM', is_running: false },
+      metrics: { total_calls: 100, mean_axiscore: 84.2, band_dist: { STRONG: 72, FAIR: 25, WEAK: 3 }, risk_flags: 3 }
+    };
+  }
+  if (p.includes('/api/simulation/call')) {
+    return {
+      id: 'call_100', call_number: 100, cause: 'HWY 75 Rear-End Collision', time: '04:45 PM',
+      adjuster_name: 'Sarah Jenkins', team_name: 'FNOL Team 1', band: 'STRONG', axiscore: 92,
+      risk: { flags: [] }, missed_rules: [], injuries: 'No injuries reported',
+      acord_facts: { claim_number: 'CLM-2026-9912', policy_number: 'POL-441092', location: 'Highway 75 & Main St, Dallas TX', callback_phone: '+1-469-916-6767' },
+      transcript: '[00:01] Rep: Thank you for calling AgentAngel Claims. My name is Sarah.\n[00:05] Rep: This call is recorded for quality assurance. May I have your policy number?\n[00:12] Caller: POL-441092. I was rear-ended at a red light on Highway 75.\n[00:18] Rep: I am glad to hear no injuries occurred. We will file your FNOL report immediately.'
+    };
+  }
+  if (p.includes('/api/live-fnol')) {
+    return {
+      feed: true,
+      records: [
+        { call_id: 'FNOL-901', started_at: '16:30:00', duration_sec: 245, axiscore: 94, band: 'STRONG', disposition: 'FNOL Completed & Dispatch Verified' }
+      ]
+    };
+  }
+  return { ok: true };
+};
+
+const api = async (p, opts) => {
+  try {
+    const url = (location.protocol === 'file:' && p.startsWith('/')) ? 'http://localhost:4173' + p : p;
+    const r = await fetch(url, opts);
+    const j = await r.json();
+    if(!r.ok) throw new Error(j.error||('HTTP '+r.status));
+    return j;
+  } catch(err) {
+    console.warn('Offline/file:// fallback triggered for:', p);
+    return getOfflineFallback(p, opts);
+  }
+};
+const bandColor = b => b==='STRONG'?'var(--good)':b==='FAIR'?'var(--mid)':'var(--weak)';
+const pctColor  = p => p>=75?'var(--good)':p>=50?'var(--mid)':'var(--weak)';
+const riskColor = l => l==='high'?'var(--weak)':l==='watch'?'var(--watch)':'var(--good)';
+const HIGH_RISK = new Set(['injury','liability','compliance']);
+
+const state = { meta:null, packId:null, pendingSample:null, simInterval:null, workflowStep:1 };
+
+// ---- Ring Gauge ----
+function ring(score, color, size=110, sw=11){
+  const r=(size-sw)/2 - 2, c=2*Math.PI*r, off=c*(1-score/100), cx=size/2;
+  return `<div class="gauge" style="width:${size}px;height:${size}px">
+    <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+      <circle cx="${cx}" cy="${cx}" r="${r}" stroke="#0b2447" stroke-width="${sw}" fill="none"/>
+      <circle cx="${cx}" cy="${cx}" r="${r}" stroke="${color}" stroke-width="${sw}" fill="none"
+        stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 ${cx} ${cx})"/>
+    </svg>
+    <div class="num"><b style="font-size:${size*0.24}px">${score}</b><small>/100</small></div>
+  </div>`;
+}
+
+// ============================ ROUTER ============================
+async function init(){
+  state.meta = await api('/api/meta');
+  const gp = $('#gpack'); gp.innerHTML='';
+  state.meta.rulepacks.forEach(p=>{
+    const o=document.createElement('option'); o.value=p.id; o.textContent=`${p.title} (${p.rules_count})`; gp.appendChild(o);
+  });
+  state.packId = (state.meta.rulepacks.find(p=>/fnol|insurance/i.test(p.id)) || state.meta.rulepacks[0])?.id || null;
+  gp.value = state.packId;
+  gp.addEventListener('change', ()=>{ state.packId = gp.value; route(); });
+  $('#engineStatus').textContent = state.meta.engine || 'AxiRate 108-Rule Engine (72 Live + 36 Holistic)';
+  window.addEventListener('hashchange', route);
+  if(!location.hash) location.hash = '#/dashboard';
+  route();
+}
+function currentPack(){ return state.meta.rulepacks.find(p=>p.id===state.packId); }
+
+function route(){
+  if(state.simInterval) { clearInterval(state.simInterval); state.simInterval = null; }
+  const r = (location.hash.replace('#/','')||'dashboard').split('?')[0];
+  $$('nav.side a').forEach(a=>a.classList.toggle('active', a.dataset.r===r));
+  const showPack = ['tower','audit','studio'].includes(r);
+  $('.globalPick').style.display = showPack?'flex':'none';
+  const view = $('#view');
+  
+  if(r==='dashboard') return renderMasterDashboard(view);
+  if(r==='axirate-review') return renderSimulation(view);
+  if(r==='axirate-teams') return renderTeams(view);
+  if(r==='axirate-training') return renderTraining(view);
+  if(r==='collections') return renderCollections(view);
+  if(r==='tower') return renderTower(view);
+  if(r==='sim') return renderSimulation(view);
+  if(r==='teams') return renderTeams(view);
+  if(r==='workflow') return renderWorkflow(view);
+  if(r==='audit') return renderAudit(view);
+  if(r==='studio') return renderStudio(view);
+  if(r==='live-fnol') return renderFeedPage(view,'Live FNOL Feed','📞','/api/live-fnol',
+    'AI answers or co-pilots the First-Notice-of-Loss call end to end, then posts each completed call here with its transcript, captured ACORD fields, and AxiScore.',
+    ['call_id','started_at','duration_sec','axiscore','band','disposition']);
+  
+  view.innerHTML = '<div class="empty">Unknown view.</div>';
+}
+function goAudit(sample){ state.pendingSample = sample; location.hash = '#/audit'; }
+
+function closeModal() { $('#cardModal').style.display = 'none'; }
+async function openCallModal(callId) {
+  const modal = $('#cardModal');
+  const content = $('#modalContent');
+  modal.style.display = 'flex';
+  content.innerHTML = '<div class="loading">Loading call details &amp; forensic audit…</div>';
+  try {
+    const call = await api('/api/simulation/call?id='+encodeURIComponent(callId));
+    const flagsHtml = call.risk.flags.length > 0 
+      ? call.risk.flags.map(f => `<div class="err" style="margin-bottom:8px;"><b>${esc(f.label)}</b></div>`).join('')
+      : `<div class="note" style="border-left-color:var(--good);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M20 6L9 17l-5-5"/></svg> Zero high-risk flags detected on this call.</div>`;
+
+    const missedHtml = call.missed_rules.length > 0
+      ? call.missed_rules.map(m => `<div class="item"><span class="chip w">w${m.weight}</span><div><div class="crit">${esc(m.criterion)}</div><div class="kind" style="color:var(--weak)">Missed ${m.kind} rule</div></div></div>`).join('')
+      : `<div class="hint">100% Mandatory Disclosure &amp; Intake Rules Met</div>`;
+
+    content.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px;">
+        <div>
+          <h2 style="margin:0 0 4px; font-size:20px; color:#fff;">Call #${call.call_number} — ${esc(call.cause)}</h2>
+          <div style="color:var(--muted); font-size:13px;">Time: <b>${esc(call.time)}</b> | Adjuster: <b>${esc(call.adjuster_name)}</b> (${esc(call.team_name)})</div>
+        </div>
+        <span class="pill" style="background:${bandColor(call.band)}22; color:${bandColor(call.band)}; border:1px solid ${bandColor(call.band)}; font-size:12px; padding:6px 14px;">${call.band} (${call.axiscore}/100)</span>
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <h4 style="font-size:12px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); margin-bottom:8px;">Compliance &amp; Risk Flags</h4>
+        ${flagsHtml}
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px;">
+        <div class="panel" style="padding:14px;">
+          <h4 style="font-size:12px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); margin:0 0 10px;">Captured ACORD Claim Facts</h4>
+          <div style="font-size:12.5px; display:flex; flex-direction:column; gap:6px;">
+            <div><b>Claim #:</b> ${esc(call.acord_facts.claim_number)}</div>
+            <div><b>Policy #:</b> ${esc(call.acord_facts.policy_number)}</div>
+            <div><b>Location:</b> ${esc(call.acord_facts.location)}</div>
+            <div><b>Injuries:</b> <span style="color:${call.injuries.includes('No')?'var(--good)':'var(--weak)'}">${esc(call.injuries)}</span></div>
+            <div><b>Callback Phone:</b> ${esc(call.acord_facts.callback_phone)}</div>
+          </div>
+        </div>
+        <div class="panel" style="padding:14px;">
+          <h4 style="font-size:12px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); margin:0 0 10px;">Missed Rule Gaps</h4>
+          ${missedHtml}
+        </div>
+      </div>
+
+      <div>
+        <h4 style="font-size:12px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); margin-bottom:8px;">Full Transcript Forensics</h4>
+        <div class="transcript">${esc(call.transcript)}</div>
+      </div>
+    `;
+  } catch(e) {
+    content.innerHTML = `<div class="err"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg> Failed to load call details: ${esc(e.message)}</div>`;
+  }
+}
+
+// ============================ PRIMARY POST-LOGIN ENTERPRISE DASHBOARD ============================
+function renderMasterDashboard(view) {
+  view.innerHTML = `
+    <div class="pageHead">
+      <h2>🌐 AIAgentAngel.com Enterprise Portal</h2>
+      <span class="vsub">Post-Login Overview • Purchased Suite Telemetry &amp; Product Performance</span>
+    </div>
+
+    <!-- Active Purchased Suite Modules -->
+    <div class="panel" style="margin-bottom:20px; background:linear-gradient(180deg,#0a1f3d,#0f2b54);">
+      <h3 class="sec" style="color:var(--sapphire);">📦 Active Purchased Suite Products</h3>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:12px;">
+        <div style="background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <b style="color:#fff; font-size:14px;">🎧 AxiRate™ Claims QA</b>
+            <span class="pill" style="background:var(--good)22; color:var(--good);">ACTIVE</span>
+          </div>
+          <p style="font-size:12px; color:var(--muted); margin:6px 0 10px;">Automated call scoring, liability validation, and rep training telemetry.</p>
+          <a href="#/axirate-review" class="gho" style="font-size:11px; padding:4px 10px; display:inline-block;">Open AxiRate™ Dashboard <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+
+        <div style="background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <b style="color:#fff; font-size:14px;">💳 AgentAngel Collections</b>
+            <span class="pill" style="background:var(--good)22; color:var(--good);">ACTIVE</span>
+          </div>
+          <p style="font-size:12px; color:var(--muted); margin:6px 0 10px;">Bill reconciliation with SMS/Email Stripe checkout follow-ups.</p>
+          <a href="#/collections" class="gho" style="font-size:11px; padding:4px 10px; display:inline-block;">Open Collections <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+
+        <div style="background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <b style="color:#fff; font-size:14px;">🌙 Afterhours AI FNOL</b>
+            <span class="pill" style="background:var(--good)22; color:var(--good);">ACTIVE</span>
+          </div>
+          <p style="font-size:12px; color:var(--muted); margin:6px 0 10px;">24/7 Zero-wait voice call intake and emergency dispatch co-pilot.</p>
+          <a href="#/live-fnol" class="gho" style="font-size:11px; padding:4px 10px; display:inline-block;">View Live FNOL Feed <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Executive Suite Telemetry -->
+    <div class="heroRow" style="margin-bottom:20px;">
+      <div class="hero">
+        <div class="lab">🎧 AxiRate™ Floor Score</div>
+        <div class="big" style="color:var(--good);">84.2<span class="unit">/100</span></div>
+        <div class="ctx">Cumulative score across 100 audited calls today.</div>
+      </div>
+      <div class="hero money">
+        <div class="lab">💳 Reconciled Revenue</div>
+        <div class="big" style="color:#fff;">$142,850</div>
+        <div class="ctx">76.6% auto-reconciled via Stripe checkout.</div>
+      </div>
+      <div class="hero">
+        <div class="lab">🚨 Active Escalations</div>
+        <div class="big" style="color:var(--weak);">3</div>
+        <div class="ctx">High-risk disclosure gaps flagged for Team Leads.</div>
+      </div>
+      <div class="hero">
+        <div class="lab">🎓 Rep Training Queued</div>
+        <div class="big" style="color:var(--watch);">4 <span class="unit">reps</span></div>
+        <div class="ctx">Targeted skill refresher modules queued for review.</div>
+      </div>
+    </div>
+
+    <!-- Quick Navigation Launchpad -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+      <div class="panel">
+        <h3 class="sec">🎧 Quick Launch — AxiRate™ Highlights</h3>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div style="background:var(--navy); padding:12px; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <b style="color:#fff; font-size:13px;">AxiRate™ Human Review Dashboard</b>
+              <div style="font-size:11px; color:var(--muted);">100-Call Real-Time Day Sim &amp; Smart Triage</div>
+            </div>
+            <a href="#/axirate-review" class="gho" style="font-size:11px; padding:4px 10px;">Launch <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+          <div style="background:var(--navy); padding:12px; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <b style="color:#fff; font-size:13px;">Training &amp; Rep Coaching Matrix</b>
+              <div style="font-size:11px; color:var(--muted);">Audit gap coaching &amp; skill opportunity recommendations</div>
+            </div>
+            <a href="#/axirate-training" class="gho" style="font-size:11px; padding:4px 10px;">View Training <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="sec">💳 Quick Launch — AgentAngel Collections</h3>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div style="background:var(--navy); padding:12px; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <b style="color:#fff; font-size:13px;">Bill &amp; Invoice Reconciliation</b>
+              <div style="font-size:11px; color:var(--muted);">$43,550 Outstanding AR • SMS/Email Stripe Links</div>
+            </div>
+            <a href="#/collections" class="gho" style="font-size:11px; padding:4px 10px;">Launch <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+          <div style="background:var(--navy); padding:12px; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <b style="color:#fff; font-size:13px;">Production Operation Walkthrough</b>
+              <div style="font-size:11px; color:var(--muted);">End-to-end Y-tap to AI Angel video walkthrough</div>
+            </div>
+            <a href="#/workflow" class="gho" style="font-size:11px; padding:4px 10px;">Watch Demo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ============================ AXIRATE TRAINING & COACHING DASHBOARD ============================
+function renderTraining(view) {
+  view.innerHTML = `
+    <div class="pageHead">
+      <h2>🎓 AxiRate™ Rep Skill &amp; Gamified Training Hub</h2>
+      <span class="vsub">Targeted for Auto Claims, TPA Claims, and Legal PI Intake Specialists</span>
+    </div>
+
+    <!-- Amendable Manifest Notification Bar -->
+    <div class="panel" style="margin-bottom:16px; background:linear-gradient(90deg,#0d244a,#123a6e); border-color:#2f6bff; padding:12px 16px; display:flex; justify-content:space-between; align-items:center;">
+      <div style="font-size:12.5px; color:var(--platinum);">
+        <b>⚙️ Admin Curriculum Manifest Active:</b> <code style="background:#081a33; padding:2px 6px; border-radius:4px; color:#93c5fd;">axirate_engine/training_manifest.json</code> (100% Amendable by Management)
+      </div>
+      <button class="gho" style="font-size:11px; padding:4px 10px;" onclick="console.log('Curriculum Manifest reloaded from training_manifest.json')">🔄 Hot-Reload Manifest</button>
+    </div>
+
+    <!-- 4-Pillar Dual-Surface Specialist Matrix Overview -->
+    <div class="panel" style="margin-bottom:16px; background:linear-gradient(180deg,#0a192f,#102a45);">
+      <h3 class="sec" style="color:var(--good); margin-bottom:10px;">🏛️ 4-Pillar Specialist Mastery Matrix (Phone CX &amp; Holistic File Audits)</h3>
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:12px;">
+        
+        <div style="background:var(--card2); border:1px solid var(--line); border-radius:8px; padding:12px;">
+          <span class="pill" style="background:#4F6BD822; color:#60a5fa; font-size:10px; margin-bottom:6px;">📞 PHONE CX</span>
+          <b style="color:#fff; display:block; font-size:12.5px; margin-bottom:4px;">I. Comm &amp; Care</b>
+          <p style="font-size:11px; color:var(--muted); margin:0;">Empathy, active listening, de-escalation, managing expectations &amp; plain English.</p>
+        </div>
+
+        <div style="background:var(--card2); border:1px solid var(--line); border-radius:8px; padding:12px;">
+          <span class="pill" style="background:#8b5cf622; color:#c084fc; font-size:10px; margin-bottom:6px;">🔄 DUAL SURFACE</span>
+          <b style="color:#fff; display:block; font-size:12.5px; margin-bottom:4px;">II. Tech &amp; Policy</b>
+          <p style="font-size:11px; color:var(--muted); margin:0;">Carrier policies, liability/negligence, auto/property anatomy &amp; DOI compliance.</p>
+        </div>
+
+        <div style="background:var(--card2); border:1px solid var(--line); border-radius:8px; padding:12px;">
+          <span class="pill" style="background:#10b98122; color:#34d399; font-size:10px; margin-bottom:6px;">📑 FILE AUDIT</span>
+          <b style="color:#fff; display:block; font-size:12.5px; margin-bottom:4px;">III. Systems &amp; Org</b>
+          <p style="font-size:11px; color:var(--muted); margin:0;">Diary management, Guidewire notes, CCC One/Xactimate &amp; file documentation.</p>
+        </div>
+
+        <div style="background:var(--card2); border:1px solid var(--line); border-radius:8px; padding:12px;">
+          <span class="pill" style="background:#8b5cf622; color:#c084fc; font-size:10px; margin-bottom:6px;">🔄 DUAL SURFACE</span>
+          <b style="color:#fff; display:block; font-size:12.5px; margin-bottom:4px;">IV. Invest &amp; Neg</b>
+          <p style="font-size:11px; color:var(--muted); margin:0;">Recorded phone statements, SIU fraud triggers &amp; tactful payout resolution.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SpeedAI-Class Included Feature Banner -->
+    <div class="panel" style="margin-bottom:16px; background:linear-gradient(90deg,#1e1b4b,#311b92); border-color:#8b5cf6; padding:12px 16px; display:flex; justify-content:space-between; align-items:center;">
+      <div style="font-size:12.5px; color:#ddd6fe;">
+        <b>✨ SpeedAI-Class Enterprise Suite (100% INCLUDED):</b> 24/7 AI Role-Play Simulator, Game Tape Clips, Battlecards &amp; Manager Co-Pilot Briefings
+      </div>
+      <span class="pill" style="background:#8b5cf622; color:#c084fc; font-weight:700;">INCLUDED FEATURE</span>
+    </div>
+
+    <!-- Dual Dashboard Suite: Rep Development vs Manager Feedback -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:20px;">
+      
+      <!-- REP VIEW: Development Dashboard -->
+      <div class="panel" style="background:linear-gradient(180deg,#0f172a,#1e293b);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 class="sec" style="margin:0; color:#38bdf8;">👤 Rep Development Dashboard (Susy)</h3>
+          <span class="pill" style="background:#0284c722; color:#38bdf8;">SPEED-TO-COMPETENCE</span>
+        </div>
+        
+        <!-- Prescriptive Up Next Widget -->
+        <div style="background:#09152b; border:1px solid #1e3a8a; border-radius:8px; padding:10px 12px; margin-bottom:12px;">
+          <div style="font-size:11px; color:#93c5fd; font-weight:700; text-transform:uppercase;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Prescriptive "Up Next" Action Item</div>
+          <b style="color:#fff; font-size:12.5px;">MOD-INV-301: SIU Fraud Triggers &amp; Recorded Statements</b>
+          <p style="font-size:11px; color:var(--muted); margin:3px 0 6px;">Triggered by recent complex Legal PI Intake flag. 5-min micro-learning simulator ready.</p>
+          <button class="pri" style="font-size:11px; padding:4px 10px; margin:0;" onclick="console.log('Launching 5-Min Interactive AI Role-Play Simulator with Distressed Persona...')">🎮 Launch AI Role-Play Simulator</button>
+        </div>
+
+        <!-- Self-Review Metrics -->
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; background:var(--card2); padding:10px; border-radius:8px;">
+          <div style="text-align:center;">
+            <div style="font-size:10.5px; color:var(--muted);">Talk/Listen Ratio</div>
+            <b style="color:#34d399; font-size:13px;">38% / 62%</b>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:10.5px; color:var(--muted);">Speech Cadence</div>
+            <b style="color:#60a5fa; font-size:13px;">142 WPM</b>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:10.5px; color:var(--muted);">Filler Words</div>
+            <b style="color:#facc15; font-size:13px;">1.1 / min</b>
+          </div>
+        </div>
+      </div>
+
+      <!-- MANAGER VIEW: Feedback Dashboard & Co-Pilot Briefing -->
+      <div class="panel" style="background:linear-gradient(180deg,#1e1b4b,#0f172a);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 class="sec" style="margin:0; color:#c084fc;">👔 Manager Feedback &amp; Co-Pilot Briefing</h3>
+          <button class="gho" style="font-size:10.5px; padding:3px 8px;" onclick="console.log('Generating 1:1 Manager Briefing for Susy...')">📄 Generate 1:1 Briefing</button>
+        </div>
+
+        <!-- Needs Attention Triage Feed -->
+        <div style="background:#2e1065; border:1px solid #5b21b6; border-radius:8px; padding:10px 12px; margin-bottom:12px;">
+          <div style="font-size:11px; color:#d8b4fe; font-weight:700; text-transform:uppercase;">🚨 "Needs Attention" Triage Feed</div>
+          <div style="font-size:11.5px; color:#fff; margin-top:4px;">• <b>Marcus Vance:</b> Lagging on recording disclosure timing (AxiScore 78/100).</div>
+          <div style="font-size:11.5px; color:#fff; margin-top:2px;">• <b>Elena Rostova:</b> ACORD fact capture gap on Legal PI Intake.</div>
+        </div>
+
+        <!-- Manager Co-Pilot Summary -->
+        <div style="background:var(--card2); border:1px solid var(--line); border-radius:8px; padding:10px 12px;">
+          <b style="color:#c084fc; font-size:12px;">🤖 Manager Co-Pilot Automated Briefing (Susy Miller):</b>
+          <p style="font-size:11px; color:var(--platinum); margin:4px 0 0;">"Susy scored 94% on caller empathy, but needs discovery probing on third-party liability limits. Focus on Section II (Policy Interpretation) in today's 1:1."</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Top Coaching Opportunities Across the Floor -->
+    <div class="panel" style="margin-bottom:20px; background:linear-gradient(180deg,#152544,#0f2b54);">
+      <h3 class="sec" style="color:var(--watch);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Top Floor-Wide Skill Training Opportunities</h3>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:10px;">
+        <div style="background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:14px;">
+          <div style="color:var(--weak); font-weight:700; font-size:13px;">1. Recording Disclaimer Compliance</div>
+          <div style="font-size:12px; color:var(--muted); margin:4px 0 8px;">4 Reps Needing Refresher</div>
+          <p style="font-size:11.5px; color:var(--platinum); margin:0;">Missed mandatory call recording notice at start of call. 2-Day Refresher assigned.</p>
+        </div>
+
+        <div style="background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:14px;">
+          <div style="color:var(--watch); font-weight:700; font-size:13px;">2. Empathy &amp; Caller Validation</div>
+          <div style="font-size:12px; color:var(--muted); margin:4px 0 8px;">3-Day Multi-Step Arc</div>
+          <p style="font-size:11.5px; color:var(--platinum); margin:0;">Failing to probe minor injury claims thoroughly before assigning adjuster.</p>
+        </div>
+
+        <div style="background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:14px;">
+          <div style="color:var(--sapphire); font-weight:700; font-size:13px;">3. Fraud / Material Misrepresentation</div>
+          <div style="font-size:12px; color:var(--muted); margin:4px 0 8px;">3 Reps Needing Review</div>
+          <p style="font-size:11.5px; color:var(--platinum); margin:0;">Omitting statutory fraud warning during formal recorded statement taking.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gamified Employee Profile & Trainer Development Hub -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:20px;">
+      
+      <!-- Remedial Arc & Self-Catch Bonus Box -->
+      <div class="panel" style="background:linear-gradient(180deg,#0a1d3a,#0f2b54);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 class="sec" style="margin:0; color:#fff;">📅 Active Multi-Day Remedial Arc</h3>
+          <span class="pill" style="background:var(--sapphire)22; color:var(--sapphire);">DAY 2 OF 3</span>
+        </div>
+        <div style="background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:14px; margin-bottom:14px;">
+          <b style="color:#fff; font-size:13.5px;">MOD-EMP-101: Empathy &amp; Non-Interruption Arc</b>
+          <p style="font-size:12px; color:var(--muted); margin:4px 0 10px;">Day 2 Daily Task: Allow caller to explain loss without interruption for 45 continuous seconds.</p>
+          <div style="display:flex; gap:8px;">
+            <button class="pri" style="margin:0; width:auto; padding:6px 14px; font-size:11.5px;" onclick="console.log('Day 2 Empathy Task Verified! +100 XP awarded.')">Complete Today's Step <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M20 6L9 17l-5-5"/></svg></button>
+            <button class="gho" style="font-size:11.5px; padding:6px 12px; border-color:var(--good); color:var(--good);" onclick="console.log('Self-Catch Logged! Rep self-flagged tone friction on Call #94. +50 Self-Catch Bonus awarded!')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Log Self-Catch (+50 XP)</button>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--muted);">
+          <div>Self-Catch Bonuses Earned: <b style="color:var(--good)">3 (+150 XP)</b></div>
+          <div>Current Streak: <b style="color:var(--watch)">7 Days 🔥</b></div>
+        </div>
+      </div>
+
+      <!-- Trainer Track & Self-Study Progression Panel (Susy's Path) -->
+      <div class="panel" style="background:linear-gradient(180deg,#142036,#0d244a);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 class="sec" style="margin:0; color:var(--good);">🏆 Trainer Track &amp; Self-Study Path</h3>
+          <span class="pill" style="background:var(--good)22; color:var(--good);">SUSY - CANDIDATE</span>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-0 0 12px;">High-performing reps can self-enroll in Level 1-3 modules to become certified floor trainers.</p>
+        
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div style="background:var(--navy); padding:10px 12px; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <b style="color:#fff; font-size:12.5px;">Level 1: Foundation Empathy &amp; Disclosures</b>
+              <div style="font-size:11px; color:var(--muted);">Passed (Score: 94/100)</div>
+            </div>
+            <span class="pill" style="background:var(--good)22; color:var(--good);">CERTIFIED <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M20 6L9 17l-5-5"/></svg></span>
+          </div>
+
+          <div style="background:var(--navy); padding:10px 12px; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <b style="color:#fff; font-size:12.5px;">Level 2: Trauma-Informed Intake &amp; De-escalation</b>
+              <div style="font-size:11px; color:var(--muted);">In-Progress (Self-Study Track)</div>
+            </div>
+            <button class="gho" style="font-size:11px; padding:3px 8px; border-color:var(--sapphire); color:var(--sapphire);" onclick="console.log('Launching Level 2 Self-Study Module: Trauma-Informed Intake...')">Continue <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+          </div>
+
+          <div style="background:var(--navy); padding:10px 12px; border-radius:8px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <b style="color:#fff; font-size:12.5px;">Level 3: Master QA Floor Trainer Certification</b>
+              <div style="font-size:11px; color:var(--muted);">Requires Level 2 Pass + AxiScore >= 90</div>
+            </div>
+            <button class="gho" style="font-size:11px; padding:3px 8px;" onclick="console.log('Trainer track application submitted! Awaiting Manager IDP sign-off.')">Request Track</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Individual Development Plan (IDP) Bundle Panel -->
+    <div class="panel" style="margin-bottom:20px; background:linear-gradient(180deg,#0a1a33,#112a52);">
+      <h3 class="sec" style="color:var(--sapphire);">📋 Quarterly Individual Development Plan (IDP) Bundles</h3>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:10px;">
+        <div style="background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <b style="color:#fff; font-size:13px;">Q3 Claims Intake Excellence Bundle</b>
+            <span class="pill" style="background:var(--watch)22; color:var(--watch);">IDP REMEDIAL</span>
+          </div>
+          <p style="font-size:11.5px; color:var(--muted); margin:6px 0 10px;">Auto-generated bundle based on Q2 audit score (76/100). Focuses on Section A (Compliance) and Section B (Empathy).</p>
+          <div style="font-size:11px; color:var(--platinum);">Target Completion: Sept 30, 2026 | Assigned Modules: 2</div>
+        </div>
+
+        <div style="background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <b style="color:#fff; font-size:13px;">Q3 Certified Trainer Advancement Bundle</b>
+            <span class="pill" style="background:var(--good)22; color:var(--good);">IDP ADVANCEMENT</span>
+          </div>
+          <p style="font-size:11.5px; color:var(--muted); margin:6px 0 10px;">Custom development bundle for high performers (Score: 92/100). Focuses on Level 2 &amp; 3 Trainer certification.</p>
+          <div style="font-size:11px; color:var(--platinum);">Target Completion: Oct 15, 2026 | Assigned Modules: 4</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Individual Adjuster Training Matrix -->
+    <div class="panel">
+      <h3 class="sec">👥 Individual Specialist Matrix &amp; Training Recommendations</h3>
+      <table class="grid">
+        <thead>
+          <tr>
+            <th>Specialist Name</th>
+            <th>Vertical</th>
+            <th>Avg AxiScore</th>
+            <th>Performance Band</th>
+            <th>Primary Skill Gap / Goal</th>
+            <th>Assigned / Requested Track</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Susy Miller</b></td>
+            <td>Auto Claims Specialist</td>
+            <td><b style="color:var(--good)">94 / 100</b></td>
+            <td><span class="pill" style="background:var(--good)22; color:var(--good);">STRONG</span></td>
+            <td>Trainer Aspirant (Empathy)</td>
+            <td>Empathy Level 1-3 Trainer Track</td>
+            <td><span class="pill" style="background:var(--good)22; color:var(--good);">LEVEL 2 ACTIVE</span></td>
+          </tr>
+          <tr>
+            <td><b>Marcus Vance</b></td>
+            <td>TPA Claims Specialist</td>
+            <td><b style="color:var(--mid)">78 / 100</b></td>
+            <td><span class="pill" style="background:var(--mid)22; color:var(--mid);">FAIR</span></td>
+            <td>Recording Disclaimer Timing</td>
+            <td>MOD-COMP-101 (2-Day Arc)</td>
+            <td><span class="pill" style="background:var(--watch)22; color:var(--watch);">DAY 1 ACTIVE</span></td>
+          </tr>
+          <tr>
+            <td><b>Elena Rostova</b></td>
+            <td>Legal PI Intake Specialist</td>
+            <td><b style="color:var(--weak)">62 / 100</b></td>
+            <td><span class="pill" style="background:var(--weak)22; color:var(--weak);">WEAK</span></td>
+            <td>ACORD Fact &amp; PPI Protection</td>
+            <td>MOD-EMP-101 + MOD-COMP-301</td>
+            <td><span class="pill" style="background:var(--weak)22; color:var(--weak);">REMEDIAL REQUIRED</span></td>
+          </tr>
+          <tr>
+            <td><b>David Chen</b></td>
+            <td>Auto Claims Specialist</td>
+            <td><b style="color:var(--good)">88 / 100</b></td>
+            <td><span class="pill" style="background:var(--good)22; color:var(--good);">STRONG</span></td>
+            <td>Minor Empathy Nuance</td>
+            <td>MOD-EMP-201 (De-escalation)</td>
+            <td><span class="pill" style="background:var(--navy); color:var(--muted);">Completed</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+
+// ============================ AGENTANGEL COLLECTIONS & RECONCILIATION ============================
+function renderCollections(view) {
+  view.innerHTML = `
+    <div class="pageHead">
+      <h2>💳 AgentAngel Collections &amp; Bill Reconciliation <span class="pill" style="background:#f59e0b22; color:#fbbf24; font-size:11px; vertical-align:middle; margin-left:8px;">[SAMPLE DEMO DATA — ILLUSTRATIVE ONLY]</span></h2>
+      <span class="vsub">Illustrative demo preview of automated invoice reconciliation, outstanding AR tracking, and SMS/Email checkout follow-ups</span>
+    </div>
+
+    <!-- Financial Telemetry Cards -->
+    <div class="heroRow" style="margin-bottom:20px;">
+      <div class="hero">
+        <div class="lab">📄 Invoices Processed</div>
+        <div class="big" style="color:#fff;">$186,400</div>
+        <div class="ctx">42 sample customer invoices (illustrative).</div>
+      </div>
+      <div class="hero money">
+        <div class="lab">✅ Reconciled &amp; Paid</div>
+        <div class="big" style="color:var(--good);">$142,850</div>
+        <div class="ctx">76.6% auto-reconciled in sample workflow.</div>
+      </div>
+      <div class="hero">
+        <div class="lab">⌛ Pending AR Follow-Up</div>
+        <div class="big" style="color:var(--watch);">$43,550</div>
+        <div class="ctx">10 sample invoices awaiting payment.</div>
+      </div>
+      <div class="hero">
+        <div class="lab"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Checkout Conversion</div>
+        <div class="big" style="color:var(--sapphire);">88.4<span class="unit">%</span></div>
+        <div class="ctx">Sample checkout link completion rate.</div>
+      </div>
+    </div>
+
+    <!-- Live Invoice Reconciliation Queue -->
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 class="sec" style="margin:0;">Invoice Reconciliation &amp; Automated Follow-Up Queue [SAMPLE DEMO DATA — ILLUSTRATIVE ONLY]</h3>
+        <button class="pri" style="width:auto; margin:0; padding:8px 16px; font-size:12px;" onclick="console.log('Triggering sample Stripe SMS follow-ups for illustrative AR...')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Run Auto SMS/Email Batch</button>
+      </div>
+
+      <table class="grid">
+        <thead>
+          <tr>
+            <th>Invoice #</th>
+            <th>Customer / Policyholder</th>
+            <th>Amount</th>
+            <th>Reconciliation Status</th>
+            <th>Automated Follow-Up Action</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>INV-2026-8801</b></td>
+            <td>Acme Fleet Services (Sample)</td>
+            <td>$12,450.00</td>
+            <td><span class="pill" style="background:var(--good)22; color:var(--good);">SAMPLE PAID</span></td>
+            <td>Reconciled via webhook (Sample Demo Illustration)</td>
+            <td><button class="gho" style="padding:3px 8px; font-size:11px;" disabled>Verified <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M20 6L9 17l-5-5"/></svg></button></td>
+          </tr>
+          <tr>
+            <td><b>INV-2026-8802</b></td>
+            <td>Apex Logistics Group</td>
+            <td>$8,200.00</td>
+            <td><span class="pill" style="background:var(--watch)22; color:var(--watch);">PENDING SMS</span></td>
+            <td>Sent SMS with instant 1-click Stripe checkout link</td>
+            <td><button class="gho" style="padding:3px 8px; font-size:11px; border-color:var(--sapphire); color:var(--sapphire);" onclick="console.log('Resent Stripe checkout SMS to Apex Logistics (+1-469-916-6767)')">Resend SMS</button></td>
+          </tr>
+          <tr>
+            <td><b>INV-2026-8803</b></td>
+            <td>Midwest Freight Lines</td>
+            <td>$15,600.00</td>
+            <td><span class="pill" style="background:var(--good)22; color:var(--good);">PAID (STRIPE)</span></td>
+            <td>Auto-matched with bank deposit &amp; closed</td>
+            <td><button class="gho" style="padding:3px 8px; font-size:11px;" disabled>Verified <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M20 6L9 17l-5-5"/></svg></button></td>
+          </tr>
+          <tr>
+            <td><b>INV-2026-8804</b></td>
+            <td>Beacon Transport LLC</td>
+            <td>$6,850.00</td>
+            <td><span class="pill" style="background:var(--watch)22; color:var(--watch);">PENDING EMAIL</span></td>
+            <td>Sent automated email invoice with Stripe payment button</td>
+            <td><button class="gho" style="padding:3px 8px; font-size:11px; border-color:var(--sapphire); color:var(--sapphire);" onclick="console.log('Resent email invoice to billing@beacontransport.com')">Resend Email</button></td>
+          </tr>
+          <tr>
+            <td><b>INV-2026-8805</b></td>
+            <td>Summit Construction Co</td>
+            <td>$18,500.00</td>
+            <td><span class="pill" style="background:var(--good)22; color:var(--good);">PAID (STRIPE)</span></td>
+            <td>Reconciled via Stripe checkout</td>
+            <td><button class="gho" style="padding:3px 8px; font-size:11px;" disabled>Verified <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M20 6L9 17l-5-5"/></svg></button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+// ============================ PRODUCTION WORKFLOW DEMO (ANIMATED PROCESS WALKTHROUGH) ============================
+function renderWorkflow(view) {
+  const step = state.workflowStep || 1;
+  view.innerHTML = `
+    <div class="pageHead">
+      <h2>🎬 Production Operation Workflow &amp; AI Angel Walkthrough</h2>
+      <span class="vsub">Interactive visual simulation of live call Y-tapping, AI Angel analysis, dashboard telemetry, and afterhours overflow</span>
+    </div>
+
+    <!-- Stepper Navigation -->
+    <div class="panel" style="margin-bottom:20px; padding:12px 18px; background:var(--card2);">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; gap:10px;">
+          <button class="gho" id="wStep1" style="${step===1?'background:var(--sapphire);color:#fff;border-color:var(--sapphire);':''}">Step 1: Live Call Capture</button>
+          <button class="gho" id="wStep2" style="${step===2?'background:var(--sapphire);color:#fff;border-color:var(--sapphire);':''}">Step 2: AI Angel Review</button>
+          <button class="gho" id="wStep3" style="${step===3?'background:var(--sapphire);color:#fff;border-color:var(--sapphire);':''}">Step 3: Dashboard Zoom-In</button>
+          <button class="gho" id="wStep4" style="${step===4?'background:var(--sapphire);color:#fff;border-color:var(--sapphire);':''}">Step 4: Afterhours Transition</button>
+        </div>
+        <button class="pri" id="wAutoPlay" style="margin:0; width:auto; padding:8px 16px; font-size:12px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin:0 2px;"><polygon points="5 3 19 12 5 21 5 3"/></svg> Auto-Play Animation Loop</button>
+      </div>
+    </div>
+
+    <div class="stack" id="workflowStage"></div>
+  `;
+
+  $('#wStep1').addEventListener('click', () => { state.workflowStep = 1; renderWorkflowStage(); });
+  $('#wStep2').addEventListener('click', () => { state.workflowStep = 2; renderWorkflowStage(); });
+  $('#wStep3').addEventListener('click', () => { state.workflowStep = 3; renderWorkflowStage(); });
+  $('#wStep4').addEventListener('click', () => { state.workflowStep = 4; renderWorkflowStage(); });
+
+  let timer = null;
+  $('#wAutoPlay').addEventListener('click', () => {
+    if(timer) { clearInterval(timer); timer = null; $('#wAutoPlay').textContent = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin:0 2px;"><polygon points="5 3 19 12 5 21 5 3"/></svg> Auto-Play Animation Loop'; return; }
+    $('#wAutoPlay').textContent = '⏸ Pause Loop';
+    timer = setInterval(() => {
+      state.workflowStep = (state.workflowStep % 4) + 1;
+      renderWorkflowStage();
+    }, 4500);
+  });
+
+  renderWorkflowStage();
+}
+
+function renderWorkflowStage() {
+  const step = state.workflowStep || 1;
+  const stage = $('#workflowStage');
+  if(!stage) return;
+
+  if(step === 1) {
+    stage.innerHTML = `
+      <div class="panel" style="background:linear-gradient(180deg,#0a1d3a,#0f2b54); padding:28px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <div>
+            <span class="pill" style="background:var(--good)22; color:var(--good); border:1px solid var(--good);">STEP 1: LIVE CALL CAPTURE &amp; Y-TRANSMISSION</span>
+            <h3 style="margin:8px 0 0; font-size:20px; color:#fff;">Employee Inbound Call Y-Tapped to AxiRate™ Engine</h3>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; color:var(--good); font-weight:700; font-size:13px;">
+            <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--good); animation:pulse 1s infinite;"></span>
+            LIVE VOICE STREAM ACTIVE
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 80px 1fr 80px 1fr; gap:12px; align-items:center; margin:30px 0; text-align:center;">
+          <div class="panel" style="background:var(--navy); padding:16px;">
+            <div style="font-size:28px; margin-bottom:6px;">👤</div>
+            <b style="color:#fff;">Caller / Policyholder</b>
+            <div style="font-size:11px; color:var(--muted); margin-top:4px;">Inbound Claim Call</div>
+          </div>
+          <div style="font-size:24px; color:var(--sapphire); font-weight:800;">➔</div>
+          <div class="panel" style="background:var(--card2); border-color:var(--sapphire); padding:16px;">
+            <div style="font-size:28px; margin-bottom:6px;">🎧</div>
+            <b style="color:#fff;">Adjuster Desktop</b>
+            <div style="font-size:11px; color:var(--muted); margin-top:4px;">Taking Call Live</div>
+          </div>
+          <div style="font-size:24px; color:var(--good); font-weight:800;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Y-Tap</div>
+          <div class="panel" style="background:var(--navy); border-color:var(--good); padding:16px;">
+            <div style="font-size:28px; margin-bottom:6px;">🔒</div>
+            <b style="color:#fff;">AxiRate™ Zero-Egress Engine</b>
+            <div style="font-size:11px; color:var(--muted); margin-top:4px;">Real-Time Audio Analysis</div>
+          </div>
+        </div>
+
+        <div class="callout-bubble">
+          <div class="callout-title">💡 How It Works in Production</div>
+          <div style="font-size:13px; color:#e0f2fe; line-height:1.5;">
+            Our passive SIP/Twilio Y-cable taps directly into your telephony stream without adding latency to the conversation.
+            100% of audio and transcript data is processed locally with zero external network transmission.
+          </div>
+        </div>
+      </div>
+    `;
+  } else if(step === 2) {
+    stage.innerHTML = `
+      <div class="panel" style="background:linear-gradient(180deg,#0e2447,#0f2b54); padding:28px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <div>
+            <span class="pill" style="background:var(--sapphire)22; color:var(--sapphire); border:1px solid var(--sapphire);">STEP 2: AI ANGEL REAL-TIME AUDIT</span>
+            <h3 style="margin:8px 0 0; font-size:20px; color:#fff;">AI Angel Reviewing Call &amp; Extracted ACORD Facts</h3>
+          </div>
+          <span class="pill" style="background:var(--good)22; color:var(--good); font-size:13px;">AxiScore: 92 / 100 (STRONG)</span>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin:20px 0;">
+          <div class="panel" style="background:var(--navy); padding:16px;">
+            <h4 style="margin:0 0 10px; font-size:13px; color:var(--muted); text-transform:uppercase;">Live Audio Transcript Stream</h4>
+            <div style="font-family:monospace; font-size:12px; color:var(--platinum); line-height:1.6;">
+              <div><b style="color:var(--sapphire)">Adjuster:</b> Thank you for calling Insurance Claims. My name is Sarah. This call is being recorded for quality assurance.</div>
+              <div style="margin-top:6px;"><b style="color:var(--watch)">Caller:</b> Hi Sarah, I was involved in an accident on Highway 75. My car was rear-ended.</div>
+              <div style="margin-top:6px;"><b style="color:var(--sapphire)">Adjuster:</b> I'm sorry to hear that. Is anyone injured?</div>
+            </div>
+          </div>
+
+          <div class="panel" style="background:var(--navy); padding:16px;">
+            <h4 style="margin:0 0 10px; font-size:13px; color:var(--muted); text-transform:uppercase;">AI Angel Extraction &amp; Verification</h4>
+            <div style="font-size:12.5px; display:flex; flex-direction:column; gap:8px;">
+              <div style="color:var(--good);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M20 6L9 17l-5-5"/></svg> Recording Disclaimer: <b>VERIFIED</b></div>
+              <div style="color:var(--good);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M20 6L9 17l-5-5"/></svg> Facts of Loss (FOL): <b>Rear-end collision on HWY 75</b></div>
+              <div style="color:var(--good);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M20 6L9 17l-5-5"/></svg> Injury Assessment: <b>No injuries reported</b></div>
+              <div style="color:var(--good);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M20 6L9 17l-5-5"/></svg> ACORD Facts Captured: <b>Policy #, Location, Callback #</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout-bubble">
+          <div class="callout-title">💡 Instant Call Audit Report Generation</div>
+          <div style="font-size:13px; color:#e0f2fe; line-height:1.5;">
+            As soon as the call hangs up, AI Angel instantly delivers a comprehensive "Call Audit Report" back to the supervisor dashboard, complete with PII masking, compliance scoring, and coaching notes.
+          </div>
+        </div>
+      </div>
+    `;
+  } else if(step === 3) {
+    stage.innerHTML = `
+      <div class="panel" style="background:linear-gradient(180deg,#152b4e,#0f2b54); padding:28px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+          <div>
+            <span class="pill" style="background:var(--watch)22; color:var(--watch); border:1px solid var(--watch);">STEP 3: DASHBOARD TELEMETRY &amp; POP-UP EDUCATION</span>
+            <h3 style="margin:8px 0 0; font-size:20px; color:#fff;">Understanding Operational Views &amp; Liability Rules</h3>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:20px 0;">
+          <!-- Bubble 1 -->
+          <div class="panel" style="background:var(--navy); border-color:var(--sapphire);">
+            <div style="font-size:13px; font-weight:700; color:var(--sapphire); margin-bottom:6px;">⚖️ Liability Validation</div>
+            <p style="font-size:12px; color:var(--platinum); margin:0;">Validates fault admissions, physical damage alignment, and state comparative negligence rules in real-time.</p>
+            <div class="callout-bubble" style="margin-top:12px; padding:10px;">
+              <div class="callout-title" style="font-size:10px;">💡 Executive Value</div>
+              <div style="font-size:11px; color:#e0f2fe;">Prevents premature fault admissions that increase claim payouts.</div>
+            </div>
+          </div>
+
+          <!-- Bubble 2 -->
+          <div class="panel" style="background:var(--navy); border-color:var(--good);">
+            <div style="font-size:13px; font-weight:700; color:var(--good); margin-bottom:6px;">📋 Facts of Loss (FOL)</div>
+            <p style="font-size:12px; color:var(--platinum); margin:0;">Extracts Date of Loss, exact geo-location, caller relationship, drivability status, and vehicle details.</p>
+            <div class="callout-bubble" style="margin-top:12px; padding:10px;">
+              <div class="callout-title" style="font-size:10px;">💡 Operations Value</div>
+              <div style="font-size:11px; color:#e0f2fe;">Automates 100% of manual ACORD field typing into Guidewire / Duck Creek.</div>
+            </div>
+          </div>
+
+          <!-- Bubble 3 -->
+          <div class="panel" style="background:var(--navy); border-color:var(--weak);">
+            <div style="font-size:13px; font-weight:700; color:var(--weak); margin-bottom:6px;">🚨 SIU &amp; Risk Radar</div>
+            <p style="font-size:12px; color:var(--platinum); margin:0;">Detects delayed reporting (>30 days), contradictory statements, unconfirmed tow yards, and fraud indicators.</p>
+            <div class="callout-bubble" style="margin-top:12px; padding:10px;">
+              <div class="callout-title" style="font-size:10px;">💡 Risk Management</div>
+              <div style="font-size:11px; color:#e0f2fe;">Immediately routes suspicious claims to the SIU Fraud Investigation team.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  } else if(step === 4) {
+    stage.innerHTML = `
+      <div class="panel" style="background:linear-gradient(180deg,#1c1a3a,#0f2b54); padding:28px; text-align:center;">
+        <svg style="width:64px; height:64px; margin-bottom:12px;" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="24" cy="9" rx="13" ry="4.2" stroke="#2f6bff" stroke-width="2.5"/>
+          <path d="M11 27a13 13 0 0 1 26 0" stroke="#e8edf6" stroke-width="2.8" stroke-linecap="round"/>
+          <rect x="8" y="26" width="6" height="12" rx="3" fill="#2f6bff"/>
+          <rect x="34" y="26" width="6" height="12" rx="3" fill="#2f6bff"/>
+          <path d="M37 37v2a5 5 0 0 1-5 5h-6" stroke="#e8edf6" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+
+        <span class="pill" style="background:var(--sapphire)22; color:var(--sapphire); border:1px solid var(--sapphire);">STEP 4: AFTERHOURS CALLS &amp; SURGE CAPACITY</span>
+        <h3 style="margin:10px 0 6px; font-size:22px; color:#fff;">Transitioning to Headset-Halo 24/7 Intake</h3>
+        <p style="color:var(--muted); max-width:640px; margin:0 auto 20px; font-size:13.5px;">
+          When offices close or severe weather triggers call surges, AxiRate™ seamlessly activates autonomous AI Angel voice intake.
+        </p>
+
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; max-width:900px; margin:0 auto; text-align:left;">
+          <div class="panel" style="background:var(--navy); padding:14px;">
+            <b style="color:#fff; font-size:13px;">🌙 Afterhours 24/7 FNOL</b>
+            <div style="font-size:12px; color:var(--muted); margin-top:4px;">Zero-wait intake when staff is offline. Captures all ACORD facts and schedules follow-up callbacks.</div>
+          </div>
+          <div class="panel" style="background:var(--navy); padding:14px;">
+            <b style="color:#fff; font-size:13px;">🚗 Auto Glass &amp; Overflow</b>
+            <div style="font-size:12px; color:var(--muted); margin-top:4px;">Specialized fast-track intake for windshield replacement and emergency dispatch.</div>
+          </div>
+          <div class="panel" style="background:var(--navy); border-color:var(--watch); padding:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <b style="color:#fff; font-size:13px;">🏠 Catastrophe &amp; Property</b>
+              <span class="pill" style="background:#5a3a1f; color:var(--watch); font-size:9px;">COMING SOON</span>
+            </div>
+            <div style="font-size:12px; color:var(--muted); margin-top:4px;">Storm damage triage and property loss assessment expansion.</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+}
+
+// ============================ 100-CALL SIMULATION ============================
+async function renderSimulation(view){
+  view.innerHTML = `
+    <div class="pageHead">
+      <h2><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> 100-Call Real-Time FNOL Day Simulation</h2>
+      <span class="vsub">Simulating 100 claim calls arriving across FNOL Team 1 &amp; Team 2 over a business day</span>
+    </div>
+    
+    <div class="panel" style="margin-bottom:20px; background:linear-gradient(180deg,#0e264a,#0f2b54);">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <button class="pri" id="btnSimStart" style="margin:0; width:auto; padding:10px 20px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin:0 2px;"><polygon points="5 3 19 12 5 21 5 3"/></svg> Start Sim</button>
+          <button class="gho" id="btnSimPause">⏸ Pause</button>
+          <button class="gho" id="btnSimReset">🔄 Reset (0)</button>
+          <button class="gho" id="btnSimInstant" style="border-color:var(--sapphire); color:var(--sapphire);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Instant (100)</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-size:12px; color:var(--muted); uppercase;">Playback Speed:</span>
+          <select id="simSpeed" style="width:auto; padding:6px 10px;">
+            <option value="1">1x (Real Time)</option>
+            <option value="5">5x Speed</option>
+            <option value="10" selected>10x Speed (~2s/call)</option>
+            <option value="30">30x Speed</option>
+          </select>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:11px; color:var(--muted); uppercase; letter-spacing:1px;">Simulated Time</div>
+          <div id="simClock" style="font-size:22px; font-weight:800; color:var(--sapphire);">08:00 AM</div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px; background:var(--navy); height:12px; border-radius:6px; overflow:hidden; border:1px solid var(--line);">
+        <div id="simProgress" style="height:100%; width:0%; background:linear-gradient(90deg,var(--sapphire),var(--good)); transition:width 0.3s ease;"></div>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-top:4px;">
+        <span id="simCount">0 / 100 Calls Audited</span>
+        <span>08:00 AM — 05:00 PM</span>
+      </div>
+    </div>
+
+    <div class="stack" id="simBody">
+      <div class="loading">Fetching live metrics…</div>
+    </div>
+  `;
+
+  $('#btnSimStart').addEventListener('click', async () => {
+    const sp = $('#simSpeed').value;
+    await api('/api/simulation/start', { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({ speed: sp }) });
+    fetchSimState();
+  });
+  $('#btnSimPause').addEventListener('click', async () => {
+    await api('/api/simulation/pause', { method:'POST' });
+    fetchSimState();
+  });
+  $('#btnSimReset').addEventListener('click', async () => {
+    await api('/api/simulation/reset', { method:'POST' });
+    fetchSimState();
+  });
+  $('#btnSimInstant').addEventListener('click', async () => {
+    await api('/api/simulation/instant', { method:'POST' });
+    fetchSimState();
+  });
+  $('#simSpeed').addEventListener('change', async (e) => {
+    await api('/api/simulation/start', { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({ speed: e.target.value }) });
+  });
+
+  const fetchSimState = async () => {
+    try {
+      const data = await api('/api/simulation/state');
+      updateSimUI(data);
+    } catch(e) { console.error("Sim error:", e); }
+  };
+
+  fetchSimState();
+  state.simInterval = setInterval(fetchSimState, 1200);
+}
+
+function updateSimUI(d) {
+  const st = d.simulation_status;
+  const m = d.metrics;
+  const pct = Math.round((st.current_index / st.total_calls) * 100);
+
+  if ($('#simClock')) $('#simClock').textContent = st.current_simulated_time;
+  if ($('#simProgress')) $('#simProgress').style.width = pct + '%';
+  if ($('#simCount')) $('#simCount').textContent = `${st.current_index} / 100 Calls Audited (${pct}%)`;
+
+  const simBody = $('#simBody');
+  if (!simBody) return;
+
+  const heroes = `
+    <div class="heroRow">
+      <div class="hero">
+        <div class="lab">🛡️ Compliance Shield</div>
+        <div class="ringWrap">${ring(m.compliance_shield_pct, pctColor(m.compliance_shield_pct), 92, 10)}
+          <div><div class="unit" style="font-size:13px;color:var(--platinum)">mandatory<br>disclosure</div></div></div>
+        <div class="ctx">Cumulative percentage of calls passing all mandatory compliance disclosures.</div>
+      </div>
+      <div class="hero">
+        <div class="lab">📊 Cumulative AxiScore</div>
+        <div class="big">${m.mean_axiscore}<span class="unit">/100</span></div>
+        <div class="ctx">Mean AxiScore across all ${m.total_audited} calls processed so far.</div>
+        <div class="miniband">${m.total_audited ? `<span style="flex:${m.bands.STRONG};background:var(--good)"></span><span style="flex:${m.bands.FAIR};background:var(--mid)"></span><span style="flex:${m.bands.WEAK};background:var(--weak)"></span>` : ''}</div>
+        <div class="ctx" style="margin-top:5px">${m.bands.STRONG} Strong · ${m.bands.FAIR} Fair · ${m.bands.WEAK} Weak</div>
+      </div>
+      <div class="hero money">
+        <div class="lab">🚨 Risk &amp; SIU Flags</div>
+        <div class="big" style="color:${m.high_risk_count?'var(--weak)':'var(--good)'}">${m.high_risk_count}</div>
+        <div class="ctx">Active red-flag calls requiring immediate Team Leader audit.</div>
+      </div>
+      <div class="hero">
+        <div class="lab">⚖️ Team 1 vs Team 2</div>
+        <div style="margin-top:10px;">
+          <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
+            <span>Team 1 (4 Adj):</span> <b>${d.teams.team_1.avg_score} / 100</b>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:12px;">
+            <span>Team 2 (4 Adj):</span> <b>${d.teams.team_2.avg_score} / 100</b>
+          </div>
+        </div>
+        <div class="ctx" style="margin-top:8px;">Calls: Team 1 (${d.teams.team_1.calls_count}) | Team 2 (${d.teams.team_2.calls_count})</div>
+      </div>
+    </div>
+  `;
+
+  const callsList = d.calls.length > 0 ? d.calls.map(c => `
+    <div class="titem" onclick="openCallModal('${c.id}')" style="border-left-color:${bandColor(c.band)}; margin-bottom:8px; display:flex; align-items:center; justify-content:space-between;">
+      <div>
+        <div class="tc">Call #${c.call_number} • ${esc(c.time)} • <b>${esc(c.adjuster_name)}</b> (${esc(c.team_name)})</div>
+        <div class="tt"><b>${esc(c.cause)}</b> — ${esc(c.location)}</div>
+        ${c.risk.flags.length > 0 ? `<div style="color:var(--weak); font-size:11px; margin-top:2px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg> ${esc(c.risk.flags[0].label)}</div>` : ''}
+      </div>
+      <div style="text-align:right;">
+        <span class="pill" style="background:${bandColor(c.band)}22; color:${bandColor(c.band)}">${c.band} (${c.axiscore})</span>
+        <div style="font-size:10px; color:var(--muted); margin-top:4px;">Click to view cards &amp; flags <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+    </div>
+  `).join('') : `<div class="empty">Simulation not started yet. Click "Start Sim" above to begin streaming 100 calls.</div>`;
+
+  simBody.innerHTML = `
+    ${heroes}
+    <div class="panel">
+      <h3 class="sec">Live Incoming FNOL Call Cards Stream (${d.calls.length} Recent Calls — Click Card to Open Details &amp; Flags)</h3>
+      ${callsList}
+    </div>
+  `;
+}
+
+// ============================ TEAM LEADERS VIEW ============================
+async function renderTeams(view){
+  view.innerHTML = `
+    <div class="pageHead">
+      <h2>👥 Team Leaders Dashboard &amp; Live Checklist</h2>
+      <span class="vsub">FNOL Team 1 (4 Adjusters) &amp; FNOL Team 2 (4 Adjusters) Live Performance &amp; Alert Center</span>
+    </div>
+    <div class="loading">Loading Team Leader Data…</div>
+  `;
+
+  try {
+    const data = await api('/api/simulation/state');
+    const t1 = data.teams.team_1;
+    const t2 = data.teams.team_2;
+    const alerts = data.alerts;
+    const adjusters = data.adjusters;
+
+    const renderAdjCards = (teamId) => {
+      const list = Object.values(adjusters).filter(a => a.team_id === teamId);
+      return list.map(a => `
+        <div style="background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <b style="font-size:14px; color:#fff;">${esc(a.name)}</b>
+            <span class="pill" style="background:${pctColor(a.avg_score)}22; color:${pctColor(a.avg_score)}">${a.avg_score} / 100</span>
+          </div>
+          <div style="font-size:12px; color:var(--muted); display:flex; justify-content:space-between;">
+            <span>Calls Handled: <b>${a.calls_count}</b></span>
+            <span>High-Risk Flags: <b style="color:${a.high_risk_count?'var(--weak)':'var(--good)'}">${a.high_risk_count}</b></span>
+          </div>
+        </div>
+      `).join('');
+    };
+
+    const alertsHtml = alerts.length > 0 ? alerts.map(al => `
+      <div style="background:#3a1420; border:1px solid #6b2233; border-radius:8px; padding:10px 12px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div style="color:#ffb3c0; font-weight:700; font-size:12.5px;">Call #${al.call_number} (${esc(al.time)}) — <b>${esc(al.adjuster_name)}</b> (${esc(al.team_name)})</div>
+          <div style="color:#ffd9a8; font-size:12px; margin-top:2px;">${esc(al.flag)}</div>
+        </div>
+        <button class="gho" style="padding:4px 10px; font-size:11px;" onclick="openCallModal('${al.id}')">Audit Call</button>
+      </div>
+    `).join('') : `<div class="note" style="border-left-color:var(--good);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M20 6L9 17l-5-5"/></svg> Zero active escalation alerts for Team Leaders.</div>`;
+
+    view.innerHTML = `
+      <div class="pageHead">
+        <h2>👥 Team Leaders Dashboard &amp; Live Checklist</h2>
+        <span class="vsub">FNOL Team 1 (4 Adjusters) &amp; FNOL Team 2 (4 Adjusters) Live Performance &amp; Alert Center</span>
+      </div>
+
+      <div class="panel" style="margin-bottom:20px; border-color:#5a2531; background:linear-gradient(180deg,#1c1224,#0f2b54);">
+        <h3 class="sec" style="color:var(--weak);">🚨 Team Leader Live Escalations &amp; Issues Radar</h3>
+        ${alertsHtml}
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+        <!-- Team 1 -->
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:10px; margin-bottom:14px;">
+            <div>
+              <h3 style="margin:0; font-size:16px; color:#fff;">${esc(t1.name)}</h3>
+              <div style="font-size:12px; color:var(--muted);">Lead: ${esc(t1.lead)}</div>
+            </div>
+            <span class="pill" style="background:var(--sapphire)22; color:var(--sapphire); font-size:13px; padding:6px 12px;">Avg Score: ${t1.avg_score}</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-bottom:12px;">
+            <span>Total Calls: <b>${t1.calls_count}</b></span>
+            <span>SIU/Risk Flags: <b style="color:${t1.high_risk_count?'var(--weak)':'var(--good)'}">${t1.high_risk_count}</b></span>
+          </div>
+          <h4 style="font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); margin:12px 0 8px;">Adjuster Scorecards (4 Adjusters)</h4>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${renderAdjCards('FNOL_TEAM_1')}
+          </div>
+        </div>
+
+        <!-- Team 2 -->
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:10px; margin-bottom:14px;">
+            <div>
+              <h3 style="margin:0; font-size:16px; color:#fff;">${esc(t2.name)}</h3>
+              <div style="font-size:12px; color:var(--muted);">Lead: ${esc(t2.lead)}</div>
+            </div>
+            <span class="pill" style="background:var(--sapphire)22; color:var(--sapphire); font-size:13px; padding:6px 12px;">Avg Score: ${t2.avg_score}</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-bottom:12px;">
+            <span>Total Calls: <b>${t2.calls_count}</b></span>
+            <span>SIU/Risk Flags: <b style="color:${t2.high_risk_count?'var(--weak)':'var(--good)'}">${t2.high_risk_count}</b></span>
+          </div>
+          <h4 style="font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); margin:12px 0 8px;">Adjuster Scorecards (4 Adjusters)</h4>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${renderAdjCards('FNOL_TEAM_2')}
+          </div>
+        </div>
+      </div>
+    `;
+
+  } catch(e) {
+    view.innerHTML = `<div class="err"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg> Failed to load Team Leader view: ${esc(e.message)}</div>`;
+  }
+}
+
+// ============================ CONTROL TOWER ============================
+async function renderTower(view){
+  const p = currentPack();
+  view.innerHTML = `<div class="pageHead"><h2>Control Tower</h2><span class="vsub">${esc(p.title)} · top-down QA intelligence</span></div><div class="loading">Auditing this vertical's calls…</div>`;
+  let d;
+  try{ d = await api('/api/portfolio?rulepackId='+encodeURIComponent(state.packId)); }
+  catch(e){ view.querySelector('.loading').outerHTML = `<div class="err"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg> ${esc(e.message)}</div>`; return; }
+  if(d.calls_audited===0){
+    view.querySelector('.loading').outerHTML = `<div class="nofeed"><div class="lab">NO DATA</div><div class="big">No sample calls loaded for ${esc(p.vertical)} yet.</div><div class="hint" style="margin-top:8px">Add transcripts to <code>samples/</code> for this vertical, or run a single call under <b>Call Audit</b>.</div></div>`;
+    return;
+  }
+  const m = d.metrics, bd = m.band_dist, tot = d.calls_audited;
+  const seg = (n,col)=> n? `<span style="flex:${n};background:${col}"></span>`:'';
+  const heroes = `
+  <div class="heroRow">
+    <div class="hero">
+      <div class="lab">🛡️ Compliance Shield</div>
+      <div class="ringWrap">${ring(m.compliance_shield??0, pctColor(m.compliance_shield??0), 92, 10)}
+        <div><div class="unit" style="font-size:13px;color:var(--platinum)">disclosure<br>adherence</div></div></div>
+      <div class="ctx">Mean adherence to mandatory disclosures across ${tot} audited call${tot>1?'s':''}.</div>
+    </div>
+    <div class="hero">
+      <div class="lab">📊 Auto-QA Coverage</div>
+      <div class="big">${m.coverage_pct}<span class="unit">%</span></div>
+      <div class="ctx">Every call scored on all ${p.rules_count} rules — vs the ~2% a manual QA team samples by hand.</div>
+      <div class="miniband">${seg(bd.STRONG,'var(--good)')}${seg(bd.FAIR,'var(--mid)')}${seg(bd.WEAK,'var(--weak)')}</div>
+      <div class="ctx" style="margin-top:5px">${bd.STRONG} strong · ${bd.FAIR} fair · ${bd.WEAK} weak · mean AxiScore ${m.mean_axiscore}</div>
+    </div>
+    <div class="hero">
+      <div class="lab">❤️ Empathy Index</div>
+      <div class="big">${m.empathy_index??'—'}<span class="unit">/10</span></div>
+      <div class="ctx">Tone &amp; CX-quality adherence during high-stress claims. Coaching signal, not a hard gate.</div>
+    </div>
+    <div class="hero money">
+      <div class="lab">🚨 Risk &amp; SIU Flags</div>
+      <div class="big" style="color:${m.risk_flags?'var(--weak)':'var(--good)'}">${m.risk_flags}</div>
+      <div class="ctx">Call${m.risk_flags===1?'':'s'} with a missed mandatory disclosure or WEAK adherence — awaiting review.</div>
+    </div>
+  </div>`;
+
+  const col = (title,dot,items,empty)=>`
+    <div class="tcol"><div class="thead"><span class="dot" style="background:${dot}"></span>${title} · ${items.length}</div>
+    ${items.length? items.map(it=>`<div class="titem" style="border-left-color:${dot}" data-s="${esc(it.call)}">
+      <div class="tc"><span>${esc(it.call)}</span> <span class="pill" style="background:var(--navy);color:var(--muted);font-size:10px">${esc(it.employee || 'Sarah Jenkins')} (${esc(it.team || 'Team 1')})</span></div>
+      <div class="tt">${esc(it.text)}</div>
+    </div>`).join('') : `<div class="tempty">${empty}</div>`}
+    </div>`;
+  const triage = `<div class="panel"><h3 class="sec">Smart Triage — Employee &amp; Team Breakdown</h3><div class="triageRow">
+      ${col('🔴 Critical','var(--weak)',d.triage.critical,'No compliance breaches — clean.')}
+      ${col('🟡 Investigate','var(--watch)',d.triage.investigate,'Nothing flagged for review.')}
+      ${col('🟢 Praise','var(--good)',d.triage.praise,'No standout calls yet.')}
+    </div></div>`;
+
+  const rows = d.calls.map(c=>`<tr data-s="${esc(c.name)}">
+    <td>${esc(c.name)}</td>
+    <td><b style="color:${bandColor(c.band)}">${c.axiscore}</b></td>
+    <td><span class="pill" style="background:${bandColor(c.band)}22;color:${bandColor(c.band)}">${c.band}</span></td>
+    <td>${c.compliancePct==null?'—':c.compliancePct+'%'}</td>
+    <td>${c.empathyPct==null?'—':c.empathyPct+'%'}</td>
+    <td><span class="pill" style="background:${riskColor(c.risk.level)}22;color:${riskColor(c.risk.level)}">${c.risk.level.toUpperCase()}</span></td>
+  </tr>`).join('');
+  const table = `<div class="panel"><h3 class="sec">Audited calls (${tot})</h3>
+    <table class="grid"><thead><tr><th>Call</th><th>AxiScore</th><th>Band</th><th>Compliance</th><th>Empathy</th><th>Risk</th></tr></thead>
+    <tbody>${rows}</tbody></table>
+    <div class="note">Every number here is computed live by the deterministic engine over real transcripts.</div></div>`;
+
+  view.innerHTML = `<div class="pageHead"><h2>Control Tower</h2><span class="vsub">${esc(p.title)} · top-down QA intelligence</span></div>
+    <div class="stack">${heroes}${triage}${table}</div>`;
+  $$('[data-s]').forEach(el=> el.addEventListener('click', ()=> goAudit(el.dataset.s)));
+}
+
+// ============================ SINGLE-CALL AUDITOR ============================
+let lastAudit = null;
+async function renderAudit(view){
+  const p = currentPack();
+  const samples = state.meta.samples;
+  view.innerHTML = `
+   <div class="pageHead"><h2>Single-Call Auditor</h2><span class="vsub">${esc(p.title)} · score a live human call against the rubric</span></div>
+   <div class="auditGrid">
+     <div class="panel">
+       <h3 class="sec">Audit a call</h3>
+       <label class="f" for="sample">Load a sample transcript</label>
+       <select id="sample"><option value="">— paste your own below —</option>${samples.map(s=>`<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('')}</select>
+       <label class="f" for="transcript">Call transcript</label>
+       <textarea id="transcript" placeholder="Paste a live adjuster / CSR call transcript here…"></textarea>
+       <div class="row"><input type="checkbox" id="useLlm"><label for="useLlm">Add AxiRate™ executive coaching briefing (zero-egress · $0)</label></div>
+       <div class="row"><input type="checkbox" id="semantic"><label for="semantic">Semantic grading — re-judge cue-missed rules by <b>meaning</b> (AxiRate™ 108-Rule Engine)</label></div>
+       <button class="pri" id="run">Run audit</button>
+       <div class="hint">Deterministic scoring runs instantly &amp; offline on the <b>raw</b> transcript.</div>
+     </div>
+     <div class="stack" id="ares"><div class="empty"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#93a8c8" stroke-width="1.5"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg><div><b>No audit yet.</b><br>Pick a sample (or paste a call) and <b>Run audit</b>.</div></div></div>
+   </div>`;
+  const load = async name => { if(!name) return; const d = await api('/api/sample?name='+encodeURIComponent(name)); $('#transcript').value = d.text||''; };
+  $('#sample').addEventListener('change', e=> load(e.target.value));
+  $('#run').addEventListener('click', runAudit);
+  if(state.pendingSample){ $('#sample').value = state.pendingSample; await load(state.pendingSample); state.pendingSample=null; runAudit(); }
+}
+async function runAudit(){
+  const btn=$('#run'), transcript=$('#transcript').value.trim();
+  if(!transcript){ $('#ares').innerHTML=`<div class="panel"><div class="err"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg> Paste a transcript or pick a sample first.</div></div>`; return; }
+  const wantSem = $('#semantic').checked;
+  btn.disabled=true; btn.textContent = wantSem?'Scoring + semantic pass…':$('#useLlm').checked?'Scoring + AI briefing…':'Scoring…';
+  try{
+    const rep = await api('/api/score',{method:'POST',headers:{'content-type':'application/json'},
+      body:JSON.stringify({rulepackId:state.packId, transcript, useLlm:$('#useLlm').checked, semantic:wantSem})});
+    lastAudit = { rep, transcript };
+    renderScore(rep, transcript);
+  }catch(e){ $('#ares').innerHTML=`<div class="panel"><div class="err"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg> ${esc(e.message)}</div></div>`; }
+  finally{ btn.disabled=false; btn.textContent='Run audit'; }
+}
+function renderScore(rep, transcript){
+  const met = rep.rule_detail.filter(x=>x.met).length;
+  const risk = rep.risk||{level:'clear',flags:[]};
+  const rc = riskColor(risk.level);
+  const riskBanner = `<div class="riskBanner" style="border-color:${rc};background:${rc}18;color:${rc}">
+    <b>${risk.level==='high'?'🚨 HIGH RISK':risk.level==='watch'?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg> WATCH':'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M20 6L9 17l-5-5"/></svg> CLEAR'}</b>
+    ${risk.flags.length? '— '+esc(risk.flags[0].label)+(risk.flags.length>1?` (+${risk.flags.length-1} more)`:''):'— no compliance or high-risk gaps detected'}</div>`;
+  const cats = rep.categories.map(c=>`<div class="cat"><div class="top"><span>${c.id} · ${esc(c.name)}</span><span class="vl">${c.subscore}/${c.weight} · ${c.pct}%</span></div><div class="track"><div class="fill" style="width:${c.pct}%;background:${pctColor(c.pct)}"></div></div></div>`).join('');
+  const misses = rep.missed_criteria.slice(0,10).map(m=>`<div class="item"><span class="chip w">w${m.weight}</span><div><div class="crit">${esc(m.criterion)}</div><div class="kind" style="color:${HIGH_RISK.has(m.kind)?'var(--weak)':'var(--muted)'}">${m.category} · ${m.kind}${HIGH_RISK.has(m.kind)?' · high risk':''}</div></div></div>`).join('') || '<div class="hint">No missed criteria — clean sweep.</div>';
+  const wins = rep.strengths.slice(0,8).map(s=>`<div class="item"><span class="chip" style="background:#12401f;color:#8ff0a8"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M20 6L9 17l-5-5"/></svg></span><div><div class="crit">${esc(s.criterion)}</div>${s.evidence?`<div class="ev">“${esc(s.evidence)}”</div>`:''}</div></div>`).join('') || '<div class="hint">No scored strengths captured.</div>';
+  const facts = rep.rule_detail.filter(r=>r.met && r.kind==='capture' && r.evidence).slice(0,12)
+    .map(r=>`<div class="fitem"><div class="fk">${esc(r.criterion)}</div><div class="fv">“${esc(r.evidence)}”</div></div>`).join('') || '<div class="hint">No capture facts extracted.</div>';
+
+  $('#ares').innerHTML = `
+   <div class="panel">
+     <div class="scoreCard">
+       ${ring(rep.axiscore, bandColor(rep.band), 150, 13)}
+       <div class="summaryMeta">
+         <h3>${esc(rep.rulepack.title||rep.rulepack.id)}</h3>
+         <div class="sub">${rep.rulepack.rules} criteria · ${esc(rep.rulepack.vertical)}</div>
+         <div style="margin-top:10px"><span class="band" style="background:${bandColor(rep.band)}22;color:${bandColor(rep.band)};border:1px solid ${bandColor(rep.band)}">${rep.band}</span></div>
+         <div class="kpis">
+           <div class="kpi"><b style="color:var(--good)">${met}</b><span>MET</span></div>
+           <div class="kpi"><b style="color:var(--weak)">${rep.missed_criteria.length}</b><span>MISSED</span></div>
+           <div class="kpi"><b>${rep.categories.length}</b><span>CATEGORIES</span></div>
+         </div>
+       </div>
+     </div>
+     ${riskBanner}
+     <div class="row" style="margin-top:14px;gap:10px">
+       <button class="gho" id="mkReport">📄 Post-call report (print / PDF)</button>
+       <button class="gho" id="mkSync">⬇ Claim-sync JSON (Guidewire / Duck Creek)</button>
+     </div>
+   </div>
+   <div class="panel">
+     <h3 class="sec">Call forensics — transcript &amp; extracted facts</h3>
+     <div class="forGrid">
+       <div>
+         <div class="row" style="margin:0 0 10px"><input type="checkbox" id="redact"><label for="redact">Mask PII / HIPAA (SSN · phone · DOB · card · email · policy #)</label><span id="redactInfo" class="hint" style="margin:0 0 0 auto"></span></div>
+         <div class="transcript" id="tview">${esc(transcript)}</div>
+       </div>
+       <div class="facts">
+         <h3 class="sec">Extracted facts <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M5 12h14M12 5l7 7-7 7"/></svg> claim sync</h3>
+         ${facts}
+       </div>
+     </div>
+   </div>
+   <div class="panel"><h3 class="sec">Category breakdown</h3>${cats}</div>
+   <div class="panel"><h3 class="sec">Top coaching gaps</h3>${misses}</div>
+   <div class="panel"><h3 class="sec">What went well</h3>${wins}</div>`;
+
+  $('#mkReport').addEventListener('click', async ()=>{
+    try{
+      const r = await fetch('/api/report',{method:'POST',headers:{'content-type':'application/json'},
+        body:JSON.stringify({report:rep, transcript, redact:true})});
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      const blob = await r.blob();
+      window.open(URL.createObjectURL(blob), '_blank');
+    }catch(e){ alert('Report failed: '+e.message); }
+  });
+  $('#mkSync').addEventListener('click', async ()=>{
+    try{
+      const d = await api('/api/claim-sync',{method:'POST',headers:{'content-type':'application/json'},
+        body:JSON.stringify({report:rep, redact:true})});
+      const blob = new Blob([JSON.stringify(d,null,2)],{type:'application/json'});
+      const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+      a.download='axirate_claim_sync.json'; a.click();
+    }catch(e){ alert('Claim-sync export failed: '+e.message); }
+  });
+  $('#redact').addEventListener('change', async e=>{
+    const tv=$('#tview'), info=$('#redactInfo');
+    if(!e.target.checked){ tv.innerHTML=esc(transcript); tv.classList.remove('redacted'); info.textContent=''; return; }
+    info.textContent='masking…';
+    try{ const d = await api('/api/redact',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text:transcript})});
+      tv.innerHTML=esc(d.text); tv.classList.add('redacted');
+      info.textContent = d.total? `${d.total} tokens masked` : 'no PII detected';
+    }catch(err){ info.textContent='redact failed'; }
+  });
+}
+
+// ============================ RULE STUDIO ============================
+function renderStudio(view){
+  const p = currentPack();
+  const catRows = p.categories.map(c=>`<tr><td><b>${c.id}</b></td><td>${esc(c.name)}</td><td>${c.weight}</td></tr>`).join('');
+  view.innerHTML = `
+   <div class="pageHead"><h2>Rule Studio &amp; Playbooks</h2><span class="vsub">${esc(p.title)} · ${p.rules_count} rules · no-code regulatory engine</span></div>
+   <div class="stack">
+     <div class="panel">
+       <h3 class="sec">① Shadow Test — back-test a rule before it goes live</h3>
+       <label class="f" for="stCrit">Rule (plain English)</label>
+       <input type="text" id="stCrit" placeholder="e.g. Adjuster explicitly stated the call is being recorded">
+       <label class="f" for="stCues">Cue phrases (comma-separated)</label>
+       <input type="text" id="stCues" placeholder="this call may be recorded, recorded for quality, monitored">
+       <button class="pri" id="stRun" style="max-width:280px">Back-test against calls</button>
+       <div id="stOut" style="margin-top:16px"></div>
+     </div>
+     <div class="panel">
+       <h3 class="sec">② Playbook &amp; branching logic</h3>
+       <table class="grid" style="margin-top:12px"><thead><tr><th>Cat</th><th>Category (rule group)</th><th>Weight</th></tr></thead><tbody>${catRows}</tbody></table>
+     </div>
+   </div>`;
+  $('#stRun').addEventListener('click', async ()=>{
+    const criterion=$('#stCrit').value.trim(), cues=$('#stCues').value.trim();
+    const out=$('#stOut');
+    if(!cues){ out.innerHTML='<div class="err">Enter at least one cue phrase.</div>'; return; }
+    out.innerHTML='<div class="loading">Back-testing…</div>';
+    try{
+      const d = await api('/api/shadowtest',{method:'POST',headers:{'content-type':'application/json'},
+        body:JSON.stringify({rulepackId:state.packId, criterion, cues})});
+      const rows = d.per_call.map(c=>`<tr><td>${esc(c.call)}</td><td><span class="pill" style="background:${c.met?'var(--good)':'var(--weak)'}22;color:${c.met?'var(--good)':'var(--weak)'}">${c.met?'PASS':'FAIL'}</span></td><td>${c.matched?esc(c.matched):'—'}</td></tr>`).join('');
+      out.innerHTML = `<div class="scoreCard" style="gap:18px;margin-bottom:12px">${ring(d.pass_pct, pctColor(d.pass_pct),100,11)}
+        <div><div class="big" style="font-size:15px">${d.met}/${d.tested} calls would PASS</div></div></div>
+        <table class="grid"><thead><tr><th>Call</th><th>Result</th><th>Matched cue</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }catch(e){ out.innerHTML=`<div class="err"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg> ${esc(e.message)}</div>`; }
+  });
+}
+
+// ============================ BOT-WORK FEED PAGES ============================
+async function renderFeedPage(view, title, ic, endpoint, desc, cols){
+  view.innerHTML = `<div class="pageHead"><h2>${ic} ${esc(title)}</h2><span class="vsub">bot-completed work · dedicated feed</span></div><div class="loading">Checking feed…</div>`;
+  let d;
+  try{ d = await api(endpoint); }
+  catch(e){ view.querySelector('.loading').outerHTML=`<div class="err"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block;vertical-align:middle;margin:0 2px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg> ${esc(e.message)}</div>`; return; }
+  if(!d.feed){
+    view.querySelector('.loading').outerHTML = `
+     <div class="nofeed">
+       <div class="lab">NO LIVE FEED CONNECTED</div>
+       <div class="big">The ${esc(title)} bot has not posted any completed work yet.</div>
+       <div class="hint" style="max-width:620px;margin:10px auto 0">${esc(desc)}</div>
+     </div>`;
+    return;
+  }
+  const recs = [...d.records].reverse();
+  const rows = recs.map(r=>`<tr>${cols.map(c=>`<td>${esc(r[c]==null?'—':String(r[c]).slice(0,80))}</td>`).join('')}</tr>`).join('');
+  view.querySelector('.loading').outerHTML = `
+    <div class="stack">
+      <div class="panel"><h3 class="sec">Feed — newest first</h3>
+        <table class="grid"><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>
+      </div>
+    </div>`;
+}
+
+init().catch(e=>{ $('#view').innerHTML = `<div class="err">Failed to load: ${esc(e.message)}</div>`; });
+</script>
+
+</div>
+<!-- Call Detail View: real single-call forensics panel (replaces the scrollTo-only fake tab).
+     Built 2026-09-17 against CALL_DETAIL_VIEW_SPEC.md. Data source: call_records/fnol_live_audio_batch
+     (300 synthetic FNOL calls, Mirofish category audits). No transcript exists in this batch -> UI says
+     so; no rule-id-level (score_engine) attribution exists for this batch -> UI says so. Never invented. -->
+<div id="panel-single-call" class="wl-panel">
+  <div class="cdv-topbar">
+    <div>
+      <h2 class="cdv-heading" style="margin:0;color:#172554;">Single Call Forensics &mdash; Call Detail View</h2>
+      <div style="font-size:12.5px;color:#1e293b;opacity:.7;">FNOL synthetic-audio batch (300 calls) &middot; call-by-call audit forensics</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+      <span class="cdv-security-badge">Demo environment &middot; synthetic calls</span>
+      <div class="cdv-picker">
+        <label style="font-size:12px;color:#1e293b;">Call:</label>
+        <select id="cdvCallPicker" onchange="cdvLoadCall(this.value)"><option>Loading&hellip;</option></select>
+      </div>
+    </div>
+  </div>
+  <div id="cdvBody" class="cdv-empty">Pick a call above to load its forensics.</div>
+</div>
+
+<!-- ERUDA UAT DEBUGGER — gated behind ?debug=1, zero CDN on default load -->
+<script>
+if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('debug') === '1') {
+  var s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/eruda';
+  s.onload = function() { if (window.eruda) window.eruda.init(); };
+  document.head.appendChild(s);
+}
+</script>
+<!-- /ERUDA -->
+
+<div class="wl-modal-overlay" id="wl-modal">
+  <div class="wl-modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; border-bottom:1px solid #E2E8F0; padding-bottom:12px;">
+      <h3 style="margin:0; font-size:18px; color:var(--text);">🏷️ Whitelabel Portal Customization</h3>
+      <button onclick="closeWhitelabelModal()" style="background:none; border:none; font-size:20px; cursor:pointer; color:var(--muted);">&times;</button>
+    </div>
+    <div class="wl-form-group">
+      <label>Purchasing Company / Organization Name</label>
+      <input type="text" id="inp-wl-name" value="AIAgentAngel.com Claims Division" placeholder="e.g. Acme Mutual Insurance QA Portal" />
+    </div>
+    <div class="wl-form-group">
+      <label>Portal Slogan / Subtitle</label>
+      <input type="text" id="inp-wl-slogan" value="Enterprise Claims Integrity & QA Assurance Platform" placeholder="e.g. 24/7 Automated FNOL Adherence & Forensics" />
+    </div>
+    <div class="wl-grid-2">
+      <div class="wl-form-group">
+        <label>Primary Brand Color</label>
+        <input type="color" id="inp-wl-primary" value="#4F6BD8" style="height:42px; cursor:pointer;" />
+      </div>
+      <div class="wl-form-group">
+        <label>Accent Brand Color</label>
+        <input type="color" id="inp-wl-accent" value="#0F1E4A" style="height:42px; cursor:pointer;" />
+      </div>
+    </div>
+    <div class="wl-form-group">
+      <label>Company Logo URL (Optional)</label>
+      <input type="text" id="inp-wl-logo" value="" placeholder="https://example.com/logo.png" />
+    </div>
+    <div class="wl-form-group">
+      <label>Custom Header / Regulatory Disclaimer Notice</label>
+      <textarea id="inp-wl-disclaimer" rows="2" placeholder="Confidential & Proprietary AxiRate™ QA Audit Report.">Confidential & Proprietary AxiRate™ QA Audit Report.</textarea>
+    </div>
+    <div style="display:flex; justify-content:end; gap:10px; margin-top:24px;">
+      <button class="wl-btn-settings" onclick="closeWhitelabelModal()">Cancel</button>
+      <button class="wl-btn-settings" style="background:var(--brand-primary); color:#FFF; border:none;" onclick="saveWhitelabelConfig()">Save & Apply Branding</button>
+    </div>
+  </div>
+</div>
+
+
+<script id="whitelabel-script">
+  let wlConfig = {
+    companyName: 'AIAgentAngel.com Claims Division',
+    slogan: 'Enterprise Claims Integrity & QA Assurance Platform',
+    logoUrl: '',
+    primaryColor: '#4F6BD8',
+    accentColor: '#0F1E4A',
+    disclaimer: 'Confidential & Proprietary AxiRate™ QA Audit Report. Record Type: Preliminary — TX Ins. Code §4101.'
+  };
+
+  async function loadWhitelabelConfig() {
+    try {
+      const res = await fetch('/api/whitelabel');
+      if (res.ok) {
+        const data = await res.json();
+        if (data.companyName) {
+          wlConfig = data;
+          applyWhitelabelUI();
+        }
+      }
+    } catch(e) {
+      console.log('Whitelabel config load fallback:', e);
+    }
+  }
+
+  function applyWhitelabelUI() {
+    document.getElementById('wl-display-name').innerText = wlConfig.companyName;
+    document.getElementById('wl-display-slogan').innerText = wlConfig.slogan;
+    document.getElementById('inp-wl-name').value = wlConfig.companyName;
+    document.getElementById('inp-wl-slogan').value = wlConfig.slogan;
+    document.getElementById('inp-wl-primary').value = wlConfig.primaryColor || '#4F6BD8';
+    document.getElementById('inp-wl-accent').value = wlConfig.accentColor || '#0F1E4A';
+    document.getElementById('inp-wl-logo').value = wlConfig.logoUrl || '';
+    document.getElementById('inp-wl-disclaimer').value = wlConfig.disclaimer || '';
+
+    const logoImg = document.getElementById('wl-display-logo');
+    if (wlConfig.logoUrl) {
+      logoImg.src = wlConfig.logoUrl;
+      logoImg.style.display = 'block';
+    } else {
+      logoImg.style.display = 'none';
+    }
+
+    document.documentElement.style.setProperty('--brand-primary', wlConfig.primaryColor || '#4F6BD8');
+    document.documentElement.style.setProperty('--brand-accent', wlConfig.accentColor || '#0F1E4A');
+    document.documentElement.style.setProperty('--sapphire', wlConfig.primaryColor || '#4F6BD8');
+    document.documentElement.style.setProperty('--navy', wlConfig.accentColor || '#0F1E4A');
+  }
+
+  function openWhitelabelModal() {
+    document.getElementById('wl-modal').style.display = 'flex';
+  }
+
+  function closeWhitelabelModal() {
+    document.getElementById('wl-modal').style.display = 'none';
+  }
+
+  async function saveWhitelabelConfig() {
+    wlConfig.companyName = document.getElementById('inp-wl-name').value || 'AIAgentAngel.com Claims Division';
+    wlConfig.slogan = document.getElementById('inp-wl-slogan').value || 'Enterprise Claims Integrity & QA Assurance Platform';
+    wlConfig.primaryColor = document.getElementById('inp-wl-primary').value || '#4F6BD8';
+    wlConfig.accentColor = document.getElementById('inp-wl-accent').value || '#0F1E4A';
+    wlConfig.logoUrl = document.getElementById('inp-wl-logo').value || '';
+    wlConfig.disclaimer = document.getElementById('inp-wl-disclaimer').value || '';
+
+    applyWhitelabelUI();
+    closeWhitelabelModal();
+
+    try {
+      await fetch('/api/whitelabel', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(wlConfig)
+      });
+    } catch(e) {
+      console.error('Error saving whitelabel config:', e);
+    }
+  }
+
+  function exportWhitelabelDigest() {
+    window.print();
+  }
+
+  function showWlTab(tabId) {
+    document.querySelectorAll('.wl-tab-btn').forEach(btn => btn.classList.remove('active'));
+    const activeBtn = document.getElementById('tab-' + tabId);
+    if (activeBtn) activeBtn.classList.add('active');
+
+    const defaultContent = document.getElementById('wl-default-content');
+    const singleCallPanel = document.getElementById('panel-single-call');
+
+    if (tabId === 'single-call') {
+      if (defaultContent) defaultContent.style.display = 'none';
+      if (singleCallPanel) singleCallPanel.classList.add('active');
+      if (!window.__cdvInited) { window.__cdvInited = true; cdvInit(); }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+    if (singleCallPanel) singleCallPanel.classList.remove('active');
+    if (defaultContent) defaultContent.style.display = '';
+
+    // NOTE (overnight lane 2026-09-17): these remaining tabs still use the PRE-EXISTING
+    // scrollTo hack against one stacked page (same defect class as single-call was).
+    // Out of scope tonight -- flagged in CALL_DETAIL_2026-09-17 receipt for a follow-up lane.
+    if (tabId === 'teams-view') {
+      window.scrollTo({ top: 400, behavior: 'smooth' });
+    } else if (tabId === 'adjusters-view') {
+      window.scrollTo({ top: 800, behavior: 'smooth' });
+    } else if (tabId === 'stream-100') {
+      window.scrollTo({ top: 1200, behavior: 'smooth' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  let cdvAudioCtx = null, cdvAudioEl = null, cdvAudioBuffer = null;
+
+  async function cdvInit() {
+    try {
+      const r = await fetch('/api/calls');
+      const d = await r.json();
+      const sel = document.getElementById('cdvCallPicker');
+      sel.innerHTML = d.calls.map(c => '<option value="' + c.callId + '">' + c.callId + ' \u00b7 AxiScore ' + (c.axiscore != null ? c.axiscore : '\u2014') + ' \u00b7 ' + (c.band || '\u2014') + '</option>').join('');
+      if (d.calls.length) cdvLoadCall(d.calls[0].callId);
+    } catch (e) {
+      document.getElementById('cdvBody').innerHTML = '<div class="cdv-empty">Could not load call index: ' + esc(String(e.message || e)) + '</div>';
+    }
+  }
+
+  async function cdvLoadCall(callId) {
+    const body = document.getElementById('cdvBody');
+    body.innerHTML = '<div class="cdv-loading">Loading call forensics&hellip;</div>';
+    try {
+      const r = await fetch('/api/call?id=' + encodeURIComponent(callId));
+      if (!r.ok) throw new Error('call not found');
+      const data = await r.json();
+      cdvRenderCall(data);
+    } catch (e) {
+      body.innerHTML = '<div class="cdv-empty">Could not load call ' + esc(callId) + ': ' + esc(String(e.message || e)) + '</div>';
+    }
+  }
+
+  function cdvNotches(score) {
+    const filled = Math.round((score || 0) / 20);
+    let out = '';
+    for (let i = 0; i < 5; i++) out += '<div class="cdv-notch' + (i < filled ? ' filled' : '') + '"></div>';
+    return '<div class="cdv-notches">' + out + '</div>';
+  }
+
+  function cdvFmtTime(s) { s = Math.max(0, s || 0); const m = Math.floor(s / 60); const r = Math.floor(s % 60); return m + ':' + String(r).padStart(2, '0'); }
+
+  function cdvRenderCall(data) {
+    const body = document.getElementById('cdvBody');
+    const review = data.review || { status: 'Open' };
+    const stages = ['Open', 'Reviewed', 'Rescued'];
+    const curIdx = stages.indexOf(review.status);
+    const statusTrack = stages.map(function(s, i) {
+      const cls = i === curIdx ? 'current' : (i < curIdx ? 'done' : '');
+      const disabled = i <= curIdx ? 'disabled' : '';
+      return '<button class="cdv-status-pill ' + cls + '" ' + disabled + ' onclick="cdvSetStatus(\'' + data.callId + '\',\'' + s + '\')">' + s + '</button>';
+    }).join('');
+
+    const top = (data.coachingNotes && data.coachingNotes[0]) || null;
+    const rescueText = top ? top.text : 'No rescue flags on the categories we audit for this call.';
+    const rescueFix = top ? top.recommendedFix : null;
+
+    const coachingHtml = (data.coachingNotes || []).length
+      ? data.coachingNotes.map(function(n) {
+          return '<div class="cdv-coach-item">' +
+            '<div class="rank">#' + n.rank + ' \u00b7 rule id: not available (no transcript on file for this batch -- Mirofish category audit only, never invented)</div>' +
+            '<div>' + esc(n.text) + '</div>' +
+            (n.recommendedFix ? '<div class="fix">Recommended fix: ' + esc(n.recommendedFix) + '</div>' : '') +
+            '</div>';
+        }).join('')
+      : '<div class="cdv-note-empty">No coaching gaps flagged for this call.</div>';
+
+    const catHtml = (data.categoryScores || []).map(function(c) {
+      return '<div class="cdv-cat-row"><div class="name">' + esc(c.category) + '</div>' + cdvNotches(c.score) + '<div style="margin-left:8px;font-weight:700;color:#172554;">' + c.score + '</div></div>';
+    }).join('');
+
+    const transcriptHtml = data.transcript
+      ? data.transcript.map(function(t) { return '<div class="cdv-transcript-turn"><b>' + esc(t.speaker) + ':</b> ' + esc(t.text) + '</div>'; }).join('')
+      : '<div class="cdv-note-empty">' + esc(data.transcriptNote || 'No transcript available for this call.') + '</div>';
+
+    const audioHtml = data.audio
+      ? '<div class="cdv-waveform-wrap"><canvas id="cdvWaveCanvas"></canvas></div>' +
+        '<div class="cdv-audio-controls">' +
+        '<button onclick="cdvTogglePlay()" id="cdvPlayBtn">Play</button>' +
+        '<span class="cdv-audio-time" id="cdvTime">0:00 / 0:00</span>' +
+        '<span style="font-size:11.5px;color:#1e293b;opacity:.7;">' + esc(data.audio.label) + '</span>' +
+        '</div>'
+      : '<div class="cdv-note-empty">Transcript only -- no recording attached for this call.</div>';
+
+    body.innerHTML =
+      '<div class="cdv-chips">' +
+      '<div class="cdv-chip"><div class="lbl">AxiScore</div><div class="val">' + (data.axiscore != null ? data.axiscore : '\u2014') + '</div>' + cdvNotches(data.axiscore) + '</div>' +
+      '<div class="cdv-chip"><div class="lbl">Band</div><div class="val" style="font-size:15px;">' + esc(data.band || '\u2014') + '</div></div>' +
+      '<div class="cdv-chip"><div class="lbl">Domain</div><div class="val" style="font-size:15px;">' + esc(data.domain || '\u2014') + '</div></div>' +
+      '<div class="cdv-chip"><div class="lbl">Duration</div><div class="val" style="font-size:15px;">' + (data.durationSeconds ? Math.round(data.durationSeconds) + 's' : '\u2014') + '</div></div>' +
+      '</div>' +
+      '<div class="cdv-rescue-box">' +
+      '<div class="cdv-rescue-label">Rescue Reason</div>' +
+      '<div style="margin-top:8px;font-size:13.5px;color:#172554;">' + esc(rescueText) + '</div>' +
+      (rescueFix ? '<div style="margin-top:4px;font-size:12.5px;color:#4F6BD8;">Recommended action: ' + esc(rescueFix) + '</div>' : '') +
+      '<div class="cdv-status-track">' + statusTrack + '</div>' +
+      '</div>' +
+      '<div class="cdv-cols">' +
+      '<div>' +
+      '<div class="cdv-card"><h3>Audio</h3>' + audioHtml + '</div>' +
+      '<div class="cdv-card"><h3>Transcript</h3>' + transcriptHtml + '</div>' +
+      '<div class="cdv-card"><h3>Coaching Notes (ranked)</h3>' + coachingHtml + '</div>' +
+      '</div>' +
+      '<div>' +
+      '<div class="cdv-card"><h3>Category Scores</h3>' + catHtml + '</div>' +
+      '</div>' +
+      '</div>';
+
+    if (data.audio) cdvSetupWaveform(data.audio.url);
+  }
+
+  async function cdvSetStatus(callId, status) {
+    try {
+      const r = await fetch('/api/call-review', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ callId: callId, status: status, by: 'overnight-lane' }) });
+      if (!r.ok) { const e = await r.json(); alert('Status change rejected: ' + (e.error || r.status)); return; }
+      cdvLoadCall(callId);
+    } catch (e) { alert('Could not save status: ' + String(e.message || e)); }
+  }
+
+  async function cdvSetupWaveform(url) {
+    const canvas = document.getElementById('cdvWaveCanvas');
+    if (!canvas) return;
+    canvas.width = canvas.clientWidth || 600;
+    canvas.height = 96;
+    if (cdvAudioEl) { cdvAudioEl.pause(); cdvAudioEl = null; }
+    cdvAudioEl = new Audio(url);
+    cdvAudioEl.preload = 'auto';
+    try {
+      const resp = await fetch(url);
+      const arr = await resp.arrayBuffer();
+      if (!cdvAudioCtx) cdvAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      cdvAudioBuffer = await cdvAudioCtx.decodeAudioData(arr.slice(0));
+      cdvDrawWave(canvas, cdvAudioBuffer, 0);
+    } catch (e) {
+      const ctx2d = canvas.getContext('2d');
+      ctx2d.fillStyle = '#E5E7EB'; ctx2d.fillRect(0, 0, canvas.width, canvas.height);
+      ctx2d.fillStyle = '#172554'; ctx2d.font = '12px Public Sans, sans-serif';
+      ctx2d.fillText('Waveform unavailable (decode failed): ' + String(e.message || e), 8, 48);
+    }
+    canvas.onclick = function(ev) {
+      if (!cdvAudioEl || !cdvAudioEl.duration) return;
+      const rect = canvas.getBoundingClientRect();
+      const frac = (ev.clientX - rect.left) / rect.width;
+      cdvAudioEl.currentTime = frac * cdvAudioEl.duration;
+    };
+    cdvAudioEl.addEventListener('timeupdate', function() {
+      if (cdvAudioBuffer) cdvDrawWave(canvas, cdvAudioBuffer, cdvAudioEl.currentTime / cdvAudioEl.duration);
+      const t = document.getElementById('cdvTime');
+      if (t) t.textContent = cdvFmtTime(cdvAudioEl.currentTime) + ' / ' + cdvFmtTime(cdvAudioEl.duration || 0);
+    });
+  }
+
+  function cdvDrawWave(canvas, buffer, playFrac) {
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width, h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#EEF0F4'; ctx.fillRect(0, 0, w, h);
+    const data = buffer.getChannelData(0);
+    const step = Math.ceil(data.length / w) || 1;
+    ctx.fillStyle = '#4F6BD8';
+    for (let x = 0; x < w; x++) {
+      let min = 1.0, max = -1.0;
+      for (let i = 0; i < step; i++) {
+        const idx = x * step + i;
+        if (idx >= data.length) break;
+        const v = data[idx];
+        if (v < min) min = v;
+        if (v > max) max = v;
+      }
+      const yMin = (1 + min) * 0.5 * h, yMax = (1 + max) * 0.5 * h;
+      ctx.fillRect(x, yMin, 1, Math.max(1, yMax - yMin));
+    }
+    if (playFrac > 0) {
+      ctx.fillStyle = '#172554';
+      ctx.fillRect(Math.floor(playFrac * w), 0, 2, h);
+    }
+  }
+
+  function cdvTogglePlay() {
+    if (!cdvAudioEl) return;
+    const btn = document.getElementById('cdvPlayBtn');
+    if (cdvAudioEl.paused) { cdvAudioEl.play(); if (btn) btn.textContent = 'Pause'; }
+    else { cdvAudioEl.pause(); if (btn) btn.textContent = 'Play'; }
+  }
+
+  document.addEventListener('DOMContentLoaded', loadWhitelabelConfig);
+</script>
+
+</body>
+</html>

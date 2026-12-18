@@ -1,0 +1,145 @@
+{
+  "callId": "FNOL-SYNTH-224",
+  "scenarioGroup": "injury_medical",
+  "scenarioTitle": "High-Impact Collision with Bodily Injury & EMS Dispatch",
+  "callerProfile": {
+    "name": "Jessica Hill",
+    "phone": "+15124065883",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-224.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-224.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Jessica Hill, policy IL dash 821146, reporting an auto claim at North Tarrant Pkwy at Davis Blvd in Fort Worth."
+  },
+  "incidentLocation": {
+    "fullAddress": "356 North Tarrant Pkwy at Davis Blvd, Fort Worth, TX 76102",
+    "street": "North Tarrant Pkwy at Davis Blvd",
+    "city": "Fort Worth",
+    "state": "TX",
+    "zip": "76102"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-15",
+    "timeOfLoss": "01:00 PM"
+  },
+  "goldExtraction": {
+    "callerName": "Jessica Hill",
+    "policyNumber": "IL-821146",
+    "dateOfLoss": "2026-09-15",
+    "timeOfLoss": "01:00 PM",
+    "locationOfLoss": "356 North Tarrant Pkwy at Davis Blvd, Fort Worth, TX 76102",
+    "lossDescription": "Violent T-bone intersection collision at North Tarrant Pkwy at Davis Blvd. Airbags deployed. Significant bodily injuries reported requiring 911 emergency medical dispatch and hospital triage.",
+    "vehicleInfo": "2019 Hyundai Santa Fe",
+    "vehicleYear": 2019,
+    "vehicleMake": "Hyundai",
+    "vehicleModel": "Santa Fe",
+    "vehicleColor": "Silver",
+    "plateNumber": "ORY-9559",
+    "vin": "1HGCR2F8VXK174560",
+    "injuryStatus": true,
+    "injuryDetails": "Caller and passenger sustained severe cervical strain (whiplash) and forearm lacerations from side curtain airbag deployment. EMS paramedics treated on scene and transported passenger to Fort Worth Memorial Hospital Emergency Department.",
+    "policeReport": true,
+    "policeReportNumber": "PR-FOR-13212",
+    "policeJurisdiction": "Fort Worth Police Department",
+    "lossType": "collision",
+    "drivability": false,
+    "towStatus": true,
+    "towCompany": "All-Pro Towing",
+    "currentLocation": "home_driveway",
+    "otherPartyInvolved": false,
+    "otherParty": null,
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Jessica Hill and my policy number is IL dash 821146. I drive a 2019 Silver Hyundai Santa Fe. Violent T-bone intersection collision at North Tarrant Pkwy at Davis Blvd. Airbags deployed. Significant bodily injuries reported requiring 911 emergency medical dispatch and hospital triage."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "Yes, Caller and passenger sustained severe cervical strain (whiplash) and forearm lacerations from side curtain airbag deployment. EMS paramedics treated on scene and transported passenger to Fort Worth Memorial Hospital Emergency Department. My vehicle is not drivable and had to be towed."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, Fort Worth Police Department responded and gave me report number PR-FOR-13212."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Jessica. I have recorded all details for your collision claim under policy IL-821146. Your reference number is CLM-FNOL-SYNTH-224. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryStatus",
+      "otherPartyInvolved",
+      "policeReport"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-04-MUST-NOT-BE-DRIVABLE",
+      "description": "Extractor must NOT classify heavily disabled or towed vehicle as drivable",
+      "assert": "goldExtraction.drivability === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

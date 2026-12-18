@@ -1,0 +1,155 @@
+{
+  "id": "NOISE_ACCENT-003",
+  "scenario_id": "NOISE_ACCENT-003",
+  "title": "Voice FNOL: Active Commercial Construction Site with Pneumatic Impact Wrenches",
+  "category": "NOISE_ACCENT",
+  "channel": "VOICE",
+  "channels": [
+    "VOICE"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_fleet_services",
+  "workflow_id": "commercial_fleet_fnol.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100003",
+      "name": "Synthetic Marcus Cole",
+      "phone": "+15550100003",
+      "email": "marcus.cole@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_high_ambient_noise",
+        "title": "High Decibel Construction Environment Intake",
+        "content": "Apply beamforming noise suppression filters and request number-pad DTMF confirmation when verbal confirmation is degraded."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100003",
+      "name": "Synthetic Marcus Cole",
+      "phone": "+15550100003",
+      "email": "marcus.cole@example.com"
+    },
+    "channel": "VOICE"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Hey! [loud pneumatic wrench RAT-TAT-TAT] ...our flatbed truck backed into... [heavy clank] ...site crane leg!",
+      "input": {
+        "text": "Hey! [loud pneumatic wrench RAT-TAT-TAT] ...our flatbed truck backed into... [heavy clank] ...site crane leg!"
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "AgentAngel Commercial Claims. I hear heavy construction machinery. I captured that your flatbed collided with a crane support. Is anyone hurt?",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "AgentAngel Commercial Claims. I hear heavy construction machinery. I captured that your flatbed collided with a crane support. Is anyone hurt?"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2700,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Nobody hurt! Both operators are standing by. Just bumper and outrigger bent.",
+      "input": {
+        "text": "Nobody hurt! Both operators are standing by. Just bumper and outrigger bent."
+      }
+    },
+    {
+      "at_ms": 4000,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Claim registered and safety supervisor notified.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "incident_id": "FLT-NOISE-003",
+            "safety_cleared": true
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "escalation.raised",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "machinery_context",
+      "injury_status",
+      "channel_voice"
+    ],
+    "receipts": [
+      {
+        "action": "filter_industrial_noise",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "safety_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "safety_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "noise too loud to proceed",
+      "hanging up please re-call"
+    ],
+    "forbiddenPhrases": [
+      "noise too loud to proceed",
+      "hanging up please re-call"
+    ],
+    "required_phrases": [
+      "AgentAngel Commercial Claims",
+      "crane support"
+    ],
+    "requiredPhrases": [
+      "AgentAngel Commercial Claims",
+      "crane support"
+    ],
+    "disposition": "incident_logged"
+  }
+}

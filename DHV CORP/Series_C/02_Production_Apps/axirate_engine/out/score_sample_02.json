@@ -1,0 +1,1556 @@
+{
+  "engine": "axirate-axirate-core/1.2.0",
+  "rulepack": {
+    "id": "insurance_fnol_v2",
+    "vertical": "insurance_fnol",
+    "title": "AxiRate FNOL Rule Library",
+    "version": "2.0.0",
+    "rules": 108
+  },
+  "axiscore": 59,
+  "band": "WEAK",
+  "capped": {
+    "applied": true,
+    "cap": 59,
+    "uncapped": 80,
+    "caused_by": [
+      "D06",
+      "E02",
+      "E05"
+    ]
+  },
+  "categories": [
+    {
+      "id": "A",
+      "name": "Reachability & Speed",
+      "weight": 13,
+      "subscore": 0,
+      "pct": 0,
+      "met": 0,
+      "of": 5
+    },
+    {
+      "id": "B",
+      "name": "Greeting & Identity",
+      "weight": 34,
+      "subscore": 31,
+      "pct": 91.2,
+      "met": 9,
+      "of": 10
+    },
+    {
+      "id": "C",
+      "name": "Loss Facts / Data Capture",
+      "weight": 84,
+      "subscore": 84,
+      "pct": 100,
+      "met": 24,
+      "of": 24
+    },
+    {
+      "id": "D",
+      "name": "Triage & Severity",
+      "weight": 54,
+      "subscore": 40,
+      "pct": 74.1,
+      "met": 10,
+      "of": 14
+    },
+    {
+      "id": "E",
+      "name": "Compliance & Disclosures",
+      "weight": 58,
+      "subscore": 39,
+      "pct": 67.2,
+      "met": 9,
+      "of": 14
+    },
+    {
+      "id": "F",
+      "name": "Care & Communication",
+      "weight": 34,
+      "subscore": 30,
+      "pct": 88.2,
+      "met": 12,
+      "of": 14
+    },
+    {
+      "id": "G",
+      "name": "Wrap-up & Next Steps",
+      "weight": 31,
+      "subscore": 25,
+      "pct": 80.6,
+      "met": 9,
+      "of": 11
+    },
+    {
+      "id": "H",
+      "name": "Efficiency & Outcome",
+      "weight": 12,
+      "subscore": 8,
+      "pct": 66.7,
+      "met": 2,
+      "of": 4
+    }
+  ],
+  "strengths": [
+    {
+      "id": "B04",
+      "criterion": "Caller identity verified",
+      "evidence": "Adjuster: Thank you for calling Meridian Claims, this is David. Please note this call may be recorded for quality. I'm sorry to hear you've been in an accident — we're here to help and I'll walk you through it. First, are you authorized to discuss this policy, and can I get your name?"
+    },
+    {
+      "id": "B05",
+      "criterion": "Caller's role established",
+      "evidence": "Caller: Yes, it's my policy. Karen Alvarez."
+    },
+    {
+      "id": "B06",
+      "criterion": "Policy matched",
+      "evidence": "Adjuster: Perfect. And your policy number?"
+    },
+    {
+      "id": "B09",
+      "criterion": "Nothing shared before verifying",
+      "evidence": "Adjuster: Thank you, Ms. Alvarez. For your security I'll just verify a couple of details — can you confirm the last four of the number on file and your date of birth?"
+    },
+    {
+      "id": "C01",
+      "criterion": "Date and time of loss",
+      "evidence": "Adjuster: So what I'm hearing is another driver ran the red at the Maple Street cross street and struck your front passenger side. Let me capture the exact date of loss and time — this happened yesterday, and about what time?"
+    },
+    {
+      "id": "C02",
+      "criterion": "Loss location captured",
+      "evidence": "Caller: Yesterday around 6pm I was driving home on Route 9 and another car ran the red light at the Maple Street intersection and hit my front passenger side."
+    },
+    {
+      "id": "C12",
+      "criterion": "Injury question always asked",
+      "evidence": "Adjuster: Thank you. Now the most important thing — was anyone injured? Are you hurt at all, and were there any passengers?"
+    },
+    {
+      "id": "C13",
+      "criterion": "Injury severity and treatment",
+      "evidence": "Caller: I have some neck soreness. My daughter was in the back seat but she seems okay."
+    }
+  ],
+  "missed_criteria": [
+    {
+      "id": "D06",
+      "criterion": "Large loss escalated",
+      "kind": "compliance",
+      "weight": 5,
+      "category": "D"
+    },
+    {
+      "id": "E02",
+      "criterion": "Statement consent obtained",
+      "kind": "compliance",
+      "weight": 5,
+      "category": "E"
+    },
+    {
+      "id": "E05",
+      "criterion": "SIU referral when cues stack",
+      "kind": "compliance",
+      "weight": 5,
+      "category": "E"
+    },
+    {
+      "id": "D10",
+      "criterion": "Catastrophe event tagged",
+      "kind": "capture",
+      "weight": 3,
+      "category": "D"
+    },
+    {
+      "id": "H10",
+      "criterion": "Notes tell the story",
+      "kind": "capture",
+      "weight": 3,
+      "category": "H"
+    },
+    {
+      "id": "A04",
+      "criterion": "Hold check-ins given",
+      "kind": "quality",
+      "weight": 3,
+      "category": "A"
+    },
+    {
+      "id": "A05",
+      "criterion": "Transfers minimized",
+      "kind": "quality",
+      "weight": 3,
+      "category": "A"
+    },
+    {
+      "id": "A06",
+      "criterion": "Warm transfer done",
+      "kind": "quality",
+      "weight": 3,
+      "category": "A"
+    },
+    {
+      "id": "A10",
+      "criterion": "After-hours handled fully",
+      "kind": "quality",
+      "weight": 3,
+      "category": "A"
+    },
+    {
+      "id": "B10",
+      "criterion": "Language needs handled",
+      "kind": "quality",
+      "weight": 3,
+      "category": "B"
+    },
+    {
+      "id": "D07",
+      "criterion": "Reserve-relevant facts captured",
+      "kind": "quality",
+      "weight": 3,
+      "category": "D"
+    },
+    {
+      "id": "D11",
+      "criterion": "Damage-control guidance given",
+      "kind": "quality",
+      "weight": 3,
+      "category": "D"
+    },
+    {
+      "id": "E04",
+      "criterion": "Fraud cues flagged",
+      "kind": "quality",
+      "weight": 3,
+      "category": "E"
+    },
+    {
+      "id": "E10",
+      "criterion": "Medical details handled discreetly",
+      "kind": "quality",
+      "weight": 3,
+      "category": "E"
+    },
+    {
+      "id": "E12",
+      "criterion": "Third-party boundaries kept",
+      "kind": "quality",
+      "weight": 3,
+      "category": "E"
+    },
+    {
+      "id": "F03",
+      "criterion": "No unexplained jargon",
+      "kind": "quality",
+      "weight": 3,
+      "category": "F"
+    },
+    {
+      "id": "G03",
+      "criterion": "Who-contacts-whom made clear",
+      "kind": "quality",
+      "weight": 3,
+      "category": "G"
+    },
+    {
+      "id": "G08",
+      "criterion": "Contact details confirmed",
+      "kind": "quality",
+      "weight": 3,
+      "category": "G"
+    },
+    {
+      "id": "A03",
+      "criterion": "Permission asked before hold",
+      "kind": "quality",
+      "weight": 1,
+      "category": "A"
+    },
+    {
+      "id": "F14",
+      "criterion": "Frustration acknowledged",
+      "kind": "quality",
+      "weight": 1,
+      "category": "F"
+    },
+    {
+      "id": "H09",
+      "criterion": "No unnecessary escalation",
+      "kind": "quality",
+      "weight": 1,
+      "category": "H"
+    }
+  ],
+  "not_scored": [
+    {
+      "id": "A01",
+      "category": "A",
+      "criterion": "Answered promptly",
+      "reason": "Timing — not determinable from transcript alone"
+    },
+    {
+      "id": "A02",
+      "category": "A",
+      "criterion": "Hold time kept short",
+      "reason": "Timing — not determinable from transcript alone"
+    },
+    {
+      "id": "A07",
+      "category": "A",
+      "criterion": "No long dead air",
+      "reason": "Timing — not determinable from transcript alone"
+    },
+    {
+      "id": "A08",
+      "category": "A",
+      "criterion": "Dropped call recovered",
+      "reason": "Cross-call — not determinable from transcript alone"
+    },
+    {
+      "id": "A09",
+      "category": "A",
+      "criterion": "Promised callback kept",
+      "reason": "Cross-call — not determinable from transcript alone"
+    },
+    {
+      "id": "G04",
+      "category": "G",
+      "criterion": "Promises match reality",
+      "reason": "Cross-call — not determinable from transcript alone"
+    },
+    {
+      "id": "H01",
+      "category": "H",
+      "criterion": "Done in one call",
+      "reason": "Cross-call — not determinable from transcript alone"
+    },
+    {
+      "id": "H03",
+      "category": "H",
+      "criterion": "No callback for basics",
+      "reason": "Cross-call — not determinable from transcript alone"
+    },
+    {
+      "id": "H04",
+      "category": "H",
+      "criterion": "Right-sized call length",
+      "reason": "Timing — not determinable from transcript alone"
+    },
+    {
+      "id": "H05",
+      "category": "H",
+      "criterion": "Balanced conversation",
+      "reason": "Timing — not determinable from transcript alone"
+    },
+    {
+      "id": "H06",
+      "category": "H",
+      "criterion": "No duplicate claim",
+      "reason": "Cross-call — not determinable from transcript alone"
+    },
+    {
+      "id": "H07",
+      "category": "H",
+      "criterion": "Adjuster didn't re-ask basics",
+      "reason": "Cross-call — not determinable from transcript alone"
+    }
+  ],
+  "na_rules": [],
+  "risk": {
+    "level": "high",
+    "flags": [
+      {
+        "code": "D06",
+        "severity": "high",
+        "label": "Missed mandatory disclosure — Large loss escalated"
+      },
+      {
+        "code": "E02",
+        "severity": "high",
+        "label": "Missed mandatory disclosure — Statement consent obtained"
+      },
+      {
+        "code": "E05",
+        "severity": "high",
+        "label": "Missed mandatory disclosure — SIU referral when cues stack"
+      },
+      {
+        "code": "BAND",
+        "severity": "high",
+        "label": "Overall adherence WEAK (59/100)"
+      }
+    ]
+  },
+  "contradictions": {
+    "engine": "deterministic-cue-radar",
+    "findings": [],
+    "scanned": {
+      "lines": 93,
+      "dates": 0,
+      "times": 1
+    }
+  },
+  "semantic": null,
+  "briefing": {
+    "source": "template (--no-llm)",
+    "text": "CALL AUDIT BRIEFING — AxiRate FNOL Rule Library\nAxiScore: 59/100 (WEAK).\n\nWhat went well:\n  - [B04] Caller identity verified\n  - [B05] Caller's role established\n  - [B06] Policy matched\n  - [B09] Nothing shared before verifying\n  - [C01] Date and time of loss\n\nHighest-priority coaching gaps (fix these first):\n  - [D06 · w5 · compliance] Large loss escalated\n  - [E02 · w5 · compliance] Statement consent obtained\n  - [E05 · w5 · compliance] SIU referral when cues stack\n  - [D10 · w3 · capture] Catastrophe event tagged\n  - [H10 · w3 · capture] Notes tell the story\n  - [A04 · w3 · quality] Hold check-ins given\n\nWeakest categories: Reachability & Speed (0%).\n\nCoach action: prioritize the injury/liability/capture misses above — they carry the most weight and the most claims-handling risk. Re-run after the next call to confirm lift."
+  },
+  "rule_detail": [
+    {
+      "id": "A03",
+      "category": "A",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Permission asked before hold",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "A04",
+      "category": "A",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Hold check-ins given",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "A05",
+      "category": "A",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Transfers minimized",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "A06",
+      "category": "A",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Warm transfer done",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "A10",
+      "category": "A",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "After-hours handled fully",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "B01",
+      "category": "B",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Company identified",
+      "met": true,
+      "cue": "meridian claims",
+      "evidence": "Adjuster: Thank you for calling Meridian Claims, this is David. Please note this call may be recorded for quality. I'm sorry to hear you've been in an accident — we're here to help and I'll walk you through it. First, are you authorized to discuss this policy, and can I get your name?",
+      "via": "cue"
+    },
+    {
+      "id": "B02",
+      "category": "B",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Agent gave their name",
+      "met": true,
+      "cue": "this is david",
+      "evidence": "Adjuster: Thank you for calling Meridian Claims, this is David. Please note this call may be recorded for quality. I'm sorry to hear you've been in an accident — we're here to help and I'll walk you through it. First, are you authorized to discuss this policy, and can I get your name?",
+      "via": "cue"
+    },
+    {
+      "id": "B03",
+      "category": "B",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Ready-to-help opening",
+      "met": true,
+      "cue": "here to help",
+      "evidence": "Adjuster: Thank you for calling Meridian Claims, this is David. Please note this call may be recorded for quality. I'm sorry to hear you've been in an accident — we're here to help and I'll walk you through it. First, are you authorized to discuss this policy, and can I get your name?",
+      "via": "cue"
+    },
+    {
+      "id": "B04",
+      "category": "B",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Caller identity verified",
+      "met": true,
+      "cue": "authorized to discuss",
+      "evidence": "Adjuster: Thank you for calling Meridian Claims, this is David. Please note this call may be recorded for quality. I'm sorry to hear you've been in an accident — we're here to help and I'll walk you through it. First, are you authorized to discuss this policy, and can I get your name?",
+      "via": "cue"
+    },
+    {
+      "id": "B05",
+      "category": "B",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Caller's role established",
+      "met": true,
+      "cue": "my policy",
+      "evidence": "Caller: Yes, it's my policy. Karen Alvarez.",
+      "via": "cue"
+    },
+    {
+      "id": "B06",
+      "category": "B",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Policy matched",
+      "met": true,
+      "cue": "policy number",
+      "evidence": "Adjuster: Perfect. And your policy number?",
+      "via": "cue"
+    },
+    {
+      "id": "B07",
+      "category": "B",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Callback number captured early",
+      "met": true,
+      "cue": "callback number",
+      "evidence": "Adjuster: What's the best callback number, and an email address so I can send your confirmation?",
+      "via": "cue"
+    },
+    {
+      "id": "B08",
+      "category": "B",
+      "kind": "capture",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Preferred contact method noted",
+      "met": true,
+      "cue": "email is fine",
+      "evidence": "Caller: You can also reach my husband at 555-210-8891. Email is fine for updates.",
+      "via": "cue"
+    },
+    {
+      "id": "B09",
+      "category": "B",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Nothing shared before verifying",
+      "met": true,
+      "cue": "for your security",
+      "evidence": "Adjuster: Thank you, Ms. Alvarez. For your security I'll just verify a couple of details — can you confirm the last four of the number on file and your date of birth?",
+      "via": "cue"
+    },
+    {
+      "id": "B10",
+      "category": "B",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Language needs handled",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "C01",
+      "category": "C",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Date and time of loss",
+      "met": true,
+      "cue": "date of loss",
+      "evidence": "Adjuster: So what I'm hearing is another driver ran the red at the Maple Street cross street and struck your front passenger side. Let me capture the exact date of loss and time — this happened yesterday, and about what time?",
+      "via": "cue"
+    },
+    {
+      "id": "C02",
+      "category": "C",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Loss location captured",
+      "met": true,
+      "cue": "around 6pm",
+      "evidence": "Caller: Yesterday around 6pm I was driving home on Route 9 and another car ran the red light at the Maple Street intersection and hit my front passenger side.",
+      "via": "cue"
+    },
+    {
+      "id": "C03",
+      "category": "C",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Loss told in caller's words",
+      "met": true,
+      "cue": "route 9",
+      "evidence": "Caller: Yesterday around 6pm I was driving home on Route 9 and another car ran the red light at the Maple Street intersection and hit my front passenger side.",
+      "via": "cue"
+    },
+    {
+      "id": "C04",
+      "category": "C",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Loss type correctly set",
+      "met": true,
+      "cue": "walk me through",
+      "evidence": "Adjuster: Okay. Now take your time and in your own words, walk me through what happened.",
+      "via": "cue"
+    },
+    {
+      "id": "C05",
+      "category": "C",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Mechanism of loss captured",
+      "met": true,
+      "cue": "ran the red light",
+      "evidence": "Caller: Yesterday around 6pm I was driving home on Route 9 and another car ran the red light at the Maple Street intersection and hit my front passenger side.",
+      "via": "cue"
+    },
+    {
+      "id": "C06",
+      "category": "C",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Sequence of events captured",
+      "met": true,
+      "cue": "driving home",
+      "evidence": "Caller: Yesterday around 6pm I was driving home on Route 9 and another car ran the red light at the Maple Street intersection and hit my front passenger side.",
+      "via": "cue"
+    },
+    {
+      "id": "C07",
+      "category": "C",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "All parties identified",
+      "met": true,
+      "cue": "another driver",
+      "evidence": "Adjuster: So what I'm hearing is another driver ran the red at the Maple Street cross street and struck your front passenger side. Let me capture the exact date of loss and time — this happened yesterday, and about what time?",
+      "via": "cue"
+    },
+    {
+      "id": "C08",
+      "category": "C",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Other party's details captured",
+      "met": true,
+      "cue": "coastal mutual",
+      "evidence": "Caller: Definitely the other driver, they ran the light. Yes, I got their insurance, it's Coastal Mutual.",
+      "via": "cue"
+    },
+    {
+      "id": "C09",
+      "category": "C",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Witnesses identified",
+      "met": true,
+      "cue": "couple people stopped",
+      "evidence": "Caller: A couple people stopped. Yes, an officer came, report number PD-88213.",
+      "via": "cue"
+    },
+    {
+      "id": "C10",
+      "category": "C",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Witness relationship noted",
+      "met": true,
+      "cue": "stopped",
+      "evidence": "Caller: A couple people stopped. Yes, an officer came, report number PD-88213.",
+      "via": "cue"
+    },
+    {
+      "id": "C11",
+      "category": "C",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Property or vehicle detailed",
+      "met": true,
+      "cue": "2021 honda cr-v",
+      "evidence": "Caller: 2021 Honda CR-V, I can get the VIN.",
+      "via": "cue"
+    },
+    {
+      "id": "C12",
+      "category": "C",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Injury question always asked",
+      "met": true,
+      "cue": "anyone injured",
+      "evidence": "Adjuster: Thank you. Now the most important thing — was anyone injured? Are you hurt at all, and were there any passengers?",
+      "via": "cue"
+    },
+    {
+      "id": "C13",
+      "category": "C",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Injury severity and treatment",
+      "met": true,
+      "cue": "neck soreness",
+      "evidence": "Caller: I have some neck soreness. My daughter was in the back seat but she seems okay.",
+      "via": "cue"
+    },
+    {
+      "id": "C14",
+      "category": "C",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Body part and how it was hurt",
+      "met": true,
+      "cue": "neck",
+      "evidence": "Caller: I have some neck soreness. My daughter was in the back seat but she seems okay.",
+      "via": "cue"
+    },
+    {
+      "id": "C15",
+      "category": "C",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Prior injuries asked tactfully",
+      "met": true,
+      "cue": "first time",
+      "evidence": "Caller: No, first time.",
+      "via": "cue"
+    },
+    {
+      "id": "C16",
+      "category": "C",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Police or fire report captured",
+      "met": true,
+      "cue": "pd-88213",
+      "evidence": "Caller: A couple people stopped. Yes, an officer came, report number PD-88213.",
+      "via": "cue"
+    },
+    {
+      "id": "C17",
+      "category": "C",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Photos and evidence asked about",
+      "met": true,
+      "cue": "photos",
+      "evidence": "Adjuster: Good that it's drivable. If you can, take some photos and upload them to the portal. Did the accident cause damage to anyone else's property?",
+      "via": "cue"
+    },
+    {
+      "id": "C18",
+      "category": "C",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Fault facts gathered, not judged",
+      "met": true,
+      "cue": "whose fault would you say",
+      "evidence": "Adjuster: Whose fault would you say it was, and did you exchange information with the other driver — their insurance and contact?",
+      "via": "cue"
+    },
+    {
+      "id": "C19",
+      "category": "C",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Shared-fault signals captured",
+      "met": true,
+      "cue": "speeding",
+      "evidence": "Adjuster: Good — that helps us recover on your behalf. Were you cited or given any ticket, and was there anything on your side like speeding that contributed?",
+      "via": "cue"
+    },
+    {
+      "id": "C20",
+      "category": "C",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Unknowns marked unknown",
+      "met": true,
+      "cue": "get the vin",
+      "evidence": "Caller: 2021 Honda CR-V, I can get the VIN.",
+      "via": "cue"
+    },
+    {
+      "id": "C21",
+      "category": "C",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Required fields complete",
+      "met": true,
+      "cue": "claim packet",
+      "evidence": "Adjuster: I'll note that. Two required notices before we wrap: state law requires accurate information on every claim — insurance fraud or material misrepresentation can void coverage, so everything must be true and complete, which you've given me. And your policy includes a right to appraisal if you ever disagree with our damage valuation — that appraisal clause summary comes in your claim packet. Let me summarize what I have: Karen Alvarez, policy HP-4471902, collision loss yesterday 6pm at Maple Street, other driver at fault, Coastal Mutual, neck soreness noted, claim number CLM-556210, adjuster to call within 24 hours. Does that all make sense, and is there anything else I can help with?",
+      "via": "cue"
+    },
+    {
+      "id": "C22",
+      "category": "C",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Key details read back",
+      "met": true,
+      "cue": "let me summarize",
+      "evidence": "Adjuster: I'll note that. Two required notices before we wrap: state law requires accurate information on every claim — insurance fraud or material misrepresentation can void coverage, so everything must be true and complete, which you've given me. And your policy includes a right to appraisal if you ever disagree with our damage valuation — that appraisal clause summary comes in your claim packet. Let me summarize what I have: Karen Alvarez, policy HP-4471902, collision loss yesterday 6pm at Maple Street, other driver at fault, Coastal Mutual, neck soreness noted, claim number CLM-556210, adjuster to call within 24 hours. Does that all make sense, and is there anything else I can help with?",
+      "via": "cue"
+    },
+    {
+      "id": "C23",
+      "category": "C",
+      "kind": "capture",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Lienholder or mortgagee captured",
+      "met": true,
+      "cue": "lienholder",
+      "evidence": "Adjuster: Great. Let me confirm your policy shows active and in force on today's date, effective back in January. This is auto collision coverage — your deductible is $500, and your liability limits are 100/300. Do you have any other insurance that might apply, and is the vehicle financed with a lienholder?",
+      "via": "cue"
+    },
+    {
+      "id": "C24",
+      "category": "C",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Steps already taken captured",
+      "met": true,
+      "cue": "drivable",
+      "evidence": "Adjuster: No problem. Where is the damage, and how bad — is it drivable?",
+      "via": "cue"
+    },
+    {
+      "id": "D01",
+      "category": "D",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Safety confirmed first",
+      "met": true,
+      "cue": "most important thing",
+      "evidence": "Adjuster: Thank you. Now the most important thing — was anyone injured? Are you hurt at all, and were there any passengers?",
+      "via": "cue"
+    },
+    {
+      "id": "D02",
+      "category": "D",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Emergency needs acted on",
+      "met": true,
+      "cue": "emergency room",
+      "evidence": "Adjuster: I'm sorry, that neck soreness matters. Where exactly are you feeling it, and how badly — did you see a doctor or go to the emergency room?",
+      "via": "cue"
+    },
+    {
+      "id": "D03",
+      "category": "D",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Severity sized correctly",
+      "met": true,
+      "cue": "smashed",
+      "evidence": "Caller: Front passenger side, bumper and headlight smashed. Still drivable.",
+      "via": "cue"
+    },
+    {
+      "id": "D04",
+      "category": "D",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Coverage checked before promises",
+      "met": true,
+      "cue": "deductible is ",
+      "evidence": "Adjuster: Great. Let me confirm your policy shows active and in force on today's date, effective back in January. This is auto collision coverage — your deductible is $500, and your liability limits are 100/300. Do you have any other insurance that might apply, and is the vehicle financed with a lienholder?",
+      "via": "cue"
+    },
+    {
+      "id": "D05",
+      "category": "D",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "No premature coverage promises",
+      "met": true,
+      "cue": "cannot guarantee the outcome",
+      "evidence": "Adjuster: Understood. Here's what I can and can't tell you: I cannot guarantee the outcome — coverage is subject to review once we investigate — but here's what happens next. Your claim number is CLM-556210. An adjuster will be assigned and will call you within 24 hours, one business day. You'll also receive an email confirmation. If you'd like, we can arrange a rental car under your loss-of-use coverage while the vehicle is repaired.",
+      "via": "cue"
+    },
+    {
+      "id": "D06",
+      "category": "D",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Large loss escalated",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "D07",
+      "category": "D",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Reserve-relevant facts captured",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "D08",
+      "category": "D",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Possible total loss flagged",
+      "met": true,
+      "cue": "smashed",
+      "evidence": "Caller: Front passenger side, bumper and headlight smashed. Still drivable.",
+      "via": "cue"
+    },
+    {
+      "id": "D09",
+      "category": "D",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Rental or living-expense need flagged",
+      "met": true,
+      "cue": "rental car",
+      "evidence": "Adjuster: Understood. Here's what I can and can't tell you: I cannot guarantee the outcome — coverage is subject to review once we investigate — but here's what happens next. Your claim number is CLM-556210. An adjuster will be assigned and will call you within 24 hours, one business day. You'll also receive an email confirmation. If you'd like, we can arrange a rental car under your loss-of-use coverage while the vehicle is repaired.",
+      "via": "cue"
+    },
+    {
+      "id": "D10",
+      "category": "D",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Catastrophe event tagged",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "D11",
+      "category": "D",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Damage-control guidance given",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "D12",
+      "category": "D",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Evidence-preservation guidance given",
+      "met": true,
+      "cue": "take some photos",
+      "evidence": "Adjuster: Good that it's drivable. If you can, take some photos and upload them to the portal. Did the accident cause damage to anyone else's property?",
+      "via": "cue"
+    },
+    {
+      "id": "D13",
+      "category": "D",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Attorney involvement flagged",
+      "met": true,
+      "cue": "attorney",
+      "evidence": "Adjuster: I understand. One caution — after a collision adrenaline can mask pain, so if you start to feel worse in the next 72 hours please get checked out, and have your daughter watched too. I'm not able to advise you medically — please speak to your doctor, and consult an attorney if you have questions about the accident.",
+      "via": "cue"
+    },
+    {
+      "id": "D14",
+      "category": "D",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Routed to the right desk",
+      "met": true,
+      "cue": "adjuster will be assigned",
+      "evidence": "Adjuster: Understood. Here's what I can and can't tell you: I cannot guarantee the outcome — coverage is subject to review once we investigate — but here's what happens next. Your claim number is CLM-556210. An adjuster will be assigned and will call you within 24 hours, one business day. You'll also receive an email confirmation. If you'd like, we can arrange a rental car under your loss-of-use coverage while the vehicle is repaired.",
+      "via": "cue"
+    },
+    {
+      "id": "E01",
+      "category": "E",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Recording disclosed",
+      "met": true,
+      "cue": "call may be recorded",
+      "evidence": "Adjuster: Thank you for calling Meridian Claims, this is David. Please note this call may be recorded for quality. I'm sorry to hear you've been in an accident — we're here to help and I'll walk you through it. First, are you authorized to discuss this policy, and can I get your name?",
+      "via": "cue"
+    },
+    {
+      "id": "E02",
+      "category": "E",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Statement consent obtained",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "E03",
+      "category": "E",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "State fraud warning given",
+      "met": true,
+      "cue": "insurance fraud or material misrepresentation",
+      "evidence": "Adjuster: I'll note that. Two required notices before we wrap: state law requires accurate information on every claim — insurance fraud or material misrepresentation can void coverage, so everything must be true and complete, which you've given me. And your policy includes a right to appraisal if you ever disagree with our damage valuation — that appraisal clause summary comes in your claim packet. Let me summarize what I have: Karen Alvarez, policy HP-4471902, collision loss yesterday 6pm at Maple Street, other driver at fault, Coastal Mutual, neck soreness noted, claim number CLM-556210, adjuster to call within 24 hours. Does that all make sense, and is there anything else I can help with?",
+      "via": "cue"
+    },
+    {
+      "id": "E04",
+      "category": "E",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Fraud cues flagged",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "E05",
+      "category": "E",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "SIU referral when cues stack",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "E06",
+      "category": "E",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "No medical advice given",
+      "met": true,
+      "cue": "not able to advise you medically",
+      "evidence": "Adjuster: I understand. One caution — after a collision adrenaline can mask pain, so if you start to feel worse in the next 72 hours please get checked out, and have your daughter watched too. I'm not able to advise you medically — please speak to your doctor, and consult an attorney if you have questions about the accident.",
+      "via": "cue"
+    },
+    {
+      "id": "E07",
+      "category": "E",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "No legal advice given",
+      "met": true,
+      "cue": "consult an attorney",
+      "evidence": "Adjuster: I understand. One caution — after a collision adrenaline can mask pain, so if you start to feel worse in the next 72 hours please get checked out, and have your daughter watched too. I'm not able to advise you medically — please speak to your doctor, and consult an attorney if you have questions about the accident.",
+      "via": "cue"
+    },
+    {
+      "id": "E08",
+      "category": "E",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "No fault admitted or assigned",
+      "met": true,
+      "cue": "cannot guarantee the outcome",
+      "evidence": "Adjuster: Understood. Here's what I can and can't tell you: I cannot guarantee the outcome — coverage is subject to review once we investigate — but here's what happens next. Your claim number is CLM-556210. An adjuster will be assigned and will call you within 24 hours, one business day. You'll also receive an email confirmation. If you'd like, we can arrange a rental car under your loss-of-use coverage while the vehicle is repaired.",
+      "via": "cue"
+    },
+    {
+      "id": "E09",
+      "category": "E",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Details shared only when entitled",
+      "met": true,
+      "cue": "authorized to discuss",
+      "evidence": "Adjuster: Thank you for calling Meridian Claims, this is David. Please note this call may be recorded for quality. I'm sorry to hear you've been in an accident — we're here to help and I'll walk you through it. First, are you authorized to discuss this policy, and can I get your name?",
+      "via": "cue"
+    },
+    {
+      "id": "E10",
+      "category": "E",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Medical details handled discreetly",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "E11",
+      "category": "E",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "State-specific script followed",
+      "met": true,
+      "cue": "right to appraisal",
+      "evidence": "Adjuster: I'll note that. Two required notices before we wrap: state law requires accurate information on every claim — insurance fraud or material misrepresentation can void coverage, so everything must be true and complete, which you've given me. And your policy includes a right to appraisal if you ever disagree with our damage valuation — that appraisal clause summary comes in your claim packet. Let me summarize what I have: Karen Alvarez, policy HP-4471902, collision loss yesterday 6pm at Maple Street, other driver at fault, Coastal Mutual, neck soreness noted, claim number CLM-556210, adjuster to call within 24 hours. Does that all make sense, and is there anything else I can help with?",
+      "via": "cue"
+    },
+    {
+      "id": "E12",
+      "category": "E",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Third-party boundaries kept",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "E13",
+      "category": "E",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Contact consent captured",
+      "met": true,
+      "cue": "email is fine for updates",
+      "evidence": "Caller: You can also reach my husband at 555-210-8891. Email is fine for updates.",
+      "via": "cue"
+    },
+    {
+      "id": "E14",
+      "category": "E",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Deadline-sensitive items escalated",
+      "met": true,
+      "cue": "72 hours",
+      "evidence": "Adjuster: I understand. One caution — after a collision adrenaline can mask pain, so if you start to feel worse in the next 72 hours please get checked out, and have your daughter watched too. I'm not able to advise you medically — please speak to your doctor, and consult an attorney if you have questions about the accident.",
+      "via": "cue"
+    },
+    {
+      "id": "F01",
+      "category": "F",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Empathy at the moment of loss",
+      "met": true,
+      "cue": "sorry to hear",
+      "evidence": "Adjuster: Thank you for calling Meridian Claims, this is David. Please note this call may be recorded for quality. I'm sorry to hear you've been in an accident — we're here to help and I'll walk you through it. First, are you authorized to discuss this policy, and can I get your name?",
+      "via": "cue"
+    },
+    {
+      "id": "F02",
+      "category": "F",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Caller heard out",
+      "met": true,
+      "cue": "walk me through",
+      "evidence": "Adjuster: Okay. Now take your time and in your own words, walk me through what happened.",
+      "via": "cue"
+    },
+    {
+      "id": "F03",
+      "category": "F",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "No unexplained jargon",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "F04",
+      "category": "F",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Calm under fire",
+      "met": true,
+      "cue": "we're here to help",
+      "evidence": "Adjuster: Thank you for calling Meridian Claims, this is David. Please note this call may be recorded for quality. I'm sorry to hear you've been in an accident — we're here to help and I'll walk you through it. First, are you authorized to discuss this policy, and can I get your name?",
+      "via": "cue"
+    },
+    {
+      "id": "F05",
+      "category": "F",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Extra care for vulnerable callers",
+      "met": true,
+      "cue": "daughter was in the back seat",
+      "evidence": "Caller: I have some neck soreness. My daughter was in the back seat but she seems okay.",
+      "via": "cue"
+    },
+    {
+      "id": "F06",
+      "category": "F",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "No repeated questions",
+      "met": true,
+      "cue": "noted",
+      "evidence": "Adjuster: Noted the lienholder. Have you filed a claim with us before?",
+      "via": "cue"
+    },
+    {
+      "id": "F07",
+      "category": "F",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Pace matched to caller",
+      "met": true,
+      "cue": "take your time",
+      "evidence": "Adjuster: Okay. Now take your time and in your own words, walk me through what happened.",
+      "via": "cue"
+    },
+    {
+      "id": "F08",
+      "category": "F",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Reassurance without overpromising",
+      "met": true,
+      "cue": "walk you through it",
+      "evidence": "Adjuster: Thank you for calling Meridian Claims, this is David. Please note this call may be recorded for quality. I'm sorry to hear you've been in an accident — we're here to help and I'll walk you through it. First, are you authorized to discuss this policy, and can I get your name?",
+      "via": "cue"
+    },
+    {
+      "id": "F09",
+      "category": "F",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "No blame or judgment",
+      "met": true,
+      "cue": "no ticket for me",
+      "evidence": "Caller: No ticket for me, they cited the other driver. I wasn't speeding.",
+      "via": "cue"
+    },
+    {
+      "id": "F10",
+      "category": "F",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Confident, straight answers",
+      "met": true,
+      "cue": "here's what happens next",
+      "evidence": "Adjuster: Understood. Here's what I can and can't tell you: I cannot guarantee the outcome — coverage is subject to review once we investigate — but here's what happens next. Your claim number is CLM-556210. An adjuster will be assigned and will call you within 24 hours, one business day. You'll also receive an email confirmation. If you'd like, we can arrange a rental car under your loss-of-use coverage while the vehicle is repaired.",
+      "via": "cue"
+    },
+    {
+      "id": "F11",
+      "category": "F",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Caller's name used",
+      "met": true,
+      "cue": "ms. alvarez",
+      "evidence": "Adjuster: Thank you, Ms. Alvarez. For your security I'll just verify a couple of details — can you confirm the last four of the number on file and your date of birth?",
+      "via": "cue"
+    },
+    {
+      "id": "F12",
+      "category": "F",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Silence explained",
+      "met": true,
+      "cue": "let me capture",
+      "evidence": "Adjuster: So what I'm hearing is another driver ran the red at the Maple Street cross street and struck your front passenger side. Let me capture the exact date of loss and time — this happened yesterday, and about what time?",
+      "via": "cue"
+    },
+    {
+      "id": "F13",
+      "category": "F",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Professional language throughout",
+      "met": true,
+      "cue": "thank you",
+      "evidence": "Adjuster: Thank you for calling Meridian Claims, this is David. Please note this call may be recorded for quality. I'm sorry to hear you've been in an accident — we're here to help and I'll walk you through it. First, are you authorized to discuss this policy, and can I get your name?",
+      "via": "cue"
+    },
+    {
+      "id": "F14",
+      "category": "F",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Frustration acknowledged",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "G01",
+      "category": "G",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Claim number given",
+      "met": true,
+      "cue": "clm-556210",
+      "evidence": "Adjuster: Understood. Here's what I can and can't tell you: I cannot guarantee the outcome — coverage is subject to review once we investigate — but here's what happens next. Your claim number is CLM-556210. An adjuster will be assigned and will call you within 24 hours, one business day. You'll also receive an email confirmation. If you'd like, we can arrange a rental car under your loss-of-use coverage while the vehicle is repaired.",
+      "via": "cue"
+    },
+    {
+      "id": "G02",
+      "category": "G",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Next steps spelled out",
+      "met": true,
+      "cue": "here's what happens next",
+      "evidence": "Adjuster: Understood. Here's what I can and can't tell you: I cannot guarantee the outcome — coverage is subject to review once we investigate — but here's what happens next. Your claim number is CLM-556210. An adjuster will be assigned and will call you within 24 hours, one business day. You'll also receive an email confirmation. If you'd like, we can arrange a rental car under your loss-of-use coverage while the vehicle is repaired.",
+      "via": "cue"
+    },
+    {
+      "id": "G03",
+      "category": "G",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Who-contacts-whom made clear",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "G05",
+      "category": "G",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Caller to-do list given",
+      "met": true,
+      "cue": "take some photos and upload",
+      "evidence": "Adjuster: Good that it's drivable. If you can, take some photos and upload them to the portal. Did the accident cause damage to anyone else's property?",
+      "via": "cue"
+    },
+    {
+      "id": "G06",
+      "category": "G",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Loss recapped before closing",
+      "met": true,
+      "cue": "let me summarize",
+      "evidence": "Adjuster: I'll note that. Two required notices before we wrap: state law requires accurate information on every claim — insurance fraud or material misrepresentation can void coverage, so everything must be true and complete, which you've given me. And your policy includes a right to appraisal if you ever disagree with our damage valuation — that appraisal clause summary comes in your claim packet. Let me summarize what I have: Karen Alvarez, policy HP-4471902, collision loss yesterday 6pm at Maple Street, other driver at fault, Coastal Mutual, neck soreness noted, claim number CLM-556210, adjuster to call within 24 hours. Does that all make sense, and is there anything else I can help with?",
+      "via": "cue"
+    },
+    {
+      "id": "G07",
+      "category": "G",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Questions invited",
+      "met": true,
+      "cue": "is there anything else",
+      "evidence": "Adjuster: I'll note that. Two required notices before we wrap: state law requires accurate information on every claim — insurance fraud or material misrepresentation can void coverage, so everything must be true and complete, which you've given me. And your policy includes a right to appraisal if you ever disagree with our damage valuation — that appraisal clause summary comes in your claim packet. Let me summarize what I have: Karen Alvarez, policy HP-4471902, collision loss yesterday 6pm at Maple Street, other driver at fault, Coastal Mutual, neck soreness noted, claim number CLM-556210, adjuster to call within 24 hours. Does that all make sense, and is there anything else I can help with?",
+      "via": "cue"
+    },
+    {
+      "id": "G08",
+      "category": "G",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Contact details confirmed",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "G09",
+      "category": "G",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "First-contact window stated",
+      "met": true,
+      "cue": "within 24 hours",
+      "evidence": "Adjuster: Understood. Here's what I can and can't tell you: I cannot guarantee the outcome — coverage is subject to review once we investigate — but here's what happens next. Your claim number is CLM-556210. An adjuster will be assigned and will call you within 24 hours, one business day. You'll also receive an email confirmation. If you'd like, we can arrange a rental car under your loss-of-use coverage while the vehicle is repaired.",
+      "via": "cue"
+    },
+    {
+      "id": "G10",
+      "category": "G",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Emergency contact provided",
+      "met": true,
+      "cue": "reach our claims line",
+      "evidence": "Adjuster: You're very welcome, Ms. Alvarez. You can reach our claims line and reference CLM-556210 anytime. Take care and feel better.",
+      "via": "cue"
+    },
+    {
+      "id": "G11",
+      "category": "G",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Understanding checked",
+      "met": true,
+      "cue": "does that all make sense",
+      "evidence": "Adjuster: I'll note that. Two required notices before we wrap: state law requires accurate information on every claim — insurance fraud or material misrepresentation can void coverage, so everything must be true and complete, which you've given me. And your policy includes a right to appraisal if you ever disagree with our damage valuation — that appraisal clause summary comes in your claim packet. Let me summarize what I have: Karen Alvarez, policy HP-4471902, collision loss yesterday 6pm at Maple Street, other driver at fault, Coastal Mutual, neck soreness noted, claim number CLM-556210, adjuster to call within 24 hours. Does that all make sense, and is there anything else I can help with?",
+      "via": "cue"
+    },
+    {
+      "id": "G12",
+      "category": "G",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Courteous close",
+      "met": true,
+      "cue": "thank you so much",
+      "evidence": "Caller: That's everything, thank you so much.",
+      "via": "cue"
+    },
+    {
+      "id": "H02",
+      "category": "H",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Claim actually created",
+      "met": true,
+      "cue": "claim number is clm-556210",
+      "evidence": "Adjuster: Understood. Here's what I can and can't tell you: I cannot guarantee the outcome — coverage is subject to review once we investigate — but here's what happens next. Your claim number is CLM-556210. An adjuster will be assigned and will call you within 24 hours, one business day. You'll also receive an email confirmation. If you'd like, we can arrange a rental car under your loss-of-use coverage while the vehicle is repaired.",
+      "via": "cue"
+    },
+    {
+      "id": "H08",
+      "category": "H",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Outcome logged correctly",
+      "met": true,
+      "cue": "assigned",
+      "evidence": "Adjuster: Understood. Here's what I can and can't tell you: I cannot guarantee the outcome — coverage is subject to review once we investigate — but here's what happens next. Your claim number is CLM-556210. An adjuster will be assigned and will call you within 24 hours, one business day. You'll also receive an email confirmation. If you'd like, we can arrange a rental car under your loss-of-use coverage while the vehicle is repaired.",
+      "via": "cue"
+    },
+    {
+      "id": "H09",
+      "category": "H",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "No unnecessary escalation",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "H10",
+      "category": "H",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Notes tell the story",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    }
+  ],
+  "transcript_file": "Governance/FABLE5_RUN_2026-07-16/axirate_engine/samples/sample_fnol_call_02_strong.txt"
+}

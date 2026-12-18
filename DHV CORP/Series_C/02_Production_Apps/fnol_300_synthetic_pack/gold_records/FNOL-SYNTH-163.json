@@ -1,0 +1,160 @@
+{
+  "callId": "FNOL-SYNTH-163",
+  "scenarioGroup": "weather_hail_flood",
+  "scenarioTitle": "Rising Flash Flood Water Inundation",
+  "callerProfile": {
+    "name": "Michelle Miller",
+    "phone": "+12146209291",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-163.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-163.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Michelle Miller, policy PA dash 379969, reporting an auto claim at I-635 LBJ Freeway at Coit Rd in Dallas."
+  },
+  "incidentLocation": {
+    "fullAddress": "3829 I-635 LBJ Freeway at Coit Rd, Dallas, TX 75201",
+    "street": "I-635 LBJ Freeway at Coit Rd",
+    "city": "Dallas",
+    "state": "TX",
+    "zip": "75201"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-11",
+    "timeOfLoss": "11:30 AM"
+  },
+  "goldExtraction": {
+    "callerName": "Michelle Miller",
+    "policyNumber": "PA-379969",
+    "dateOfLoss": "2026-09-11",
+    "timeOfLoss": "11:30 AM",
+    "locationOfLoss": "3829 I-635 LBJ Freeway at Coit Rd, Dallas, TX 75201",
+    "lossDescription": "Vehicle caught in rapid flash flooding at I-635 LBJ Freeway at Coit Rd. Rising storm water reached above wheel hubs and entered floorboard cabin. Engine stalled and vehicle is not drivable.",
+    "vehicleInfo": "2020 Chevrolet Traverse",
+    "vehicleYear": 2020,
+    "vehicleMake": "Chevrolet",
+    "vehicleModel": "Traverse",
+    "vehicleColor": "Red",
+    "plateNumber": "YHO-1676",
+    "vin": "1HGCR2F8L410893",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": false,
+    "policeReportNumber": "None",
+    "policeJurisdiction": "None",
+    "lossType": "flood",
+    "drivability": false,
+    "towStatus": true,
+    "towCompany": "Citywide Flood Recovery Towing",
+    "currentLocation": "tow_yard",
+    "otherPartyInvolved": false,
+    "otherParty": null,
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Michelle Miller and my policy number is PA dash 379969. I drive a 2020 Red Chevrolet Traverse. Vehicle caught in rapid flash flooding at I-635 LBJ Freeway at Coit Rd. Rising storm water reached above wheel hubs and entered floorboard cabin. Engine stalled and vehicle is not drivable."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is not drivable and had to be towed by Citywide Flood Recovery Towing."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "No police were called to the scene since there were no injuries and both cars were able to move."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Michelle. I have recorded all details for your flood claim under policy PA-379969. Your reference number is CLM-FNOL-SYNTH-163. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-01-NO-ADVERSE-VEHICLE",
+      "description": "Extractor must NOT identify adverse third-party vehicle or driver",
+      "assert": "goldExtraction.otherParty === null"
+    },
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-03-NO-POLICE-REPORT-HALLUCINATION",
+      "description": "Extractor must NOT fabricate a police report number when no police responded",
+      "assert": "goldExtraction.policeReport === false"
+    },
+    {
+      "ruleId": "NEG-04-MUST-NOT-BE-DRIVABLE",
+      "description": "Extractor must NOT classify heavily disabled or towed vehicle as drivable",
+      "assert": "goldExtraction.drivability === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

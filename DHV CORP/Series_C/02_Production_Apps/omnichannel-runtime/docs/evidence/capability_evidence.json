@@ -1,0 +1,996 @@
+[
+  {
+    "capability": "Organization / tenant isolation",
+    "classification": "PARTIAL",
+    "path": "PA/Specialist_UAT/_shared/specialist_auth.js",
+    "symbol": "verifyToken",
+    "note": "Tenant token + roles on UAT containers; `tenant_id` column in one library. Voice/SMS/chat/site have none"
+  },
+  {
+    "capability": "Customer identity",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "No customer entity; LeadRecall keys rows by phone only"
+  },
+  {
+    "capability": "Customer identifiers by channel",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Conversations",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "Voice state is per call; chat has none"
+  },
+  {
+    "capability": "Channel sessions",
+    "classification": "PARTIAL",
+    "path": "PA/voice_webhook_server.js",
+    "symbol": "activeSessions",
+    "note": "Per-call state in memory or local SQLite"
+  },
+  {
+    "capability": "Normalized conversation events",
+    "classification": "MISSING",
+    "path": "SHARED/customers/interaction.schema.json",
+    "symbol": "",
+    "note": "An after-the-fact interaction schema exists for research ingestion only"
+  },
+  {
+    "capability": "Messages and attachments",
+    "classification": "PARTIAL",
+    "path": "PA/LeadRecall/d1/engine.js",
+    "symbol": "d1_messages",
+    "note": "D1 stores message rows and media URLs (dry by default)"
+  },
+  {
+    "capability": "Workflow state",
+    "classification": "PARTIAL",
+    "path": "PA/claims_intake_engine.js",
+    "symbol": "evaluateTurn",
+    "note": "Regex slot filling for 8 FNOL slots, in memory"
+  },
+  {
+    "capability": "Action records",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Action receipts",
+    "classification": "MISSING",
+    "path": "PA/LeadRecall/server.js",
+    "symbol": "sms_events",
+    "note": "An SMS event ledger exists in one product; no receipt concept"
+  },
+  {
+    "capability": "Escalations",
+    "classification": "DOCUMENTED_ONLY",
+    "path": "SHARED/escalation_path_gate.js",
+    "symbol": "",
+    "note": "Prompts promise human handoff; the gate exists because runtimes cannot perform it"
+  },
+  {
+    "capability": "Human handoffs",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "Only plain call forwarding in LeadRecall"
+  },
+  {
+    "capability": "Consent records",
+    "classification": "PARTIAL",
+    "path": "APP/api/lead-intake.js",
+    "symbol": "buildLead",
+    "note": "Web consent captured into JSONL on 7 pages; opt-out table in LeadRecall; no opt-in record for SMS"
+  },
+  {
+    "capability": "Prompt and agent versions",
+    "classification": "MISSING",
+    "path": "PA/FNOL_Voice_Bridge/Auto_Claims_FNOL_Prompt.md",
+    "symbol": "",
+    "note": "Prompts are files loaded by path; no version or hash recorded at runtime"
+  },
+  {
+    "capability": "Model invocations",
+    "classification": "PARTIAL",
+    "path": "SHARED/llm_router.js",
+    "symbol": "logLedger",
+    "note": "Provider, model, tokens, cost and latency are logged for router callers; voice and chat do not use the router"
+  },
+  {
+    "capability": "Evaluation runs",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "No run record"
+  },
+  {
+    "capability": "Audit events",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "Console logs only"
+  },
+  {
+    "capability": "Cross-channel continuation",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Idempotent event processing",
+    "classification": "PARTIAL",
+    "path": "PA/LeadRecall/server.js",
+    "symbol": "",
+    "note": "Two database-level dedupes; no webhook or send idempotency"
+  },
+  {
+    "capability": "Correlation and causation IDs",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Inbound calling",
+    "classification": "IMPLEMENTED_UNVERIFIED",
+    "path": "PA/voice_webhook_server.js",
+    "symbol": "",
+    "note": "Two inbound handlers exist; the tree holds no test or build that ties either to production"
+  },
+  {
+    "capability": "Outbound calling",
+    "classification": "PARTIAL",
+    "path": "PA/Enterprise_Core/Brains/HERMES_VOICE_ENGINE.js",
+    "symbol": "initiateCallback",
+    "note": "`calls.create` behind an unauthenticated route; no consent, do-not-contact or quiet-hours gate"
+  },
+  {
+    "capability": "Bidirectional Media Streams",
+    "classification": "IMPLEMENTED_UNVERIFIED",
+    "path": "PA/FNOL_Voice_Bridge/fnol_bridge.js",
+    "symbol": "",
+    "note": "Full protocol handling; exercised only by the DRY harness"
+  },
+  {
+    "capability": "WebSocket authentication",
+    "classification": "PARTIAL",
+    "path": "PA/FNOL_Voice_Bridge/fnol_bridge.js",
+    "symbol": "",
+    "note": "Static shared token, checked only when `STREAM_AUTH_TOKEN` is set"
+  },
+  {
+    "capability": "Webhook signature validation (voice)",
+    "classification": "PARTIAL",
+    "path": "PA/FNOL_Voice_Bridge/fnol_bridge.js",
+    "symbol": "twilioSignatureOk",
+    "note": "Correct HMAC check that returns true when env is unset; the demo engine and Hermes have none"
+  },
+  {
+    "capability": "Streaming speech recognition",
+    "classification": "IMPLEMENTED_UNVERIFIED",
+    "path": "PA/FNOL_Voice_Bridge/pipeline.js",
+    "symbol": "LiveSTT",
+    "note": "Google streaming recognizer, μ-law 8 kHz; LIVE mode never evidenced"
+  },
+  {
+    "capability": "Streaming or segmented speech generation",
+    "classification": "PARTIAL",
+    "path": "PA/FNOL_Voice_Bridge/pipeline.js",
+    "symbol": "makeCartesiaTTS",
+    "note": "TTS returns one buffer per reply; the README describes sentence streaming that the code does not do"
+  },
+  {
+    "capability": "Caller barge-in",
+    "classification": "IMPLEMENTED_UNVERIFIED",
+    "path": "PA/FNOL_Voice_Bridge/fnol_bridge.js",
+    "symbol": "bargeIn",
+    "note": "Cancels playback and discards stale turns; DRY logs show it firing"
+  },
+  {
+    "capability": "Twilio clear-message support",
+    "classification": "IMPLEMENTED_UNVERIFIED",
+    "path": "PA/FNOL_Voice_Bridge/fnol_bridge.js",
+    "symbol": "",
+    "note": "Sends `{event:'clear'}`; DRY only"
+  },
+  {
+    "capability": "DTMF",
+    "classification": "PARTIAL",
+    "path": "PA/voice_webhook_server.js",
+    "symbol": "",
+    "note": "Used for language selection only; the bridge ignores `dtmf` events"
+  },
+  {
+    "capability": "Silence and no-input recovery",
+    "classification": "PARTIAL",
+    "path": "PA/voice_webhook_server.js",
+    "symbol": "silenceCount",
+    "note": "Three-strike hang-up with one reprompt in the Gather engine; none in the bridge"
+  },
+  {
+    "capability": "Critical-field read-back",
+    "classification": "PARTIAL",
+    "path": "PA/claims_intake_engine.js",
+    "symbol": "",
+    "note": "One summary at the end, then hang-up; no confirm/correct loop"
+  },
+  {
+    "capability": "Warm transfer",
+    "classification": "DOCUMENTED_ONLY",
+    "path": "PA/voice_webhook_server.js",
+    "symbol": "",
+    "note": "A pillar label; no `<Dial>` or conference code"
+  },
+  {
+    "capability": "Cold transfer",
+    "classification": "PARTIAL",
+    "path": "PA/LeadRecall/server.js",
+    "symbol": "twiml.dial",
+    "note": "Plain forward to one configured number in a different product"
+  },
+  {
+    "capability": "Conference-based takeover",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Transfer-failure recovery",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Voicemail detection",
+    "classification": "PARTIAL",
+    "path": "PA/Command_Center/voice_server.js",
+    "symbol": "AnsweredBy",
+    "note": "One outbound hub branches on machine detection, then texts a marketing link with no consent gate"
+  },
+  {
+    "capability": "Call-state persistence",
+    "classification": "PARTIAL",
+    "path": "PA/voice_webhook_server.js",
+    "symbol": "",
+    "note": "Process memory; transcripts written to container disk"
+  },
+  {
+    "capability": "Provider fallback",
+    "classification": "PARTIAL",
+    "path": "PA/Enterprise_Core/LLM_Failover_Router.js",
+    "symbol": "",
+    "note": "Model-level failover for LLM only; nothing for STT/TTS"
+  },
+  {
+    "capability": "Circuit breakers",
+    "classification": "PARTIAL",
+    "path": "PA/Enterprise_Core/Primary_AI_Limiter.js",
+    "symbol": "",
+    "note": "A limiter/breaker around LLM calls in the Hermes stack"
+  },
+  {
+    "capability": "Latency telemetry",
+    "classification": "SIMULATED",
+    "path": "api/nexus.js",
+    "symbol": "",
+    "note": "Dashboard latency values are generated with `Math.random()`; no per-turn timing anywhere"
+  },
+  {
+    "capability": "Recording and disclosure controls",
+    "classification": "PARTIAL",
+    "path": "PA/FNOL_Voice_Bridge/fnol_bridge.js",
+    "symbol": "DUAL_DISCLOSURE",
+    "note": "The bridge forces an AI + recorded-line disclosure; Hermes starts recordings without a recording disclosure"
+  },
+  {
+    "capability": "Structured post-call extraction",
+    "classification": "SIMULATED",
+    "path": "PA/voice_webhook_server.js",
+    "symbol": "buildACORDPayload",
+    "note": "Regex output padded with hard-coded literals for anything not captured"
+  },
+  {
+    "capability": "End-of-call workflow execution",
+    "classification": "PARTIAL",
+    "path": "PA/voice_webhook_server.js",
+    "symbol": "",
+    "note": "File writes and one best-effort POST to a local dashboard; a one-line summary"
+  },
+  {
+    "capability": "Inbound SMS webhook",
+    "classification": "IMPLEMENTED_UNVERIFIED",
+    "path": "PA/LeadRecall/server.js",
+    "symbol": "",
+    "note": "Signed route with TwiML response; single business"
+  },
+  {
+    "capability": "Outbound messaging",
+    "classification": "IMPLEMENTED_UNVERIFIED",
+    "path": "PA/LeadRecall/server.js",
+    "symbol": "messages.create",
+    "note": "Real sends with dry-run fallback when credentials are absent"
+  },
+  {
+    "capability": "MMS attachments",
+    "classification": "PARTIAL",
+    "path": "PA/LeadRecall/d1/engine.js",
+    "symbol": "",
+    "note": "D1 records media URLs and can send media; dry by default; no type or size limits"
+  },
+  {
+    "capability": "Delivery receipts",
+    "classification": "MISSING",
+    "path": "PA/config/twilio_provision.js",
+    "symbol": "",
+    "note": "No `MessageStatus` handler anywhere"
+  },
+  {
+    "capability": "Failed-delivery handling",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "Failures are logged as an event row only"
+  },
+  {
+    "capability": "Thread association",
+    "classification": "PARTIAL",
+    "path": "PA/LeadRecall/server.js",
+    "symbol": "",
+    "note": "Match by phone number only"
+  },
+  {
+    "capability": "Customer identity resolution",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Voice-to-SMS continuation",
+    "classification": "MISSING",
+    "path": "PA/voice_webhook_server.js",
+    "symbol": "",
+    "note": "A flag claims a link was sent"
+  },
+  {
+    "capability": "SMS-to-voice callback scheduling",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Template validation",
+    "classification": "PARTIAL",
+    "path": "SHARED/a2p_campaign_validator.js",
+    "symbol": "",
+    "note": "Offline validator for campaign registration content, not runtime templates"
+  },
+  {
+    "capability": "Quiet hours",
+    "classification": "IMPLEMENTED_UNVERIFIED",
+    "path": "SHARED/quiet_hours.js",
+    "symbol": "canSend",
+    "note": "Per-recipient clock in the shared module (with tests); LeadRecall uses a single business timezone"
+  },
+  {
+    "capability": "Frequency caps",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Consent evidence",
+    "classification": "PARTIAL",
+    "path": "APP/api/lead-intake.js",
+    "symbol": "buildLead",
+    "note": "Web consent text + version stored in JSONL; nothing links it to sends"
+  },
+  {
+    "capability": "STOP-equivalent processing",
+    "classification": "IMPLEMENTED_UNVERIFIED",
+    "path": "PA/LeadRecall/server.js",
+    "symbol": "isOptOut",
+    "note": "Keyword match + suppression insert; relies on carrier-side confirmation. D1 replies itself, which would double-message"
+  },
+  {
+    "capability": "HELP processing",
+    "classification": "IMPLEMENTED_UNVERIFIED",
+    "path": "PA/LeadRecall/server.js",
+    "symbol": "",
+    "note": "Static reply"
+  },
+  {
+    "capability": "Re-opt-in processing",
+    "classification": "IMPLEMENTED_UNVERIFIED",
+    "path": "PA/LeadRecall/server.js",
+    "symbol": "",
+    "note": "Removes suppression"
+  },
+  {
+    "capability": "Transactional versus marketing classification",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Duplicate suppression",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "No `MessageSid` dedupe"
+  },
+  {
+    "capability": "Idempotent sends",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Human takeover (SMS)",
+    "classification": "DOCUMENTED_ONLY",
+    "path": "PA/LeadRecall/d1/engine.js",
+    "symbol": "",
+    "note": "A comment says a human replies from the dashboard; the dashboard has no reply UI"
+  },
+  {
+    "capability": "Reminder and follow-up sequences",
+    "classification": "SIMULATED",
+    "path": "PA/voice_webhook_server.js",
+    "symbol": "",
+    "note": "A \"drip\" is written as data with a sent status; nothing is sent"
+  },
+  {
+    "capability": "Delivery and response analytics",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "A2P registration",
+    "classification": "BLOCKED_BY_PRODUCT_DECISION",
+    "path": "SHARED/a2p_campaign.json",
+    "symbol": "",
+    "note": "Campaign definition and submit tooling exist; approval state is not in the tree"
+  },
+  {
+    "capability": "Embeddable widget",
+    "classification": "SIMULATED",
+    "path": "APP/widget/demo_widget.js",
+    "symbol": "",
+    "note": "Branching script, \"(Simulate)\" options, no network"
+  },
+  {
+    "capability": "Free-text input",
+    "classification": "SIMULATED",
+    "path": "APP/assets/webchat_widget.js",
+    "symbol": "",
+    "note": "Free text answered by keyword match in a timer"
+  },
+  {
+    "capability": "LLM chat endpoint",
+    "classification": "IMPLEMENTED_UNVERIFIED",
+    "path": "APP/api/chat.js",
+    "symbol": "",
+    "note": "Gemini call with client-supplied history; no caller on live pages; undeclared dependency"
+  },
+  {
+    "capability": "Signed configuration",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Domain allowlisting",
+    "classification": "MISSING",
+    "path": "APP/server.js",
+    "symbol": "",
+    "note": "Open CORS"
+  },
+  {
+    "capability": "Anonymous sessions",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Authenticated sessions",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Streaming responses",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Quick replies",
+    "classification": "SIMULATED",
+    "path": "APP/widget/demo_widget.js",
+    "symbol": "",
+    "note": "Scripted options only"
+  },
+  {
+    "capability": "File uploads",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Typing and delivery states",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Reconnect and session recovery",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Conversation persistence",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Identity verification (Chat)",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Protected-information controls",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Human takeover (Chat)",
+    "classification": "SIMULATED",
+    "path": "APP/widget/demo_widget.js",
+    "symbol": "",
+    "note": "A scripted \"break-in\" and a label flag"
+  },
+  {
+    "capability": "Transfer queues / business hours",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Accessibility",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "Not assessed as implemented; no accessibility test"
+  },
+  {
+    "capability": "Responsive behaviour / tenant branding",
+    "classification": "PARTIAL",
+    "path": "APP/widget/demo_widget.js",
+    "symbol": "",
+    "note": "Demo widget only"
+  },
+  {
+    "capability": "React adapter",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Chat-to-voice / chat-to-SMS continuation",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "CSAT",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Abuse controls / rate limiting",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None on chat"
+  },
+  {
+    "capability": "Prompt-injection defenses",
+    "classification": "MISSING",
+    "path": "SHARED/chat_trust_gate.js",
+    "symbol": "",
+    "note": "A static gate, not a runtime defense"
+  },
+  {
+    "capability": "Typed action registry",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Customer / policy / status lookup",
+    "classification": "MISSING",
+    "path": "PA/ClaimStatus_Tracker/db.js",
+    "symbol": "getClaimByToken",
+    "note": "A tracker library with tenant-keyed tokens; not connected to any channel"
+  },
+  {
+    "capability": "Identity verification (Action engine)",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Lead creation",
+    "classification": "IMPLEMENTED_UNVERIFIED",
+    "path": "APP/api/lead-intake.js",
+    "symbol": "buildLead",
+    "note": "Validated append to JSONL (ephemeral on serverless)"
+  },
+  {
+    "capability": "FNOL / intake creation",
+    "classification": "SIMULATED",
+    "path": "PA/voice_webhook_server.js",
+    "symbol": "",
+    "note": "Local JSON with defaults; no system of record"
+  },
+  {
+    "capability": "Contact update",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Appointment book / reschedule / cancel",
+    "classification": "DOCUMENTED_ONLY",
+    "path": "PA/LeadRecall/server.js",
+    "symbol": "",
+    "note": "A table and a manual API; no calendar"
+  },
+  {
+    "capability": "Secure upload link",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Task / ticket creation",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Escalation notification",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "No human is notified of a lead, reply or escalation"
+  },
+  {
+    "capability": "Human transfer",
+    "classification": "DOCUMENTED_ONLY",
+    "path": "",
+    "symbol": "",
+    "note": "No transfer code in the AgentAngel voice engines"
+  },
+  {
+    "capability": "Disposition recording",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Interaction summary",
+    "classification": "PARTIAL",
+    "path": "PA/FNOL_Voice_Bridge/fnol_bridge.js",
+    "symbol": "",
+    "note": "One-line summary; an HTML report with topics only"
+  },
+  {
+    "capability": "Follow-up sequence",
+    "classification": "SIMULATED",
+    "path": "PA/voice_webhook_server.js",
+    "symbol": "",
+    "note": "Data only"
+  },
+  {
+    "capability": "Real connectors",
+    "classification": "BLOCKED_BY_PRODUCT_DECISION",
+    "path": "",
+    "symbol": "",
+    "note": "No CRM, claims-system or calendar code"
+  },
+  {
+    "capability": "Runtime verification layer",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "Nothing checks an agent reply or an action result at run time"
+  },
+  {
+    "capability": "Unsafe-advice guardrail",
+    "classification": "PARTIAL",
+    "path": "PA/FNOL_Voice_Bridge/fnol_bridge.js",
+    "symbol": "COMPLIANCE_GUARDRAILS",
+    "note": "Prompt-level instruction appended to every persona; no output check"
+  },
+  {
+    "capability": "Evidence-linked scoring",
+    "classification": "IMPLEMENTED_UNVERIFIED",
+    "path": "AXI/score_engine.mjs",
+    "symbol": "evalRule",
+    "note": "Deterministic cue scoring with verbatim evidence and a quote-existence guard; offline only"
+  },
+  {
+    "capability": "Documented-versus-Heard",
+    "classification": "IMPLEMENTED_UNVERIFIED",
+    "path": "AXI/dv_audit.mjs",
+    "symbol": "",
+    "note": "Deterministic comparison with a not-scored outcome for judgement calls; offline only"
+  },
+  {
+    "capability": "Quality score on the demo line",
+    "classification": "SIMULATED",
+    "path": "PA/claims_intake_engine.js",
+    "symbol": "",
+    "note": "Score starts at 92"
+  },
+  {
+    "capability": "False-completion detection",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "The demo sets a sent flag without sending"
+  },
+  {
+    "capability": "All other listed detections",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "No runtime detection of missing fields, conflicts, unconfirmed identifiers, action failures, disposition errors, missed escalation, sentiment, human requests, workflow deviation, injection, cross-tenant exposure"
+  },
+  {
+    "capability": "Static governance gates",
+    "classification": "IMPLEMENTED_UNVERIFIED",
+    "path": "SHARED/escalation_path_gate.js",
+    "symbol": "",
+    "note": "Offline linters over source and prompts, several pointed at an engine documented as not deployed"
+  },
+  {
+    "capability": "Retrieval with citations",
+    "classification": "PARTIAL",
+    "path": "PA/guardian-secure-ai/guardian.js",
+    "symbol": "",
+    "note": "Single-user local retrieval CLI; no server, auth or tenancy"
+  },
+  {
+    "capability": "Source versions, dates, priority, permissions",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Conflict detection / unable-to-verify / protected-data checks",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Handoff package (all 16 sections)",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Queue, routing, callback capture",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Operator surface",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Real destinations",
+    "classification": "BLOCKED_BY_PRODUCT_DECISION",
+    "path": "",
+    "symbol": "",
+    "note": "No staffed destination is defined in the tree"
+  },
+  {
+    "capability": "Bot scenario suite",
+    "classification": "MISSING",
+    "path": "PA/Enterprise_Core/simulate_claims_uat.js",
+    "symbol": "",
+    "note": "15 scenarios scored by a static table of the same 15 results (circular)"
+  },
+  {
+    "capability": "Transcript fixtures",
+    "classification": "IMPLEMENTED_UNVERIFIED",
+    "path": "AXI/samples/",
+    "symbol": "",
+    "note": "Real sample set for the offline scorer"
+  },
+  {
+    "capability": "Voice transport harness",
+    "classification": "IMPLEMENTED_UNVERIFIED",
+    "path": "PA/FNOL_Voice_Bridge/local_harness.js",
+    "symbol": "",
+    "note": "Offline pretend-Twilio client"
+  },
+  {
+    "capability": "Fabricated results",
+    "classification": "SIMULATED",
+    "path": "scripts/simulate_uat_calls.js",
+    "symbol": "",
+    "note": "Outcomes and scores generated with `Math.random()`"
+  },
+  {
+    "capability": "Self-referential tests",
+    "classification": "SIMULATED",
+    "path": "PA/UAT_Audits/automated_tests/angel_voice_rules.test.js",
+    "symbol": "",
+    "note": "Tests assert against mocks defined in the same file"
+  },
+  {
+    "capability": "Release gate",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None"
+  },
+  {
+    "capability": "Structured logging",
+    "classification": "PARTIAL",
+    "path": "PA/LeadRecall/server.js",
+    "symbol": "",
+    "note": "One product; everything else is `console.*`"
+  },
+  {
+    "capability": "Metrics and tracing",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "No metrics, tracing or error-tracking library in use"
+  },
+  {
+    "capability": "Cost tracking",
+    "classification": "PARTIAL",
+    "path": "SHARED/llm_router.js",
+    "symbol": "",
+    "note": "LLM cost ledger and spend guard for router callers only"
+  },
+  {
+    "capability": "Health endpoints",
+    "classification": "PARTIAL",
+    "path": "PA/voice_webhook_server.js",
+    "symbol": "",
+    "note": "Present on voice servers; the site server has none"
+  },
+  {
+    "capability": "RBAC",
+    "classification": "PARTIAL",
+    "path": "PA/Specialist_UAT/_shared/specialist_auth.js",
+    "symbol": "ROLES",
+    "note": "Three roles on UAT containers only"
+  },
+  {
+    "capability": "Secret management",
+    "classification": "PARTIAL",
+    "path": "SHARED/secret_scan_gate.js",
+    "symbol": "",
+    "note": "Ignore rules and a local scanner; real secrets are still tracked (section 6)"
+  },
+  {
+    "capability": "Webhook-signature validation",
+    "classification": "PARTIAL",
+    "path": "",
+    "symbol": "",
+    "note": "Verified in LeadRecall and one gateway; absent or fail-open elsewhere"
+  },
+  {
+    "capability": "Encryption",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "No field encryption on the AgentAngel path"
+  },
+  {
+    "capability": "PII redaction",
+    "classification": "PARTIAL",
+    "path": "SHARED/truth/redact.js",
+    "symbol": "",
+    "note": "Secret redaction for ledgers; PII redaction in two unwired tools; runtime logs print leads and phone numbers"
+  },
+  {
+    "capability": "Retention / export / deletion",
+    "classification": "MISSING",
+    "path": "PA/Skills/call_memory_writer.js",
+    "symbol": "",
+    "note": "One unwired retention routine"
+  },
+  {
+    "capability": "Audit logging",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "None for product data"
+  },
+  {
+    "capability": "Least-privilege credentials / environment separation",
+    "classification": "MISSING",
+    "path": "",
+    "symbol": "",
+    "note": "`NODE_ENV=production` everywhere; no profiles"
+  },
+  {
+    "capability": "Rate limiting",
+    "classification": "PARTIAL",
+    "path": "PA/LeadRecall/server.js",
+    "symbol": "",
+    "note": "One product, `/api/` only"
+  },
+  {
+    "capability": "Dependency / secret scanning",
+    "classification": "PARTIAL",
+    "path": "SHARED/secret_scan_gate.js",
+    "symbol": "",
+    "note": "Local hook only; no dependency audit; no CI"
+  },
+  {
+    "capability": "Threat model / incident response / rollback",
+    "classification": "MISSING",
+    "path": "PA/Enterprise_Core/VOICE_469_LINE_OPERATIONAL_SOT.md",
+    "symbol": "",
+    "note": "No threat model or runbooks"
+  }
+]

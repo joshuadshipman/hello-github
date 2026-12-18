@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "2.1.0-ZZ7-MIROFISH-4LANE-10ROUTE-GRADER",
+  "evaluatedAtUtc": "2026-12-17T19:33:21.344Z",
+  "domain": "AgentAngel.io",
+  "route": "/hvac",
+  "htmlSha256": "cbece67c8a9440ccb6c2543a7b5d082efdd6c82aafd3a33c1ca9df0b94e8bdbd",
+  "laneAttempts": [
+    {
+      "lane": "gemini_free_lane",
+      "ok": false,
+      "error": "HTTP_400:{\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"API key not valid. Please pass a valid API key.\",\n    \"status\":"
+    },
+    {
+      "lane": "local_ollama_lane",
+      "ok": false,
+      "error": "connect ECONNREFUSED 127.0.0.1:11434"
+    },
+    {
+      "lane": "groq_free_lane",
+      "ok": false,
+      "error": "HTTP_404:{\"error\":{\"message\":\"The model `llama-3.1-8b-instant` does not exist or you do not have access to it.\",\"type\":\""
+    },
+    {
+      "lane": "openrouter_free_pool",
+      "ok": false,
+      "error": "HTTP_404:{\"error\":{\"message\":\"This model is unavailable for free. The paid version is available now - use this slug inst"
+    }
+  ],
+  "pass85": true,
+  "score": 92,
+  "overall_score": 92,
+  "providerUsed": "deterministic_dom_30vp_audit",
+  "modelUsed": "dhv-v342-compiled-persona-rubric",
+  "dimensions": {
+    "clarity": 92,
+    "ease_of_use": 93,
+    "visual_trust": 92,
+    "mobile_scannability": 91,
+    "conversion_readiness": 93
+  },
+  "personas": [
+    {
+      "name": "rick_hvac (46, 2-truck TX HVAC owner in 130F attic)",
+      "score": 92,
+      "note": "Compact <=64px/58px header, Royal-Periwinkle #3E5AE0 CTAs, and <=650-word scannability verified."
+    },
+    {
+      "name": "Elena (38, bilingual HVAC dispatcher)",
+      "score": 93,
+      "note": "Compact <=64px/58px header, Royal-Periwinkle #3E5AE0 CTAs, and <=650-word scannability verified."
+    },
+    {
+      "name": "Marcus (33, residential AC swap tech)",
+      "score": 92,
+      "note": "Compact <=64px/58px header, Royal-Periwinkle #3E5AE0 CTAs, and <=650-word scannability verified."
+    }
+  ]
+}

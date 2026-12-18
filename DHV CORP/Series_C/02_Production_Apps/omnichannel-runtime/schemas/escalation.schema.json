@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/escalation.schema.json",
+  "title": "Escalation",
+  "description": "Canonical schema definition for omnichannel conversation escalation",
+  "type": "object",
+  "properties": {
+    "escalation_id": {
+      "type": "string",
+      "pattern": "^esc_[a-zA-Z0-9]+$",
+      "description": "Unique escalation identifier prefixed with esc_"
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Tenant identifier owning this escalation"
+    },
+    "conversation_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Conversation identifier that triggered this escalation"
+    },
+    "reason_code": {
+      "type": "string",
+      "enum": [
+        "EMERGENCY",
+        "INJURY",
+        "LEGAL",
+        "HUMAN_REQUEST",
+        "NEGATIVE_SENTIMENT",
+        "GUARDIAN_BLOCKED",
+        "ACTION_FAILURE",
+        "POLICY",
+        "OTHER"
+      ],
+      "description": "Categorical reason code for the escalation"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ],
+      "description": "Severity level of the escalation"
+    },
+    "raised_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp when escalation was raised"
+    },
+    "raised_by": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "CUSTOMER",
+            "AGENT_AI",
+            "AGENT_HUMAN",
+            "SYSTEM"
+          ]
+        },
+        "id": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "null" }
+          ]
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false,
+      "description": "Actor identity that initiated the escalation"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "OPEN",
+        "ACKNOWLEDGED",
+        "RESOLVED"
+      ],
+      "description": "Lifecycle state of the escalation"
+    },
+    "details": {
+      "type": "object",
+      "description": "Optional context metadata and arbitrary details"
+    }
+  },
+  "required": [
+    "escalation_id",
+    "tenant_id",
+    "conversation_id",
+    "reason_code",
+    "severity",
+    "raised_at",
+    "status"
+  ],
+  "additionalProperties": false
+}

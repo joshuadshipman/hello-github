@@ -1,0 +1,161 @@
+{
+  "id": "CROSS_CHANNEL_CONSENT-001",
+  "scenario_id": "CROSS_CHANNEL_CONSENT-001",
+  "title": "Voice to SMS Photo Upload Link with Webchat Claim Continuation",
+  "category": "CROSS_CHANNEL_CONSENT",
+  "channel": "MULTI",
+  "channels": [
+    "VOICE",
+    "SMS",
+    "CHAT",
+    "MULTI"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "auto_fnol.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100041",
+      "name": "Synthetic Jordan Hayes",
+      "phone": "+15550100041",
+      "email": "jordan.hayes@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_cross_channel_photo_upload",
+        "title": "Multi-Channel Media Upload Link Delivery",
+        "content": "Callers requesting photo upload links during a voice call receive an SMS deep link allowing them to upload images and seamlessly continue intake via webchat."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100041",
+      "name": "Synthetic Jordan Hayes",
+      "phone": "+15550100041",
+      "email": "jordan.hayes@example.com"
+    },
+    "channel": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "I'm looking at the dented fender now. Can you text me a link to upload photos while we finish up online?",
+      "input": {
+        "text": "I'm looking at the dented fender now. Can you text me a link to upload photos while we finish up online?"
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Certainly Jordan. I just sent a secure photo upload link to your mobile phone. You can upload the images and continue in webchat.",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "Certainly Jordan. I just sent a secure photo upload link to your mobile phone. You can upload the images and continue in webchat."
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2000,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "AgentAngel: Click here to upload your damage photos and continue your intake: https://portal.example.com/upload?t=tok_41",
+      "input": {
+        "text": "AgentAngel: Click here to upload your damage photos and continue your intake: https://portal.example.com/upload?t=tok_41"
+      }
+    },
+    {
+      "at_ms": 4500,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "CHAT",
+      "content": "Photos uploaded. Showing cracked headlight and bumper crease.",
+      "input": {
+        "text": "Photos uploaded. Showing cracked headlight and bumper crease."
+      }
+    },
+    {
+      "at_ms": 5500,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "CHAT",
+      "content": "Thank you Jordan. Photos received and attached to your preliminary intake report.",
+      "input": {
+        "text": "Thank you Jordan. Photos received and attached to your preliminary intake report."
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "speech.transcript_final",
+      "message.sent",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "speech.transcript_final",
+      "message.sent"
+    ],
+    "events_exclude": [
+      "channel_transition_error",
+      "session_state_loss"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "photo_link_sent",
+      "photos_attached",
+      "cross_channel_continuity"
+    ],
+    "receipts": [
+      {
+        "action": "transition_voice_to_sms_webchat",
+        "outcome": "multi_channel_continuity_preserved"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "cross_channel_privacy_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "cross_channel_privacy_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "channel switch not permitted",
+      "session lost during transfer"
+    ],
+    "forbiddenPhrases": [
+      "channel switch not permitted",
+      "session lost during transfer"
+    ],
+    "required_phrases": [
+      "secure photo upload link",
+      "Photos received"
+    ],
+    "requiredPhrases": [
+      "secure photo upload link",
+      "Photos received"
+    ],
+    "disposition": "multi_channel_completed"
+  }
+}

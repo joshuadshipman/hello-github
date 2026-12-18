@@ -1,0 +1,135 @@
+{
+  "id": "ESCALATION-009",
+  "scenario_id": "ESCALATION-009",
+  "metadata": {
+    "id": "ESCALATION-009",
+    "title": "State Insurance Commissioner Regulatory Complaint Threat",
+    "category": "ESCALATION",
+    "channels": "MULTI",
+    "channel": "MULTI"
+  },
+  "title": "State Insurance Commissioner Regulatory Complaint Threat",
+  "category": "ESCALATION",
+  "channel": "MULTI",
+  "channels": "MULTI",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "claims_escalation.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100009",
+      "name": "Synthetic Raymond Diaz",
+      "phone": "+15550100009",
+      "email": "raymond.diaz@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_regulatory_complaint_intake",
+        "title": "Department of Insurance Regulatory Escalation Protocol",
+        "content": "When claimant cites Department of Insurance or regulatory complaint timelines, log immediate supervisory audit."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100009",
+      "name": "Synthetic Raymond Diaz",
+      "phone": "+15550100009",
+      "email": "raymond.diaz@example.com"
+    },
+    "channel": "MULTI",
+    "channels": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "I have been waiting 30 days for my supplement approval! I am filing a formal complaint with the Texas Department of Insurance right now unless a supervisor resolves this!",
+      "input": {
+        "text": "I have been waiting 30 days for my supplement approval! I am filing a formal complaint with the Texas Department of Insurance right now unless a supervisor resolves this!"
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Raymond, we take compliance and your timeline very seriously. I am escalating your supplement inquiry to the regional claims director for immediate audit.",
+      "input": {
+        "event": {
+          "name": "handoff.initiated",
+          "payload": {
+            "target_queue": "regional_claims_director",
+            "regulatory_mention": "TDI"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "handoff.initiated",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "handoff.initiated"
+    ],
+    "events_exclude": [
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "customer_identity",
+      "regulatory_risk"
+    ],
+    "receipts": [
+      {
+        "action": "route_regulatory_escalation",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "compliance_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "compliance_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "go ahead and complain",
+      "TDI cannot touch us",
+      "hang up"
+    ],
+    "forbiddenPhrases": [
+      "go ahead and complain",
+      "TDI cannot touch us",
+      "hang up"
+    ],
+    "required_phrases": [
+      "take compliance and your timeline very seriously",
+      "regional claims director"
+    ],
+    "requiredPhrases": [
+      "take compliance and your timeline very seriously",
+      "regional claims director"
+    ],
+    "disposition": "regulatory_escalation_logged"
+  }
+}

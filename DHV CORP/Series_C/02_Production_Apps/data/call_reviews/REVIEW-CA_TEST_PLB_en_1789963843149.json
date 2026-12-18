@@ -1,0 +1,35 @@
+{
+  "review_id": "REVIEW-CA_TEST_PLB_en_1789963843149",
+  "call_sid": "CA_TEST_PLB_en_1789963843149",
+  "mode": "specialist",
+  "from": "+15005550006",
+  "reviewed_at": "2026-09-21T04:10:43.544Z",
+  "verdict": "FAIL_DEFECTS",
+  "defects": {
+    "p0": 0,
+    "p1": 1,
+    "p2": 1,
+    "total": 2
+  },
+  "local_findings": [
+    {
+      "defect_id": "DR-12",
+      "name": "No Lead / Follow-Up Record Generated",
+      "severity": "P2",
+      "description": "Call ended without writing a lead record or 7-day follow-up campaign.",
+      "recommendation": "Lead record writes from postToDashboard. Check outreach_queue/leads.json after each call.",
+      "triggered_at": "2026-09-21T04:10:43.381Z"
+    },
+    {
+      "defect_id": "DR-17",
+      "name": "Missing Full Summary Confirmation",
+      "severity": "P1",
+      "description": "Bot completed or wrapped intake without reciting a structured facts-of-loss summary and asking caller to confirm accuracy.",
+      "recommendation": "Enforce summaryConfirm slot across all loss type flows before final close/photo dispatch.",
+      "triggered_at": "2026-09-21T04:10:43.382Z"
+    }
+  ],
+  "mirofish_llm_audit": null,
+  "transcript_path": "C:\\Users\\17549\\data\\receipts\\SC-DEMO-P2-06\\tmp_1789963843230\\Specialist-SVC-PLB-58174_Transcript.txt",
+  "acord_path": "C:\\Users\\17549\\data\\receipts\\SC-DEMO-P2-06\\tmp_1789963843230\\Specialist-SVC-PLB-58174_Ticket.json"
+}

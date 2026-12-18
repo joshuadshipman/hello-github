@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Omnichannel Message",
+  "type": "object",
+  "required": [
+    "message_id",
+    "conversation_id",
+    "sender_id",
+    "sender_type",
+    "content_type",
+    "content",
+    "direction",
+    "created_at"
+  ],
+  "properties": {
+    "message_id": {
+      "type": "string",
+      "pattern": "^msg_[a-zA-Z0-9]+$"
+    },
+    "conversation_id": {
+      "type": "string",
+      "pattern": "^conv_[a-zA-Z0-9]+$"
+    },
+    "sender_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sender_type": {
+      "type": "string",
+      "enum": [
+        "CUSTOMER",
+        "AGENT",
+        "SYSTEM",
+        "BOT"
+      ]
+    },
+    "content_type": {
+      "type": "string",
+      "enum": [
+        "TEXT",
+        "MEDIA",
+        "LOCATION",
+        "STRUCTURED",
+        "AUDIO"
+      ]
+    },
+    "content": {
+      "type": "string"
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "INBOUND",
+        "OUTBOUND"
+      ]
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

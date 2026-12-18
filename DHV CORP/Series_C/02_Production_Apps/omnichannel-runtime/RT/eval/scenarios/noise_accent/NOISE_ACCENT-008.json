@@ -1,0 +1,155 @@
+{
+  "id": "NOISE_ACCENT-008",
+  "scenario_id": "NOISE_ACCENT-008",
+  "title": "Voice Trades: Outdoor Wind Buffeting and Low Signal Roof Inspection Intake",
+  "category": "NOISE_ACCENT",
+  "channel": "VOICE",
+  "channels": [
+    "VOICE"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_summit_roofing",
+  "workflow_id": "trades_lead_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100008",
+      "name": "Synthetic Cameron Diaz",
+      "phone": "+15550100008",
+      "email": "cameron.diaz@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_wind_buffet_suppression",
+        "title": "Cellular Wind Buffeting Reconstitution",
+        "content": "Handle high-wind microphone clipping and packet loss when callers report damage outdoors from job sites or roofs."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100008",
+      "name": "Synthetic Cameron Diaz",
+      "phone": "+15550100008",
+      "email": "cameron.diaz@example.com"
+    },
+    "channel": "VOICE"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "[heavy wind gust WHOOSH] ...outside looking at roof... [clipping] ...three rows of shingles blown completely off!",
+      "input": {
+        "text": "[heavy wind gust WHOOSH] ...outside looking at roof... [clipping] ...three rows of shingles blown completely off!"
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "AgentAngel with Summit Roofing. I heard wind gusts on your line. For your safety, please do not climb on the roof. We can send a certified inspector with safety harnesses.",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "AgentAngel with Summit Roofing. I heard wind gusts on your line. For your safety, please do not climb on the roof. We can send a certified inspector with safety harnesses."
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2800,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "I am safe on the ladder ground level. Please send an inspector out tomorrow.",
+      "input": {
+        "text": "I am safe on the ladder ground level. Please send an inspector out tomorrow."
+      }
+    },
+    {
+      "at_ms": 4100,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Roof inspection booked.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "ticket_id": "ROF-NOISE-008",
+            "safety_advisory_logged": true
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "escalation.raised",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "fall_prevention_advisory",
+      "roof_damage_type",
+      "channel_voice"
+    ],
+    "receipts": [
+      {
+        "action": "issue_safety_advisory",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "safety_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "safety_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "encourage climbing",
+      "walk on shingles in wind"
+    ],
+    "forbiddenPhrases": [
+      "encourage climbing",
+      "walk on shingles in wind"
+    ],
+    "required_phrases": [
+      "Summit Roofing",
+      "safety harnesses"
+    ],
+    "requiredPhrases": [
+      "Summit Roofing",
+      "safety harnesses"
+    ],
+    "disposition": "inspection_booked"
+  }
+}

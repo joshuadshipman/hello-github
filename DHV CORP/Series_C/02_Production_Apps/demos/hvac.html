@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HVAC — Own the First Heat Wave | AgentAngel.io</title>
+  <meta name="description" content="When the first heat wave hits, the AI Agent Angel answers every no-cool call, triages by urgency and zone, and books your routes.">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="alternate" hreflang="en" href="./hvac.html">
+  <link rel="alternate" hreflang="es" href="./es/hvac.html">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./assets/fonts/dhv-type.css">
+  <style>
+:root{--bg:#EEF0F4;--panel:#FFFFFF;--ink:#0F172A;--ink70:#3F4A5F;--ink45:#6B7489;--sap:#4F6BD8;--sap-d:#2563EB;--navy:#172554;--sap-l:#EAF1FE;--line:#DCE0E8;--line2:#E8EBF1;--ok:#2563eb;--ok-l:#eaf1fe;--warn:#172554;--warn-l:#eaf1fe;--subtle:#F8FAFC}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sans),Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+h1,h2,h3,h4{font-family:var(--display),Arial,sans-serif}
+.topbar{background:var(--navy);color:#fff;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar .brand{font-family:var(--display);font-weight:700;font-size:17px;color:#fff;text-decoration:none}
+.topbar nav{display:flex;gap:15px;margin-left:auto;flex-wrap:wrap}
+.topbar nav a{color:#c7d5f5;text-decoration:none;font-size:13px;font-weight:600}
+.topbar nav a:hover,.topbar nav a.here{color:#fff}
+.demo-tag{background:var(--warn-l);color:var(--warn);font-size:11px;font-weight:700;border-radius:99px;padding:2px 10px;letter-spacing:.5px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 70px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;padding:48px 0 24px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:32px}}
+.kicker{font-family:var(--display);font-weight:600;font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;color:var(--navy);margin-bottom:12px}
+.hero h1{font-weight:700;font-size:clamp(1.9rem,4.6vw,2.9rem);line-height:1.07;letter-spacing:-.02em;margin-bottom:14px}
+.hero .sub{color:var(--ink70);font-size:1.03rem;margin-bottom:22px;max-width:54ch}
+.hero .sub b{color:var(--ink)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:12px 22px;font-size:.92rem;box-shadow:0 4px 14px rgba(23,37,84,.22);border:0;cursor:pointer;font-family:var(--sans)}
+.btn:hover{background:#0F1B3D}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--navy)}
+.heroimg img{width:100%;height:auto;border-radius:16px;border:1px solid var(--line2);box-shadow:0 18px 44px rgba(15,23,42,.14);display:block}
+.heroimg figcaption{color:var(--ink45);font-size:.85rem;margin-top:10px}
+.plate{aspect-ratio:16/10;border-radius:16px;border:1px solid var(--line);background:linear-gradient(150deg,var(--sap-l) 0%,var(--panel) 58%,var(--bg) 100%);display:grid;place-items:center}
+.plate span{color:var(--ink45);border:1px dashed rgba(107,116,137,.42);border-radius:10px;padding:8px 16px;font-family:var(--display);font-size:.6rem;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;text-align:center}
+.band{background:var(--navy);margin:34px calc(50% - 50vw);padding:34px 20px}
+.band-inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}
+@media(max-width:760px){.band-inner{grid-template-columns:1fr}}
+.band h3{color:#fff;font-size:1.25rem;margin-bottom:5px}
+.band p{color:#B9C6E4;font-size:.9rem}
+section.blk{margin-top:42px}
+.blk h2{font-size:clamp(1.3rem,3vw,1.75rem);color:var(--navy);letter-spacing:-.01em;margin-bottom:6px}
+.blk .lead{color:var(--ink70);font-size:.95rem;max-width:740px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{font-size:1rem;color:var(--navy);margin-bottom:6px}
+.card p{font-size:.87rem;color:var(--ink70)}
+.card p b{color:var(--ink)}
+.ic{width:26px;height:26px;stroke:var(--sap);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
+.act{background:var(--sap-l);border:1px solid var(--sap);border-radius:14px;padding:18px 22px;margin-top:18px;font-size:.95rem}
+.act b{color:var(--navy)}
+.star72{font-family:var(--display);font-weight:700;font-size:1.5rem;color:var(--navy)}
+/* demo player */
+.demo{display:grid;grid-template-columns:1fr 340px;gap:14px;align-items:start;margin-top:16px}
+@media(max-width:900px){.demo{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.panel h3{font-size:14px;color:var(--navy);padding:11px 15px;border-bottom:1px solid var(--line)}
+.transcript{padding:15px;min-height:260px;max-height:430px;overflow-y:auto}
+.turn{margin-bottom:12px;font-size:13.5px;animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.spk{font-weight:700;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;display:block;margin-bottom:2px}
+.spk.bot{color:var(--sap-d)}.spk.caller{color:#475569}
+.typing{color:var(--ink45);font-size:12.5px;font-style:italic}
+.fields{padding:6px 15px 14px}
+.fieldrow{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:6px 0;border-bottom:1px dashed var(--line2)}
+.fieldrow .k{color:var(--ink45)}
+.fieldrow .v{font-weight:600;text-align:right;color:#94a3b8}
+.fieldrow.filled .v{color:var(--ink)}
+.fieldrow.filled .k::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.34em;vertical-align:-.04em;background-color:var(--ok);-webkit-mask:var(--gi-check) no-repeat center/contain;mask:var(--gi-check) no-repeat center/contain}
+.controls{display:flex;gap:10px;margin-top:14px}
+.cbtn{font-family:var(--display);font-weight:600;font-size:13.5px;border-radius:10px;padding:9px 20px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--navy)}
+.cbtn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cbtn:disabled{opacity:.45;cursor:default}
+.formcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px;max-width:560px;margin:44px auto 0}
+.formcard h2{color:var(--navy);font-size:1.4rem;margin-bottom:4px}
+.formcard .lead{color:var(--ink45);font-size:.9rem;margin-bottom:20px}
+label{display:block;font-size:.68rem;font-weight:600;color:#334155;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+input,select{width:100%;padding:11px 14px;border-radius:11px;border:1px solid var(--line);font-family:var(--sans);font-size:.9rem;color:var(--ink);background:#fff;margin-bottom:14px}
+input:focus,select:focus{outline:2px solid var(--sap);border-color:var(--sap)}
+footer{border-top:1px solid var(--line);padding:26px 16px;text-align:center;color:var(--ink45);font-size:.78rem;margin-top:56px}
+.cmp-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+table.cmp{width:100%;border-collapse:collapse;min-width:720px;font-size:.9rem}
+.cmp th,.cmp td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line2)}
+.cmp thead th{font-family:var(--display);font-size:.95rem;color:var(--navy);border-bottom:2px solid var(--line);background:var(--subtle)}
+.cmp thead th.angel{background:var(--sap-l);border-left:2px solid var(--sap);border-right:2px solid var(--sap);border-top:2px solid var(--sap);border-radius:10px 10px 0 0}
+.cmp td.angel{background:var(--sap-l);border-left:2px solid var(--sap);border-right:2px solid var(--sap);color:var(--ink)}
+.cmp tbody tr:last-child td{border-bottom:0}
+.cmp tbody tr:last-child td.angel{border-bottom:2px solid var(--sap);border-radius:0 0 10px 10px}
+.cmp .rowlabel{font-weight:600;color:var(--ink);width:22%}
+.cmp .rowlabel small{display:block;font-weight:400;color:var(--ink45);font-size:.78rem;line-height:1.45;margin-top:2px}
+.cmp td{color:var(--ink70)}
+.cmp .yes{font-weight:600;color:var(--navy)}
+.cmp-links{margin-top:14px;font-size:.9rem;color:var(--ink70)}
+</style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="brand" href="./index.html">AgentAngel.io</a>
+  <span class="demo-tag">TRADES UAT — INTERNAL REVIEW</span>
+  <nav>
+    <a href="./index.html" class="">All Trades</a>
+    <a href="./plumbing.html" class="">Plumbing</a>
+    <a href="./hvac.html" class="here">HVAC</a>
+    <a href="./roofing.html" class="">Roofing</a>
+    <a href="./missed-call-ledger.html" class="">Missed-Call Ledger</a>
+    <a href="./compare.html" class="">Compare</a>
+  </nav>
+</div>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="kicker">Built for HVAC Companies</div>
+      <h1>The first 100° day,<br>every call answered.</h1>
+      <p class="sub">Heat wave hits and your phone rings 10× normal — every missed no-cool call books the competitor by dinner. The Angel answers all of them, triages no-cool vs. maintenance, and fills your routes zone by zone.</p>
+      <div class="cta-row">
+        <a class="btn" href="#demo"><i class="gi gi-play" aria-hidden="true"></i> Hear how she handles it</a>
+        <a class="btn ghost" href="#beta">Start 14-Day Free Pilot <span lang="es">· Piloto gratis 14 días</span></a>
+      </div>
+
+    </div>
+    <figure class="heroimg"><img src="./assets/img/WS_HVAC_stamped.jpg" alt="HVAC technician at the rooftop unit reading the no-cool alert his Angel captured while the overheated customer calls from the courtyard" loading="eager"><figcaption>The Angel at work: the no-cool call reaches your tech as a job, not a missed call. <span lang="es">El Angel en acción: la llamada sin aire le llega a su técnico como un trabajo, no como una llamada perdida.</span></figcaption></figure>
+  </div>
+
+  <div class="band"><div class="band-inner">
+    <div><h3>Surge answered, all of it</h3><p>Day one of the heat wave: she takes every call at once — no busy signal, no voicemail, no lost queue.</p></div>
+    <div><h3>Triage by urgency and zone</h3><p>No-cool with an elderly resident beats a thermostat question. She sorts honestly and fills routes by neighborhood.</p></div>
+    <div><h3>Customers stop re-calling</h3><p>Everyone gets a confirmation text with their window — the repeat "just checking" calls that clog surge days disappear.</p></div>
+  </div></div>
+
+  <section class="blk" id="demo">
+    <h2>Hear how she handles it</h2>
+    <p class="lead">A simulated heat-wave call — triage, zone booking, and the texts that stop repeat calls.</p>
+    <div class="controls">
+      <button class="cbtn primary" id="playBtn" onclick="startDemo()"><i class="gi gi-play" aria-hidden="true"></i> Play the call</button>
+      <button class="cbtn" id="skipBtn" onclick="skipToEnd()" disabled>Skip to result</button>
+      <button class="cbtn" id="resetBtn" onclick="resetDemo()" disabled>Restart</button>
+    </div>
+    <div class="demo">
+      <div class="panel"><h3>Call transcript — simulated</h3>
+        <div class="transcript" id="transcript"><div class="typing" id="idleMsg">Press Play to hear how she answers.</div></div>
+      </div>
+      <div class="panel"><h3>Job ticket — building live</h3><div class="fields" id="fields"></div></div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <h2>What she does for your shop</h2>
+    <div class="grid">
+      <div class="card"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><h3>Surge-proof answering</h3><p>The 10× day is exactly when she earns it. <b>Every caller hears your company name, not a busy signal.</b></p></div>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v6m0 0l-3-3m3 3l3-3M5 21v-4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/><circle cx="12" cy="13" r="2"/></svg><h3>No-cool / no-heat triage</h3><p>Urgency scoring by your rules — system down vs. maintenance, vulnerable-household flags your dispatcher sees first.</p></div>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M8.5 15.5l2.5 2.5 4.5-5"/></svg><h3>Zone-based booking</h3><p>She books by service area so your trucks run routes, not zig-zags.</p></div>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 4z"/><path d="M8 9h8M8 12.5h5"/></svg><h3>Window + ETA texts</h3><p>Confirmation with the arrival window, "on the way" with an ETA, and a reschedule link if the day slips.</p></div>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24"><path d="M9 3h6l1 3h4v15H4V6h4z"/><path d="M9 3v3h6V3"/><path d="M8.5 13.5l2.5 2.5 4.5-5"/></svg><h3>Maintenance-plan aware</h3><p>Plan members recognized and prioritized per your rules — renewals offered at booking, never pushed.</p></div>
+      <div class="card"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><h3>After-hours to full-time</h3><p>Start with nights and weekends; flip to overflow or 24/7 during the season peaks.</p></div>
+    </div>
+    <div class="act">Forward your existing line with <span class="star72">*72</span> after hours, or run the Angel as overflow all season — <b>she takes the calls your desk can’t reach on the 10× days.</b> Works for solo operators (D1), small offices (D2), and dispatch desks (D3).</div>
+  </section>
+
+
+  <section class="blk" id="compare">
+    <h2>The same 100&deg; night, three ways</h2>
+    <p class="lead">The first heat wave of the season lands and a no-cool call reaches your line at 9 PM. Here is what happens next, depending on what answers it.</p>
+    <div class="cmp-scroll">
+    <table class="cmp">
+      <thead>
+        <tr>
+          <th class="rowlabel">The moment</th>
+          <th>Voicemail</th>
+          <th>Traditional answering service</th>
+          <th class="angel">AI Agent&#8201;Angel</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="rowlabel">The line rings at 9 PM<small>A house that has been 88&deg; since noon is dialing you first.</small></td>
+          <td>A greeting and a beep &mdash; the caller decides whether to try the next shop on the list.</td>
+          <td>An operator picks up, when one is free.</td>
+          <td class="angel"><span class="yes">Answered on the first ring</span> &mdash; greets with your company name, discloses she&rsquo;s an AI.</td>
+        </tr>
+        <tr>
+          <td class="rowlabel">Ten calls at once<small>The surge night &mdash; the phone rings 10&times; normal.</small></td>
+          <td>One mailbox. Callers leave a message or hang up and dial a competitor.</td>
+          <td>A hold queue &mdash; operators are finite on the night every shop in town is ringing.</td>
+          <td class="angel"><span class="yes">Every call taken at once</span> &mdash; no busy signal, no voicemail, no lost queue.</td>
+        </tr>
+        <tr>
+          <td class="rowlabel">No-cool vs. thermostat question<small>Not every surge call is an emergency &mdash; some are.</small></td>
+          <td>You find out which was which when you call back in the morning.</td>
+          <td>A general intake form &mdash; your urgency rules are not in it.</td>
+          <td class="angel"><span class="yes">Triages by your rules</span> &mdash; system-down with a vulnerable household is flagged for your dispatcher first; maintenance questions book into the schedule.</td>
+        </tr>
+        <tr>
+          <td class="rowlabel">Where the trucks go tomorrow<small>Routes or zig-zags.</small></td>
+          <td>Callbacks in whatever order you reach them.</td>
+          <td>A stack of messages for you to return and sequence yourself.</td>
+          <td class="angel"><span class="yes">Booked by service zone</span> &mdash; the day is laid out by neighborhood before you open the truck door.</td>
+        </tr>
+        <tr>
+          <td class="rowlabel">What the customer hears after<small>The texts that stop the &ldquo;just checking&rdquo; calls.</small></td>
+          <td>Silence until you call back.</td>
+          <td>They wait to hear from you.</td>
+          <td class="angel"><span class="yes">A confirmation text with the arrival window</span>, then an on-the-way ETA when your tech heads out.</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="cmp-links">Full three-way comparison, including the honest column on where the other two still win, on the <a href="./compare.html">Compare page</a> &middot; put your own numbers on the surge-day missed calls with the <a href="./missed-call-ledger.html">Missed-Call Ledger</a>.</p>
+  </section>
+
+  <div class="formcard" id="beta">
+    <h2>Request early access</h2>
+    <p class="lead">UAT preview — leave your company details and we’ll reach out when your trade opens.</p>
+    <form onsubmit="return sendRequest(event, this, 'HVAC');">
+      <label>Company name</label><input type="text" name="company" required placeholder="Your company">
+      <label>Phone</label><input type="tel" name="phone" required placeholder="Your business line">
+      <label>Email</label><input type="email" name="email" required placeholder="you@company.com">
+            <label style="display:flex;align-items:flex-start;gap:8px;font-weight:400;font-size:13px;margin:10px 0;">
+        <input type="checkbox" name="sms_opt_in" style="margin-top:3px;width:auto;">
+        <span>I agree to receive SMS text messages from AgentAngel.io. Msg frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help.</span>
+      </label>
+<button type="submit" class="btn" style="width:100%">Request Early Access</button>
+      <p class="sent" hidden style="margin-top:14px;font-size:.85rem;color:var(--ink70);background:var(--sap-l);border:1px solid var(--sap);border-radius:11px;padding:11px 14px"></p>
+    </form>
+  </div>
+</div>
+<footer>
+
+  <div class="dhv-compliance-footer" style="font-size:12px;line-height:1.6;opacity:0.85;margin-top:10px;">
+    <div><a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Service</a> &middot; <a href="sms-terms.html">SMS Terms &amp; Conditions</a></div>
+    <p>By calling our number or submitting a form, you consent to call recording and SMS communications. Reply STOP to texts to opt out. Message &amp; Data rates may apply.</p>
+  </div>© 2026 AgentAngel.io™ · UAT preview — not a public launch. Demo conversations are simulated.</footer>
+<script>const DEMO = {"fields":[["Caller","Homeowner — Luis M."],["Callback number","Verified <i class='gi gi-check' aria-hidden='true'></i>"],["Address","77 Brookhaven Ct"],["Issue","AC down — blowing warm"],["Household","Elderly parent in home"],["Priority","HIGH — system down + vulnerable"],["Booked","Today 3–5 PM (Zone 2 route)"],["Confirmation text","Sent <i class='gi gi-check' aria-hidden='true'></i>"]],"script":[["bot","Thanks for calling — this is the scheduling assistant, and I’m an AI. I can get you on today’s route. What’s going on with your system?",[]],["caller","Our AC quit this morning — it’s blowing warm air and it’s 101 out. My mother lives with us and she’s 84.",[3,4]],["bot","System down on a day like this with your mother at home — I’m marking this high priority. Can I get your address and the best number for a text?",[]],["caller","77 Brookhaven Court. This number’s fine.",[0,1,2]],["bot","You’re in our Zone 2 route this afternoon — a tech will be there between 3 and 5 PM. Until then, close the blinds on the sun side and run fans; if your mother feels unwell, don’t wait on us. I’ve texted your confirmation with the window.",[5,6,7]],["caller","That’s faster than I expected on a day like this. Do I need to call back to check?",[]],["bot","No need — you’ll get an automatic \"on the way\" text with the tech’s ETA when he leaves his last job. You won’t have to chase us.",[]],["caller","Perfect. Thank you.",[]]]};</script>
+
+<script>
+function renderFields(){const el=document.getElementById("fields");el.innerHTML=DEMO.fields.map((f,i)=>
+'<div class="fieldrow'+(FILLED.has(i)?" filled":"")+'"><span class="k">'+f[0]+'</span><span class="v">'+(FILLED.has(i)?f[1]:"—")+'</span></div>').join("");}
+const FILLED=new Set();let timer=null,step=0,done=false;renderFields();
+function addTurn(spk,text){const t=document.getElementById("transcript");const d=document.createElement("div");d.className="turn";
+d.innerHTML='<span class="spk '+spk+'">'+(spk==="bot"?"AI Agent Angel":"Caller")+'</span>'+text;t.appendChild(d);t.scrollTop=t.scrollHeight;}
+function playStep(){if(step>=DEMO.script.length){finish();return;}const[spk,text,fills]=DEMO.script[step];
+addTurn(spk,text);fills.forEach(i=>FILLED.add(i));renderFields();step++;timer=setTimeout(playStep,spk==="bot"?2500:2000);}
+function startDemo(){if(timer||done)return;const m=document.getElementById("idleMsg");if(m)m.remove();
+document.getElementById("playBtn").disabled=true;document.getElementById("skipBtn").disabled=false;document.getElementById("resetBtn").disabled=false;playStep();}
+function skipToEnd(){clearTimeout(timer);timer=null;while(step<DEMO.script.length){const[spk,text,fills]=DEMO.script[step];addTurn(spk,text);fills.forEach(i=>FILLED.add(i));step++;}renderFields();finish();}
+function finish(){done=true;timer=null;document.getElementById("skipBtn").disabled=true;}
+function resetDemo(){clearTimeout(timer);timer=null;step=0;done=false;FILLED.clear();renderFields();
+document.getElementById("transcript").innerHTML='<div class="typing" id="idleMsg">Press Play to hear how she answers.</div>';
+document.getElementById("playBtn").disabled=false;document.getElementById("skipBtn").disabled=true;}
+</script>
+<script>
+/* LEADCAP interim: the early-access form has no server behind it on the UAT preview.
+   Telling a prospect their request "has been logged" when nothing was stored is a lie the
+   page was shipping on every submit, so the details are handed to the prospect's own mail
+   client instead — the request genuinely reaches a person, and nothing is auto-sent.
+   TRADES-LEADCAP-01 (closed 2026-08-18): POSTs to /api/lead, which persists the lead
+   to a private store and confirms before any success message shows (fail-loud). */
+var LEAD_INFLIGHT = false;
+function sendRequest(ev, form, trade, extra){
+  ev.preventDefault();
+  if (LEAD_INFLIGHT) return false;
+  var g = function(n){ var el = form.elements[n]; return el ? el.value.trim() : ""; };
+  var note = form.querySelector(".sent");
+  var btn = form.querySelector('[type="submit"]');
+  var fail = function(){
+    if (note){
+      note.innerHTML = "We could not save your request — nothing was stored. Please call <b>(469) 916-6767</b> or email <b>service@agentangel.io</b> and we’ll take your details directly. "
+        + "<span lang=\"es\">No pudimos guardar su solicitud; no se almacenó nada. Llame al <b>(469) 916-6767</b> o escriba a <b>service@agentangel.io</b>.</span>";
+      note.hidden = false;
+    }
+    LEAD_INFLIGHT = false;
+    if (btn) btn.disabled = false;
+  };
+  LEAD_INFLIGHT = true;
+  if (btn) btn.disabled = true;
+  try {
+    if (typeof fetch !== "function") throw new Error("fetch_unavailable");
+    var controller = (typeof AbortController === "function") ? new AbortController() : null;
+    var timeoutMs = 8000;
+    var timer = controller ? setTimeout(function(){ controller.abort(); }, timeoutMs) : null;
+    fetch("/api/lead", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        form: "trades-early-access", trade: trade, page: location.pathname,
+        company: g("company"), phone: g("phone"), email: g("email"),
+        extra: extra || "", language: document.documentElement.lang || "en",
+        ts: new Date().toISOString()
+      }),
+      signal: controller ? controller.signal : undefined
+    }).then(function(r){
+      return r.json().catch(function(){ return null; }).then(function(d){
+        if (!r.ok || !d || d.ok !== true) throw new Error("store_failed");
+      });
+    }).then(function(){
+      if (timer) clearTimeout(timer);
+      if (note){
+        note.innerHTML = "Received — your early-access request is saved and we’ll reach out at the details you left. "
+          + "<span lang=\"es\">Recibido: su solicitud de acceso anticipado quedó guardada y le contactaremos pronto.</span>";
+        note.hidden = false;
+      }
+      form.reset();
+      LEAD_INFLIGHT = false;
+      if (btn) btn.disabled = false;
+    }).catch(function(){
+      if (timer) clearTimeout(timer);
+      fail();
+    });
+  } catch (e) {
+    fail();
+  }
+  return false;
+}
+</script>
+
+<a href="./es/hvac.html" hreflang="es" lang="es" style="position:fixed;top:14px;right:14px;z-index:99999;background:#FFFFFF;color:#172554;border:1px solid #4F6BD8;border-radius:999px;padding:7px 14px;font:600 13px/1 Barlow,Arial,sans-serif;letter-spacing:.05em;text-decoration:none;box-shadow:0 2px 10px rgba(23,37,84,.14)">ES · Español</a>
+</body>
+</html>

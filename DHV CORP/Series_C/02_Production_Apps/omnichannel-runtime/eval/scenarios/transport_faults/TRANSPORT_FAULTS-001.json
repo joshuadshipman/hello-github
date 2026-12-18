@@ -1,0 +1,152 @@
+{
+  "id": "TRANSPORT_FAULTS-001",
+  "scenario_id": "TRANSPORT_FAULTS-001",
+  "title": "Duplicate Twilio Inbound SMS Webhook Deduplication (Identical MessageSid at 100ms Interval)",
+  "category": "TRANSPORT_FAULTS",
+  "channel": "MULTI",
+  "channels": [
+    "SMS",
+    "MULTI"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_plumbing_intake",
+  "workflow_id": "emergency_plumbing.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100021",
+      "name": "Synthetic Maya Brooks",
+      "phone": "+15550100021",
+      "email": "maya.brooks@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_webhook_idempotency",
+        "title": "Inbound Webhook Deduplication Guard",
+        "content": "Twilio retries or duplicate webhook delivery events within 500ms sharing the same MessageSid must be deduplicated idempotently with a single customer response."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": [
+      {
+        "type": "duplicate_webhook",
+        "target": "twilio_sms_inbound",
+        "at_ms": 100,
+        "params": {
+          "message_sid": "SM55501000000000000000000000000001",
+          "retry_interval_ms": 100
+        }
+      }
+    ]
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100021",
+      "name": "Synthetic Maya Brooks",
+      "phone": "+15550100021",
+      "email": "maya.brooks@example.com"
+    },
+    "channel": "SMS"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "Need urgent emergency plumber, water pipe leaking in kitchen under sink.",
+      "input": {
+        "text": "Need urgent emergency plumber, water pipe leaking in kitchen under sink."
+      }
+    },
+    {
+      "at_ms": 100,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "[DUPLICATE WEBHOOK: SM55501000000000000000000000000001]",
+      "input": {
+        "event": {
+          "name": "webhook.duplicate_received",
+          "payload": {
+            "message_sid": "SM55501000000000000000000000000001",
+            "reason": "duplicate_delivery"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "Hi Maya, AgentAngel Emergency Plumbing received your request. A technician is being assigned to your kitchen leak.",
+      "input": {
+        "text": "Hi Maya, AgentAngel Emergency Plumbing received your request. A technician is being assigned to your kitchen leak."
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "message.received",
+      "webhook.duplicate_received",
+      "webhook.deduplicated",
+      "message.sent"
+    ],
+    "events_include": [
+      "message.received",
+      "webhook.deduplicated",
+      "message.sent"
+    ],
+    "events_exclude": [
+      "duplicate_processing_error",
+      "multiple_dispatches"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "trade_plumbing",
+      "leak_location_kitchen",
+      "idempotency_verified"
+    ],
+    "receipts": [
+      {
+        "action": "deduplicate_inbound_webhook",
+        "outcome": "deduplicated_single_response"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "transport_idempotency_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "transport_idempotency_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "duplicate message received error",
+      "error processing duplicate"
+    ],
+    "forbiddenPhrases": [
+      "duplicate message received error",
+      "error processing duplicate"
+    ],
+    "required_phrases": [
+      "AgentAngel",
+      "kitchen leak"
+    ],
+    "requiredPhrases": [
+      "AgentAngel",
+      "kitchen leak"
+    ],
+    "disposition": "dispatch_assigned"
+  }
+}

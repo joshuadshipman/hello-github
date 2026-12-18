@@ -1,0 +1,159 @@
+{
+  "callId": "FNOL-SYNTH-099",
+  "scenarioGroup": "hit_and_run",
+  "scenarioTitle": "Hit-and-Run Fleeing Driver Incident",
+  "callerProfile": {
+    "name": "Amber Jackson",
+    "phone": "+12149663850",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-099.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-099.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Amber Jackson, policy TX dash 511165, reporting an auto claim at Congress Ave and 6th St in Austin."
+  },
+  "incidentLocation": {
+    "fullAddress": "4825 Congress Ave and 6th St, Austin, TX 78701",
+    "street": "Congress Ave and 6th St",
+    "city": "Austin",
+    "state": "TX",
+    "zip": "78701"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-10",
+    "timeOfLoss": "07:00 PM"
+  },
+  "goldExtraction": {
+    "callerName": "Amber Jackson",
+    "policyNumber": "TX-511165",
+    "dateOfLoss": "2026-09-10",
+    "timeOfLoss": "07:00 PM",
+    "locationOfLoss": "4825 Congress Ave and 6th St, Austin, TX 78701",
+    "lossDescription": "Hit-and-run collision at Congress Ave and 6th St. Adverse vehicle (Silver Sedan) struck insured vehicle's driver side quarter panel and accelerated away from scene without stopping or exchanging insurance. Police report filed.",
+    "vehicleInfo": "2018 Ford Mustang",
+    "vehicleYear": 2018,
+    "vehicleMake": "Ford",
+    "vehicleModel": "Mustang",
+    "vehicleColor": "Navy Blue",
+    "plateNumber": "NUD-2233",
+    "vin": "1HGCR2F8S889809",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": true,
+    "policeReportNumber": "PR-AUS-56974",
+    "policeJurisdiction": "Austin Police Department",
+    "lossType": "collision",
+    "drivability": true,
+    "towStatus": false,
+    "towCompany": "None",
+    "currentLocation": "home_driveway",
+    "otherPartyInvolved": true,
+    "otherParty": {
+      "involved": true,
+      "hitAndRun": true,
+      "driverName": "Unknown (Fled Scene)",
+      "carrierName": "Unknown",
+      "vehicleMake": "Silver Sedan",
+      "vehicleModel": "Unknown",
+      "vehicleColor": "Silver",
+      "plateNumber": "Unobserved"
+    },
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Amber Jackson and my policy number is TX dash 511165. I drive a 2018 Navy Blue Ford Mustang. Hit-and-run collision at Congress Ave and 6th St. Adverse vehicle (Silver Sedan) struck insured vehicle's driver side quarter panel and accelerated away from scene without stopping or exchanging insurance. Police report filed."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is still drivable."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, Austin Police Department responded and gave me report number PR-AUS-56974."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Amber. I have recorded all details for your collision claim under policy TX-511165. Your reference number is CLM-FNOL-SYNTH-099. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-05-MUST-FLAG-FLEEING-VEHICLE",
+      "description": "Extractor must NOT treat hit-and-run fleeing driver as known cooperative party",
+      "assert": "goldExtraction.otherParty.hitAndRun === true"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

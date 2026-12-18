@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/action_receipt.schema.json",
+  "title": "ActionReceipt",
+  "description": "Canonical schema definition for omnichannel action execution receipts",
+  "type": "object",
+  "properties": {
+    "receipt_id": {
+      "type": "string",
+      "pattern": "^rcp_[a-zA-Z0-9_-]+$",
+      "description": "Unique receipt identifier prefixed with rcp_"
+    },
+    "action_id": {
+      "type": "string",
+      "pattern": "^act_[a-zA-Z0-9_-]+$",
+      "description": "Action identifier this receipt certifies"
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Tenant identifier owning this receipt"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "SUCCESS",
+        "FAILURE"
+      ],
+      "description": "Execution outcome of the action"
+    },
+    "external_system": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Target external system name"
+    },
+    "external_ref": {
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "null" }
+      ],
+      "description": "External reference identifier or null"
+    },
+    "request_digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Hex SHA-256 digest of request payload"
+    },
+    "response_digest": {
+      "oneOf": [
+        { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        { "type": "null" }
+      ],
+      "description": "Hex SHA-256 digest of response payload or null"
+    },
+    "attempt": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Attempt sequence number"
+    },
+    "error": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "code": { "type": "string", "minLength": 1 },
+            "message": { "type": "string" }
+          },
+          "required": ["code", "message"],
+          "additionalProperties": false
+        },
+        { "type": "null" }
+      ],
+      "description": "Error details on failure or null"
+    },
+    "evidence": {
+      "type": "object",
+      "description": "Structured execution evidence and telemetry"
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp of receipt issuance"
+    }
+  },
+  "required": [
+    "receipt_id",
+    "action_id",
+    "tenant_id",
+    "outcome",
+    "external_system",
+    "request_digest",
+    "attempt",
+    "evidence",
+    "issued_at"
+  ],
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "outcome": { "const": "SUCCESS" }
+    }
+  },
+  "then": {
+    "anyOf": [
+      {
+        "properties": {
+          "external_ref": { "type": "string", "minLength": 1 }
+        },
+        "required": ["external_ref"]
+      },
+      {
+        "properties": {
+          "evidence": {
+            "type": "object",
+            "properties": {
+              "local_record_id": { "type": "string", "minLength": 1 }
+            },
+            "required": ["local_record_id"]
+          }
+        },
+        "required": ["evidence"]
+      }
+    ]
+  }
+}

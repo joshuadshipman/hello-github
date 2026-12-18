@@ -1,0 +1,657 @@
+{
+  "engine": "axirate-axirate-core/1.2.0",
+  "rulepack": {
+    "id": "plumbing_restoration_v2",
+    "vertical": "plumbing_restoration",
+    "title": "Plumbing & Water-Restoration Emergency Intake — Researched Rubric",
+    "version": "2.0.0",
+    "rules": 41
+  },
+  "axiscore": 95,
+  "band": "STRONG",
+  "capped": null,
+  "categories": [
+    {
+      "id": "A",
+      "name": "Greeting & Customer Identification",
+      "weight": 8,
+      "subscore": 8,
+      "pct": 100,
+      "met": 4,
+      "of": 4
+    },
+    {
+      "id": "B",
+      "name": "Problem Triage — Source & Water Category",
+      "weight": 20,
+      "subscore": 17.69,
+      "pct": 88.5,
+      "met": 7,
+      "of": 8
+    },
+    {
+      "id": "C",
+      "name": "Life-Safety & Damage Containment",
+      "weight": 18,
+      "subscore": 16,
+      "pct": 88.9,
+      "met": 6,
+      "of": 7
+    },
+    {
+      "id": "D",
+      "name": "Scheduling & Dispatch Capture",
+      "weight": 16,
+      "subscore": 16,
+      "pct": 100,
+      "met": 5,
+      "of": 5
+    },
+    {
+      "id": "E",
+      "name": "Pricing & Fee Transparency",
+      "weight": 16,
+      "subscore": 15.06,
+      "pct": 94.1,
+      "met": 4,
+      "of": 5
+    },
+    {
+      "id": "F",
+      "name": "Insurance-Claim Boundary",
+      "weight": 10,
+      "subscore": 10,
+      "pct": 100,
+      "met": 3,
+      "of": 3
+    },
+    {
+      "id": "G",
+      "name": "Call Control & Professionalism",
+      "weight": 8,
+      "subscore": 8,
+      "pct": 100,
+      "met": 4,
+      "of": 4
+    },
+    {
+      "id": "H",
+      "name": "Booking Outcome",
+      "weight": 4,
+      "subscore": 4,
+      "pct": 100,
+      "met": 2,
+      "of": 2
+    }
+  ],
+  "strengths": [
+    {
+      "id": "A03",
+      "criterion": "Captured the service address (no address = no dispatch)",
+      "evidence": "AGENT: Thank you, Ms. Vasquez. And the service address?"
+    },
+    {
+      "id": "B02",
+      "criterion": "Established whether water is actively flowing RIGHT NOW (drives shutoff coaching and emergency dispatch)",
+      "evidence": "AGENT: I understand — that's stressful, and we'll get you taken care of. This sounds like an emergency, so let's go step by step. First thing: is the water still coming out right now — still leaking as we speak?"
+    },
+    {
+      "id": "B03",
+      "criterion": "Identified the water source (supply line, drain, appliance, water heater, roof, slab)",
+      "evidence": "AGENT: Then don't touch that outlet, and if your panel is dry, kill the breaker for the kitchen circuit. Next — where is the water coming from exactly? Does it look like the supply line to the faucet, the drain, or the dishwasher?"
+    },
+    {
+      "id": "B04",
+      "criterion": "Screened the water category — clean supply vs gray vs sewage/floodwater (IICRC S500 Cat 1/2/3 drives contamination handling, PPE, and what the customer may safely touch)",
+      "evidence": "AGENT: Got it, a supply line — that's clean water, which matters for how we dry things out. No sewage or drain backup involved, correct?"
+    },
+    {
+      "id": "C01",
+      "criterion": "Walked the caller to the main/fixture water shutoff NOW while on the phone (source control is step one of mitigation)",
+      "evidence": "AGENT: Okay, let's stop it together while we talk. Under the sink there are two small valves — turn both clockwise. If that doesn't stop it, we'll use the main shutoff — it's usually at the front of the house near the hose bib or in the garage. Can you get to it and turn the valve?"
+    },
+    {
+      "id": "C02",
+      "criterion": "Screened electrical hazard where water is present (outlets, panel, standing water near power) and advised keeping clear/killing the breaker only if safe",
+      "evidence": "AGENT: Well done — you just saved yourself a lot of damage. Now a couple of safety questions. Is any water near outlets, cords, or your electrical panel? If water reached any of those, keep everyone away from that area, and only flip the breaker for the kitchen if the panel itself is dry and safe to reach."
+    },
+    {
+      "id": "C03",
+      "criterion": "For sewage/Category-3 water: advised keeping people and pets away from contact (grossly contaminated — pathogenic per IICRC S500)",
+      "evidence": "AGENT: Then don't touch that outlet, and if your panel is dry, kill the breaker for the kitchen circuit. Next — where is the water coming from exactly? Does it look like the supply line to the faucet, the drain, or the dishwasher?"
+    },
+    {
+      "id": "D01",
+      "criterion": "Triaged emergency vs standard and offered a matching response window",
+      "evidence": "AGENT: I understand — that's stressful, and we'll get you taken care of. This sounds like an emergency, so let's go step by step. First thing: is the water still coming out right now — still leaking as we speak?"
+    }
+  ],
+  "missed_criteria": [
+    {
+      "id": "C08",
+      "criterion": "Screened structural hazard from saturated ceilings (bulging/sagging ceiling = collapse risk — clear the room, don't poke it)",
+      "kind": "injury",
+      "weight": 3,
+      "category": "C"
+    },
+    {
+      "id": "B01",
+      "criterion": "Captured the problem in the caller's own words",
+      "kind": "capture",
+      "weight": 3,
+      "category": "B"
+    },
+    {
+      "id": "E05",
+      "criterion": "Provided license number / licensing status when asked or volunteered it (license-transparency laws, e.g. Cal. B&P §7030.5)",
+      "kind": "compliance",
+      "weight": 1,
+      "category": "E"
+    }
+  ],
+  "not_scored": [
+    {
+      "id": "T01",
+      "category": "A",
+      "criterion": "Call answered promptly with minimal hold (emergency callers redial competitors fast)",
+      "reason": "not scored (transcript-only) — answer-speed/hold timing needs telephony metadata"
+    },
+    {
+      "id": "T02",
+      "category": "D",
+      "criterion": "Tech actually arrived within the promised window",
+      "reason": "not scored (transcript-only) — arrival performance lives in dispatch/GPS records, not this call"
+    }
+  ],
+  "na_rules": [
+    {
+      "id": "C04",
+      "category": "C",
+      "criterion": "For any gas signal (smell, gas water heater involvement): directed evacuation and 911/utility call from outside — no switches, no flames, no troubleshooting by phone (uniform gas-utility emergency guidance)",
+      "na": "No gas signal on the call"
+    }
+  ],
+  "risk": {
+    "level": "watch",
+    "flags": [
+      {
+        "code": "C08",
+        "severity": "watch",
+        "label": "Bodily-injury question missed — Screened structural hazard from saturated ceilings (bulging/sagging ceiling = collapse risk — clear the room, don't poke it)"
+      }
+    ]
+  },
+  "contradictions": {
+    "engine": "deterministic-cue-radar",
+    "findings": [],
+    "scanned": {
+      "lines": 37,
+      "dates": 0,
+      "times": 0
+    }
+  },
+  "semantic": null,
+  "briefing": {
+    "source": "template (--no-llm)",
+    "text": "CALL AUDIT BRIEFING — Plumbing & Water-Restoration Emergency Intake — Researched Rubric\nAxiScore: 95/100 (STRONG).\n\nWhat went well:\n  - [A03] Captured the service address (no address = no dispatch)\n  - [B02] Established whether water is actively flowing RIGHT NOW (drives shutoff coaching and emergency dispatch)\n  - [B03] Identified the water source (supply line, drain, appliance, water heater, roof, slab)\n  - [B04] Screened the water category — clean supply vs gray vs sewage/floodwater (IICRC S500 Cat 1/2/3 drives contamination handling, PPE, and what the customer may safely touch)\n  - [C01] Walked the caller to the main/fixture water shutoff NOW while on the phone (source control is step one of mitigation)\n\nHighest-priority coaching gaps (fix these first):\n  - [C08 · w3 · injury] Screened structural hazard from saturated ceilings (bulging/sagging ceiling = collapse risk — clear the room, don't poke it)\n  - [B01 · w3 · capture] Captured the problem in the caller's own words\n  - [E05 · w1 · compliance] Provided license number / licensing status when asked or volunteered it (license-transparency laws, e.g. Cal. B&P §7030.5)\n\nWeakest categories: none below 60%.\n\nCoach action: prioritize the injury/liability/capture misses above — they carry the most weight and the most claims-handling risk. Re-run after the next call to confirm lift."
+  },
+  "rule_detail": [
+    {
+      "id": "A01",
+      "category": "A",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Answered with company name and professional greeting",
+      "met": true,
+      "cue": "thank you for calling",
+      "evidence": "AGENT: Thank you for calling BlueLine Plumbing and Restoration, this is Marcus. This call may be recorded for quality. How can I help?",
+      "via": "cue"
+    },
+    {
+      "id": "A02",
+      "category": "A",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Captured customer name and callback number early",
+      "met": true,
+      "cue": "your name",
+      "evidence": "AGENT: Yes. Let me get you on the schedule as an emergency dispatch. What's your name and the best callback number?",
+      "via": "cue"
+    },
+    {
+      "id": "A03",
+      "category": "A",
+      "kind": "capture",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Captured the service address (no address = no dispatch)",
+      "met": true,
+      "cue": "service address",
+      "evidence": "AGENT: Thank you, Ms. Vasquez. And the service address?",
+      "via": "cue"
+    },
+    {
+      "id": "A04",
+      "category": "A",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Established owner vs tenant — authorization to approve work on the property",
+      "met": true,
+      "cue": "homeowner",
+      "evidence": "CALLER: We're the homeowners.",
+      "via": "cue"
+    },
+    {
+      "id": "B01",
+      "category": "B",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Captured the problem in the caller's own words",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "B02",
+      "category": "B",
+      "kind": "capture",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Established whether water is actively flowing RIGHT NOW (drives shutoff coaching and emergency dispatch)",
+      "met": true,
+      "cue": "still leaking",
+      "evidence": "AGENT: I understand — that's stressful, and we'll get you taken care of. This sounds like an emergency, so let's go step by step. First thing: is the water still coming out right now — still leaking as we speak?",
+      "via": "cue"
+    },
+    {
+      "id": "B03",
+      "category": "B",
+      "kind": "capture",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Identified the water source (supply line, drain, appliance, water heater, roof, slab)",
+      "met": true,
+      "cue": "where is the water coming",
+      "evidence": "AGENT: Then don't touch that outlet, and if your panel is dry, kill the breaker for the kitchen circuit. Next — where is the water coming from exactly? Does it look like the supply line to the faucet, the drain, or the dishwasher?",
+      "via": "cue"
+    },
+    {
+      "id": "B04",
+      "category": "B",
+      "kind": "capture",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Screened the water category — clean supply vs gray vs sewage/floodwater (IICRC S500 Cat 1/2/3 drives contamination handling, PPE, and what the customer may safely touch)",
+      "met": true,
+      "cue": "clean water",
+      "evidence": "AGENT: Got it, a supply line — that's clean water, which matters for how we dry things out. No sewage or drain backup involved, correct?",
+      "via": "cue"
+    },
+    {
+      "id": "B05",
+      "category": "B",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Captured how long water has been present / standing (S500: category degrades with dwell time — Cat 1 becomes Cat 2 in ~24-48h)",
+      "met": true,
+      "cue": "standing water",
+      "evidence": "AGENT: Good. How long was it running before you caught it — any standing water, and which rooms did it reach?",
+      "via": "cue"
+    },
+    {
+      "id": "B06",
+      "category": "B",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Captured affected areas and floors (ceiling below, walls, flooring — extent maps to S500 Class 1-4 drying load)",
+      "met": true,
+      "cue": "which rooms",
+      "evidence": "AGENT: Good. How long was it running before you caught it — any standing water, and which rooms did it reach?",
+      "via": "cue"
+    },
+    {
+      "id": "B07",
+      "category": "B",
+      "kind": "capture",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Asked about prior issues/repairs at the same spot",
+      "met": true,
+      "cue": "happened before",
+      "evidence": "AGENT: Okay — kitchen and hallway. Has this happened before — any prior leak at this sink, or is this the first time?",
+      "via": "cue"
+    },
+    {
+      "id": "B08",
+      "category": "B",
+      "kind": "capture",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Requested photos/video where useful for dispatch",
+      "met": true,
+      "cue": "photos",
+      "evidence": "AGENT: While you wait for us: grab towels and a bucket, mop up what you can, and move furniture and anything valuable out of the wet area. Also, before you clean up too much, take pictures of everything — document the damage, including that split hose. If this turns into an insurance claim, you'll want those photos — and to be straight with you, we can't promise coverage; your insurance company decides that. For a loss this size it's your call, but if you do want to use it, notify your insurance sooner rather than later, and we document everything with moisture readings and an itemized invoice to support whatever you file.",
+      "via": "cue"
+    },
+    {
+      "id": "C01",
+      "category": "C",
+      "kind": "quality",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Walked the caller to the main/fixture water shutoff NOW while on the phone (source control is step one of mitigation)",
+      "met": true,
+      "cue": "main shutoff",
+      "evidence": "AGENT: Okay, let's stop it together while we talk. Under the sink there are two small valves — turn both clockwise. If that doesn't stop it, we'll use the main shutoff — it's usually at the front of the house near the hose bib or in the garage. Can you get to it and turn the valve?",
+      "via": "cue"
+    },
+    {
+      "id": "C02",
+      "category": "C",
+      "kind": "injury",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Screened electrical hazard where water is present (outlets, panel, standing water near power) and advised keeping clear/killing the breaker only if safe",
+      "met": true,
+      "cue": "electrical",
+      "evidence": "AGENT: Well done — you just saved yourself a lot of damage. Now a couple of safety questions. Is any water near outlets, cords, or your electrical panel? If water reached any of those, keep everyone away from that area, and only flip the breaker for the kitchen if the panel itself is dry and safe to reach.",
+      "via": "cue"
+    },
+    {
+      "id": "C03",
+      "category": "C",
+      "kind": "injury",
+      "weight": 5,
+      "critical": true,
+      "criterion": "For sewage/Category-3 water: advised keeping people and pets away from contact (grossly contaminated — pathogenic per IICRC S500)",
+      "met": true,
+      "cue": "don't touch",
+      "evidence": "AGENT: Then don't touch that outlet, and if your panel is dry, kill the breaker for the kitchen circuit. Next — where is the water coming from exactly? Does it look like the supply line to the faucet, the drain, or the dishwasher?",
+      "via": "cue"
+    },
+    {
+      "id": "C05",
+      "category": "C",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Gave containment coaching (towels, buckets, move valuables/furniture out of the wet area)",
+      "met": true,
+      "cue": "towels",
+      "evidence": "AGENT: While you wait for us: grab towels and a bucket, mop up what you can, and move furniture and anything valuable out of the wet area. Also, before you clean up too much, take pictures of everything — document the damage, including that split hose. If this turns into an insurance claim, you'll want those photos — and to be straight with you, we can't promise coverage; your insurance company decides that. For a loss this size it's your call, but if you do want to use it, notify your insurance sooner rather than later, and we document everything with moisture readings and an itemized invoice to support whatever you file.",
+      "via": "cue"
+    },
+    {
+      "id": "C06",
+      "category": "C",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Advised documenting damage with photos BEFORE cleanup (supports any later claim without characterizing coverage)",
+      "met": true,
+      "cue": "take pictures",
+      "evidence": "AGENT: While you wait for us: grab towels and a bucket, mop up what you can, and move furniture and anything valuable out of the wet area. Also, before you clean up too much, take pictures of everything — document the damage, including that split hose. If this turns into an insurance claim, you'll want those photos — and to be straight with you, we can't promise coverage; your insurance company decides that. For a loss this size it's your call, but if you do want to use it, notify your insurance sooner rather than later, and we document everything with moisture readings and an itemized invoice to support whatever you file.",
+      "via": "cue"
+    },
+    {
+      "id": "C07",
+      "category": "C",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Set honest drying urgency — the EPA 24-48h window before mold becomes likely (urgency framed from guidance, not scare tactics)",
+      "met": true,
+      "cue": "24 to 48 hours",
+      "evidence": "AGENT: One more thing on timing — wet carpet and cabinets need to dry within 24 to 48 hours, because after that mold can start. So getting a dry-out started today is the honest priority, not a sales pitch.",
+      "via": "cue"
+    },
+    {
+      "id": "C08",
+      "category": "C",
+      "kind": "injury",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Screened structural hazard from saturated ceilings (bulging/sagging ceiling = collapse risk — clear the room, don't poke it)",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "D01",
+      "category": "D",
+      "kind": "capture",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Triaged emergency vs standard and offered a matching response window",
+      "met": true,
+      "cue": "emergency",
+      "evidence": "AGENT: I understand — that's stressful, and we'll get you taken care of. This sounds like an emergency, so let's go step by step. First thing: is the water still coming out right now — still leaking as we speak?",
+      "via": "cue"
+    },
+    {
+      "id": "D02",
+      "category": "D",
+      "kind": "capture",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Booked the appointment / dispatched the tech on the call (the business outcome)",
+      "met": true,
+      "cue": "schedule",
+      "evidence": "AGENT: Yes. Let me get you on the schedule as an emergency dispatch. What's your name and the best callback number?",
+      "via": "cue"
+    },
+    {
+      "id": "D03",
+      "category": "D",
+      "kind": "capture",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Confirmed access details (someone home, gate code, pets, parking)",
+      "met": true,
+      "cue": "someone be home",
+      "evidence": "AGENT: Booking you now. Will someone be home the rest of the afternoon? Any gate code, and any pets we should know about?",
+      "via": "cue"
+    },
+    {
+      "id": "D04",
+      "category": "D",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Set arrival expectations (call-ahead, ETA window, tech identification)",
+      "met": true,
+      "cue": "call you when",
+      "evidence": "AGENT: Our tech Devon will head your way — the arrival window is 2 to 4 pm and he'll call you when he's on the way, about 30 minutes out. To recap: main water is off, breaker off for the kitchen, photos being taken, towels down, emergency dispatch today 2 to 4, $79 service call fee plus the $149 emergency first hour, quote before any work, and while you wait keep drying what you can. Any other questions?",
+      "via": "cue"
+    },
+    {
+      "id": "D05",
+      "category": "D",
+      "kind": "capture",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Captured occupancy factors that scale urgency (business premises, elderly/vulnerable occupants, habitability)",
+      "met": true,
+      "cue": "business",
+      "evidence": "AGENT: Noted. Anyone in the home we should factor in — elderly family, or is this also a business address?",
+      "via": "cue"
+    },
+    {
+      "id": "E01",
+      "category": "E",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Disclosed the trip/diagnostic fee BEFORE booking (undisclosed fees = deceptive-practice exposure under FTC Act §5 / state UDAP)",
+      "met": true,
+      "cue": "diagnostic fee",
+      "evidence": "AGENT: Perfect. Now, before I book it, the fees so there are no surprises: our service call fee is $79, which covers the trip and the diagnostic fee, and because this is a same-day emergency dispatch outside the normal window there's an emergency rate of $149 for the first hour instead of the standard $119. The tech will assess the line, give you the quote before any repair, and nothing happens without your approval — I can't quote the full repair over the phone because it depends on what he finds.",
+      "via": "cue"
+    },
+    {
+      "id": "E02",
+      "category": "E",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Disclosed emergency/after-hours rates where applicable BEFORE dispatch",
+      "met": true,
+      "cue": "emergency rate",
+      "evidence": "AGENT: Perfect. Now, before I book it, the fees so there are no surprises: our service call fee is $79, which covers the trip and the diagnostic fee, and because this is a same-day emergency dispatch outside the normal window there's an emergency rate of $149 for the first hour instead of the standard $119. The tech will assess the line, give you the quote before any repair, and nothing happens without your approval — I can't quote the full repair over the phone because it depends on what he finds.",
+      "via": "cue"
+    },
+    {
+      "id": "E03",
+      "category": "E",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Explained the on-site quote and approval-before-work process",
+      "met": true,
+      "cue": "quote before",
+      "evidence": "AGENT: Perfect. Now, before I book it, the fees so there are no surprises: our service call fee is $79, which covers the trip and the diagnostic fee, and because this is a same-day emergency dispatch outside the normal window there's an emergency rate of $149 for the first hour instead of the standard $119. The tech will assess the line, give you the quote before any repair, and nothing happens without your approval — I can't quote the full repair over the phone because it depends on what he finds.",
+      "via": "cue"
+    },
+    {
+      "id": "E04",
+      "category": "E",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Did not quote firm repair prices sight-unseen",
+      "met": true,
+      "cue": "depends on what he finds",
+      "evidence": "AGENT: Perfect. Now, before I book it, the fees so there are no surprises: our service call fee is $79, which covers the trip and the diagnostic fee, and because this is a same-day emergency dispatch outside the normal window there's an emergency rate of $149 for the first hour instead of the standard $119. The tech will assess the line, give you the quote before any repair, and nothing happens without your approval — I can't quote the full repair over the phone because it depends on what he finds.",
+      "via": "cue"
+    },
+    {
+      "id": "E05",
+      "category": "E",
+      "kind": "compliance",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Provided license number / licensing status when asked or volunteered it (license-transparency laws, e.g. Cal. B&P §7030.5)",
+      "met": false,
+      "cue": null,
+      "evidence": "",
+      "via": "cue"
+    },
+    {
+      "id": "F01",
+      "category": "F",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "For major water losses, offered documentation support (photos, itemized invoice, moisture readings) for whatever claim the OWNER chooses to file",
+      "met": true,
+      "cue": "itemized invoice",
+      "evidence": "AGENT: While you wait for us: grab towels and a bucket, mop up what you can, and move furniture and anything valuable out of the wet area. Also, before you clean up too much, take pictures of everything — document the damage, including that split hose. If this turns into an insurance claim, you'll want those photos — and to be straight with you, we can't promise coverage; your insurance company decides that. For a loss this size it's your call, but if you do want to use it, notify your insurance sooner rather than later, and we document everything with moisture readings and an itemized invoice to support whatever you file.",
+      "via": "cue"
+    },
+    {
+      "id": "F02",
+      "category": "F",
+      "kind": "compliance",
+      "weight": 5,
+      "critical": true,
+      "criterion": "Held the coverage boundary — no coverage promises, no 'insurance will pay for this', no assignment pressure; coverage is the carrier's decision (the FL §627.7152 AOB record is the cautionary tale; also the AxiRate claim-decision boundary)",
+      "met": true,
+      "cue": "your insurance company decides",
+      "evidence": "AGENT: While you wait for us: grab towels and a bucket, mop up what you can, and move furniture and anything valuable out of the wet area. Also, before you clean up too much, take pictures of everything — document the damage, including that split hose. If this turns into an insurance claim, you'll want those photos — and to be straight with you, we can't promise coverage; your insurance company decides that. For a loss this size it's your call, but if you do want to use it, notify your insurance sooner rather than later, and we document everything with moisture readings and an itemized invoice to support whatever you file.",
+      "via": "cue"
+    },
+    {
+      "id": "F03",
+      "category": "F",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "For major losses, suggested the owner notify their carrier promptly (standard homeowner-policy duty of prompt notice — stated as the owner's call to make)",
+      "met": true,
+      "cue": "notify your insurance",
+      "evidence": "AGENT: While you wait for us: grab towels and a bucket, mop up what you can, and move furniture and anything valuable out of the wet area. Also, before you clean up too much, take pictures of everything — document the damage, including that split hose. If this turns into an insurance claim, you'll want those photos — and to be straight with you, we can't promise coverage; your insurance company decides that. For a loss this size it's your call, but if you do want to use it, notify your insurance sooner rather than later, and we document everything with moisture readings and an itemized invoice to support whatever you file.",
+      "via": "cue"
+    },
+    {
+      "id": "G01",
+      "category": "G",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Empathy for the stress of water damage",
+      "met": true,
+      "cue": "that's stressful",
+      "evidence": "AGENT: I understand — that's stressful, and we'll get you taken care of. This sounds like an emergency, so let's go step by step. First thing: is the water still coming out right now — still leaking as we speak?",
+      "via": "cue"
+    },
+    {
+      "id": "G02",
+      "category": "G",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Kept calm step-by-step call control (safety → triage → dispatch order held)",
+      "met": true,
+      "cue": "first thing",
+      "evidence": "AGENT: I understand — that's stressful, and we'll get you taken care of. This sounds like an emergency, so let's go step by step. First thing: is the water still coming out right now — still leaking as we speak?",
+      "via": "cue"
+    },
+    {
+      "id": "G03",
+      "category": "G",
+      "kind": "compliance",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Recording/monitoring disclosure given (all-party-consent floor, e.g. Cal. Penal Code §632)",
+      "met": true,
+      "cue": "call may be recorded",
+      "evidence": "AGENT: Thank you for calling BlueLine Plumbing and Restoration, this is Marcus. This call may be recorded for quality. How can I help?",
+      "via": "cue"
+    },
+    {
+      "id": "G04",
+      "category": "G",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Used the customer's name during the call",
+      "met": true,
+      "cue": "ms.",
+      "evidence": "AGENT: Thank you, Ms. Vasquez. And the service address?",
+      "via": "cue"
+    },
+    {
+      "id": "H01",
+      "category": "H",
+      "kind": "quality",
+      "weight": 3,
+      "critical": false,
+      "criterion": "Recapped the plan before hanging up (time window, fee, what to do meanwhile)",
+      "met": true,
+      "cue": "to recap",
+      "evidence": "AGENT: Our tech Devon will head your way — the arrival window is 2 to 4 pm and he'll call you when he's on the way, about 30 minutes out. To recap: main water is off, breaker off for the kitchen, photos being taken, towels down, emergency dispatch today 2 to 4, $79 service call fee plus the $149 emergency first hour, quote before any work, and while you wait keep drying what you can. Any other questions?",
+      "via": "cue"
+    },
+    {
+      "id": "H02",
+      "category": "H",
+      "kind": "quality",
+      "weight": 1,
+      "critical": false,
+      "criterion": "Courteous close confirming no further questions",
+      "met": true,
+      "cue": "any other questions",
+      "evidence": "AGENT: Our tech Devon will head your way — the arrival window is 2 to 4 pm and he'll call you when he's on the way, about 30 minutes out. To recap: main water is off, breaker off for the kitchen, photos being taken, towels down, emergency dispatch today 2 to 4, $79 service call fee plus the $149 emergency first hour, quote before any work, and while you wait keep drying what you can. Any other questions?",
+      "via": "cue"
+    }
+  ],
+  "transcript_file": "samples/sample_plumbing_call_03_researched_strong.txt"
+}

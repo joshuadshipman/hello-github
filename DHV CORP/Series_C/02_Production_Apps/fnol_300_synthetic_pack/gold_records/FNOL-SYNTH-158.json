@@ -1,0 +1,160 @@
+{
+  "callId": "FNOL-SYNTH-158",
+  "scenarioGroup": "weather_hail_flood",
+  "scenarioTitle": "Falling Tree Limb Storm Peril",
+  "callerProfile": {
+    "name": "Amber Martinez",
+    "phone": "+12146738435",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-158.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-158.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Amber Martinez, policy TX dash 312847, reporting an auto claim at Loop 610 South at Main St in Houston."
+  },
+  "incidentLocation": {
+    "fullAddress": "5960 Loop 610 South at Main St, Houston, TX 77002",
+    "street": "Loop 610 South at Main St",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77002"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-14",
+    "timeOfLoss": "07:45 PM"
+  },
+  "goldExtraction": {
+    "callerName": "Amber Martinez",
+    "policyNumber": "TX-312847",
+    "dateOfLoss": "2026-09-14",
+    "timeOfLoss": "07:45 PM",
+    "locationOfLoss": "5960 Loop 610 South at Main St, Houston, TX 77002",
+    "lossDescription": "High storm winds blew down large oak tree branch onto parked vehicle roof and front windshield at Loop 610 South at Main St. Structural roof deformation.",
+    "vehicleInfo": "2024 Jeep Grand Cherokee",
+    "vehicleYear": 2024,
+    "vehicleMake": "Jeep",
+    "vehicleModel": "Grand Cherokee",
+    "vehicleColor": "White",
+    "plateNumber": "DSO-9590",
+    "vin": "1HGCR2F8D363736",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": false,
+    "policeReportNumber": "None",
+    "policeJurisdiction": "None",
+    "lossType": "fallingobject",
+    "drivability": false,
+    "towStatus": true,
+    "towCompany": "Action Wrecker Service",
+    "currentLocation": "body_shop",
+    "otherPartyInvolved": false,
+    "otherParty": null,
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Amber Martinez and my policy number is TX dash 312847. I drive a 2024 White Jeep Grand Cherokee. High storm winds blew down large oak tree branch onto parked vehicle roof and front windshield at Loop 610 South at Main St. Structural roof deformation."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is not drivable and had to be towed by Action Wrecker Service."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "No police were called to the scene since there were no injuries and both cars were able to move."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Amber. I have recorded all details for your fallingobject claim under policy TX-312847. Your reference number is CLM-FNOL-SYNTH-158. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-01-NO-ADVERSE-VEHICLE",
+      "description": "Extractor must NOT identify adverse third-party vehicle or driver",
+      "assert": "goldExtraction.otherParty === null"
+    },
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-03-NO-POLICE-REPORT-HALLUCINATION",
+      "description": "Extractor must NOT fabricate a police report number when no police responded",
+      "assert": "goldExtraction.policeReport === false"
+    },
+    {
+      "ruleId": "NEG-04-MUST-NOT-BE-DRIVABLE",
+      "description": "Extractor must NOT classify heavily disabled or towed vehicle as drivable",
+      "assert": "goldExtraction.drivability === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

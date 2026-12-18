@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0F1E4A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="AxiRate™ Mobile — Enterprise Call QA & Forensics">
+  <title>AxiRate™ Mobile PWA</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./css/mobile.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand-wrapper">
+        <svg class="brand-icon" viewBox="0 0 192 192">
+          <rect width="192" height="192" rx="42" fill="#0F1E4A"/>
+          <circle cx="96" cy="96" r="64" fill="none" stroke="#4F6BD8" stroke-width="14" stroke-dasharray="320 80"/>
+          <circle cx="96" cy="96" r="38" fill="#0F1E4A"/>
+          <path d="M84 76 L118 96 L84 116 Z" fill="#CFD8E8"/>
+        </svg>
+        <div>
+          <div class="brand-title">AxiRate<span>™</span> Mobile</div>
+          <div class="brand-sub">Call QA &amp; Forensics</div>
+        </div>
+      </div>
+      <div class="header-status">
+        <span class="status-dot"></span>
+        <span>LIVE FEED</span>
+      </div>
+    </header>
+
+    <!-- Preset Switcher -->
+    <div class="preset-bar">
+      <span class="preset-label">Rubric:</span>
+      <select id="activePresetSelect" class="preset-select" aria-label="Active Rubric Preset">
+        <option value="insurance_fnol_v1" selected>Carrier / TPA Insurance FNOL (108 Rules · TX 4101 Preliminary)</option>
+        <option value="hvac_service_v1">HVAC Service &amp; Dispatch (32 Rules)</option>
+        <option value="home_services_intake_v1">Commercial Plumbing & Trades Dispatch (41 Rules)</option>
+        <option value="realestate_leasing_v1">Real Estate Leasing (32 Rules)</option>
+      </select>
+    </div>
+
+    <!-- Main Views Content Area -->
+    <main class="app-content">
+
+      <!-- 10-Day Standalone Pilot Banner -->
+      <div class="pilot-banner">
+        <div class="pilot-info">
+          <span class="pilot-badge">10-Day Pilot Active</span>
+          <span class="pilot-days">Day 3 of 10 · 24 Calls Audited</span>
+        </div>
+        <a href="https://buy.stripe.com/3cI3cx70n4Li44MbJp8IW3D" target="_blank" rel="noopener" class="btn-upgrade-pilot">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          Upgrade to Continuous Monthly SaaS ($299/mo)
+        </a>
+      </div>
+
+      <!-- View 1: Calls Stream / Triage -->
+      <section id="view-stream" class="view-section active">
+        <div class="view-title-row">
+          <h1 class="view-title">Audited Calls</h1>
+          <span class="view-badge">100% Ingested</span>
+        </div>
+        <div id="callStreamList">
+          <!-- Populated by app.js -->
+        </div>
+      </section>
+
+      <!-- View 2: Call Forensics Deep-Dive -->
+      <section id="view-detail" class="view-section">
+        <div class="view-title-row">
+          <h2 class="view-title" id="forensicsCallId">FNOL-3001</h2>
+          <button class="view-badge" style="border:none; cursor:pointer;" onclick="window.axirateApp.switchTab('stream')">
+            Back to List
+          </button>
+        </div>
+
+        <!-- Forensics Hero Card -->
+        <div class="forensics-hero">
+          <div class="forensics-top">
+            <div class="score-display">
+              <span class="big-score" id="forensicsBigScore">62</span>
+              <span class="score-max">/100</span>
+            </div>
+            <div class="hero-badges">
+              <span class="hero-band-chip" id="forensicsBand">WEAK</span>
+            </div>
+          </div>
+          <div class="forensics-subhead" id="forensicsLocation">Dallas, TX · Adjuster: Marcus Vance</div>
+        </div>
+
+        <!-- Rescue Reason Alert Box (Speed.ai Parity) -->
+        <div class="rescue-card" id="forensicsRescueBox">
+          <div class="rescue-header">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            Rescue Required
+          </div>
+          <div class="rescue-text" id="forensicsRescueText">
+            Caller reported neck stiffness at 01:42, but adjuster omitted bodily injury triage and state recording disclosure.
+          </div>
+          <button class="btn-rescue" id="btnRescueCall">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            1-Tap Call Back / Rescue
+          </button>
+        </div>
+
+        <!-- Sticky Waveform Audio Player -->
+        <div class="player-card">
+          <div class="player-waveform-bar" id="playerWaveform">
+            <div class="waveform-progress" id="waveformProgress"></div>
+            <div class="waveform-visual-bars">
+              <span class="wave-bar" style="height:40%"></span>
+              <span class="wave-bar" style="height:70%"></span>
+              <span class="wave-bar" style="height:35%"></span>
+              <span class="wave-bar" style="height:90%"></span>
+              <span class="wave-bar" style="height:60%"></span>
+              <span class="wave-bar" style="height:80%"></span>
+              <span class="wave-bar" style="height:45%"></span>
+              <span class="wave-bar" style="height:95%"></span>
+              <span class="wave-bar" style="height:55%"></span>
+              <span class="wave-bar" style="height:75%"></span>
+              <span class="wave-bar" style="height:30%"></span>
+              <span class="wave-bar" style="height:85%"></span>
+              <span class="wave-bar" style="height:65%"></span>
+              <span class="wave-bar" style="height:50%"></span>
+              <span class="wave-bar" style="height:90%"></span>
+            </div>
+          </div>
+          <div class="player-controls">
+            <span class="time-readout" id="audioTimeDisplay">0:00 / 2:00</span>
+            <div class="player-buttons">
+              <button class="btn-icon" id="btnSkipBack" aria-label="Skip Back 15s">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/>
+                </svg>
+              </button>
+              <button class="btn-icon primary" id="btnPlayPause" aria-label="Play or Pause">
+                <svg class="play-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+                <svg class="pause-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+                  <rect x="6" y="4" width="4" height="16"/>
+                  <rect x="14" y="4" width="4" height="16"/>
+                </svg>
+              </button>
+              <button class="btn-icon" id="btnSkipForward" aria-label="Skip Forward 15s">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M13 17l5-5-5-5M6 17l5-5-5-5"/>
+                </svg>
+              </button>
+              <button class="btn-speed" id="btnSpeed" aria-label="Playback Speed">1.0x</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Synchronized Transcript -->
+        <h3 style="font-size:14px; font-weight:700; color:var(--navy); margin-bottom:8px;">Synchronized Transcript</h3>
+        <div class="transcript-box" id="forensicsTranscriptBox">
+          <!-- Populated by app.js -->
+        </div>
+
+        <!-- Category Rubrics Accordion -->
+        <h3 style="font-size:14px; font-weight:700; color:var(--navy); margin-bottom:8px;">Audit Rubric Checkpoints</h3>
+        <div id="forensicsRubrics">
+          <!-- Populated by app.js -->
+        </div>
+      </section>
+
+      <!-- View 3: Field Audio Capture -->
+      <section id="view-capture" class="view-section">
+        <div class="view-title-row">
+          <h2 class="view-title">Field Voice Intake</h2>
+          <span class="view-badge">Edge Processing</span>
+        </div>
+
+        <div class="capture-box">
+          <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">
+            Record claimant statements, on-site scoping notes, or client calls directly from your phone.
+          </p>
+
+          <button class="btn-record-main" id="btnRecordMic" aria-label="Record Microphone">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="23"/>
+              <line x1="8" y1="23" x2="16" y2="23"/>
+            </svg>
+          </button>
+          <div class="record-time" id="recordTimer">00:00</div>
+          <div class="record-visualizer">
+            <span>Tap red button to record voice statement</span>
+          </div>
+
+          <div class="dropzone-box" onclick="document.getElementById('audioFileInput').click()">
+            <input type="file" id="audioFileInput" accept="audio/*" style="display:none;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--sapphire)" stroke-width="2" style="margin-bottom:6px;">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <div style="font-size:13px; font-weight:700; color:var(--navy);">Upload Audio Recording</div>
+            <div style="font-size:11px; color:var(--text-muted);">.mp3, .m4a, .wav up to 50MB</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:14px; font-weight:700; color:var(--navy); margin-bottom:8px;">Or Paste Call Transcript</h3>
+          <textarea id="pasteTranscriptArea" class="paste-textarea" placeholder="Paste full call transcript here to audit against the active rubric..."></textarea>
+          <button class="btn-primary" id="btnAuditPastedText">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            Audit Transcript Now
+          </button>
+        </div>
+      </section>
+
+      <!-- View 4: Team Leaderboard & Settings -->
+      <section id="view-teams" class="view-section">
+        <div class="view-title-row">
+          <h2 class="view-title">Team Performance</h2>
+          <span class="view-badge">Rolling 30-Day</span>
+        </div>
+
+        <div class="team-metric-grid">
+          <div class="metric-tile">
+            <div class="metric-tile-title">Team 1 Avg Score</div>
+            <div class="metric-tile-value" id="t1AvgScore">84</div>
+            <div style="font-size:11px; color:var(--good); font-weight:600; margin-top:2px;">Tier 1 Auto &amp; Property</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-tile-title">Team 2 Avg Score</div>
+            <div class="metric-tile-value" id="t2AvgScore">79</div>
+            <div style="font-size:11px; color:var(--watch); font-weight:600; margin-top:2px;">Tier 1 Auto &amp; Casualty</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:14px; font-weight:700; color:var(--navy); margin-bottom:10px;">Security &amp; Data Integrity</h3>
+          <p style="font-size:12.5px; color:var(--text-muted); line-height:1.5;">
+            <strong>Zero Data Retention (ZDS) Architecture:</strong> All scoring and rubric evaluations are performed either locally on-device or against our private on-prem backend. No customer audio, personally identifiable information (PII), or claims data is stored in unauthenticated cloud infrastructure.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="stream" aria-label="Calls Feed">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h10"/>
+        </svg>
+        <span>Calls</span>
+      </button>
+
+      <button class="nav-item" data-tab="detail" aria-label="Call Forensics">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <span>Forensics</span>
+      </button>
+
+      <button class="nav-item" data-tab="capture" aria-label="Field Voice Record">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="23"/>
+        </svg>
+        <span>Capture</span>
+      </button>
+
+      <button class="nav-item" data-tab="teams" aria-label="Team Leaderboard">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <span>Teams</span>
+      </button>
+    </nav>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

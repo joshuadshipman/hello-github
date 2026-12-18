@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentAngel.io™ — 24/7 Dental Practice AI Voice Intake</title>
+  <meta name="description" content="Never miss a new-patient call. AgentAngel.io™ 24/7 AI Voice Dispatch qualifies emergency vs. routine dental visits, verifies insurance, and books your front-desk calendar automatically.">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/BANNER_HEADSET_2C_MIDNIGHT_GLOW.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <style>
+:root {
+  --bg: #EEF0F4;
+  --panel: #FFFFFF;
+  --ink: #0F172A;
+  --ink70: #3F4A5F;
+  --ink45: #6B7489;
+  --sap: #4F6BD8;
+  --sap-d: #2563EB;
+  --navy: #172554;
+  --sap-l: #EAF1FE;
+  --line: #DCE0E8;
+  --line2: #E8EBF1;
+  --subtle: #F8FAFC;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: var(--sans), Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+h1, h2, h3, h4 { font-family: var(--display), Arial, sans-serif; }
+.topbar { background: var(--navy); color: #fff; padding: 10px 20px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.topbar .brand { font-family: var(--display); font-weight: 700; font-size: 17px; color: #fff; text-decoration: none; }
+.topbar nav { display: flex; gap: 15px; margin-left: auto; flex-wrap: wrap; }
+.topbar nav a { color: #c7d5f5; text-decoration: none; font-size: 13px; font-weight: 600; }
+.topbar nav a:hover, .topbar nav a.here { color: #fff; }
+.demo-pill { background: var(--sap-l); color: var(--sap-d); font-size: 11px; font-weight: 700; border-radius: 99px; padding: 2px 10px; letter-spacing: .5px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px 70px; }
+.hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 34px; align-items: center; padding: 48px 0 24px; }
+@media(max-width:600px) { .hero { grid-template-columns: 1fr; padding-top: 32px; } .topbar nav { gap: 10px; } .band-inner { grid-template-columns: 1fr; } }
+@media(max-width:860px) { .hero { grid-template-columns: 1fr; padding-top: 32px; } }
+.kicker { font-family: var(--display); font-weight: 600; font-size: .8rem; letter-spacing: .13em; text-transform: uppercase; color: var(--navy); margin-bottom: 12px; }
+.hero h1 { font-weight: 700; font-size: clamp(1.9rem, 4.6vw, 2.9rem); line-height: 1.07; letter-spacing: -.02em; margin-bottom: 14px; color: var(--navy); }
+.hero h1 span { color: var(--sap-d); }
+.hero .sub { color: var(--ink70); font-size: 1.03rem; margin-bottom: 22px; max-width: 54ch; }
+.cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 8px; background: var(--navy); color: #fff; text-decoration: none; font-weight: 600; border-radius: 10px; padding: 12px 22px; font-size: .92rem; box-shadow: 0 4px 14px rgba(23, 37, 84, .22); border: 0; cursor: pointer; font-family: var(--sans); }
+.btn:hover { background: #0F1B3D; }
+.btn.ghost { background: #fff; color: var(--navy); border: 1px solid var(--line); box-shadow: none; }
+.btn.ghost:hover { border-color: var(--navy); }
+.hero-card-box { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 28px; box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08); }
+.band { background: var(--navy); margin: 34px calc(50% - 50vw); padding: 34px 20px; }
+.band-inner { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: center; }
+@media(max-width:760px) { .band-inner { grid-template-columns: 1fr; } }
+.band h3 { color: #fff; font-size: 1.25rem; margin-bottom: 5px; }
+.band p { color: #B9C6E4; font-size: .9rem; }
+section.blk { margin-top: 42px; }
+.blk h2 { font-size: clamp(1.3rem, 3vw, 1.75rem); color: var(--navy); letter-spacing: -.01em; margin-bottom: 6px; }
+.blk .lead { color: var(--ink70); font-size: .95rem; max-width: 740px; margin-bottom: 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.02); display: flex; flex-direction: column; justify-content: space-between; }
+.card h3 { font-size: 1.05rem; color: var(--navy); margin-bottom: 8px; }
+.card p { font-size: .88rem; color: var(--ink70); line-height: 1.5; }
+.card ul { list-style: none; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line2); }
+.card ul li { font-size: .8rem; color: var(--ink70); display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.ic-box { width: 38px; height: 38px; border-radius: 8px; background: var(--sap-l); display: flex; align-items: center; justify-content: center; margin-bottom: 12px; color: var(--sap-d); }
+.partner-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; padding: 24px 0; font-family: var(--display); font-weight: 700; color: var(--ink45); font-size: 1.1rem; }
+footer { border-top: 1px solid var(--line); padding: 26px 16px; text-align: center; color: var(--ink45); font-size: .78rem; margin-top: 56px; }
+  </style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="brand" href="../index.html">AgentAngel.io™</a>
+  <span class="demo-pill">DENTAL PRACTICE FLEET</span>
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="./painting.html">Painting</a>
+    <a href="./dentistry.html" class="here">Dentistry</a>
+    <a href="#">Contact</a>
+  </nav>
+</div>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="kicker">Dental Practice AI Voice Receptionist</div>
+      <h1>Capture Every New-Patient Call with <span>Instant Insurance Triage</span>.</h1>
+      <p class="sub">
+        Patients calling about tooth pain or a broken crown won't leave voicemails — they call the next practice. AgentAngel.io™ answers on the first ring, distinguishes emergency from routine visits, verifies insurance, and books your front-desk calendar.
+      </p>
+      <div class="cta-row">
+        <a href="tel:+17543342877" class="btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>Call Live Demo: (754) 334-2877</span>
+        </a>
+        <a href="#" class="btn ghost">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+          <span>Start 30-Day Risk-Free Pilot ($0 Today)</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-card-box">
+      <div style="font-size:0.78rem; font-weight:700; text-transform:uppercase; color:var(--sap-d); margin-bottom:8px;">Live Voice Engine</div>
+      <h3 style="color:var(--navy); font-size:1.3rem; margin-bottom:12px;">Automated New-Patient Triage</h3>
+      <p style="font-size:0.88rem; color:var(--ink70); margin-bottom:18px;">
+        Test the live demo line right now to simulate a toothache emergency, cleaning request, or cosmetic consult inquiry. Collects insurance carrier, symptom severity, and preferred appointment window.
+      </p>
+      <div style="background:var(--subtle); border:1px solid var(--line); border-radius:10px; padding:14px; font-size:0.82rem; color:var(--ink70);">
+        <div style="font-weight:700; color:var(--navy); margin-bottom:4px;">Dental Practice SLA:</div>
+        100% call answer rate · Automated insurance verification · Direct scheduling calendar booking
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="band">
+  <div class="band-inner">
+    <div>
+      <h3>$1,800</h3>
+      <p>Average lifetime value of a single new dental patient relationship.</p>
+    </div>
+    <div>
+      <h3>42% Lost</h3>
+      <p>Proportion of after-hours and lunch-break new-patient calls that go unanswered.</p>
+    </div>
+    <div>
+      <h3>&lt; 2 Rings</h3>
+      <p>Instant answer, bilingual English/Spanish emergency vs. routine triage.</p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="blk">
+    <h2>Specialized Dental Qualification Features</h2>
+    <p class="lead">Engineered specifically for general and specialty dental practices to qualify and route every inbound call before the front desk ever picks up.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="ic-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a5 5 0 0 0-5 5c0 3 2 5 2 9a3 3 0 0 0 6 0c0-4 2-6 2-9a5 5 0 0 0-5-5z"/></svg>
+          </div>
+          <h3>Emergency vs. Routine Triage</h3>
+          <p>Asks the caller for pain level, swelling, trauma, and duration of symptoms to flag same-day emergency slots versus standard cleaning or checkup scheduling.</p>
+        </div>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Pain-severity emergency flagging</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Same-day slot escalation</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Instant SMS confirmation link</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="ic-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/></svg>
+          </div>
+          <h3>Insurance &amp; Benefits Verification</h3>
+          <p>Captures carrier, member ID, and plan type up front, and cross-checks accepted-network status before the patient ever reaches the front desk.</p>
+        </div>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Carrier &amp; plan capture</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> In-network status pre-check</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Front-desk-ready call summary</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="ic-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <h3>Cosmetic &amp; Specialty Consult Routing</h3>
+          <p>Qualifies high-ticket cosmetic consults including implants, Invisalign, and whitening, and books a dedicated consult slot with the right provider.</p>
+        </div>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Treatment-interest qualification</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Provider-specific routing</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Instant calendar dispatch</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" style="text-align:center;">
+    <h2>Direct Integration into Practice Management Software</h2>
+    <p class="lead" style="margin:0 auto 20px;">Automated patient record creation, call transcription, and insurance notes attachment.</p>
+    <div class="partner-row">
+      <span>Dentrix</span>
+      <span>Eaglesoft</span>
+      <span>Open Dental</span>
+      <span>Curve Dental</span>
+      <span>Denticon</span>
+    </div>
+  </section>
+
+  <!-- 2-Tier Interactive Dental Practice ROI Calculator -->
+  <section class="blk" id="roi-calculator">
+    <h2>Interactive Dental Practice Revenue Recovery Calculator</h2>
+    <p class="lead">Calculate how many high-value emergency crowns, root canals, implant consults, and new-patient cleanings your practice recovers every month when zero calls go to voicemail during lunch or after 5:00 PM.</p>
+    <div class="card" style="padding:28px;">
+      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;">
+        <div>
+          <label for="missedCallsInput" style="display:block;font-weight:700;color:var(--navy);font-size:0.88rem;margin-bottom:6px;">Missed / Overflow Calls Per Week</label>
+          <input id="missedCallsInput" type="range" min="2" max="40" value="10" style="width:100%;accent-color:var(--sap-d);" oninput="updateDentalRoi()">
+          <div style="font-size:0.85rem;color:var(--ink70);margin-top:4px;"><span id="missedCallsVal" style="font-weight:700;color:var(--navy);">10</span> unanswered calls/week (lunch, busy front desk, after-hours)</div>
+        </div>
+        <div>
+          <label for="caseValueInput" style="display:block;font-weight:700;color:var(--navy);font-size:0.88rem;margin-bottom:6px;">Average First-Year New Patient Value ($)</label>
+          <input id="caseValueInput" type="range" min="450" max="4500" step="50" value="1800" style="width:100%;accent-color:var(--sap-d);" oninput="updateDentalRoi()">
+          <div style="font-size:0.85rem;color:var(--ink70);margin-top:4px;">$<span id="caseValueVal" style="font-weight:700;color:var(--navy);">1,800</span> per new patient (exam, X-rays, hygiene, restorative)</div>
+        </div>
+        <div>
+          <label for="bookingRateInput" style="display:block;font-weight:700;color:var(--navy);font-size:0.88rem;margin-bottom:6px;">Qualified New-Patient Conversion Rate (%)</label>
+          <input id="bookingRateInput" type="range" min="15" max="75" step="5" value="35" style="width:100%;accent-color:var(--sap-d);" oninput="updateDentalRoi()">
+          <div style="font-size:0.85rem;color:var(--ink70);margin-top:4px;"><span id="bookingRateVal" style="font-weight:700;color:var(--navy);">35</span>% converted to booked chair appointments</div>
+        </div>
+      </div>
+      <div style="margin-top:24px;padding:20px;background:var(--sap-l);border:1px solid var(--sap);border-radius:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">
+        <div>
+          <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;color:var(--sap-d);">Estimated Monthly Production Recovered</div>
+          <div style="font-size:2rem;font-weight:800;color:var(--navy);">$<span id="monthlyRecoveredOut">25,200</span>/mo</div>
+          <div style="font-size:0.82rem;color:var(--ink70);">Based on <span id="patientsRecoveredOut">14</span> incremental booked new patients/month vs. $249/mo Standard Plan</div>
+        </div>
+        <a href="#" class="btn">Activate 30-Day Risk-Free Pilot ($0 Today)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual Patient Journey & 10:25 AM SMS Intake Walkthrough -->
+  <section class="blk" id="patient-journey">
+    <h2>How AgentAngel.io™ Triages Dental Emergencies &amp; Books Chairs in 90 Seconds</h2>
+    <p class="lead">Whether a solo practitioner or a multi-chair DSO group, our bilingual (English/Spanish) specialist handles front-desk overflow on Ring 4 during office hours and answers on Ring 1 after 5:00 PM.</p>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div style="font-size:0.75rem;font-weight:700;color:var(--sap-d);text-transform:uppercase;margin-bottom:6px;">Step 1 · 0.8s Ring-1 Pickup</div>
+          <h3>Acute Pain &amp; Swelling Triage</h3>
+          <p>Identifies cracked molars, knocked-out teeth, abscess swelling, or lost crowns versus routine 6-month prophylaxis cleanings and cosmetic whitening inquiries.</p>
+        </div>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Screens for fever, facial swelling, or trauma</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Routes true emergencies to on-call dentist SMS</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div>
+          <div style="font-size:0.75rem;font-weight:700;color:var(--sap-d);text-transform:uppercase;margin-bottom:6px;">Step 2 · 10:25 AM SMS Insurance &amp; Photo Link</div>
+          <h3>In-Call Insurance Card &amp; Intraoral Photo Upload</h3>
+          <p>Texts the patient a secure HIPAA-aligned mobile link while on the call to snap the front/back of their PPO insurance card and a quick photo of the broken tooth.</p>
+        </div>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Captures Delta Dental, MetLife, Cigna, Aetna, Guardian</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Eliminates morning front-desk insurance hold times</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div>
+          <div style="font-size:0.75rem;font-weight:700;color:var(--sap-d);text-transform:uppercase;margin-bottom:6px;">Step 3 · Practice PWA &amp; AxiRate™ QA</div>
+          <h3>2-Tap Chair Capacity Control &amp; 100% Front-Desk Call Auditing</h3>
+          <p>Office managers toggle open emergency block slots in the AgentAngel PWA app and use AxiRate™ to audit 100% of human front-desk calls for missed hygiene re-care bookings.</p>
+        </div>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 1-tap morning/afternoon emergency chair slotting</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> AxiRate™ coaching cards for front-desk treatment coordinators</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing & Offer B Risk-Free Pilot -->
+  <section class="blk" id="pricing">
+    <h2>Transparent Flat-Rate Practice Tiers — Offer B 30-Day Risk-Free Pilot</h2>
+    <p class="lead">Zero per-minute answering service overages. Every plan starts with a 30-Day Risk-Free Trial ($0 charged today).</p>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div style="font-size:0.75rem;font-weight:700;color:var(--sap-d);text-transform:uppercase;margin-bottom:4px;">Tier 1 · Solo Dentist</div>
+          <h3>Solo Practice ($249/mo)</h3>
+          <p>Built for 1–2 doctor practices needing lunch-hour, busy-line, and after-hours new-patient capture with instant SMS dispatch.</p>
+        </div>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 24/7 bilingual EN/ES voice intake</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 60-second conditional call forwarding (*71 / *004*)</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> $0 today · 30-Day Risk-Free Pilot</li>
+        </ul>
+      </div>
+      <div class="card" style="border:2px solid var(--sap-d);">
+        <div>
+          <div style="font-size:0.75rem;font-weight:700;color:var(--sap-d);text-transform:uppercase;margin-bottom:4px;">Tier 2 · Multi-Chair Growth</div>
+          <h3>Team + AxiRate: Insurance &amp; Photo Triage ($449/mo)</h3>
+          <p>Adds in-call PPO insurance card photo capture, emergency vs. hygiene chair slotting via the Mobile PWA, and Google Review automation.</p>
+        </div>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> All Solo features + Insurance Card SMS Vault</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> On-call doctor escalation ladder in PWA</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Dentrix / Open Dental / Eaglesoft webhook export</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div>
+          <div style="font-size:0.75rem;font-weight:700;color:var(--sap-d);text-transform:uppercase;margin-bottom:4px;">Tier 3 · Multi-Location / DSO</div>
+          <h3>Multi-Truck + AxiRate™ (custom quote)</h3>
+          <p>Full multi-office intake plus 100% automated AxiRate™ QA auditing of your human front-desk receptionists and treatment coordinators.</p>
+        </div>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 100% front-desk human call QA scoring</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Unbooked hygiene &amp; implant lead alerts</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Custom multi-clinic SLA escalation rules</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+function updateDentalRoi() {
+  var calls = parseInt(document.getElementById('missedCallsInput').value, 10) || 10;
+  var val = parseInt(document.getElementById('caseValueInput').value, 10) || 1800;
+  var rate = parseInt(document.getElementById('bookingRateInput').value, 10) || 35;
+  document.getElementById('missedCallsVal').textContent = calls;
+  document.getElementById('caseValueVal').textContent = val.toLocaleString();
+  document.getElementById('bookingRateVal').textContent = rate;
+  var monthlyPatients = Math.round(calls * 4 * (rate / 100));
+  var monthlyRev = monthlyPatients * val;
+  document.getElementById('patientsRecoveredOut').textContent = monthlyPatients;
+  document.getElementById('monthlyRecoveredOut').textContent = monthlyRev.toLocaleString();
+}
+</script>
+
+<footer>
+  <p>&copy; 2026 Dub Hujar Ventures LLC dba AgentAngel.io™. All rights reserved. Zero-Slop Telephony Systems.</p>
+</footer>
+
+  <script src="../assets/js/webchat_widget.js" defer></script>
+</body>
+</html>

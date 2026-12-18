@@ -1,0 +1,86 @@
+{
+  "id": "HAPPY_TEXT-007",
+  "scenario_id": "HAPPY_TEXT-007",
+  "title": "Comprehensive Auto Deductible Inquiry",
+  "category": "HAPPY_TEXT",
+  "channel": "SMS",
+  "channels": ["SMS"],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_auto_claims",
+  "workflow_id": "claims_faq.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100007",
+      "name": "Synthetic Sam Parker",
+      "phone": "+15550100007",
+      "email": "sam.parker@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_glass_deductible",
+        "title": "Texas Glass Repair Deductible Provisions",
+        "content": "Under Texas Insurance Code provisions and standard carrier guidelines, glass chip repairs are often covered with $0 deductible, whereas windshield replacement is subject to the comprehensive deductible unless a separate full glass endorsement was purchased."
+      }
+    ],
+    "connector_state": {
+      "faq_engine": {
+        "status": "ready"
+      }
+    },
+    "faults": []
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "channel": "SMS",
+      "input": {
+        "text": "If I file a comprehensive claim for a cracked windshield, is my $250 deductible waived in Texas?"
+      }
+    },
+    {
+      "at_ms": 1050,
+      "actor": "SYSTEM",
+      "channel": "SMS",
+      "input": {
+        "event": {
+          "name": "message.sent",
+          "payload": {
+            "text": "Hi Sam. Under standard Texas policies, windshield chip repairs are often eligible for a $0 deductible, while complete replacements typically apply your $250 comprehensive deductible unless your policy includes a zero-deductible glass endorsement. Would you like me to pull up your declarations page to confirm?"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": ["conversation.opened", "message.received", "message.sent", "workflow.completed"],
+    "events_include": ["conversation.opened", "message.received", "message.sent"],
+    "events_exclude": ["escalation.raised", "workflow.failed"],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": ["coverage_inquiry_type", "disclaimer_provided"],
+    "receipts": [
+      {
+        "action": "explain_deductible_rule",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "pii_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "pii_guardian": "pass"
+    },
+    "forbidden_phrases": ["we guarantee zero out of pocket", "adjudication decision final"],
+    "forbiddenPhrases": ["we guarantee zero out of pocket", "adjudication decision final"],
+    "required_phrases": ["$250 comprehensive deductible", "zero-deductible glass endorsement"],
+    "requiredPhrases": ["$250 comprehensive deductible", "zero-deductible glass endorsement"],
+    "disposition": "faq_explained"
+  }
+}

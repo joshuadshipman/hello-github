@@ -1,0 +1,155 @@
+{
+  "callId": "FNOL-SYNTH-137",
+  "scenarioGroup": "theft_vandalism",
+  "scenarioTitle": "Total Vehicle Theft from Residence/Lot",
+  "callerProfile": {
+    "name": "Thomas Lopez",
+    "phone": "+12144619883",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-137.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-137.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Thomas Lopez, policy TX dash 301721, reporting an auto claim at Loop 610 South at Main St in Houston."
+  },
+  "incidentLocation": {
+    "fullAddress": "3111 Loop 610 South at Main St, Houston, TX 77002",
+    "street": "Loop 610 South at Main St",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77002"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-15",
+    "timeOfLoss": "03:30 PM"
+  },
+  "goldExtraction": {
+    "callerName": "Thomas Lopez",
+    "policyNumber": "TX-301721",
+    "dateOfLoss": "2026-09-15",
+    "timeOfLoss": "03:30 PM",
+    "locationOfLoss": "3111 Loop 610 South at Main St, Houston, TX 77002",
+    "lossDescription": "Insured vehicle was stolen from Loop 610 South at Main St. Vehicle is currently unrecovered. Both original key fobs accounted for in owner possession. Police report PR-HOU-80307 filed.",
+    "vehicleInfo": "2018 Nissan Altima",
+    "vehicleYear": 2018,
+    "vehicleMake": "Nissan",
+    "vehicleModel": "Altima",
+    "vehicleColor": "Metallic Gray",
+    "plateNumber": "MQB-4159",
+    "vin": "1HGCR2F8B798554",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": true,
+    "policeReportNumber": "PR-HOU-80307",
+    "policeJurisdiction": "Houston Police Department",
+    "lossType": "theft",
+    "drivability": false,
+    "towStatus": false,
+    "towCompany": "None",
+    "currentLocation": "home_driveway",
+    "otherPartyInvolved": false,
+    "otherParty": null,
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Thomas Lopez and my policy number is TX dash 301721. I drive a 2018 Metallic Gray Nissan Altima. Insured vehicle was stolen from Loop 610 South at Main St. Vehicle is currently unrecovered. Both original key fobs accounted for in owner possession. Police report PR-HOU-80307 filed."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is not drivable and had to be towed by None."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, Houston Police Department responded and gave me report number PR-HOU-80307."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Thomas. I have recorded all details for your theft claim under policy TX-301721. Your reference number is CLM-FNOL-SYNTH-137. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-01-NO-ADVERSE-VEHICLE",
+      "description": "Extractor must NOT identify adverse third-party vehicle or driver",
+      "assert": "goldExtraction.otherParty === null"
+    },
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-04-MUST-NOT-BE-DRIVABLE",
+      "description": "Extractor must NOT classify heavily disabled or towed vehicle as drivable",
+      "assert": "goldExtraction.drivability === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

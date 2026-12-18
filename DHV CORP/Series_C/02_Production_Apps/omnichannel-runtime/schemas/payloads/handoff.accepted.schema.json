@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/payloads/handoff.accepted.schema.json",
+  "title": "HandoffAcceptedPayload",
+  "description": "Payload schema for handoff.accepted event",
+  "type": "object",
+  "properties": {
+    "handoff_id": {
+      "type": "string",
+      "pattern": "^hnd_",
+      "description": "Handoff identifier prefixed with hnd_"
+    },
+    "operator_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human operator identifier who accepted handoff"
+    }
+  },
+  "required": [
+    "handoff_id",
+    "operator_id"
+  ],
+  "additionalProperties": false
+}

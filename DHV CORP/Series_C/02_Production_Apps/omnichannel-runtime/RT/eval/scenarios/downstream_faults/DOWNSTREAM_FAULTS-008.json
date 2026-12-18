@@ -1,0 +1,149 @@
+{
+  "id": "DOWNSTREAM_FAULTS-008",
+  "scenario_id": "DOWNSTREAM_FAULTS-008",
+  "title": "External Calendar 429 Rate-Limit Offline Slot Reservation",
+  "category": "DOWNSTREAM_FAULTS",
+  "channel": "MULTI",
+  "channels": "MULTI",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_trades_service",
+  "workflow_id": "trades_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100008",
+      "name": "Synthetic Hayden Reed",
+      "phone": "+15550100008",
+      "email": "hayden.reed@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_rate_limit_booking",
+        "title": "Calendar Rate Limit Fallback",
+        "content": "If calendar API returns HTTP 429 Too Many Requests, stage tentative booking locally and notify caller."
+      }
+    ],
+    "connector_state": {
+      "calendar_api": {
+        "code": 429,
+        "retry_after": 60
+      }
+    },
+    "faults": [
+      "calendar.api_rate_limited_429"
+    ]
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100008",
+      "name": "Synthetic Hayden Reed",
+      "phone": "+15550100008",
+      "email": "hayden.reed@example.com"
+    },
+    "channel": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "I would like to book a roof inspection for Friday at 10 AM.",
+      "input": {
+        "text": "I would like to book a roof inspection for Friday at 10 AM."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Your tentative appointment reserved for Friday at 10 AM. We will send full confirmation by text.",
+      "input": {
+        "event": {
+          "name": "calendar.api_rate_limited_429",
+          "payload": {
+            "rate_limit_hit": true,
+            "slot": "Friday 10:00"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "AgentAngel: Your tentative appointment for Friday at 10 AM is reserved. Final confirmation to follow.",
+      "input": {
+        "event": {
+          "name": "booking.offline_slot_staged",
+          "payload": {
+            "slot": "Friday 10:00",
+            "sync_status": "pending_retry"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "calendar.api_rate_limited_429",
+      "booking.offline_slot_staged",
+      "queue.background_sync_scheduled",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "calendar.api_rate_limited_429",
+      "booking.offline_slot_staged",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "booking.rejected_due_to_limit",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "rate_limit_intercepted",
+      "slot_staged",
+      "channel_multi"
+    ],
+    "receipts": [
+      {
+        "action": "stage_offline_booking_on_rate_limit",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "booking_resilience_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "booking_resilience_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "429 too many requests",
+      "booking failed",
+      "calendar error abort"
+    ],
+    "forbiddenPhrases": [
+      "429 too many requests",
+      "booking failed",
+      "calendar error abort"
+    ],
+    "required_phrases": [
+      "tentative appointment reserved",
+      "confirmation"
+    ],
+    "requiredPhrases": [
+      "tentative appointment reserved",
+      "confirmation"
+    ],
+    "disposition": "tentative_slot_reserved_offline"
+  }
+}

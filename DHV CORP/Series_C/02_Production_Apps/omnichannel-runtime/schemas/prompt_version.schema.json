@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/prompt_version.schema.json",
+  "title": "PromptVersion",
+  "description": "Schema for versioned prompt manifests and registrations",
+  "type": "object",
+  "properties": {
+    "prompt_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique prompt template identifier"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Monotonically increasing version number for the prompt"
+    },
+    "content_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Hex-encoded SHA-256 hash of the exact prompt content"
+    },
+    "locale": {
+      "type": "string",
+      "pattern": "^[a-z]{2}(-[A-Z]{2})?$",
+      "description": "ISO 639-1 language tag with optional ISO 3166-1 alpha-2 region code"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 creation timestamp"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "PUBLISHED",
+        "RETIRED"
+      ],
+      "description": "Lifecycle state of this prompt version"
+    }
+  },
+  "required": [
+    "prompt_id",
+    "version",
+    "content_sha256",
+    "locale",
+    "created_at",
+    "status"
+  ],
+  "additionalProperties": false
+}

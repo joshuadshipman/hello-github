@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/payloads/action.succeeded.schema.json",
+  "title": "ActionSucceededPayload",
+  "description": "Payload schema for action.succeeded event",
+  "type": "object",
+  "properties": {
+    "action_id": {
+      "type": "string",
+      "pattern": "^act_",
+      "description": "Action identifier prefixed with act_"
+    },
+    "receipt_id": {
+      "type": "string",
+      "pattern": "^rcp_",
+      "description": "Receipt identifier prefixed with rcp_"
+    }
+  },
+  "required": [
+    "action_id",
+    "receipt_id"
+  ],
+  "additionalProperties": false
+}

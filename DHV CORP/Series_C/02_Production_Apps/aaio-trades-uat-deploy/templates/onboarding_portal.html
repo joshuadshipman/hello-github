@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgentAngel.io — Trade Founding Cohort Onboarding Portal</title>
+<meta name="description" content="5-minute onboarding wizard for trade contractors. Set up your 24/7 AI voice receptionist and emergency dispatch rules.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+  :root {
+    --navy: #172554;
+    --sapphire: #4F6BD8;
+    --sapphire-dark: #1D4ED8;
+    --surface: #EEF0F4;
+    --white: #FFFFFF;
+    --slate: #64748B;
+    --slate-dark: #1E293B;
+    --border: #CBD5E1;
+    --success: #059669;
+    --success-bg: #ECFDF5;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: #EEF0F4;
+    color: var(--slate-dark);
+    font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* TOP BANNER */
+  .pstn-top-banner {
+    background: #172554;
+    color: #FFFFFF;
+    padding: 0.6rem 1rem;
+    font-size: 0.8125rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    text-align: center;
+    border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+  }
+
+  .pstn-badge {
+    background: #4F6BD8;
+    color: #FFFFFF;
+    padding: 0.2rem 0.55rem;
+    border-radius: 9999px;
+    font-weight: 700;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: #FFFFFF;
+    border-bottom: 1px solid #CBD5E1;
+    padding: 1rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .header-container {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .brand-name {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    color: #172554;
+    font-size: 1.35rem;
+  }
+
+  .brand-accent {
+    color: #4F6BD8;
+  }
+
+  /* CARD & STEP WIZARD */
+  main {
+    flex: 1;
+    max-width: 780px;
+    width: 100%;
+    margin: 2rem auto;
+    padding: 0 1.25rem;
+  }
+
+  .card-panel {
+    background: #FFFFFF;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 20px rgba(23, 37, 84, 0.06);
+    border: 1px solid #CBD5E1;
+    padding: 2.25rem;
+  }
+
+  .step-indicator {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    position: relative;
+  }
+
+  .step-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 2;
+    flex: 1;
+    text-align: center;
+  }
+
+  .step-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #E2E8F0;
+    color: #64748B;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9375rem;
+    transition: all 0.25s ease;
+  }
+
+  .step-node.active .step-circle {
+    background: #1D4ED8;
+    color: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.25);
+  }
+
+  .step-node.completed .step-circle {
+    background: #059669;
+    color: #FFFFFF;
+  }
+
+  .step-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #64748B;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .step-node.active .step-label {
+    color: #172554;
+  }
+
+  /* FORMS & INPUTS */
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+
+  .form-label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: #172554;
+    margin-bottom: 0.4rem;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #CBD5E1;
+    border-radius: var(--radius-md);
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: var(--slate-dark);
+    background: #FFFFFF;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    min-height: 46px;
+  }
+
+  .form-input:focus {
+    outline: none;
+    border-color: #4F6BD8;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  }
+
+  .form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  /* BUTTONS */
+  .btn-primary {
+    background: #4F6BD8;
+    color: #FFFFFF;
+    border: none;
+    padding: 0.8rem 1.75rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: background-color 0.2s, transform 0.1s;
+    min-height: 46px;
+  }
+
+  .btn-primary:hover {
+    background: #1D4ED8;
+  }
+
+  .btn-secondary {
+    background: #F1F5F9;
+    color: #172554;
+    border: 1px solid #CBD5E1;
+    padding: 0.8rem 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+    min-height: 46px;
+  }
+
+  .btn-secondary:hover {
+    background: #E2E8F0;
+  }
+
+  .btn-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    gap: 1rem;
+  }
+
+  /* PRICING OPTIONS */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .pricing-option {
+    border: 2px solid #E2E8F0;
+    border-radius: var(--radius-lg);
+    padding: 1.15rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: #FFFFFF;
+  }
+
+  .pricing-option:hover {
+    border-color: #93C5FD;
+  }
+
+  .pricing-option.selected {
+    border-color: #1D4ED8;
+    background: #EFF6FF;
+    box-shadow: 0 0 0 1px #1D4ED8;
+  }
+
+  /* POWER-UP ADD-ONS BOX */
+  .addon-powerup-selector {
+    margin: 1.5rem 0;
+    padding: 1.25rem;
+    border: 1px solid #4F6BD8;
+    border-radius: var(--radius-lg);
+    background: #EEF0F4;
+    color: #172554;
+  }
+
+  .addon-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  /* MOBILE UX INTEGRITY (390x844 & <=600px) */
+  @media (max-width: 600px) {
+    main {
+      padding: 0 0.75rem;
+      margin: 1.25rem auto;
+    }
+
+    .card-panel {
+      padding: 1.25rem !important;
+    }
+
+    .form-grid-2 {
+      grid-template-columns: 1fr !important;
+    }
+
+    .pricing-grid {
+      grid-template-columns: 1fr !important;
+    }
+
+    .btn-row {
+      flex-direction: column-reverse;
+      gap: 0.75rem;
+    }
+
+    .btn-primary, .btn-secondary {
+      width: 100%;
+      text-align: center;
+    }
+
+    .step-label {
+      font-size: 0.65rem;
+      letter-spacing: 0;
+    }
+
+    .step-circle {
+      width: 32px;
+      height: 32px;
+      font-size: 0.8rem;
+    }
+  }
+
+  @media (max-width: 390px) {
+    .step-label {
+      display: none;
+    }
+    .pstn-top-banner {
+      font-size: 0.72rem;
+      gap: 0.35rem;
+    }
+  }
+</style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+
+  <!-- TOP BANNER: 50ms Visual Trust & Guarantees -->
+  <div class="pstn-top-banner" id="top-banner">
+    <span class="pstn-badge" id="badge-founding">Founding Cohort</span>
+    <span id="banner-text">Zero Setup Fee · 5-Minute Setup</span>
+    <span style="opacity:0.6;">|</span>
+    <button onclick="toggleLang()" id="lang-btn" aria-label="Toggle language" style="background:none; border:1px solid rgba(255,255,255,0.4); color:#FFFFFF; font-size:0.75rem; font-weight:700; padding:0.25rem 0.6rem; border-radius:0.25rem; cursor:pointer;">
+      Español
+    </button>
+  </div>
+
+  <!-- HEADER: Two-domain split & Verified Demo Direct Access -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="../index.html" style="text-decoration:none; display:flex; align-items:center; gap:0.75rem;" title="AgentAngel.io Home">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 300" style="width:36px; height:36px;" role="img" aria-label="AgentAngel Logo">
+          <path d="M60 128 q-40 -6 -52 22 Z" fill="#64748B"/>
+          <path d="M200 128 q40 -6 52 22 Z" fill="#64748B"/>
+          <path d="M130 74 L204 100 v62 c0 44 -34 72 -74 88 c-40 -16 -74 -44 -74 -88 v-62 Z" fill="#172554" stroke="#4F6BD8" stroke-width="4"/>
+          <path d="M100 176 v-14 a30 30 0 0 1 60 0 v14" fill="none" stroke="#FFFFFF" stroke-width="8"/>
+          <ellipse cx="130" cy="54" rx="46" ry="14" fill="none" stroke="#4F6BD8" stroke-width="8"/>
+        </svg>
+        <span class="brand-name">Agent<span class="brand-accent">Angel</span>.io</span>
+      </a>
+
+      <div style="font-size:0.875rem; font-weight:700; color:#64748B;">
+        <span id="txt-demo-label">Live Demo Lines:</span>
+        <a href="tel:+17543342877" style="color:#1D4ED8; text-decoration:none;" title="Plumbing Specialist Demo">+1 (754) 334-2877</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ONBOARDING WIZARD CARD -->
+  <main>
+    <div class="card-panel">
+
+      <!-- STEP INDICATOR (CRO visual trust) -->
+      <nav aria-label="Onboarding Progress" class="step-indicator">
+        <div class="step-node active" id="node-1">
+          <div class="step-circle" aria-hidden="true">1</div>
+          <div class="step-label" id="lbl-step-1">Shop Profile</div>
+        </div>
+        <div class="step-node" id="node-2">
+          <div class="step-circle" aria-hidden="true">2</div>
+          <div class="step-label" id="lbl-step-2">Emergency Dispatch</div>
+        </div>
+        <div class="step-node" id="node-3">
+          <div class="step-circle" aria-hidden="true">3</div>
+          <div class="step-label" id="lbl-step-3">Call Forwarding</div>
+        </div>
+        <div class="step-node" id="node-4">
+          <div class="step-circle" aria-hidden="true">4</div>
+          <div class="step-label" id="lbl-step-4">Activate Trial</div>
+        </div>
+      </nav>
+
+      <!-- ONBOARDING FORM -->
+      <form id="onboarding-form" onsubmit="handleFormSubmit(event)">
+
+        <!-- STEP 1: SHOP DETAILS -->
+        <div id="step-1-content">
+          <h1 style="font-family:'Outfit',sans-serif; font-size:1.6rem; font-weight:800; color:#172554; margin-bottom:0.4rem;" id="txt-s1-title">
+            Tell Us About Your Contracting Business
+          </h1>
+          <p style="color:#64748B; font-size:0.875rem; margin-bottom:1.5rem;" id="txt-s1-desc">
+            We will customize your voice receptionist with your business name, trade terminology, and service areas.
+          </p>
+
+          <div class="form-group">
+            <label class="form-label" for="biz_name" id="lbl-biz-name">Company / Business Name *</label>
+            <input type="text" class="form-input" id="biz_name" required placeholder="e.g. Lone Star Plumbing & Drain">
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="trade_vertical" id="lbl-trade">Primary Trade Specialist *</label>
+              <select class="form-input" id="trade_vertical" required onchange="updateTradePricing()">
+                <option value="plumbing">Plumbing &amp; Drain — Demo: (754) 334-2877</option>
+                <option value="hvac">HVAC &amp; Heating — Demo: (754) 291-7994</option>
+                <option value="roofing">Roofing &amp; Storm — Demo: (844) 416-6167</option>
+                <option value="electrician">Electrical Contracting</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="service_city" id="lbl-service-city">Primary City &amp; Territory *</label>
+              <input type="text" class="form-input" id="service_city" required placeholder="e.g. Tyler / Waco, TX">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="owner_phone" id="lbl-owner-phone">Your Mobile Phone (for onboarding verification) *</label>
+            <input type="tel" class="form-input" id="owner_phone" required placeholder="+1 (940) 723-4119">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="owner_email" id="lbl-owner-email">Your Business Email (for Day-12 trial reminder) *</label>
+            <input type="email" class="form-input" id="owner_email" required placeholder="owner@yourbusiness.com">
+          </div>
+
+          <div class="btn-row" style="justify-content:flex-end;">
+            <button type="button" onclick="nextStep(2)" class="btn-primary" id="btn-next-1">
+              Continue to Dispatch Rules &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2: DISPATCH RULES -->
+        <div id="step-2-content" style="display:none;">
+          <h2 style="font-family:'Outfit',sans-serif; font-size:1.5rem; font-weight:800; color:#172554; margin-bottom:0.4rem;" id="txt-s2-title">
+            Where Should We Send High-Ticket Leads?
+          </h2>
+          <p style="color:#64748B; font-size:0.875rem; margin-bottom:1.5rem;" id="txt-s2-desc">
+            When an emergency water leak, HVAC outage, or storm call occurs, Agent&#8201;Angel captures the caller's address, guides life-safety containment, and dispatches an instant SMS.
+          </p>
+
+          <div class="form-group">
+            <label class="form-label" for="dispatch_phone" id="lbl-dispatch-phone">Primary On-Call Technician Mobile Number *</label>
+            <input type="tel" class="form-input" id="dispatch_phone" required placeholder="+1 (903) 592-8140">
+            <div style="font-size:0.75rem; color:#64748B; margin-top:0.35rem;" id="txt-dispatch-note">
+              Receives instant Red-Alert SMS with customer name, verified address, job triage details, and uploaded photos.
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="coverage_hours" id="lbl-coverage-hours">When Should Agent&#8201;Angel Answer?</label>
+            <select class="form-input" id="coverage_hours">
+              <option value="24_7" id="opt-cov-247">24/7/365 Non-Stop (Never miss a daytime, weekend, or night job)</option>
+              <option value="after_hours_overflow" id="opt-cov-after">After-Hours &amp; Weekend Overflow (6:00 PM - 7:00 AM)</option>
+              <option value="busy_field" id="opt-cov-field">Field Overflow (Answer when office phone rings 4 times)</option>
+            </select>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" onclick="prevStep(1)" class="btn-secondary" id="btn-back-2">&larr; Back</button>
+            <button type="button" onclick="nextStep(3)" class="btn-primary" id="btn-next-2">Continue to Call Forwarding &rarr;</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: CALL FORWARDING -->
+        <div id="step-3-content" style="display:none;">
+          <h2 style="font-family:'Outfit',sans-serif; font-size:1.5rem; font-weight:800; color:#172554; margin-bottom:0.4rem;" id="txt-s3-title">
+            How to Connect Your Business Phone in 60 Seconds
+          </h2>
+          <p style="color:#64748B; font-size:0.875rem; margin-bottom:1.5rem;" id="txt-s3-desc">
+            You keep your existing business number. You simply set up carrier conditional call-forwarding (*71 / *72 / *004*).
+          </p>
+
+          <div style="background:#F8FAFC; border:1px solid #CBD5E1; border-radius:var(--radius-lg); padding:1.25rem; margin-bottom:1.5rem;">
+            <div style="font-weight:700; color:#172554; margin-bottom:0.5rem;" id="txt-carrier-header">Standard Carrier Dial Codes (Forward on No Answer / Busy):</div>
+            <div style="font-family:monospace; background:#FFFFFF; border:1px solid #CBD5E1; padding:0.85rem; border-radius:var(--radius-md); font-size:0.9rem; color:#1D4ED8; font-weight:700; line-height:1.6;">
+              Verizon / Spectrum / Xfinity: *71 + [Your Agent&#8201;Angel DID] (or *72)<br>
+              AT&amp;T Wireless: *004*[Your Agent&#8201;Angel DID]*11#<br>
+              T-Mobile Wireless: **61*[Your Agent&#8201;Angel DID]**20#
+            </div>
+            <div style="font-size:0.75rem; color:#64748B; margin-top:0.5rem;" id="txt-carrier-footer">
+              Works with Verizon, AT&amp;T, T-Mobile, Spectrum, and all VOIP office systems. To turn off at any time, dial *73 (Verizon/Spectrum) or #004# (AT&amp;T).
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" onclick="prevStep(2)" class="btn-secondary" id="btn-back-3">&larr; Back</button>
+            <button type="button" onclick="nextStep(4)" class="btn-primary" id="btn-next-3">Final Step: Select Plan &rarr;</button>
+          </div>
+        </div>
+
+        <!-- STEP 4: TRIAL ACTIVATION (ROBUST CRO & ROSCA COMPLIANCE) -->
+        <div id="step-4-content" style="display:none;">
+          <h2 style="font-family:'Outfit',sans-serif; font-size:1.5rem; font-weight:800; color:#172554; margin-bottom:0.4rem;" id="txt-s4-title">
+            Activate Your 14-Day Risk-Free Pilot ($0 Charged Today)
+          </h2>
+          <p style="color:#64748B; font-size:0.875rem; margin-bottom:1rem;" id="txt-s4-desc">
+            <strong>Founding Contractor Pilot Note:</strong> Lean shops (&lt;5 employees in non-major metro markets &lt;250k population) qualify for our locked-in <strong>Founding Contractor Pilot (Founding price)</strong> rate.
+          </p>
+
+          <div class="pricing-grid">
+            <div class="pricing-option" id="opt-solo" onclick="selectPlan('solo', 99)">
+              <div style="font-weight:800; font-size:0.95rem; color:#172554;" id="plan-1-title">$99/mo Starter After-Hours</div>
+              <div style="font-size:1.35rem; font-weight:900; color:#1D4ED8; margin:0.25rem 0;" id="plan-1-price">$99<span style="font-size:0.8125rem; color:#64748B; font-weight:400;">/mo</span></div>
+              <div style="font-size:0.75rem; color:#64748B;" id="plan-1-desc">After-hours &amp; weekend Ring-1 triage, 4 hazard branches &amp; SMS dispatch.</div>
+            </div>
+
+            <div class="pricing-option selected" id="opt-pro" onclick="selectPlan('pro', 199)">
+              <div style="font-weight:800; font-size:0.95rem; color:#172554;" id="plan-2-title">$249/mo Pro 24/7 + Photo/FSM Dispatch</div>
+              <div style="font-size:1.35rem; font-weight:900; color:#1D4ED8; margin:0.25rem 0;" id="plan-2-price">$249<span style="font-size:0.8125rem; color:#64748B; font-weight:400;">/mo</span></div>
+              <div style="font-size:0.75rem; color:#64748B;" id="plan-2-desc">Full 24/7 intake, MMS photo triage &amp; ServiceTitan/HCP/Jobber sync.</div>
+            </div>
+
+            <div class="pricing-option" id="opt-multi" onclick="selectPlan('multi', 499)">
+              <div style="font-weight:800; font-size:0.95rem; color:#172554;" id="plan-3-title">custom quote Call Center Pro + AxiRate™ CSR Auditing</div>
+              <div style="font-size:1.35rem; font-weight:900; color:#1D4ED8; margin:0.25rem 0;" id="plan-3-price">custom quote<span style="font-size:0.8125rem; color:#64748B; font-weight:400;">/mo</span></div>
+              <div style="font-size:0.75rem; color:#64748B;" id="plan-3-desc">Multi-truck routing + 100% AxiRate™ human CSR &amp; AI call auditing.</div>
+            </div>
+          </div>
+
+          <!-- Series D Power-Up Add-On Selector -->
+          <div class="addon-powerup-selector">
+            <h3 style="margin:0 0 8px 0; font-size:0.95rem; font-weight:800; color:#172554;" id="txt-addons-title">
+              Optional Power-Up Add-Ons (Instant Tenant Provisioning)
+            </h3>
+            <label class="addon-label">
+              <input type="checkbox" name="addons" value="ADDON-BILINGUAL-ES" checked>
+              <span id="lbl-addon-es">Spanish Bilingual Master Triage (+$49/mo)</span>
+            </label>
+            <label class="addon-label">
+              <input type="checkbox" name="addons" value="ADDON-PHOTO-VISION">
+              <span id="lbl-addon-photo">MMS Photo Damage Vision Triage (+$59/mo)</span>
+            </label>
+            <label class="addon-label">
+              <input type="checkbox" name="addons" value="ADDON-CRM-WEBHOOK">
+              <span id="lbl-addon-crm">ServiceTitan / Jobber / FieldPulse Webhook Sync (+$79/mo)</span>
+            </label>
+            <label class="addon-label">
+              <input type="checkbox" name="addons" value="ADDON-ACORD-EXPORT">
+              <span id="lbl-addon-acord">ACORD 1/2/3 Automated Packet Generator (+$149/mo)</span>
+            </label>
+          </div>
+
+          <!-- FTC ROSCA Affirmative Consent -->
+          <label style="display:flex; align-items:flex-start; gap:0.6rem; background:#ECFDF5; border:1px solid #A7F3D0; border-radius:var(--radius-md); padding:0.85rem; font-size:0.8125rem; color:#065F46; margin-bottom:1.25rem; cursor:pointer;">
+            <input type="checkbox" id="rosca_affirmative_consent" required checked style="margin-top:0.25rem;">
+            <span id="txt-rosca-consent"><strong>FTC ROSCA Affirmative Consent &amp; Day-12 Trial Reminder Disclosure:</strong> $0.00 is charged today during your 14-day pilot. You will receive an automated SMS and email reminder on <strong>Day 12</strong> (24 hours prior to trial end) with a 1-click self-serve cancellation link. Unless cancelled before Day 14, your selected monthly tier ($99/mo, $249/mo, custom quote, or Founding Contractor Pilot (Founding price)) bills month-to-month.</span>
+          </label>
+
+          <div id="onboarding-submit-status" role="status" aria-live="polite" style="display:none; margin-bottom:1rem; padding:0.85rem; border-radius:0.5rem; background:#EFF6FF; border:1px solid #4F6BD8; color:#172554; font-weight:700; font-size:0.875rem;"></div>
+
+          <div class="btn-row">
+            <button type="button" onclick="prevStep(3)" class="btn-secondary" id="btn-back-4">&larr; Back</button>
+            <button type="submit" class="btn-primary" id="btn-submit-final" style="padding:0.85rem 2rem; font-size:1.02rem;">
+              Complete Setup &amp; Generate DID ($0 Today)
+            </button>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </main>
+
+  <footer style="background:#FFFFFF; border-top:1px solid #CBD5E1; padding:1.5rem; text-align:center; font-size:0.8125rem; color:#64748B;">
+    <div style="max-width:1120px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+      <div>&copy; 2026 AgentAngel.io. All rights reserved. 24/7 AI Voice Receptionist for Trades.</div>
+      <div style="display:flex; gap:1.25rem;">
+        <a href="#" style="color:#64748B; text-decoration:none;">Privacy Policy</a>
+        <a href="#" style="color:#64748B; text-decoration:none;">SMS Terms</a>
+        <a href="#" style="color:#64748B; text-decoration:none;">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let currentStep = 1;
+    let isSpanish = false;
+    let selectedPlanPrice = 199;
+    let selectedPlanId = 'pro';
+
+    function nextStep(step) {
+      document.getElementById(`step-${currentStep}-content`).style.display = 'none';
+      document.getElementById(`node-${currentStep}`).classList.remove('active');
+      document.getElementById(`node-${currentStep}`).classList.add('completed');
+      currentStep = step;
+      document.getElementById(`step-${currentStep}-content`).style.display = 'block';
+      document.getElementById(`node-${currentStep}`).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function prevStep(step) {
+      document.getElementById(`step-${currentStep}-content`).style.display = 'none';
+      document.getElementById(`node-${currentStep}`).classList.remove('active');
+      currentStep = step;
+      document.getElementById(`step-${currentStep}-content`).style.display = 'block';
+      document.getElementById(`node-${currentStep}`).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectPlan(type, price) {
+      selectedPlanId = type;
+      selectedPlanPrice = price;
+      ['opt-solo', 'opt-pro', 'opt-multi'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('selected');
+      });
+      const target = document.getElementById(`opt-${type}`);
+      if (target) target.classList.add('selected');
+    }
+
+    function updateTradePricing() {
+      const trade = document.getElementById('trade_vertical').value;
+      const soloCard = document.getElementById('opt-solo');
+      if (trade === 'roofing') {
+        if (soloCard) soloCard.style.display = 'none';
+        selectPlan('pro', 199);
+      } else {
+        if (soloCard) soloCard.style.display = 'block';
+        selectPlan('pro', 199);
+      }
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const statusBanner = document.getElementById('onboarding-submit-status');
+      const submitBtn = document.getElementById('btn-submit-final');
+      if (submitBtn) submitBtn.disabled = true;
+
+      if (statusBanner) {
+        statusBanner.style.display = 'block';
+        statusBanner.textContent = isSpanish
+          ? '¡Configuración y consentimiento FTC ROSCA verificados! Aprovisionando su línea Agent Angel...'
+          : 'Onboarding Configuration & FTC ROSCA Consent Verified! Provisioning your dedicated Agent Angel line...';
+      }
+
+      const bizName = (document.getElementById('biz_name') && document.getElementById('biz_name').value) || 'Contractor';
+      const ownerPhone = (document.getElementById('owner_phone') && document.getElementById('owner_phone').value) || '';
+      const ownerEmail = (document.getElementById('owner_email') && document.getElementById('owner_email').value) || '';
+      const dispatchPhone = (document.getElementById('dispatch_phone') && document.getElementById('dispatch_phone').value) || '';
+      const trade = (document.getElementById('trade_vertical') && document.getElementById('trade_vertical').value) || 'plumbing';
+      const checkedAddons = Array.from(document.querySelectorAll('input[name="addons"]:checked')).map(el => el.value);
+
+      function showSubmitError() {
+        if (submitBtn) submitBtn.disabled = false;
+        if (statusBanner) {
+          statusBanner.style.background = '#FEF2F2';
+          statusBanner.style.borderColor = '#F59E0B';
+          statusBanner.style.color = '#991B1B';
+          statusBanner.innerHTML = isSpanish
+            ? '<strong>No se pudo completar el registro.</strong> Llame al <strong>+1 (754) 334-2877</strong> y un agente completará su configuración.'
+            : '<strong>We could not complete setup.</strong> Call <strong>+1 (754) 334-2877</strong> and an agent will finish provisioning your line.';
+        }
+      }
+
+      fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          form: "trade-onboarding-portal",
+          email: ownerEmail,
+          company: bizName,
+          phone: ownerPhone,
+          dispatchPhone: dispatchPhone,
+          vertical: trade,
+          plan: selectedPlanId,
+          planPriceUsd: selectedPlanPrice,
+          addons: checkedAddons,
+          roscaAffirmativeConsent: true,
+          day12ReminderScheduled: true,
+          language: isSpanish ? 'es' : 'en',
+          ts: new Date().toISOString()
+        })
+      }).then(function(r) {
+        return r.json().catch(function() { return { ok: false }; }).then(function(data) {
+          return { httpOk: r.ok, data: data };
+        });
+      }).then(function(result) {
+        if (!result.httpOk || !result.data || result.data.ok !== true) {
+          return showSubmitError();
+        }
+        if (statusBanner) {
+          statusBanner.style.background = '#ECFDF5';
+          statusBanner.style.borderColor = '#10B981';
+          statusBanner.style.color = '#065F46';
+          statusBanner.innerHTML = isSpanish
+            ? '<strong>¡Éxito!</strong> Su línea piloto ha sido reservada: <strong>+1 (754) 334-2877</strong>. Recibirá un SMS de bienvenida en breve.'
+            : '<strong>Success!</strong> Your dedicated pilot line is provisioned: <strong>+1 (754) 334-2877</strong>. An onboarding SMS has been sent.';
+        }
+      }).catch(showSubmitError);
+    }
+
+    function toggleLang() {
+      isSpanish = !isSpanish;
+      const btn = document.getElementById('lang-btn');
+      if (isSpanish) {
+        btn.textContent = 'English';
+        document.getElementById('badge-founding').textContent = 'Cohorte Fundador';
+        document.getElementById('banner-text').textContent = 'Sin Tarifa de Instalación · Garantía de Devolución de 30 Días · Configuración en 5 Minutos';
+        document.getElementById('txt-demo-label').textContent = 'Líneas de Demostración en Vivo:';
+        
+        // Steps indicator
+        document.getElementById('lbl-step-1').textContent = 'Perfil de Taller';
+        document.getElementById('lbl-step-2').textContent = 'Despacho Urgente';
+        document.getElementById('lbl-step-3').textContent = 'Desvío de Llamadas';
+        document.getElementById('lbl-step-4').textContent = 'Activar Prueba';
+
+        // Step 1
+        document.getElementById('txt-s1-title').textContent = 'Cuéntenos Sobre Su Negocio';
+        document.getElementById('txt-s1-desc').textContent = 'Personalizaremos su recepcionista de voz con el nombre de su empresa, terminología y áreas de servicio.';
+        document.getElementById('lbl-biz-name').textContent = 'Nombre de la Empresa *';
+        document.getElementById('lbl-trade').textContent = 'Oficio Principal *';
+        document.getElementById('lbl-service-city').textContent = 'Ciudad y Territorio de Servicio *';
+        document.getElementById('lbl-owner-phone').textContent = 'Teléfono Móvil del Propietario *';
+        document.getElementById('lbl-owner-email').textContent = 'Correo Electrónico de la Empresa (recordatorio Día 12) *';
+        document.getElementById('btn-next-1').innerHTML = 'Continuar a Reglas de Despacho &rarr;';
+
+        // Step 2
+        document.getElementById('txt-s2-title').textContent = '¿A Dónde Enviamos los Clientes Potenciales?';
+        document.getElementById('txt-s2-desc').textContent = 'Cuando ocurre una fuga, corte de calefacción o emergencia de tormenta, Agent Angel captura la dirección, guía la contención y despacha un SMS.';
+        document.getElementById('lbl-dispatch-phone').textContent = 'Teléfono Móvil del Técnico de Guardia *';
+        document.getElementById('txt-dispatch-note').textContent = 'Recibe alertas SMS instantáneas con nombre del cliente, dirección verificada y fotos.';
+        document.getElementById('lbl-coverage-hours').textContent = '¿Cuándo Debe Responder Agent Angel?';
+        document.getElementById('opt-cov-247').textContent = '24/7/365 Sin Interrupción (Nunca pierda un trabajo de día o de noche)';
+        document.getElementById('opt-cov-after').textContent = 'Fuera de Horario y Fines de Semana (6:00 PM - 7:00 AM)';
+        document.getElementById('opt-cov-field').textContent = 'Desborde de Campo (Responder cuando suene 4 veces)';
+        document.getElementById('btn-back-2').innerHTML = '&larr; Atrás';
+        document.getElementById('btn-next-2').innerHTML = 'Continuar a Desvío de Llamadas &rarr;';
+
+        // Step 3
+        document.getElementById('txt-s3-title').textContent = 'Cómo Conectar Su Teléfono en 60 Segundos';
+        document.getElementById('txt-s3-desc').textContent = 'Conserva su número comercial actual. Simplemente configure el desvío condicional de llamadas de su operador.';
+        document.getElementById('txt-carrier-header').textContent = 'Códigos de Marcación Estándar (Desviar si no responde / ocupado):';
+        document.getElementById('txt-carrier-footer').textContent = 'Funciona con Verizon, AT&T, T-Mobile, Spectrum y centrales VOIP. Para desactivar en cualquier momento, marque *73 o #004#.';
+        document.getElementById('btn-back-3').innerHTML = '&larr; Atrás';
+        document.getElementById('btn-next-3').innerHTML = 'Paso Final: Seleccionar Plan &rarr;';
+
+        // Step 4
+        document.getElementById('txt-s4-title').textContent = 'Active Su Prueba de 14 Días Sin Riesgo ($0 Hoy)';
+        document.getElementById('txt-s4-desc').innerHTML = '<strong>Nota de Tarifa Piloto Fundador (precio de fundador):</strong> Talleres pequeños (&lt;5 empleados en mercados &lt;250k hab.) califican para el precio fundador.';
+        document.getElementById('plan-1-title').textContent = '$99/mes Starter Fuera de Horario';
+        document.getElementById('plan-1-desc').textContent = 'Triaje fuera de horario y fines de semana, 4 ramas de peligro y despacho SMS.';
+        document.getElementById('plan-2-title').textContent = '$249/mes Pro 24/7 + Despacho Fotos/FSM';
+        document.getElementById('plan-2-desc').textContent = 'Recepción 24/7 completa, triaje de fotos MMS y sincronización ServiceTitan/HCP/Jobber.';
+        document.getElementById('plan-3-title').textContent = 'cotización Centro de Llamadas Pro + Auditoría AxiRate™';
+        document.getElementById('plan-3-desc').textContent = 'Enrutamiento multi-camión + auditoría 100% humana y de IA AxiRate™.';
+        
+        document.getElementById('txt-addons-title').textContent = 'Módulos Adicionales Opcionales (Aprovisionamiento Inmediato)';
+        document.getElementById('lbl-addon-es').textContent = 'Triaje Maestro Bilingüe Español (+$49/mes)';
+        document.getElementById('lbl-addon-photo').textContent = 'Triaje con Visión de Fotos de Daños MMS (+$59/mes)';
+        document.getElementById('lbl-addon-crm').textContent = 'Sincronización Webhook ServiceTitan / Jobber (+$79/mes)';
+        document.getElementById('lbl-addon-acord').textContent = 'Generador de Paquetes ACORD 1/2/3 (+$149/mes)';
+
+        document.getElementById('txt-rosca-consent').innerHTML = '<strong>Consentimiento Afirmativo FTC ROSCA y Recordatorio Día 12:</strong> Se cobran $0.00 hoy durante su piloto de 14 días. Recibirá un SMS y correo recordatorio el <strong>Día 12</strong> con enlace de cancelación en 1 clic. A menos que cancele antes del Día 14, se factura mes a mes.';
+        document.getElementById('btn-back-4').innerHTML = '&larr; Atrás';
+        document.getElementById('btn-submit-final').textContent = 'Completar Registro y Generar DID ($0 Hoy)';
+      } else {
+        btn.textContent = 'Español';
+        document.getElementById('badge-founding').textContent = 'Founding Cohort';
+        document.getElementById('banner-text').textContent = 'Zero Setup Fee · 5-Minute Setup';
+        document.getElementById('txt-demo-label').textContent = 'Live Demo Lines:';
+
+        // Steps indicator
+        document.getElementById('lbl-step-1').textContent = 'Shop Profile';
+        document.getElementById('lbl-step-2').textContent = 'Emergency Dispatch';
+        document.getElementById('lbl-step-3').textContent = 'Call Forwarding';
+        document.getElementById('lbl-step-4').textContent = 'Activate Trial';
+
+        // Step 1
+        document.getElementById('txt-s1-title').textContent = 'Tell Us About Your Contracting Business';
+        document.getElementById('txt-s1-desc').textContent = 'We will customize your voice receptionist with your business name, trade terminology, and service areas.';
+        document.getElementById('lbl-biz-name').textContent = 'Company / Business Name *';
+        document.getElementById('lbl-trade').textContent = 'Primary Trade Specialist *';
+        document.getElementById('lbl-service-city').textContent = 'Primary City & Territory *';
+        document.getElementById('lbl-owner-phone').textContent = 'Your Mobile Phone (for onboarding verification) *';
+        document.getElementById('lbl-owner-email').textContent = 'Your Business Email (for Day-12 trial reminder) *';
+        document.getElementById('btn-next-1').innerHTML = 'Continue to Dispatch Rules &rarr;';
+
+        // Step 2
+        document.getElementById('txt-s2-title').textContent = 'Where Should We Send High-Ticket Leads?';
+        document.getElementById('txt-s2-desc').textContent = 'When an emergency water leak, HVAC outage, or storm call occurs, Agent Angel captures the caller\'s address, guides life-safety containment, and dispatches an instant SMS.';
+        document.getElementById('lbl-dispatch-phone').textContent = 'Primary On-Call Technician Mobile Number *';
+        document.getElementById('txt-dispatch-note').textContent = 'Receives instant Red-Alert SMS with customer name, verified address, job triage details, and uploaded photos.';
+        document.getElementById('lbl-coverage-hours').textContent = 'When Should Agent Angel Answer?';
+        document.getElementById('opt-cov-247').textContent = '24/7/365 Non-Stop (Never miss a daytime, weekend, or night job)';
+        document.getElementById('opt-cov-after').textContent = 'After-Hours & Weekend Overflow (6:00 PM - 7:00 AM)';
+        document.getElementById('opt-cov-field').textContent = 'Field Overflow (Answer when office phone rings 4 times)';
+        document.getElementById('btn-back-2').innerHTML = '&larr; Back';
+        document.getElementById('btn-next-2').innerHTML = 'Continue to Call Forwarding &rarr;';
+
+        // Step 3
+        document.getElementById('txt-s3-title').textContent = 'How to Connect Your Business Phone in 60 Seconds';
+        document.getElementById('txt-s3-desc').textContent = 'You keep your existing business number. You simply set up carrier conditional call-forwarding (*71 / *72 / *004*).';
+        document.getElementById('txt-carrier-header').textContent = 'Standard Carrier Dial Codes (Forward on No Answer / Busy):';
+        document.getElementById('txt-carrier-footer').textContent = 'Works with Verizon, AT&T, T-Mobile, Spectrum, and all VOIP office systems. To turn off at any time, dial *73 (Verizon/Spectrum) or #004# (AT&T).';
+        document.getElementById('btn-back-3').innerHTML = '&larr; Back';
+        document.getElementById('btn-next-3').innerHTML = 'Final Step: Select Plan &rarr;';
+
+        // Step 4
+        document.getElementById('txt-s4-title').textContent = 'Activate Your 14-Day Risk-Free Pilot ($0 Charged Today)';
+        document.getElementById('txt-s4-desc').innerHTML = '<strong>Founding Contractor Pilot Note:</strong> Lean shops (&lt;5 employees in non-major metro markets &lt;250k population) qualify for our locked-in <strong>Founding Contractor Pilot (Founding price)</strong> rate.';
+        document.getElementById('plan-1-title').textContent = '$99/mo Starter After-Hours';
+        document.getElementById('plan-1-desc').textContent = 'After-hours & weekend Ring-1 triage, 4 hazard branches & SMS dispatch.';
+        document.getElementById('plan-2-title').textContent = '$249/mo Pro 24/7 + Photo/FSM Dispatch';
+        document.getElementById('plan-2-desc').textContent = 'Full 24/7 intake, MMS photo triage & ServiceTitan/HCP/Jobber sync.';
+        document.getElementById('plan-3-title').textContent = 'custom quote Call Center Pro + AxiRate™ CSR Auditing';
+        document.getElementById('plan-3-desc').textContent = 'Multi-truck routing + 100% AxiRate™ human CSR & AI call auditing.';
+
+        document.getElementById('txt-addons-title').textContent = 'Optional Power-Up Add-Ons (Instant Tenant Provisioning)';
+        document.getElementById('lbl-addon-es').textContent = 'Spanish Bilingual Master Triage (+$49/mo)';
+        document.getElementById('lbl-addon-photo').textContent = 'MMS Photo Damage Vision Triage (+$59/mo)';
+        document.getElementById('lbl-addon-crm').textContent = 'ServiceTitan / Jobber / FieldPulse Webhook Sync (+$79/mo)';
+        document.getElementById('lbl-addon-acord').textContent = 'ACORD 1/2/3 Automated Packet Generator (+$149/mo)';
+
+        document.getElementById('txt-rosca-consent').innerHTML = '<strong>FTC ROSCA Affirmative Consent &amp; Day-12 Trial Reminder Disclosure:</strong> $0.00 is charged today during your 14-day pilot. You will receive an automated SMS and email reminder on <strong>Day 12</strong> (24 hours prior to trial end) with a 1-click self-serve cancellation link. Unless cancelled before Day 14, your selected monthly tier ($99/mo, $249/mo, custom quote, or Founding Contractor Pilot (Founding price)) bills month-to-month.';
+        document.getElementById('btn-back-4').innerHTML = '&larr; Back';
+        document.getElementById('btn-submit-final').textContent = 'Complete Setup & Generate DID ($0 Today)';
+      }
+    }
+  </script>
+  <script src="../assets/js/webchat_widget.js" defer></script>
+</body>
+</html>

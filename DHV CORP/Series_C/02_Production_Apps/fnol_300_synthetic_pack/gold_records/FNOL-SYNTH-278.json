@@ -1,0 +1,145 @@
+{
+  "callId": "FNOL-SYNTH-278",
+  "scenarioGroup": "adversarial_noisy_asr",
+  "scenarioTitle": "Adversarial ASR: SIREN PASSING Roadside Stress",
+  "callerProfile": {
+    "name": "Anthony Young",
+    "phone": "+19723683517",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 2,
+    "acousticProfile": "siren_passing"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-278.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-278.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Anthony Young, policy TX dash 224061, reporting an auto claim at Preston Rd at Warren Pkwy in Frisco."
+  },
+  "incidentLocation": {
+    "fullAddress": "2020 Preston Rd at Warren Pkwy, Frisco, TX 75034",
+    "street": "Preston Rd at Warren Pkwy",
+    "city": "Frisco",
+    "state": "TX",
+    "zip": "75034"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-15",
+    "timeOfLoss": "04:30 PM"
+  },
+  "goldExtraction": {
+    "callerName": "Anthony Young",
+    "policyNumber": "TX-224061",
+    "dateOfLoss": "2026-09-15",
+    "timeOfLoss": "04:30 PM",
+    "locationOfLoss": "2020 Preston Rd at Warren Pkwy, Frisco, TX 75034",
+    "lossDescription": "Caller phoning from active roadside shoulder on Preston Rd at Warren Pkwy under severe acoustic stress (siren_passing). Spoke phonetic alphabet policy number with background noise.",
+    "vehicleInfo": "2018 Toyota RAV4",
+    "vehicleYear": 2018,
+    "vehicleMake": "Toyota",
+    "vehicleModel": "RAV4",
+    "vehicleColor": "Charcoal",
+    "plateNumber": "FEY-5386",
+    "vin": "1HGCR2F8E867038",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": true,
+    "policeReportNumber": "PR-FRI-37041",
+    "policeJurisdiction": "Frisco Police Department",
+    "lossType": "collision",
+    "drivability": true,
+    "towStatus": false,
+    "towCompany": "None",
+    "currentLocation": "home_driveway",
+    "otherPartyInvolved": false,
+    "otherParty": null,
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Anthony Young and my policy number is TX dash 224061. I drive a 2018 Charcoal Toyota RAV4. Caller phoning from active roadside shoulder on Preston Rd at Warren Pkwy under severe acoustic stress (siren_passing). Spoke phonetic alphabet policy number with background noise."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is still drivable."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, Frisco Police Department responded and gave me report number PR-FRI-37041."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Anthony. I have recorded all details for your collision claim under policy TX-224061. Your reference number is CLM-FNOL-SYNTH-278. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/consent_record.schema.json",
+  "title": "ConsentRecord",
+  "description": "Append-only consent record capturing granted or revoked channel and purpose permissions",
+  "type": "object",
+  "properties": {
+    "consent_id": {
+      "type": "string",
+      "pattern": "^con_[a-zA-Z0-9]+$",
+      "description": "Unique consent record identifier prefixed with con_"
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Tenant identifier owning this consent record"
+    },
+    "identifier_kind": {
+      "type": "string",
+      "enum": [
+        "PHONE_E164",
+        "EMAIL"
+      ],
+      "description": "Kind of customer communication identifier"
+    },
+    "identifier_value": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Normalized communication identifier (E.164 phone or valid email format)"
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "SMS",
+        "VOICE",
+        "EMAIL"
+      ],
+      "description": "Communication channel for which consent applies"
+    },
+    "purpose": {
+      "type": "string",
+      "enum": [
+        "TRANSACTIONAL",
+        "MARKETING"
+      ],
+      "description": "Communication purpose category"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "GRANTED",
+        "REVOKED"
+      ],
+      "description": "Current consent state"
+    },
+    "evidence": {
+      "type": "object",
+      "description": "Provenance evidence capturing consent capture details",
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": [
+            "WEB_FORM",
+            "INBOUND_KEYWORD",
+            "VERBAL",
+            "IMPORT",
+            "PROVIDER_ERROR"
+          ],
+          "description": "Source of consent evidence"
+        },
+        "text_version": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Version identifier for the consent disclosure text"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Verbatim disclosure text or keyword presented/received"
+        },
+        "provider_message_ref": {
+          "description": "Optional upstream provider message reference or null",
+          "oneOf": [
+            { "type": "string" },
+            { "type": "null" }
+          ]
+        },
+        "source_event_id": {
+          "description": "Optional source runtime event ID that triggered this consent record, or null",
+          "oneOf": [
+            { "type": "string" },
+            { "type": "null" }
+          ]
+        },
+        "captured_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 timestamp when consent evidence was captured"
+        },
+        "user_agent": {
+          "description": "Optional user agent header string if captured via web, or null",
+          "oneOf": [
+            { "type": "string" },
+            { "type": "null" }
+          ]
+        }
+      },
+      "required": [
+        "source",
+        "text_version",
+        "text",
+        "captured_at"
+      ],
+      "additionalProperties": false
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp when this record was appended to the system"
+    },
+    "supersedes": {
+      "description": "Identifier of the prior consent record this record supersedes, or null if first record",
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^con_[a-zA-Z0-9]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "consent_id",
+    "tenant_id",
+    "identifier_kind",
+    "identifier_value",
+    "channel",
+    "purpose",
+    "state",
+    "evidence",
+    "recorded_at",
+    "supersedes"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "identifier_kind": { "const": "PHONE_E164" }
+        }
+      },
+      "then": {
+        "properties": {
+          "identifier_value": {
+            "type": "string",
+            "pattern": "^\\+[1-9]\\d{1,14}$"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "identifier_kind": { "const": "EMAIL" }
+        }
+      },
+      "then": {
+        "properties": {
+          "identifier_value": {
+            "type": "string",
+            "format": "email"
+          }
+        }
+      }
+    }
+  ]
+}

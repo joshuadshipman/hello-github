@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Omnichannel Session",
+  "type": "object",
+  "required": [
+    "session_id",
+    "conversation_id",
+    "state",
+    "started_at",
+    "expires_at"
+  ],
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "pattern": "^ses_[a-zA-Z0-9]+$"
+    },
+    "conversation_id": {
+      "type": "string",
+      "pattern": "^conv_[a-zA-Z0-9]+$"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "ACTIVE",
+        "IDLE",
+        "TERMINATED",
+        "TIMED_OUT"
+      ]
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "context": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

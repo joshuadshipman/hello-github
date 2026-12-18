@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contractor Onboarding — Demo Questionnaire</title>
+<style>
+  :root { --bg:#0b1220; --card:#111a2e; --ink:#e8eefc; --muted:#9fb0d0; --accent:#4F6BD8; --ok:#22c55e; --err:#F59E0B; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 80px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  p.sub { color:var(--muted); margin:0 0 24px; }
+  .card { background:var(--card); border:1px solid #1e2a44; border-radius:14px; padding:22px; }
+  .step { display:none; }
+  .step.active { display:block; }
+  .step-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+  .step-head .badge { font-size:12px; color:var(--muted); }
+  label { display:block; font-size:13px; color:var(--muted); margin:14px 0 6px; }
+  input, select, textarea { width:100%; padding:11px 12px; border-radius:9px; border:1px solid #26344f; background:#0d1526; color:var(--ink); font-size:14px; }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:var(--accent); }
+  .err { color:var(--err); font-size:12px; margin-top:5px; display:none; }
+  .err.show { display:block; }
+  .row { display:flex; gap:12px; }
+  .row > div { flex:1; }
+  .actions { display:flex; justify-content:space-between; margin-top:24px; gap:12px; }
+  button { padding:11px 20px; border-radius:9px; border:none; font-size:14px; font-weight:600; cursor:pointer; }
+  .primary { background:var(--accent); color:#fff; }
+  .ghost { background:transparent; color:var(--muted); border:1px solid #26344f; }
+  .progress { height:6px; background:#1a2540; border-radius:99px; overflow:hidden; margin-bottom:20px; }
+  .progress > i { display:block; height:100%; width:25%; background:var(--accent); transition:width .25s; }
+  .done { text-align:center; padding:20px 0; }
+  .done h2 { color:var(--ok); }
+  .summary { text-align:left; background:#0d1526; border:1px solid #26344f; border-radius:10px; padding:16px; margin-top:16px; font-size:13px; color:var(--muted); }
+  .summary b { color:var(--ink); }
+</style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Contractor Onboarding</h1>
+  <p class="sub">Complete the questionnaire to activate your dispatch profile and receive your demo DID.</p>
+
+  <div class="progress"><i id="bar"></i></div>
+
+  <div class="card">
+    <form id="onboardingForm" novalidate>
+      <!-- STEP 1 -->
+      <section class="step active" data-step="1">
+        <div class="step-head"><strong>Company Details</strong><span class="badge">Step 1 of 4</span></div>
+        <label for="companyName">Company Name *</label>
+        <input id="companyName" name="companyName" type="text" autocomplete="organization" />
+        <div class="err" data-for="companyName">Company name is required (min 2 characters).</div>
+
+        <label for="contactName">Primary Contact Name *</label>
+        <input id="contactName" name="contactName" type="text" autocomplete="name" />
+        <div class="err" data-for="contactName">Contact name is required.</div>
+
+        <label for="email">Email *</label>
+        <input id="email" name="email" type="email" autocomplete="email" />
+        <div class="err" data-for="email">A valid email address is required.</div>
+
+        <div class="actions">
+          <span></span>
+          <button type="button" class="primary" data-next="2">Continue</button>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="step" data-step="2">
+        <div class="step-head"><strong>Trade &amp; Coverage</strong><span class="badge">Step 2 of 4</span></div>
+        <label for="tradeVertical">Trade Vertical *</label>
+        <select id="tradeVertical" name="tradeVertical">
+          <option value="">Select a trade…</option>
+          <option value="hvac">HVAC</option>
+          <option value="plumbing">Plumbing</option>
+          <option value="electrical">Electrical</option>
+          <option value="roofing">Roofing</option>
+          <option value="general">General Contracting</option>
+          <option value="carrier">Carrier / Freight</option>
+        </select>
+        <div class="err" data-for="tradeVertical">Please select a trade vertical.</div>
+
+        <label for="dispatchPhone">Dispatch Phone *</label>
+        <input id="dispatchPhone" name="dispatchPhone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567" />
+        <div class="err" data-for="dispatchPhone">A valid dispatch phone number is required.</div>
+
+        <label for="serviceRadius">Service Radius Zip Codes *</label>
+        <textarea id="serviceRadius" name="serviceRadius" rows="3" placeholder="90210, 90211, 90212"></textarea>
+        <div class="err" data-for="serviceRadius">Enter at least one valid 5-digit zip code.</div>
+
+        <div class="actions">
+          <button type="button" class="ghost" data-prev="1">Back</button>
+          <button type="button" class="primary" data-next="3">Continue</button>
+        </div>
+      </section>
+
+      <!-- STEP 3 -->
+      <section class="step" data-step="3">
+        <div class="step-head"><strong>Pricing &amp; Availability</strong><span class="badge">Step 3 of 4</span></div>
+        <label for="emergencyPricing">Emergency Pricing (USD) *</label>
+        <input id="emergencyPricing" name="emergencyPricing" type="number" min="0" step="0.01" placeholder="250.00" />
+        <div class="err" data-for="emergencyPricing">Emergency pricing must be a positive number.</div>
+
+        <label for="standardPricing">Standard Pricing (USD)</label>
+        <input id="standardPricing" name="standardPricing" type="number" min="0" step="0.01" placeholder="120.00" />
+
+        <label for="availability">Availability Notes</label>
+        <textarea id="availability" name="availability" rows="3" placeholder="24/7 emergency, Mon-Fri 8am-6pm standard"></textarea>
+
+        <div class="actions">
+          <button type="button" class="ghost" data-prev="2">Back</button>
+          <button type="button" class="primary" data-next="4">Continue</button>
+        </div>
+      </section>
+
+      <!-- STEP 4 -->
+      <section class="step" data-step="4">
+        <div class="step-head"><strong>Review &amp; Submit</strong><span class="badge">Step 4 of 4</span></div>
+        <div class="summary" id="reviewSummary"></div>
+        <div class="err" data-for="submit">Submission failed. Please try again.</div>
+
+        <div class="actions">
+          <button type="button" class="ghost" data-prev="3">Back</button>
+          <button type="submit" class="primary" id="submitBtn">Submit &amp; Activate</button>
+        </div>
+      </section>
+
+      <!-- DONE -->
+      <section class="step" data-step="done">
+        <div class="done">
+          <h2>You're all set!</h2>
+          <p class="sub">Your contractor profile has been created. Check your email and SMS for your onboarding confirmation link and demo DID instructions.</p>
+          <div class="summary" id="doneSummary"></div>
+        </div>
+      </section>
+    </form>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var form = document.getElementById("onboardingForm");
+  var bar = document.getElementById("bar");
+  var steps = Array.prototype.slice.call(document.querySelectorAll(".step"));
+  var current = 1;
+
+  function showError(name, show) {
+    var el = document.querySelector('.err[data-for="' + name + '"]');
+    if (el) el.classList.toggle("show", !!show);
+  }
+
+  function val(id) {
+    var el = document.getElementById(id);
+    return el ? String(el.value || "").trim() : "";
+  }
+
+  function validEmail(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  }
+
+  function validPhone(v) {
+    var digits = v.replace(/[^0-9]/g, "");
+    return digits.length >= 10 && digits.length <= 15;
+  }
+
+  function parseZips(v) {
+    return v.split(/[\s,;]+/).map(function (z) { return z.trim(); }).filter(Boolean);
+  }
+
+  function validZips(v) {
+    var zips = parseZips(v);
+    if (zips.length === 0) return false;
+    return zips.every(function (z) { return /^\d{5}$/.test(z); });
+  }
+
+  function validateStep(step) {
+    var ok = true;
+    if (step === 1) {
+      var company = val("companyName");
+      var contact = val("contactName");
+      var email = val("email");
+      showError("companyName", company.length < 2); if (company.length < 2) ok = false;
+      showError("contactName", contact.length < 1); if (contact.length < 1) ok = false;
+      showError("email", !validEmail(email)); if (!validEmail(email)) ok = false;
+    } else if (step === 2) {
+      var trade = val("tradeVertical");
+      var phone = val("dispatchPhone");
+      var zips = val("serviceRadius");
+      showError("tradeVertical", trade.length === 0); if (trade.length === 0) ok = false;
+      showError("dispatchPhone", !validPhone(phone)); if (!validPhone(phone)) ok = false;
+      showError("serviceRadius", !validZips(zips)); if (!validZips(zips)) ok = false;
+    } else if (step === 3) {
+      var emergency = val("emergencyPricing");
+      var emergencyNum = parseFloat(emergency);
+      var emergencyOk = emergency !== "" && !isNaN(emergencyNum) && emergencyNum > 0;
+      showError("emergencyPricing", !emergencyOk); if (!emergencyOk) ok = false;
+    }
+    return ok;
+  }
+
+  function renderReview() {
+    var summary = document.getElementById("reviewSummary");
+    var zips = parseZips(val("serviceRadius"));
+    summary.innerHTML =
+      "<div><b>Company:</b> " + escapeHtml(val("companyName")) + "</div>" +
+      "<div><b>Contact:</b> " + escapeHtml(val("contactName")) + " &lt;" + escapeHtml(val("email")) + "&gt;</div>" +
+      "<div><b>Trade:</b> " + escapeHtml(val("tradeVertical")) + "</div>" +
+      "<div><b>Dispatch Phone:</b> " + escapeHtml(val("dispatchPhone")) + "</div>" +
+      "<div><b>Service Zips:</b> " + escapeHtml(zips.join(", ")) + "</div>" +
+      "<div><b>Emergency Pricing:</b> $" + escapeHtml(val("emergencyPricing")) + "</div>" +
+      "<div><b>Standard Pricing:</b> $" + escapeHtml(val("standardPricing") || "0.00") + "</div>";
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function goTo(step) {
+    current = step;
+    steps.forEach(function (s) {
+      s.classList.toggle("active", String(s.getAttribute("data-step")) === String(step));
+    });
+    var pct = step === "done" ? 100 : (Number(step) / 4) * 100;
+    bar.style.width = pct + "%";
+    if (step === 4) renderReview();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  form.addEventListener("click", function (e) {
+    var next = e.target.getAttribute && e.target.getAttribute("data-next");
+    var prev = e.target.getAttribute && e.target.getAttribute("data-prev");
+    if (next) {
+      if (validateStep(current)) goTo(Number(next));
+    } else if (prev) {
+      goTo(Number(prev));
+    }
+  });
+
+  function collectPayload() {
+    return {
+      companyName: val("companyName"),
+      contactName: val("contactName"),
+      email: val("email"),
+      tradeVertical: val("tradeVertical"),
+      dispatchPhone: val("dispatchPhone"),
+      serviceRadius: parseZips(val("serviceRadius")),
+      emergencyPricing: parseFloat(val("emergencyPricing")),
+      standardPricing: val("standardPricing") ? parseFloat(val("standardPricing")) : 0,
+      availability: val("availability"),
+      submittedAt: new Date().toISOString()
+    };
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!validateStep(1) || !validateStep(2) || !validateStep(3)) {
+      showError("submit", true);
+      return;
+    }
+    var payload = collectPayload();
+    var btn = document.getElementById("submitBtn");
+    btn.disabled = true;
+    btn.textContent = "Submitting…";
+
+    fetch("/api/onboarding/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json().catch(function () { return {}; });
+      })
+      .then(function (data) {
+        showError("submit", false);
+        var done = document.getElementById("doneSummary");
+        done.innerHTML =
+          "<div><b>Profile ID:</b> " + escapeHtml(data.profileId || "pending") + "</div>" +
+          "<div><b>Demo DID:</b> " + escapeHtml(data.demoDid || "assigned shortly") + "</div>" +
+          "<div><b>Confirmation:</b> " + escapeHtml(data.confirmationChannel || "email + SMS") + "</div>";
+        goTo("done");
+      })
+      .catch(function () {
+        showError("submit", true);
+        btn.disabled = false;
+        btn.textContent = "Submit & Activate";
+      });
+  });
+
+  goTo(1);
+})();
+</script>
+</body>
+</html>

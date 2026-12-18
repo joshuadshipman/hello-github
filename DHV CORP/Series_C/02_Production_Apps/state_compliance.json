@@ -1,0 +1,510 @@
+{
+  "_schema": "dhv.state_compliance.v1",
+  "_purpose": "Machine-readable state-by-state rules for AgentAngel voice/AI surfaces (469 Auto Claims line, specialist DIDs, outbound). Read by the voice engine at call start and by scripts/compliance/reg_watch.js. Every change must land here first, then in the engine. Regenerate STATE_COMPLIANCE.md after editing.",
+  "_last_full_verification": "2026-09-06",
+  "_verified_by": "compliance-officer (Fable 5.1) with web-sourced fact check; sources per entry",
+  "_next_full_verification_due": "2026-12-06",
+  "engine_policy": {
+    "disclose_recording_on_every_call": true,
+    "reason": "Area code is not location. Callers can be in any state. All-party disclosure on every call removes the interstate-wiretap question (18 USC 2511 is a floor, not a ceiling) and is required in FL, CA and 12 other states.",
+    "recording_disclosure": {
+      "en": "This call is being recorded and handled by an AI assistant. By continuing, you consent to the recording.",
+      "es": "Esta llamada está siendo grabada y atendida por un asistente de inteligencia artificial. Al continuar, usted da su consentimiento a la grabación."
+    },
+    "ai_disclosure_already_in_greeting": true,
+    "ai_disclosure_source": "claims_intake_engine.js:73 (EN 'I'm AI Agent Angel') and :174 (ES 'soy Agent Angel')",
+    "sms_consent_already_in_greeting": true,
+    "objection_handling": "If the caller objects to recording: stop the Twilio <Recording>, say so, and continue intake unrecorded OR transfer to a human queue. Never end the call on a claimant for declining recording.",
+    "biometric_rule": "Do NOT derive, store, or ship any voiceprint, speaker-ID embedding, or paralinguistic stress/deception score for a claimant. Audio is used for transcription and QA only. (TX CUBI 503.001 + TDPSA sensitive-data opt-in; no business purpose survives the unfair-claims-practice exposure.)",
+    "stress_or_deception_scoring_on_claimants": "BANNED",
+    "retention": {
+      "raw_recording_max_days": 90,
+      "transcript_max_days": 365,
+      "rule": "Purpose-bound. Demo calls: purge recording at 90 days. Production carrier calls: retention period set by the carrier contract, never longer than 1 year after the claim purpose closes (CUBI 503.001(c)(3)). Purge job must log each deletion with the Twilio recording SID.",
+      "status": "IMPLEMENTED 2026-09-06: Nightly purge job scripts/compliance/purge_recordings.js deletes recordings >90 days via Twilio API; deletions logged with SID to data/compliance/PURGE_LEDGER.jsonl; Task Scheduler DHV_Compliance_Recording_Purge (Daily 02:30)"
+    },
+    "outbound": {
+      "ai_voice_is_artificial_voice_under_tcpa": true,
+      "requires_prior_express_consent": "PEC for informational calls; PEWC (written) for anything marketing. Consent record must name AI/artificial voice.",
+      "dnc_scrub": "At dial time, not nightly. National DNC + state lists (TX, FL have their own).",
+      "identify_at_start": "Entity name + callback number in the first sentence.",
+      "opt_out": "Automated, interactive opt-out (voice or keypress) offered at the outset; honor instantly and log.",
+      "abandonment_cap": "3% of answered calls per 30 days (FCC). Throttle when latency climbs.",
+      "status": "No outbound dialer in production as of 2026-09-06. Any future dialer must pass this block before first call."
+    }
+  },
+  "states": {
+    "TX": {
+      "name": "Texas",
+      "tier": "operating",
+      "recording_consent": {
+        "rule": "one-party",
+        "cite": "Tex. Penal Code 16.02",
+        "note": "Our own consent suffices inside TX; still disclose (engine_policy)."
+      },
+      "ai_disclosure": {
+        "required_private_sector": false,
+        "cite": "TRAIGA HB 149, signed 2025-06-22, eff 2026-01-01. Disclosure duty is on GOVERNMENT agencies. Private deployers face intent-based use-bans + AG enforcement $10k-$200k/violation, 60-day cure. CORRECTION 2026-09-07: the enacted law DROPPED the high-risk-system classification, algorithmic impact assessments and duty-of-care that appeared in the HB 1709 / Dec-2024 draft. There is NO impact-assessment duty on private deployers. Disparate impact without intent is not a violation.",
+        "our_posture": "Disclose anyway; already in greeting."
+      },
+      "biometric": {
+        "law": "CUBI, Tex. Bus. & Com. Code 503.001",
+        "covers_voiceprint": true,
+        "consent": "informed consent BEFORE capture",
+        "destruction": "reasonable time, no later than 1 year after purpose expires",
+        "penalty": "up to $25,000 per violation, AG only, no private right of action"
+      },
+      "privacy": {
+        "law": "TDPSA HB 4 eff 2024-07-01",
+        "note": "No revenue floor; applies to any non-small-business processing TX residents' data. Biometric data used to identify = sensitive data = OPT-IN consent. AG enforcement, 30-day cure."
+      },
+      "insurance": {
+        "unfair_practices": "Tex. Ins. Code ch. 541",
+        "prompt_payment": "Tex. Ins. Code ch. 542",
+        "ai_bulletin": "TDI Commissioner's Bulletin B-0003-26 (2026-06-12), to 'all regulated entities and their agents and representatives': AI-driven decisions must not be inaccurate, arbitrary, capricious or unfairly discriminatory and must comply with ch. 541/542/544/560/751/831/401/4001/4101/4201. VERBATIM EXPECTATION: 'If a regulated entity uses AI to make a consequential decision, TDI expects a person to review and agree with all decisions before action is taken.' NOTE: the bulletin says 'a person', NOT 'a licensed adjuster' — the earlier characterization overstated it. The duty runs to the REGULATED ENTITY (carrier/TPA). DHV is not a regulated entity; the obligation reaches us only by contract.",
+        "utilization_review_ai_ban": "Tex. Ins. Code ch. 4201 as amended by SB 815 — see sb_815_scope. Health benefit plan utilization review ONLY.",
+        "naic_ai_model_bulletin_adopted": false,
+        "sb_815_scope": "SB 815 (89R, eff 2025-09-01; applies to plans delivered/issued/renewed on or after 2026-01-01) amends Tex. Ins. Code ch. 4201 ONLY. 4201.156(a): 'A utilization review agent may not use an automated decision system to make, wholly or partly, an adverse determination.' 4201.156(c): 'This section does not prohibit the use of an algorithm, artificial intelligence system, or automated decision system for administrative support or fraud-detection functions.' SCOPE LIMIT: utilization review agents for HEALTH BENEFIT PLANS. Does NOT govern P&C claims products; persuasive/analogical only. Becomes CONTROLLING the day a health-plan UR agent is a customer."
+      },
+      "dnc": {
+        "state_list": true,
+        "cite": "Tex. Bus. & Com. Code ch. 304"
+      },
+      "sources": [
+        "https://www.texasattorneygeneral.gov/consumer-protection/file-consumer-complaint/consumer-privacy-rights/biometric-identifier-act",
+        "https://tdi.texas.gov/bulletins/2026/b-0003-26.html",
+        "https://www.bakerbotts.com/thought-leadership/publications/2025/july/texas-enacts-responsible-ai-governance-act-what-companies-need-to-know"
+      ],
+      "last_verified": "2026-09-06",
+      "adjuster_licensing": {
+        "chapter": "Tex. Ins. Code ch. 4101 (Insurance Adjusters)",
+        "definition": "4101.001(a): 'adjuster' means a PERSON who (1) investigates or adjusts losses on behalf of an insurer as an independent contractor or as an employee of an adjustment bureau, association, general/personal-lines P&C agent, independent contractor, insurer, or managing general agent; (2) supervises the handling of claims; or (3) handles workers' comp claims for an administrator or carrier. 'Person' = an individual or business entity, so DHV LLC is in scope even though software is not.",
+        "license_required": "4101.051 (entire section): 'Except as otherwise provided by this chapter, a person may not act as or represent that the person is an adjuster in this state unless the person holds a license under this chapter.' TWO triggers: acting as, and representing that you are.",
+        "exemptions": {
+          "4101.002(a)(3)": "'a person employed only to furnish technical assistance to a licensed adjuster, including: (A) an attorney; (B) an engineer; (C) an estimator; (D) a handwriting expert; (E) a photographer; and (F) a private detective' — expressly names an estimator; written for a person EMPLOYED, DHV is engaged (see product_policy U-1).",
+          "4101.002(a)(5)": "'a person who performs clerical duties and does not negotiate with parties to disputed or contested claims'",
+          "4101.002(a)(8)": "'an individual who is employed to investigate suspected fraudulent insurance claims but who does not adjust losses or determine claims payments' — CONTROLLING SIGNAL: TX exempts actual fraud investigation on the sole condition of not adjusting or determining payment. The licensure line is drawn at DETERMINATION AND PAYMENT, not at surfacing facts.",
+          "4101.002(a)(10)": "data-entry personnel entering claim information into an automated claims adjudication system, capped at 25 per supervising licensed independent adjuster or agent — legislature already contemplated humans feeding automated adjudication and exempted them."
+        },
+        "our_posture": "C2 neither adjusts nor determines payment nor contacts any party. Clears a fortiori under (a)(8). Marketing must never represent DHV as adjusting (4101.051 second trigger).",
+        "cite_url": "https://codes.findlaw.com/tx/insurance-code/ins-sect-4101-002/",
+        "last_verified": "2026-09-07"
+      },
+      "upl": {
+        "law": "Tex. Gov't Code ch. 81, subch. G",
+        "definition": "81.101(a): 'practice of law' includes 'the giving of advice or the rendering of any service requiring the use of legal skill or knowledge' out of court.",
+        "not_exclusive": "81.101(b): the definition is NOT exclusive; courts may find other acts to be the practice of law. This is why the output classifier, not the statute, is the operative control.",
+        "software_safe_harbor": "81.101(c): the practice of law 'does not include the design, creation, publication, distribution, display, or sale ... of written materials, books, forms, computer software, or similar products IF the products clearly and conspicuously state that the products are not a substitute for the advice of an attorney.' Enacted by HB 1507, 76th Leg., after the Dallas federal Quicken Family Lawyer ruling.",
+        "required_statement": "not a substitute for the advice of an attorney",
+        "our_posture": "Any DHV product that analyzes a claim file MUST carry the 81.101(c) statement clearly and conspicuously, EN and ES. A no-valuation/no-liability/no-causation disclaimer alone does NOT claim this safe harbor.",
+        "cite_url": "https://codes.findlaw.com/tx/government-code/gov-t-sect-81-101/",
+        "last_verified": "2026-09-07"
+      }
+    },
+    "FL": {
+      "name": "Florida",
+      "tier": "expansion-next",
+      "recording_consent": {
+        "rule": "all-party",
+        "cite": "Fla. Stat. 934.03",
+        "note": "Third-degree felony for illegal interception. Disclosure + continued participation = consent. MANDATORY disclosure line."
+      },
+      "ai_disclosure": {
+        "required_private_sector": false,
+        "cite": "SB 482 'AI Bill of Rights' filed 2025-12-22 for 2026 session (right to know you are talking to AI) - NOT LAW as of 2026-09-06; WATCH",
+        "our_posture": "Disclose anyway; already in greeting."
+      },
+      "biometric": {
+        "law": "none specific; biometric = sensitive data under FDBR",
+        "note": "FDBR SB 262 eff 2024-07-01 applies mainly to $1B+ revenue controllers; low direct applicability today."
+      },
+      "privacy": {
+        "law": "Florida Digital Bill of Rights SB 262 eff 2024-07-01"
+      },
+      "insurance": {
+        "claims_handling": "Fla. Stat. 627.70131 (investigation timelines, adjuster identification)",
+        "ai_bulletin": "none",
+        "naic_ai_model_bulletin_adopted": false,
+        "recorded_statement_ai_disclosure": "no explicit statute found - treat as gap; disclose"
+      },
+      "dnc": {
+        "state_list": true,
+        "cite": "Fla. Stat. 501.059 (Florida Telephone Solicitation Act, private right of action, autodialer + prerecorded rules)"
+      },
+      "sources": [
+        "https://www.recordinglaw.com/party-two-party-consent-states/florida-recording-laws/audio/",
+        "https://www.floridabar.org/the-florida-bar-news/sen-leek-files-ai-bill-of-rights-ahead-of-2026-session/",
+        "https://www.flsenate.gov/Laws/Statutes/2025/627.70131"
+      ],
+      "last_verified": "2026-09-06"
+    },
+    "GA": {
+      "name": "Georgia",
+      "tier": "expansion-after-FL",
+      "recording_consent": {
+        "rule": "one-party",
+        "cite": "Ga. Code 16-11-66(a)"
+      },
+      "ai_disclosure": {
+        "required_private_sector": "from 2027-07-01",
+        "cite": "SB 540 (passed 2026-05-11, eff 2027-07-01): disclosures for conversational AI services + minor protections",
+        "our_posture": "Already compliant via greeting; verify final text before 2027-07-01."
+      },
+      "biometric": {
+        "law": "none (BIPA-style bill proposed, not enacted)"
+      },
+      "privacy": {
+        "law": "no comprehensive privacy statute as of 2026-09-06"
+      },
+      "insurance": {
+        "ai_bulletin": "none",
+        "naic_ai_model_bulletin_adopted": false,
+        "ai_denial_rule": "SB 444 (passed GA Senate 2026): no health insurer may deny coverage on AI alone - direction-of-travel signal for all lines"
+      },
+      "dnc": {
+        "state_list": false,
+        "note": "relies on national DNC"
+      },
+      "sources": [
+        "https://www.recordinglaw.com/us-laws/ai-laws/georgia-ai-laws/",
+        "https://www.transparencycoalition.ai/news/ai-legislative-update-april3-2026"
+      ],
+      "last_verified": "2026-09-06"
+    },
+    "CA": {
+      "name": "California",
+      "tier": "caller-possible / litigation-risk",
+      "recording_consent": {
+        "rule": "all-party",
+        "cite": "Cal. Penal Code 632, 632.7 (CIPA)",
+        "note": "Active 2024-2026 CIPA suits against AI transcription/analysis vendors (In re Otter.AI). Statutory damages $5,000/violation, private right of action. Routing live audio to a third-party AI vendor without consent is pleaded as 'interception'. MANDATORY disclosure line, and vendor DPAs must bar retention/training."
+      },
+      "ai_disclosure": {
+        "required_private_sector": "conditional",
+        "cite": "BOT Act B&P 17940-17943; SB 243 eff 2026-01-01; AB 1988 successor (watch)",
+        "sb_243": {
+          "cite": "Cal. Bus. & Prof. Code § 22601 et seq. (SB 243 eff 2026-01-01)",
+          "scope": "Companion chatbots established, operated, or maintained to provide companionship, emotional support, or conversational engagement",
+          "requirements": [
+            "Conspicuous AI disclosure at session inception and during ongoing interactions",
+            "Dedicated Crisis Protocol page published on public surface (EN + ES) linking 988 and Crisis Text Line",
+            "Suicide prevention and crisis escalation resources readily accessible",
+            "Private right of action: $1,000 per statutory violation"
+          ],
+          "pmaction_posture": "Compliant via B1-DISCLOSURE-PROTOCOL-01; crisis-protocol page published on PMAction UAT alias"
+        },
+        "ab_1988_successor": {
+          "status": "WATCH (AB 1988 missed 2026-08-31 legislative deadline; successor bill actively monitored)",
+          "statutory_trigger": "Enactment of any human-moderator or 72-hour clinical/moderator review mandate for conversational AI",
+          "contingency_protocol": "If a 72 h / human-moderator law passes -> local pause of conversation thread on device + consent-gated upload of flagged excerpt ONLY to §11 named reviewer (strictly preserves §16 \"no automated contact\" law)"
+        }
+      },
+      "privacy": {
+        "law": "CCPA/CPRA; AB 1008 eff 2025-01-01 (AI outputs are personal information)"
+      },
+      "dnc": {
+        "state_list": false
+      },
+      "sources": [
+        "https://www.joneswalker.com/en/insights/blogs/ai-law-blog/the-chatbot-on-the-witness-stand-part-1-how-a-1967-wiretapping-law-became-an-a.html",
+        "https://www.skadden.com/insights/publications/2025/10/new-california-companion-chatbot-law",
+        "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB243"
+      ],
+      "last_verified": "2026-09-12"
+    },
+    "CO": {
+      "name": "Colorado",
+      "tier": "caller-possible",
+      "recording_consent": {
+        "rule": "one-party",
+        "cite": "C.R.S. 18-9-303"
+      },
+      "ai_disclosure": {
+        "required_private_sector": "pending",
+        "cite": "Colorado AI Act SB 24-205 delayed to 2026-06-30, then replaced by SB 26-189 (signed 2026-05-14, eff 2027-01-01); original enjoined 2026-04-27. Not currently enforceable. WATCH for 2027-01-01."
+      },
+      "insurance": {
+        "note": "CO SB 21-169 + DOI reg 10-1-1 govern insurers' use of external data/algorithms (life first; P&C phased). Carrier-side obligation; may flow to us by contract."
+      },
+      "sources": [
+        "https://www.clarkhill.com/news-events/news/colorados-ai-law-delayed-until-june-2026-what-the-latest-setback-means-for-businesses/"
+      ],
+      "last_verified": "2026-09-06"
+    },
+    "UT": {
+      "name": "Utah",
+      "tier": "caller-possible",
+      "recording_consent": {
+        "rule": "one-party",
+        "cite": "Utah Code 77-23a-4"
+      },
+      "ai_disclosure": {
+        "required_private_sector": true,
+        "cite": "Utah AI Policy Act eff 2024-05-01; UT HB 452 eff 2026",
+        "ut_hb_452": {
+          "cite": "Utah Code Ann. § 13-71-101 et seq. (HB 452 Conversational AI & Consumer Representation)",
+          "scope": "Generative conversational systems interacting with consumers regarding emotional support, personal reflections, or wellness",
+          "duties": [
+            "Conspicuous AI disclosure at session start",
+            "Re-disclosure mandate upon user return after 7 or more days of inactivity",
+            "Ban on clinical therapy, psychotherapy, counseling, or psychiatric treatment representations",
+            "Enforcement: Division of Consumer Protection administrative fines"
+          ],
+          "pmaction_posture": "Compliant via B1-DISCLOSURE-PROTOCOL-01 (inactivity detector triggers disclosure if last_session >= 7 days)"
+        }
+      },
+      "sources": [
+        "https://www.hunton.com/privacy-and-cybersecurity-law-blog/utahs-ai-policy-act-now-effective",
+        "https://le.utah.gov/~2026/bills/static/HB0452.html"
+      ],
+      "last_verified": "2026-09-12"
+    },
+    "NY": {
+      "name": "New York",
+      "tier": "caller-possible",
+      "recording_consent": {
+        "rule": "one-party",
+        "cite": "N.Y. Penal Law 250.05"
+      },
+      "ai_disclosure": {
+        "required_private_sector": "advertising and companion chatbots",
+        "cite": "AI Transparency in Advertising Act eff 2026-06-09; NY Art. 47 (GBL § 1700)",
+        "advertising": "Conspicuous disclosure for synthetic performers in ads reaching NY consumers ($1k/$5k). Applies if any AgentAngel ad uses a synthetic voice/likeness.",
+        "ny_art_47": {
+          "cite": "N.Y. Gen. Bus. Law Art. 47, § 1700 et seq. (AI Companion & Chatbot Transparency)",
+          "scope": "Conversational AI and automated companion systems providing ongoing dialogue, wellness reflections, or interactive engagement",
+          "duties": [
+            "Conspicuous AI disclosure at session inception",
+            "Mandatory periodic re-disclosure: must re-disclose AI identity at least once every 3 hours of continuous session interaction",
+            "Ban on misrepresenting AI as licensed psychological or medical professional",
+            "Enforcement: NY Attorney General civil penalty up to $15,000 per violation/day"
+          ],
+          "pmaction_posture": "Compliant via B1-DISCLOSURE-PROTOCOL-01 (clock timer triggers re-disclosure at 3h mark)"
+        }
+      },
+      "sources": [
+        "https://www.cooley.com/news/insight/2026/2026-01-29-new-york-enacts-synthetic-performer-disclosure-law-for-advertisements-including-those-using-generative-ai",
+        "https://legislation.nysenate.gov/pdf/bills/2025/S8321"
+      ],
+      "last_verified": "2026-09-12"
+    },
+    "IL": {
+      "name": "Illinois",
+      "tier": "caller-possible / highest biometric risk",
+      "recording_consent": {
+        "rule": "all-party",
+        "cite": "720 ILCS 5/14-2"
+      },
+      "biometric": {
+        "law": "BIPA 740 ILCS 14",
+        "covers_voiceprint": true,
+        "note": "PRIVATE right of action; $1,000/$5,000 per violation (per-person after 2024 amendment). Written release required before ANY voiceprint. Reinforces engine_policy.biometric_rule."
+      },
+      "last_verified": "2026-09-12",
+      "ai_mental_health_practice": {
+        "law": "Illinois Consumer Protection and Mental Health AI Act (IL HB 1806)",
+        "penalty": "$10,000 per statutory violation",
+        "restrictions": [
+          "Strict ban on commercial conversational AI claiming, advertising, or holding out as providing \"therapy\", \"psychotherapy\", \"clinical treatment\", or \"licensed mental health counseling\"",
+          "Mandates deterministic copy gate banning therapy/treatment verbs across UI, metadata, and marketing",
+          "\"Therapist-prep\" allowed only as preparing thoughts for a session with a human licensed clinician"
+        ],
+        "pmaction_posture": "Compliant via deterministic copy gate banning all therapeutic verbs"
+      },
+      "sources": [
+        "https://www.ilga.gov/legislation/BillStatus.asp?DocNum=1806&GAID=18&DocTypeID=HB"
+      ]
+    },
+    "NV": {
+      "name": "Nevada",
+      "tier": "caller-possible",
+      "recording_consent": {
+        "rule": "all-party",
+        "cite": "Nev. Rev. Stat. § 200.620; Lane v. Allstate Ins. Co., 114 Nev. 1176 (1998)",
+        "note": "Nevada Supreme Court confirmed all-party consent required for wire/phone communication interception. Statutory damages and potential criminal misdemeanor."
+      },
+      "ai_mental_health_practice": {
+        "law": "Nevada Digital Health & Unlicensed Practice Act (NV AB 406)",
+        "cite": "Nev. Rev. Stat. ch. 641 / AB 406",
+        "restrictions": [
+          "Prohibits unlicensed software, artificial intelligence agents, and automated chat platforms from rendering clinical mental health counseling, crisis psychotherapy, or psychological intervention",
+          "Mandates clear disclaimer stating the system is not a licensed clinician and cannot provide therapy or treatment",
+          "Enforceable by Nevada Attorney General and Board of Psychological Examiners"
+        ],
+        "pmaction_posture": "Compliant via copy gate, clinical disclaimer, and listener-only framing"
+      },
+      "sources": [
+        "https://www.leg.state.nv.us/Session/83rd2025/Reports/history.cfm?ID=406",
+        "https://law.justia.com/cases/nevada/supreme-court/1998/29272-1.html"
+      ],
+      "last_verified": "2026-09-12"
+    }
+  },
+  "all_party_consent_states": {
+    "list": [
+      "CA",
+      "CT",
+      "DE",
+      "FL",
+      "IL",
+      "MD",
+      "MA",
+      "MI",
+      "MT",
+      "NV",
+      "NH",
+      "OR",
+      "PA",
+      "WA"
+    ],
+    "notes": "CT: civil all-party for phone recording. MI: all-party for non-participants (eavesdropping) - treat as all-party. OR: all-party in-person, one-party phone - treat as all-party. NV: all-party for phone per Lane v. Allstate. Engine policy discloses on every call regardless, so this list is for audit/escalation only.",
+    "last_verified": "2026-09-06"
+  },
+  "federal": {
+    "tcpa": {
+      "ai_voice_ruling": "FCC 24-17, 2024-02-08: AI voice = artificial/prerecorded voice",
+      "damages": "$500-$1,500 per call, uncapped",
+      "one_to_one_consent_rule": "VACATED 11th Cir. 2025-01-24 (IMC v. FCC); FCC declined to appeal Apr 2025",
+      "abandonment": "3% / 30 days",
+      "identify": "47 CFR 64.1200(b): entity + phone at outset"
+    },
+    "ftc": {
+      "civil_penalty": "$53,088 per violation (2025 adj.; no 2026 adjustment per OMB M-26-11)",
+      "ai_disclosure": "Endorsement Guides + 2024 Reviews/Testimonials Rule; undisclosed AI 'employee' impersonation = deception theory",
+      "note": "The 'Air AI $18M' matter (2026-03) is an earnings-claims case, not an AI-disclosure precedent."
+    },
+    "wiretap": {
+      "cite": "18 USC 2511(2)(d)",
+      "rule": "one-party floor; does not preempt stricter state law"
+    },
+    "preemption_of_state_ai_law": "NONE enacted as of 2026-09-06. Dec 2025 EO created DOJ AI Litigation Task Force; 10-year moratorium stripped 99-1 (2025) and omitted from 2026 NDAA. State laws fully in force.",
+    "no_fakes_act": "S. 4591 passed Senate Judiciary 2026-06-18; not law. Matters only if we clone a real person's voice.",
+    "eppa": "Employee Polygraph Protection Act bars voice-stress devices on EMPLOYEES; does not reach claimants, but VSA is inadmissible and is bad-faith exhibit material.",
+    "last_verified": "2026-09-06"
+  },
+  "watch_topics": [
+    "AI chatbot disclosure bills (FL SB 482, GA SB 540 rulemaking, CA)",
+    "TDI bulletins on AI in claims; Tex. Ins. Code ch. 541/542/4201 amendments",
+    "NAIC AI model bulletin adoptions in TX/FL/GA",
+    "FCC TCPA rulings on AI voice, consent, revocation",
+    "FTC enforcement on undisclosed AI agents / impersonation",
+    "CIPA / wiretap suits naming AI transcription or voice-analysis vendors",
+    "Texas AG CUBI / TDPSA enforcement actions",
+    "Federal preemption of state AI law (DOJ task force, Congress)",
+    "Colorado SB 26-189 rulemaking toward 2027-01-01",
+    "State DNC list changes (TX ch. 304, FL 501.059)",
+    "California AB 1988 successor (human-moderator / 72h crisis escalation bills for conversational AI)",
+    "California SB 243 companion chatbot requirements and crisis protocols (§ 22601)",
+    "New York Art. 47 / GBL § 1700 AI companion 3-hour disclosure rule",
+    "Utah HB 452 7-day return disclosure and therapy representation restrictions",
+    "Illinois HB 1806 AI psychotherapy/therapy prohibition and $10k civil penalties",
+    "Nevada AB 406 AI mental health practice restrictions and licensing boundaries"
+  ],
+  "product_policy": {
+    "c2_deficiency_analyzer": {
+      "_added": "2026-09-07",
+      "_memo": "data/compliance/UPL_ADJUSTER_BOUNDARY_MEMO_C2_2026-09-07.md",
+      "_queue_row": "C2-LEGAL-SIGNOFF-01",
+      "scope": "TX ONLY. No other state cleared. P&C auto claims, carrier/TPA-side licensed adjuster as sole consumer.",
+      "verdict": "YES conditional. C2 does not act as an adjuster under Tex. Ins. Code 4101.001/.051 and does not practice law under Tex. Govt Code 81.101, PROVIDED conditions C-1..C-7 hold.",
+      "framing_correction": "SB 815 administrative-support carve-out (Tex. Ins. Code 4201.156(c)) governs utilization review agents for HEALTH BENEFIT PLANS only. It does NOT reach a P&C claims product. C2 clears on 4101.002(a)(8) a fortiori (fraud investigators are exempt absent adjusting/determining payment), not on 4201.156(c).",
+      "output_rule": "State factual absence, quoted source values, and arithmetic on values already in the carrier file. Never state significance, never import a DHV-selected external benchmark, never use a comparative or evaluative verb.",
+      "conditions": {
+        "C-1": "No DHV-selected external benchmark and no comparative verb. Any reference value must be carrier-supplied, carrier-configured, labeled as such with the carrier source cited, and rendered as two separate facts. The adjuster performs the comparison. BANNED as written: \"billed CPT 99214 $450 exceeds published Medicare schedule $215\".",
+        "C-2": "Artifact carries the Tex. Govt Code 81.101(c) statement clearly and conspicuously, EN and ES, in addition to no-valuation/no-liability/no-causation. Without it there is no statutory UPL safe harbor.",
+        "C-3": "Every absence statement is scoped to the reviewed corpus with page range and document index cited. No bare absolutes.",
+        "C-4": "Output classifier FAILS CLOSED. On error, timeout or low confidence the row is suppressed and the artifact says so. Fixture corpus must include implicit-drift families: comparative-verb-plus-benchmark, loaded intervals (gap/delay/unexplained), and selective one-sidedness.",
+        "C-5": "Capture adjuster identity + timestamp + explicit review acknowledgement per artifact, exportable, so the carrier can evidence the B-0003-26 human-review expectation.",
+        "C-6": "Never represent C2 as adjusting. BANNED in copy, UI, artifact and contract: adjuster, AI adjuster, adjusts, reviews claims, claim decisions, denials, recommends. PERMITTED: document analysis, surfaces factual gaps for a licensed adjuster.",
+        "C-7": "Report must be two-sided. Corroborating facts get equal treatment and placement. A gap-only report is a denial-support engine under Tex. Ins. Code 541.060(a)(7) regardless of per-sentence neutrality."
+      },
+      "required_disclaimer": {
+        "en": "This report states only facts observed in the documents reviewed and arithmetic derived from them. It makes no determination of coverage, liability, causation, damages, or value, and it is not a substitute for the advice of an attorney. All claim determinations are made by the licensed adjuster.",
+        "es": "Este informe expone únicamente hechos observados en los documentos revisados y cálculos aritméticos derivados de ellos. No determina cobertura, responsabilidad, causalidad, daños ni valor, y no sustituye el consejo de un abogado. Todas las determinaciones sobre el reclamo las toma el ajustador con licencia."
+      },
+      "open_counsel_questions": {
+        "U-1": "May DHV, as a vendor business entity rather than an employed individual, perform benchmark-comparison bill review for a carrier without a TX adjuster license? Fires ONLY if C-1 is not implemented. 4101.002(a)(3)/(8)/(10) are written for persons employed to assist; DHV is engaged. Implement C-1 and this never fires.",
+        "U-2": "Florida UPL: no statutory analogue to Govt Code 81.101(c). Fires at first FL sale. Compliance-officer memo first."
+      },
+      "states_not_cleared": [
+        "FL",
+        "CA",
+        "NY",
+        "GA",
+        "any NAIC-AI-bulletin state (contract terms)",
+        "any health-benefit-plan UR customer (4201.156 becomes controlling)"
+      ],
+      "last_verified": "2026-09-07"
+    },
+    "b1_listener_scribe": {
+      "_added": "2026-09-12",
+      "_row": "B1-LAW-WATCH-01",
+      "series": "B",
+      "product_name": "PMAction B1 — Therapist-Tone Listener & Clinical Scribe",
+      "architecture": {
+        "input": "Self-dictation voice/text into local device",
+        "storage": "Local AES-GCM-256 IndexedDB vault (Layer 0 client-side; zero unconsented cloud upload)",
+        "output": "User-mediated export only (share sheet / PDF / print; no automated data transmission)",
+        "language_parity": "EN + ES parity from day 1"
+      },
+      "governing_laws": {
+        "CA_SB_243": "Cal. Bus. & Prof. Code § 22601 companion chatbot requirements: dedicated crisis protocol page EN+ES, hotline links (988 call, 988 text, Crisis Text Line 741741 \"AYUDA\"), private right of action ($1,000/violation).",
+        "CA_AB_1988_SUCCESSOR": "California human-moderator legislative watch. AB 1988 failed 2026-08-31; successor bills monitored. Contingency: if passed, trigger local pause + consent-gated upload of flagged excerpt ONLY to §11 named reviewer.",
+        "NY_ART_47": "NY GBL § 1700: AI companion disclosure at session inception and every 3 hours of continuous session; AG penalty up to $15k/day.",
+        "UT_HB_452": "Utah Conversational AI & Consumer Representation: AI disclosure at session start and upon return after 7+ days inactivity; copy ban on clinical therapy claims.",
+        "IL_HB_1806": "Illinois Mental Health AI Act: $10k/violation ban on claiming/providing therapy, psychotherapy, clinical treatment, or psychological counseling.",
+        "NV_AB_406": "Nevada AB 406: prohibition on automated systems practicing clinical counseling or psychotherapy without human professional licensure."
+      },
+      "human_moderator_72h_contingency_protocol": {
+        "trigger": "Enactment of any state (e.g. CA AB 1988 successor) or federal statute requiring human moderator intervention or 72-hour review for AI conversational distress",
+        "implementation": "Local pause of AI conversation thread on client + consent-gated upload of the flagged excerpt ONLY to the §11 named reviewer (maintains §16 \"no automated contact\" law by prohibiting unconsented or broad dispatch)",
+        "data_minimization": "Flagged excerpt ONLY; never full local vault or historical session context",
+        "recipient": "§11 named licensed human reviewer ONLY (no 911 dispatch or unconsented emergency contacting that creates unstaffable duty of care or drives users into silence)"
+      },
+      "copy_gate": {
+        "banned_verbs": [
+          "therapy",
+          "treatment",
+          "counseling",
+          "psychotherapy",
+          "clinical diagnosis",
+          "treating",
+          "therapist"
+        ],
+        "allowed_framing": "Therapist-prep (preparing user thoughts for a session with a human licensed therapist), self-reflection, journaling, listener, clinical scribe",
+        "statutory_anchors": [
+          "IL HB 1806",
+          "NV AB 406",
+          "UT HB 452"
+        ]
+      },
+      "session_disclosure_schedule": {
+        "start": "Conspicuous AI disclosure at session start (all states, CA SB 243, NY Art. 47, UT HB 452)",
+        "recurring_interval": "Re-disclose every 3 hours of continuous interaction (NY GBL § 1700)",
+        "inactivity_return": "Re-disclose upon user return after 7 or more days of inactivity (UT HB 452)",
+        "age_gate": "Minors N/A via PMA-AGEGATE-01 hard gate"
+      },
+      "crisis_safety_boundary": {
+        "detection": "Deterministic binary pre-LLM gate (lib/crisisSignal.ts, EN + ES ideation/intent/plan)",
+        "scoring_rule": "NO risk scoring, tiers, trajectory, or \"we detected\" statements",
+        "action": "Immediate one-tap access to 988 (call/text) and Crisis Text Line (741741 \"AYUDA\"); coach stops reflective questioning on thread",
+        "contact_rule": "NO automated contact to any external party (§16 answered: automated contacting creates unstaffable liability and silences users; upload to §11 reviewer occurs ONLY if human-moderator law passes AND user gives affirmative consent)"
+      },
+      "last_verified": "2026-09-12"
+    }
+  },
+  "_amended": [
+    {
+      "date": "2026-09-07",
+      "by": "compliance-officer",
+      "row": "C2-LEGAL-SIGNOFF-01",
+      "what": "Added product_policy.c2_deficiency_analyzer, states.TX.adjuster_licensing, states.TX.upl, states.TX.insurance.sb_815_scope. Corrected states.TX.insurance.ai_bulletin (B-0003-26 says \"a person\", not \"a licensed adjuster\"; duty runs to regulated entities) and states.TX.ai_disclosure TRAIGA note (no impact-assessment duty on private deployers)."
+    },
+    {
+      "date": "2026-09-12",
+      "by": "compliance-officer",
+      "row": "B1-LAW-WATCH-01",
+      "what": "Added Series B PMA B1 compliance framework to product_policy.b1_listener_scribe; updated states.CA with SB 243 (§ 22601) and AB 1988 successor watch; updated states.NY with NY Art. 47 (GBL § 1700 3-hour disclosure mandate); updated states.UT with UT HB 452 (7-day return disclosure); updated states.IL with IL HB 1806 ($10k therapy copy ban); added states.NV with NV AB 406 and Lane v. Allstate all-party recording consent; codified 72h / human-moderator contingency protocol (local pause + consent-gated upload of flagged excerpt ONLY to §11 named reviewer, keeping §16 \"no automated contact\")."
+    }
+  ]
+}

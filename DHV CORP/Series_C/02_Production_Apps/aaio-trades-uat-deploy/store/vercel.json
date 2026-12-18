@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+
+  "buildCommand": "node test_fulfillment.js && node test_stripe_webhook.js",
+  "outputDirectory": "public",
+
+  "functions": {
+    "api/download.js": {
+      "includeFiles": "{_products/**,fulfillment_manifest.json,lib/**}"
+    },
+    "api/fulfill.js": {
+      "includeFiles": "{fulfillment_manifest.json,lib/**}"
+    },
+    "api/webhook.js": {
+      "includeFiles": "{lib/**}"
+    }
+  },
+
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+    }
+  ]
+}

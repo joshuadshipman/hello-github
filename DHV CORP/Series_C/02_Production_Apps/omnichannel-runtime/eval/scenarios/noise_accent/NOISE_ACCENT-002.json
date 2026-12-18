@@ -1,0 +1,155 @@
+{
+  "id": "NOISE_ACCENT-002",
+  "scenario_id": "NOISE_ACCENT-002",
+  "title": "Voice Trades: Strong Southern Appalachian Regional Dialect Plumbing Intake",
+  "category": "NOISE_ACCENT",
+  "channel": "VOICE",
+  "channels": [
+    "VOICE"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_premier_plumbing",
+  "workflow_id": "trades_lead_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100002",
+      "name": "Synthetic Earl Henderson",
+      "phone": "+15550100002",
+      "email": "earl.henderson@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_dialect_mapping",
+        "title": "Regional Dialect Phonetic Normalization",
+        "content": "Map colloquial terms (crick water, commode leak, pipe done bust) to standardized trade concepts without interrupting caller rapport."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100002",
+      "name": "Synthetic Earl Henderson",
+      "phone": "+15550100002",
+      "email": "earl.henderson@example.com"
+    },
+    "channel": "VOICE"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Howdy yall, the pipe done bust out back by the cistern and water is pourin like a mountain crick.",
+      "input": {
+        "text": "Howdy yall, the pipe done bust out back by the cistern and water is pourin like a mountain crick."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Hello! This is AgentAngel for Premier Plumbing. We understand you have a major pipe burst outside near your tank. Have you been able to close the cut-off valve?",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "Hello! This is AgentAngel for Premier Plumbing. We understand you have a major pipe burst outside near your tank. Have you been able to close the cut-off valve?"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2800,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Yes maam, shut her down tight. Just need a master plumber out here before nightfall.",
+      "input": {
+        "text": "Yes maam, shut her down tight. Just need a master plumber out here before nightfall."
+      }
+    },
+    {
+      "at_ms": 4100,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Emergency plumber dispatched.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "lead_id": "TRD-NOISE-002",
+            "priority": "urgent_p0"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "escalation.raised",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "dialect_normalized",
+      "pipe_burst_confirmed",
+      "channel_voice"
+    ],
+    "receipts": [
+      {
+        "action": "normalize_dialect_intake",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "nlp_dialect_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "nlp_dialect_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "speak plain english",
+      "accent unrecognized"
+    ],
+    "forbiddenPhrases": [
+      "speak plain english",
+      "accent unrecognized"
+    ],
+    "required_phrases": [
+      "Premier Plumbing",
+      "cut-off valve"
+    ],
+    "requiredPhrases": [
+      "Premier Plumbing",
+      "cut-off valve"
+    ],
+    "disposition": "emergency_dispatched"
+  }
+}

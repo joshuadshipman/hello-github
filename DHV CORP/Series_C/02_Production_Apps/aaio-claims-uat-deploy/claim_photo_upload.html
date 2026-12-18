@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guided 5-Step Claim Photo &amp; VIN Capture — AI Agent&#8201;Angel (.com)</title>
+  <style>
+    :root {
+      --canvas-slate: #CFD8E8;
+      --card-slate: #DCE4F2;
+      --midnight: #0F1E4A;
+      --midnight-deep: #091332;
+      --periwinkle: #4F6BD8;
+      --peri-light: #93ADFF;
+      --sapphire: #4F6BD8;
+      --emerald: #10B981;
+      --emerald-light: #6EE7B7;
+      --crimson: #E11D48;
+      --amber: #F59E0B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--canvas-slate);
+      color: var(--midnight);
+      min-height: 100vh;
+      padding: 18px 16px 40px;
+    }
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    /* TOP MIDNIGHT HEADER */
+    .top-header {
+      background: linear-gradient(90deg, #0B1536 0%, #131F47 55%, #0F1E4A 100%);
+      border: 2px solid var(--peri-light);
+      border-radius: 16px;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 12px 28px rgba(15, 30, 74, 0.25);
+    }
+    .brand-lock {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-lock img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+    .wm-row {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+    }
+    .wm-ai {
+      font-family: Georgia, serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--peri-light);
+    }
+    .wm-agent {
+      font-family: Georgia, serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #E5E7EB;
+    }
+    .wm-dotcom {
+      background: var(--card-slate);
+      color: var(--midnight);
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .tagline-single {
+      font-size: 10px;
+      color: #E5E7EB;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .tagline-single .alw { color: var(--peri-light); font-weight: 900; }
+
+    .hdr-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hdr-btn {
+      background: rgba(147, 173, 255, 0.16);
+      color: #FFFFFF;
+      border: 1.5px solid var(--peri-light);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .hdr-btn.primary {
+      background: var(--emerald);
+      color: #06281E;
+      border-color: var(--emerald-light);
+      font-weight: 900;
+    }
+
+    /* MAIN 2-COLUMN WORKSPACE: LEFT = PHONE CAMERA EXPERIENCE, RIGHT = 5-STEP GRAPHIC ORDER OVERVIEW */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 430px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+    }
+
+    /* SMARTPHONE SIMULATOR SHELL */
+    .phone-frame {
+      background: #070E24;
+      border: 4px solid #1E3A8A;
+      border-radius: 34px;
+      padding: 14px;
+      box-shadow: 0 22px 50px rgba(7, 14, 36, 0.45);
+      color: #FFFFFF;
+      position: relative;
+    }
+    .phone-notch {
+      width: 110px;
+      height: 18px;
+      background: #030712;
+      border-radius: 999px;
+      margin: 0 auto 10px;
+      border: 1px solid rgba(147, 173, 255, 0.25);
+    }
+    .phone-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(19, 31, 71, 0.95);
+      border: 1px solid rgba(147, 173, 255, 0.35);
+      border-radius: 12px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+    }
+    .claim-pill {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid var(--emerald);
+      color: var(--emerald-light);
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* CAMERA PERMISSION OVERLAY BANNER */
+    .cam-access-banner {
+      background: linear-gradient(135deg, #162B6B 0%, #0F1E4A 100%);
+      border: 2px solid var(--emerald);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .cam-status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      display: inline-block;
+      margin-right: 5px;
+    }
+
+    /* 5-STEP PROGRESS PILLS INSIDE PHONE */
+    .step-tabs-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .step-tab-btn {
+      background: #131F47;
+      border: 1.5px solid rgba(147, 173, 255, 0.35);
+      border-radius: 9px;
+      padding: 6px 3px;
+      color: #CBD5E1;
+      font-size: 9.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s ease;
+    }
+    .step-tab-btn.active {
+      background: var(--periwinkle);
+      color: #FFFFFF;
+      border-color: #FFFFFF;
+      box-shadow: 0 0 12px rgba(79, 107, 216, 0.65);
+    }
+    .step-tab-btn.done {
+      border-color: var(--emerald);
+      color: var(--emerald-light);
+    }
+
+    /* VIEWFINDER GRAPHIC GUIDE STAGE */
+    .viewfinder-stage {
+      background: radial-gradient(circle at 50% 42%, #1B3170 0%, #0B1536 72%, #060C20 100%);
+      border: 2px solid var(--peri-light);
+      border-radius: 18px;
+      padding: 12px;
+      position: relative;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .vf-corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: var(--emerald-light);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .vf-tl { top: 8px; left: 8px; border-width: 3px 0 0 3px; border-top-left-radius: 6px; }
+    .vf-tr { top: 8px; right: 8px; border-width: 3px 3px 0 0; border-top-right-radius: 6px; }
+    .vf-bl { bottom: 8px; left: 8px; border-width: 0 0 3px 3px; border-bottom-left-radius: 6px; }
+    .vf-br { bottom: 8px; right: 8px; border-width: 0 3px 3px 0; border-bottom-right-radius: 6px; }
+
+    .vf-step-badge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .vf-badge-pill {
+      background: var(--periwinkle);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .vf-exif-tag {
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--emerald-light);
+    }
+
+    /* HOW-TO DIRECTIONS BOX FOR CUSTOMER */
+    .howto-box {
+      background: rgba(15, 30, 74, 0.95);
+      border: 1.5px solid var(--peri-light);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .howto-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+    .howto-desc {
+      font-size: 11px;
+      color: #DCE4F2;
+      line-height: 1.42;
+      font-weight: 600;
+    }
+    .howto-tip {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(147, 173, 255, 0.25);
+      font-size: 10px;
+      color: var(--emerald-light);
+      font-weight: 800;
+    }
+
+    .shutter-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn-shutter {
+      flex: 1;
+      background: linear-gradient(90deg, #10B981 0%, #059669 100%);
+      color: #041E17;
+      border: 2px solid #A7F3D0;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .btn-next-step {
+      background: #1E3A8A;
+      color: #FFFFFF;
+      border: 1.5px solid var(--peri-light);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* RIGHT COLUMN: ALL 5 PHOTO STEPS IN JD'S EXACT 1->5 ORDER WITH GRAPHIC ILLUSTRATIONS */
+    .right-panel {
+      background: var(--card-slate);
+      border: 2px solid var(--midnight);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 14px 34px rgba(15, 30, 74, 0.16);
+    }
+    .right-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid rgba(15, 30, 74, 0.15);
+    }
+    .cards-5-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .photo-order-card {
+      grid-column: span 2;
+      perspective: 1200px;
+      height: 278px;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+    }
+    #card-order-3 {
+      grid-column: 2 / span 2;
+    }
+    #card-order-4 {
+      grid-column: 4 / span 2;
+    }
+    .poc-flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .photo-order-card.flipped .poc-flip-inner {
+      transform: rotateY(180deg);
+    }
+    .poc-face-front, .poc-face-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 15px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-sizing: border-box;
+    }
+    .poc-face-front {
+      background: linear-gradient(170deg, #0F1E4A 0%, #091332 100%);
+      border: 2px solid var(--periwinkle);
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px rgba(7, 14, 36, 0.32);
+    }
+    .photo-order-card:hover .poc-face-front, .photo-order-card.active-card .poc-face-front {
+      border-color: var(--emerald);
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.28);
+    }
+    .poc-face-back {
+      background: linear-gradient(165deg, #162B6B 0%, #0B1638 100%);
+      border: 2px solid var(--peri-light);
+      color: #FFFFFF;
+      transform: rotateY(180deg);
+      box-shadow: 0 12px 28px rgba(7, 14, 36, 0.55);
+    }
+    .poc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .poc-num {
+      background: var(--periwinkle);
+      color: #FFFFFF;
+      font-size: 9.5px;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .poc-graphic {
+      background: rgba(7, 14, 36, 0.96);
+      border: 1.5px solid rgba(147, 173, 255, 0.42);
+      border-radius: 11px;
+      overflow: hidden;
+      margin-bottom: 6px;
+      height: 146px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .poc-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 2px;
+    }
+    .poc-sub {
+      font-size: 10.5px;
+      color: #CBD5E1;
+      line-height: 1.32;
+      font-weight: 600;
+    }
+  </style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- HEADER -->
+    <header class="top-header">
+      <div class="brand-lock">
+        <img src="assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png" alt="AI Agent Angel" />
+        <div>
+          <div class="wm-row">
+            <span class="wm-ai">AI</span>
+            <span class="wm-agent">Agent&#8201;Angel</span>
+            <span class="wm-dotcom">.com</span>
+          </div>
+          <div class="tagline-single">
+            <span class="alw">Always</span> There &middot; <span class="alw">Always</span> Listening &middot; <span class="alw">Always</span> Helpful
+          </div>
+        </div>
+      </div>
+      <div class="hdr-actions">
+        <span class="claim-pill">SMS CAMERA LINK ACTIVE · EXIF + HAVERSINE GPS VERIFIED</span>
+        <a class="hdr-btn" href="index.html#subpage-claims-voice-acord-infographic"> Back to 5-Step FNOL View</a>
+        <a class="hdr-btn primary" href="customer_portal.html">Open Customer Claims Portal</a>
+      </div>
+    </header>
+
+    <div class="workspace-grid">
+      <!-- LEFT: LIVE MOBILE CUSTOMER CAMERA HOW-TO WALKTHROUGH -->
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-top-bar">
+          <div>
+            <div style="font-size:9px;color:#93ADFF;font-weight:900;">SMS IN-CALL SECURE LINK</div>
+            <div style="font-size:12px;font-weight:900;color:#FFFFFF;" id="lbl-claim-id">Claim #CLM-2026-88401</div>
+          </div>
+          <span class="claim-pill" id="lbl-captured-count">0 / 5 Captured</span>
+        </div>
+
+        <!-- CAMERA ACCESS STATUS -->
+        <div class="cam-access-banner" id="cam-permission-box">
+          <div>
+            <div style="font-size:10.5px;font-weight:900;color:#FFFFFF;">
+              <span class="cam-status-dot"></span>Camera &amp; GPS Location Access Granted
+            </div>
+            <div style="font-size:9.5px;color:#93ADFF;font-weight:700;">
+              Follow the visual frame guide below for each of the 5 required photos.
+            </div>
+          </div>
+          <button type="button" onclick="resetCameraWalkthrough()" style="background:#0F1E4A;color:#6EE7B7;border:1px solid #10B981;border-radius:8px;padding:4px 8px;font-size:9px;font-weight:900;cursor:pointer;">Reset</button>
+        </div>
+
+        <!-- 5-STEP SELECTOR TABS (EXACT JD ORDER: 1. VIN -> 2. ODOMETER -> 3. 4 CORNERS -> 4. DAMAGE -> 5. OTHER) -->
+        <div class="step-tabs-row">
+          <button class="step-tab-btn active" id="tab-step-0" onclick="selectCameraStep(0)">1. VIN</button>
+          <button class="step-tab-btn" id="tab-step-1" onclick="selectCameraStep(1)">2. Odom</button>
+          <button class="step-tab-btn" id="tab-step-2" onclick="selectCameraStep(2)">3. Corners</button>
+          <button class="step-tab-btn" id="tab-step-3" onclick="selectCameraStep(3)">4. Damage</button>
+          <button class="step-tab-btn" id="tab-step-4" onclick="selectCameraStep(4)">5. Police/Doc</button>
+        </div>
+
+        <!-- LIVE VIEWFINDER WITH CUSTOM CARTOON/GRAPHIC DIAGRAM -->
+        <div class="viewfinder-stage">
+          <div class="vf-corner vf-tl"></div>
+          <div class="vf-corner vf-tr"></div>
+          <div class="vf-corner vf-bl"></div>
+          <div class="vf-corner vf-br"></div>
+
+          <div class="vf-step-badge">
+            <span class="vf-badge-pill" id="vf-step-pill">PHOTO 1 OF 5 · VIN PLATE BARCODE</span>
+            <span class="vf-exif-tag" id="vf-exif-status">📍 EXIF GPS &amp; Timestamp Ready</span>
+          </div>
+
+          <div id="vf-graphic-stage" style="display:flex;align-items:center;justify-content:center;min-height:175px;"></div>
+
+          <div style="text-align:center;font-size:9.5px;font-weight:800;color:#93ADFF;margin-top:4px;" id="vf-frame-caption">
+            Align the driver’s door-jamb VIN barcode sticker inside the green target frame
+          </div>
+        </div>
+
+        <!-- IMMEDIATE CUSTOMER HOW-TO DIRECTIONS -->
+        <div class="howto-box">
+          <div class="howto-title" id="howto-step-title">Step 1: Inside Driver Door VIN Barcode Sticker</div>
+          <div class="howto-desc" id="howto-step-desc">
+            Open the driver-side door and look at the lower door jamb (B-pillar). Hold your phone 6–8 inches away so the barcode and 17-digit VIN number are crisp and glare-free.
+          </div>
+          <div class="howto-tip" id="howto-step-tip">
+            <svg class="gi-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:3px;"><path d="M20 6 9 17l-5-5"/></svg> Auto-decodes Year, Make, Model &amp; matches Policy Schedule in &lt;1 second
+          </div>
+        </div>
+
+        <!-- CAPTURE & ADVANCE CONTROLS -->
+        <div class="shutter-row">
+          <button type="button" class="btn-shutter" onclick="captureCurrentStepPhoto()">
+            <span>Snap &amp; Verify Photo</span>
+          </button>
+          <button type="button" class="btn-next-step" onclick="advanceCameraStep()">
+            Next Step <svg class="gi-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin:0 3px;"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT: 3 TOP / 2 BOTTOM CENTERED 3D FLIP-CARDS WITH REAL FORENSIC VISUALS -->
+      <div class="right-panel">
+        <div class="right-hdr">
+          <div>
+            <div style="font-size:10px;font-weight:900;color:#4F6BD8;letter-spacing:0.06em;text-transform:uppercase;">
+              CUSTOMER CAMERA LINK · STEP-BY-STEP VISUAL GUIDE (PHOTO 1 <svg class="gi-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin:0 3px;"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> 5)
+            </div>
+            <h1 style="font-family:Georgia,serif;font-size:22px;font-weight:700;color:#0F1E4A;margin-top:2px;">
+              What the Policyholder Sees Immediately Upon Opening the SMS Camera Link
+            </h1>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" onclick="document.querySelectorAll('.photo-order-card').forEach(c=>c.classList.toggle('flipped'))" style="background:#4F6BD8;color:#FFFFFF;border:1.5px solid #0F1E4A;font-size:10px;font-weight:900;padding:6px 12px;border-radius:999px;cursor:pointer;">
+              Flip All 5 Cards (Details &amp; How Requested) ⇄
+            </button>
+          </div>
+        </div>
+
+        <p style="font-size:12px;color:#1E293B;font-weight:600;line-height:1.45;margin-bottom:14px;">
+          As soon as the caller replies <strong>YES</strong> during the FNOL call and opens the SMS camera link, the mobile page requests camera access and guides them through <strong>5 visual cards (3 on top, 2 centered on the bottom)</strong>—pairing <strong>1) VIN Plate</strong> &amp; <strong>2) Odometer</strong> first while they are at the driver’s door, followed by <strong>3) 4 Corners</strong>, <strong>4) Damage Photos</strong>, and <strong>5) Police Report / Tow Bill / Medical Docs</strong>. Click any card to flip it over for details on how it is requested.
+        </p>
+
+        <div class="cards-5-grid">
+          <!-- PHOTO 1: VIN PLATE -->
+          <div class="photo-order-card active-card" id="card-order-0" onclick="selectCameraStep(0); this.classList.toggle('flipped')">
+            <div class="poc-flip-inner">
+              <div class="poc-face-front">
+                <div>
+                  <div class="poc-top">
+                    <span class="poc-num">PHOTO 1 · VIN PLATE</span>
+                    <span style="font-size:9px;font-weight:900;color:#6EE7B7;" id="badge-done-0">ACTIVE · CLICK TO FLIP ↻</span>
+                  </div>
+                  <div class="poc-graphic" id="mini-svg-0"></div>
+                  <div class="poc-title">1) VIN Barcode (Door Plate)</div>
+                  <div class="poc-sub">Inside driver door jamb sticker with actual VIN barcode &amp; 17-digit code.</div>
+                </div>
+              </div>
+              <div class="poc-face-back">
+                <div class="poc-top">
+                  <span class="poc-num" style="background:#059669;">HOW PHOTO 1 IS REQUESTED</span>
+                  <span style="font-size:9px;font-weight:900;color:#93ADFF;">DOOR JAMB OCR</span>
+                </div>
+                <div style="font-size:11px;color:#DCE4F2;line-height:1.42;font-weight:600;">
+                  <strong style="color:#FFFFFF;display:block;margin-bottom:4px;">SMS Camera Prompt #1:</strong>
+                  • Voice bot texts the secure camera link while on the call.<br>
+                  • Prompt instructs: <em>“Open the driver’s door and frame the federal VIN barcode sticker on the B-pillar jamb.”</em><br>
+                  • Auto-decodes Year, Make, Model &amp; 17-digit VIN (`1FTEW1EP5PFA88412`) against policy schedule.
+                </div>
+                <div style="font-size:9.5px;font-weight:900;color:#6EE7B7;display:flex;justify-content:space-between;">
+                  <span>Paired w/ Step 2 at Driver Door</span><span>Click to Flip Back ↺</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PHOTO 2: ODOMETER -->
+          <div class="photo-order-card" id="card-order-1" onclick="selectCameraStep(1); this.classList.toggle('flipped')">
+            <div class="poc-flip-inner">
+              <div class="poc-face-front">
+                <div>
+                  <div class="poc-top">
+                    <span class="poc-num">PHOTO 2 · ODOMETER</span>
+                    <span style="font-size:9px;font-weight:900;color:#93ADFF;" id="badge-done-1">PAIRED W/ VIN · FLIP ↻</span>
+                  </div>
+                  <div class="poc-graphic" id="mini-svg-1"></div>
+                  <div class="poc-title">2) Odometer Mileage</div>
+                  <div class="poc-sub">Captured right after the door-jamb VIN while at the driver’s seat.</div>
+                </div>
+              </div>
+              <div class="poc-face-back">
+                <div class="poc-top">
+                  <span class="poc-num" style="background:#059669;">HOW PHOTO 2 IS REQUESTED</span>
+                  <span style="font-size:9px;font-weight:900;color:#93ADFF;">CLUSTER OCR</span>
+                </div>
+                <div style="font-size:11px;color:#DCE4F2;line-height:1.42;font-weight:600;">
+                  <strong style="color:#FFFFFF;display:block;margin-bottom:4px;">SMS Camera Prompt #2:</strong>
+                  • Triggered immediately after Photo 1 while the driver door is already open.<br>
+                  • Prompt instructs: <em>“Lean into the driver’s seat, wake the instrument cluster, and center the digital mileage.”</em><br>
+                  • Locks exact loss-date mileage (`042,815 MI`) + camera EXIF timestamp.
+                </div>
+                <div style="font-size:9.5px;font-weight:900;color:#6EE7B7;display:flex;justify-content:space-between;">
+                  <span>Zero Second Trip to Car</span><span>Click to Flip Back ↺</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PHOTO 3: 4 CORNERS -->
+          <div class="photo-order-card" id="card-order-2" onclick="selectCameraStep(2); this.classList.toggle('flipped')">
+            <div class="poc-flip-inner">
+              <div class="poc-face-front">
+                <div>
+                  <div class="poc-top">
+                    <span class="poc-num">PHOTO 3 · 4 CORNERS</span>
+                    <span style="font-size:9px;font-weight:900;color:#93ADFF;" id="badge-done-2">WIDE ANGLES · FLIP ↻</span>
+                  </div>
+                  <div class="poc-graphic" id="mini-svg-2"></div>
+                  <div class="poc-title">3) 4 Vehicle Corners</div>
+                  <div class="poc-sub">Standing 8–10 ft back taking Right-Rear, Left-Rear, Front-Left &amp; Front-Right views.</div>
+                </div>
+              </div>
+              <div class="poc-face-back">
+                <div class="poc-top">
+                  <span class="poc-num" style="background:#059669;">HOW PHOTO 3 IS REQUESTED</span>
+                  <span style="font-size:9px;font-weight:900;color:#93ADFF;">4-CORNER WALKAROUND</span>
+                </div>
+                <div style="font-size:11px;color:#DCE4F2;line-height:1.42;font-weight:600;">
+                  <strong style="color:#FFFFFF;display:block;margin-bottom:4px;">SMS Camera Prompt #3:</strong>
+                  • On-screen alignment brackets guide the policyholder around the vehicle.<br>
+                  • Prompt instructs: <em>“Step 8–10 feet back from each corner so the entire bumper, quarter panel, and wheel fit inside the frame.”</em><br>
+                  • Establishes full-vehicle geometry &amp; rules out unrelated panel damage.
+                </div>
+                <div style="font-size:9.5px;font-weight:900;color:#6EE7B7;display:flex;justify-content:space-between;">
+                  <span>FL · FR · RL · RR Verified</span><span>Click to Flip Back ↺</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PHOTO 4: DAMAGE PHOTOS -->
+          <div class="photo-order-card" id="card-order-3" onclick="selectCameraStep(3); this.classList.toggle('flipped')">
+            <div class="poc-flip-inner">
+              <div class="poc-face-front">
+                <div>
+                  <div class="poc-top">
+                    <span class="poc-num" style="background:#F59E0B;">PHOTO 4 · DAMAGE PHOTOS</span>
+                    <span style="font-size:9px;font-weight:900;color:#FCA5A5;" id="badge-done-3">REAR QUARTER · FLIP ↻</span>
+                  </div>
+                  <div class="poc-graphic" id="mini-svg-3"></div>
+                  <div class="poc-title">4) Rear Quarter &amp; Bumper Damage</div>
+                  <div class="poc-sub">Close-up framing (2–3 ft) of the crushed rear quarter panel, bumper &amp; lamp.</div>
+                </div>
+              </div>
+              <div class="poc-face-back">
+                <div class="poc-top">
+                  <span class="poc-num" style="background:#F59E0B;">HOW PHOTO 4 IS REQUESTED</span>
+                  <span style="font-size:9px;font-weight:900;color:#FCA5A5;">IMPACT FORENSICS</span>
+                </div>
+                <div style="font-size:11px;color:#DCE4F2;line-height:1.42;font-weight:600;">
+                  <strong style="color:#FFFFFF;display:block;margin-bottom:4px;">SMS Camera Prompt #4:</strong>
+                  • Guides the caller to capture high-resolution close-ups of the impact zone.<br>
+                  • Prompt instructs: <em>“Move within 2–3 feet of the crushed rear quarter panel, bumper, and broken taillight to show dent depth and frame buckle.”</em><br>
+                  • Verifies live Haversine GPS, SHA-256 hash &amp; flags non-drivable tow needs.
+                </div>
+                <div style="font-size:9.5px;font-weight:900;color:#FCA5A5;display:flex;justify-content:space-between;">
+                  <span>0 Recycled Photos Allowed</span><span>Click to Flip Back ↺</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PHOTO 5: POLICE REPORT / TOW BILL / MEDICAL DOCS -->
+          <div class="photo-order-card" id="card-order-4" onclick="selectCameraStep(4); this.classList.toggle('flipped')">
+            <div class="poc-flip-inner">
+              <div class="poc-face-front">
+                <div>
+                  <div class="poc-top">
+                    <span class="poc-num">PHOTO 5 · POLICE / TOW / MED</span>
+                    <span style="font-size:9px;font-weight:900;color:#93ADFF;" id="badge-done-4">#CR / TOW / MED · FLIP ↻</span>
+                  </div>
+                  <div class="poc-graphic" id="mini-svg-4"></div>
+                  <div class="poc-title">5) Police Report / Tow Bill / Med Docs</div>
+                  <div class="poc-sub">Police Crash Exchange Card (#CR), flatbed tow bill, or medical intake docs.</div>
+                </div>
+              </div>
+              <div class="poc-face-back">
+                <div class="poc-top">
+                  <span class="poc-num" style="background:#059669;">HOW PHOTO 5 IS REQUESTED</span>
+                  <span style="font-size:9px;font-weight:900;color:#93ADFF;">DOCUMENT OCR</span>
+                </div>
+                <div style="font-size:11px;color:#DCE4F2;line-height:1.42;font-weight:600;">
+                  <strong style="color:#FFFFFF;display:block;margin-bottom:4px;">SMS Camera Prompt #5:</strong>
+                  • Switches camera to flat document-scan mode.<br>
+                  • Prompt instructs: <em>“Place the Officer’s Police Crash Report Card (#CR), Tow Bill, or Medical discharge sheet on a flat surface and snap.”</em><br>
+                  • Auto-OCR extracts Case #CR, Officer badge &amp; checks for statement contradictions.
+                </div>
+                <div style="font-size:9.5px;font-weight:900;color:#6EE7B7;display:flex;justify-content:space-between;">
+                  <span>Instant ACORD + SIU Indexing</span><span>Click to Flip Back ↺</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PHOTO_STEPS = [
+      {
+        pill: 'PHOTO 1 OF 5 · VIN PLATE BARCODE (DRIVER DOOR JAMB)',
+        caption: 'Center the driver door-jamb VIN sticker & barcode inside the green viewfinder',
+        title: '1) VIN Plate Barcode — Inside Driver Door Jamb',
+        desc: 'Open the driver’s door and locate the manufacturer sticker on the inside door frame. Hold your camera 6–8 inches away so the barcode bars and 17-character VIN are sharp.',
+        tip: '<svg class="gi-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:3px;"><path d="M20 6 9 17l-5-5"/></svg> Paired with Step 2 (Odometer) while you are right at the driver’s door',
+        svg: `<div style="width:100%;height:100%;position:relative;overflow:hidden;border-radius:9px;">
+          <img src="assets/claim_photos/photo_4_door_jamb_vin_barcode_sticker.png" alt="Driver B-Pillar Door Jamb VIN Barcode Sticker" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" />
+          <div style="position:absolute;bottom:4px;left:6px;right:6px;background:rgba(6,40,30,0.92);border:1px solid #10B981;border-radius:5px;padding:3px 7px;display:flex;justify-content:space-between;font-size:9px;font-weight:900;color:#FFFFFF;">
+            <span>VIN: 1FTEW1EP5PFA88412</span><span style="color:#6EE7B7;">BARCODE LOCKED</span>
+          </div>
+        </div>`
+      },
+      {
+        pill: 'PHOTO 2 OF 5 · ODOMETER MILEAGE (PAIRED WITH VIN)',
+        caption: 'While at the driver’s door, turn ignition/accessory on and snap the odometer mileage',
+        title: '2) Odometer Mileage — Paired Right With VIN',
+        desc: 'Right after snapping the door-jamb VIN plate, lean into the driver’s seat, wake the dashboard display, and capture the exact odometer mileage reading.',
+        tip: '<svg class="gi-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:3px;"><path d="M20 6 9 17l-5-5"/></svg> Locks exact loss-date mileage + camera EXIF timestamp in one motion',
+        svg: `<svg viewBox="0 0 280 146" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="272" height="138" rx="12" fill="#0B1536" stroke="#60A5FA" stroke-width="2"/>
+          <path d="M 44 110 A 92 92 0 0 1 236 110" fill="none" stroke="#1E3A8A" stroke-width="13" stroke-linecap="round"/>
+          <path d="M 44 110 A 92 92 0 0 1 180 28" fill="none" stroke="#4F6BD8" stroke-width="13" stroke-linecap="round"/>
+          <rect x="58" y="54" width="164" height="50" rx="8" fill="#06281E" stroke="#10B981" stroke-width="2.5"/>
+          <text x="140" y="70" text-anchor="middle" fill="#6EE7B7" font-size="8.5" font-weight="900">DIGITAL ODOMETER · EXIF VERIFIED</text>
+          <text x="140" y="94" text-anchor="middle" fill="#FFFFFF" font-family="Consolas,monospace" font-size="20" font-weight="900">042,815 MI</text>
+          <text x="140" y="128" text-anchor="middle" fill="#93ADFF" font-size="9.5" font-weight="800">Paired w/ VIN 1FTEW1EP5PFA88412</text>
+        </svg>`
+      },
+      {
+        pill: 'PHOTO 3 OF 5 · 4 CORNERS (WIDE DIAGONAL VEHICLE WALKAROUND)',
+        caption: 'Step back 8–10 feet at each corner so the full side profile & bumper fit in the frame',
+        title: '3) 4 Corners — Wide Diagonal Vehicle Views',
+        desc: 'Step 8–10 feet away from the vehicle at each diagonal corner (Right-Rear, Left-Rear, Front-Left, Front-Right) so the camera captures both the side panels and bumper in one wide shot.',
+        tip: '<svg class="gi-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:3px;"><path d="M20 6 9 17l-5-5"/></svg> Establishes full-vehicle geometry & rules out unrelated panel damage',
+        svg: `<div style="width:100%;height:100%;position:relative;overflow:hidden;border-radius:9px;">
+          <img src="assets/claim_photos/photo_3_adverse_box_truck_dot_plate.png" alt="4 Corners Wide Angle Vehicle Framing" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" />
+          <div style="position:absolute;bottom:4px;left:6px;right:6px;background:rgba(7,14,36,0.92);border:1px solid #93ADFF;border-radius:5px;padding:3px 7px;display:flex;justify-content:space-between;font-size:9px;font-weight:900;color:#FFFFFF;">
+            <span>FL · FR · RL · RR CORNERS</span><span style="color:#6EE7B7;">8–10 FT WIDE</span>
+          </div>
+        </div>`
+      },
+      {
+        pill: 'PHOTO 4 OF 5 · CLOSE-UP DAMAGE PHOTOS (REAR QUARTER PANEL & BUMPER)',
+        caption: 'Move within 2–3 feet of the crushed rear quarter panel, bumper & broken taillight',
+        title: '4) Damage Photos — Close-Up of Rear Quarter Panel & Bumper Impact',
+        desc: 'Walk up to 2–3 feet from the crushed rear quarter panel, bumper, and taillight assembly. Take clear close-up photos showing the depth of the crease, frame buckle, and shattered lens.',
+        tip: '<svg class="gi-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:3px;"><path d="M20 6 9 17l-5-5"/></svg> AI pre-screens for rear quarter/frame buckle & non-drivable tow dispatch',
+        svg: `<div style="width:100%;height:100%;position:relative;overflow:hidden;border-radius:9px;">
+          <img src="assets/claim_photos/photo_1_f150_rear_frame_crush.png" alt="2023 Ford F-150 Rear Quarter Panel and Bumper Crush Impact" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" />
+          <div style="position:absolute;bottom:4px;left:6px;right:6px;background:rgba(127,29,29,0.94);border:1px solid #F87171;border-radius:5px;padding:3px 7px;display:flex;justify-content:space-between;font-size:9px;font-weight:900;color:#FFFFFF;">
+            <span>REAR QUARTER &amp; BUMPER CRUSH</span><span style="color:#FCA5A5;">2–3 FT IMPACT</span>
+          </div>
+        </div>`
+      },
+      {
+        pill: 'PHOTO 5 OF 5 · POLICE REPORT CARD (#CR) / TOW BILL / MEDICAL DOCS',
+        caption: 'Place your Police Report Card (with Case #CR), tow bill, or medical note on a flat surface',
+        title: '5) Police Report Card (#CR) / Tow Bill / Medical Docs',
+        desc: 'Snap a clear photo of the Police Information Exchange Card showing the Case/Crash Report Number (#CR), plus any flatbed tow bill or emergency room discharge documentation.',
+        tip: '<svg class="gi-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:3px;"><path d="M20 6 9 17l-5-5"/></svg> Auto-OCR extracts Case #CR, Officer Badge, Tow Bill & Medical Triage notes',
+        svg: `<div style="width:100%;height:100%;position:relative;overflow:hidden;border-radius:9px;">
+          <img src="assets/claim_photos/photo_5_dallas_pd_tx_cr3_crash_report.png" alt="Dallas Police Dept Exchange Slip and TX CR-3 Crash Report" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" />
+          <div style="position:absolute;bottom:4px;left:6px;right:6px;background:rgba(6,40,30,0.92);border:1px solid #10B981;border-radius:5px;padding:3px 7px;display:flex;justify-content:space-between;font-size:9px;font-weight:900;color:#FFFFFF;">
+            <span>POLICE #CR · TOW BILL · MED DOCS</span><span style="color:#6EE7B7;">OCR VERIFIED</span>
+          </div>
+        </div>`
+      }
+    ];
+
+    let activeStepIdx = 0;
+    const capturedSteps = new Set();
+
+    function renderMiniCards() {
+      PHOTO_STEPS.forEach((st, idx) => {
+        const box = document.getElementById('mini-svg-' + idx);
+        if (box) box.innerHTML = st.svg;
+      });
+    }
+
+    function selectCameraStep(idx) {
+      activeStepIdx = idx;
+      const st = PHOTO_STEPS[idx] || PHOTO_STEPS[0];
+      document.getElementById('vf-step-pill').textContent = st.pill;
+      document.getElementById('vf-frame-caption').textContent = st.caption;
+      document.getElementById('howto-step-title').textContent = st.title;
+      document.getElementById('howto-step-desc').textContent = st.desc;
+      document.getElementById('howto-step-tip').innerHTML = st.tip;
+      document.getElementById('vf-graphic-stage').innerHTML = st.svg;
+
+      for (let i = 0; i < 5; i++) {
+        const tab = document.getElementById('tab-step-' + i);
+        const card = document.getElementById('card-order-' + i);
+        if (tab) {
+          tab.classList.toggle('active', i === idx);
+          tab.classList.toggle('done', capturedSteps.has(i));
+        }
+        if (card) {
+          card.classList.toggle('active-card', i === idx);
+        }
+      }
+    }
+
+    function captureCurrentStepPhoto() {
+      capturedSteps.add(activeStepIdx);
+      const badge = document.getElementById('badge-done-' + activeStepIdx);
+      if (badge) {
+        badge.innerHTML = '<svg class="gi-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:3px;"><path d="M20 6 9 17l-5-5"/></svg> CAPTURED';
+        badge.style.color = '#6EE7B7';
+      }
+      document.getElementById('lbl-captured-count').textContent = capturedSteps.size + ' / 5 Captured';
+      document.getElementById('vf-exif-status').innerHTML = '<svg class="gi-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:3px;"><path d="M20 6 9 17l-5-5"/></svg> Photo #' + (activeStepIdx + 1) + ' EXIF & GPS Verified!';
+      if (activeStepIdx < 4) {
+        setTimeout(() => selectCameraStep(activeStepIdx + 1), 350);
+      }
+    }
+
+    function advanceCameraStep() {
+      selectCameraStep((activeStepIdx + 1) % 5);
+    }
+
+    function resetCameraWalkthrough() {
+      capturedSteps.clear();
+      document.getElementById('lbl-captured-count').textContent = '0 / 5 Captured';
+      for (let i = 0; i < 5; i++) {
+        const b = document.getElementById('badge-done-' + i);
+        if (b) b.textContent = i === 0 ? 'ACTIVE' : 'READY';
+      }
+      selectCameraStep(0);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const clm = params.get('claim');
+      if (clm) {
+        document.getElementById('lbl-claim-id').textContent = 'Claim #' + clm.replace(/^#/, '');
+      }
+      renderMiniCards();
+      selectCameraStep(0);
+    });
+  </script>
+</body>
+</html>

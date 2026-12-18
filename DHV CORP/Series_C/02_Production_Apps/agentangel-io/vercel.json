@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-DHV-Preview-Stage",
+          "value": "STAGING_PREVIEW_ONLY_ZERO_PROD_CUTOVER"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/healthz",
+      "destination": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/health"
+    },
+    {
+      "source": "/healthz",
+      "destination": "https://angel-voice-server-yjckvdlrga-uc.a.run.app/health"
+    }
+  ]
+}

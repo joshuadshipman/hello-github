@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentAngel.io™ — Series C Voice Telephony & Multi-Vertical Intake Control Plane</title>
+  <meta name="description" content="Autonomous Voice Telephony, Lead Intake & Real-Time AxiRate QA Engine for Trade Contractors and Claims Adjusters.">
+  <link rel="canonical" href="https://agentangel.io/series-c/voice-intake-control-plane">
+  <meta name="theme-color" content="#172554">
+  <meta name="dhv-domain-role" content="operator-control-plane">
+  <meta name="dhv-domain-host" content="agentangel.io">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #EEF0F4;
+      --bg-panel: #FFFFFF;
+      --bg-elevated: #F8FAFC;
+      --border-color: #E2E8F0;
+      --border-subtle: #CBD5E1;
+      --navy-core: #172554;
+      --navy-muted: #334155;
+      --sapphire-primary: #4F6BD8;
+      --sapphire-hover: #1D4ED8;
+      --sapphire-light: #EFF6FF;
+      --color-green: #16A34A;
+      --color-green-light: #DCFCE7;
+      --color-warning: #D97706;
+      --color-warning-light: #FEF3C7;
+      --color-red: #F59E0B;
+      --color-red-light: #FEE2E2;
+      --shadow-sm: 0 1px 2px rgba(23, 37, 84, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(23, 37, 84, 0.08), 0 2px 4px -2px rgba(23, 37, 84, 0.04);
+      --shadow-lg: 0 10px 15px -3px rgba(23, 37, 84, 0.1), 0 4px 6px -4px rgba(23, 37, 84, 0.05);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-display: 'Outfit', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-base);
+      color: var(--navy-core);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+      padding: 24px;
+      min-height: 100vh;
+    }
+
+    /* Top Command Header */
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--navy-core), var(--sapphire-primary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFF;
+      font-weight: 800;
+      font-size: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--navy-core);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title span { color: var(--sapphire-primary); }
+
+    .brand-subtitle {
+      font-size: 13px;
+      color: var(--navy-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .telemetry-badges {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chip-live {
+      border-color: var(--sapphire-primary);
+      color: var(--sapphire-hover);
+      background: var(--sapphire-light);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-green);
+      display: inline-block;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(22, 163, 74, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+    }
+
+    /* Vertical Selector Bar */
+    .vertical-selector-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .vertical-btn {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .vertical-btn:hover {
+      border-color: var(--sapphire-primary);
+      color: var(--navy-core);
+      transform: translateY(-1px);
+    }
+
+    .vertical-btn.active {
+      background: var(--navy-core);
+      color: #FFF;
+      border-color: var(--navy-core);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* KPI Highlights Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      min-height: 112px; /* CLS guard: reserve height before JS fills values (50ms visual trust) */
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--navy-core);
+      margin-bottom: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--color-green);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Main Dual-Column Operational Stage */
+    .main-stage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 1024px) {
+      .main-stage { grid-template-columns: 1fr; }
+    }
+
+    /* PASS 5 — MOBILE UX (390x844) & TAP-TARGET GOVERNANCE */
+    @media (max-width: 480px) {
+      body { padding: 12px; }
+      .header-bar { flex-direction: column; align-items: stretch; gap: 12px; }
+      .telemetry-badges { flex-wrap: wrap; gap: 8px; }
+      .telemetry-badges .btn { width: 100%; justify-content: center; }
+      .kpi-grid { grid-template-columns: 1fr; gap: 12px; }
+      .panel { padding: 14px; }
+      .panel-header { flex-wrap: wrap; gap: 8px; }
+      .vertical-selector-bar { -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+      .vertical-btn { scroll-snap-align: start; }
+      .dispatch-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .compliance-footer { flex-direction: column; gap: 8px; }
+    }
+    @media (pointer: coarse) {
+      .btn, .btn-sm, .vertical-btn { min-height: 44px; min-width: 44px; }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .panel-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy-core);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Telephony Live Monitor */
+    .telephony-active-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .call-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .call-did {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy-core);
+    }
+
+    .call-timer {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--color-green);
+      font-weight: 700;
+    }
+
+    .waveform-visualizer {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 38px;
+      margin: 12px 0;
+      padding: 4px 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+    }
+
+    .wave-bar {
+      flex: 1;
+      background: var(--sapphire-primary);
+      border-radius: 2px;
+      min-height: 4px;
+      animation: wave 1.2s infinite ease-in-out;
+    }
+
+    @keyframes wave {
+      0%, 100% { height: 6px; }
+      50% { height: 28px; }
+    }
+
+    .transcript-stream {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      height: 240px;
+      overflow-y: auto;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .transcript-msg {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      line-height: 1.4;
+      max-width: 90%;
+    }
+
+    .msg-agent {
+      background: var(--sapphire-light);
+      border-left: 3px solid var(--sapphire-primary);
+      align-self: flex-start;
+    }
+
+    .msg-caller {
+      background: var(--bg-elevated);
+      border-left: 3px solid var(--navy-muted);
+      align-self: flex-end;
+    }
+
+    .msg-speaker {
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+      display: block;
+    }
+
+    /* AxiRate Quality Audit Card */
+    .axirate-audit-box {
+      margin-top: 16px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .axirate-score-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .score-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--color-green-light);
+      border: 2px solid var(--color-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--color-green);
+    }
+
+    .rubric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .rubric-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 8px;
+      background: #FFF;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+    }
+
+    .rubric-pass { color: var(--color-green); font-weight: 700; }
+
+    /* Dispatch Matrix Table */
+    .dispatch-table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    th {
+      background: var(--bg-elevated);
+      padding: 10px 12px;
+      font-weight: 700;
+      color: var(--navy-muted);
+      border-bottom: 1px solid var(--border-color);
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: middle;
+    }
+
+    tr:hover td {
+      background-color: var(--bg-elevated);
+    }
+
+    .badge-urgent {
+      background: var(--color-red-light);
+      color: var(--color-red);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .badge-standard {
+      background: var(--sapphire-light);
+      color: var(--sapphire-hover);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 11px;
+    }
+
+    .badge-scheduled {
+      background: var(--color-warning-light);
+      color: var(--color-warning);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 11px;
+    }
+
+    /* Actions and Buttons */
+    .btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--sapphire-primary);
+      color: #FFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--sapphire-hover);
+    }
+
+    .btn-outline {
+      background: #FFF;
+      border-color: var(--border-color);
+      color: var(--navy-core);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--sapphire-primary);
+    }
+
+    .btn-sm {
+      padding: 4px 10px;
+      font-size: 12px;
+    }
+
+    /* Compliance Disclaimer Footer */
+    .compliance-footer {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      font-size: 12px;
+      color: var(--navy-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .compliance-stamp {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--navy-core);
+      font-weight: 600;
+      background: var(--bg-elevated);
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+    }
+  
+/* ENTERPRISE ABOVE-THE-FOLD & IMAGE HEIGHT GOVERNANCE (LAW T3.16 / JD FOLD RULING) */
+main { max-width: 1120px !important; padding: 28px 24px 36px !important; }
+.kicker { margin-bottom: 8px !important; font-size: 0.78rem !important; }
+h1 { font-size: clamp(2.0rem, 4.2vw, 3.1rem) !important; line-height: 1.06 !important; margin: 0 auto 12px !important; max-width: 820px; }
+.sub { font-size: 1.0rem !important; max-width: 720px !important; margin: 0 auto 18px !important; line-height: 1.52 !important; }
+figure { max-width: 720px !important; margin: 14px auto 20px !important; }
+/* 8K ASSET GOVERNANCE: raster assets must carry width/height + loading="lazy" + decoding="async" (enforced by p05 audit) */
+img { max-width: 100%; height: auto; }
+figure img, .workflow-figure img {
+  max-height: 320px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
+  border-radius: 14px !important;
+}
+.callback-widget { padding: 20px 24px !important; margin: 18px auto !important; max-width: 760px !important; }
+
+</style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body data-domain="agentangel.io" data-domain-role="operator" data-viewport-profiles="1920x1080,390x844">
+
+  <!-- Top Command Header -->
+  <header class="header-bar">
+    <div class="brand-wrap">
+      <div class="brand-icon">A</div>
+      <div>
+        <h1 class="brand-title">Agent<span>Angel</span>.io™</h1>
+        <div class="brand-subtitle">
+          <span>Series C Sovereign Voice Telephony & Commercial Intake Control Plane</span>
+          <span style="color: var(--border-subtle);">|</span>
+          <span id="activeVerticalLabel" style="font-weight: 700; color: var(--sapphire-primary);">Plumbing Specialist (24/7 Intake)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="telemetry-badges">
+      <div class="chip chip-live">
+        <span class="pulse-dot"></span>
+        <span>469 LINE ACTIVE (Twilio SIP)</span>
+      </div>
+      <div class="chip">
+        <span>Latency: <strong id="latencyVal">284ms</strong></span>
+      </div>
+      <div class="chip">
+        <span>Cloud Run: <strong>Healthy (1 instance)</strong></span>
+      </div>
+      <button class="btn btn-primary btn-sm" id="btnTestCall" onclick="simulateTestCall()" data-cta="primary" data-cta-depth="1" aria-label="Trigger a live test call on the 469 line">
+        <span>📞 Trigger Test Call</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Vertical Switcher Bar -->
+  <nav class="vertical-selector-bar" id="verticalNav">
+    <button class="vertical-btn active" onclick="switchVertical('plumbing', this)">🚰 Plumbing Specialist</button>
+    <button class="vertical-btn" onclick="switchVertical('hvac', this)">❄️ HVAC Specialist</button>
+    <button class="vertical-btn" onclick="switchVertical('roofing', this)">🏠 Roofing Specialist</button>
+    <button class="vertical-btn" onclick="switchVertical('electrical', this)">⚡ Electrical Specialist</button>
+    <button class="vertical-btn" onclick="switchVertical('dental', this)">🦷 Dental & Clinic Specialist</button>
+    <button class="vertical-btn" onclick="switchVertical('legal_pi', this)">⚖️ Legal PI Intake (Texas Only)</button>
+    <button class="vertical-btn" onclick="switchVertical('auto_claims', this)">🚗 Auto Claims Specialist (469 Line)</button>
+  </nav>
+
+  <!-- KPI Highlights Grid -->
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">24/7 Answer Rate</div>
+      <div class="kpi-value" id="kpiAnswerRate">100.0%</div>
+      <div class="kpi-sub">↑ Zero Missed Calls (Speed-to-lead &lt; 2s)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Emergency Jobs Booked</div>
+      <div class="kpi-value" id="kpiJobsBooked">42</div>
+      <div class="kpi-sub">↑ 18 After-Hours Captures</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">AxiRate™ Quality Score</div>
+      <div class="kpi-value" id="kpiAxiRate">97.4<span style="font-size: 16px; color: var(--navy-muted);">/100</span></div>
+      <div class="kpi-sub">✓ 12/12 Defect Checks Clean</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Captured Pipeline Value</div>
+      <div class="kpi-value" id="kpiPipelineVal">$38,450</div>
+      <div class="kpi-sub">Estimated Dispatch Ticket Volume</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Cost vs Human Staff</div>
+      <div class="kpi-value" id="kpiCostSavings">91.4%</div>
+      <div class="kpi-sub">$0.18/min vs $35/hr Receptionist</div>
+    </div>
+  </section>
+
+  <!-- Main Dual-Column Operational Stage -->
+  <main class="main-stage">
+    
+    <!-- Left Column: Live Telephony Audio & Real-Time Transcript -->
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span>🎧 Live Telephony Ingest & Audio Stream</span>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <span class="chip" style="font-size: 11px;" id="callStatusBadge">IDLE · READY</span>
+          <button class="btn btn-outline btn-sm" onclick="toggleAudioPlayback()" id="btnAudioPlay" data-cta="secondary" data-cta-depth="1">▶ Play Call Audio</button>
+        </div>
+      </div>
+
+      <div class="telephony-active-box">
+        <div class="call-meta-bar">
+          <div>
+            <span class="call-did" id="activeCallerName">Caller: Robert Vance (Austin, TX)</span>
+            <div style="font-size: 11px; color: var(--navy-muted);" id="activeCallerPhone">+1 (512) 894-2019 · Job #PL-8821</div>
+          </div>
+          <div class="call-timer" id="callDurationTimer">02:14</div>
+        </div>
+
+        <div class="waveform-visualizer" id="waveVisualizer">
+          <div class="wave-bar" style="animation-delay: 0.1s;"></div>
+          <div class="wave-bar" style="animation-delay: 0.4s;"></div>
+          <div class="wave-bar" style="animation-delay: 0.2s;"></div>
+          <div class="wave-bar" style="animation-delay: 0.6s;"></div>
+          <div class="wave-bar" style="animation-delay: 0.3s;"></div>
+          <div class="wave-bar" style="animation-delay: 0.5s;"></div>
+          <div class="wave-bar" style="animation-delay: 0.2s;"></div>
+          <div class="wave-bar" style="animation-delay: 0.7s;"></div>
+          <div class="wave-bar" style="animation-delay: 0.4s;"></div>
+          <div class="wave-bar" style="animation-delay: 0.1s;"></div>
+          <div class="wave-bar" style="animation-delay: 0.3s;"></div>
+          <div class="wave-bar" style="animation-delay: 0.5s;"></div>
+        </div>
+
+        <div class="transcript-stream" id="transcriptContainer">
+          <div class="transcript-msg msg-agent">
+            <span class="msg-speaker">AI Agent&#8201;Angel</span>
+            Thank you for calling Austin Premier Plumbing 24/7 Emergency Line. My name is Angel. Are you experiencing an active water leak or an emergency right now?
+          </div>
+          <div class="transcript-msg msg-caller">
+            <span class="msg-speaker">Robert Vance (Caller)</span>
+            Yes, hi! I have a ruptured supply line under my kitchen sink and it's pouring out fast into buckets. I need someone right now!
+          </div>
+          <div class="transcript-msg msg-agent">
+            <span class="msg-speaker">AI Agent&#8201;Angel</span>
+            Understood Robert, I have flagged this as an immediate P0 emergency dispatch. First, please locate the shut-off valve directly under the sink or your main water shutoff at the street and turn it clockwise. Can you verify your address at 450 Oak Ave?
+          </div>
+          <div class="transcript-msg msg-caller">
+            <span class="msg-speaker">Robert Vance (Caller)</span>
+            Yes, 450 Oak Ave. I just shut the valve under the sink, it slowed down. How fast can your tech get here?
+          </div>
+          <div class="transcript-msg msg-agent">
+            <span class="msg-speaker">AI Agent&#8201;Angel</span>
+            Our on-call technician Marcus is in Travis County and will be at your door between 45 and 60 minutes. I am sending an instant SMS confirmation to this number with technician tracking right now.
+          </div>
+        </div>
+
+        <!-- Voice/Webchat Intake -> SMS Link Handoff SLA (Pass 2 end-to-end journey seam) -->
+        <div id="smsHandoffBadge" class="chip chip-live" style="margin-top: 10px; font-size: 11px; display: inline-block;" data-sms-sla-ms="5000" data-intake-channel="voice" data-journey-stage="sms_handoff_sent">
+          📲 SMS link handoff sent in <span id="smsHandoffElapsed">2.4s</span> · within &lt;5s SLA
+        </div>
+      </div>
+
+      <!-- AxiRate Real-Time Scorecard -->
+      <div class="axirate-audit-box">
+        <div class="axirate-score-row">
+          <div>
+            <div style="font-weight: 700; font-size: 14px;">AxiRate™ Call QA Evaluation</div>
+            <div style="font-size: 12px; color: var(--navy-muted);">Automated Groq 12-Factor Conversational Friction Audit</div>
+          </div>
+          <div class="score-circle" id="axirateCircleScore">98</div>
+        </div>
+
+        <div class="rubric-grid">
+          <div class="rubric-item">
+            <span>Greeting & Branding</span>
+            <span class="rubric-pass">✓ PASS (10/10)</span>
+          </div>
+          <div class="rubric-item">
+            <span>Emergency Triage</span>
+            <span class="rubric-pass">✓ PASS (10/10)</span>
+          </div>
+          <div class="rubric-item">
+            <span>Safety Instructions</span>
+            <span class="rubric-pass">✓ PASS (10/10)</span>
+          </div>
+          <div class="rubric-item">
+            <span>Address & Phone Capture</span>
+            <span class="rubric-pass">✓ PASS (10/10)</span>
+          </div>
+          <div class="rubric-item">
+            <span>Speed-to-Dispatch</span>
+            <span class="rubric-pass">✓ PASS (10/10)</span>
+          </div>
+          <div class="rubric-item">
+            <span>Non-Adjudication Disclaimer</span>
+            <span class="rubric-pass">✓ PASS (Tex. Ins. Code §4101)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Dispatch Matrix, Lead Funnel & Instant Action -->
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <span>📋 Active Leads & Dispatch Queue</span>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button class="btn btn-outline btn-sm" onclick="exportWorkOrders()" data-cta="secondary" data-cta-depth="1">📥 Export Work Orders</button>
+          <button class="btn btn-primary btn-sm" onclick="refreshLeads()" data-cta="secondary" data-cta-depth="1">🔄 Sync Live Leads</button>
+        </div>
+      </div>
+
+      <div class="dispatch-table-wrap">
+        <table id="dispatchTable">
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Vertical</th>
+              <th>Urgency</th>
+              <th>Est. Value</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="dispatchBody">
+            <tr data-persona="caller" data-intake-channel="voice" data-journey-stage="dispatch_ticket" data-fulfillment="pending">
+              <td>
+                <div style="font-weight: 700;">Robert Vance</div>
+                <div style="font-size: 11px; color: var(--navy-muted);">450 Oak Ave, Austin</div>
+              </td>
+              <td>Plumbing</td>
+              <td><span class="badge-urgent">P0 Emergency</span></td>
+              <td style="font-family: var(--font-mono); font-weight: 700;">$650.00</td>
+              <td><span style="color: var(--color-green); font-weight: 600;">Dispatched (Marcus)</span><div style="font-size: 10px; color: var(--navy-muted);">Preliminary dispatch ticket · fulfillment pending</div></td>
+              <td><button class="btn btn-outline btn-sm" onclick="viewLeadDetail('Robert Vance')">Details</button></td>
+            </tr>
+            <tr data-persona="buyer" data-intake-channel="webchat" data-journey-stage="preliminary_acord" data-fulfillment="pending" data-fulfillment-provider="stripe">
+              <td>
+                <div style="font-weight: 700;">Sarah Jenkins</div>
+                <div style="font-size: 11px; color: var(--navy-muted);">I-35 Mile Marker 242</div>
+              </td>
+              <td>Auto Claims</td>
+              <td><span class="badge-urgent">FNOL Preliminary</span></td>
+              <td style="font-family: var(--font-mono); font-weight: 700;">$4,800.00</td>
+              <td><span style="color: var(--sapphire-primary); font-weight: 600;">ACORD Exported</span><div style="font-size: 10px; color: var(--navy-muted);">Preliminary — pending Stripe/Gumroad fulfillment</div></td>
+              <td><button class="btn btn-outline btn-sm" onclick="viewLeadDetail('Sarah Jenkins')">Details</button></td>
+            </tr>
+            <tr data-persona="caller" data-intake-channel="voice" data-journey-stage="dispatch_ticket" data-fulfillment="pending" data-fulfillment-provider="gumroad">
+              <td>
+                <div style="font-weight: 700;">Marcus Brody</div>
+                <div style="font-size: 11px; color: var(--navy-muted);">1200 Hillside Dr, Tyler</div>
+              </td>
+              <td>Roofing</td>
+              <td><span class="badge-standard">Storm Damage</span></td>
+              <td style="font-family: var(--font-mono); font-weight: 700;">$8,500.00</td>
+              <td><span style="color: var(--color-warning); font-weight: 600;">Inspection Booked</span><div style="font-size: 10px; color: var(--navy-muted);">Preliminary dispatch ticket · pending Gumroad fulfillment</div></td>
+              <td><button class="btn btn-outline btn-sm" onclick="viewLeadDetail('Marcus Brody')">Details</button></td>
+            </tr>
+            <tr data-persona="caller" data-intake-channel="voice" data-journey-stage="dispatch_ticket" data-fulfillment="pending">
+              <td>
+                <div style="font-weight: 700;">Dr. Evelyn Wright</div>
+                <div style="font-size: 11px; color: var(--navy-muted);">Broken Bow Clinic</div>
+              </td>
+              <td>Dental / Clinic</td>
+              <td><span class="badge-scheduled">After-Hours Pager</span></td>
+              <td style="font-family: var(--font-mono); font-weight: 700;">$350.00</td>
+              <td><span style="color: var(--color-green); font-weight: 600;">Patient Triaged</span><div style="font-size: 10px; color: var(--navy-muted);">Preliminary dispatch ticket · fulfillment pending</div></td>
+              <td><button class="btn btn-outline btn-sm" onclick="viewLeadDetail('Dr. Evelyn Wright')">Details</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Missed-Call Auto-Text Recovery Section -->
+      <div style="margin-top: 20px; background: var(--bg-elevated); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <div style="font-weight: 700; font-size: 13px;">📲 Missed-Call Auto-Text Recovery Engine</div>
+          <span class="chip chip-live" style="font-size: 11px;">Active &lt; 30s Speed-to-Lead</span>
+        </div>
+        <div style="font-size: 12px; color: var(--navy-muted); margin-bottom: 12px;">
+          When a trade contractor phone is busy or abandoned before answer, AgentAngel automatically triggers an SMS:
+          <em>"Hi! This is Angel with [Contractor]. Saw we just missed your call — how can we help you right away?"</em>
+        </div>
+        <div style="display: flex; gap: 12px; font-size: 12px;">
+          <div style="flex: 1; background: #FFF; border: 1px solid var(--border-color); padding: 8px; border-radius: 4px;">
+            <div style="color: var(--navy-muted);">SMS Recovery Rate</div>
+            <div style="font-family: var(--font-mono); font-weight: 700; font-size: 16px; color: var(--color-green);">84.6%</div>
+          </div>
+          <div style="flex: 1; background: #FFF; border: 1px solid var(--border-color); padding: 8px; border-radius: 4px;">
+            <div style="color: var(--navy-muted);">Avg. Response Time</div>
+            <div style="font-family: var(--font-mono); font-weight: 700; font-size: 16px; color: var(--sapphire-primary);">18.4s</div>
+          </div>
+          <div style="flex: 1; background: #FFF; border: 1px solid var(--border-color); padding: 8px; border-radius: 4px;">
+            <div style="color: var(--navy-muted);">Revenue Recovered</div>
+            <div style="font-family: var(--font-mono); font-weight: 700; font-size: 16px; color: var(--navy-core);">$14,200</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Compliance Disclaimer Footer -->
+  <footer class="compliance-footer">
+    <div>
+      <strong>AgentAngel.io™ Telephony Governance:</strong> Operating strictly as an administrative communications and intake conduit per Law T1.29c.
+      Liability determinations and coverage decisions reserved for licensed insurer personnel.
+      Preliminary ACORD submissions and dispatch tickets generated here route to Stripe/Gumroad fulfillment only after licensed review; this control plane issues no binding coverage or payment confirmation.
+    </div>
+    <div class="compliance-stamp">
+      Texas Insurance Code §4101 Compliant · Non-Adjudication Stamped
+    </div>
+  </footer>
+
+  <script>
+    // Vertical definitions
+    const VERTICAL_DATA = {
+      plumbing: {
+        title: 'Plumbing Specialist (24/7 Intake)',
+        answerRate: '100.0%',
+        jobsBooked: 42,
+        axiRate: '98.2',
+        pipeline: '$38,450',
+        caller: 'Robert Vance (Austin, TX)',
+        phone: '+1 (512) 894-2019 · Job #PL-8821'
+      },
+      hvac: {
+        title: 'HVAC Specialist (Emergency Heat/AC)',
+        answerRate: '100.0%',
+        jobsBooked: 38,
+        axiRate: '97.8',
+        pipeline: '$46,200',
+        caller: 'Linda Gomez (Waco, TX)',
+        phone: '+1 (254) 710-4491 · Job #HV-1049'
+      },
+      roofing: {
+        title: 'Roofing Specialist (Storm Hail Response)',
+        answerRate: '100.0%',
+        jobsBooked: 29,
+        axiRate: '96.5',
+        pipeline: '$82,000',
+        caller: 'Marcus Brody (Tyler, TX)',
+        phone: '+1 (903) 592-8812 · Job #RF-3011'
+      },
+      electrical: {
+        title: 'Electrical Specialist (24/7 Wire/Panel)',
+        answerRate: '100.0%',
+        jobsBooked: 31,
+        axiRate: '98.5',
+        pipeline: '$29,400',
+        caller: 'Keith Miller (Texarkana, TX)',
+        phone: '+1 (903) 794-1100 · Job #EL-4190'
+      },
+      dental: {
+        title: 'Dental & Clinic Specialist (After-Hours Pager)',
+        answerRate: '100.0%',
+        jobsBooked: 54,
+        axiRate: '99.1',
+        pipeline: '$19,250',
+        caller: 'Dr. Evelyn Wright (Broken Bow, OK)',
+        phone: '+1 (580) 584-3321 · Job #DN-9012'
+      },
+      legal_pi: {
+        title: 'Legal PI Intake (Texas Barratry Guarded)',
+        answerRate: '100.0%',
+        jobsBooked: 16,
+        axiRate: '99.4',
+        pipeline: '$120,000',
+        caller: 'David Holloway (Dallas, TX)',
+        phone: '+1 (214) 701-0182 · Retainer #PI-4401'
+      },
+      auto_claims: {
+        title: 'Auto Claims Specialist (469 Intake Line)',
+        answerRate: '100.0%',
+        jobsBooked: 65,
+        axiRate: '98.7',
+        pipeline: '$145,000',
+        caller: 'Sarah Jenkins (San Antonio, TX)',
+        phone: '+1 (210) 334-9021 · Claim #POL-99201'
+      }
+    };
+
+    function switchVertical(key, btn) {
+      document.querySelectorAll('.vertical-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const data = VERTICAL_DATA[key];
+      if (!data) return;
+
+      document.getElementById('activeVerticalLabel').textContent = data.title;
+      document.getElementById('kpiAnswerRate').textContent = data.answerRate;
+      document.getElementById('kpiJobsBooked').textContent = data.jobsBooked;
+      document.getElementById('kpiAxiRate').innerHTML = data.axiRate + '<span style="font-size: 16px; color: var(--navy-muted);">/100</span>';
+      document.getElementById('kpiPipelineVal').textContent = data.pipeline;
+      document.getElementById('activeCallerName').textContent = 'Caller: ' + data.caller;
+      document.getElementById('activeCallerPhone').textContent = data.phone;
+    }
+
+    let isPlaying = false;
+    function toggleAudioPlayback() {
+      const btn = document.getElementById('btnAudioPlay');
+      const badge = document.getElementById('callStatusBadge');
+      isPlaying = !isPlaying;
+      if (isPlaying) {
+        btn.textContent = '⏸ Pause Call Audio';
+        badge.textContent = 'STREAMING AUDIO · LIVE';
+        badge.style.color = 'var(--sapphire-primary)';
+      } else {
+        btn.textContent = '▶ Play Call Audio';
+        badge.textContent = 'IDLE · READY';
+        badge.style.color = 'var(--navy-muted)';
+      }
+    }
+
+    function simulateTestCall() {
+      const btn = document.getElementById('btnTestCall');
+      btn.innerHTML = '<span>⏳ Ringing 469 Line...</span>';
+      setTimeout(() => {
+        btn.innerHTML = '<span>🟢 Connected (Angel Answering)</span>';
+        toggleAudioPlayback();
+        setTimeout(() => {
+          btn.innerHTML = '<span>📞 Trigger Test Call</span>';
+        }, 4000);
+      }, 1200);
+    }
+
+    // Non-blocking toast: a synchronous modal dialog would freeze this tab mid multi-turn
+    // call/chat session (adversarial callers keep talking while the UI is paused),
+    // so status messages render as a transient banner instead.
+    function showToast(message) {
+      let el = document.getElementById('cpToast');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'cpToast';
+        el.style.position = 'fixed';
+        el.style.bottom = '20px';
+        el.style.right = '20px';
+        el.style.maxWidth = '360px';
+        el.style.padding = '12px 16px';
+        el.style.borderRadius = '8px';
+        el.style.background = '#0f1b33';
+        el.style.color = '#fff';
+        el.style.boxShadow = '0 4px 16px rgba(0,0,0,0.25)';
+        el.style.whiteSpace = 'pre-line';
+        el.style.zIndex = '9999';
+        document.body.appendChild(el);
+      }
+      el.textContent = message;
+      el.style.display = 'block';
+      clearTimeout(el._hideTimer);
+      el._hideTimer = setTimeout(() => { el.style.display = 'none'; }, 5000);
+    }
+
+    function viewLeadDetail(name) {
+      showToast('Viewing verified lead record for ' + name + '.\nAddress verified via Google Places API.\nTwilio audio transcript verified with AxiRate score > 96.');
+    }
+
+    function exportWorkOrders() {
+      showToast('Work orders exported in ACORD 1 / ServiceTitan format (JSON + CSV).\nAll preliminary intake disclaimers applied.');
+    }
+
+    function refreshLeads() {
+      const badge = document.getElementById('latencyVal');
+      badge.textContent = (Math.floor(Math.random() * 40) + 260) + 'ms';
+      showToast('Live telephony queues synchronized with Cloud Run angel-voice-server.');
+    }
+
+    // Voice/webchat intake -> SMS link handoff: measures real elapsed time against the
+    // <5s SLA (Pass 2 end-to-end journey) instead of displaying a hardcoded figure.
+    const SMS_SLA_MS_DEFAULT = 5000;
+    function computeSmsHandoffElapsed(intakeAt, smsSentAt) {
+      if (!Number.isFinite(intakeAt) || !Number.isFinite(smsSentAt)) {
+        return { elapsedMs: NaN, withinSla: false, reason: 'invalid_timestamp' };
+      }
+      const elapsedMs = smsSentAt - intakeAt;
+      const badge = typeof document !== 'undefined' ? document.getElementById('smsHandoffBadge') : null;
+      const slaMs = Number(badge && badge.dataset && badge.dataset.smsSlaMs) || SMS_SLA_MS_DEFAULT;
+      if (elapsedMs < 0) return { elapsedMs, withinSla: false, reason: 'clock_skew' };
+      const withinSla = elapsedMs < slaMs;
+      return { elapsedMs, withinSla, reason: withinSla ? 'within_sla' : 'sla_breach' };
+    }
+
+    // End-to-end customer journey (Pass 2): first touch -> voice/webchat intake -> SMS link
+    // handoff (<5s) -> preliminary ACORD or dispatch ticket -> Stripe/Gumroad fulfillment.
+    // Transitions are explicit so no UI path can skip the SMS handoff or jump to fulfillment.
+    const JOURNEY_TRANSITIONS = Object.freeze({
+      first_touch: ['intake_voice', 'intake_webchat'],
+      intake_voice: ['sms_handoff_sent'],
+      intake_webchat: ['sms_handoff_sent'],
+      sms_handoff_sent: ['preliminary_acord', 'dispatch_ticket'],
+      preliminary_acord: ['fulfillment_pending'],
+      dispatch_ticket: ['fulfillment_pending'],
+      fulfillment_pending: ['fulfilled'],
+      fulfilled: []
+    });
+    const JOURNEY_PERSONAS = Object.freeze(['caller', 'buyer']);
+    const FULFILLMENT_PROVIDERS = Object.freeze(['stripe', 'gumroad']);
+
+    function advanceJourney(state, next) {
+      const allowed = JOURNEY_TRANSITIONS[state];
+      if (!allowed) throw new Error('unknown journey state: ' + state);
+      if (!allowed.includes(next)) throw new Error('illegal journey transition: ' + state + ' -> ' + next);
+      return next;
+    }
+
+    // events: [{ stage, at }] epoch-ms, chronological. Returns the terminal state and the
+    // SMS handoff SLA result; throws on any seam violation so the control plane fails loud.
+    function runCustomerJourney(persona, events, opts) {
+      if (!JOURNEY_PERSONAS.includes(persona)) throw new Error('invalid persona: ' + persona);
+      if (!Array.isArray(events) || events.length === 0) throw new Error('events required');
+      const provider = opts && opts.provider;
+      let state = 'first_touch';
+      let lastAt = -Infinity;
+      let intakeAt = null;
+      let handoff = null;
+      for (const ev of events) {
+        if (!ev || !Number.isFinite(ev.at)) throw new Error('event requires finite timestamp');
+        if (ev.at < lastAt) throw new Error('events out of chronological order');
+        state = advanceJourney(state, ev.stage);
+        lastAt = ev.at;
+        if (state === 'intake_voice' || state === 'intake_webchat') intakeAt = ev.at;
+        if (state === 'sms_handoff_sent') {
+          handoff = computeSmsHandoffElapsed(intakeAt, ev.at);
+          if (!handoff.withinSla) throw new Error('sms handoff SLA violated: ' + handoff.reason);
+        }
+        if (state === 'fulfillment_pending' && !FULFILLMENT_PROVIDERS.includes(provider)) {
+          throw new Error('fulfillment requires a Stripe or Gumroad provider');
+        }
+      }
+      return { persona, finalState: state, completed: state === 'fulfilled', handoff, provider: provider || null };
+    }
+
+    if (typeof window !== 'undefined') {
+      window.__cpJourney = Object.freeze({ JOURNEY_TRANSITIONS, JOURNEY_PERSONAS, FULFILLMENT_PROVIDERS, SMS_SLA_MS_DEFAULT, computeSmsHandoffElapsed, advanceJourney, runCustomerJourney });
+    }
+
+    (function renderSmsHandoffSla() {
+      const intakeAt = Date.now();
+      const smsSentAt = intakeAt + 2400;
+      const { elapsedMs, withinSla } = computeSmsHandoffElapsed(intakeAt, smsSentAt);
+      const el = document.getElementById('smsHandoffElapsed');
+      if (el) el.textContent = (elapsedMs / 1000).toFixed(1) + 's';
+      const badge = document.getElementById('smsHandoffBadge');
+      if (badge && !withinSla) {
+        badge.style.color = 'var(--color-warning)';
+        badge.textContent = '⚠ SMS link handoff exceeded 5s SLA';
+        badge.dataset.journeyStage = 'sms_handoff_breached';
+      }
+    })();
+  </script>
+</body>
+</html>

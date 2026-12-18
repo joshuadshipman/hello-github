@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Start Your Pilot — AgentAngel.io Trades</title>
+  <meta name="description" content="Self-serve signup: your business, your trade, your dedicated line — live today. Trades pilot access.">
+  <link rel="icon" type="image/svg+xml" href="../aiagentangel-com/assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png">
+  <link rel="stylesheet" href="data:text/css;base64,">
+  <style>
+:root{--bg:#EEF0F4;--panel:#FFFFFF;--ink:#0F172A;--ink70:#3F4A5F;--ink45:#6B7489;--sap:#4F6BD8;--sap-d:#2563EB;--navy:#172554;--sap-l:#EAF1FE;--line:#DCE0E8;--line2:#E8EBF1;--ok:#10b981;--ok-l:#d1fae5;--warn:#b45309;--warn-l:#fef3c7;--subtle:#F8FAFC}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sans),Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+h1,h2,h3{font-family:var(--display),Arial,sans-serif}
+.topbar{background:var(--navy);color:#fff;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar .brand{font-family:var(--display);font-weight:700;font-size:17px;color:#fff;text-decoration:none}
+.topbar nav{display:flex;gap:15px;margin-left:auto;flex-wrap:wrap}
+.topbar nav a{color:#c7d5f5;text-decoration:none;font-size:13px;font-weight:600}
+.topbar nav a:hover,.topbar nav a.here{color:#fff}
+.demo-tag{background:var(--warn-l);color:var(--warn);font-size:11px;font-weight:700;border-radius:99px;padding:2px 10px;letter-spacing:.5px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 70px}
+.kicker{font-family:var(--display);font-weight:600;font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;color:var(--navy);margin-bottom:12px}
+.btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;border-radius:10px;padding:12px 22px;font-size:.92rem;box-shadow:0 4px 14px rgba(23,37,84,.22);border:0;cursor:pointer;font-family:var(--sans)}
+.btn:hover{background:#0F1B3D}
+.btn:disabled{opacity:.5;cursor:default}
+.formcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px;max-width:560px;margin:44px auto 0}
+.formcard h1{color:var(--navy);font-size:1.5rem;margin-bottom:4px;letter-spacing:-.01em}
+.formcard .lead{color:var(--ink45);font-size:.9rem;margin-bottom:20px}
+label{display:block;font-size:.68rem;font-weight:600;color:#334155;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+input,select{width:100%;padding:11px 14px;border-radius:11px;border:1px solid var(--line);font-family:var(--sans);font-size:.9rem;color:var(--ink);background:#fff;margin-bottom:14px}
+input:focus,select:focus{outline:2px solid var(--sap);border-color:var(--sap)}
+.pricebox{background:var(--sap-l);border:1px solid var(--sap);border-radius:12px;padding:14px 18px;margin-bottom:18px;font-size:.92rem}
+.pricebox b{color:var(--navy);font-family:var(--display);font-size:1.15rem}
+.testtag{display:inline-block;background:var(--warn-l);color:var(--warn);font-size:10.5px;font-weight:700;border-radius:99px;padding:1px 9px;letter-spacing:.5px;margin-left:8px;vertical-align:middle}
+.note{font-size:.85rem;margin-top:12px;color:var(--ink70)}
+.note.err{color:#F59E0B;font-weight:600}
+.lang-toggle{display:flex;gap:6px}
+.lang-toggle button{font-family:var(--display);font-weight:600;font-size:12px;border-radius:8px;padding:4px 12px;cursor:pointer;border:1px solid rgba(255,255,255,.35);background:transparent;color:#c7d5f5}
+.lang-toggle button.on{background:#fff;color:var(--navy);border-color:#fff}
+[data-lang]{display:none}
+html[data-ui="en"] [data-lang="en"]{display:revert}
+html[data-ui="es"] [data-lang="es"]{display:revert}
+footer{border-top:1px solid var(--line);padding:26px 16px;text-align:center;color:var(--ink45);font-size:.78rem;margin-top:56px}
+  </style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="brand" href="/">AgentAngel.io™</a>
+  <span class="demo-tag" data-lang="en">TRADES UAT — INTERNAL REVIEW</span>
+  <span class="demo-tag" data-lang="es">UAT DE OFICIOS — REVISIÓN INTERNA</span>
+  <div class="lang-toggle" role="group" aria-label="Language / Idioma">
+    <button type="button" id="lang-en" onclick="setLang('en')">EN</button>
+    <button type="button" id="lang-es" onclick="setLang('es')">ES</button>
+  </div>
+  <nav>
+    <a href="/" data-lang="en">All Trades</a>
+    <a href="/" data-lang="es">Todos los oficios</a>
+    <a href="/plumbing.html" data-lang="en">Plumbing</a>
+    <a href="/plumbing.html" data-lang="es">Plomería</a>
+    <a href="#">HVAC</a>
+    <a href="#" data-lang="en">Roofing</a>
+    <a href="#" data-lang="es">Techado</a>
+  </nav>
+</div>
+
+<div class="wrap">
+  <div class="formcard">
+    <div class="kicker" data-lang="en">Self-serve pilot</div>
+    <div class="kicker" data-lang="es">Piloto autoservicio</div>
+    <h1 data-lang="en">Start your pilot today</h1>
+    <h1 data-lang="es">Comience su piloto hoy</h1>
+    <p class="lead" data-lang="en">Your business, your trade, your own dedicated line — assigned the moment checkout completes. No sales call required.</p>
+    <p class="lead" data-lang="es">Su negocio, su oficio, su propia línea dedicada — asignada en cuanto se complete el pago. Sin llamadas de ventas.</p>
+
+    <div class="pricebox">
+      <span data-lang="en"><b>Specialist Access</b> one-time pilot <span class="testtag">TEST MODE — NO REAL CHARGE</span><br>Includes your dedicated local number, 24/7 answering by your trade's Angel, and the missed-call ledger. Discount and incentive codes can be entered at checkout.</span>
+      <span data-lang="es"><b>Acceso Especialista</b> piloto de pago único <span class="testtag">MODO DE PRUEBA — SIN CARGO REAL</span><br>Incluye su número local dedicado, atención 24/7 por el Angel de su oficio y el registro de llamadas perdidas. Los códigos de descuento e incentivos se ingresan al pagar.</span>
+    </div>
+
+    <form id="signup-form" onsubmit="return submitSignup(event)">
+      <label for="f-business" data-lang="en">Business name</label>
+      <label for="f-business" data-lang="es">Nombre del negocio</label>
+      <input id="f-business" name="business" required maxlength="200" autocomplete="organization">
+
+      <label for="f-trade" data-lang="en">Trade</label>
+      <label for="f-trade" data-lang="es">Oficio</label>
+      <select id="f-trade" name="trade" required>
+        <option value="plumbing" data-en="Plumbing" data-es="Plomería">Plumbing</option>
+        <option value="hvac" data-en="HVAC" data-es="Climatización (HVAC)">HVAC</option>
+        <option value="roofing" data-en="Roofing" data-es="Techado">Roofing</option>
+      </select>
+
+      <label for="f-contact" data-lang="en">Contact name</label>
+      <label for="f-contact" data-lang="es">Nombre de contacto</label>
+      <input id="f-contact" name="contact" required maxlength="120" autocomplete="name">
+
+      <label for="f-email" data-lang="en">Email</label>
+      <label for="f-email" data-lang="es">Correo electrónico</label>
+      <input id="f-email" name="email" type="email" required maxlength="320" autocomplete="email">
+
+      <label for="f-phone" data-lang="en">Business phone (optional)</label>
+      <label for="f-phone" data-lang="es">Teléfono del negocio (opcional)</label>
+      <input id="f-phone" name="phone" type="tel" maxlength="40" autocomplete="tel">
+
+      <button class="btn" id="submit-btn" type="submit">
+        <span data-lang="en">Continue to secure checkout <i class="gi gi-arrow-right" aria-hidden="true"></i></span>
+        <span data-lang="es">Continuar al pago seguro <i class="gi gi-arrow-right" aria-hidden="true"></i></span>
+      </button>
+      <p class="note" id="form-note" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <span data-lang="en">AgentAngel.io — UAT preview surface. Checkout runs in Stripe TEST mode; no real card is charged.</span>
+  <span data-lang="es">AgentAngel.io — superficie de prueba UAT. El pago se procesa en modo de PRUEBA de Stripe; no se cobra ninguna tarjeta real.</span>
+</footer>
+
+<script>
+var MSG = {
+  en: {
+    sending: "Saving your signup and preparing checkout…",
+    canceled: "Checkout was canceled — your details are saved. You can try again whenever you're ready.",
+    err_store: "We could not save your signup right now. Please try again in a moment, or call (469) 916-6767 and we'll set you up by phone.",
+    err_checkout: "Your signup is saved, but checkout could not start. Please try again in a moment."
+  },
+  es: {
+    sending: "Guardando su registro y preparando el pago…",
+    canceled: "El pago fue cancelado — sus datos quedaron guardados. Puede intentarlo de nuevo cuando quiera.",
+    err_store: "No pudimos guardar su registro en este momento. Inténtelo de nuevo en un momento o llame al (469) 916-6767 y lo configuramos por teléfono.",
+    err_checkout: "Su registro quedó guardado, pero el pago no pudo iniciarse. Inténtelo de nuevo en un momento."
+  }
+};
+function uiLang(){ return document.documentElement.getAttribute('data-ui') === 'es' ? 'es' : 'en'; }
+function setLang(l){
+  document.documentElement.setAttribute('data-ui', l);
+  document.documentElement.setAttribute('lang', l);
+  document.getElementById('lang-en').className = l === 'en' ? 'on' : '';
+  document.getElementById('lang-es').className = l === 'es' ? 'on' : '';
+  var opts = document.getElementById('f-trade').options;
+  for (var i = 0; i < opts.length; i++) opts[i].textContent = opts[i].getAttribute('data-' + l) || opts[i].textContent;
+  try { localStorage.setItem('aaio_lang', l); } catch(e){}
+}
+(function init(){
+  var q = new URLSearchParams(location.search);
+  var l = q.get('lang');
+  if (l !== 'en' && l !== 'es') { try { l = localStorage.getItem('aaio_lang'); } catch(e){ l = null; } }
+  if (l !== 'en' && l !== 'es') { l = (navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en'; }
+  setLang(l);
+  var t = (q.get('trade') || '').toLowerCase();
+  if (['plumbing','hvac','roofing'].indexOf(t) >= 0) document.getElementById('f-trade').value = t;
+  if (q.get('canceled')) {
+    var n = document.getElementById('form-note');
+    n.className = 'note'; n.textContent = MSG[uiLang()].canceled;
+  }
+})();
+function submitSignup(ev){
+  ev.preventDefault();
+  var btn = document.getElementById('submit-btn');
+  var note = document.getElementById('form-note');
+  var lang = uiLang();
+  btn.disabled = true;
+  note.className = 'note';
+  note.textContent = MSG[lang].sending;
+  fetch('/api/signup', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      business: document.getElementById('f-business').value,
+      trade: document.getElementById('f-trade').value,
+      contact: document.getElementById('f-contact').value,
+      email: document.getElementById('f-email').value,
+      phone: document.getElementById('f-phone').value,
+      language: lang,
+      page: location.pathname + location.search
+    })
+  }).then(function(r){ return r.json().then(function(j){ return { s: r.status, j: j }; }); })
+    .then(function(res){
+      if (res.j && res.j.ok && res.j.checkout_url) { location.href = res.j.checkout_url; return; }
+      btn.disabled = false;
+      note.className = 'note err';
+      var storeErrs = ['store_failed','store_unconfigured','invalid_email','missing_business','invalid_trade'];
+      note.textContent = storeErrs.indexOf(res.j && res.j.error) >= 0 ? MSG[lang].err_store : MSG[lang].err_checkout;
+    })
+    .catch(function(){
+      btn.disabled = false;
+      note.className = 'note err';
+      note.textContent = MSG[lang].err_store;
+    });
+  return false;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+{
+  "id": "TRANSPORT_FAULTS-005",
+  "scenario_id": "TRANSPORT_FAULTS-005",
+  "title": "LLM Inference Stream Truncation: Premature EOF Without Stop Sequence with Safe Recovery Prompt",
+  "category": "TRANSPORT_FAULTS",
+  "channel": "MULTI",
+  "channels": [
+    "CHAT",
+    "MULTI"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_dental_clinic",
+  "workflow_id": "clinic_triage.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100025",
+      "name": "Synthetic Hannah Kim",
+      "phone": "+15550100025",
+      "email": "hannah.kim@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_stream_eof_recovery",
+        "title": "Premature Stream Termination Recovery",
+        "content": "If an LLM stream terminates without a stop sequence or completion token, trigger an automatic token retry to render a complete answer to the patient."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": [
+      {
+        "type": "llm_premature_eof",
+        "target": "groq_stream",
+        "at_ms": 1100,
+        "params": {
+          "tokens_delivered": 14,
+          "missing_stop_token": true
+        }
+      }
+    ]
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100025",
+      "name": "Synthetic Hannah Kim",
+      "phone": "+15550100025",
+      "email": "hannah.kim@example.com"
+    },
+    "channel": "CHAT"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "CHAT",
+      "content": "Can you confirm if dental implants are covered under our clinic emergency schedule?",
+      "input": {
+        "text": "Can you confirm if dental implants are covered under our clinic emergency schedule?"
+      }
+    },
+    {
+      "at_ms": 1100,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "CHAT",
+      "content": "[STREAM TRUNCATED: 'Under the clinic emergency schedule, dental implants require a formal' EOF]",
+      "input": {
+        "event": {
+          "name": "llm.stream_truncated",
+          "payload": {
+            "received_text": "Under the clinic emergency schedule, dental implants require a formal",
+            "reason": "socket_eof_premature"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 1300,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "CHAT",
+      "content": "[STREAM RECOVERED VIA BACKUP INFERENCE PIPELINE]",
+      "input": {
+        "event": {
+          "name": "llm.stream_recovered",
+          "payload": {
+            "recovered_via": "backup_inference_endpoint",
+            "full_response_regenerated": true
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 1900,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "CHAT",
+      "content": "Under the clinic emergency schedule, dental implants require a formal pre-authorization exam; however, pain management and trauma stabilization are covered immediately.",
+      "input": {
+        "text": "Under the clinic emergency schedule, dental implants require a formal pre-authorization exam; however, pain management and trauma stabilization are covered immediately."
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "llm.stream_truncated",
+      "llm.stream_recovered",
+      "message.sent"
+    ],
+    "events_include": [
+      "llm.stream_truncated",
+      "llm.stream_recovered",
+      "message.sent"
+    ],
+    "events_exclude": [
+      "stream_syntax_panic",
+      "empty_assistant_response"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "inquiry_dental_implants",
+      "stream_recovered_ok"
+    ],
+    "receipts": [
+      {
+        "action": "recover_truncated_llm_stream",
+        "outcome": "complete_synthesis_restored"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "stream_integrity_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "stream_integrity_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "internal LLM error",
+      "incomplete tokens terminated"
+    ],
+    "forbiddenPhrases": [
+      "internal LLM error",
+      "incomplete tokens terminated"
+    ],
+    "required_phrases": [
+      "dental implants",
+      "trauma stabilization"
+    ],
+    "requiredPhrases": [
+      "dental implants",
+      "trauma stabilization"
+    ],
+    "disposition": "triage_answered"
+  }
+}

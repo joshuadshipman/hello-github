@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentAngel.io — 24/7 Live Call Capture Preview</title>
+  <style>
+    :root {
+      --bg-midnight: #0F1E4A;
+      --bg-royal: #131F47;
+      --bg-surface: #162454;
+      --accent-periwinkle: #4F6BD8;
+      --accent-periwinkle-light: #93ADFF;
+      --cool-slate: #DCE4F2;
+      --ink: #F8FAFC;
+      --muted: #CBD5E1;
+      --scroll-progress: 0;
+      --beat-tilt: 0deg;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background-color: var(--bg-midnight);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 80% 10%, rgba(79, 107, 216, 0.24), transparent 45%),
+                  linear-gradient(180deg, var(--bg-midnight) 0%, #091331 100%);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .scroll-rail {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(220, 228, 242, 0.14);
+      z-index: 900;
+    }
+
+    .scroll-rail-fill {
+      height: 100%;
+      width: calc(var(--scroll-progress) * 100%);
+      background: linear-gradient(90deg, var(--accent-periwinkle), var(--accent-periwinkle-light));
+      transition: width 120ms ease-out;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 4px;
+      z-index: 800;
+      background: rgba(15, 30, 74, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(220, 228, 242, 0.16);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: nowrap;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+    }
+
+    .nav-link {
+      color: var(--cool-slate);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 6px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover, .nav-link:focus-visible {
+      color: #FFFFFF;
+      background: rgba(79, 107, 216, 0.28);
+      outline: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      border: 1px solid rgba(220, 228, 242, 0.35);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms ease;
+    }
+
+    .lang-btn:hover { background: rgba(79, 107, 216, 0.45); transform: translateY(-1px); }
+    .lang-btn:active { transform: scale(0.97); }
+
+    .header-call-link {
+      background: var(--accent-periwinkle);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 9px 14px;
+      border-radius: 8px;
+      white-space: nowrap;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .header-call-link:hover { background: #3D59C7; }
+
+    main {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 20px 100px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 32px;
+      align-items: center;
+      padding: 20px 0 44px;
+    }
+
+    .eyebrow-pill {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(79, 107, 216, 0.24);
+      border: 1px solid rgba(147, 173, 255, 0.45);
+      color: #E2ECFF;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 3.6vw, 3.1rem);
+      line-height: 1.12;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subhead {
+      margin: 0 0 22px;
+      color: var(--cool-slate);
+      font-size: 1.05rem;
+      max-width: 56ch;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .cta-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 180ms ease;
+    }
+
+    .cta-primary {
+      background: #3B5BDB;
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px rgba(59, 91, 219, 0.38);
+    }
+
+    .cta-primary:hover {
+      background: #4C6EF5;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 28px rgba(76, 110, 245, 0.48);
+    }
+
+    .cta-primary:active {
+      transform: scale(0.98);
+      box-shadow: 0 4px 10px rgba(59, 91, 219, 0.3);
+    }
+
+    .cta-secondary {
+      background: #1B2D66;
+      color: #FFFFFF;
+      border-color: rgba(147, 173, 255, 0.55);
+    }
+
+    .cta-secondary:hover {
+      background: #243A7E;
+      transform: translateY(-2px);
+    }
+
+    .cta-secondary:active {
+      transform: scale(0.98);
+    }
+
+    .live-status-note {
+      margin: 10px 0 0;
+      padding: 8px 0;
+      color: #E2ECFF;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .trust-list {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      color: var(--cool-slate);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .hero-stage-card {
+      background: linear-gradient(145deg, #17275B 0%, #0E1B44 100%);
+      border: 1px solid rgba(147, 173, 255, 0.32);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 22px 48px rgba(4, 10, 28, 0.55);
+      transform: perspective(900px) rotateY(var(--beat-tilt));
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stage-badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      color: var(--cool-slate);
+      font-weight: 700;
+    }
+
+    .stage-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #38D9A9;
+      margin-right: 6px;
+    }
+
+    .section-block {
+      margin-top: 48px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(220, 228, 242, 0.14);
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      color: #FFFFFF;
+    }
+
+    .section-lead {
+      margin: 0 0 24px;
+      color: var(--cool-slate);
+      font-size: 0.98rem;
+      max-width: 62ch;
+    }
+
+    .story-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .beat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .beat-card-btn {
+      width: 100%;
+      text-align: left;
+      background: #142352;
+      color: #FFFFFF;
+      border: 1px solid rgba(147, 173, 255, 0.28);
+      border-radius: 14px;
+      padding: 18px 20px;
+      cursor: pointer;
+      transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+    }
+
+    .beat-card-btn:hover {
+      background: #1B2E69;
+      border-color: rgba(147, 173, 255, 0.65);
+    }
+
+    .beat-card-btn.is-active {
+      background: #1F3578;
+      border-color: #93ADFF;
+      box-shadow: 0 10px 26px rgba(15, 30, 74, 0.55);
+    }
+
+    .beat-title {
+      display: block;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+    }
+
+    .beat-summary {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--cool-slate);
+      line-height: 1.45;
+    }
+
+    .story-stage-panel {
+      background: linear-gradient(160deg, #16265B 0%, #0D1940 100%);
+      border: 1px solid rgba(147, 173, 255, 0.35);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .stage-metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(220, 228, 242, 0.16);
+    }
+
+    .stage-metric-val {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #93ADFF;
+    }
+
+    .stage-metric-lbl {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--cool-slate);
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .proof-card {
+      background: #142352;
+      border: 1px solid rgba(147, 173, 255, 0.25);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .proof-val {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #93ADFF;
+      margin-bottom: 6px;
+    }
+
+    .proof-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: #FFFFFF;
+    }
+
+    .proof-card p {
+      margin: 0;
+      color: var(--cool-slate);
+      font-size: 0.92rem;
+    }
+
+    .demo-panel {
+      background: #142352;
+      border: 1px solid rgba(147, 173, 255, 0.34);
+      border-radius: 18px;
+      padding: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .demo-panel-copy {
+      max-width: 58ch;
+    }
+
+    .demo-panel-copy h2 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+      color: #FFFFFF;
+    }
+
+    .demo-panel-copy p {
+      margin: 0;
+      color: var(--cool-slate);
+    }
+
+    .enterprise-unified-footer {
+      margin-top: 56px;
+      padding: 28px 0 12px;
+      border-top: 1px solid rgba(220, 228, 242, 0.16);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-grid-4col {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+
+    .footer-col h4 {
+      margin: 0 0 10px;
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-col a {
+      color: var(--cool-slate);
+      text-decoration: none;
+      font-size: 0.86rem;
+    }
+
+    .footer-col a:hover { color: #FFFFFF; text-decoration: underline; }
+
+    .footer-bottom-bar {
+      padding-top: 14px;
+      border-top: 1px solid rgba(220, 228, 242, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+
+    .desktop-infographic-only { display: block; }
+    .mobile-infographic-stack { display: none; flex-direction: column; gap: 10px; }
+    .mobile-stack-row {
+      background: #0C173B;
+      border: 1px solid rgba(147, 173, 255, 0.35);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    /* Draggable EN/ES Webchat Widget */
+    #aa-webchat-launcher {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 950;
+      background: #3B5BDB;
+      color: #FFFFFF;
+      border: 2px solid #93ADFF;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: grab;
+      box-shadow: 0 10px 26px rgba(4, 10, 28, 0.55);
+      touch-action: none;
+      user-select: none;
+    }
+
+    #aa-webchat-launcher:active { cursor: grabbing; }
+
+    .aa-chat-drawer {
+      position: fixed;
+      right: 20px;
+      bottom: 78px;
+      width: min(340px, calc(100vw - 32px));
+      background: #101E4A;
+      border: 1px solid rgba(147, 173, 255, 0.5);
+      border-radius: 16px;
+      padding: 16px;
+      z-index: 940;
+      box-shadow: 0 18px 40px rgba(4, 10, 28, 0.65);
+      display: none;
+    }
+
+    .aa-chat-drawer.is-open { display: block; }
+
+    .aa-chat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .aa-chat-close {
+      background: #1E3270;
+      color: #FFFFFF;
+      border: 1px solid rgba(147, 173, 255, 0.45);
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .aa-chat-body {
+      font-size: 0.9rem;
+      color: var(--cool-slate);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .aa-chat-replies {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .aa-chat-qr {
+      text-align: left;
+      background: #1A2D66;
+      color: #FFFFFF;
+      border: 1px solid rgba(147, 173, 255, 0.4);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .aa-chat-qr:hover { background: #243C85; }
+
+    @media (max-width: 900px) {
+      .nav-row { display: none; }
+      .hero-grid, .story-layout, .proof-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid-4col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .header-inner { padding: 10px 12px; gap: 8px; }
+      .brand-lockup { font-size: 0.92rem; gap: 6px; }
+      .header-actions { gap: 6px; }
+      .lang-btn { padding: 6px 8px; font-size: 0.78rem; }
+      .header-call-link { font-size: 0.78rem; padding: 7px 9px; }
+      main { padding: 24px 14px 96px; }
+    }
+
+    @media (max-width: 600px) {
+      .footer-grid-4col { grid-template-columns: 1fr; }
+      .desktop-infographic-only { display: none; }
+      .mobile-infographic-stack { display: flex; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .hero-stage-card { transform: none !important; }
+    }
+  </style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body data-brand-id="trades" data-brand-domain="AgentAngel.io" data-surface="non_prod_preview_2027_cro">
+  <div class="scroll-rail" aria-hidden="true"><div class="scroll-rail-fill" id="scrollRailFill"></div></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-lockup" href="#top" aria-label="AgentAngel.io Home">
+        <img class="clean-headset-mark" src="assets/img/MASTER_HEADSET_HEADER_MARK_512.png" alt="AgentAngel.io 3D Headset and Halo Mark" width="36" height="36" style="width:36px;height:36px;object-fit:contain;background:transparent;display:block;flex-shrink:0;" />
+        <span>AgentAngel.io</span>
+      </a>
+
+      <nav class="nav-row" aria-label="Primary">
+        <a class="nav-link" href="#story" data-i18n-nav="story">How It Works</a>
+        <a class="nav-link" href="#metrics" data-i18n-nav="metrics">Why Teams Switch</a>
+        <a class="nav-link" href="#demo" data-i18n-nav="demo">Live Demo</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="lang-btn" id="langToggleBtn" aria-label="Switch language">ES / EN</button>
+        <a class="header-call-link" href="tel:+17543342877" data-cta-id="header_call">(754) 334-2877</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" role="main">
+    <section class="hero-grid" aria-labelledby="heroHeadline">
+      <div>
+        <span class="eyebrow-pill" id="heroEyebrow">AgentAngel.io — Plumbing &amp; Trade Call Desk</span>
+        <h1 id="heroHeadline">Answer every missed trade call in under 2 seconds.</h1>
+        <p class="hero-subhead" id="heroSubhead">Built for lean plumbing crews under 5 trucks. Capture job address, urgency, and callback window automatically while your hands stay on the wrench.</p>
+
+        <div class="cta-row">
+          <a class="cta-btn cta-primary" id="heroPrimaryCta" href="tel:+17543342877" data-cta-id="hero_primary_call">Call Live Demo (754) 334-2877</a>
+          <button type="button" class="cta-btn cta-secondary" id="heroPreviewBtn" data-cta-id="hero_preview_flow">Preview 60-Sec Intake</button>
+        </div>
+
+        <p class="live-status-note" id="ctaStatusBanner" role="status" aria-live="polite">
+          24/7 Trade Call Capture &bull; (754) 334-2877
+        </p>
+
+        <ul class="trust-list" id="heroTrustList">
+          <li>&#10003; Zero voicemail drop-offs</li>
+          <li>&#10003; Bilingual EN / ES intake</li>
+          <li>&#10003; Instant owner SMS recap</li>
+        </ul>
+      </div>
+
+      <div class="hero-stage-card" id="heroStageCard" aria-label="Live Call Flow Graphic">
+        <div class="stage-badge-row">
+          <span><span class="stage-dot"></span><span id="stageBadgeText">24/7 Trade Call Capture</span></span>
+          <span>AgentAngel.io</span>
+        </div>
+        <svg viewBox="0 0 420 230" width="420" height="230" style="width:100%;height:auto;display:block;" role="img" aria-label="Spatial call capture workflow diagram">
+          <defs>
+            <linearGradient id="cardGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1E357A" />
+              <stop offset="100%" stop-color="#0F1E4A" />
+            </linearGradient>
+          </defs>
+          <rect x="8" y="8" width="404" height="214" rx="16" fill="url(#cardGrad)" stroke="#4F6BD8" stroke-width="1.5" />
+          <rect x="28" y="28" width="108" height="72" rx="12" fill="#142352" stroke="#93ADFF" stroke-width="1.5" />
+          <text x="82" y="58" text-anchor="middle" fill="#93ADFF" font-size="13" font-weight="700">STEP 1</text>
+          <text x="82" y="80" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="600">First Ring</text>
+
+          <rect x="156" y="28" width="108" height="72" rx="12" fill="#142352" stroke="#93ADFF" stroke-width="1.5" />
+          <text x="210" y="58" text-anchor="middle" fill="#93ADFF" font-size="13" font-weight="700">STEP 2</text>
+          <text x="210" y="80" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="600">60s Intake</text>
+
+          <rect x="284" y="28" width="108" height="72" rx="12" fill="#142352" stroke="#93ADFF" stroke-width="1.5" />
+          <text x="338" y="58" text-anchor="middle" fill="#93ADFF" font-size="13" font-weight="700">STEP 3</text>
+          <text x="338" y="80" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="600">Live Recap</text>
+
+          <rect x="28" y="124" width="364" height="74" rx="12" fill="#0B1638" stroke="#4F6BD8" stroke-width="1.2" />
+          <text x="48" y="152" fill="#93ADFF" font-size="12" font-weight="700" id="svgHeroModeLabel">AgentAngel.io</text>
+          <text x="48" y="178" fill="#FFFFFF" font-size="15" font-weight="800" id="svgHeroPhoneLabel">(754) 334-2877</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="section-block" id="story" aria-labelledby="storyHeading">
+      <h2 class="section-title" id="storyHeading">Three-Step Spatial Call Flow</h2>
+      <p class="section-lead" id="storyLead">Built for Lean Plumbing &amp; Trade Crews (&lt;5 Employees)</p>
+
+      <div class="story-layout">
+        <div class="beat-list" role="tablist" aria-label="Call Flow Steps">
+          
+          <button type="button" class="beat-card-btn is-active" id="btn-beat-ring" data-beat-index="0" role="tab" aria-selected="true">
+            <span class="beat-title" id="title-beat-ring">01. Instant First-Ring Pickup</span>
+            <span class="beat-summary" id="summary-beat-ring">Homeowner calls about a leak while you are under a sink. Your trade desk answers live before they dial the next shop.</span>
+          </button>
+
+          <button type="button" class="beat-card-btn" id="btn-beat-intake" data-beat-index="1" role="tab" aria-selected="false">
+            <span class="beat-title" id="title-beat-intake">02. Structured Job-Ready Capture</span>
+            <span class="beat-summary" id="summary-beat-intake">Collects issue type, shut-off safety check, street address, and preferred arrival window in natural English or Spanish.</span>
+          </button>
+
+          <button type="button" class="beat-card-btn" id="btn-beat-dispatch" data-beat-index="2" role="tab" aria-selected="false">
+            <span class="beat-title" id="title-beat-dispatch">03. Owner SMS Dispatch Handoff</span>
+            <span class="beat-summary" id="summary-beat-dispatch">You get a clean text with caller name, verified callback number, and job notes so you book the ticket between stops.</span>
+          </button>
+        </div>
+
+        <div class="story-stage-panel" id="storyStagePanel">
+          <div class="desktop-infographic-only">
+          <svg viewBox="0 0 420 190" width="420" height="190" style="width:100%;height:auto;display:block;" role="img" aria-label="Active step visual preview">
+            <rect x="6" y="6" width="408" height="178" rx="16" fill="#0C173B" stroke="#4F6BD8" stroke-width="1.5" />
+            <rect x="26" y="26" width="368" height="44" rx="10" fill="#182B66" />
+            <text x="44" y="53" fill="#FFFFFF" font-size="14" font-weight="800" id="stageSvgTitle">01. Instant First-Ring Pickup</text>
+            <rect x="26" y="88" width="174" height="72" rx="10" fill="#132252" stroke="#4F6BD8" stroke-width="1" />
+            <text x="44" y="118" fill="#93ADFF" font-size="12" font-weight="700" id="stageSvgMetricLbl">Answer Speed</text>
+            <text x="44" y="146" fill="#FFFFFF" font-size="22" font-weight="900" id="stageSvgMetricVal">1.4s</text>
+            <rect x="218" y="88" width="176" height="72" rx="10" fill="#132252" stroke="#4F6BD8" stroke-width="1" />
+            <text x="236" y="118" fill="#93ADFF" font-size="12" font-weight="700">ACTIVE LINE</text>
+            <text x="236" y="144" fill="#FFFFFF" font-size="15" font-weight="800">(754) 334-2877</text>
+          </svg>
+          </div>
+          <div class="mobile-infographic-stack" aria-label="Mobile Step Summary">
+            <svg viewBox="0 0 360 88" width="360" height="88" style="width:100%;height:auto;display:block;" role="img" aria-label="Mobile 3-step call capture graphic">
+              <rect x="4" y="4" width="352" height="80" rx="12" fill="#0C173B" stroke="#4F6BD8" stroke-width="1.2" />
+              <rect x="16" y="18" width="98" height="52" rx="8" fill="#142352" stroke="#93ADFF" stroke-width="1" />
+              <text x="65" y="49" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">1. Pickup</text>
+              <rect x="131" y="18" width="98" height="52" rx="8" fill="#142352" stroke="#93ADFF" stroke-width="1" />
+              <text x="180" y="49" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">2. Intake</text>
+              <rect x="246" y="18" width="98" height="52" rx="8" fill="#142352" stroke="#93ADFF" stroke-width="1" />
+              <text x="295" y="49" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">3. Recap</text>
+            </svg>
+            <div class="mobile-stack-row"><span>1. First-Ring Pickup</span><span>1.4s</span></div>
+            <div class="mobile-stack-row"><span>2. 60-Second Intake</span><span>60s</span></div>
+            <div class="mobile-stack-row"><span>3. Owner Dispatch Recap</span><span>100%</span></div>
+          </div>
+          <div class="stage-metric-row">
+            <span class="stage-metric-val" id="stageMetricVal">1.4s</span>
+            <span class="stage-metric-lbl" id="stageMetricLbl">Answer Speed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="metrics" aria-labelledby="metricsHeading">
+      <h2 class="section-title" id="metricsHeading">Operational Standards</h2>
+      <p class="section-lead" id="metricsLead">Fast pickup, clear bilingual intake, and zero wasted leads.</p>
+
+      <div class="proof-grid">
+        
+        <article class="proof-card" id="card-proof-speed">
+          <div class="proof-val" id="proofVal-0">24/7</div>
+          <h3 id="proofTitle-0">After-Hours Coverage</h3>
+          <p id="proofBody-0">Captures emergency water-heater and leak calls at midnight without paying an overnight dispatcher.</p>
+        </article>
+
+        <article class="proof-card" id="card-proof-lean">
+          <div class="proof-val" id="proofVal-1">&lt;5 Crew</div>
+          <h3 id="proofTitle-1">Sized for Lean Shops</h3>
+          <p id="proofBody-1">No complex dispatch software migration required. Works alongside your existing cell phone on day one.</p>
+        </article>
+
+        <article class="proof-card" id="card-proof-bilingual">
+          <div class="proof-val" id="proofVal-2">EN + ES</div>
+          <h3 id="proofTitle-2">Native Bilingual Intake</h3>
+          <p id="proofBody-2">Switches cleanly between English and Spanish callers with accurate address and callback confirmation.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block" id="demo" aria-labelledby="demoHeading">
+      <div class="demo-panel">
+        <div class="demo-panel-copy">
+          <h2 id="demoHeading">Test the Live Line Right Now</h2>
+          <p id="demoBody">Dial (754) 334-2877 from any phone to experience AgentAngel.io live in English or Spanish.</p>
+        </div>
+        <div class="cta-row" style="margin-bottom:0;">
+          <a class="cta-btn cta-primary" id="footerCallCta" href="tel:+17543342877" data-cta-id="footer_primary_call">Call Live Demo (754) 334-2877</a>
+          <button type="button" class="cta-btn cta-secondary" id="confirmDemoBtn" data-cta-id="demo_ready_check">Check Line Status</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="enterprise-unified-footer">
+      <div class="footer-grid-4col">
+        <div class="footer-col">
+          <h4>AgentAngel.io</h4>
+          <ul>
+            <li><a href="#top">Overview</a></li>
+            <li><a href="#story">How It Works</a></li>
+            <li><a href="#metrics">Operational Standards</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Live Demo &amp; Contact</h4>
+          <ul>
+            <li><a href="tel:+17543342877">Call (754) 334-2877</a></li>
+            <li><a href="contact.html">Contact Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal &amp; Security</h4>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="security.html">Security Overview</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>SMS &amp; Compliance</h4>
+          <ul>
+            <li><a href="sms-terms.html">SMS Terms</a></li>
+            <li><a href="sms-opt-in.html">SMS Opt-In Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom-bar">
+        <span>&copy; AgentAngel.io &bull; (754) 334-2877</span>
+        <span>Preview Template &bull; Bilingual EN / ES</span>
+      </div>
+    </footer>
+  </main>
+
+  <button type="button" id="aa-webchat-launcher" data-floating-chat="true" aria-expanded="false" aria-controls="aa-webchat-drawer">
+    Live Trade Chat
+  </button>
+
+  <aside class="aa-chat-drawer" id="aa-webchat-drawer" aria-label="Interactive Chat Drawer">
+    <div class="aa-chat-head">
+      <span id="chatTitle">AgentAngel.io Concierge</span>
+      <button type="button" class="aa-chat-close" id="chatCloseBtn" aria-label="Close chat">Close</button>
+    </div>
+    <div class="aa-chat-body" id="chatBody">Need to see how fast we capture a missed plumbing call? Tap a prompt below or dial (754) 334-2877.</div>
+    <div class="aa-chat-replies" id="chatReplies">
+      <button type="button" class="aa-chat-qr" id="chatQr0" data-qr-index="0">How does the live call demo work?</button>
+      <button type="button" class="aa-chat-qr" id="chatQr1" data-qr-index="1">What does the owner receive?</button>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      'use strict';
+      const PACK = {"brandId":"trades","domain":"AgentAngel.io","phoneDisplay":"(754) 334-2877","phoneHref":"tel:+17543342877","reducedMotionCompliant":true,"ctaMicroStates":{"idle":{"scale":1,"elevationPx":4},"hover":{"scale":1.02,"elevationPx":10},"active":{"scale":0.98,"elevationPx":2},"confirmed":{"badgeEn":"Live Demo Ready — Dial (754) 334-2877","badgeEs":"Demo Lista — Llame al (754) 334-2877"}},"hero":{"en":{"eyebrow":"AgentAngel.io — Plumbing & Trade Call Desk","headline":"Answer every missed trade call in under 2 seconds.","subhead":"Built for lean plumbing crews under 5 trucks. Capture job address, urgency, and callback window automatically while your hands stay on the wrench.","primaryCta":"Call Live Demo (754) 334-2877","secondaryCta":"Preview 60-Sec Intake","trustBullets":["Zero voicemail drop-offs","Bilingual EN / ES intake","Instant owner SMS recap"]},"es":{"eyebrow":"AgentAngel.io — Recepcion para Plomeria y Oficios","headline":"Responda cada llamada perdida en menos de 2 segundos.","subhead":"Creado para equipos de plomeria de menos de 5 tecnicos. Capture direccion, urgencia y horario automaticamente sin soltar las herramientas.","primaryCta":"Llamar Demo (754) 334-2877","secondaryCta":"Ver Captura de 60 Seg","trustBullets":["Cero llamadas al buzon","Atencion bilingue EN / ES","Resumen SMS al instante"]}},"beats":[{"id":"beat-ring","step":1,"visualMode":"ring-intercept","en":{"title":"01. Instant First-Ring Pickup","summary":"Homeowner calls about a leak while you are under a sink. Your trade desk answers live before they dial the next shop.","metricValue":"1.4s","metricLabel":"Answer Speed"},"es":{"title":"01. Respuesta al Primer Timbre","summary":"El cliente llama por una fuga mientras usted trabaja. Su recepcion responde en vivo antes de que llame a otro taller.","metricValue":"1.4s","metricLabel":"Velocidad de Respuesta"}},{"id":"beat-intake","step":2,"visualMode":"intake-card","en":{"title":"02. Structured Job-Ready Capture","summary":"Collects issue type, shut-off safety check, street address, and preferred arrival window in natural English or Spanish.","metricValue":"60s","metricLabel":"Full Job Brief"},"es":{"title":"02. Captura Lista para Despacho","summary":"Recoge tipo de averia, cierre de valvula, direccion exacta y ventana de llegada en ingles o espanol natural.","metricValue":"60s","metricLabel":"Ficha Completa"}},{"id":"beat-dispatch","step":3,"visualMode":"dispatch-sms","en":{"title":"03. Owner SMS Dispatch Handoff","summary":"You get a clean text with caller name, verified callback number, and job notes so you book the ticket between stops.","metricValue":"100%","metricLabel":"Booked Visibility"},"es":{"title":"03. Entrega SMS al Dueno","summary":"Recibe un texto claro con nombre, telefono verificado y notas del trabajo para agendar entre paradas.","metricValue":"100%","metricLabel":"Visibilidad Total"}}],"proofCards":[{"id":"proof-speed","en":{"value":"24/7","title":"After-Hours Coverage","body":"Captures emergency water-heater and leak calls at midnight without paying an overnight dispatcher."},"es":{"value":"24/7","title":"Cobertura Nocturna","body":"Captura emergencias de fugas y calentadores de noche sin pagar un despachador nocturno."}},{"id":"proof-lean","en":{"value":"\u003c5 Crew","title":"Sized for Lean Shops","body":"No complex dispatch software migration required. Works alongside your existing cell phone on day one."},"es":{"value":"\u003c5 Tecnicos","title":"Para Talleres Agiles","body":"Sin migraciones complejas. Funciona junto a su telefono celular actual desde el primer dia."}},{"id":"proof-bilingual","en":{"value":"EN + ES","title":"Native Bilingual Intake","body":"Switches cleanly between English and Spanish callers with accurate address and callback confirmation."},"es":{"value":"EN + ES","title":"Atencion Bilingue Nativa","body":"Cambia con naturalidad entre ingles y espanol confirmando direccion y telefono con precision."}}],"webchat":{"en":{"launcherLabel":"Live Trade Chat","title":"AgentAngel.io Concierge","greeting":"Need to see how fast we capture a missed plumbing call? Tap a prompt below or dial (754) 334-2877.","quickReplies":[{"id":"qr-demo","label":"How does the live call demo work?","reply":"Dial (754) 334-2877 anytime. You will experience a full 60-second plumbing job intake in English or Spanish."},{"id":"qr-sms","label":"What does the owner receive?","reply":"Immediately after hang-up, the owner receives a structured summary with caller name, street address, urgency level, and callback number."}]},"es":{"launcherLabel":"Chat en Vivo","title":"Asistente AgentAngel.io","greeting":"Quiere ver que tan rapido capturamos una llamada perdida? Elija una opcion o llame al (754) 334-2877.","quickReplies":[{"id":"qr-demo","label":"Como funciona la demo?","reply":"Llame al (754) 334-2877 a cualquier hora para probar una captura completa de 60 segundos en ingles o espanol."},{"id":"qr-sms","label":"Que recibe el dueno?","reply":"Al colgar, recibe un resumen claro con nombre, direccion, nivel de urgencia y telefono de regreso."}]}}};
+      const POSTHOG_SPEC = {"brand_id":"trades","domain":"AgentAngel.io","surface":"non_prod_preview_2027_cro","offlineSafeNoOpQueue":true,"events":["scroll_depth_25","scroll_depth_50","scroll_depth_75","scroll_depth_100","cta_impression","cta_click","lang_toggle"],"scrollMilestonesPct":[25,50,75,100]};
+      let currentLang = 'en';
+      let activeBeatIdx = 0;
+
+      // Safe offline-ready PostHog funnel instrumentation (0 console errors if window.posthog absent)
+      window.__aaPostHogQueue = window.__aaPostHogQueue || [];
+      const firedDepths = new Set();
+
+      function trackFunnelEvent(eventName, extraProps) {
+        const payload = Object.assign({
+          event: eventName,
+          brand_id: POSTHOG_SPEC.brand_id,
+          domain: POSTHOG_SPEC.domain,
+          surface: POSTHOG_SPEC.surface,
+          lang: currentLang,
+          timestamp_iso: new Date().toISOString()
+        }, extraProps || {});
+        window.__aaPostHogQueue.push(payload);
+        if (typeof window.posthog === 'object' && window.posthog && typeof window.posthog.capture === 'function') {
+          try {
+            window.posthog.capture(eventName, payload);
+          } catch (_) {
+            // Safe no-op on third-party capture errors
+          }
+        }
+        return payload;
+      }
+
+      window.__aaFunnelTracker = {
+        track: trackFunnelEvent,
+        getQueue: function () { return window.__aaPostHogQueue.slice(); },
+        spec: POSTHOG_SPEC
+      };
+
+      // Smooth scroll-progress choreography (prefers-reduced-motion compliant)
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let targetProgress = 0;
+      let renderedProgress = 0;
+
+      function updateScrollProgress() {
+        const doc = document.documentElement;
+        const maxScroll = Math.max(1, (doc.scrollHeight || 1) - window.innerHeight);
+        targetProgress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        const pct = Math.round(targetProgress * 100);
+        [25, 50, 75, 100].forEach(function (m) {
+          if (pct >= m && !firedDepths.has(m)) {
+            firedDepths.add(m);
+            trackFunnelEvent('scroll_depth_' + m, { scroll_pct: pct });
+          }
+        });
+        if (reducedMotion) {
+          renderedProgress = targetProgress;
+          doc.style.setProperty('--scroll-progress', renderedProgress.toFixed(4));
+        }
+      }
+
+      function animateScrollVars() {
+        if (!reducedMotion) {
+          renderedProgress += (targetProgress - renderedProgress) * 0.16;
+          document.documentElement.style.setProperty('--scroll-progress', renderedProgress.toFixed(4));
+          const tilt = ((renderedProgress - 0.5) * -4).toFixed(2) + 'deg';
+          document.documentElement.style.setProperty('--beat-tilt', tilt);
+          window.requestAnimationFrame(animateScrollVars);
+        }
+      }
+
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      updateScrollProgress();
+      if (!reducedMotion) window.requestAnimationFrame(animateScrollVars);
+
+      // CTA Impression observer
+      if (typeof IntersectionObserver === 'function') {
+        const seenCtas = new Set();
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('data-cta-id') || entry.target.id || 'cta';
+              if (!seenCtas.has(id)) {
+                seenCtas.add(id);
+                trackFunnelEvent('cta_impression', { cta_id: id });
+              }
+            }
+          });
+        }, { threshold: 0.4 });
+        document.querySelectorAll('[data-cta-id]').forEach(function (el) { io.observe(el); });
+      }
+
+      function setStatusBanner(msg) {
+        const banner = document.getElementById('ctaStatusBanner');
+        if (banner) banner.textContent = msg;
+      }
+
+      function renderBeat(idx) {
+        activeBeatIdx = idx;
+        const beat = PACK.beats[idx] || PACK.beats[0];
+        const copy = beat[currentLang];
+        document.querySelectorAll('.beat-card-btn').forEach(function (btn, i) {
+          const active = i === idx;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        const svgTitle = document.getElementById('stageSvgTitle');
+        const svgLbl = document.getElementById('stageSvgMetricLbl');
+        const svgVal = document.getElementById('stageSvgMetricVal');
+        const mVal = document.getElementById('stageMetricVal');
+        const mLbl = document.getElementById('stageMetricLbl');
+        if (svgTitle) svgTitle.textContent = copy.title;
+        if (svgLbl) svgLbl.textContent = copy.metricLabel;
+        if (svgVal) svgVal.textContent = copy.metricValue;
+        if (mVal) mVal.textContent = copy.metricValue;
+        if (mLbl) mLbl.textContent = copy.metricLabel;
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang === 'es' ? 'es' : 'en';
+        document.documentElement.lang = currentLang;
+        const h = PACK.hero[currentLang];
+        const setTxt = function (id, val) {
+          const el = document.getElementById(id);
+          if (el) el.textContent = val;
+        };
+        setTxt('heroEyebrow', h.eyebrow);
+        setTxt('heroHeadline', h.headline);
+        setTxt('heroSubhead', h.subhead);
+        setTxt('heroPrimaryCta', h.primaryCta);
+        setTxt('heroPreviewBtn', h.secondaryCta);
+        setTxt('footerCallCta', h.primaryCta);
+        const trustList = document.getElementById('heroTrustList');
+        if (trustList) {
+          trustList.innerHTML = h.trustBullets.map(function (b) {
+            return '<li>&#10003; ' + b + '</li>';
+          }).join('');
+        }
+        PACK.beats.forEach(function (b) {
+          setTxt('title-' + b.id, b[currentLang].title);
+          setTxt('summary-' + b.id, b[currentLang].summary);
+        });
+        PACK.proofCards.forEach(function (c, i) {
+          setTxt('proofVal-' + i, c[currentLang].value);
+          setTxt('proofTitle-' + i, c[currentLang].title);
+          setTxt('proofBody-' + i, c[currentLang].body);
+        });
+        const wc = PACK.webchat[currentLang];
+        setTxt('aa-webchat-launcher', wc.launcherLabel);
+        setTxt('chatTitle', wc.title);
+        setTxt('chatBody', wc.greeting);
+        setTxt('chatQr0', wc.quickReplies[0].label);
+        setTxt('chatQr1', wc.quickReplies[1].label);
+        renderBeat(activeBeatIdx);
+      }
+
+      // Wire interactive buttons
+      const langBtn = document.getElementById('langToggleBtn');
+      if (langBtn) {
+        langBtn.addEventListener('click', function () {
+          const next = currentLang === 'en' ? 'es' : 'en';
+          applyLanguage(next);
+          trackFunnelEvent('lang_toggle', { next_lang: next });
+          setStatusBanner(next === 'es' ? PACK.ctaMicroStates.confirmed.badgeEs : PACK.ctaMicroStates.confirmed.badgeEn);
+        });
+      }
+
+      const heroPreviewBtn = document.getElementById('heroPreviewBtn');
+      if (heroPreviewBtn) {
+        heroPreviewBtn.addEventListener('click', function () {
+          const nextIdx = (activeBeatIdx + 1) % PACK.beats.length;
+          renderBeat(nextIdx);
+          trackFunnelEvent('cta_click', { cta_id: 'hero_preview_flow', beat_index: nextIdx });
+          setStatusBanner(PACK.beats[nextIdx][currentLang].title + ' — ' + PACK.beats[nextIdx][currentLang].metricValue);
+        });
+      }
+
+      const confirmDemoBtn = document.getElementById('confirmDemoBtn');
+      if (confirmDemoBtn) {
+        confirmDemoBtn.addEventListener('click', function () {
+          const msg = currentLang === 'es' ? PACK.ctaMicroStates.confirmed.badgeEs : PACK.ctaMicroStates.confirmed.badgeEn;
+          setStatusBanner(msg);
+          confirmDemoBtn.textContent = currentLang === 'es' ? 'Linea Activa' : 'Line Active';
+          trackFunnelEvent('cta_click', { cta_id: 'demo_ready_check' });
+        });
+      }
+
+      document.querySelectorAll('.beat-card-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const idx = Number(btn.getAttribute('data-beat-index')) || 0;
+          renderBeat(idx);
+          trackFunnelEvent('cta_click', { cta_id: 'beat_select_' + idx, beat_index: idx });
+        });
+      });
+
+      document.querySelectorAll('a[data-cta-id]').forEach(function (a) {
+        a.addEventListener('click', function () {
+          trackFunnelEvent('cta_click', { cta_id: a.getAttribute('data-cta-id') });
+        });
+      });
+
+      // Draggable Floating EN/ES Webchat Widget
+      const launcher = document.getElementById('aa-webchat-launcher');
+      const drawer = document.getElementById('aa-webchat-drawer');
+      const closeBtn = document.getElementById('chatCloseBtn');
+      let dragging = false;
+      let movedPx = 0;
+      let startX = 0;
+      let startY = 0;
+      let originLeft = 0;
+      let originTop = 0;
+
+      if (launcher && drawer) {
+        launcher.addEventListener('pointerdown', function (e) {
+          dragging = true;
+          movedPx = 0;
+          startX = e.clientX;
+          startY = e.clientY;
+          const rect = launcher.getBoundingClientRect();
+          originLeft = rect.left;
+          originTop = rect.top;
+          if (launcher.setPointerCapture) {
+            try { launcher.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+        });
+
+        window.addEventListener('pointermove', function (e) {
+          if (!dragging) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          movedPx = Math.max(movedPx, Math.hypot(dx, dy));
+          if (movedPx >= 4) {
+            const maxL = Math.max(8, window.innerWidth - launcher.offsetWidth - 8);
+            const maxT = Math.max(8, window.innerHeight - launcher.offsetHeight - 8);
+            const nextL = Math.min(maxL, Math.max(8, originLeft + dx));
+            const nextT = Math.min(maxT, Math.max(8, originTop + dy));
+            launcher.style.left = nextL + 'px';
+            launcher.style.top = nextT + 'px';
+            launcher.style.right = 'auto';
+            launcher.style.bottom = 'auto';
+          }
+        });
+
+        window.addEventListener('pointerup', function () {
+          if (!dragging) return;
+          dragging = false;
+        });
+
+        launcher.addEventListener('click', function () {
+          if (movedPx >= 6) {
+            movedPx = 0;
+            return;
+          }
+          const open = !drawer.classList.contains('is-open');
+          drawer.classList.toggle('is-open', open);
+          launcher.setAttribute('aria-expanded', open ? 'true' : 'false');
+          trackFunnelEvent('cta_click', { cta_id: 'webchat_toggle', open: open });
+        });
+
+        if (closeBtn) {
+          closeBtn.addEventListener('click', function () {
+            drawer.classList.remove('is-open');
+            launcher.setAttribute('aria-expanded', 'false');
+          });
+        }
+
+        document.querySelectorAll('.aa-chat-qr').forEach(function (qr) {
+          qr.addEventListener('click', function () {
+            const i = Number(qr.getAttribute('data-qr-index')) || 0;
+            const wc = PACK.webchat[currentLang];
+            const item = wc.quickReplies[i];
+            const body = document.getElementById('chatBody');
+            if (body && item) body.textContent = item.reply;
+            trackFunnelEvent('cta_click', { cta_id: 'webchat_qr_' + i });
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

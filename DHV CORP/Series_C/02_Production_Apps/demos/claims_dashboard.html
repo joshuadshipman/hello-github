@@ -1,0 +1,296 @@
+#!/usr/bin/env node
+/**
+ * SC-PHYS-04-DASHBOARD-PHOTO-SHARING-GALLERY
+ * Verifies dashboard HTML/DOM contains valid <img> tags pointing to
+ * HTTP 200 accessible image assets without broken links or missing CORS headers.
+ *
+ * Exits 0 when 0 broken image links are found.
+ */
+
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const http = require('http');
+const https = require('https');
+const { URL } = require('url');
+
+const ROOT = path.resolve(__dirname, '..');
+
+const DASHBOARD_FILES = [
+  path.join(ROOT, 'claims_dashboard.html'),
+  path.join(ROOT, 'Plumbing_UAT_Instance', 'dashboard', 'index.html'),
+];
+
+const RECEIPT_DIR = path.join(ROOT, 'data', 'orchestrator', 'receipts');
+const RECEIPT_PATH = path.join(
+  RECEIPT_DIR,
+  'SC-PHYS-04-DASHBOARD-PHOTO-SHARING-GALLERY.json'
+);
+
+const IMG_TAG_RE = /<img\b[^>]*>/gi;
+const ATTR_RE = /([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*("([^"]*)"|'([^']*)'|([^\s"'>`=]+))/g;
+
+function parseAttrs(tag) {
+  const attrs = {};
+  let m;
+  ATTR_RE.lastIndex = 0;
+  while ((m = ATTR_RE.exec(tag)) !== null) {
+    const name = m[1].toLowerCase();
+    const value = m[3] !== undefined ? m[3] : m[4] !== undefined ? m[4] : m[5];
+    attrs[name] = value;
+  }
+  return attrs;
+}
+
+function extractImages(html) {
+  const images = [];
+  let m;
+  IMG_TAG_RE.lastIndex = 0;
+  while ((m = IMG_TAG_RE.exec(html)) !== null) {
+    const attrs = parseAttrs(m[0]);
+    const src = attrs.src || attrs['data-src'] || attrs['data-original'];
+    if (!src) continue;
+    images.push({
+      tag: m[0],
+      src,
+      alt: attrs.alt || '',
+      hasAlt: Object.prototype.hasOwnProperty.call(attrs, 'alt'),
+      hasLoading: Object.prototype.hasOwnProperty.call(attrs, 'loading'),
+      hasWidth: Object.prototype.hasOwnProperty.call(attrs, 'width'),
+      hasHeight: Object.prototype.hasOwnProperty.call(attrs, 'height'),
+    });
+  }
+  return images;
+}
+
+function isHttpUrl(value) {
+  return /^https?:\/\//i.test(value);
+}
+
+function isDataUri(value) {
+  return /^data:/i.test(value);
+}
+
+function resolveLocalPath(src, baseDir) {
+  let clean = src.split('#')[0].split('?')[0];
+  if (clean.startsWith('/')) {
+    clean = clean.replace(/^\/+/, '');
+  }
+  return path.resolve(baseDir, clean);
+}
+
+function requestHead(url, redirectsLeft) {
+  return new Promise((resolve) => {
+    let parsed;
+    try {
+      parsed = new URL(url);
+    } catch (err) {
+      resolve({ ok: false, status: 0, error: 'invalid-url' });
+      return;
+    }
+
+    const lib = parsed.protocol === 'https:' ? https : http;
+    const req = lib.request(
+      {
+        method: 'HEAD',
+        protocol: parsed.protocol,
+        hostname: parsed.hostname,
+        port: parsed.port || (parsed.protocol === 'https:' ? 443 : 80),
+        path: parsed.pathname + parsed.search,
+        timeout: 8000,
+        headers: {
+          'User-Agent': 'SC-PHYS-04-photo-display-verifier/1.0',
+          Origin: 'http://localhost',
+        },
+      },
+      (res) => {
+        const status = res.statusCode || 0;
+        const headers = res.headers || {};
+        if (
+          status >= 300 &&
+          status < 400 &&
+          headers.location &&
+          redirectsLeft > 0
+        ) {
+          const next = new URL(headers.location, url).toString();
+          res.resume();
+          resolve(requestHead(next, redirectsLeft - 1));
+          return;
+        }
+        res.resume();
+        resolve({
+          ok: status >= 200 && status < 300,
+          status,
+          headers,
+          error: null,
+        });
+      }
+    );
+
+    req.on('timeout', () => {
+      req.destroy();
+      resolve({ ok: false, status: 0, error: 'timeout' });
+    });
+    req.on('error', (err) => {
+      resolve({ ok: false, status: 0, error: err.code || err.message });
+    });
+    req.end();
+  });
+}
+
+function hasCorsHeader(headers) {
+  if (!headers) return false;
+  const allowOrigin =
+    headers['access-control-allow-origin'] ||
+    headers['Access-Control-Allow-Origin'];
+  return typeof allowOrigin === 'string' && allowOrigin.length > 0;
+}
+
+async function verifyImage(img, baseDir) {
+  const result = {
+    src: img.src,
+    alt: img.alt,
+    status: 0,
+    ok: false,
+    cors: false,
+    kind: 'unknown',
+    error: null,
+  };
+
+  if (isDataUri(img.src)) {
+    result.kind = 'data-uri';
+    result.ok = /^data:image\//i.test(img.src);
+    result.status = result.ok ? 200 : 0;
+    result.cors = true;
+    if (!result.ok) result.error = 'invalid-data-uri';
+    return result;
+  }
+
+  if (isHttpUrl(img.src)) {
+    result.kind = 'remote';
+    const res = await requestHead(img.src, 5);
+    result.status = res.status;
+    result.ok = res.ok;
+    result.cors = hasCorsHeader(res.headers);
+    result.error = res.error;
+    return result;
+  }
+
+  result.kind = 'local';
+  const localPath = resolveLocalPath(img.src, baseDir);
+  try {
+    const stat = fs.statSync(localPath);
+    if (stat.isFile() && stat.size > 0) {
+      result.ok = true;
+      result.status = 200;
+      result.cors = true;
+    } else {
+      result.ok = false;
+      result.status = 0;
+      result.error = 'empty-or-not-file';
+    }
+  } catch (err) {
+    result.ok = false;
+    result.status = 0;
+    result.error = err.code || 'missing-file';
+  }
+  return result;
+}
+
+function ensureReceiptDir() {
+  if (!fs.existsSync(RECEIPT_DIR)) {
+    fs.mkdirSync(RECEIPT_DIR, { recursive: true });
+  }
+}
+
+async function main() {
+  const report = {
+    ticket: 'SC-PHYS-04-DASHBOARD-PHOTO-SHARING-GALLERY',
+    generatedAt: new Date().toISOString(),
+    files: [],
+    totalImages: 0,
+    brokenImages: 0,
+    missingCors: 0,
+    missingAlt: 0,
+    passed: false,
+  };
+
+  for (const file of DASHBOARD_FILES) {
+    const entry = {
+      file,
+      exists: false,
+      images: [],
+      broken: 0,
+      missingCors: 0,
+      missingAlt: 0,
+    };
+
+    if (!fs.existsSync(file)) {
+      entry.error = 'file-not-found';
+      report.files.push(entry);
+      continue;
+    }
+
+    entry.exists = true;
+    const html = fs.readFileSync(file, 'utf8');
+    const baseDir = path.dirname(file);
+    const images = extractImages(html);
+    entry.imageCount = images.length;
+
+    for (const img of images) {
+      const verified = await verifyImage(img, baseDir);
+      verified.hasAlt = img.hasAlt;
+      verified.hasLoading = img.hasLoading;
+      verified.hasWidth = img.hasWidth;
+      verified.hasHeight = img.hasHeight;
+
+      if (!verified.ok) {
+        entry.broken += 1;
+        report.brokenImages += 1;
+      }
+      if (verified.kind === 'remote' && !verified.cors) {
+        entry.missingCors += 1;
+        report.missingCors += 1;
+      }
+      if (!img.hasAlt) {
+        entry.missingAlt += 1;
+        report.missingAlt += 1;
+      }
+
+      entry.images.push(verified);
+      report.totalImages += 1;
+    }
+
+    report.files.push(entry);
+  }
+
+  report.passed = report.brokenImages === 0;
+
+  ensureReceiptDir();
+  fs.writeFileSync(RECEIPT_PATH, JSON.stringify(report, null, 2), 'utf8');
+
+  const summary = {
+    ticket: report.ticket,
+    totalImages: report.totalImages,
+    brokenImages: report.brokenImages,
+    missingCors: report.missingCors,
+    missingAlt: report.missingAlt,
+    passed: report.passed,
+    receipt: RECEIPT_PATH,
+  };
+  process.stdout.write(JSON.stringify(summary, null, 2) + '\n');
+
+  if (!report.passed) {
+    process.exitCode = 1;
+  } else {
+    process.exitCode = 0;
+  }
+}
+
+main().catch((err) => {
+  process.stderr.write(
+    'SC-PHYS-04 verifier fatal error: ' + (err && err.stack ? err.stack : err) + '\n'
+  );
+  process.exitCode = 1;
+});

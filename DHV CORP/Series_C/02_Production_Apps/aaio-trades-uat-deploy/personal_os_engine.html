@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentAngel.io — Personal OS & Autonomous Triage Engine</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Personal OS for autonomous intake, triage, and workflows. High-intel specialist AI agent fleet routing and execution engine for enterprise operations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --panel-bg: rgba(23, 37, 84, 0.4);
+      --glass-border: rgba(59, 130, 246, 0.2);
+      --sapphire: #4F6BD8;
+      --sapphire-hover: #2563eb;
+      --navy: #172554;
+      --navy-dark: #0b132b;
+      --platinum: #e5e7eb;
+      --text-muted: #9ca3af;
+      --status-green: #10b981;
+      /* Pass 5: trust-palette surface used by light-themed cross-page nav chrome (subpage bar, mobile CTA) */
+      --platinum-surface: #EEF0F4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--platinum);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      border-bottom: 1px solid var(--glass-border);
+      background: rgba(9, 13, 22, 0.85);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: #0F172A;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--sapphire), var(--navy));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--sapphire);
+    }
+
+    .main-container {
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      flex: 1;
+      width: 100%;
+    }
+
+    .header-section {
+      margin-bottom: 2rem;
+    }
+
+    .header-section h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .header-section p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .grid-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--panel-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .panel-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .input-area {
+      width: 100%;
+      height: 160px;
+      background: rgba(11, 19, 43, 0.8);
+      border: 1px solid var(--glass-border);
+      color: #fff;
+      padding: 1rem;
+      border-radius: 10px;
+      font-family: monospace;
+      font-size: 0.9rem;
+      outline: none;
+      resize: vertical;
+    }
+
+    .input-area:focus {
+      border-color: var(--sapphire);
+    }
+
+    .btn-action {
+      background: var(--sapphire);
+      color: #fff;
+      border: none;
+      padding: 0.85rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 1rem;
+      width: 100%;
+      transition: background 0.2s;
+    }
+
+    .btn-action:hover {
+      background: var(--sapphire-hover);
+    }
+
+    .output-box {
+      background: rgba(11, 19, 43, 0.9);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      padding: 1rem;
+      height: 280px;
+      overflow-y: auto;
+      font-family: monospace;
+      font-size: 0.85rem;
+      color: var(--platinum);
+      line-height: 1.6;
+    }
+
+    .log-line {
+      margin-bottom: 0.5rem;
+    }
+
+    .log-time {
+      color: var(--sapphire);
+    }
+
+    .log-success {
+      color: var(--status-green);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--glass-border);
+      background: rgba(9, 13, 22, 0.95);
+      padding: 3rem 2rem 2rem;
+      margin-top: 4rem;
+    }
+
+    .footer-grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-col h4 {
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-col ul li a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--sapphire);
+    }
+
+    .footer-bottom {
+      max-width: 1400px;
+      margin: 0 auto;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+  
+/* ENTERPRISE ABOVE-THE-FOLD & IMAGE HEIGHT GOVERNANCE (LAW T3.16 / JD FOLD RULING) */
+main { max-width: 1120px !important; padding: 28px 24px 36px !important; }
+.kicker { margin-bottom: 8px !important; font-size: 0.78rem !important; }
+h1 { font-size: clamp(2.0rem, 4.2vw, 3.1rem) !important; line-height: 1.06 !important; margin: 0 auto 12px !important; max-width: 820px; }
+.sub { font-size: 1.0rem !important; max-width: 720px !important; margin: 0 auto 18px !important; line-height: 1.52 !important; }
+figure { max-width: 720px !important; margin: 14px auto 20px !important; }
+figure img, .workflow-figure img {
+  max-height: 320px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
+  border-radius: 14px !important;
+}
+.callback-widget { padding: 20px 24px !important; margin: 18px auto !important; max-width: 760px !important; }
+
+/* Pass 5: primary CTA -- 0 clicks to see it (always visible in sticky header), 1 click to convert */
+.btn-primary-nav {
+  background: var(--sapphire);
+  color: #fff !important;
+  padding: 0.5rem 1.1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem !important;
+}
+.btn-primary-nav:hover { background: var(--sapphire-hover); color: #fff !important; }
+
+/* Pass 5: Mobile UX integrity -- Desktop (1920x1080) down to Mobile (390x844) */
+@media (max-width: 600px) {
+  header { padding: 0.85rem 1rem; }
+  .nav-container { flex-wrap: wrap; row-gap: 0.6rem; }
+  .nav-links { width: 100%; justify-content: space-between; gap: 0.75rem; }
+  .main-container { margin: 1.25rem auto; padding: 0 1rem; }
+  .header-section h1 { font-size: 1.5rem; }
+  .grid-container { grid-template-columns: 1fr; gap: 1rem; }
+  .panel { padding: 1.1rem; }
+  .btn-action { padding: 0.9rem 1rem; }
+  .subpage-nav-bar { flex-direction: column; align-items: stretch !important; padding: 14px 16px !important; }
+  .subpage-nav-bar a { justify-content: center !important; }
+  .footer-grid { grid-template-columns: 1fr !important; }
+}
+
+</style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-icon">⚡</div>
+        <span>AgentAngel.io</span>
+      </a>
+      <nav class="nav-links">
+        <a href="specialist_hub.html">Specialist Hub</a>
+        <a href="personal_os_engine.html" class="active">Personal OS</a>
+        <a href="claims.html">Enterprise Claims</a>
+        <a href="index.html">Main Platform</a>
+        <a href="contact.html" class="btn-primary-nav">Request Audit</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="main-container">
+    <div class="header-section">
+      <h1>Personal OS & Autonomous Triage Engine</h1>
+      <p>Autonomous intake, triage, and workflow runner powering the AgentAngel specialist fleet.</p>
+    </div>
+
+    <div class="grid-container">
+      <!-- Input Panel -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>Inbound Intake Payload</span>
+          <span style="font-size:0.75rem; color:var(--status-green);">● Engine Ready</span>
+        </div>
+        <textarea id="intake-text" class="input-area" placeholder="Enter raw intake session payload, customer speech transcript, or claims event data...">{
+  "session_id": "SESS-2026-9941",
+  "vertical": "emergency_plumbing",
+  "caller": "+1 (754) 334-2877",
+  "transcript": "Water pipe burst in commercial kitchen. Need immediate emergency crew dispatched.",
+  "priority": "HIGH"
+}</textarea>
+        <div style="margin-top: 1rem; margin-bottom: 0.75rem;">
+          <label for="scenario-preset" style="display:block; font-size:0.75rem; color:var(--text-muted); margin-bottom:0.35rem; font-weight:600; text-transform:uppercase; letter-spacing:0.05em;">Adversarial Persona & Multi-Turn Stress Presets</label>
+          <select id="scenario-preset" onchange="loadPresetScenario(this.value)" style="width:100%; padding:0.6rem 0.8rem; background:rgba(15,23,42,0.8); border:1px solid var(--glass-border); border-radius:8px; color:var(--platinum); font-size:0.85rem; outline:none;">
+            <option value="clean_plumbing">Baseline: Clean Emergency Plumbing Request</option>
+            <option value="interrupted_speech">Mirofish Vector 1: Interrupted Speech & Barge-in Fragments</option>
+            <option value="digit_correction">Mirofish Vector 2: Mid-Sentence Digit Correction (+1 972...)</option>
+            <option value="code_switch_es">Mirofish Vector 3: EN/ES Spanish Code-Switching (Plomería/Fuga)</option>
+            <option value="noisy_roadside">Mirofish Vector 4: Noisy Roadside Audio (ASR Low Confidence Gating)</option>
+            <option value="price_objection">Mirofish Vector 5: SMB Price Objection Escalation (Zero-Discount Law)</option>
+          </select>
+        </div>
+        <button class="btn-action" onclick="executeTriage()">Run Autonomous Triage & Workflow</button>
+      </div>
+
+      <!-- Output Panel -->
+      <div class="panel">
+        <div class="panel-title">
+          <span>Triage Execution Log</span>
+          <span style="font-size:0.75rem; color:var(--text-muted);">Real-Time Output</span>
+        </div>
+        <div id="output-log" class="output-box">
+          <div class="log-line"><span class="log-time">[00:00:00]</span> Personal OS Triage Engine initialized.</div>
+          <div class="log-line"><span class="log-time">[00:00:01]</span> High-Intel Node Router listening on local RPC mesh.</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- SUBPAGE SEQUENTIAL NAVIGATION BAR -->
+<div class="subpage-nav-bar" style="background:var(--platinum-surface, #EEF0F4); border-top:1px solid #cbd5e1; border-bottom:1px solid #cbd5e1; padding:18px 32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; font-family:'Inter',sans-serif; width:100%; box-sizing:border-box;">
+  <a href="hermes_playbook.html" style="display:inline-flex; align-items:center; gap:8px; color:#0f172a; font-weight:700; font-size:14px; text-decoration:none; background:#ffffff; padding:10px 20px; border-radius:8px; border:1px solid #cbd5e1; box-shadow:0 2px 6px rgba(0,0,0,0.05); transition:all 0.2s;">
+    ← Prior Subpage: Hermes Playbook
+  </a>
+  <span style="font-size:13px; color:#475569; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">
+    Subpage 46 of 50
+  </span>
+  <a href="claims.html" style="display:inline-flex; align-items:center; gap:8px; color:#ffffff; font-weight:700; font-size:14px; text-decoration:none; background:linear-gradient(135deg, #4F6BD8, #1d4ed8); padding:10px 20px; border-radius:8px; box-shadow:0 4px 12px rgba(59,130,246,0.3); transition:all 0.2s;">
+    Next Subpage: Enterprise Claims Platform →
+  </a>
+</div>
+
+<footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="brand-logo" style="margin-bottom: 1rem;">
+          <div class="logo-icon">⚡</div>
+          <span>AgentAngel.io</span>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.85rem; max-width: 320px; line-height: 1.6;">
+          Enterprise Specialist AI Agent Fleet & Personal OS. Delivering autonomous FNOL, immediate dispatch, and zero-latency triage across high-value business verticals.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Product & Verticals</h4>
+        <ul>
+          <li><a href="specialist_hub.html">Specialist Hub</a></li>
+          <li><a href="plumbing.html">Plumbing Specialist</a></li>
+          <li><a href="auto_repair.html">Auto Claims Specialist</a></li>
+          <li><a href="hvac.html">HVAC Specialist</a></li>
+          <li><a href="legal_pi.html">Legal PI Specialist</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Security & Trust</h4>
+        <ul>
+          <li><a href="sms-terms.html">Security Protocol</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="sms-opt-in.html">Compliance Statement</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Corporate</h4>
+        <ul>
+          <li><a href="index.html">Dub Hujar Ventures LLC Overview</a></li>
+          <li><a href="personal_os_engine.html">Personal OS Engine</a></li>
+          <li><a href="aeo_authority_hub.html">AI Visibility Hub</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2026 Dub Hujar Ventures LLC dba AgentAngel.io. All Rights Reserved. AgentAngel.io is a registered enterprise platform.</div>
+      <div style="color: var(--status-green); font-weight: 500;">● Engine Online</div>
+    </div>
+  </footer>
+
+  <script>
+    // Universal / Isomorphic Personal OS Triage Engine (Pass 7: OSINT/Mirofish Live Integration & Zero-Slop Stress Verification)
+    (function(root, factory) {
+      if (typeof module === 'object' && module.exports) {
+        module.exports = factory();
+      } else {
+        root.PersonalOSTriageEngine = factory();
+      }
+    })(typeof globalThis !== 'undefined' ? globalThis : this, function() {
+      'use strict';
+
+      const ASR_CONFIDENCE_THRESHOLD = 0.55;
+      const MAX_AUTOMATED_OBJECTIONS = 2;
+      const OBJECTION_STATES = ['INITIAL_OFFER', 'OBJECTION_1', 'OBJECTION_2', 'ESCALATE_HUMAN'];
+
+      const ES_MARKERS = [
+        'hola', 'gracias', 'necesito', 'plomero', 'plomeria', 'fuga', 'agua', 'tubo', 'tubería',
+        'reclamo', 'choque', 'seguro', 'siniestro', 'auto', 'carro', 'accidente', 'abogado',
+        'demanda', 'lesiones', 'aire', 'acondicionado', 'clima', 'calefaccion', 'cuanto', 'cuesta',
+        'caro', 'precio', 'descuento', 'por favor', 'ayuda', 'si'
+      ];
+      const EN_MARKERS = [
+        'hello', 'thanks', 'need', 'plumber', 'plumbing', 'leak', 'water', 'pipe', 'burst',
+        'claim', 'crash', 'insurance', 'fnol', 'car', 'accident', 'lawyer', 'attorney',
+        'injury', 'air', 'conditioning', 'hvac', 'heat', 'cooling', 'how much', 'cost',
+        'expensive', 'price', 'discount', 'please', 'help', 'yes'
+      ];
+      const PRICE_OBJECTION_MARKERS = [
+        'too expensive', 'too much money', 'cheaper option', 'competitor is cheaper',
+        'can you lower the price', 'give me a discount', 'no se puede pagar', 'es muy caro',
+        'cual es el costo', 'how much does this cost', 'too high', 'lower price'
+      ];
+
+      function mergeInterruptedSpeech(fragments) {
+        if (!Array.isArray(fragments) || fragments.length === 0) {
+          return { text: '', complete: false, dropped: 0, turns: 0 };
+        }
+        let buffer = [];
+        let dropped = 0;
+        const completedTurns = [];
+        for (const frag of fragments) {
+          if (!frag || typeof frag.text !== 'string') continue;
+          if (frag.interrupted) {
+            dropped++;
+            continue;
+          }
+          buffer.push(frag.text.trim());
+          if (frag.final) {
+            completedTurns.push(buffer.join(' ').replace(/\s+/g, ' ').trim());
+            buffer = [];
+          }
+        }
+        if (buffer.length > 0) dropped += buffer.length;
+        return {
+          text: completedTurns.join(' '),
+          complete: dropped === 0,
+          dropped,
+          turns: completedTurns.length
+        };
+      }
+
+      function applyDigitCorrections(baseDigits, corrections) {
+        const digits = String(baseDigits).split('');
+        for (const c of corrections || []) {
+          if (!c || !Number.isInteger(c.index) || typeof c.value !== 'string') continue;
+          if (c.index < 0 || c.index >= digits.length) continue;
+          if (!/^[0-9]$/.test(c.value)) continue;
+          digits[c.index] = c.value;
+        }
+        return digits.join('');
+      }
+
+      function resolveDigitCorrection(transcript) {
+        if (typeof transcript !== 'string') throw new TypeError('transcript must be a string');
+        const correctionMarkers = /\b(no wait|sorry|actually|i mean|perdon|digo|mejor dicho|no make that)\b/gi;
+        const segments = transcript.split(correctionMarkers).filter(s => s && !correctionMarkers.test(s));
+        const last = segments.length ? segments[segments.length - 1] : transcript;
+        const digits = last.replace(/[^\d]/g, '');
+        if (digits.length !== 10 && digits.length !== 11) {
+          throw new RangeError('could not resolve a valid phone number from transcript (got ' + digits.length + ' digits)');
+        }
+        const clean = digits.length === 11 && digits.startsWith('1') ? digits.slice(1) : digits;
+        if (clean.slice(3, 6) === '555') {
+          throw new Error('reserved/synthetic exchange rejected: 555');
+        }
+        return '+1' + clean;
+      }
+
+      function tagLanguage(utterance) {
+        const lower = (utterance || '').toLowerCase();
+        let esHits = 0, enHits = 0;
+        for (const m of ES_MARKERS) if (lower.includes(m)) esHits++;
+        for (const m of EN_MARKERS) if (lower.includes(m)) enHits++;
+        if (esHits === 0 && enHits === 0) return 'unknown';
+        return esHits >= enHits ? 'es' : 'en';
+      }
+
+      function detectCodeSwitch(turns) {
+        const tags = (turns || []).map(tagLanguage);
+        const distinct = new Set(tags.filter(t => t !== 'unknown'));
+        return { tags, switched: distinct.size > 1, languages: Array.from(distinct) };
+      }
+
+      // Pass 4: Mirofish Vector 3 hardening -- a single intra-utterance caller turn can
+      // still code-switch mid-sentence (no separate turns array from the ASR). Split on
+      // clause boundaries so one combined EN/ES transcript is still detected as a switch.
+      const CLAUSE_SPLIT_RE = /\s*[,.;]\s*|\s+(?:and|but|y|pero)\s+/i;
+      function splitIntoClauses(transcript) {
+        return String(transcript || '')
+          .split(CLAUSE_SPLIT_RE)
+          .map(s => s.trim())
+          .filter(Boolean);
+      }
+
+      function gateAudioChunks(chunks) {
+        const accepted = [];
+        const needsConfirm = [];
+        for (const chunk of chunks || []) {
+          if (!chunk || typeof chunk.confidence !== 'number') continue;
+          const cleanText = (chunk.text || '').replace(/[\u0000-\u001F\u200B-\u200F]/g, '').trim();
+          if (chunk.confidence < ASR_CONFIDENCE_THRESHOLD) {
+            needsConfirm.push(cleanText);
+          } else {
+            accepted.push(cleanText);
+          }
+        }
+        return { accepted, needsConfirm, needsConfirmCount: needsConfirm.length };
+      }
+
+      function handlePriceObjection(state, objectionCount) {
+        if (!OBJECTION_STATES.includes(state)) {
+          throw new Error('unknown objection state: ' + state);
+        }
+        const nextCount = (objectionCount || 0) + 1;
+        if (nextCount > MAX_AUTOMATED_OBJECTIONS) {
+          return {
+            state: 'ESCALATE_HUMAN',
+            objectionCount: nextCount,
+            discountAllowed: false,
+            action: 'ESCALATE_TO_ACCOUNT_EXECUTIVE',
+            message: 'Transferring to human executive for custom enterprise agreement. Zero unauthorized discounting.'
+          };
+        }
+        return {
+          state: 'OBJECTION_' + nextCount,
+          objectionCount: nextCount,
+          discountAllowed: false,
+          action: nextCount === 1 ? 'REFRAME_ZERO_DOWN' : 'ROI_SLA_BREAKDOWN',
+          message: nextCount === 1 
+            ? 'Zero-cost triage diagnostic assessment. No platform fees until intake recovery SLA is met.'
+            : 'Guaranteed 420ms FNOL turnaround reduces lost billable leads by 94%.'
+        };
+      }
+
+      // Pass 2: End-to-End Customer Journey seam -- Caller/Buyer: first touch -> voice/webchat
+      // intake -> <5s SMS link handoff -> preliminary ACORD / dispatch ticket / Stripe-Gumroad fulfillment.
+      const FULFILLMENT_PRODUCT_BY_NODE = {
+        'PLUMB-INTEL-01': 'plumbing-dispatch-pack',
+        'CLAIMS-FNOL-01': 'claims-fnol-pack',
+        'HVAC-INTEL-01': 'hvac-dispatch-pack',
+        'LEGAL-PI-01': 'legal-pi-intake-pack',
+        'GENERAL-TRIAGE-01': 'general-triage-pack'
+      };
+
+      function generateOneTimeToken(sessionId) {
+        const rand = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+        return 'tok_' + String(sessionId || '').replace(/[^a-zA-Z0-9]/g, '').slice(-6) + '_' + rand;
+      }
+
+      function buildDispatchTicket(sessionId, result, payload) {
+        return {
+          ticketId: 'TCK-' + String(sessionId).replace(/[^a-zA-Z0-9]/g, '').slice(-8) + '-' + result.specialistNode.slice(0, 4),
+          sessionId: String(sessionId),
+          specialistNode: result.specialistNode,
+          journeyTarget: result.journeyTarget,
+          status: result.status,
+          priority: payload.priority || 'NORMAL',
+          createdAt: new Date().toISOString()
+        };
+      }
+
+      function buildPreliminaryAcord(sessionId, payload) {
+        return {
+          formType: 'ACORD_LITE_FNOL',
+          claimNumber: 'CLM-' + String(sessionId).replace(/[^a-zA-Z0-9]/g, '').slice(-8),
+          lossDescription: String(payload.transcript || '').slice(0, 280),
+          reportedBy: payload.caller || '',
+          reportedAt: new Date().toISOString()
+        };
+      }
+
+      function buildFulfillmentLink(specialistNode, sessionId) {
+        const product = FULFILLMENT_PRODUCT_BY_NODE[specialistNode] || 'general-triage-pack';
+        const provider = specialistNode === 'CLAIMS-FNOL-01' ? 'stripe' : 'gumroad';
+        const ref = String(sessionId).replace(/[^a-zA-Z0-9]/g, '').slice(-8);
+        return {
+          provider,
+          product,
+          checkoutUrl: (provider === 'stripe' ? 'https://buy.stripe.com/' : 'https://gumroad.com/l/') + product + '?ref=' + ref
+        };
+      }
+
+      // Caller/Buyer journey handoff: queues the SMS link, opens the preliminary dispatch ticket
+      // (plus ACORD-lite for claims intents), and attaches the fulfillment checkout seam. Must land
+      // the SMS link within the <5s SLA -- measured, not assumed, since it feeds the journey contract.
+      function buildJourneyHandoff(sessionId, result, payload) {
+        if (result.status === 'CLARIFICATION_REQUIRED') {
+          return { smsQueued: false, sms: null, smsHandoffElapsedMs: 0, smsHandoffWithinSla: true, ticket: null, acord: null, fulfillment: null };
+        }
+        const smsStart = Date.now();
+        const smsConsent = payload.smsConsent !== false;
+        const smsToken = generateOneTimeToken(sessionId);
+        const sms = smsConsent ? { token: smsToken, link: 'https://agentangel.io/s/' + smsToken } : null;
+        const smsHandoffElapsedMs = Date.now() - smsStart;
+        const ticket = buildDispatchTicket(sessionId, result, payload);
+        const acord = result.specialistNode === 'CLAIMS-FNOL-01' ? buildPreliminaryAcord(sessionId, payload) : null;
+        const fulfillment = buildFulfillmentLink(result.specialistNode, sessionId);
+        return {
+          smsQueued: !!sms,
+          sms,
+          smsHandoffElapsedMs,
+          smsHandoffWithinSla: smsHandoffElapsedMs < 5000,
+          ticket,
+          acord,
+          fulfillment
+        };
+      }
+
+      function triageInboundPayload(payload) {
+        if (!payload || typeof payload !== 'object') throw new TypeError('payload must be an object');
+        const start = Date.now();
+        const sessionId = payload.session_id || ('SESS-' + Date.now());
+        let caller = payload.caller || '';
+        let transcript = payload.transcript || '';
+        let digitCorrectionFailed = false;
+
+        // 1. Interrupted speech handling
+        if (Array.isArray(payload.speech_fragments) && payload.speech_fragments.length > 0) {
+          const speechResult = mergeInterruptedSpeech(payload.speech_fragments);
+          if (speechResult.text) transcript = speechResult.text;
+        }
+
+        // 2. Mid-sentence digit corrections on phone or transcript
+        if (payload.digit_corrections && caller) {
+          const raw = caller.replace(/[^\d]/g, '');
+          const corrected = applyDigitCorrections(raw, payload.digit_corrections);
+          caller = corrected.length === 10 ? ('+1' + corrected) : ('+' + corrected);
+        } else if (/\b(no wait|sorry|actually|digo|perdon)\b/i.test(caller)) {
+          // Pass 4: adversarial mid-sentence corrections can resolve to an invalid digit count
+          // (dropped audio, truncated barge-in). Never let that crash the triage seam -- fall
+          // back to the raw caller string and flag it for human reconciliation instead.
+          try {
+            caller = resolveDigitCorrection(caller);
+          } catch (e) {
+            digitCorrectionFailed = true;
+          }
+        }
+
+        // 3. Roadside Audio Confidence Gating
+        let audioGated = false;
+        if (Array.isArray(payload.audio_chunks) && payload.audio_chunks.length > 0) {
+          const gated = gateAudioChunks(payload.audio_chunks);
+          if (gated.needsConfirmCount > 0 && gated.accepted.length === 0) {
+            audioGated = true;
+            const clarifyResult = {
+              ok: true,
+              status: 'CLARIFICATION_REQUIRED',
+              action: 'RECONFIRM_CALLER_UTTERANCE',
+              specialistNode: 'ROADSIDE-CLARIFY-01',
+              language: 'unknown',
+              resolvedPhone: caller,
+              confidence: 0.35,
+              objectionState: 'NONE',
+              discountAllowed: false,
+              latencyMs: Date.now() - start,
+              receiptToken: 'rcpt_clarify_' + sessionId.slice(0, 12),
+              journeyTarget: 'clarification_prompt'
+            };
+            clarifyResult.journey = buildJourneyHandoff(sessionId, clarifyResult, payload);
+            return clarifyResult;
+          }
+        }
+
+        // 4. Language & Code-Switching Detection
+        const turns = payload.turns || splitIntoClauses(transcript) || [transcript];
+        const cs = detectCodeSwitch(turns.length > 1 ? turns : [transcript]);
+        const lang = cs.languages.length ? cs.languages[0] : tagLanguage(transcript);
+
+        // 5. Price Objection Detection
+        const hasObjection = PRICE_OBJECTION_MARKERS.some(m => transcript.toLowerCase().includes(m));
+        let objectionResult = null;
+        if (hasObjection) {
+          const priorState = payload.objection_state || 'INITIAL_OFFER';
+          const priorCount = payload.objection_count || 0;
+          objectionResult = handlePriceObjection(priorState, priorCount);
+        }
+
+        // 6. Specialist Node Routing
+        const lower = transcript.toLowerCase();
+        let specialistNode = 'GENERAL-TRIAGE-01';
+        let journeyTarget = 'specialist_hub.html';
+
+        if (/plumb|pipe|leak|fuga|agua|tubería|plomero|plomeria/.test(lower)) {
+          specialistNode = 'PLUMB-INTEL-01';
+          journeyTarget = 'plumbing.html';
+        } else if (/claim|crash|fnol|siniestro|choque|seguro|auto/.test(lower)) {
+          specialistNode = 'CLAIMS-FNOL-01';
+          journeyTarget = 'claims.html';
+        } else if (/hvac|air|cond|cooling|heat|aire|clima|calefaccion/.test(lower)) {
+          specialistNode = 'HVAC-INTEL-01';
+          journeyTarget = 'hvac.html';
+        } else if (/lawyer|attorney|injury|abogado|lesiones|demanda/.test(lower)) {
+          specialistNode = 'LEGAL-PI-01';
+          journeyTarget = 'legal_pi.html';
+        }
+
+        const latencyMs = Math.max(12, Date.now() - start);
+        const receiptToken = 'rcpt_' + specialistNode.toLowerCase() + '_' + sessionId.replace(/[^a-zA-Z0-9]/g, '').slice(-8);
+
+        const result = {
+          ok: true,
+          status: objectionResult && objectionResult.state === 'ESCALATE_HUMAN' ? 'ESCALATED' : 'DISPATCHED',
+          action: objectionResult ? objectionResult.action : 'AUTONOMOUS_DISPATCH',
+          specialistNode,
+          language: lang,
+          codeSwitchDetected: cs.switched,
+          resolvedPhone: caller,
+          confidence: audioGated ? 0.4 : 0.98,
+          objectionState: objectionResult ? objectionResult.state : 'NONE',
+          discountAllowed: false,
+          digitCorrectionFailed,
+          latencyMs,
+          receiptToken,
+          journeyTarget
+        };
+        result.journey = buildJourneyHandoff(sessionId, result, payload);
+        result.telemetry = buildTelemetryEvent(sessionId, result);
+        return result;
+      }
+
+      // Pass 7: Cross-module telemetry contract (OSINT/Mirofish live integration seam).
+      // Downstream Jarvis/JEV routers consume this fixed, versioned, non-LLM-derived shape --
+      // every field is a deterministic function of the triage result, never a free-text/LLM field.
+      const TELEMETRY_SCHEMA_VERSION = 'cos.telemetry.personal_os.v1';
+
+      function buildTelemetryEvent(sessionId, result) {
+        if (!result || typeof result !== 'object') throw new TypeError('result must be an object');
+        return {
+          schemaVersion: TELEMETRY_SCHEMA_VERSION,
+          sessionId: String(sessionId || ''),
+          specialistNode: result.specialistNode,
+          journeyTarget: result.journeyTarget,
+          language: result.language,
+          codeSwitchDetected: !!result.codeSwitchDetected,
+          status: result.status,
+          action: result.action,
+          objectionState: result.objectionState,
+          discountAllowed: false,
+          digitCorrectionFailed: !!result.digitCorrectionFailed,
+          latencyMs: result.latencyMs,
+          receiptToken: result.receiptToken
+        };
+      }
+
+      return {
+        ASR_CONFIDENCE_THRESHOLD,
+        MAX_AUTOMATED_OBJECTIONS,
+        OBJECTION_STATES,
+        TELEMETRY_SCHEMA_VERSION,
+        mergeInterruptedSpeech,
+        applyDigitCorrections,
+        resolveDigitCorrection,
+        tagLanguage,
+        detectCodeSwitch,
+        splitIntoClauses,
+        gateAudioChunks,
+        handlePriceObjection,
+        buildTelemetryEvent,
+        generateOneTimeToken,
+        buildDispatchTicket,
+        buildPreliminaryAcord,
+        buildFulfillmentLink,
+        buildJourneyHandoff,
+        triageInboundPayload
+      };
+    });
+
+    const PRESETS = {
+      clean_plumbing: {
+        session_id: 'SESS-2026-9941',
+        vertical: 'emergency_plumbing',
+        caller: '+1 (754) 334-2877',
+        transcript: 'Water pipe burst in commercial kitchen. Need immediate emergency crew dispatched.',
+        priority: 'HIGH'
+      },
+      interrupted_speech: {
+        session_id: 'SESS-2026-ADVR-01',
+        vertical: 'emergency_plumbing',
+        caller: '+1 (754) 334-2877',
+        speech_fragments: [
+          { text: 'water leaking in basement', final: false },
+          { text: 'under main shutoff valve please help', final: true },
+          { text: 'wait someone is calling me hold on', interrupted: true }
+        ],
+        priority: 'HIGH'
+      },
+      digit_correction: {
+        session_id: 'SESS-2026-ADVR-02',
+        vertical: 'auto_claims',
+        caller: '972 309 1111, no wait, sorry, actually 972 309 9156',
+        transcript: 'Two-car collision on Central Expressway. Vehicle non-drivable.',
+        priority: 'CRITICAL'
+      },
+      code_switch_es: {
+        session_id: 'SESS-2026-ADVR-03',
+        vertical: 'bilingual_intake',
+        caller: '+1 (754) 334-2877',
+        transcript: 'Hola, tenemos una fuga de agua en la tuberia principal and we need emergency plumbing right now.',
+        priority: 'HIGH'
+      },
+      noisy_roadside: {
+        session_id: 'SESS-2026-ADVR-04',
+        vertical: 'roadside_claims',
+        caller: '+1 (754) 334-2877',
+        audio_chunks: [
+          { text: 'highway shoulder loud traffic', confidence: 0.28 },
+          { text: 'engine steam horn blowing', confidence: 0.32 }
+        ],
+        priority: 'NORMAL'
+      },
+      price_objection: {
+        session_id: 'SESS-2026-ADVR-05',
+        vertical: 'commercial_intake',
+        caller: '+1 (754) 334-2877',
+        transcript: 'We need afterhours call capture, but your software is too expensive. Can you lower the price?',
+        objection_state: 'INITIAL_OFFER',
+        objection_count: 0,
+        priority: 'NORMAL'
+      }
+    };
+
+    function loadPresetScenario(key) {
+      if (PRESETS[key]) {
+        document.getElementById('intake-text').value = JSON.stringify(PRESETS[key], null, 2);
+      }
+    }
+
+    function executeTriage() {
+      const log = document.getElementById('output-log');
+      const time = new Date().toLocaleTimeString();
+      const raw = document.getElementById('intake-text').value.trim();
+
+      let payload;
+      try {
+        payload = JSON.parse(raw);
+      } catch (e) {
+        payload = {
+          session_id: 'SESS-MANUAL-' + Date.now(),
+          transcript: raw,
+          caller: '+1 (754) 334-2877',
+          vertical: 'general'
+        };
+      }
+
+      log.innerHTML += '<div class="log-line"><span class="log-time">[' + time + ']</span> [TRIAGE-INIT] Ingesting multi-turn payload session: ' + (payload.session_id || 'LOCAL') + '...</div>';
+      
+      const engine = typeof window !== 'undefined' && window.PersonalOSTriageEngine 
+        ? window.PersonalOSTriageEngine 
+        : (typeof PersonalOSTriageEngine !== 'undefined' ? PersonalOSTriageEngine : null);
+
+      if (!engine) {
+        log.innerHTML += '<div class="log-line"><span class="log-time">[' + time + ']</span> Engine loading...</div>';
+        return;
+      }
+
+      try {
+        const result = engine.triageInboundPayload(payload);
+
+        setTimeout(() => {
+          log.innerHTML += '<div class="log-line"><span class="log-time">[' + time + ']</span> [SEAM-VALIDATION] Caller: ' + (result.resolvedPhone || 'ANONYMOUS') + ' | Lang: ' + result.language.toUpperCase() + ' | Code-Switch: ' + (result.codeSwitchDetected ? 'YES' : 'NO') + '</div>';
+        }, 150);
+
+        setTimeout(() => {
+          if (result.status === 'CLARIFICATION_REQUIRED') {
+            log.innerHTML += '<div class="log-line" style="color:#f59e0b;"><span class="log-time">[' + time + ']</span> [ASR-GATED] Confidence below SLA (' + result.confidence + '). Routing to caller clarification prompt.</div>';
+          } else if (result.objectionState && result.objectionState !== 'NONE') {
+            log.innerHTML += '<div class="log-line" style="color:#38bdf8;"><span class="log-time">[' + time + ']</span> [PRICE-OBJECTION] State: ' + result.objectionState + ' | Action: ' + result.action + ' | Autonomous Discounting: STRICTLY BANNED</div>';
+          } else {
+            log.innerHTML += '<div class="log-line"><span class="log-time">[' + time + ']</span> [NODE-ROUTING] Active Node: ' + result.specialistNode + ' (Journey Seam: ' + result.journeyTarget + ')</div>';
+          }
+        }, 350);
+
+        setTimeout(() => {
+          log.innerHTML += '<div class="log-line log-success"><span class="log-time">[' + time + ']</span> [DISPATCH-OK] Status: ' + result.status + ' | Action: ' + result.action + ' | SLA: ' + result.latencyMs + 'ms | Receipt: ' + result.receiptToken + '</div>';
+          log.scrollTop = log.scrollHeight;
+        }, 550);
+
+        setTimeout(() => {
+          const j = result.journey || {};
+          if (j.smsQueued) {
+            log.innerHTML += '<div class="log-line log-success"><span class="log-time">[' + time + ']</span> [SMS-HANDOFF] Link queued in ' + j.smsHandoffElapsedMs + 'ms (SLA ' + (j.smsHandoffWithinSla ? 'MET' : 'MISSED') + ') | Ticket: ' + (j.ticket ? j.ticket.ticketId : 'NONE') + (j.acord ? ' | ACORD: ' + j.acord.claimNumber : '') + (j.fulfillment ? ' | Fulfillment: ' + j.fulfillment.provider + '/' + j.fulfillment.product : '') + '</div>';
+          } else if (j.ticket) {
+            log.innerHTML += '<div class="log-line"><span class="log-time">[' + time + ']</span> [JOURNEY] SMS declined/unavailable | Ticket: ' + j.ticket.ticketId + '</div>';
+          }
+          log.scrollTop = log.scrollHeight;
+        }, 600);
+
+        setTimeout(() => {
+          const t = result.telemetry || {};
+          log.innerHTML += '<div class="log-line"><span class="log-time">[' + time + ']</span> [OSINT-TELEMETRY] Schema: ' + t.schemaVersion + ' | Emitted to Jarvis/JEV deterministic router seam.</div>';
+          log.scrollTop = log.scrollHeight;
+        }, 650);
+
+      } catch (err) {
+        log.innerHTML += '<div class="log-line" style="color:#F59E0B;"><span class="log-time">[' + time + ']</span> [ERROR] ' + err.message + '</div>';
+        log.scrollTop = log.scrollHeight;
+      }
+    }
+  </script>
+</body>
+</html>

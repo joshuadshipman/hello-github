@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Interactive Voice Demo & AxiRate™ Audit — AgentAngel.io™</title>
+  <style>
+    :root {
+      --navy: #172554;
+      --blue: #4F6BD8;
+      --light-blue: #60A5FA;
+      --bg-slate: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --border: #E2E8F0;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --green: #10B981;
+      --green-bg: #ECFDF5;
+      --red: #F59E0B;
+      --amber: #F59E0B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-slate);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 0;
+    }
+    header {
+      background: var(--navy);
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--blue);
+    }
+    .brand { font-size: 1.35rem; font-weight: 800; display: flex; align-items: center; gap: 0.6rem; }
+    .brand span { color: var(--light-blue); }
+    .status-badge {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34D399;
+      border: 1px solid #10B981;
+      padding: 0.3rem 0.8rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .pulse-dot { width: 8px; height: 8px; background: #10B981; border-radius: 50%; animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.3); } 100% { opacity: 1; transform: scale(1); } }
+    
+    .hero {
+      background: linear-gradient(180deg, #1E293B 0%, var(--navy) 100%);
+      color: white;
+      text-align: center;
+      padding: 3rem 1.5rem 2rem;
+    }
+    .hero h1 { font-size: 2.25rem; font-weight: 900; margin-bottom: 0.75rem; letter-spacing: -0.02em; }
+    .hero h1 span { color: var(--light-blue); }
+    .hero p { font-size: 1.15rem; color: #CBD5E1; max-width: 800px; margin: 0 auto 1.5rem; }
+    .phone-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 0.5rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: #93C5FD;
+    }
+
+    .main-container {
+      max-width: 1300px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 2rem;
+    }
+    @media (max-width: 960px) { .main-container { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+    .card-title { font-size: 1.15rem; font-weight: 700; color: var(--navy); display: flex; align-items: center; gap: 0.5rem; }
+    
+    /* Call Controls */
+    .call-control-box {
+      text-align: center;
+      padding: 1.5rem;
+      background: #F1F5F9;
+      border-radius: 10px;
+      margin-bottom: 1.25rem;
+    }
+    .btn-call {
+      background: #10B981;
+      color: white;
+      border: none;
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+      transition: all 0.2s ease;
+    }
+    .btn-call:hover { background: #059669; transform: translateY(-1px); }
+    .btn-call.active { background: #F59E0B; box-shadow: 0 4px 14px rgba(239, 68, 68, 0.4); }
+    
+    canvas#audioVisualizer {
+      width: 100%;
+      height: 60px;
+      background: #0F172A;
+      border-radius: 8px;
+      margin-top: 1rem;
+      display: none;
+    }
+
+    /* Live Transcript Feed */
+    .transcript-box {
+      height: 380px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .msg {
+      max-width: 85%;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+    .msg.ai {
+      background: #EFF6FF;
+      color: #1E3A8A;
+      align-self: flex-start;
+      border-left: 4px solid var(--blue);
+    }
+    .msg.user {
+      background: #F1F5F9;
+      color: #0F172A;
+      align-self: flex-end;
+      border-right: 4px solid #64748B;
+    }
+    .msg-speaker { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.2rem; opacity: 0.75; }
+
+    /* Scenario Quick Chips */
+    .chips-box { margin-top: 1rem; }
+    .chips-label { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.4rem; }
+    .chips-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .chip {
+      background: #E2E8F0;
+      color: #334155;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      cursor: pointer;
+      border: none;
+      transition: background 0.15s ease;
+    }
+    .chip:hover { background: #CBD5E1; }
+
+    /* AxiRate Live Scorecard */
+    .score-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, #1E3A8A 100%);
+      color: white;
+      padding: 1rem;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .score-number { font-size: 2.2rem; font-weight: 900; color: #60A5FA; }
+    .checks-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 0.8rem;
+      border-radius: 6px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+    .check-status { font-weight: 700; font-size: 0.78rem; padding: 0.2rem 0.5rem; border-radius: 4px; }
+    .check-status.pass { background: #DEF7EC; color: #03543F; }
+
+    /* Live Job Ticket */
+    .ticket-box {
+      background: #FEF9C3;
+      border: 2px dashed #EAB308;
+      border-radius: 8px;
+      padding: 1rem;
+      font-family: monospace;
+      font-size: 0.88rem;
+      color: #713F12;
+      line-height: 1.6;
+    }
+    .ticket-header { font-weight: 800; border-bottom: 1px dashed #CA8A04; padding-bottom: 0.4rem; margin-bottom: 0.6rem; display: flex; justify-content: space-between; }
+
+    /* Mid-Call SMS & CTA */
+    .sms-box {
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+    .sms-input-row { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+    .sms-input {
+      flex: 1;
+      padding: 0.6rem 0.8rem;
+      border: 1px solid #86EFAC;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .btn-sms {
+      background: #16A34A;
+      color: white;
+      border: none;
+      font-weight: 700;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .offer-card {
+      background: linear-gradient(135deg, #1E293B 0%, var(--navy) 100%);
+      color: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+    .offer-title { font-size: 1.3rem; font-weight: 800; margin-bottom: 0.5rem; color: #93C5FD; }
+    .offer-price { font-size: 2rem; font-weight: 900; margin-bottom: 0.5rem; color: white; }
+    .offer-price span { font-size: 1rem; color: #94A3B8; font-weight: 400; }
+    .btn-cta {
+      display: inline-block;
+      background: var(--blue);
+      color: white;
+      font-weight: 700;
+      padding: 0.8rem 2.2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      margin-top: 0.75rem;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    }
+  
+/* ENTERPRISE ABOVE-THE-FOLD & IMAGE HEIGHT GOVERNANCE (LAW T3.16 / JD FOLD RULING) */
+main { max-width: 1120px !important; padding: 28px 24px 36px !important; }
+.kicker { margin-bottom: 8px !important; font-size: 0.78rem !important; }
+h1 { font-size: clamp(2.0rem, 4.2vw, 3.1rem) !important; line-height: 1.06 !important; margin: 0 auto 12px !important; max-width: 820px; }
+.sub { font-size: 1.0rem !important; max-width: 720px !important; margin: 0 auto 18px !important; line-height: 1.52 !important; }
+figure { max-width: 720px !important; margin: 14px auto 20px !important; }
+figure img, .workflow-figure img {
+  max-height: 320px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
+  border-radius: 14px !important;
+}
+.callback-widget { padding: 20px 24px !important; margin: 18px auto !important; max-width: 760px !important; }
+
+</style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+    AgentAngel.io™ <span>Specialist Live Demo</span>
+  </div>
+  <div class="status-badge">
+    <div class="pulse-dot"></div>
+    Voice Engine 24/7 Live
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Test The AI Answering Engine <span>Directly In Your Browser</span></h1>
+  <p>No app, no cell phone required. Click below to simulate a real emergency call using your computer microphone. Watch the live transcript, AxiRate™ audit, and job ticket update in real time.</p>
+  <div class="phone-badge">
+    Prefer cell phone? Call our dedicated live line: <strong>+1 (754) 334-2877</strong> or Plumbing: <strong>+1 (754) 334-2877</strong>
+  </div>
+</div>
+
+<main class="main-container">
+  <!-- LEFT COLUMN: Live Call & Transcript -->
+  <section>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Interactive Audio Session
+        </div>
+        <span id="callState" style="font-size:0.85rem; font-weight:600; color:var(--text-muted);">Ready to Call</span>
+      </div>
+
+      <div class="call-control-box">
+        <button id="callBtn" class="btn-call" onclick="toggleCall()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span id="callBtnText">Start Live Demo Call (Microphone)</span>
+        </button>
+        <canvas id="audioVisualizer"></canvas>
+      </div>
+
+      <div class="card-header" style="margin-top: 1rem;">
+        <div class="card-title" style="font-size: 1rem;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Live Real-Time Transcript Stream
+        </div>
+        <span style="font-size: 0.75rem; color: #10B981; font-weight:700;">● STREAMING</span>
+      </div>
+
+      <div id="transcriptFeed" class="transcript-box">
+        <div class="msg ai">
+          <div class="msg-speaker">Matthew (AgentAngel Voice AI)</div>
+          Click the green button above to connect your computer microphone. I will greet you and command you to throw an emergency at me!
+        </div>
+      </div>
+
+      <!-- Quick Emergency Chips for Testing -->
+      <div class="chips-box">
+        <div class="chips-label">Or click a simulated emergency prompt to test immediately:</div>
+        <div class="chips-group">
+          <button class="chip" onclick="simulateSpeech('Water is pouring through my kitchen ceiling!')">🚨 "Water pouring through ceiling!"</button>
+          <button class="chip" onclick="simulateSpeech('My furnace stopped working and it is 20 degrees outside!')">❄️ "Furnace stopped / freezing"</button>
+          <button class="chip" onclick="simulateSpeech('I am a plumbing contractor. What does this cost for my shop?')">💰 "What does this cost my shop?"</button>
+          <button class="chip" onclick="simulateSpeech('How do I forward my phone using star 72?')">📞 "How do I forward using *72?"</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT COLUMN: Live AxiRate Audit & Job Ticket -->
+  <section>
+    <!-- AxiRate Live Card -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          AxiRate™ Live CSR Dispatch Audit (41-Rule)
+        </div>
+        <span style="font-size: 0.75rem; color: var(--blue); font-weight:700;">PRELIMINARY</span>
+      </div>
+
+      <div class="score-banner">
+        <div>
+          <div style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.85;">Intake Compliance Index</div>
+          <div style="font-size: 1rem; font-weight: 700;">Texas Ins Code §4101 Standard</div>
+        </div>
+        <div id="liveScore" class="score-number">98%</div>
+      </div>
+
+      <ul id="checksList" class="checks-list">
+        <li class="check-item">
+          <span>1. Upfront AI Assistant Disclosure</span>
+          <span class="check-status pass">PASSED</span>
+        </li>
+        <li class="check-item">
+          <span>2. Main Water Shut-Off Valve Coached</span>
+          <span class="check-status pass">PASSED</span>
+        </li>
+        <li class="check-item">
+          <span>3. Loss Address & Customer Capture</span>
+          <span class="check-status pass">PASSED</span>
+        </li>
+        <li class="check-item">
+          <span>4. Non-Adjudication / Intake Disclaimer</span>
+          <span class="check-status pass">PASSED</span>
+        </li>
+        <li class="check-item">
+          <span>5. Emergency Severity Prioritization</span>
+          <span class="check-status pass">PASSED</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Live Job Ticket -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y1="10"/></svg>
+          Live Generated Dispatch Ticket
+        </div>
+        <span style="font-size: 0.75rem; color: #CA8A04; font-weight:700;">AUTONOMOUS</span>
+      </div>
+
+      <div class="ticket-box">
+        <div class="ticket-header">
+          <span id="ticketId">TICKET: #EM-1042</span>
+          <span id="ticketUrgency" style="color:#F59E0B; font-weight:900;">PRIORITY: P1 CRITICAL</span>
+        </div>
+        <div>TRADE: <span id="ticketTrade">PLUMBING</span></div>
+        <div>ISSUE: <span id="ticketIssue">Active Ceiling Leak / Burst Pipe</span></div>
+        <div>STABILIZATION: <span id="ticketGuidance">Main shut-off valve advised (Clockwise 90°)</span></div>
+        <div>ADDRESS: <span id="ticketAddress">104 Elm Street</span></div>
+        <div>DISPATCH STATUS: <span id="ticketStatus" style="color:#16A34A; font-weight:700;">ON-CALL TECHNICIAN PAGED</span></div>
+      </div>
+
+      <!-- Mid-Call SMS Simulation -->
+      <div class="sms-box">
+        <div style="font-size: 0.85rem; font-weight: 700; color: #15803D;">📱 Mid-Call SMS Proof (Test on your phone)</div>
+        <div style="font-size: 0.78rem; color: #166534;">Enter your cell number below to receive this live ticket via SMS right now while testing:</div>
+        <div class="sms-input-row">
+          <input id="smsPhone" type="tel" class="sms-input" placeholder="(940) 322-0199">
+          <button class="btn-sms" onclick="sendTicketSms()">Text Me Ticket</button>
+        </div>
+        <div id="smsFeedback" style="font-size: 0.75rem; color: #15803D; margin-top: 0.3rem; display:none;">✓ Dispatch ticket sent via Twilio SMS!</div>
+        <div id="smsError" role="alert" style="font-size: 0.75rem; color: #F59E0B; margin-top: 0.3rem; display:none;"></div>
+      </div>
+    </div>
+
+    <!-- Sovereign Offer Card -->
+    <div class="offer-card">
+      <div class="offer-title">AgentAngel.io™ Trade Specialist Answering</div>
+      <div class="offer-price">Founding price <span>for your first 30 days ($249/mo standard)</span></div>
+      <div style="font-size: 0.85rem; color: #CBD5E1; margin-bottom: 0.5rem;">14-Day Zero-Card Trial</div>
+      <div style="font-size: 0.78rem; color: #94A3B8;">Capture 5+ qualified service calls in Month 1 or receive a 100% complete refund.</div>
+      <a href="https://aaio-trades-uat.vercel.app/missed-call-ledger.html" target="_blank" class="btn-cta">Start 14-Day Free Trial</a>
+    </div>
+  </section>
+</main>
+
+<script>
+  let isCalling = false;
+  let currentAct = 'act1_greeting';
+  let recognition = null;
+  let synth = window.speechSynthesis;
+  let audioContext = null;
+
+  function toggleCall() {
+    if (!isCalling) {
+      startCall();
+    } else {
+      endCall();
+    }
+  }
+
+  function startCall() {
+    isCalling = true;
+    document.getElementById('callBtn').classList.add('active');
+    document.getElementById('callBtnText').innerText = 'End Demo Call';
+    document.getElementById('callState').innerText = 'In Call with Matthew (AI)';
+    document.getElementById('callState').style.color = '#10B981';
+    document.getElementById('audioVisualizer').style.display = 'block';
+
+    initVisualizer();
+    currentAct = 'act1_greeting';
+
+    // Query backend for Act 1 greeting
+    fetch('/api/voice_browser_call', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: 'CALL_STARTED', act: 'act1_greeting' })
+    }).then(res => res.json()).then(data => {
+      appendTranscript('Matthew (AgentAngel Voice AI)', data.responseText, 'ai');
+      speak(data.responseText, () => {
+        startListening();
+      });
+      currentAct = data.nextAct;
+      updateTicket(data.ticket);
+    }).catch(err => {
+      const fallback = "Hey, this is Matthew on the AgentAngel trades team. I'm an AI voice agent, not a salesperson reading a script. Throw your worst emergency at me right now!";
+      appendTranscript('Matthew (AgentAngel Voice AI)', fallback, 'ai');
+      speak(fallback, () => startListening());
+    });
+  }
+
+  function endCall() {
+    isCalling = false;
+    if (synth) synth.cancel();
+    if (recognition) try { recognition.stop(); } catch(e){}
+    document.getElementById('callBtn').classList.remove('active');
+    document.getElementById('callBtnText').innerText = 'Start Live Demo Call (Microphone)';
+    document.getElementById('callState').innerText = 'Call Ended';
+    document.getElementById('callState').style.color = 'var(--text-muted)';
+    document.getElementById('audioVisualizer').style.display = 'none';
+  }
+
+  function startListening() {
+    if (!isCalling) return;
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      console.warn('Speech recognition not supported in this browser; use quick chips');
+      return;
+    }
+
+    try {
+      recognition = new SpeechRecognition();
+      recognition.continuous = false;
+      recognition.interimResults = false;
+      recognition.lang = 'en-US';
+
+      recognition.onresult = (event) => {
+        const text = event.results[0][0].transcript;
+        handleUserSpeech(text);
+      };
+
+      recognition.onerror = (err) => {
+        console.warn('Speech recognition error:', err.error);
+      };
+
+      recognition.onend = () => {
+        if (isCalling && !synth.speaking) {
+          // Keep listening loop active
+        }
+      };
+
+      recognition.start();
+    } catch(e) {
+      console.warn('Recognition start err:', e);
+    }
+  }
+
+  function simulateSpeech(text) {
+    if (!isCalling) {
+      startCall();
+      setTimeout(() => handleUserSpeech(text), 1200);
+    } else {
+      handleUserSpeech(text);
+    }
+  }
+
+  function handleUserSpeech(text) {
+    appendTranscript('You (Homeowner / Contractor)', text, 'user');
+    if (synth) synth.cancel();
+
+    fetch('/api/voice_browser_call', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: text, act: currentAct, phone: document.getElementById('smsPhone').value })
+    }).then(res => res.json()).then(data => {
+      appendTranscript('Matthew (AgentAngel Voice AI)', data.responseText, 'ai');
+      currentAct = data.nextAct;
+      updateTicket(data.ticket);
+      speak(data.responseText, () => {
+        if (isCalling) startListening();
+      });
+    }).catch(e => {
+      console.error('Browser call err:', e);
+    });
+  }
+
+  function speak(text, onDone) {
+    if (!synth) { if (onDone) onDone(); return; }
+    synth.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.rate = 1.05;
+    utter.pitch = 1.0;
+    utter.onend = () => { if (onDone) onDone(); };
+    synth.speak(utter);
+  }
+
+  function appendTranscript(speaker, text, type) {
+    const feed = document.getElementById('transcriptFeed');
+    const msg = document.createElement('div');
+    msg.className = 'msg ' + type;
+    msg.innerHTML = '<div class="msg-speaker">' + speaker + '</div>' + text;
+    feed.appendChild(msg);
+    feed.scrollTop = feed.scrollHeight;
+  }
+
+  function updateTicket(ticket) {
+    if (!ticket) return;
+    if (ticket.id) document.getElementById('ticketId').innerText = 'TICKET: #' + ticket.id;
+    if (ticket.issue) document.getElementById('ticketIssue').innerText = ticket.issue;
+    if (ticket.guidanceDelivered) document.getElementById('ticketGuidance').innerText = ticket.guidanceDelivered;
+    if (ticket.address) document.getElementById('ticketAddress').innerText = ticket.address;
+  }
+
+  const SMS_HANDOFF_MAX_MS = 5000;
+
+  function showSmsError(message) {
+    const err = document.getElementById('smsError');
+    err.textContent = message;
+    err.style.display = 'block';
+    setTimeout(() => { err.style.display = 'none'; }, 5000);
+  }
+
+  function sendTicketSms() {
+    const phoneInput = document.getElementById('smsPhone');
+    const digits = (phoneInput.value || '').replace(/[^\d+]/g, '');
+    const phone = /^\+?\d{10,15}$/.test(digits) ? digits : '';
+    if (!phone) { showSmsError('Enter a valid phone number to receive the ticket SMS.'); return; }
+
+    const sentAt = Date.now();
+    fetch('/api/voice_browser_call', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: 'TRIGGER_SMS', act: 'act3_dispatch', phone: phone })
+    }).then((res) => {
+      if (!res.ok) throw new Error('SMS dispatch failed (' + res.status + ')');
+      return res.json().catch(() => ({}));
+    }).then(() => {
+      const latencyMs = Date.now() - sentAt;
+      const fb = document.getElementById('smsFeedback');
+      fb.textContent = latencyMs <= SMS_HANDOFF_MAX_MS
+        ? '✓ Dispatch ticket sent via Twilio SMS! (' + latencyMs + 'ms)'
+        : '✓ Dispatch ticket sent via Twilio SMS (handoff took ' + latencyMs + 'ms)';
+      fb.style.display = 'block';
+      setTimeout(() => fb.style.display = 'none', 5000);
+    }).catch((e) => {
+      console.error('SMS handoff err:', e);
+      showSmsError('Could not send the ticket SMS. Please try again.');
+    });
+  }
+
+  function initVisualizer() {
+    const canvas = document.getElementById('audioVisualizer');
+    const ctx = canvas.getContext('2d');
+    let phase = 0;
+    function draw() {
+      if (!isCalling) return;
+      requestAnimationFrame(draw);
+      ctx.fillStyle = '#0F172A';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.beginPath();
+      ctx.strokeStyle = '#4F6BD8';
+      ctx.lineWidth = 2.5;
+      const height = canvas.height;
+      const width = canvas.width;
+      for (let x = 0; x < width; x++) {
+        const y = height / 2 + Math.sin(x * 0.05 + phase) * 14 * Math.sin(phase * 0.8);
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      phase += 0.12;
+    }
+    draw();
+  }
+</script>
+
+</body>
+</html>

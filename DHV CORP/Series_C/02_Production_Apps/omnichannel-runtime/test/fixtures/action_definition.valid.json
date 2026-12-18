@@ -1,0 +1,51 @@
+{
+  "name": "book_appointment",
+  "version": "1.0.0",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "customer_id": {
+        "type": "string"
+      },
+      "slot_time": {
+        "type": "string"
+      }
+    },
+    "required": ["customer_id", "slot_time"]
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "booking_id": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      }
+    },
+    "required": ["booking_id", "status"]
+  },
+  "required_permission": "appointments:write",
+  "risk": "MEDIUM",
+  "confirmation_policy": "CUSTOMER_CONFIRM",
+  "timeout_ms": 5000,
+  "retry": {
+    "max_attempts": 3,
+    "backoff_ms": [1000, 2000, 5000],
+    "retry_on": ["NETWORK_ERROR", "TIMEOUT"]
+  },
+  "idempotency": {
+    "key_fields": ["customer_id", "slot_time"]
+  },
+  "audit_fields": ["customer_id", "slot_time"],
+  "compensation": {
+    "action": "cancel_appointment"
+  },
+  "human_approval_required": false,
+  "success_receipt": {
+    "external_ref_path": "booking_id"
+  },
+  "failure_receipt": {
+    "error_code_path": "error.code"
+  }
+}

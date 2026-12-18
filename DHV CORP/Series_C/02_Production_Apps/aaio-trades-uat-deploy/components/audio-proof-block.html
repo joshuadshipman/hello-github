@@ -1,0 +1,216 @@
+<!--
+  AUDIO-PROOF-01 component: real-call trust block.
+  Self-contained fragment (styles scoped under .aa-audio-proof) meant to be lifted
+  into a page's light-theme section. Do NOT restyle to the dark/Orbitron drift in
+  index.html -- canonical tokens are CONCEPTS_2026-07-27/A_PLATINUM/core.html, per
+  the light-surface law.
+
+  Track 1 is a genuine, unscripted recording of the deployed production voice bot
+  answering a real PSTN call (see assets/audio/proof-track-01-live-dispatch-dial.provenance.json
+  and the source receipt it points to). Tracks 2-3 are honestly marked pending --
+  they are NOT filled with synthesized/scripted audio. See AI_FIX_QUEUE.md row
+  AUDIO-PROOF-02 for the follow-up that captures two more genuine calls.
+-->
+<section class="aa-audio-proof" aria-labelledby="aa-audio-proof-heading">
+  <style>
+    .aa-audio-proof {
+      --sap: #4F6BD8;
+      --sap-d: #2563eb;
+      --navy: #172554;
+      --ink: #0f172a;
+      --ink70: #3f4a5f;
+      --ink45: #6b7489;
+      --panel: #ffffff;
+      --bg: #eef0f4;
+      --line: #dce0e8;
+      --line2: #e8ebf1;
+      /* SITE-FONT-01: declared locally so this fragment resolves the canonical
+         families on its own. The @font-face binaries come from the HOST page's
+         assets/fonts/dhv-type.css — without it these degrade to re-metricked Arial. */
+      --font-body: 'Public Sans', 'Public Sans Fallback', Arial, sans-serif;
+      --font-display: 'Barlow', 'Barlow Fallback', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      padding: 64px 24px;
+    }
+    .aa-audio-proof .aa-ap-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .aa-audio-proof h2 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(28px, 4vw, 40px);
+      color: var(--navy);
+      margin: 0 0 12px;
+      letter-spacing: -0.01em;
+    }
+    .aa-audio-proof .aa-ap-sub {
+      color: var(--ink70);
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 620px;
+      margin: 0 auto 40px;
+    }
+    .aa-audio-proof .aa-ap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      text-align: left;
+    }
+    .aa-audio-proof .aa-ap-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .aa-audio-proof .aa-ap-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--sap-d);
+      background: #eaf1fe;
+      border: 1px solid #d6e4fc;
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+    /* Self-contained dot: do NOT depend on the host page loading an external
+       icon font (e.g. assets/fonts/dhv-type.css's .gi-dot) -- this fragment
+       can be fetched/injected into a page that never loads it, which silently
+       drops the "verified" glyph and weakens the Pass 5 visual-trust signal. */
+    .aa-audio-proof .aa-ap-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      flex: none;
+    }
+    .aa-audio-proof .aa-ap-card h3 {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      margin: 0;
+      color: var(--ink);
+    }
+    .aa-audio-proof .aa-ap-meta {
+      font-size: 13px;
+      color: var(--ink45);
+      margin: -8px 0 0;
+    }
+    .aa-audio-proof audio {
+      width: 100%;
+      height: 40px;
+    }
+    .aa-audio-proof .aa-ap-pending {
+      border-style: dashed;
+      background: var(--line2);
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 168px;
+      color: var(--ink45);
+    }
+    .aa-audio-proof .aa-ap-pending .aa-ap-pending-icon {
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+    .aa-audio-proof .aa-ap-pending p {
+      font-size: 13px;
+      margin: 4px 0 0;
+    }
+    .aa-audio-proof .aa-ap-footnote {
+      margin-top: 28px;
+      font-size: 12px;
+      color: var(--ink45);
+    }
+    .aa-audio-proof .aa-ap-cta {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 14px 28px;
+      background: var(--sap);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      border-radius: 10px;
+      min-height: 44px;
+      line-height: 16px;
+    }
+    .aa-audio-proof .aa-ap-cta:hover,
+    .aa-audio-proof .aa-ap-cta:focus-visible {
+      background: var(--sap-d);
+    }
+  
+/* ENTERPRISE ABOVE-THE-FOLD & IMAGE HEIGHT GOVERNANCE (LAW T3.16 / JD FOLD RULING) */
+main { max-width: 1120px !important; padding: 28px 24px 36px !important; }
+.kicker { margin-bottom: 8px !important; font-size: 0.78rem !important; }
+h1 { font-size: clamp(2.0rem, 4.2vw, 3.1rem) !important; line-height: 1.06 !important; margin: 0 auto 12px !important; max-width: 820px; }
+.sub { font-size: 1.0rem !important; max-width: 720px !important; margin: 0 auto 18px !important; line-height: 1.52 !important; }
+figure { max-width: 720px !important; margin: 14px auto 20px !important; }
+figure img, .workflow-figure img {
+  max-height: 320px !important;
+  width: auto !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  margin: 0 auto !important;
+  border-radius: 14px !important;
+}
+.callback-widget { padding: 20px 24px !important; margin: 18px auto !important; max-width: 760px !important; }
+
+</style>
+
+  <div class="aa-ap-wrap">
+    <h2 id="aa-audio-proof-heading">Listen to the AI handle real dispatch calls.</h2>
+    <p class="aa-ap-sub">
+      Unscripted recordings from the live phone system -- not marketing voiceover, not a
+      scripted read. What the AI says here is exactly what it generated in the moment.
+    </p>
+
+    <div class="aa-ap-grid">
+      <!-- Track 1: genuine, verified real recording -->
+      <div class="aa-ap-card" data-track="1">
+        <span class="aa-ap-badge"><span class="aa-ap-dot" aria-hidden="true"></span> Verified real call</span>
+        <h3>Plumbing dispatch &mdash; live PSTN test dial</h3>
+        <p class="aa-ap-meta">63s &middot; answered by the production voice bot &middot; 2026-07-16</p>
+        <audio controls preload="none" src="#"
+          data-provenance="assets/audio/proof-track-01-live-dispatch-dial.provenance.json"
+          data-sha256="ccbc1cfe782b8aba569b1004a9c83929c3606bf5bc8b8450933aecce9c9b5cea">
+          Your browser does not support the audio element.
+          <a href="#">Download the recording</a>.
+        </audio>
+      </div>
+
+      <!-- Track 2: honest empty slot, not fabricated -->
+      <div class="aa-ap-card aa-ap-pending" data-track="2" data-asset-pending="AUDIO-PROOF-02">
+        <div class="aa-ap-pending-icon">⏳️</div>
+        <strong>Recording pending</strong>
+        <p>Queued as AUDIO-PROOF-02 &mdash; awaiting a second genuine dispatch call.</p>
+      </div>
+
+      <!-- Track 3: honest empty slot, not fabricated -->
+      <div class="aa-ap-card aa-ap-pending" data-track="3" data-asset-pending="AUDIO-PROOF-02">
+        <div class="aa-ap-pending-icon">⏳️</div>
+        <strong>Recording pending</strong>
+        <p>Queued as AUDIO-PROOF-02 &mdash; awaiting a third genuine dispatch call.</p>
+      </div>
+    </div>
+
+    <a class="aa-ap-cta" href="#">Start 14-Day Trial ($0 Today)</a>
+
+    <p class="aa-ap-footnote">
+      Track 1 provenance: <code>assets/audio/proof-track-01-live-dispatch-dial.provenance.json</code>
+    </p>
+  </div>
+</section>

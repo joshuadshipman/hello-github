@@ -1,0 +1,525 @@
+{
+  "engine": "axirate-axirate-core/1.0.0",
+  "rulepack": {
+    "id": "hvac_service_v1",
+    "vertical": "hvac-home-services",
+    "title": "HVAC Service / Dispatch Live-Call Audit Rubric",
+    "version": "1.0.0",
+    "rules": 32
+  },
+  "axiscore": 66,
+  "band": "FAIR",
+  "categories": [
+    {
+      "id": "A",
+      "name": "Greeting & Customer Identification",
+      "weight": 12,
+      "subscore": 12,
+      "pct": 100,
+      "met": 4,
+      "of": 4
+    },
+    {
+      "id": "B",
+      "name": "Problem Discovery & Triage",
+      "weight": 20,
+      "subscore": 13,
+      "pct": 65,
+      "met": 4,
+      "of": 7
+    },
+    {
+      "id": "C",
+      "name": "Safety Screening",
+      "weight": 14,
+      "subscore": 0,
+      "pct": 0,
+      "met": 0,
+      "of": 4
+    },
+    {
+      "id": "D",
+      "name": "Scheduling & Dispatch",
+      "weight": 18,
+      "subscore": 18,
+      "pct": 100,
+      "met": 6,
+      "of": 6
+    },
+    {
+      "id": "E",
+      "name": "Pricing & Expectations",
+      "weight": 14,
+      "subscore": 11,
+      "pct": 78.6,
+      "met": 3,
+      "of": 4
+    },
+    {
+      "id": "F",
+      "name": "Revenue Opportunity",
+      "weight": 10,
+      "subscore": 0,
+      "pct": 0,
+      "met": 0,
+      "of": 3
+    },
+    {
+      "id": "G",
+      "name": "Professionalism & Call Control",
+      "weight": 12,
+      "subscore": 12,
+      "pct": 100,
+      "met": 4,
+      "of": 4
+    }
+  ],
+  "strengths": [
+    {
+      "id": "E01",
+      "criterion": "Disclosed the diagnostic / trip fee before booking",
+      "evidence": "CSR: It's a $89 diagnostic fee, and that's applied to the repair if you move forward with it."
+    },
+    {
+      "id": "B01",
+      "criterion": "Asked what the system is doing / symptom description",
+      "evidence": "CSR: Perfect. So tell me what's happening with the system — what is it doing?"
+    },
+    {
+      "id": "D01",
+      "criterion": "Offered a concrete appointment window",
+      "evidence": "CSR: Good, that saves the tech time. We can get you on the schedule today, Dana — I have an emergency slot with an arrival window between 2 and 4 this afternoon. Does that work?"
+    },
+    {
+      "id": "A01",
+      "criterion": "Branded greeting with company and rep name",
+      "evidence": "CSR: Thank you for calling Summit Air, this is Marcus."
+    },
+    {
+      "id": "A02",
+      "criterion": "Captured customer name",
+      "evidence": "CSR: Oh no, I'm sorry — that's miserable in this heat. Let's get you taken care of. Can I get your name?"
+    },
+    {
+      "id": "A03",
+      "criterion": "Captured service address",
+      "evidence": "CSR: Thanks, Dana. And what's the service address?"
+    },
+    {
+      "id": "A04",
+      "criterion": "Confirmed callback phone number",
+      "evidence": "CSR: Got it. What's the best number to reach you at?"
+    },
+    {
+      "id": "B02",
+      "criterion": "Identified equipment type (AC / furnace / heat pump)",
+      "evidence": "Caller: Yes, central air. Gas furnace in the winter."
+    }
+  ],
+  "missed_criteria": [
+    {
+      "id": "C01",
+      "criterion": "Screened for gas smell / carbon monoxide risk",
+      "kind": "injury",
+      "weight": 5,
+      "category": "C"
+    },
+    {
+      "id": "C02",
+      "criterion": "Screened for electrical burning smell / smoke",
+      "kind": "injury",
+      "weight": 4,
+      "category": "C"
+    },
+    {
+      "id": "F01",
+      "criterion": "Mentioned maintenance plan / membership where relevant",
+      "kind": "quality",
+      "weight": 4,
+      "category": "F"
+    },
+    {
+      "id": "C03",
+      "criterion": "Assessed vulnerable occupants in extreme temperature (elderly, infants, medical)",
+      "kind": "injury",
+      "weight": 3,
+      "category": "C"
+    },
+    {
+      "id": "B06",
+      "criterion": "Asked whether the system runs at all vs. no power",
+      "kind": "capture",
+      "weight": 3,
+      "category": "B"
+    },
+    {
+      "id": "E04",
+      "criterion": "Captured payment method expectations / accepted forms",
+      "kind": "capture",
+      "weight": 3,
+      "category": "E"
+    },
+    {
+      "id": "F02",
+      "criterion": "Flagged aging equipment for replacement conversation (no pressure)",
+      "kind": "quality",
+      "weight": 3,
+      "category": "F"
+    },
+    {
+      "id": "F03",
+      "criterion": "Mentioned current promotion / rebate if one applies",
+      "kind": "quality",
+      "weight": 3,
+      "category": "F"
+    },
+    {
+      "id": "C04",
+      "criterion": "Checked for active water leak / property damage in progress",
+      "kind": "liability",
+      "weight": 2,
+      "category": "C"
+    },
+    {
+      "id": "B03",
+      "criterion": "Asked equipment age or brand",
+      "kind": "capture",
+      "weight": 2,
+      "category": "B"
+    },
+    {
+      "id": "B07",
+      "criterion": "Checked service history / prior visits with the shop",
+      "kind": "capture",
+      "weight": 2,
+      "category": "B"
+    }
+  ],
+  "briefing": {
+    "source": "template (--no-llm)",
+    "text": "CALL AUDIT BRIEFING — HVAC Service / Dispatch Live-Call Audit Rubric\nAxiScore: 66/100 (FAIR).\n\nWhat went well:\n  - [E01] Disclosed the diagnostic / trip fee before booking\n  - [B01] Asked what the system is doing / symptom description\n  - [D01] Offered a concrete appointment window\n  - [A01] Branded greeting with company and rep name\n  - [A02] Captured customer name\n\nHighest-priority coaching gaps (fix these first):\n  - [C01 · w5 · injury] Screened for gas smell / carbon monoxide risk\n  - [C02 · w4 · injury] Screened for electrical burning smell / smoke\n  - [F01 · w4 · quality] Mentioned maintenance plan / membership where relevant\n  - [C03 · w3 · injury] Assessed vulnerable occupants in extreme temperature (elderly, infants, medical)\n  - [B06 · w3 · capture] Asked whether the system runs at all vs. no power\n  - [E04 · w3 · capture] Captured payment method expectations / accepted forms\n\nWeakest categories: Safety Screening (0%); Revenue Opportunity (0%).\n\nCoach action: prioritize the injury/liability/capture misses above — they carry the most weight and the most claims-handling risk. Re-run after the next call to confirm lift."
+  },
+  "rule_detail": [
+    {
+      "id": "A01",
+      "category": "A",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Branded greeting with company and rep name",
+      "met": true,
+      "cue": "thank you for calling",
+      "evidence": "CSR: Thank you for calling Summit Air, this is Marcus."
+    },
+    {
+      "id": "A02",
+      "category": "A",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Captured customer name",
+      "met": true,
+      "cue": "your name",
+      "evidence": "CSR: Oh no, I'm sorry — that's miserable in this heat. Let's get you taken care of. Can I get your name?"
+    },
+    {
+      "id": "A03",
+      "category": "A",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Captured service address",
+      "met": true,
+      "cue": "service address",
+      "evidence": "CSR: Thanks, Dana. And what's the service address?"
+    },
+    {
+      "id": "A04",
+      "category": "A",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Confirmed callback phone number",
+      "met": true,
+      "cue": "best number",
+      "evidence": "CSR: Got it. What's the best number to reach you at?"
+    },
+    {
+      "id": "B01",
+      "category": "B",
+      "kind": "capture",
+      "weight": 4,
+      "criterion": "Asked what the system is doing / symptom description",
+      "met": true,
+      "cue": "what is it doing",
+      "evidence": "CSR: Perfect. So tell me what's happening with the system — what is it doing?"
+    },
+    {
+      "id": "B02",
+      "category": "B",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Identified equipment type (AC / furnace / heat pump)",
+      "met": true,
+      "cue": "furnace",
+      "evidence": "Caller: Yes, central air. Gas furnace in the winter."
+    },
+    {
+      "id": "B03",
+      "category": "B",
+      "kind": "capture",
+      "weight": 2,
+      "criterion": "Asked equipment age or brand",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "B04",
+      "category": "B",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Asked when the problem started",
+      "met": true,
+      "cue": "when did this start",
+      "evidence": "CSR: When did this start — was it cooling fine yesterday?"
+    },
+    {
+      "id": "B05",
+      "category": "B",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Checked thermostat / breaker / filter basics before rolling a truck",
+      "met": true,
+      "cue": "thermostat",
+      "evidence": "CSR: A couple quick things before we send a truck. Can you check the thermostat is set to cool, and take a look at whether the breaker for the outdoor unit is tripped?"
+    },
+    {
+      "id": "B06",
+      "category": "B",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Asked whether the system runs at all vs. no power",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "B07",
+      "category": "B",
+      "kind": "capture",
+      "weight": 2,
+      "criterion": "Checked service history / prior visits with the shop",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "C01",
+      "category": "C",
+      "kind": "injury",
+      "weight": 5,
+      "criterion": "Screened for gas smell / carbon monoxide risk",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "C02",
+      "category": "C",
+      "kind": "injury",
+      "weight": 4,
+      "criterion": "Screened for electrical burning smell / smoke",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "C03",
+      "category": "C",
+      "kind": "injury",
+      "weight": 3,
+      "criterion": "Assessed vulnerable occupants in extreme temperature (elderly, infants, medical)",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "C04",
+      "category": "C",
+      "kind": "liability",
+      "weight": 2,
+      "criterion": "Checked for active water leak / property damage in progress",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "D01",
+      "category": "D",
+      "kind": "capture",
+      "weight": 4,
+      "criterion": "Offered a concrete appointment window",
+      "met": true,
+      "cue": "between",
+      "evidence": "CSR: Good, that saves the tech time. We can get you on the schedule today, Dana — I have an emergency slot with an arrival window between 2 and 4 this afternoon. Does that work?"
+    },
+    {
+      "id": "D02",
+      "category": "D",
+      "kind": "quality",
+      "weight": 3,
+      "criterion": "Offered same-day / priority option for no-cool or no-heat",
+      "met": true,
+      "cue": "today",
+      "evidence": "CSR: Good, that saves the tech time. We can get you on the schedule today, Dana — I have an emergency slot with an arrival window between 2 and 4 this afternoon. Does that work?"
+    },
+    {
+      "id": "D03",
+      "category": "D",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Confirmed someone 18+ will be home / access instructions",
+      "met": true,
+      "cue": "be home",
+      "evidence": "CSR: Will someone be home during that window?"
+    },
+    {
+      "id": "D04",
+      "category": "D",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Recapped appointment date, window and address back to the customer",
+      "met": true,
+      "cue": "to confirm",
+      "evidence": "CSR: Perfect. So to confirm — I have you down for today between 2 and 4 at 1418 Cypress Bend Drive for a no-cool on the central air. The tech will diagnose it and give you the price before any work is done — nothing without your approval."
+    },
+    {
+      "id": "D05",
+      "category": "D",
+      "kind": "quality",
+      "weight": 3,
+      "criterion": "Explained arrival notification (call/text ahead)",
+      "met": true,
+      "cue": "call you when",
+      "evidence": "CSR: Great. The technician will call you when he's on the way. Any pets we should know about, or a gate?"
+    },
+    {
+      "id": "D06",
+      "category": "D",
+      "kind": "capture",
+      "weight": 2,
+      "criterion": "Asked about pets / gate / parking for the technician",
+      "met": true,
+      "cue": "any pets",
+      "evidence": "CSR: Great. The technician will call you when he's on the way. Any pets we should know about, or a gate?"
+    },
+    {
+      "id": "E01",
+      "category": "E",
+      "kind": "compliance",
+      "weight": 5,
+      "criterion": "Disclosed the diagnostic / trip fee before booking",
+      "met": true,
+      "cue": "diagnostic fee",
+      "evidence": "CSR: It's a $89 diagnostic fee, and that's applied to the repair if you move forward with it."
+    },
+    {
+      "id": "E02",
+      "category": "E",
+      "kind": "compliance",
+      "weight": 3,
+      "criterion": "Explained fee is waived/applied toward repair (if applicable)",
+      "met": true,
+      "cue": "applied to the repair",
+      "evidence": "CSR: It's a $89 diagnostic fee, and that's applied to the repair if you move forward with it."
+    },
+    {
+      "id": "E03",
+      "category": "E",
+      "kind": "quality",
+      "weight": 3,
+      "criterion": "Set expectation that tech quotes repair price on site before work",
+      "met": true,
+      "cue": "price before any work",
+      "evidence": "CSR: Perfect. So to confirm — I have you down for today between 2 and 4 at 1418 Cypress Bend Drive for a no-cool on the central air. The tech will diagnose it and give you the price before any work is done — nothing without your approval."
+    },
+    {
+      "id": "E04",
+      "category": "E",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Captured payment method expectations / accepted forms",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "F01",
+      "category": "F",
+      "kind": "quality",
+      "weight": 4,
+      "criterion": "Mentioned maintenance plan / membership where relevant",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "F02",
+      "category": "F",
+      "kind": "quality",
+      "weight": 3,
+      "criterion": "Flagged aging equipment for replacement conversation (no pressure)",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "F03",
+      "category": "F",
+      "kind": "quality",
+      "weight": 3,
+      "criterion": "Mentioned current promotion / rebate if one applies",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "G01",
+      "category": "G",
+      "kind": "quality",
+      "weight": 3,
+      "criterion": "Empathy statement for the discomfort / urgency",
+      "met": true,
+      "cue": "i'm sorry",
+      "evidence": "CSR: Oh no, I'm sorry — that's miserable in this heat. Let's get you taken care of. Can I get your name?"
+    },
+    {
+      "id": "G02",
+      "category": "G",
+      "kind": "quality",
+      "weight": 3,
+      "criterion": "Used the customer's name during the call",
+      "met": true,
+      "cue": "thanks, ",
+      "evidence": "CSR: Thanks, Dana. And what's the service address?"
+    },
+    {
+      "id": "G03",
+      "category": "G",
+      "kind": "quality",
+      "weight": 3,
+      "criterion": "Asked if there's anything else before closing",
+      "met": true,
+      "cue": "anything else",
+      "evidence": "CSR: Anything else I can help you with while I have you?"
+    },
+    {
+      "id": "G04",
+      "category": "G",
+      "kind": "quality",
+      "weight": 3,
+      "criterion": "Professional close with thanks",
+      "met": true,
+      "cue": "thank you for calling",
+      "evidence": "CSR: Thank you for calling Summit Air, this is Marcus."
+    }
+  ],
+  "transcript_file": "C:\\Users\\17549\\antigravity\\DHV CORP\\Governance\\FABLE5_RUN_2026-07-16\\axirate_engine\\samples\\sample_hvac_call_01.txt"
+}

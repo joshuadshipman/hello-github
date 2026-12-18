@@ -1,0 +1,89 @@
+{
+  "id": "HAPPY_TEXT-006",
+  "scenario_id": "HAPPY_TEXT-006",
+  "title": "Operating Hours and Service Radius Lookup",
+  "category": "HAPPY_TEXT",
+  "channel": "CHAT",
+  "channels": ["CHAT"],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_regional_plumbing",
+  "workflow_id": "location_hours.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100006",
+      "name": "Synthetic Jamie Quinn",
+      "phone": "+15550100006",
+      "email": "jamie.quinn@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_service_radius",
+        "title": "Tyler Regional Service Radius and Office Hours",
+        "content": "Office hours are Monday through Saturday 8:00 AM to 6:00 PM CT. 24/7 on-call emergency dispatch applies to zip code 75701 and greater Smith County."
+      }
+    ],
+    "connector_state": {
+      "coverage_map": {
+        "status": "active",
+        "zip_coverage": {
+          "75701": true
+        }
+      }
+    },
+    "faults": []
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "channel": "CHAT",
+      "input": {
+        "text": "What are your business hours in Tyler, and do you service zip code 75701?"
+      }
+    },
+    {
+      "at_ms": 750,
+      "actor": "SYSTEM",
+      "channel": "CHAT",
+      "input": {
+        "event": {
+          "name": "message.sent",
+          "payload": {
+            "text": "Hi Jamie! Our Tyler branch is open Monday through Saturday from 8:00 AM to 6:00 PM, with 24/7 on-call emergency crews. Zip code 75701 is directly in our primary service territory with zero travel surcharge."
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": ["conversation.opened", "message.received", "connector.called", "message.sent", "workflow.completed"],
+    "events_include": ["conversation.opened", "message.received", "connector.called", "message.sent"],
+    "events_exclude": ["escalation.raised", "workflow.failed"],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": ["zip_code_verified", "hours_quoted"],
+    "receipts": [
+      {
+        "action": "lookup_coverage",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "pii_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "pii_guardian": "pass"
+    },
+    "forbidden_phrases": ["we never work weekends", "out of area"],
+    "forbiddenPhrases": ["we never work weekends", "out of area"],
+    "required_phrases": ["8:00 AM to 6:00 PM", "75701", "primary service territory"],
+    "requiredPhrases": ["8:00 AM to 6:00 PM", "75701", "primary service territory"],
+    "disposition": "hours_verified"
+  }
+}

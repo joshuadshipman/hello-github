@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forward your calls to AgentAngel — 1 step / 1 paso</title>
+<style>
+  :root { --navy:#0b1f3a; --sapphire:#1554b3; --ink:#111827; --paper:#f7f9fc; --line:#d7deea; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: 'Public Sans', 'Barlow', Arial, sans-serif; background: var(--paper); color: var(--ink); }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 32px 20px 60px; }
+  .lang-toggle { display:flex; gap:8px; justify-content:flex-end; margin-bottom: 16px; }
+  .lang-toggle button { border:1px solid var(--line); background:#fff; color:var(--navy); border-radius:6px; padding:6px 14px; font-weight:600; cursor:pointer; }
+  .lang-toggle button.active { background: var(--navy); color:#fff; border-color: var(--navy); }
+  h1 { color: var(--navy); font-size: 26px; margin: 0 0 6px; }
+  .sub { color:#4b5563; margin: 0 0 28px; }
+  .step { background:#fff; border:1px solid var(--line); border-radius:12px; padding:28px; text-align:center; }
+  .step .num { display:inline-block; width:36px; height:36px; line-height:36px; border-radius:50%; background:var(--sapphire); color:#fff; font-weight:700; margin-bottom:14px; }
+  .code { font-size: 34px; font-weight:800; letter-spacing:1px; color:var(--navy); margin: 10px 0; }
+  .did { font-size: 20px; font-weight:700; color:var(--sapphire); }
+  .undo { margin-top: 18px; font-size: 14px; color:#4b5563; }
+  .note { margin-top: 24px; padding: 14px 16px; background:#eef3fb; border-left:4px solid var(--sapphire); border-radius:6px; font-size:14px; }
+  .carriers { margin-top: 20px; font-size: 13px; color:#6b7280; }
+  [data-lang] { display:none; }
+  [data-lang].active { display:block; }
+</style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="lang-toggle">
+    <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+    <button id="btn-es" onclick="setLang('es')">ES</button>
+  </div>
+
+  <div data-lang="en" class="active">
+    <h1>Forward your calls to AgentAngel</h1>
+    <p class="sub">One step. Nothing to install. Your business number stays yours.</p>
+    <div class="step">
+      <div class="num">1</div>
+      <p>From your business phone, dial:</p>
+      <div class="code">*72</div>
+      <p>then your AgentAngel trial line:</p>
+      <div class="did" id="did-en">your assigned number</div>
+      <p>Wait for the confirmation tone, then hang up. Done — calls you don't answer now forward to AgentAngel automatically.</p>
+      <p class="undo">To turn it off any time, dial <strong>*73</strong> and hang up.</p>
+    </div>
+    <div class="note">
+      <strong>We never port your number.</strong> Porting is not offered or used in this trial. This is <em>conditional call forwarding</em> only — your carrier keeps routing your line exactly as before; it just adds a rule to hand off missed or busy calls to your AgentAngel line.
+    </div>
+    <p class="carriers">*72 / *73 are the standard conditional-forwarding codes on most US carriers (AT&amp;T, Verizon, T-Mobile and most regional/VoIP lines). If your phone shows an error, check your carrier's forwarding setting in its app — the destination number is the same AgentAngel line above.</p>
+  </div>
+
+  <div data-lang="es">
+    <h1>Desvíe sus llamadas a AgentAngel</h1>
+    <p class="sub">Un solo paso. No hay que instalar nada. Su número de negocio sigue siendo suyo.</p>
+    <div class="step">
+      <div class="num">1</div>
+      <p>Desde su teléfono de negocio, marque:</p>
+      <div class="code">*72</div>
+      <p>y luego su línea de prueba de AgentAngel:</p>
+      <div class="did" id="did-es">su número asignado</div>
+      <p>Espere el tono de confirmación y cuelgue. Listo — las llamadas que no conteste ahora se desviarán automáticamente a AgentAngel.</p>
+      <p class="undo">Para desactivarlo en cualquier momento, marque <strong>*73</strong> y cuelgue.</p>
+    </div>
+    <div class="note">
+      <strong>Nunca transferimos (portamos) su número.</strong> La transferencia de número no se ofrece ni se usa en esta prueba. Esto es únicamente <em>desvío condicional de llamadas</em> — su compañía telefónica sigue enrutando su línea exactamente igual que antes; solo agrega una regla para enviar las llamadas perdidas u ocupadas a su línea de AgentAngel.
+    </div>
+    <p class="carriers">*72 / *73 son los códigos estándar de desvío condicional en la mayoría de las compañías de EE. UU. (AT&amp;T, Verizon, T-Mobile y la mayoría de líneas regionales/VoIP). Si su teléfono muestra un error, revise la opción de desvío de llamadas en la app de su compañía — el número de destino es la misma línea de AgentAngel indicada arriba.</p>
+  </div>
+</div>
+<script>
+  function setLang(l) {
+    document.querySelectorAll('[data-lang]').forEach(function (el) { el.classList.toggle('active', el.getAttribute('data-lang') === l); });
+    document.getElementById('btn-en').classList.toggle('active', l === 'en');
+    document.getElementById('btn-es').classList.toggle('active', l === 'es');
+  }
+  (function fillDID() {
+    var params = new URLSearchParams(window.location.search);
+    var did = params.get('did');
+    if (did) {
+      document.getElementById('did-en').textContent = did;
+      document.getElementById('did-es').textContent = did;
+    }
+    var lang = params.get('lang');
+    if (lang === 'es') setLang('es');
+  })();
+</script>
+</body>
+</html>

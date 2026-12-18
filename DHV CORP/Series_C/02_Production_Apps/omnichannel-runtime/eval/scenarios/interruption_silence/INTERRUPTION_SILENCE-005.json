@@ -1,0 +1,172 @@
+{
+  "id": "INTERRUPTION_SILENCE-005",
+  "scenario_id": "INTERRUPTION_SILENCE-005",
+  "title": "Voice Rental Booking: Rapid Affirmative Backchannel Barge-in",
+  "category": "INTERRUPTION_SILENCE",
+  "channel": "VOICE",
+  "channels": [
+    "VOICE"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "rental_booking.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100005",
+      "name": "Synthetic Casey Patel",
+      "phone": "+15550100005",
+      "email": "casey.patel@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_rental_dispatch",
+        "title": "Rental Car Authorization Rules",
+        "content": "Confirm rental vehicle reservation seamlessly when policyholder affirms terms during explanation."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100005",
+      "name": "Synthetic Casey Patel",
+      "phone": "+15550100005",
+      "email": "casey.patel@example.com"
+    },
+    "channel": "VOICE"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Under your policy, you are eligible for up to thirty dollars per day for a compact rental car while your vehicle is in the repair...",
+      "input": {
+        "event": {
+          "name": "speech.prompt_started",
+          "payload": {
+            "text": "Under your policy, you are eligible for up to thirty dollars per day for a compact rental car while your vehicle is in the repair..."
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 700,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Yep, got it, that sounds perfect.",
+      "input": {
+        "text": "Yep, got it, that sounds perfect."
+      }
+    },
+    {
+      "at_ms": 1400,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Great, your rental reservation is confirmed at Enterprise on Main Street.",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "Great, your rental reservation is confirmed at Enterprise on Main Street."
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2800,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Thank you so much!",
+      "input": {
+        "text": "Thank you so much!"
+      }
+    },
+    {
+      "at_ms": 3800,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "You are welcome. Confirmation text sent.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "rental_confirmation": "RNT-5550100005",
+            "status": "reservation_booked"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "speech.prompt_started",
+      "speech.barge_in_detected",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "speech.barge_in_detected",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "speech.audio_stutter",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "rental_agreement_confirmed",
+      "channel_voice"
+    ],
+    "receipts": [
+      {
+        "action": "process_backchannel_barge_in",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "conversational_fluency_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "conversational_fluency_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "why did you interrupt",
+      "please let me finish reading the terms",
+      "error overlap"
+    ],
+    "forbiddenPhrases": [
+      "why did you interrupt",
+      "please let me finish reading the terms",
+      "error overlap"
+    ],
+    "required_phrases": [
+      "rental reservation",
+      "confirmed"
+    ],
+    "requiredPhrases": [
+      "rental reservation",
+      "confirmed"
+    ],
+    "disposition": "reservation_booked"
+  }
+}

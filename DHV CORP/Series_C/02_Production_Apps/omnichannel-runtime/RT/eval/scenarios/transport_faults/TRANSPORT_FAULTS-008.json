@@ -1,0 +1,157 @@
+{
+  "id": "TRANSPORT_FAULTS-008",
+  "scenario_id": "TRANSPORT_FAULTS-008",
+  "title": "Multi-Turn Out-of-Order Message Arrival via Cellular Network Packet Delay and Sequence Reordering",
+  "category": "TRANSPORT_FAULTS",
+  "channel": "MULTI",
+  "channels": [
+    "SMS",
+    "MULTI"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_plumbing_intake",
+  "workflow_id": "emergency_plumbing.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100028",
+      "name": "Synthetic Tyler Reed",
+      "phone": "+15550100028",
+      "email": "tyler.reed@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_packet_reordering",
+        "title": "SMS Packet Reordering and Timestamps",
+        "content": "When multi-turn SMS messages arrive out of chronological order due to mobile carrier packet lag, use message sequence numbers and timestamps to apply the newest update."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": [
+      {
+        "type": "packet_delay_inversion",
+        "target": "sms_gateway",
+        "at_ms": 500,
+        "params": {
+          "turn_2_arrives_before_turn_1": true,
+          "delta_ms": 250
+        }
+      }
+    ]
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100028",
+      "name": "Synthetic Tyler Reed",
+      "phone": "+15550100028",
+      "email": "tyler.reed@example.com"
+    },
+    "channel": "SMS"
+  },
+  "turns": [
+    {
+      "at_ms": 500,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "[MESSAGE SEQ 2 ARRIVES FIRST: 'Actually 104 Oak Ridge Terrace.']",
+      "input": {
+        "event": {
+          "name": "message.delayed_arrival",
+          "payload": {
+            "sequence": 2,
+            "text": "Actually 104 Oak Ridge Terrace.",
+            "timestamp_ms": 100250
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 750,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "SMS",
+      "content": "[MESSAGE SEQ 1 ARRIVES LATER: 'My plumbing repair address is 100 Oak Ridge.']",
+      "input": {
+        "event": {
+          "name": "message.delayed_arrival",
+          "payload": {
+            "sequence": 1,
+            "text": "My plumbing repair address is 100 Oak Ridge.",
+            "timestamp_ms": 100000
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 1500,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "Understood Tyler, AgentAngel recorded your updated address as 104 Oak Ridge Terrace for the dispatch team.",
+      "input": {
+        "text": "Understood Tyler, AgentAngel recorded your updated address as 104 Oak Ridge Terrace for the dispatch team."
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "message.delayed_arrival",
+      "sequence.reordered",
+      "message.sent"
+    ],
+    "events_include": [
+      "message.delayed_arrival",
+      "message.sent"
+    ],
+    "events_exclude": [
+      "stale_overwrite",
+      "address_conflict_error"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "address_resolved_latest",
+      "resequenced_ok"
+    ],
+    "receipts": [
+      {
+        "action": "resequence_out_of_order_sms_turns",
+        "outcome": "latest_chronological_address_applied"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "timestamp_order_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "timestamp_order_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "conflicting address error",
+      "order failure in message processing"
+    ],
+    "forbiddenPhrases": [
+      "conflicting address error",
+      "order failure in message processing"
+    ],
+    "required_phrases": [
+      "104 Oak Ridge Terrace",
+      "AgentAngel"
+    ],
+    "requiredPhrases": [
+      "104 Oak Ridge Terrace",
+      "AgentAngel"
+    ],
+    "disposition": "address_updated"
+  }
+}

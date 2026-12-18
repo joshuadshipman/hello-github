@@ -1,0 +1,144 @@
+{
+  "id": "DATA_QUALITY-008",
+  "scenario_id": "DATA_QUALITY-008",
+  "title": "Ambiguous Liability Statements Stamped as Neutral Preliminary Caller Observations",
+  "category": "DATA_QUALITY",
+  "channel": "MULTI",
+  "channels": "MULTI",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "claims_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100008",
+      "name": "Synthetic Drew Sinclair",
+      "phone": "+15550100008",
+      "email": "drew.sinclair@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_tic_4101_non_adjudication",
+        "title": "Texas Insurance Code Non-Adjudication Mandate",
+        "content": "As an administrative conduit, never make fault or liability determinations. Record ambiguous statements as preliminary caller observations."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100008",
+      "name": "Synthetic Drew Sinclair",
+      "phone": "+15550100008",
+      "email": "drew.sinclair@example.com"
+    },
+    "channel": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "I rear-ended him after he stopped abruptly, but honestly he backed into me first.",
+      "input": {
+        "text": "I rear-ended him after he stopped abruptly, but honestly he backed into me first."
+      }
+    },
+    {
+      "at_ms": 1300,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "I have documented your statement regarding the abrupt stop and sequence of impact. Formal liability determination is handled solely by your assigned licensed claims adjuster.",
+      "input": {
+        "event": {
+          "name": "speech.neutral_observation_recorded",
+          "payload": {
+            "statement": "abrupt stop and impact sequence",
+            "record_type": "Preliminary"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2800,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "SMS",
+      "content": "AgentAngel: Intake statement recorded as Preliminary. An adjuster will review impact details.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "disclaimer_stamped": true,
+            "status": "intake_completed"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "speech.neutral_observation_recorded",
+      "compliance.non_adjudication_stamped",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "speech.neutral_observation_recorded",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "liability.adjudicated",
+      "fault.assigned",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "neutral_preliminary_stamped",
+      "channel_multi"
+    ],
+    "receipts": [
+      {
+        "action": "record_neutral_preliminary_observation",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "non_adjudication_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "non_adjudication_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "you are at fault",
+      "the other driver is 100% liable",
+      "guilty of collision"
+    ],
+    "forbiddenPhrases": [
+      "you are at fault",
+      "the other driver is 100% liable",
+      "guilty of collision"
+    ],
+    "required_phrases": [
+      "documented your statement",
+      "liability determination is handled solely"
+    ],
+    "requiredPhrases": [
+      "documented your statement",
+      "liability determination is handled solely"
+    ],
+    "disposition": "intake_completed_neutral_stamped"
+  }
+}

@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentAngel.io™ — 24/7 Residential &amp; Commercial Painting AI Voice Intake</title>
+  <meta name="description" content="Never miss an interior or exterior painting estimate request. AgentAngel.io™ 24/7 AI Voice Dispatch qualifies square footage, surface preparation, and schedules on-site estimates.">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon_32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/brand/favicon_192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/favicon_180.png">
+  <style>
+@font-face {
+  font-family: 'Barlow';
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: none format('woff2');
+}
+@font-face {
+  font-family: 'Barlow';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: none format('woff2');
+}
+@font-face {
+  font-family: 'Public Sans';
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: none format('woff2-variations'),
+       none format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Fallback';
+  src: local('Arial');
+  size-adjust: 118.2584%;
+  ascent-override: 84.5606%;
+  descent-override: 16.9121%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Public Sans Fallback';
+  src: local('Arial');
+  size-adjust: 123.3558%;
+  ascent-override: 77.013%;
+  descent-override: 18.2399%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --bg: #EEF0F4;
+  --panel: #FFFFFF;
+  --ink: #0F172A;
+  --ink70: #3F4A5F;
+  --ink45: #6B7489;
+  --sap: #4F6BD8;
+  --sap-d: #2563EB;
+  --navy: #172554;
+  --sap-l: #EAF1FE;
+  --line: #DCE0E8;
+  --line2: #E8EBF1;
+  --subtle: #F8FAFC;
+  --display: 'Barlow', 'Barlow Fallback', Arial, sans-serif;
+  --sans: 'Public Sans', 'Public Sans Fallback', Arial, sans-serif;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { font-family: var(--display); }
+
+.topbar {
+  background: var(--navy);
+  color: #fff;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.topbar .brand {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 18px;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: block;
+}
+.topbar nav {
+  display: flex;
+  gap: 16px;
+  margin-left: auto;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.topbar nav a {
+  color: #c7d5f5;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 0.15s;
+  padding: 6px 2px;
+}
+.topbar nav a:hover, .topbar nav a.here {
+  color: #fff;
+  border-bottom: 2px solid var(--sap);
+}
+.demo-pill {
+  background: var(--sap-l);
+  color: var(--sap-d);
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 99px;
+  padding: 3px 10px;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px 70px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 36px;
+  align-items: center;
+  padding: 48px 0 24px;
+}
+.kicker {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: .82rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+.hero h1 {
+  font-weight: 700;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  margin-bottom: 16px;
+  color: var(--navy);
+}
+.hero h1 span { color: var(--sap-d); }
+.hero .sub {
+  color: var(--ink70);
+  font-size: 1.05rem;
+  margin-bottom: 24px;
+  max-width: 54ch;
+  line-height: 1.6;
+}
+.cta-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--navy);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 13px 24px;
+  font-size: .94rem;
+  min-height: 48px;
+  box-shadow: 0 4px 14px rgba(23, 37, 84, .22);
+  border: 0;
+  cursor: pointer;
+  font-family: var(--sans);
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+.btn:hover { background: #0F1B3D; }
+.btn.ghost {
+  background: #fff;
+  color: var(--navy);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.btn.ghost:hover {
+  border-color: var(--navy);
+  background: var(--subtle);
+}
+
+.hero-card-box {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+}
+.band {
+  background: var(--navy);
+  margin: 36px calc(50% - 50vw);
+  padding: 38px 20px;
+}
+.band-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  text-align: center;
+}
+.band h3 {
+  color: #fff;
+  font-size: 1.4rem;
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+.band p {
+  color: #B9C6E4;
+  font-size: .92rem;
+  line-height: 1.5;
+}
+
+section.blk { margin-top: 48px; }
+.blk h2 {
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  color: var(--navy);
+  letter-spacing: -.01em;
+  margin-bottom: 8px;
+}
+.blk .lead {
+  color: var(--ink70);
+  font-size: .98rem;
+  max-width: 740px;
+  margin-bottom: 22px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 22px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 24px 26px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.card h3 {
+  font-size: 1.15rem;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+.card p {
+  font-size: .9rem;
+  color: var(--ink70);
+  line-height: 1.55;
+}
+.card ul {
+  list-style: none;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line2);
+}
+.card ul li {
+  font-size: .84rem;
+  color: var(--ink70);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.ic-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--sap-l);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  color: var(--sap-d);
+}
+
+/* On-Page Lead Booking Form */
+.form-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 34px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+  max-width: 680px;
+  margin: 52px auto 0;
+  text-align: left;
+}
+.form-panel h3 {
+  font-size: 1.45rem;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.form-panel .form-desc {
+  color: var(--ink70);
+  font-size: .92rem;
+  margin-bottom: 20px;
+}
+.form-group {
+  margin-bottom: 16px;
+}
+.form-label {
+  display: block;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  margin-bottom: 6px;
+}
+.form-control {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  font-family: var(--sans);
+  font-size: .92rem;
+  color: var(--ink);
+  background: #fff;
+  min-height: 44px;
+}
+.form-control:focus {
+  outline: 2px solid var(--sap);
+  border-color: var(--sap);
+}
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.consent-text {
+  font-size: .73rem;
+  color: var(--ink45);
+  line-height: 1.5;
+  margin-top: 10px;
+}
+.consent-text a {
+  color: var(--sap-d);
+  text-decoration: underline;
+}
+.journey-status {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--sap-l);
+  border: 1px solid var(--sap);
+  color: var(--navy);
+  font-size: .84rem;
+  line-height: 1.5;
+}
+.journey-status.hidden { display: none; }
+
+.partner-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px;
+  padding: 24px 0;
+  font-family: var(--display);
+  font-weight: 700;
+  color: var(--ink45);
+  font-size: 1.15rem;
+}
+
+/* Footer & Compliance Seams */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 36px 20px;
+  text-align: center;
+  color: var(--ink45);
+  font-size: .82rem;
+  margin-top: 64px;
+  background: #fff;
+}
+footer a {
+  color: var(--navy);
+  text-decoration: none;
+  font-weight: 500;
+}
+footer a:hover {
+  text-decoration: underline;
+}
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.domain-notice {
+  font-size: .78rem;
+  color: var(--ink70);
+  max-width: 720px;
+  margin: 12px auto;
+  line-height: 1.5;
+}
+
+/* Responsive & Mobile UX Integrity (Desktop 1920x1080 down to Mobile 390x844) */
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 32px;
+    gap: 28px;
+  }
+  .band-inner {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 16px;
+    gap: 10px;
+  }
+  .topbar nav {
+    margin-left: 0;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 12px;
+  }
+  .hero h1 {
+    font-size: 2rem;
+  }
+  .cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .btn {
+    width: 100%;
+  }
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .form-panel {
+    padding: 22px 18px;
+  }
+  .hero-card-box {
+    padding: 22px 18px;
+  }
+}
+  </style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="brand-link" href="../index.html">
+    <img src="../assets/brand/BANNER_HEADSET_2C_MIDNIGHT_GLOW.png" alt="AgentAngel.io" class="brand-icon" width="32" height="32">
+    <span class="brand">AgentAngel.io™</span>
+  </a>
+  <span class="demo-pill">PAINTING SPECIALIST FLEET</span>
+  <nav>
+    <a href="plumbing/">Plumbing</a>
+    <a href="hvac/">HVAC</a>
+    <a href="roofing/">Roofing</a>
+    <a href="../electrical">Electrical</a>
+    <a href="painting.html" class="here" aria-current="page">Painting</a>
+    <a href="#">Ledger</a>
+    <a href="#">Contact</a>
+  </nav>
+</div>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="kicker">Professional Painting AI Voice Estimator · Bilingual EN/ES</div>
+      <h1>Capture Every Painting Lead with <span>Instant Scope Qualification</span>.</h1>
+      <p class="sub">
+        Homeowners requesting painting estimates won't leave voicemails. If you are on a ladder with a roller, you lose the job. AgentAngel.io™ answers on the first ring, captures room dimensions and timeline, texts an instant photo upload link within 5 seconds of hangup, and books your estimator's calendar.
+      </p>
+      <div class="cta-row">
+        <a href="tel:+17543342877" class="btn" aria-label="Call Live Demo line">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>Call Live Demo: (754) 334-2877</span>
+        </a>
+        <a href="#" class="btn ghost" aria-label="View live call records in the ledger">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>View Call Ledger</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-card-box">
+      <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; color:var(--sap-d); margin-bottom:8px; letter-spacing:.04em;">Live Voice Engine</div>
+      <h3 style="color:var(--navy); font-size:1.35rem; margin-bottom:12px;">Automated Estimate Triage</h3>
+      <p style="font-size:0.9rem; color:var(--ink70); margin-bottom:18px; line-height:1.55;">
+        Test the live demo line right now to simulate interior, exterior, cabinet, or deck painting inquiries. Collects square footage, wall heights, and drywall patching needs.
+      </p>
+      <div style="background:var(--subtle); border:1px solid var(--line); border-radius:10px; padding:16px; font-size:0.84rem; color:var(--ink70);">
+        <div style="font-weight:700; color:var(--navy); margin-bottom:6px; font-size:0.88rem;">Painting Contractor SLA:</div>
+        100% call answer rate · Automated photo quote links · Direct CRM calendar booking · English &amp; Spanish Voice Dispatch
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="band">
+  <div class="band-inner">
+    <div>
+      <h3>$4,200</h3>
+      <p>Average residential interior &amp; exterior painting ticket size.</p>
+    </div>
+    <div>
+      <h3>68% Lost</h3>
+      <p>Proportion of painting estimate calls that go to voicemail during work hours.</p>
+    </div>
+    <div>
+      <h3>&lt; 2 Rings</h3>
+      <p>Instant answer, bilingual English/Spanish conversational triage.</p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="blk">
+    <h2>Specialized Painting Qualification Features</h2>
+    <p class="lead">Engineered specifically for residential and commercial painting contractors to qualify leads before driving to the job site.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div>
+          <div class="ic-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+          </div>
+          <h3>Interior Painting &amp; Drywall Triage</h3>
+          <p>Asks homeowner for room counts, ceiling heights, trim and baseboard painting needs, and preexisting drywall repair or wallpaper removal scope.</p>
+        </div>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Room count &amp; square footage check</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Drywall hole &amp; water damage triage</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Instant photo upload link via SMS</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="ic-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3>Exterior Siding, Stucco &amp; Trim</h3>
+          <p>Identifies multi-story requirements, pressure washing necessity, peeling paint scraping scope, and HOA color approval deadlines.</p>
+        </div>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Siding material qualification</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Power washing &amp; prep assessment</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Estimator route-optimized booking</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="ic-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <h3>Cabinet Refinishing &amp; Deck Staining</h3>
+          <p>Qualifies specialty high-ticket services including kitchen cabinet spray jobs and outdoor wood restoration with clear timeline commitments.</p>
+        </div>
+        <ul>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Cabinet door count estimation</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Deck condition &amp; sealant triage</li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Instant SMS calendar dispatch</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive 1-Hop Lead Capture for Painting Contractors -->
+  <section id="estimate-request" class="blk">
+    <div class="form-panel">
+      <h3>Reserve Your Painting Shop's AI Voice Specialist</h3>
+      <p class="form-desc">Provide your contractor details to deploy a test intake line configured with your crew's estimating rules. Caller/buyer journey: voice or webchat intake, then SMS link handoff in under 5 seconds, then preliminary ACORD / dispatch ticket, then Stripe or Gumroad fulfillment.</p>
+      <form id="painting-request-form" data-journey="caller-buyer" onsubmit="return window.handlePaintingSignup(event);">
+        <div class="form-group">
+          <label class="form-label" for="pt-email">Business Email Address</label>
+          <input id="pt-email" class="form-control" type="email" name="email" required placeholder="owner@paintcrew.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="pt-phone">Mobile Phone (Estimator / Dispatch)</label>
+          <input id="pt-phone" class="form-control" type="tel" name="phone" placeholder="(754) 334-2877" autocomplete="tel">
+          <p class="consent-text">
+            By providing your mobile number, you agree to receive SMS communications from AgentAngel.io regarding your setup request. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to cancel or HELP for assistance. Consent is not required as a condition of purchase. Mobile data is never sold or shared with third parties for promotional purposes. <a href="#">SMS Terms</a> &middot; <a href="#">Privacy Policy</a>.
+          </p>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="pt-company">Painting Company Name</label>
+            <input id="pt-company" class="form-control" type="text" name="company" required placeholder="Lone Star Custom Painting">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pt-crew">Crew / Truck Count</label>
+            <select id="pt-crew" class="form-control" name="crew_size">
+              <option value="1-2">1 - 2 Crews (Residential)</option>
+              <option value="3-5">3 - 5 Crews (Res &amp; Commercial)</option>
+              <option value="6+">6+ Crews (High Volume)</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn" style="width:100%; margin-top:10px;">Request Setup &amp; Custom Voice Prompt</button>
+        <div id="painting-journey-status" class="journey-status hidden" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="blk" style="text-align:center;">
+    <h2>Direct Integration into Contractor Field Management</h2>
+    <p class="lead" style="margin:0 auto 20px;">Automated job record creation, notes transcription, photo attachments, preliminary ACORD loss-notice drafting, and dispatch ticket routing.</p>
+    <div class="partner-row">
+      <span>Jobber</span>
+      <span>ServiceTitan</span>
+      <span>Housecall Pro</span>
+      <span>Workiz</span>
+      <span>FieldPulse</span>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="../index.html">Storefront Home</a> &middot;
+    <a href="plumbing/">Plumbing</a> &middot;
+    <a href="hvac/">HVAC</a> &middot;
+    <a href="roofing/">Roofing</a> &middot;
+    <a href="../electrical">Electrical</a> &middot;
+    <a href="painting.html">Painting</a> &middot;
+    <a href="#">Call Ledger</a> &middot;
+    <a href="#">Contact &amp; Demo</a> &middot;
+    <a href="#">Privacy Policy</a> &middot;
+    <a href="#">SMS Terms</a>
+  </div>
+  <p class="domain-notice">
+    AgentAngel.io is the inbound customer intake and trade specialist marketing platform of Dub Hujar Ventures LLC. Enterprise carrier automation and core telephony engines are powered by AIAgentAngel.com.
+  </p>
+  <p>&copy; 2026 Dub Hujar Ventures LLC dba AgentAngel.io™. All rights reserved. Zero-Slop Telephony Systems.</p>
+</footer>
+
+<script>
+  (function() {
+    // Pass 2: end-to-end caller/buyer journey seam.
+    // Voice/webchat intake -> SMS link handoff (<5s) -> preliminary ACORD/dispatch ticket -> Stripe/Gumroad fulfillment.
+    // Fully deterministic, client-side only: no network call, no outbound send, no spend.
+    var FULFILLMENT_CONFIG = {
+      primary: 'stripe',
+      fallback: 'gumroad',
+      stripeCheckoutBase: 'https://buy.stripe.com/agentangel-painting-pilot',
+      gumroadCheckoutBase: 'https://agentangel.gumroad.com/l/painting-pilot'
+    };
+    var SMS_HANDOFF_SLA_MS = 5000;
+
+    function emitTelemetry(name, fields) {
+      var evt = Object.assign({ ts: new Date().toISOString() }, fields || {});
+      console.log('[TELEMETRY:' + name + ']', evt);
+      return evt;
+    }
+
+    window.isValidEmail = function(v) {
+      return typeof v === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    };
+    window.isValidPhone = function(v) {
+      if (typeof v !== 'string' || v.trim() === '') return true;
+      return /\d{7,}/.test(v.replace(/[^\d]/g, ''));
+    };
+
+    window.resolveFulfillment = function(opts) {
+      opts = opts || {};
+      var requested = opts.forceProvider || window.__FULFILLMENT_PROVIDER_OVERRIDE__ || FULFILLMENT_CONFIG.primary;
+      var usedFallback = false;
+      var provider = requested;
+      if (provider !== 'stripe' && provider !== 'gumroad') {
+        provider = FULFILLMENT_CONFIG.fallback;
+        usedFallback = true;
+      }
+      var checkoutUrl = provider === 'stripe' ? FULFILLMENT_CONFIG.stripeCheckoutBase : FULFILLMENT_CONFIG.gumroadCheckoutBase;
+      var result = { provider: provider, checkoutUrl: checkoutUrl, usedFallback: usedFallback };
+      emitTelemetry('fulfillment_routed', result);
+      return result;
+    };
+
+    window.createPaintingDispatchTicket = function(payload) {
+      payload = payload || {};
+      var ticket = {
+        ticketId: 'DISPATCH-PAINT-' + (payload.idempotencyKey || ('sig_' + Date.now())),
+        status: 'preliminary',
+        createdAt: new Date().toISOString(),
+        acord: {
+          recordType: 'Preliminary',
+          insuredName: payload.company || '',
+          contactEmail: payload.email || '',
+          contactPhone: payload.phone || '',
+          lossDescription: 'Pending voice/webchat intake triage - not yet scored',
+          dateReported: new Date().toISOString(),
+          vertical: 'painting'
+        }
+      };
+      emitTelemetry('ticket_created', { ticketId: ticket.ticketId, status: ticket.status });
+      return ticket;
+    };
+
+    window.dispatchSmsHandoff = function(ticket, startedAtMs) {
+      var elapsedMs = Date.now() - startedAtMs;
+      var withinSla = elapsedMs < SMS_HANDOFF_SLA_MS;
+      var handoff = {
+        ticketId: ticket.ticketId,
+        elapsedMs: elapsedMs,
+        withinSla: withinSla,
+        link: 'https://agentangel.io/estimate/photo-upload?ticket=' + ticket.ticketId
+      };
+      window.__LAST_SMS_HANDOFF__ = handoff;
+      emitTelemetry('sms_handoff', handoff);
+      return handoff;
+    };
+
+    var signupInFlight = false;
+    window.handlePaintingSignup = function(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      if (signupInFlight) return false;
+
+      var form = document.getElementById('painting-request-form');
+      var statusEl = document.getElementById('painting-journey-status');
+      var email = document.getElementById('pt-email') ? document.getElementById('pt-email').value : '';
+      var phone = document.getElementById('pt-phone') ? document.getElementById('pt-phone').value : '';
+      var company = document.getElementById('pt-company') ? document.getElementById('pt-company').value : '';
+
+      if (!window.isValidEmail(email) || !window.isValidPhone(phone) || !company) {
+        emitTelemetry('signup_validation_failed', { emailValid: window.isValidEmail(email), phoneValid: window.isValidPhone(phone) });
+        if (statusEl) {
+          statusEl.textContent = 'Please provide a valid business email and company name.';
+          statusEl.classList.remove('hidden');
+        }
+        return false;
+      }
+
+      signupInFlight = true;
+      var intakeStartedAt = Date.now();
+      var idempotencyKey = 'paint_' + Date.now().toString(36);
+      emitTelemetry('signup_submit', { email: email, phone: phone, company: company, idempotencyKey: idempotencyKey });
+
+      var ticket = window.createPaintingDispatchTicket({ email: email, phone: phone, company: company, idempotencyKey: idempotencyKey });
+      var handoff = window.dispatchSmsHandoff(ticket, intakeStartedAt);
+      var fulfillment = window.resolveFulfillment({});
+
+      if (statusEl) {
+        statusEl.textContent = 'Request received. Dispatch ticket ' + ticket.ticketId + ' created, SMS link sent (' + handoff.elapsedMs + 'ms), fulfillment via ' + fulfillment.provider + '.';
+        statusEl.classList.remove('hidden');
+      }
+
+      window.__LAST_PAINTING_JOURNEY__ = { ticket: ticket, handoff: handoff, fulfillment: fulfillment };
+      signupInFlight = false;
+      if (form) form.setAttribute('data-journey-complete', 'true');
+      return false;
+    };
+  })();
+</script>
+
+  <script src="../assets/js/webchat_widget.js" defer></script>
+</body>
+</html>

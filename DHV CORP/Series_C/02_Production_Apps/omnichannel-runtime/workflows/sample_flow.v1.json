@@ -1,0 +1,70 @@
+{
+  "workflow_id": "sample_flow",
+  "version": 1,
+  "title": "Sample Intake Workflow",
+  "description": "Standard sample workflow definition for testing (OMNI-FND-033)",
+  "locale_support": [
+    "en",
+    "es"
+  ],
+  "start_step": "collect_contact",
+  "required_fields": [
+    "caller_name",
+    "callback_phone"
+  ],
+  "completion_actions": [
+    "ticket.create"
+  ],
+  "steps": {
+    "collect_contact": {
+      "prompt_key": "intake.ask_contact",
+      "collects": [
+        {
+          "field": "caller_name",
+          "type": "string",
+          "required": true,
+          "confirm": false,
+          "protected": false
+        },
+        {
+          "field": "callback_phone",
+          "type": "phone",
+          "required": true,
+          "confirm": true,
+          "protected": false
+        }
+      ],
+      "next": [
+        {
+          "when": {
+            "field": "caller_name",
+            "op": "eq",
+            "value": "VIP"
+          },
+          "goto": "vip_handling"
+        }
+      ],
+      "default_next": "review_info",
+      "on_enter_actions": [
+        "audit.log_entry"
+      ],
+      "escalate_if": [
+        {
+          "field": "callback_phone",
+          "op": "eq",
+          "value": "911",
+          "reason_code": "EMERGENCY"
+        }
+      ]
+    },
+    "vip_handling": {
+      "prompt_key": "intake.vip_greeting",
+      "default_next": "review_info"
+    },
+    "review_info": {
+      "prompt_key": "intake.summary",
+      "default_next": null,
+      "complete": true
+    }
+  }
+}

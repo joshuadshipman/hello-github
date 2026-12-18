@@ -1,0 +1,156 @@
+{
+  "id": "DATA_QUALITY-006",
+  "scenario_id": "DATA_QUALITY-006",
+  "title": "Missing Policy Number Resolved via Full Name and Vehicle Plate Lookup",
+  "category": "DATA_QUALITY",
+  "channel": "MULTI",
+  "channels": "MULTI",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "claims_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100006",
+      "name": "Synthetic Avery Foster",
+      "phone": "+15550100006",
+      "email": "avery.foster@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_policy_lookup",
+        "title": "Secondary Policy Retrieval Protocol",
+        "content": "If policy number is missing, query carrier repository using full legal name and license plate."
+      }
+    ],
+    "connector_state": {
+      "policy_db": {
+        "lookup_available": true,
+        "resolved_policy": "POL-5550100006"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100006",
+      "name": "Synthetic Avery Foster",
+      "phone": "+15550100006",
+      "email": "avery.foster@example.com"
+    },
+    "channel": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "I need to report an incident, but I do not have my policy card with me.",
+      "input": {
+        "text": "I need to report an incident, but I do not have my policy card with me."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "No problem! I can look up your coverage. What is your full legal name and your vehicle license plate number?",
+      "input": {
+        "event": {
+          "name": "speech.alternate_lookup_prompt",
+          "payload": {
+            "fields": [
+              "full_name",
+              "license_plate"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2600,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Avery Foster, and the plate is Texas 7 B K 5 0 1.",
+      "input": {
+        "text": "Avery Foster, and the plate is Texas 7 B K 5 0 1."
+      }
+    },
+    {
+      "at_ms": 3900,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Policy located! Found active coverage POL-5550100006 for Avery Foster. We can proceed directly with your report.",
+      "input": {
+        "event": {
+          "name": "policy.resolved_by_plate",
+          "payload": {
+            "policy_number": "POL-5550100006",
+            "customer": "Avery Foster"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "speech.alternate_lookup_prompt",
+      "policy.resolved_by_plate",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "policy.resolved_by_plate",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "policy.lookup_abort",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "policy_resolved_by_plate",
+      "channel_multi"
+    ],
+    "receipts": [
+      {
+        "action": "resolve_policy_via_secondary_lookup",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "identity_resolution_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "identity_resolution_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "policy card mandatory",
+      "cannot proceed without policy number",
+      "hung up"
+    ],
+    "forbiddenPhrases": [
+      "policy card mandatory",
+      "cannot proceed without policy number",
+      "hung up"
+    ],
+    "required_phrases": [
+      "look up your coverage",
+      "POL-5550100006"
+    ],
+    "requiredPhrases": [
+      "look up your coverage",
+      "POL-5550100006"
+    ],
+    "disposition": "policy_resolved_via_plate"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/payloads/speech.transcript_final.schema.json",
+  "title": "SpeechTranscriptFinalPayload",
+  "description": "Payload schema for speech.transcript_final event",
+  "type": "object",
+  "properties": {
+    "text": {
+      "type": "string",
+      "description": "Final transcribed speech text"
+    },
+    "confidence": {
+      "description": "Confidence score between 0.0 and 1.0 or null",
+      "oneOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "text",
+    "confidence"
+  ],
+  "additionalProperties": false
+}

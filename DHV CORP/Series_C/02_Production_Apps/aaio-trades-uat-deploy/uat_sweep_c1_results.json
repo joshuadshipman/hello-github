@@ -1,0 +1,36 @@
+{
+  "item_id": "TAIL-UAT-SERIESC-20260928-C1",
+  "swept_at": "2026-09-28T23:49:00.242Z",
+  "scope_note": "Only index.html and painting.html are live pages under this directory; every other *.html file has been renamed to *.html.bak and is not served.",
+  "pages": [
+    {
+      "file": "index.html",
+      "image_mandate_gate_page": { "exit": 1, "pass": false, "detail_file": "img_index.json", "findings": ["NO_8K_MASTER x2 (hero_headset_halo_cutout.png, hero_headset_halo_master_1024.png served at 1024x1024)", "NO_IMAGERY (11 shape-only sections, zero legal images)"] },
+      "brand_law_gate_file_tier_flagship": { "exit": 0, "pass": true },
+      "brand_law_gate_tm": { "exit": 0, "pass": true },
+      "light_surface": { "pass": true, "detail": "--bg-surface: #EEF0F4" },
+      "typography_outfit_inter": { "pass": false, "detail": "Uses @font-face Barlow + Public Sans (body: 'Public Sans', .font-display: 'Barlow'). Not Orbitron, but also not the mandated Outfit/Inter." },
+      "no_dollar_figure": { "pass": true, "detail": "grep for \\$[0-9] found no matches" },
+      "console_errors": { "pass": true, "detail": "all local src/href references resolve to existing files" },
+      "filed_rows": ["UATSWEEP-AAIO-INDEX-IMG8K-01", "UATSWEEP-AAIO-INDEX-FONTLAW-01"]
+    },
+    {
+      "file": "painting.html",
+      "image_mandate_gate_page": { "exit": 1, "pass": false, "detail_file": "img_painting.json", "findings": ["NO_IMAGERY (25 shape-only sections, zero legal images)"] },
+      "brand_law_gate_file_tier_flagship": { "exit": 0, "pass": true },
+      "brand_law_gate_tm": { "exit": 0, "pass": true },
+      "light_surface": { "pass": true, "detail": "--bg: #EEF0F4" },
+      "typography_outfit_inter": { "pass": false, "detail": "Links ./assets/fonts/dhv-type.css which does not exist in this app (404 console error); canonical _Shared/fonts/dhv-type.css it would fall back to also defines --sans/--display as Barlow/Public Sans, not Outfit/Inter." },
+      "no_dollar_figure": { "pass": false, "detail": "line 119: <h3>$4,200</h3> -- literal price figure rendered on page" },
+      "console_errors": { "pass": false, "detail": "404s: ./assets/fonts/dhv-type.css, ./favicon.svg (both referenced, neither exists)" },
+      "filed_rows": ["UATSWEEP-AAIO-PAINTING-IMG8K-01", "UATSWEEP-AAIO-PAINTING-FONTLAW-CONSOLE-01", "UATSWEEP-AAIO-PAINTING-PRICEHOLD-01"]
+    }
+  ],
+  "ai_fix_queue_rows_filed": [
+    "UATSWEEP-AAIO-INDEX-IMG8K-01",
+    "UATSWEEP-AAIO-PAINTING-IMG8K-01",
+    "UATSWEEP-AAIO-INDEX-FONTLAW-01",
+    "UATSWEEP-AAIO-PAINTING-FONTLAW-CONSOLE-01",
+    "UATSWEEP-AAIO-PAINTING-PRICEHOLD-01"
+  ]
+}

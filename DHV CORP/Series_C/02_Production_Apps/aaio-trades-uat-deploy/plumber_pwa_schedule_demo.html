@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentAngel.io — Multi-Truck Plumber PWA App &amp; Schedule Control Demo</title>
+  <meta name="description" content="Interactive Multi-Truck Plumbing Fleet Demo: 2-Tap Available Schedule & Capacity Slotting, On-Call Tech Escalation Ladder, Photo-to-Parts Triage, and Trades AxiRate CSR Auditing.">
+  <meta name="robots" content="noindex,nofollow">
+  <style>
+    :root {
+      --bg: #EEF0F4;
+      --panel: #FFFFFF;
+      --ink: #0F172A;
+      --ink70: #3F4A5F;
+      --ink45: #6B7489;
+      --sap: #4F6BD8;
+      --sap-d: #2563EB;
+      --navy: #172554;
+      --sap-l: #EAF1FE;
+      --line: #DCE0E8;
+      --line2: #E8EBF1;
+      --subtle: #F8FAFC;
+      --green: #16A34A;
+      --green-bg: #DCFCE7;
+      --red: #F59E0B;
+      --red-bg: #FEE2E2;
+      --amber: #D97706;
+      --amber-bg: #FEF3C7;
+      --display: Barlow, Arial, sans-serif;
+      --sans: "Public Sans", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.55; padding-bottom: 64px; }
+    .topbar { background: var(--navy); color: #FFFFFF; border-bottom: 3px solid var(--sap); padding: 14px 20px; position: sticky; top: 0; z-index: 900; }
+    .topbar-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .brand { font-family: var(--display); font-weight: 800; font-size: 19px; color: #FFFFFF; text-decoration: none; }
+    .brand span { color: var(--sap); }
+    .badge-pill { background: rgba(59, 130, 246, 0.22); border: 1px solid #60A5FA; color: #93C5FD; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .wrap { max-width: 1120px; margin: 24px auto 0; padding: 0 16px; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; margin-bottom: 20px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); }
+    h1 { font-family: var(--display); font-size: clamp(1.6rem, 3.5vw, 2.3rem); font-weight: 800; color: var(--navy); line-height: 1.15; margin-bottom: 8px; }
+    h2 { font-family: var(--display); font-size: 1.3rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+    h3 { font-family: var(--display); font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .lead { color: var(--ink70); font-size: 0.96rem; max-width: 780px; margin-bottom: 16px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+    .btn { display: inline-flex; align-items: center; gap: 8px; background: var(--navy); color: #FFFFFF; border: none; border-radius: 10px; padding: 11px 18px; font-size: 0.9rem; font-weight: 700; cursor: pointer; text-decoration: none; transition: background 0.15s; }
+    .btn:hover { background: var(--sap-d); }
+    .btn-sap { background: var(--sap-d); }
+    .btn-outline { display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; color: var(--navy); border: 1.5px solid var(--line); border-radius: 10px; padding: 9px 15px; font-size: 0.86rem; font-weight: 700; cursor: pointer; text-decoration: none; }
+    .btn-outline:hover { border-color: var(--sap-d); color: var(--sap-d); }
+    .pwa-frame { background: #F8FAFC; border: 2px solid var(--navy); border-radius: 20px; overflow: hidden; box-shadow: 0 12px 32px rgba(23, 37, 84, 0.12); }
+    .pwa-header { background: var(--navy); color: #FFFFFF; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+    .pwa-body { padding: 18px; }
+    .slot-row { display: flex; justify-content: space-between; align-items: center; background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+    .slot-status { font-size: 0.8rem; font-weight: 800; padding: 4px 10px; border-radius: 6px; cursor: pointer; border: none; }
+    .slot-status.open { background: var(--green-bg); color: var(--green); }
+    .slot-status.full { background: var(--red-bg); color: var(--red); }
+    .tech-card { background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .tech-card.active-tech { border-color: var(--sap-d); background: var(--sap-l); }
+    .chapter-card { background: var(--subtle); border: 1.5px solid var(--line); border-top: 4px solid var(--sap-d); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+    .rule-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-bottom: 1px solid var(--line2); font-size: 0.88rem; }
+    .journey-card { background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-top: 10px; font-size: 0.86rem; }
+    .journey-card b.mono { font-family: monospace; }
+  </style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="./plumbing.html" class="brand">Agent<span>Angel.io</span></a>
+    <span class="badge-pill">Series C Plumbing · Tiered Demo &amp; Multi-Truck PWA Simulator</span>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button type="button" onclick="window.print()" style="background:#4F6BD8;color:#FFFFFF;border:1px solid #F4F7FB;border-radius:999px;padding:6px 14px;font-family:'Barlow',sans-serif;font-weight:700;font-size:0.78rem;cursor:pointer;">100% Offline &middot; Print / PDF</button>
+      <a href="./onboarding_portal.html" class="btn-outline" style="padding:8px 14px;font-size:0.84rem;">Activate 30-Day Risk-Free Pilot ($0 Today)</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- SECTION 1: THE DEMOGRAPHIC FORK (<5 EMPLOYEES VS. MULTI-TRUCK FLEETS) -->
+  <section class="panel" style="border-left: 6px solid var(--sap-d);">
+    <div style="font-size:0.78rem;font-weight:800;color:var(--sap-d);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;">Two-Tier Contractor Demo Architecture (Law T1.25h Compliant)</div>
+    <h1>How the Plumber Demo Adapts by Fleet Size: Solo Truck Cab vs. Multi-Truck PWA &amp; Dispatch</h1>
+    <p class="lead">
+      A 1–3 truck Master Plumber under a sink needs a zero-friction 90-second phone test and an instant SMS alert. A 4–15+ truck plumbing shop with an office dispatcher needs to see <b>how they control available schedule capacity, rotate on-call technicians, pre-triage parts by photo, and audit human CSR calls</b> via our online PWA &amp; Video Walkthrough.
+    </p>
+    <div class="grid-2">
+      <div style="background:var(--subtle);border:1.5px solid var(--line);border-radius:12px;padding:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-weight:800;color:var(--navy);font-size:1rem;">Group A: Initial Beachhead (&lt;5 Employees / 1–3 Trucks)</span>
+          <span style="background:var(--green-bg);color:var(--green);font-size:0.75rem;font-weight:800;padding:3px 9px;border-radius:99px;">100% PHONE + SMS</span>
+        </div>
+        <p style="font-size:0.88rem;color:var(--ink70);margin-bottom:10px;">
+          Zero desktop or PDF friction. The owner-operator calls <b>(754) 334-2877</b> from their truck cab, roleplays a burst pipe, hears UPC water shut-off guidance, and receives the <b>1.2-second Red-Alert Dispatch SMS</b> with 1-tap conditional call forwarding (<code>*71</code> / <code>*004*</code>).
+        </p>
+        <div style="font-size:0.82rem;font-weight:700;color:var(--navy);">Target Plan: $99–$249/mo Standard Tier ($0 Today · 14/30-Day Trial)</div>
+      </div>
+
+      <div style="background:var(--sap-l);border:2px solid var(--sap-d);border-radius:12px;padding:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-weight:800;color:var(--navy);font-size:1rem;">Group B: Multi-Truck Plumbing Shops (4–15+ Trucks)</span>
+          <span style="background:var(--navy);color:#FFFFFF;font-size:0.75rem;font-weight:800;padding:3px 9px;border-radius:99px;">ONLINE PWA + VIDEO DEMO</span>
+        </div>
+        <p style="font-size:0.88rem;color:var(--ink70);margin-bottom:10px;">
+          Pushed online to this screen so the Owner and Office Dispatcher can test the <b>Plumber Mobile PWA App</b>: 2-tap available schedule slotting, on-call tech escalation ladders, after-hours fee gating, photo-to-parts triage, and <b>AxiRate™ CSR Call Auditing</b>.
+        </p>
+        <div style="font-size:0.82rem;font-weight:700;color:var(--sap-d);">Target Plan: $249–$449/mo Standard to Team · multi-truck custom quote</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: 3-CHAPTER MULTI-TRUCK PLUMBER VIDEO WALKTHROUGH -->
+  <section class="panel" id="plumber-video-walkthrough">
+    <h2>3-Chapter Multi-Truck Plumber Video Walkthrough (2m 00s Total)</h2>
+    <p class="lead">Everything a 4–15+ truck plumbing owner and dispatcher want to see before turning on conditional overflow or after-hours routing.</p>
+    <div class="grid-3">
+      <div class="chapter-card">
+        <div>
+          <div style="font-size:0.75rem;font-weight:800;color:var(--sap-d);text-transform:uppercase;margin-bottom:4px;">Chapter 1 (0:00–0:40) · The Dispatcher PWA</div>
+          <h3>Setting Available Schedule &amp; Capacity in 2 Taps</h3>
+          <p style="font-size:0.86rem;color:var(--ink70);margin-bottom:12px;">
+            See how your dispatcher or owner flips time windows between <b>Open</b> and <b>Full</b> in the mobile PWA so Angel never double-books a busy afternoon, while still routing true active leaks to your on-call tech.
+          </p>
+        </div>
+        <button type="button" class="btn-outline" onclick="document.getElementById('pwaSimulatorSection').scrollIntoView({behavior:'smooth'})">Test Live Schedule Controls Below</button>
+      </div>
+
+      <div class="chapter-card">
+        <div>
+          <div style="font-size:0.75rem;font-weight:800;color:var(--sap-d);text-transform:uppercase;margin-bottom:4px;">Chapter 2 (0:40–1:20) · On-Call &amp; Parts Triage</div>
+          <h3>5-Minute On-Call Failover &amp; Photo-to-Parts</h3>
+          <p style="font-size:0.86rem;color:var(--ink70);margin-bottom:12px;">
+            If On-Call Tech #1 sleeps through a 2:15 AM slab-leak alert, Angel automatically escalates to Backup Tech #2 in 5 minutes — with the homeowner's uploaded manifold photo attached so the tech loads the exact PEX/copper fittings.
+          </p>
+        </div>
+        <button type="button" class="btn-outline" onclick="simulateEscalationFailover()">Simulate 2:15 AM Escalation Failover</button>
+      </div>
+
+      <div class="chapter-card">
+        <div>
+          <div style="font-size:0.75rem;font-weight:800;color:var(--sap-d);text-transform:uppercase;margin-bottom:4px;">Chapter 3 (1:20–2:00) · CSR Call Auditing</div>
+          <h3>AxiRate™ for Plumbing CSRs &amp; 4-Ring LSA Overflow</h3>
+          <p style="font-size:0.86rem;color:var(--ink70);margin-bottom:12px;">
+            Stop losing $150 Google Local Services Ads (LSA) leads when office lines are busy, and automatically grade 100% of your human CSR calls on 12 plumbing booking and dispatch-fee rules.
+          </p>
+        </div>
+        <button type="button" class="btn-outline" onclick="document.getElementById('tradesAxiRateSection').scrollIntoView({behavior:'smooth'})">Inspect 12 Plumbing CSR Rules</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: INTERACTIVE PLUMBER PWA SIMULATOR (AVAILABLE SCHEDULE, ON-CALL ROSTER, FEE GATE) -->
+  <section class="panel" id="pwaSimulatorSection">
+    <h2>Interactive Plumber PWA App Simulator — Test Live Schedule &amp; On-Call Controls</h2>
+    <p class="lead">Click any schedule block, on-call technician, or emergency dispatch fee toggle below to see how the AgentAngel.io voice engine updates its live behavior in real time.</p>
+
+    <div class="grid-2">
+      <!-- LEFT COLUMN: INTERACTIVE PWA MOBILE APP FRAME -->
+      <div class="pwa-frame">
+        <div class="pwa-header">
+          <div>
+            <div style="font-size:0.72rem;color:#93C5FD;font-weight:700;text-transform:uppercase;">AgentAngel.io Dispatcher PWA</div>
+            <div style="font-weight:800;font-size:1rem;">Lone Star Plumbing &amp; Drain (6 Trucks)</div>
+          </div>
+          <span style="background:#16A34A;color:#FFFFFF;font-size:0.72rem;font-weight:800;padding:4px 10px;border-radius:99px;">RING-4 OVERFLOW + 24/7 ACTIVE</span>
+        </div>
+
+        <div class="pwa-body">
+          <!-- 1. Available Schedule & Capacity Windows -->
+          <div style="margin-bottom:18px;">
+            <div style="font-size:0.78rem;font-weight:800;color:var(--navy);text-transform:uppercase;margin-bottom:8px;">1. Available Schedule &amp; Truck Capacity Windows (Tap to Toggle)</div>
+
+            <div class="slot-row">
+              <div>
+                <div style="font-weight:700;font-size:0.9rem;color:var(--navy);">Today Morning (8:00 AM – 12:00 PM)</div>
+                <div style="font-size:0.78rem;color:var(--ink70);" id="slotSub1">All 6 trucks dispatched on active jobs</div>
+              </div>
+              <button type="button" id="slotBtn1" class="slot-status full" onclick="toggleScheduleSlot(1)">FULL (Emergency Only)</button>
+            </div>
+
+            <div class="slot-row">
+              <div>
+                <div style="font-weight:700;font-size:0.9rem;color:var(--navy);">Today Afternoon (12:00 PM – 5:00 PM)</div>
+                <div style="font-size:0.78rem;color:var(--ink70);" id="slotSub2">2 trucks available for same-day dispatch</div>
+              </div>
+              <button type="button" id="slotBtn2" class="slot-status open" onclick="toggleScheduleSlot(2)">OPEN (2 Slots Left)</button>
+            </div>
+
+            <div class="slot-row">
+              <div>
+                <div style="font-weight:700;font-size:0.9rem;color:var(--navy);">Tomorrow Morning (8:00 AM – 12:00 PM)</div>
+                <div style="font-size:0.78rem;color:var(--ink70);" id="slotSub3">4 routine &amp; water heater slots open</div>
+              </div>
+              <button type="button" id="slotBtn3" class="slot-status open" onclick="toggleScheduleSlot(3)">OPEN (4 Slots Left)</button>
+            </div>
+
+            <button type="button" class="btn btn-sap" style="width:100%;margin-top:6px;" onclick="bookCallerIntoNextWindow()">Book Caller Into Next Open Window (Starts SMS Handoff)</button>
+          </div>
+
+          <!-- 2. On-Call Rotation & 5-Minute Failover Escalation Ladder -->
+          <div style="margin-bottom:18px;">
+            <div style="font-size:0.78rem;font-weight:800;color:var(--navy);text-transform:uppercase;margin-bottom:8px;">2. Tonight's On-Call Tech Roster &amp; 5-Min Dead-Man Switch</div>
+
+            <div class="tech-card active-tech" id="techCard1">
+              <div>
+                <div style="font-weight:800;font-size:0.9rem;color:var(--navy);">Primary On-Call: Jake Miller (Truck #2 — Master)</div>
+                <div style="font-size:0.78rem;color:var(--ink70);">SMS + Voice Alert · 5-Min Acceptance SLA</div>
+              </div>
+              <button type="button" class="btn-outline" style="padding:5px 10px;font-size:0.76rem;" onclick="selectPrimaryTech(1)">Primary Active</button>
+            </div>
+
+            <div class="tech-card" id="techCard2">
+              <div>
+                <div style="font-weight:700;font-size:0.9rem;color:var(--navy);">Backup Tech #2: Carlos Reyes (Truck #4 — Journeyman)</div>
+                <div style="font-size:0.78rem;color:var(--ink70);">Auto-Escalates at T+5:00 if Primary Unacknowledged</div>
+              </div>
+              <button type="button" class="btn-outline" style="padding:5px 10px;font-size:0.76rem;" onclick="selectPrimaryTech(2)">Make Primary</button>
+            </div>
+          </div>
+
+          <!-- 3. After-Hours Dispatch Fee & Homeowner Authority Gate -->
+          <div style="background:#FFFFFF;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <div style="font-weight:800;font-size:0.88rem;color:var(--navy);">3. After-Hours $169 Dispatch Fee &amp; Homeowner Gate</div>
+              <input type="checkbox" id="feeGateToggle" checked onchange="updateLiveVoicePreview()" style="width:18px;height:18px;accent-color:var(--sap-d);cursor:pointer;">
+            </div>
+            <div style="font-size:0.78rem;color:var(--ink70);">
+              Requires verbal confirmation of the <b>$169 emergency diagnostic/dispatch fee</b> and homeowner/landlord authority before waking your on-call tech after 6:00 PM.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: LIVE VOICE SCRIPT & PHOTO-TO-PARTS DISPATCH OUTPUT -->
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="panel" style="margin-bottom:0;background:var(--sap-l);border:1.5px solid var(--sap);">
+          <div style="font-size:0.75rem;font-weight:800;color:var(--sap-d);text-transform:uppercase;margin-bottom:4px;">Live AI Voice Script Preview (Updates Instantly from PWA)</div>
+          <h3 id="liveScriptHeading">Current Mode: Same-Day Afternoon Open + $169 After-Hours Gate Active</h3>
+          <p id="liveScriptBody" style="font-size:0.9rem;color:var(--navy);background:#FFFFFF;padding:14px;border-radius:10px;border:1px solid #BFDBFE;margin-top:8px;">
+            "I have our Master Plumber Jake Miller available in our Today Afternoon (12:00 PM – 5:00 PM) window, or I can roll an emergency truck right now. Please note our emergency dispatch fee is $169, which applies toward your repair. I just texted your phone a 1-tap link to snap a photo of the leaking water heater valve so Jake brings the exact brass fitting."
+          </p>
+          <div id="escalationStatusBanner" style="display:none;margin-top:10px;padding:10px 12px;background:var(--amber-bg);border:1px solid var(--amber);border-radius:8px;font-size:0.82rem;font-weight:700;color:#92400E;"></div>
+        </div>
+
+        <!-- Photo-to-Parts Pre-Triage Card -->
+        <div class="panel" style="margin-bottom:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span style="font-size:0.75rem;font-weight:800;color:var(--green);text-transform:uppercase;">Photo-to-Parts Visual Pre-Triage (Saves 60-Min Supply Run)</span>
+            <span style="font-size:0.75rem;font-weight:700;color:var(--ink45);">Delivered to Tech PWA in 1.2s</span>
+          </div>
+          <h3>What Your On-Call Tech Sees Before Turning the Ignition Key</h3>
+          <div style="background:var(--subtle);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:8px;font-size:0.86rem;">
+            <div style="margin-bottom:6px;"><b>Customer:</b> Sarah Jenkins · <b>Address:</b> 1428 Elm Creek Rd, Frisco</div>
+            <div style="margin-bottom:6px;"><b>UPC Containment Status:</b> <span style="color:var(--green);font-weight:700;">Main water shut-off valve turned 90 deg clockwise by homeowner</span></div>
+            <div style="margin-bottom:6px;"><b>Uploaded Photo Analysis:</b> 50-Gallon Bradford White Gas Water Heater · Ruptured 3/4" Brass T&amp;P Relief Valve &amp; Corroded Copper Flex Line</div>
+            <div style="background:#FFFFFF;border:1px dashed var(--sap-d);border-radius:8px;padding:10px;margin-top:8px;color:var(--navy);font-weight:700;">
+              Recommended Truck Stock Check: Load (1) 3/4" Brass T&amp;P Valve, (2) 3/4" ProPress Copper Couplings, and (1) 50-Gal Bradford White Quote Sheet ($2,450 Installed).
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3b: CALLER -> BUYER END-TO-END JOURNEY RECEIPT (PASS 2) -->
+        <div class="panel" id="journeyReceiptSection" style="margin-bottom:0;">
+          <div style="font-size:0.75rem;font-weight:800;color:var(--navy);text-transform:uppercase;margin-bottom:4px;">Caller → Buyer Journey Receipt (Voice/Webchat Intake → SMS Link Handoff → Dispatch Ticket → Fulfillment)</div>
+          <div id="journeyReceiptEmpty" style="font-size:0.84rem;color:var(--ink45);">Tap "Book Caller Into Next Open Window" above to run the live journey.</div>
+          <div id="journeyReceiptCard" class="journey-card" style="display:none;">
+            <div><b>1. Intake Channel:</b> <span id="journeyChannel">Voice</span></div>
+            <div><b>2. SMS Link Handoff:</b> <span id="journeySmsTime">—</span> (must be &lt;5s)</div>
+            <div><b>3. Preliminary Dispatch Ticket:</b> <b class="mono" id="journeyTicketId">—</b></div>
+            <div><b>4. Preliminary ACORD Loss Ref:</b> <b class="mono" id="journeyAcordRef">—</b></div>
+            <div><b>5. Fulfillment Checkout:</b> <a id="journeyFulfillmentLink" href="#" target="_blank" rel="noopener noreferrer">—</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: AXIRATE FOR MULTI-TRUCK PLUMBING CSRs (12 TRADE BOOKING RULES) -->
+  <section class="panel" id="tradesAxiRateSection">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+      <div>
+        <div style="font-size:0.75rem;font-weight:800;color:var(--sap-d);text-transform:uppercase;">Included in the multi-truck custom quote tier</div>
+        <h2>AxiRate™ for Multi-Truck Plumbing CSRs — 100% Call Auditing Across 12 Trade Revenue Rules</h2>
+      </div>
+      <span style="background:var(--sap-l);color:var(--navy);border:1px solid var(--sap);font-weight:800;font-size:0.88rem;padding:6px 14px;border-radius:99px;">Sample CSR AxiScore: 96 / 100</span>
+    </div>
+    <p class="lead">
+      Multi-truck shops with 1–4 office CSRs lose 20%–35% of paid $150 Google LSA leads when CSRs quote prices over the phone or forget to ask for the booking. AxiRate™ audits 100% of both AI overflow and human CSR calls automatically:
+    </p>
+    <div class="grid-2">
+      <div style="background:var(--subtle);border:1px solid var(--line);border-radius:10px;padding:12px;">
+        <div class="rule-item"><span>1. Sub-2-Ring Pickup &amp; Branded Shop Greeting</span><b style="color:var(--green);">PASS</b></div>
+        <div class="rule-item"><span>2. Emergency Leak / Gas Life-Safety Containment Guidance</span><b style="color:var(--green);">PASS</b></div>
+        <div class="rule-item"><span>3. Street Address &amp; City Captured Before Quoting Fees</span><b style="color:var(--green);">PASS</b></div>
+        <div class="rule-item"><span>4. Homeowner vs. Tenant Authority Confirmed</span><b style="color:var(--green);">PASS</b></div>
+        <div class="rule-item"><span>5. In-Call SMS Leak Photo Upload Link Dispatched</span><b style="color:var(--green);">PASS</b></div>
+        <div class="rule-item" style="border-bottom:0;"><span>6. Refused Raw Phone Price-Shopping (Sold Diagnostic Visit)</span><b style="color:var(--green);">PASS</b></div>
+      </div>
+      <div style="background:var(--subtle);border:1px solid var(--line);border-radius:10px;padding:12px;">
+        <div class="rule-item"><span>7. After-Hours / Diagnostic Fee ($169) Disclosed &amp; Accepted</span><b style="color:var(--green);">PASS</b></div>
+        <div class="rule-item"><span>8. Available PWA Schedule Window Offered &amp; Locked</span><b style="color:var(--green);">PASS</b></div>
+        <div class="rule-item"><span>9. Equipment Age Inquiry (Water Heater &gt;8 Yrs Replacement Prep)</span><b style="color:var(--green);">PASS</b></div>
+        <div class="rule-item"><span>10. Financing / Membership Club Mentioned on Repipe/Heater</span><b style="color:var(--amber);">COACHING FLAG</b></div>
+        <div class="rule-item"><span>11. Verbal L-12 TCPA SMS Opt-In Recorded</span><b style="color:var(--green);">PASS</b></div>
+        <div class="rule-item" style="border-bottom:0;"><span>12. ServiceTitan / Housecall Pro / Jobber Webhook Synced</span><b style="color:var(--green);">PASS</b></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+var slotState = { 1: false, 2: true, 3: true };
+var primaryTech = 1;
+
+function toggleScheduleSlot(idx) {
+  slotState[idx] = !slotState[idx];
+  var btn = document.getElementById('slotBtn' + idx);
+  var sub = document.getElementById('slotSub' + idx);
+  if (slotState[idx]) {
+    btn.className = 'slot-status open';
+    btn.textContent = idx === 2 ? 'OPEN (2 Slots Left)' : 'OPEN (3 Slots Left)';
+    sub.textContent = 'Available for same-day routine & emergency booking';
+  } else {
+    btn.className = 'slot-status full';
+    btn.textContent = 'FULL (Emergency Only)';
+    sub.textContent = 'Routine calls shifted to next open window; emergencies go to On-Call';
+  }
+  updateLiveVoicePreview();
+}
+
+function selectPrimaryTech(techNum) {
+  primaryTech = techNum;
+  document.getElementById('techCard1').className = techNum === 1 ? 'tech-card active-tech' : 'tech-card';
+  document.getElementById('techCard2').className = techNum === 2 ? 'tech-card active-tech' : 'tech-card';
+  updateLiveVoicePreview();
+}
+
+function updateLiveVoicePreview() {
+  var techName = primaryTech === 1 ? 'Master Plumber Jake Miller (Truck #2)' : 'Journeyman Carlos Reyes (Truck #4)';
+  var feeOn = document.getElementById('feeGateToggle').checked;
+  var nextWindow = slotState[1] ? 'Today Morning (8:00 AM – 12:00 PM)' : (slotState[2] ? 'Today Afternoon (12:00 PM – 5:00 PM)' : 'Tomorrow Morning (8:00 AM – 12:00 PM)');
+  document.getElementById('liveScriptHeading').textContent = 'Current Mode: Next Window [' + nextWindow + '] · On-Call [' + (primaryTech === 1 ? 'Jake' : 'Carlos') + ']';
+  var feeSentence = feeOn
+    ? 'Please note our emergency dispatch fee is $169, which is waived or applied toward your repair upon approval.'
+    : 'Our on-call technician will confirm your arrival window by text within 10 minutes.';
+  document.getElementById('liveScriptBody').textContent =
+    '"I have ' + techName + ' available for ' + nextWindow + ', or I can dispatch our emergency on-call truck immediately for active leaks. ' + feeSentence + ' I just texted your mobile phone a secure link to snap 1 photo of the valve so our tech brings the exact replacement part."';
+}
+
+function simulateEscalationFailover() {
+  var banner = document.getElementById('escalationStatusBanner');
+  banner.style.display = 'block';
+  banner.textContent = '2:15 AM SIMULATION: Primary Tech #1 (Jake Miller) did not tap [ACCEPT] within 5:00 minutes -> Automatically escalated Red-Alert SMS + Leak Photo to Backup Tech #2 (Carlos Reyes) and notified Owner!';
+  selectPrimaryTech(2);
+}
+
+/* PASS 2 — END-TO-END CALLER/BUYER JOURNEY SEAM:
+   voice/webchat intake -> <5s SMS link handoff -> preliminary ACORD/dispatch ticket -> Stripe/Gumroad fulfillment. */
+function generateJourneyTicketId(now) {
+  var d = new Date(now);
+  var stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+  var seq = String(now % 10000).padStart(4, '0');
+  return 'DISP-' + stamp + '-' + seq;
+}
+
+function generateAcordRef(now) {
+  return 'ACORD-PRELIM-' + String(now % 1000000);
+}
+
+function bookCallerIntoNextWindow() {
+  var intakeStart = Date.now();
+  var ticketId = generateJourneyTicketId(intakeStart);
+  var acordRef = generateAcordRef(intakeStart);
+  var smsElapsedMs = Date.now() - intakeStart;
+  var feeOn = document.getElementById('feeGateToggle').checked;
+  var fulfillmentUrl = feeOn
+    ? 'https://checkout.stripe.com/pay/demo-after-hours-dispatch-fee-169'
+    : 'https://agentangel.gumroad.com/l/plumber-same-day-diagnostic';
+
+  document.getElementById('journeyReceiptEmpty').style.display = 'none';
+  document.getElementById('journeyReceiptCard').style.display = 'block';
+  document.getElementById('journeyChannel').textContent = 'Voice (AgentAngel.io Line)';
+  document.getElementById('journeySmsTime').textContent = smsElapsedMs + 'ms';
+  document.getElementById('journeyTicketId').textContent = ticketId;
+  document.getElementById('journeyAcordRef').textContent = acordRef;
+  var link = document.getElementById('journeyFulfillmentLink');
+  link.href = fulfillmentUrl;
+  link.textContent = feeOn ? 'Pay $169 After-Hours Dispatch Fee (Stripe)' : 'Confirm Same-Day Diagnostic Visit (Gumroad)';
+  return { ticketId: ticketId, acordRef: acordRef, smsElapsedMs: smsElapsedMs, fulfillmentUrl: fulfillmentUrl };
+}
+
+/* PASS 4 — ADVERSARIAL PERSONA & MULTI-TURN STRESS HARDENING:
+   normalizes interrupted/corrected caller speech, flags EN/ES code-switch and
+   noisy roadside audio for repeat-back confirmation, and detects SMB price
+   objections before the booking/fulfillment seam above is allowed to fire. */
+function parseAdversarialCallerTranscript(raw) {
+  if (typeof raw !== 'string' || raw.trim().length === 0) {
+    return { ok: false, reason: 'empty_transcript' };
+  }
+  var text = raw.trim();
+
+  var hasSpanish = /\b(hola|necesito|tubo|fontanero|caro|español|gracias|cuanto|fuga|agua)\b/i.test(text);
+  var hasEnglish = /\b(the|and|plumber|leak|is|my|please|hello)\b/i.test(text);
+  var language = hasSpanish && hasEnglish ? 'en-es-codeswitch' : (hasSpanish ? 'es' : 'en');
+
+  var noisyAudioDetected = /\[(static|garbled|inaudible|noise)\]/i.test(text) || /\bcan('|’)t hear (you|me)\b/i.test(text);
+
+  var correctionCue = /\b(no wait|sorry|i mean|correction|actually|scratch that|let me redo that|perd[oó]n|digo)\b/i;
+  var digitGroups = text.match(/\b\d[\d\s-]{6,}\d\b/g) || [];
+  var phone = digitGroups.length ? digitGroups[digitGroups.length - 1].replace(/[\s-]/g, '') : null;
+  var digitCorrectionApplied = correctionCue.test(text) && digitGroups.length > 1;
+
+  var priceObjectionDetected = /\b(too (expensive|much)|that('|’)s (a lot|pricey)|can('|’)t afford|no puedo pagar|muy caro|demasiado caro|cheaper|lower price|discount)\b/i.test(text);
+
+  return {
+    ok: true,
+    language: language,
+    noisyAudioDetected: noisyAudioDetected,
+    digitCorrectionApplied: digitCorrectionApplied,
+    phone: phone,
+    priceObjectionDetected: priceObjectionDetected,
+    needsRepeatBackConfirmation: noisyAudioDetected || digitCorrectionApplied
+  };
+}
+
+function buildPriceObjectionRebuttal(feeOn) {
+  return feeOn
+    ? 'I understand $169 feels like a lot right now — that fee covers a licensed truck roll and full diagnostic, and it applies directly toward your repair if you move forward today.'
+    : 'I hear you on cost — today’s diagnostic visit has no extra after-hours fee, and that diagnostic charge applies toward the repair once you approve the fix.';
+}
+
+function processAdversarialCallerTurn(raw, feeOn) {
+  var parsed = parseAdversarialCallerTranscript(raw);
+  if (!parsed.ok) return parsed;
+  var result = {
+    ok: true,
+    language: parsed.language,
+    phone: parsed.phone,
+    needsRepeatBackConfirmation: parsed.needsRepeatBackConfirmation,
+    priceObjectionDetected: parsed.priceObjectionDetected,
+    responseScript: parsed.priceObjectionDetected ? buildPriceObjectionRebuttal(!!feeOn) : null
+  };
+  if (parsed.needsRepeatBackConfirmation) {
+    result.repeatBackPrompt = parsed.phone
+      ? 'Just to confirm over a noisy line, I heard your number as ' + parsed.phone + ' — is that correct?'
+      : 'I want to make sure I have that right — could you repeat that for me?';
+  }
+  return result;
+}
+</script>
+</body>
+</html>

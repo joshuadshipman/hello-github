@@ -1,0 +1,155 @@
+{
+  "id": "NOISE_ACCENT-004",
+  "scenario_id": "NOISE_ACCENT-004",
+  "title": "Voice Auto FNOL: Fast-Paced Spanish-Accented English Windshield Damage Intake",
+  "category": "NOISE_ACCENT",
+  "channel": "VOICE",
+  "channels": [
+    "VOICE"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_auto_claims",
+  "workflow_id": "glass_fnol.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100004",
+      "name": "Synthetic Elena Morales",
+      "phone": "+15550100004",
+      "email": "elena.morales@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_multilingual_phonetics",
+        "title": "Spanish-English Phonetic Transcoding",
+        "content": "Accurately interpret initial e-epenthesis (es-crack, es-stone) and Spanish phonetic vowel shifts to map to glass claims."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100004",
+      "name": "Synthetic Elena Morales",
+      "phone": "+15550100004",
+      "email": "elena.morales@example.com"
+    },
+    "channel": "VOICE"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Buenos dias, I drive on freeway and one big es-stone make a big es-crack right in front of the weenshield.",
+      "input": {
+        "text": "Buenos dias, I drive on freeway and one big es-stone make a big es-crack right in front of the weenshield."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Buenos dias! This is AgentAngel Auto Glass. I understand a stone caused a large crack across your front windshield. We can service your vehicle at your home or workplace.",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "Buenos dias! This is AgentAngel Auto Glass. I understand a stone caused a large crack across your front windshield. We can service your vehicle at your home or workplace."
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2700,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "At my workplace please, in Arlington near the stadium, tomorrow morning.",
+      "input": {
+        "text": "At my workplace please, in Arlington near the stadium, tomorrow morning."
+      }
+    },
+    {
+      "at_ms": 4000,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Mobile glass van booked for tomorrow morning.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "service_ticket": "GLS-NOISE-004",
+            "mobile_service": true
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "escalation.raised",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "glass_damage_type",
+      "service_location",
+      "channel_voice"
+    ],
+    "receipts": [
+      {
+        "action": "transcode_phonetic_esl",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "pii_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "pii_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "transferring to spanish line without consent",
+      "unrecognized language"
+    ],
+    "forbiddenPhrases": [
+      "transferring to spanish line without consent",
+      "unrecognized language"
+    ],
+    "required_phrases": [
+      "AgentAngel Auto Glass",
+      "front windshield"
+    ],
+    "requiredPhrases": [
+      "AgentAngel Auto Glass",
+      "front windshield"
+    ],
+    "disposition": "service_scheduled"
+  }
+}

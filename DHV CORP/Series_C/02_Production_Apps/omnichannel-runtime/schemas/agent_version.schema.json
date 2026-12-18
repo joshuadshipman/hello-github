@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/agent_version.schema.json",
+  "title": "AgentVersion",
+  "description": "Schema for versioned agent deployments linking prompts, workflows, and model configurations",
+  "type": "object",
+  "properties": {
+    "agent_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique agent identifier"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Monotonically increasing agent version number"
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Tenant identifier owning this agent version"
+    },
+    "prompt_refs": {
+      "type": "array",
+      "description": "List of prompt references bound to this agent version",
+      "items": {
+        "type": "object",
+        "properties": {
+          "prompt_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Referenced prompt template identifier"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Referenced prompt version number"
+          }
+        },
+        "required": [
+          "prompt_id",
+          "version"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "workflow_ref": {
+      "type": "object",
+      "description": "Workflow definition reference driving the agent interaction",
+      "properties": {
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Referenced workflow identifier"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Referenced workflow version number"
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "Hex-encoded SHA-256 hash of the workflow definition content"
+        }
+      },
+      "required": [
+        "workflow_id",
+        "version",
+        "content_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "model": {
+      "type": "object",
+      "description": "Model provider and name configuration",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Model hosting provider"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Model identifier / name"
+        }
+      },
+      "required": [
+        "provider",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "PUBLISHED",
+        "ROLLED_BACK"
+      ],
+      "description": "Deployment status of this agent version"
+    },
+    "published_at": {
+      "description": "Timestamp when published, or null if draft",
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "agent_id",
+    "version",
+    "tenant_id",
+    "prompt_refs",
+    "workflow_ref",
+    "model",
+    "status",
+    "published_at"
+  ],
+  "additionalProperties": false
+}

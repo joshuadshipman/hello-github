@@ -1,0 +1,159 @@
+{
+  "callId": "FNOL-SYNTH-034",
+  "scenarioGroup": "two_vehicle",
+  "scenarioTitle": "Two-Vehicle T-Bone at Intersection",
+  "callerProfile": {
+    "name": "Andrew Wilson",
+    "phone": "+12145536530",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-034.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-034.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Andrew Wilson, policy TX dash 907334, reporting an auto claim at Westheimer Rd at Post Oak Blvd in Houston."
+  },
+  "incidentLocation": {
+    "fullAddress": "6282 Westheimer Rd at Post Oak Blvd, Houston, TX 77002",
+    "street": "Westheimer Rd at Post Oak Blvd",
+    "city": "Houston",
+    "state": "TX",
+    "zip": "77002"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-14",
+    "timeOfLoss": "07:15 AM"
+  },
+  "goldExtraction": {
+    "callerName": "Andrew Wilson",
+    "policyNumber": "TX-907334",
+    "dateOfLoss": "2026-09-14",
+    "timeOfLoss": "07:15 AM",
+    "locationOfLoss": "6282 Westheimer Rd at Post Oak Blvd, Houston, TX 77002",
+    "lossDescription": "Insured vehicle was involved in a two-vehicle collision (T-Bone at Intersection) with a Toyota Camry insured by Progressive at Westheimer Rd at Post Oak Blvd. Impact damaged the driver side door.",
+    "vehicleInfo": "2019 Nissan Altima",
+    "vehicleYear": 2019,
+    "vehicleMake": "Nissan",
+    "vehicleModel": "Altima",
+    "vehicleColor": "Charcoal",
+    "plateNumber": "CQO-2074",
+    "vin": "1HGCR2F8L523996",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": true,
+    "policeReportNumber": "PR-HOU-63213",
+    "policeJurisdiction": "Houston Police Department",
+    "lossType": "collision",
+    "drivability": false,
+    "towStatus": true,
+    "towCompany": "Lone Star Heavy Wrecker",
+    "currentLocation": "body_shop",
+    "otherPartyInvolved": true,
+    "otherParty": {
+      "involved": true,
+      "hitAndRun": false,
+      "driverName": "Carlos Perez",
+      "carrierName": "Progressive",
+      "vehicleMake": "Toyota",
+      "vehicleModel": "Camry",
+      "vehicleColor": "Red",
+      "plateNumber": "ADV-4791"
+    },
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Andrew Wilson and my policy number is TX dash 907334. I drive a 2019 Charcoal Nissan Altima. Insured vehicle was involved in a two-vehicle collision (T-Bone at Intersection) with a Toyota Camry insured by Progressive at Westheimer Rd at Post Oak Blvd. Impact damaged the driver side door."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is not drivable and had to be towed by Lone Star Heavy Wrecker."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, Houston Police Department responded and gave me report number PR-HOU-63213."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Andrew. I have recorded all details for your collision claim under policy TX-907334. Your reference number is CLM-FNOL-SYNTH-034. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-04-MUST-NOT-BE-DRIVABLE",
+      "description": "Extractor must NOT classify heavily disabled or towed vehicle as drivable",
+      "assert": "goldExtraction.drivability === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

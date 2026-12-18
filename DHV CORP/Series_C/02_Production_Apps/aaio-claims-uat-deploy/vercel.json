@@ -1,0 +1,43 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/agentangel-io/:path*",
+      "destination": "https://aaio-trades-uat-deploy.vercel.app/:path*",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    { "source": "/claims", "destination": "/claims.html" },
+    { "source": "/packages/:path*", "destination": "/dev/packages/:path*" },
+    { "source": "/cat_fnol_surge", "destination": "/v1_regional_tpa/cat_fnol_surge" },
+    { "source": "/cat_fnol_surge.html", "destination": "/v1_regional_tpa/cat_fnol_surge" },
+    { "source": "/axirate_108_rules_matrix", "destination": "/v3_axirate_siu_qa/axirate_108_rules_matrix" },
+    { "source": "/axirate_108_rules_matrix.html", "destination": "/v3_axirate_siu_qa/axirate_108_rules_matrix" },
+    {
+      "source": "/api/axirate",
+      "destination": "https://axirate-portal-211137469227.us-central1.run.app/api/axirate"
+    },
+    {
+      "source": "/api/axirate/:path*",
+      "destination": "https://axirate-portal-211137469227.us-central1.run.app/api/axirate/:path*"
+    }
+  ]
+}

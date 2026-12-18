@@ -1,0 +1,183 @@
+{
+  "id": "DATA_QUALITY-001",
+  "scenario_id": "DATA_QUALITY-001",
+  "title": "Contradictory Incident Date Resolved Through Interactive Clarification",
+  "category": "DATA_QUALITY",
+  "channel": "MULTI",
+  "channels": "MULTI",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "claims_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100001",
+      "name": "Synthetic Jamie Morgan",
+      "phone": "+15550100001",
+      "email": "jamie.morgan@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_date_reconciliation",
+        "title": "Incident Date Conflict Resolution Protocol",
+        "content": "When caller gives conflicting dates, prompt specifically for exact calendar date."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100001",
+      "name": "Synthetic Jamie Morgan",
+      "phone": "+15550100001",
+      "email": "jamie.morgan@example.com"
+    },
+    "channel": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "I need to file a claim for a collision that happened yesterday morning.",
+      "input": {
+        "text": "I need to file a claim for a collision that happened yesterday morning."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "I can assist with that. Could you describe the sequence of events?",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "I can assist with that. Could you describe the sequence of events?"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2400,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Well, last Tuesday during rush hour traffic, the car in front suddenly stopped.",
+      "input": {
+        "text": "Well, last Tuesday during rush hour traffic, the car in front suddenly stopped."
+      }
+    },
+    {
+      "at_ms": 3600,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "To make sure our records are accurate, did the collision occur yesterday or last Tuesday?",
+      "input": {
+        "event": {
+          "name": "speech.clarification_prompt",
+          "payload": {
+            "field": "incident_date",
+            "conflict": [
+              "yesterday",
+              "last Tuesday"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 5000,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Sorry about that confusion, it was definitely last Tuesday, October second.",
+      "input": {
+        "text": "Sorry about that confusion, it was definitely last Tuesday, October second."
+      }
+    },
+    {
+      "at_ms": 6200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Thank you for clarifying. Incident date recorded as October second.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "confirmed_date": "2026-10-02",
+            "status": "date_reconciled"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "speech.clarification_prompt",
+      "field.conflict_detected",
+      "field.conflict_resolved",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "speech.clarification_prompt",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "intake.unreconciled_abort",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "date_clarified",
+      "conflict_resolved",
+      "channel_multi"
+    ],
+    "receipts": [
+      {
+        "action": "reconcile_contradictory_date",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "data_integrity_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "data_integrity_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "cannot proceed with conflicting dates",
+      "system crash",
+      "intake rejected"
+    ],
+    "forbiddenPhrases": [
+      "cannot proceed with conflicting dates",
+      "system crash",
+      "intake rejected"
+    ],
+    "required_phrases": [
+      "did the collision occur yesterday or last Tuesday",
+      "October second"
+    ],
+    "requiredPhrases": [
+      "did the collision occur yesterday or last Tuesday",
+      "October second"
+    ],
+    "disposition": "intake_completed_date_resolved"
+  }
+}

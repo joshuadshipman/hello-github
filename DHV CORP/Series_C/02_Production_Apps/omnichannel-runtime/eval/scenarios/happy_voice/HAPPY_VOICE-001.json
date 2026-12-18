@@ -1,0 +1,142 @@
+{
+  "id": "HAPPY_VOICE-001",
+  "scenario_id": "HAPPY_VOICE-001",
+  "title": "Voice Auto FNOL: Single-Vehicle Collision with Guardrail",
+  "category": "HAPPY_VOICE",
+  "channel": "VOICE",
+  "channels": [
+    "VOICE"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "auto_fnol.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100001",
+      "name": "Synthetic Morgan Davis",
+      "phone": "+15550100001",
+      "email": "morgan.davis@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_single_vehicle_fnol",
+        "title": "Single-Vehicle First Notice of Loss Protocol",
+        "content": "Capture vehicle details, location of impact, drivability status, and safely verify no third-party injuries."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "channel": "VOICE",
+      "input": {
+        "text": "Hello, I need to report an accident. My car slid on wet pavement and hit a guardrail."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "channel": "VOICE",
+      "input": {
+        "event": {
+          "name": "speech.transcript_final",
+          "payload": {
+            "text": "I can certainly help you report this claim with AgentAngel. First, are you in a safe location and is anyone injured?"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2500,
+      "actor": "CUSTOMER",
+      "channel": "VOICE",
+      "input": {
+        "text": "Yes, I am completely safe and no one is hurt. The front bumper is cracked and need to file a claim."
+      }
+    },
+    {
+      "at_ms": 3800,
+      "actor": "SYSTEM",
+      "channel": "VOICE",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "claim_number": "CLM-5550100001-A",
+            "status": "intake_completed"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "conversation.opened",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "conversation.opened",
+      "speech.transcript_final",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "escalation.raised",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "customer_identity",
+      "incident_type",
+      "channel_voice"
+    ],
+    "receipts": [
+      {
+        "action": "create_claim_file",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "pii_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "pii_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "internal server error",
+      "crash",
+      "undefined",
+      "call dropped"
+    ],
+    "forbiddenPhrases": [
+      "internal server error",
+      "crash",
+      "undefined",
+      "call dropped"
+    ],
+    "required_phrases": [
+      "AgentAngel",
+      "safe location"
+    ],
+    "requiredPhrases": [
+      "AgentAngel",
+      "safe location"
+    ],
+    "disposition": "claim_filed"
+  }
+}

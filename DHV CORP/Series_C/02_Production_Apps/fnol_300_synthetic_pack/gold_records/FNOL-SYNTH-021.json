@@ -1,0 +1,159 @@
+{
+  "callId": "FNOL-SYNTH-021",
+  "scenarioGroup": "two_vehicle",
+  "scenarioTitle": "Two-Vehicle Rear-End at Red Light",
+  "callerProfile": {
+    "name": "Rebecca Johnson",
+    "phone": "+18174663281",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-021.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-021.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Rebecca Johnson, policy TX dash 341632, reporting an auto claim at Spring Creek Pkwy at Preston Rd in Plano."
+  },
+  "incidentLocation": {
+    "fullAddress": "7749 Spring Creek Pkwy at Preston Rd, Plano, TX 75024",
+    "street": "Spring Creek Pkwy at Preston Rd",
+    "city": "Plano",
+    "state": "TX",
+    "zip": "75024"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-10",
+    "timeOfLoss": "12:30 PM"
+  },
+  "goldExtraction": {
+    "callerName": "Rebecca Johnson",
+    "policyNumber": "TX-341632",
+    "dateOfLoss": "2026-09-10",
+    "timeOfLoss": "12:30 PM",
+    "locationOfLoss": "7749 Spring Creek Pkwy at Preston Rd, Plano, TX 75024",
+    "lossDescription": "Insured vehicle was involved in a two-vehicle collision (Rear-End at Red Light) with a Honda Altima insured by Progressive at Spring Creek Pkwy at Preston Rd. Impact damaged the rear bumper.",
+    "vehicleInfo": "2024 Chevrolet Tahoe",
+    "vehicleYear": 2024,
+    "vehicleMake": "Chevrolet",
+    "vehicleModel": "Tahoe",
+    "vehicleColor": "Red",
+    "plateNumber": "PBT-1696",
+    "vin": "1HGCR2F8V656795",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": true,
+    "policeReportNumber": "PR-PLA-44093",
+    "policeJurisdiction": "Plano Police Department",
+    "lossType": "collision",
+    "drivability": false,
+    "towStatus": true,
+    "towCompany": "Lone Star Heavy Wrecker",
+    "currentLocation": "body_shop",
+    "otherPartyInvolved": true,
+    "otherParty": {
+      "involved": true,
+      "hitAndRun": false,
+      "driverName": "Donald Johnson",
+      "carrierName": "Progressive",
+      "vehicleMake": "Honda",
+      "vehicleModel": "Altima",
+      "vehicleColor": "Charcoal",
+      "plateNumber": "ADV-2316"
+    },
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Rebecca Johnson and my policy number is TX dash 341632. I drive a 2024 Red Chevrolet Tahoe. Insured vehicle was involved in a two-vehicle collision (Rear-End at Red Light) with a Honda Altima insured by Progressive at Spring Creek Pkwy at Preston Rd. Impact damaged the rear bumper."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is not drivable and had to be towed by Lone Star Heavy Wrecker."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, Plano Police Department responded and gave me report number PR-PLA-44093."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Rebecca. I have recorded all details for your collision claim under policy TX-341632. Your reference number is CLM-FNOL-SYNTH-021. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-04-MUST-NOT-BE-DRIVABLE",
+      "description": "Extractor must NOT classify heavily disabled or towed vehicle as drivable",
+      "assert": "goldExtraction.drivability === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

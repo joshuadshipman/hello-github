@@ -1,0 +1,30 @@
+const p=require("path").join(__dirname,"second_listener_rag_engine.js");
+const e=require(p);
+const r=[];
+function t(n,f){try{const v=f();r.push([n,v===true?"PASS":"FAIL "+JSON.stringify(v)])}catch(x){r.push([n,"THROW "+x.message])}}
+t("exports",()=>typeof e.query==="function"&&typeof e.processTurn==="function"&&e.SCRIPT_DB&&Array.isArray(e.SECOND_LISTENER_WEB_ALLOWLIST));
+const D=e.isAllowedWebDomain;
+t("allow exact",()=>D("https://maps.googleapis.com/maps/api")===true);
+t("allow sub",()=>D("api.weather.gov:443")===true);
+t("deny evil",()=>D("https://evil.com/maps.googleapis.com")===false);
+t("deny suffix",()=>D("notmaps.googleapis.com.evil.com")===false&&D("xapi.weather.gov")===false);
+t("deny userinfo",()=>D("maps.googleapis.com@evil.com")===false);
+t("allow query-only",()=>D("https://maps.googleapis.com?x=1")===true);
+t("allow fragment",()=>D("https://api.weather.gov#a")===true);
+t("allow trailing dot",()=>D("api.weather.gov.")===true);
+t("deny empty/nonstr",()=>D("")===false&&D(null)===false&&D(5)===false);
+t("processTurn null",()=>e.processTurn(null,{})===null&&e.processTurn("",{})===null);
+t("processTurn plain",()=>{const v=e.processTurn("my name is John",{language:"en",specialist:"claims"});return v===null||typeof v==="object"});
+t("hesitation",()=>{const v=e.detectHesitation("um hold on let me find it",{lang:"en"});return v===null||typeof v==="object"});
+t("lev",()=>e.levenshteinDistance("kitten","sitting")===3);
+t("getWebAllowlist",()=>e.getWebAllowlist().length===3);
+t("query",()=>{const v=e.query("what is the deductible",{lang:"en",specialist:"claims"});return v===null||typeof v==="object"});
+t("detectCorrection",()=>{const v=e.detectCorrection("no wait that's wrong",{language:"en"},{lang:"en",spec:"claims",currentSlot:"name"});return v===null||typeof v==="object"});
+t("detectInquiry",()=>{const v=e.detectInquiry("who are you",{language:"en"},{lang:"en",spec:"claims",currentSlot:"name"});return v===null||typeof v==="object"});
+t("auditPreSummary",()=>{const v=e.auditPreSummaryCompleteness({});return v!==undefined});
+t("scoreLoc",()=>typeof e.scoreLocationSpecificity("123 Main St, Tyler TX")==="number");
+t("scoreVeh",()=>typeof e.scoreVehicleSpecificity("2018 Honda Accord")==="number");
+t("closestPeril",()=>{e.findClosestCanonicalPeril("hale");return true});
+let f=0;r.forEach(([n,s])=>{console.log(s.startsWith("PASS")?"PASS":s,"-",n);if(!s.startsWith("PASS"))f++});
+console.log("failures="+f);process.exit(f?1:0);
+

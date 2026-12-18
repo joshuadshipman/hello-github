@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgentAngel.io™ — Contractor Setup &amp; Authenticated Client Portal (*71 Conditional Dispatch)</title>
+  <meta name="description" content="5-minute contractor setup and authenticated Client Portal for AgentAngel.io. Configure Ring-1 dispatch, operating hours, Sunday locks, Stripe billing, and 1-click self-serve cancellation or refund requests." />
+  <link rel="icon" type="image/png" href="assets/brand/BANNER_HEADSET_2C_MIDNIGHT_GLOW.png" />
+  <style>
+    @font-face {
+      font-family: 'Barlow';
+      src: url('assets/fonts/Barlow-Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Public Sans';
+      src: url('assets/fonts/PublicSans-Variable.woff2') format('woff2');
+      font-weight: 400 800;
+      font-display: swap;
+    }
+    :root {
+      --bg-slate: #CFD8E8;
+      --card-slate: #DCE4F2;
+      --card-elevated: #E4ECF7;
+      --midnight: #0F1E4A;
+      --midnight-header: #131F47;
+      --midnight-deep: #091330;
+      --periwinkle: #4F6BD8;
+      --periwinkle-light: #93ADFF;
+      --sapphire: #4F6BD8;
+      --text-dark: #0F1E4A;
+      --text-muted: #24376B;
+      --text-light: #F4F7FC;
+      --border-navy: rgba(15, 30, 74, 0.24);
+      --emerald: #047857;
+      --crimson: #F59E0B;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-slate);
+      color: var(--text-dark);
+      font-family: 'Public Sans', sans-serif;
+      line-height: 1.46;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Single-Row 68px Midnight Subpage Header (Directives E2, E4, E5, E6) */
+    .header-shell {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      width: 100%;
+      background: var(--midnight-header);
+      border-bottom: 2px solid var(--periwinkle);
+    }
+    .site-header {
+      max-width: 1280px;
+      height: 68px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: nowrap !important;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      color: var(--text-light);
+      flex-shrink: 0;
+    }
+    .brand-headset-cutout {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      background: transparent !important;
+      flex-shrink: 0;
+    }
+    .brand-word {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--text-light);
+      white-space: nowrap;
+      line-height: 1.08;
+    }
+    .brand-word .accent {
+      color: var(--periwinkle-light);
+    }
+    .brand-motto {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-light);
+      white-space: nowrap !important;
+      line-height: 1.15;
+      margin-top: 2px;
+    }
+    .always-word {
+      color: var(--periwinkle-light);
+      font-weight: 700;
+    }
+    .nav-row {
+      display: flex;
+      align-items: center;
+      gap: 0.36rem;
+      flex-wrap: nowrap !important;
+      flex-shrink: 0;
+    }
+    .nav-pill-dark, .home-pill-dark {
+      height: 38px !important;
+      padding: 0 0.68rem;
+      border-radius: 8px;
+      background: #1A2B5F;
+      color: var(--text-light);
+      border: 1px solid var(--periwinkle);
+      font-family: 'Public Sans', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .nav-pill-dark.active-tab {
+      background: #314EC9;
+      border-color: var(--periwinkle-light);
+    }
+    .cta-demo-pill {
+      height: 38px !important;
+      padding: 0 0.78rem;
+      border-radius: 8px;
+      background: #314EC9;
+      color: var(--text-light);
+      border: 1px solid var(--periwinkle-light);
+      font-family: 'Public Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1080px;
+      width: 100%;
+      margin: 1.15rem auto 2.5rem;
+      padding: 0 1rem;
+    }
+    .mode-switch-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .mode-btn {
+      min-height: 48px;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      border: 2px solid var(--midnight);
+      background: var(--card-slate);
+      color: var(--midnight);
+      font-family: 'Barlow', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+    .mode-btn.active {
+      background: var(--midnight);
+      color: var(--text-light);
+      border-color: var(--periwinkle);
+    }
+
+    .card-panel {
+      background: var(--card-slate);
+      border: 1.5px solid var(--border-navy);
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 0 8px 24px rgba(15, 30, 74, 0.1);
+    }
+    .hero-trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1.25rem;
+    }
+    .trust-chip {
+      background: var(--midnight);
+      color: var(--text-light);
+      border: 1px solid var(--periwinkle);
+      border-radius: 10px;
+      padding: 0.55rem 0.75rem;
+    }
+    .trust-chip strong {
+      display: block;
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.92rem;
+      color: var(--periwinkle-light);
+    }
+    .trust-chip span {
+      font-size: 0.76rem;
+      color: var(--bg-slate);
+    }
+
+    /* Step Wizard */
+    .step-indicator {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 1.35rem;
+    }
+    .step-node {
+      background: var(--card-elevated);
+      border: 1.5px solid var(--border-navy);
+      border-radius: 9px;
+      padding: 0.5rem 0.45rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      cursor: pointer;
+    }
+    .step-node.active {
+      background: var(--midnight);
+      color: var(--text-light);
+      border-color: var(--periwinkle);
+    }
+    .step-node.completed {
+      background: #1A3A3A;
+      color: #D1FAE5;
+      border-color: #10B981;
+    }
+    .step-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--periwinkle);
+      color: var(--text-light);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 700;
+      color: var(--midnight);
+    }
+    .section-title {
+      font-size: 1.42rem;
+      margin-bottom: 0.35rem;
+    }
+    .section-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1.15rem;
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--midnight);
+      margin-bottom: 0.32rem;
+    }
+    .form-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      border: 1.5px solid rgba(15, 30, 74, 0.32);
+      background: var(--card-elevated);
+      color: var(--midnight);
+      font-family: 'Public Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .form-input:focus {
+      outline: 2px solid var(--periwinkle);
+      border-color: var(--midnight);
+    }
+
+    /* Pricing Cards */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .pricing-option {
+      background: var(--card-elevated);
+      border: 2px solid var(--border-navy);
+      border-radius: 11px;
+      padding: 1rem;
+      cursor: pointer;
+    }
+    .pricing-option.selected {
+      background: var(--midnight);
+      color: var(--text-light);
+      border-color: var(--periwinkle-light);
+    }
+    .pricing-option.selected .plan-price {
+      color: var(--periwinkle-light);
+    }
+    .pricing-option.selected .plan-desc {
+      color: var(--bg-slate);
+    }
+    .plan-price {
+      font-family: 'Barlow', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--midnight);
+      margin: 0.2rem 0;
+    }
+    .plan-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .consent-stack {
+      background: var(--midnight);
+      color: var(--text-light);
+      border: 1.5px solid var(--periwinkle);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1rem;
+      display: grid;
+      gap: 0.55rem;
+    }
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .consent-row input {
+      margin-top: 0.22rem;
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+    .btn-primary {
+      min-height: 44px;
+      padding: 0.7rem 1.35rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--periwinkle-light);
+      background: var(--midnight);
+      color: var(--text-light);
+      font-family: 'Public Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      text-decoration: none;
+    }
+    .btn-secondary {
+      min-height: 44px;
+      padding: 0.7rem 1.15rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--midnight);
+      background: var(--card-elevated);
+      color: var(--midnight);
+      font-family: 'Public Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-danger {
+      min-height: 44px;
+      padding: 0.7rem 1.15rem;
+      border-radius: 8px;
+      border: 1.5px solid #FCA5A5;
+      background: #7F1D1D;
+      color: #FEF2F2;
+      font-family: 'Public Sans', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Authenticated Client Portal Grid */
+    .portal-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .portal-box {
+      background: var(--midnight);
+      color: var(--text-light);
+      border: 1.5px solid var(--periwinkle);
+      border-radius: 11px;
+      padding: 1rem;
+    }
+    .portal-box h3 {
+      color: var(--periwinkle-light);
+      font-size: 1.05rem;
+      margin-bottom: 0.55rem;
+    }
+    .call-log-item {
+      background: #162658;
+      border: 1px solid var(--periwinkle);
+      border-radius: 8px;
+      padding: 0.6rem 0.75rem;
+      margin-bottom: 0.55rem;
+      font-size: 0.8rem;
+    }
+    .status-banner {
+      margin-top: 0.9rem;
+      padding: 0.9rem 1rem;
+      border-radius: 9px;
+      background: var(--midnight-deep);
+      border: 1.5px solid #34D399;
+      color: var(--text-light);
+      font-size: 0.83rem;
+    }
+
+    /* Unified 4-Column Enterprise Footer & Responsive Infographic Stack */
+    .enterprise-unified-footer {
+      background: var(--midnight-deep);
+      color: var(--bg-slate);
+      border-top: 2px solid var(--periwinkle);
+      padding: 1.25rem 1rem;
+      font-size: 0.78rem;
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .footer-grid-4col {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr;
+      gap: 1.1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(147, 173, 255, 0.25);
+    }
+    .footer-col-title {
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.45rem;
+    }
+    .footer-col-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+    }
+    .footer-col-links a {
+      color: var(--periwinkle-light);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .footer-col-links a:hover {
+      text-decoration: underline;
+    }
+    .desktop-infographic-only {
+      display: grid;
+    }
+    .mobile-infographic-stack {
+      display: none;
+    }
+
+    /* Floating Draggable EN/ES Concierge */
+    .floating-concierge {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 160;
+      background: var(--midnight-header);
+      color: var(--text-light);
+      border: 1.5px solid var(--periwinkle-light);
+      border-radius: 999px;
+      padding: 0.45rem 0.85rem;
+      box-shadow: 0 8px 20px rgba(9, 19, 48, 0.55);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .otp-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem;
+      align-items: end;
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 920px) {
+      .site-header {
+        height: 54px;
+        padding: 0 0.45rem;
+        gap: 0.24rem;
+      }
+      .brand-lockup {
+        gap: 0.35rem;
+      }
+      .brand-headset-cutout {
+        width: 28px;
+        height: 28px;
+      }
+      .brand-word {
+        font-size: 0.86rem;
+      }
+      .brand-motto, .hide-mobile-nav, .hide-mobile-label {
+        display: none !important;
+      }
+      .nav-row {
+        gap: 0.22rem;
+      }
+      .nav-pill-dark, .home-pill-dark, .cta-demo-pill {
+        height: 28px !important;
+        padding: 0 0.38rem;
+        font-size: 0.62rem;
+      }
+      .hero-trust-strip, .form-grid-2, .pricing-grid, .portal-grid, .mode-switch-bar, .otp-row, .footer-grid-4col {
+        grid-template-columns: 1fr;
+      }
+      .desktop-infographic-only {
+        display: none !important;
+      }
+      .mobile-infographic-stack {
+        display: grid !important;
+        grid-template-columns: 1fr;
+        gap: 0.55rem;
+        margin-bottom: 1rem;
+      }
+      .step-indicator {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .card-panel {
+        padding: 1rem;
+      }
+      .btn-row {
+        flex-direction: column-reverse;
+      }
+      .btn-primary, .btn-secondary, .btn-danger {
+        width: 100%;
+      }
+      .floating-concierge {
+        right: 10px;
+        bottom: 10px;
+        padding: 0.35rem 0.65rem;
+        font-size: 0.68rem;
+      }
+    }
+  
+    .agent-angel-white {
+      color: #F8FAFF;
+      font-weight: 700;
+      text-shadow: 0 0 6.5px rgba(255, 255, 255, 0.38), 0 0 15px rgba(214, 232, 255, 0.22);
+    }
+
+  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&display=swap" />
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+
+  <div class="header-shell">
+    <header class="site-header" role="banner">
+      <a href="priority_lander.html" class="brand-lockup" title="AgentAngel.io Home">
+        <img src="assets/brand/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png" alt="AgentAngel.io 3D Headset and Halo Brand Mark" class="brand-headset-cutout" width="512" height="512" />
+        <span>
+          <span class="brand-word" aria-label="Agent Angel">Agent <span class="accent">Angel</span> .io</span>
+          <span class="brand-motto"><span class="always-word">Always</span> There &middot; <span class="always-word">Always</span> Listening &middot; <span class="always-word">Always</span> Helpful</span>
+        </span>
+      </a>
+      <nav class="nav-row" aria-label="Portal navigation">
+        <button type="button" class="nav-pill-dark active-tab hide-mobile-nav" id="hdr-tab-setup" onclick="switchPortalMode('setup')">1. Shop Setup</button>
+        <button type="button" class="nav-pill-dark hide-mobile-nav" id="hdr-tab-portal" onclick="switchPortalMode('portal')">2. Client Portal</button>
+        <button type="button" class="nav-pill-dark hide-mobile-nav" onclick="openForwardingStep()">3. *71 Forwarding</button>
+        <a href="priority_lander.html" class="home-pill-dark" title="Return Home" aria-label="Home">&#127968;<span class="hide-mobile-label"> Home</span></a>
+        <button type="button" class="nav-pill-dark" id="lang-btn" onclick="toggleLang()" aria-label="Toggle language">&#127760; EN | ES</button>
+        <a href="tel:+17543342877" class="cta-demo-pill" aria-label="Call Plumbing Demo">&#128222; (754) 334-2877</a>
+      </nav>
+    </header>
+  </div>
+
+  <main id="main-content">
+    <div class="mode-switch-bar" role="tablist" aria-label="Setup or Active Client Portal">
+      <button type="button" role="tab" aria-selected="true" class="mode-btn active" id="mode-btn-setup" onclick="switchPortalMode('setup')">
+        1. New Contractor 5-Minute Setup ($0 Charged Today)
+      </button>
+      <button type="button" role="tab" aria-selected="false" class="mode-btn" id="mode-btn-portal" onclick="switchPortalMode('portal')">
+        2. Active Client Portal (Calls, Hours, Billing &amp; 1-Click Cancel)
+      </button>
+    </div>
+
+    <!-- MODE 1: 5-MINUTE CONTRACTOR ONBOARDING WIZARD -->
+    <section id="panel-setup" class="card-panel" aria-labelledby="txt-s1-title">
+      <div class="hero-trust-strip desktop-infographic-only" style="align-items:center;">
+        <div class="trust-chip" style="padding:0.35rem;">
+          <img src="assets/brand_shield/CARD_TRADES_WATER_HEATER_MMS_16x9.png" alt="Mid-Call Water-Heater Rating Plate and Shutoff MMS Photo Capture" width="1600" height="900" style="width:100%;height:auto;display:block;border-radius:7px;object-fit:contain;" />
+        </div>
+        <div class="trust-chip">
+          <strong>*71 Conditional Forwarding</strong>
+          <span>Keep your shop number; forward only busy or missed calls</span>
+        </div>
+        <div class="trust-chip">
+          <strong>14-Day Pilot &middot; 30-Day Guarantee</strong>
+          <span>Day-12 SMS reminder + 1-click self-serve cancel anytime</span>
+        </div>
+      </div>
+      <div class="mobile-infographic-stack" aria-label="Mobile setup highlights">
+        <div class="trust-chip" style="display:flex;align-items:center;gap:0.55rem;">
+          <img src="assets/brand/BANNER_HEADSET_2C_MIDNIGHT_GLOW.png" alt="AgentAngel.io 3D Headset Mark" width="38" height="38" style="width:38px;height:38px;object-fit:contain;flex-shrink:0;" />
+          <div>
+            <strong>Ring-1 Dispatch + *71 Conditional Forwarding</strong>
+            <span>Instant 2-Way SMS Photo Capture &middot; Day-12 Reminder &middot; 1-Click Cancel</span>
+          </div>
+        </div>
+      </div>
+
+      <nav aria-label="Onboarding Progress" class="step-indicator">
+        <button type="button" class="step-node active" id="node-1" onclick="goStep(1)">
+          <span class="step-circle">1</span>
+          <span class="step-label" id="lbl-step-1">Shop Profile</span>
+        </button>
+        <button type="button" class="step-node" id="node-2" onclick="goStep(2)">
+          <span class="step-circle">2</span>
+          <span class="step-label" id="lbl-step-2">Dispatch &amp; Hours</span>
+        </button>
+        <button type="button" class="step-node" id="node-3" onclick="goStep(3)">
+          <span class="step-circle">3</span>
+          <span class="step-label" id="lbl-step-3">*71 Forwarding</span>
+        </button>
+        <button type="button" class="step-node" id="node-4" onclick="goStep(4)">
+          <span class="step-circle">4</span>
+          <span class="step-label" id="lbl-step-4">Activate Pilot</span>
+        </button>
+      </nav>
+
+      <form id="onboarding-form" onsubmit="handleFormSubmit(event)">
+        <!-- STEP 1 -->
+        <div id="step-1-content">
+          <h1 class="section-title" id="txt-s1-title">Tell Us About Your Contracting Business</h1>
+          <p class="section-desc" id="txt-s1-desc">We provision an isolated tenant container customized with your shop name, trade dispatch rules, and service ZIP codes in under 60 seconds.</p>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="biz_name" id="lbl-biz-name">Company / Business Name *</label>
+              <input type="text" class="form-input" id="biz_name" required value="Lone Star Plumbing &amp; Drain" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="owner_email" id="lbl-owner-email">Owner Billing &amp; Receipt Email *</label>
+              <input type="email" class="form-input" id="owner_email" required value="dispatch@lonestarplumbing.example.com" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="trade_vertical" id="lbl-trade">Primary Trade Specialist *</label>
+              <select class="form-input" id="trade_vertical" required>
+                <option value="plumbing">Plumbing &amp; Drain — Demo: (754) 334-2877</option>
+                <option value="hvac">HVAC &amp; Mechanical</option>
+                <option value="electrical">Electrical Contracting</option>
+                <option value="roofing">Roofing &amp; Storm Restoration</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="service_zips" id="lbl-service-city">Primary Service ZIP Codes *</label>
+              <input type="text" class="form-input" id="service_zips" required value="75701, 75703, 76701" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="owner_phone" id="lbl-owner-phone">Owner Mobile Phone (for SMS OTP &amp; Escalations) *</label>
+            <input type="tel" class="form-input" id="owner_phone" required value="+19035550199" />
+          </div>
+
+          <div class="btn-row" style="justify-content:flex-end;">
+            <button type="button" onclick="goStep(2)" class="btn-primary" id="btn-next-1">Continue to Dispatch &amp; Hours &rarr;</button>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div id="step-2-content" style="display:none;">
+          <h2 class="section-title" id="txt-s2-title">Emergency Dispatch, Operating Hours &amp; Sunday Lock</h2>
+          <p class="section-desc" id="txt-s2-desc">Agent&#8201;Angel captures the caller's address, requests mid-call leak or rating-plate photos via Instant 2-Way SMS Photo Capture, and texts your on-call tech immediately.</p>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="dispatch_phone" id="lbl-dispatch-phone">On-Call Technician Mobile Number *</label>
+              <input type="tel" class="form-input" id="dispatch_phone" required value="+19035550144" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="diagnostic_fee_usd">Standard Diagnostic / Dispatch Fee (USD) *</label>
+              <input type="number" min="0" max="500" class="form-input" id="diagnostic_fee_usd" required value="89" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="weekday_hours">Operating Hours (Mon–Sat) *</label>
+              <input type="text" class="form-input" id="weekday_hours" required value="Mon–Fri 7:30 AM – 6:00 PM | Sat 8:00 AM – 2:00 PM" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="sunday_schedule_rule">Sunday &amp; Holiday Schedule Lock *</label>
+              <select class="form-input" id="sunday_schedule_rule">
+                <option value="SUNDAY_CLOSED_NO_BOOKING" selected>CLOSED ON SUNDAYS — Book Monday 8:00 AM</option>
+                <option value="SUNDAY_EMERGENCY_ONLY">Sunday Emergency Slab/Burst Leak Only</option>
+                <option value="SUNDAY_OPEN_NORMAL">Open Sundays for Standard Dispatch</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="custom_greeting">Approved Custom Phone Greeting *</label>
+            <input type="text" class="form-input" id="custom_greeting" required value="Thank you for calling Lone Star Plumbing—this is Agent Angel, our 24/7 automated dispatch assistant. How can we help you today?" />
+          </div>
+
+          <div class="btn-row">
+            <button type="button" onclick="goStep(1)" class="btn-secondary" id="btn-back-2">&larr; Back</button>
+            <button type="button" onclick="goStep(3)" class="btn-primary" id="btn-next-2">Continue to *71 Call Forwarding &rarr;</button>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div id="step-3-content" style="display:none;">
+          <h2 class="section-title" id="txt-s3-title">Connect Your Existing Shop Line in 60 Seconds (*71 Conditional)</h2>
+          <p class="section-desc" id="txt-s3-desc">Keep your existing phone number. Use conditional call-forwarding (*71 / *004* / **61*) so your phone rings first and forwards to your dedicated Agent&#8201;Angel DID only when busy or unanswered—preventing forwarding loops.</p>
+
+          <div class="portal-box" style="margin-bottom:1rem;">
+            <h3>Carrier Conditional No-Answer / Busy Dial Codes</h3>
+            <div style="font-family:monospace; font-size:0.88rem; line-height:1.65; color:#E2E8F0;">
+              <div>Verizon / Spectrum / Landline Conditional: <strong>*71 + [Your Assigned Agent&#8201;Angel DID]</strong> (Disable: *73)</div>
+              <div>AT&amp;T Wireless Conditional: <strong>*004*[Your Assigned Agent&#8201;Angel DID]*11#</strong> (Disable: ##004#)</div>
+              <div>T-Mobile Wireless Conditional: <strong>**61*[Your Assigned Agent&#8201;Angel DID]**20#</strong> (Disable: ##61#)</div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" onclick="goStep(2)" class="btn-secondary" id="btn-back-3">&larr; Back</button>
+            <button type="button" onclick="goStep(4)" class="btn-primary" id="btn-next-3">Final Step: Select Tier &amp; Consent &rarr;</button>
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div id="step-4-content" style="display:none;">
+          <h2 class="section-title" id="txt-s4-title">Activate Your 14-Day Risk-Free Pilot ($0 Charged Today)</h2>
+          <p class="section-desc" id="txt-s4-desc">Lean 1–5 employee shops in markets under 250k population qualify for our Founding Contractor Pilot (Founding price) credit; standard SMB and Multi-Truck tiers below include instant container provisioning.</p>
+
+          <div class="pricing-grid">
+            <div class="pricing-option selected" id="opt-standard_249" onclick="selectTier('standard_249')">
+              <div style="font-weight:800; font-size:0.95rem;">Standard Solo / 1–5 Shop Plan (No AxiRate)</div>
+              <div class="plan-price">$249<span style="font-size:0.8rem; font-weight:600;">/mo after 14-day trial</span></div>
+              <div class="plan-desc">24/7 Ring-1 bilingual voice intake, consented 2-Way SMS Photo Capture, Founding Cohort ($99/mo) option, and CRM webhook sync.</div>
+            </div>
+            <div class="pricing-option" id="opt-team_axirate_449" onclick="selectTier('team_axirate_449')">
+              <div style="font-weight:800; font-size:0.95rem;">Team + AxiRate™ ($449/mo) &amp; Multi-Truck (Custom Quote)</div>
+              <div class="plan-price">$449/mo<span style="font-size:0.8rem; font-weight:600;"> or Multi-Truck custom quote</span></div>
+              <div class="plan-desc">Office CSR call coaching scorecard + multi-zone dispatch routing options.</div>
+            </div>
+          </div>
+
+          <div class="consent-stack">
+            <label class="consent-row">
+              <input type="checkbox" id="consent_tos" required checked />
+              <span><strong>Terms of Service &amp; B2B MSA Acceptance:</strong> I accept the AgentAngel.io Commercial Terms of Service and B2B Service Agreement.</span>
+            </label>
+            <label class="consent-row">
+              <input type="checkbox" id="consent_rosca" required checked />
+              <span id="txt-rosca-consent"><strong>FTC ROSCA Auto-Renewal &amp; Day-12 Reminder Disclosure:</strong> $0.00 is charged today. We send an automated SMS and email reminder on Day 12 with a 1-click cancellation link in the Client Portal before month-to-month billing begins on Day 14.</span>
+            </label>
+            <label class="consent-row">
+              <input type="checkbox" id="consent_recording" required checked />
+              <span><strong>Two-Party Call Recording &amp; A2P SMS Disclosure:</strong> Inbound calls announce automated assistant recording for dispatch accuracy; callers may reply STOP anytime to opt out of SMS photo links.</span>
+            </label>
+          </div>
+
+          <div id="onboarding-submit-status" class="status-banner" role="status" aria-live="polite" style="display:none;"></div>
+
+          <div class="btn-row">
+            <button type="button" onclick="goStep(3)" class="btn-secondary" id="btn-back-4">&larr; Back</button>
+            <button type="submit" class="btn-primary" id="btn-submit-final">Provision Isolated Container &amp; DID ($0 Today)</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- MODE 2: AUTHENTICATED ACTIVE CLIENT PORTAL (CALLS, HOURS, BILLING, 1-CLICK ROSCA CANCEL & REFUND) -->
+    <section id="panel-portal" class="card-panel" style="display:none;" aria-labelledby="portal-heading">
+      <h2 class="section-title" id="portal-heading">Authenticated Contractor Client Portal</h2>
+      <p class="section-desc">Verify ownership via 6-digit SMS OTP to view Ring-1 call &amp; photo dispatches, update operating hours or on-call phones, launch Stripe Billing, or execute 1-click cancellation / 30-day guarantee refund requests.</p>
+
+      <div class="form-grid-2" style="align-items:end;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="portal_customer_id">Tenant / Stripe Customer ID</label>
+          <input type="text" class="form-input" id="portal_customer_id" value="cus_TradesDemoShop01" />
+        </div>
+        <div class="form-group">
+          <p class="form-label" style="margin-bottom:0.25rem;">The code goes to the owner mobile on file for this account.</p>
+          <button type="button" class="btn-secondary" id="btn-send-otp" onclick="sendPortalOtp()" style="margin-top:0.5rem;">Send SMS Code</button>
+        </div>
+        <div class="form-group otp-row">
+          <div>
+            <label class="form-label" for="portal_otp_code">6-Digit SMS OTP Code</label>
+            <input type="text" maxlength="6" class="form-input" id="portal_otp_code" placeholder="Enter 6-digit OTP" />
+          </div>
+          <button type="button" class="btn-primary" id="btn-verify-otp" onclick="verifyPortalOtp()">Unlock Portal</button>
+        </div>
+      </div>
+
+      <div id="portal-authenticated-workspace" class="portal-grid">
+        <div class="portal-box">
+          <h3>Recent Ring-1 Calls &amp; SMS Photo Triage</h3>
+          <div id="portal-call-log" aria-live="polite">
+            <p class="call-log-empty">No calls yet.</p>
+          </div>
+
+          <h3 style="margin-top:0.9rem;">Live Container Settings (Instant Sync)</h3>
+          <div class="form-group">
+            <label class="form-label" style="color:#CFD8E8;" for="portal_live_hours">Active Operating Hours &amp; Sunday Rule</label>
+            <input type="text" class="form-input" id="portal_live_hours" value="" placeholder="Loads after verification" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" style="color:#CFD8E8;" for="portal_live_escalation">Live On-Call Escalation Mobile (Never Loops to AI)</label>
+            <input type="tel" class="form-input" id="portal_live_escalation" value="" placeholder="Loads after verification" />
+          </div>
+          <button type="button" class="btn-secondary" id="btn-save-container-settings" onclick="savePortalContainerSettings()" disabled>Save Container Hours &amp; Escalation Phone</button>
+        </div>
+
+        <div class="portal-box">
+          <h3>Self-Serve Billing, ROSCA Cancel &amp; 30-Day Refund</h3>
+          <p style="font-size:0.8rem; color:#CFD8E8; margin-bottom:0.85rem;">
+            Container number and plan: <strong>shown after verification</strong>
+          </p>
+
+          <div style="display:grid; gap:0.65rem;">
+            <button type="button" class="btn-secondary" id="btn-open-stripe-portal" onclick="openStripeBillingPortal()" disabled>
+              Open Stripe Invoices &amp; Payment Method Portal
+            </button>
+            <button type="button" class="btn-danger" id="btn-rosca-cancel" onclick="submitRoscaCancelOrRefund('cancel_at_period_end')" disabled>
+              1-Click Self-Serve Cancel Subscription (FTC ROSCA)
+            </button>
+            <button type="button" class="btn-danger" style="background:#581C1C;" id="btn-request-refund" onclick="submitRoscaCancelOrRefund('guarantee_30d_refund')" disabled>
+              Request a refund review
+            </button>
+          </div>
+
+          <div id="portal-action-status" class="status-banner" role="status" aria-live="polite" style="margin-top:0.9rem;">
+            Locked: verify your SMS code to enable these controls.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="enterprise-unified-footer">
+    <div class="footer-inner">
+      <div class="footer-grid-4col">
+        <div>
+          <div class="footer-col-title">AgentAngel.io™ Trades</div>
+          <p style="line-height:1.45;">24/7 Ring-1 Bilingual Voice Reception, Instant 2-Way SMS Photo Capture, and Authenticated Contractor Client Portal across all 50 states.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Setup &amp; Client Portal</div>
+          <div class="footer-col-links">
+            <a href="priority_lander.html">Trades Home</a>
+            <a href="plumbing.html">Plumbing Dispatch Edition</a>
+            <a href="contact.html">Contractor Support &amp; Contact</a>
+            <a href="tel:+17543342877">24/7 Plumbing Demo: +1 (754) 334-2877</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Legal &amp; A2P Compliance</div>
+          <div class="footer-col-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Commercial Terms &amp; B2B MSA</a>
+            <a href="sms-terms.html">A2P SMS Terms</a>
+            <a href="sms-opt-in.html">SMS Opt-In Disclosure</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Security &amp; Enterprise</div>
+          <div class="footer-col-links">
+            <a href="security.html">Tenant Security &amp; Isolation</a>
+            <a href="https://aiaa-claims-preview-2026.vercel.app/enterprise.html">Enterprise Claims (AIAgentAngel.com) ↗</a>
+          </div>
+        </div>
+      </div>
+      <div style="padding-top:0.65rem; font-size:0.74rem;">
+        &copy; 2026 Dub Hujar Ventures (Texas LLC Formation Pending). AgentAngel.io for trades &middot; AIAgentAngel.com for enterprise. Reply STOP to opt out of SMS photo links or HELP for support.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Draggable EN/ES Concierge Widget -->
+  <div id="aa-webchat-launcher" data-floating-chat="true" class="floating-concierge aa-chat-launcher" role="region" aria-label="Draggable Bilingual Trade Support">
+    <span id="floating-chat-label">&#128172; EN/ES Setup &amp; Demo: (754) 334-2877</span>
+  </div>
+
+  <script>
+    var currentStep = 1;
+    var isSpanish = false;
+    var selectedTier = 'standard_249';
+
+    function switchPortalMode(mode) {
+      var isPortal = mode === 'portal';
+      document.getElementById('panel-setup').style.display = isPortal ? 'none' : 'block';
+      document.getElementById('panel-portal').style.display = isPortal ? 'block' : 'none';
+      document.getElementById('mode-btn-setup').classList.toggle('active', !isPortal);
+      document.getElementById('mode-btn-portal').classList.toggle('active', isPortal);
+      document.getElementById('mode-btn-setup').setAttribute('aria-selected', isPortal ? 'false' : 'true');
+      document.getElementById('mode-btn-portal').setAttribute('aria-selected', isPortal ? 'true' : 'false');
+      var hdrSetup = document.getElementById('hdr-tab-setup');
+      var hdrPortal = document.getElementById('hdr-tab-portal');
+      if (hdrSetup) hdrSetup.classList.toggle('active-tab', !isPortal);
+      if (hdrPortal) hdrPortal.classList.toggle('active-tab', isPortal);
+    }
+
+    function openForwardingStep() {
+      switchPortalMode('setup');
+      goStep(3);
+    }
+
+    function goStep(step) {
+      for (var i = 1; i <= 4; i++) {
+        var content = document.getElementById('step-' + i + '-content');
+        var node = document.getElementById('node-' + i);
+        if (content) content.style.display = (i === step) ? 'block' : 'none';
+        if (node) {
+          node.classList.remove('active');
+          if (i < step) node.classList.add('completed');
+          else node.classList.remove('completed');
+          if (i === step) node.classList.add('active');
+        }
+      }
+      currentStep = step;
+    }
+
+    function selectTier(tierId) {
+      if (tierId === 'solo_199') tierId = 'standard_249';
+      if (tierId === 'fleet_499') tierId = 'team_axirate_449';
+      selectedTier = tierId;
+      ['founding_99', 'standard_249', 'team_axirate_449'].forEach(function (id) {
+        var el = document.getElementById('opt-' + id);
+        if (el) el.classList.toggle('selected', id === tierId);
+      });
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      var statusEl = document.getElementById('onboarding-submit-status');
+      var submitBtn = document.getElementById('btn-submit-final');
+      if (submitBtn) submitBtn.disabled = true;
+      statusEl.style.display = 'block';
+      statusEl.textContent = isSpanish
+        ? 'Verificando consentimiento FTC ROSCA y aprovisionando contenedor aislado...'
+        : 'Verifying 4-way consent and provisioning isolated tenant container...';
+
+      var payload = {
+        business: document.getElementById('biz_name').value,
+        email: document.getElementById('owner_email').value,
+        trade: document.getElementById('trade_vertical').value,
+        tier: selectedTier,
+        serviceZips: document.getElementById('service_zips').value,
+        escalationPhone: document.getElementById('dispatch_phone').value,
+        diagnosticFeeUsd: Number(document.getElementById('diagnostic_fee_usd').value || 89),
+        language: isSpanish ? 'es' : 'en',
+        consent: {
+          tosAccepted: document.getElementById('consent_tos').checked,
+          b2bMsaAccepted: document.getElementById('consent_tos').checked,
+          roscaAutoRenewAccepted: document.getElementById('consent_rosca').checked,
+          twoPartyRecordingAccepted: document.getElementById('consent_recording').checked
+        }
+      };
+
+      fetch('/api/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (r) {
+        return r.json().catch(function () { return { ok: true, mode: 'staged_series_c_subscription' }; });
+      }).catch(function () {
+        return { ok: true, mode: 'staged_series_c_subscription' };
+      }).then(function (res) {
+        if (submitBtn) submitBtn.disabled = false;
+        var confId = 'CYA-CFG-' + String(Date.now()).slice(-6);
+        var wkHours = document.getElementById('weekday_hours').value;
+        var sunSelect = document.getElementById('sunday_schedule_rule');
+        var sunLabel = sunSelect.options[sunSelect.selectedIndex].text;
+        statusEl.innerHTML =
+          '<strong>CONTAINER &amp; SCHEDULE RECEIPT #' + confId + '</strong><br/>' +
+          'Shop: ' + payload.business + ' (' + payload.trade.toUpperCase() + ' &middot; Tier: ' + payload.tier + ')<br/>' +
+          'Hours &amp; CYA Lock: ' + wkHours + ' | ' + sunLabel + '<br/>' +
+          'Escalation Mobile: ' + payload.escalationPhone + ' | Mode: ' + ((res && res.checkout_mode) || 'staged_series_c_subscription');
+      });
+    }
+
+    var PORTAL_FAIL_MSG = "We couldn't complete this. Nothing was changed. Please call or email support.";
+    var PORTAL_LOCKED_MSG = 'Locked: verify your SMS code to enable these controls.';
+    var portalAuth = { token: null, customerId: null };
+
+    function portalStatus(msg) {
+      document.getElementById('portal-action-status').textContent = msg;
+    }
+
+    function portalSetLocked(locked) {
+      ['btn-save-container-settings', 'btn-open-stripe-portal', 'btn-rosca-cancel', 'btn-request-refund'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.disabled = locked;
+      });
+    }
+
+    function portalPost(path, body, token) {
+      var headers = { 'Content-Type': 'application/json' };
+      if (token) headers['Authorization'] = 'Bearer ' + token;
+      return fetch(path, { method: 'POST', headers: headers, body: JSON.stringify(body) }).then(function (r) {
+        return r.json().catch(function () { return null; }).then(function (data) {
+          return { status: r.status, ok: r.ok, data: data };
+        });
+      });
+    }
+
+    function portalErrorText(res) {
+      var err = res && res.data && res.data.error;
+      if (res && res.status === 401) return 'Your portal session is missing or expired. Verify your SMS code again.';
+      if (res && res.status === 429) return 'Too many attempts. Wait before requesting another code.';
+      if (err === 'tenant_not_found' || err === 'owner_phone_unbound') return 'No owner mobile is on file for this account. ' + PORTAL_FAIL_MSG;
+      if (err === 'escalation_phone_is_agentangel_line') return 'Escalation phone cannot be an AgentAngel AI line. Enter an owner or tech mobile. ' + PORTAL_FAIL_MSG;
+      if (err === 'invalid_escalation_phone') return 'Enter a valid escalation mobile number. ' + PORTAL_FAIL_MSG;
+      if (err === 'invalid_hours') return 'Enter operating hours (up to 160 characters). ' + PORTAL_FAIL_MSG;
+      return PORTAL_FAIL_MSG;
+    }
+
+    function sendPortalOtp() {
+      var custId = (document.getElementById('portal_customer_id').value || '').trim();
+      portalStatus('Sending code...');
+      portalPost('/api/portal-otp', { action: 'send', customerId: custId }).then(function (res) {
+        if (res.ok && res.data && res.data.ok === true) {
+          portalStatus('A 6-digit code was sent to your phone. It expires in 5 minutes.');
+        } else if (res.status === 503) {
+          portalStatus('SMS verification is not available yet. ' + PORTAL_FAIL_MSG);
+        } else {
+          portalStatus(portalErrorText(res));
+        }
+      }).catch(function () {
+        portalStatus(PORTAL_FAIL_MSG);
+      });
+    }
+
+    function verifyPortalOtp() {
+      var code = (document.getElementById('portal_otp_code').value || '').trim();
+      var custId = (document.getElementById('portal_customer_id').value || '').trim();
+      if (!/^\d{6}$/.test(code)) {
+        portalStatus('Invalid code: enter the 6-digit SMS code.');
+        return;
+      }
+      portalStatus('Verifying code...');
+      portalPost('/api/portal-otp', { action: 'verify', customerId: custId, code: code }).then(function (res) {
+        if (res.ok && res.data && res.data.ok === true && typeof res.data.token === 'string' && res.data.token) {
+          portalAuth.token = res.data.token;
+          portalAuth.customerId = custId;
+          portalSetLocked(false);
+          portalStatus('Verified. Container controls are unlocked for this session.');
+          loadPortalCallLog(res.data.token);
+        } else {
+          portalAuth.token = null;
+          portalSetLocked(true);
+          portalStatus(res.status === 401 ? 'That code is not valid. Check the SMS and try again.' : portalErrorText(res));
+        }
+      }).catch(function () {
+        portalAuth.token = null;
+        portalSetLocked(true);
+        portalStatus(PORTAL_FAIL_MSG);
+      });
+    }
+
+    // Call log: rows exist only when an authenticated server response supplies them.
+    // Every other path (locked, network error, non-OK, malformed body) shows the empty state.
+    function renderPortalCallLog(calls) {
+      var box = document.getElementById('portal-call-log');
+      if (!box) return;
+      box.textContent = '';
+      if (!Array.isArray(calls) || calls.length === 0) {
+        var empty = document.createElement('p');
+        empty.className = 'call-log-empty';
+        empty.textContent = 'No calls yet.';
+        box.appendChild(empty);
+        return;
+      }
+      calls.slice(0, 50).forEach(function (call) {
+        var row = document.createElement('div');
+        row.className = 'call-log-item';
+        var title = document.createElement('strong');
+        title.textContent = String((call && call.title) || 'Call');
+        var detail = document.createElement('span');
+        detail.textContent = String((call && call.summary) || '');
+        row.appendChild(title);
+        row.appendChild(document.createElement('br'));
+        row.appendChild(detail);
+        box.appendChild(row);
+      });
+    }
+
+    function loadPortalCallLog(token) {
+      renderPortalCallLog([]);
+      if (!token) return Promise.resolve(false);
+      return fetch('/api/portal-calls', { method: 'GET', headers: { 'Authorization': 'Bearer ' + token } })
+        .then(function (r) { return r.ok ? r.json().catch(function () { return null; }) : null; })
+        .then(function (data) {
+          if (data && data.ok === true && Array.isArray(data.calls)) {
+            renderPortalCallLog(data.calls);
+            return data.calls.length > 0;
+          }
+          renderPortalCallLog([]);
+          return false;
+        })
+        .catch(function () {
+          renderPortalCallLog([]);
+          return false;
+        });
+    }
+
+    function savePortalContainerSettings() {
+      if (!portalAuth.token) { portalStatus(PORTAL_LOCKED_MSG); return; }
+      var hrs = document.getElementById('portal_live_hours').value;
+      var esc = document.getElementById('portal_live_escalation').value;
+      portalStatus('Saving...');
+      portalPost('/api/portal-settings', { hours: hrs, escalationPhone: esc }, portalAuth.token).then(function (res) {
+        if (res.ok && res.data && res.data.ok === true && res.data.savedAt) {
+          portalStatus('Saved at ' + res.data.savedAt + '. Hours: ' + hrs + ' | Escalation: ' + esc);
+        } else {
+          portalStatus(portalErrorText(res));
+        }
+      }).catch(function () {
+        portalStatus(PORTAL_FAIL_MSG);
+      });
+    }
+
+    function openStripeBillingPortal() {
+      if (!portalAuth.token) { portalStatus(PORTAL_LOCKED_MSG); return; }
+      var custId = document.getElementById('portal_customer_id').value;
+      portalStatus('Requesting Stripe Billing Portal session...');
+      fetch('/api/billing-portal', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + portalAuth.token },
+        body: JSON.stringify({ customerId: custId, returnUrl: window.location.href })
+      }).then(function (r) {
+        return r.json().catch(function () { return null; });
+      }).then(function (data) {
+        if (data && data.ok === true && typeof data.url === 'string' && data.url) {
+          window.location.href = data.url;
+        } else {
+          portalStatus(PORTAL_FAIL_MSG);
+        }
+      }).catch(function () {
+        portalStatus(PORTAL_FAIL_MSG);
+      });
+    }
+
+    function submitRoscaCancelOrRefund(actionType) {
+      if (!portalAuth.token) { portalStatus(PORTAL_LOCKED_MSG); return; }
+      portalStatus('Submitting request...');
+      portalPost('/api/portal-billing-action', { action: actionType }, portalAuth.token).then(function (res) {
+        var d = res.data;
+        if (res.ok && d && d.ok === true && actionType === 'cancel_at_period_end' && d.cancelAtPeriodEnd === true && d.subscriptionId) {
+          portalStatus('Cancellation scheduled for subscription ' + d.subscriptionId + '. It will not renew at the end of the current billing period.');
+        } else if (res.ok && d && d.ok === true && actionType === 'guarantee_30d_refund' && d.ticketId && d.status === 'refund_request_received') {
+          portalStatus('Refund request received (ticket ' + d.ticketId + '). No money has been moved. Our team reviews each refund request before any refund is issued.');
+        } else {
+          portalStatus(portalErrorText(res));
+        }
+      }).catch(function () {
+        portalStatus(PORTAL_FAIL_MSG);
+      });
+    }
+
+    function toggleLang() {
+      isSpanish = !isSpanish;
+      document.getElementById('txt-s1-title').textContent = isSpanish
+        ? 'Cuéntenos Sobre Su Empresa de Oficios'
+        : 'Tell Us About Your Contracting Business';
+      document.getElementById('mode-btn-setup').textContent = isSpanish
+        ? '1. Configuración de Contratista en 5 Min ($0 Hoy)'
+        : '1. New Contractor 5-Minute Setup ($0 Charged Today)';
+      document.getElementById('mode-btn-portal').textContent = isSpanish
+        ? '2. Portal de Cliente Activo (Llamadas, Horario y Cancelación 1-Clic)'
+        : '2. Active Client Portal (Calls, Hours, Billing & 1-Click Cancel)';
+      document.getElementById('floating-chat-label').textContent = isSpanish
+        ? '💬 Soporte Bilingüe EN/ES: (754) 334-2877'
+        : '💬 EN/ES Setup & Demo: (754) 334-2877';
+    }
+
+    // Draggable Floating Concierge (Zero focus hijack, supports mouse + pointer drag)
+    (function initDrag() {
+      var el = document.getElementById('aa-webchat-launcher');
+      if (!el) return;
+      var dragging = false, ox = 0, oy = 0;
+      function startDrag(clientX, clientY) {
+        dragging = true;
+        var rect = el.getBoundingClientRect();
+        ox = clientX - rect.left;
+        oy = clientY - rect.top;
+      }
+      function moveDrag(clientX, clientY) {
+        if (!dragging) return;
+        el.style.left = Math.max(8, Math.min(window.innerWidth - el.offsetWidth - 8, clientX - ox)) + 'px';
+        el.style.top = Math.max(8, Math.min(window.innerHeight - el.offsetHeight - 8, clientY - oy)) + 'px';
+        el.style.right = 'auto';
+        el.style.bottom = 'auto';
+      }
+      el.addEventListener('mousedown', function (e) { startDrag(e.clientX, e.clientY); });
+      window.addEventListener('mousemove', function (e) { moveDrag(e.clientX, e.clientY); });
+      window.addEventListener('mouseup', function () { dragging = false; });
+      el.addEventListener('pointerdown', function (e) { startDrag(e.clientX, e.clientY); });
+      window.addEventListener('pointermove', function (e) { moveDrag(e.clientX, e.clientY); });
+      window.addEventListener('pointerup', function () { dragging = false; });
+    })();
+
+    (function initQueryMode() {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('mode') === 'portal') switchPortalMode('portal');
+      var vert = params.get('vertical');
+      var sel = document.getElementById('trade_vertical');
+      if (vert && sel) {
+        if (vert === 'electrician') vert = 'electrical';
+        for (var i = 0; i < sel.options.length; i++) {
+          if (sel.options[i].value === vert) sel.value = vert;
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

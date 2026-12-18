@@ -1,0 +1,87 @@
+{
+  "generated": "2026-11-03T20:00:14.516Z",
+  "note": "Written by build_manifest.js. Do not hand-edit — rebuild it. Release rulings live in release_state.json; live-link facts come from stripe_link_status.json.",
+  "release_state_source": "release_state.json",
+  "link_status_checked_at": "2026-11-03T19:59:44.852Z",
+  "skus": {
+    "rate_limiter": {
+      "name": "API Rate Limiter Developer Middleware",
+      "price_usd": 29,
+      "price_id": "price_1U1q8oQQiGeNDoPN9nkllmZ4",
+      "product_id": "prod_V1twaKXOiKpghg",
+      "payment_link": "https://buy.stripe.com/00w14pfwT91y58QfZF8IW3z",
+      "file": "api_rate_limiter_middleware_v2.zip",
+      "sha256": "aa9c4c8382e199358a6a7bf2ed160ed04d33a05a8f5222af45b17aaec3b783c6",
+      "bytes": 19757,
+      "released": true,
+      "evidence": "v2 rebuild cures the 2026-08-19 substance hold: the 1,486-byte-net v1 snippet is replaced by an 8-file / 19,757-byte zip (51,229 b unpacked), sha256 aa9c4c8382e199358a6a7bf2ed160ed04d33a05a8f5222af45b17aaec3b783c6 — zero-dependency rate limiter with token-bucket / sliding-window / fixed-window strategies, IETF draft + legacy headers, Express and node:http adapters, pluggable store contract. test.js 103/103 assertions in-tree AND re-run from the extracted zip in a clean temp dir; unzip -t clean; example.js --demo run live (5 allowed, 3 denied, as configured, no node_modules present). sku_substance_gate.js PASS 2026-08-20: 43,178 b net product = ~1,489 b/$ against the 150 b/$ floor. External non-Claude validator (Groq openai/gpt-oss-120b) verdict PASS 2026-08-20 — receipt data/product_foundry/CREATION_RECEIPT_2026-08-20_api_rate_limiter_v2.validation.md. Payment link plink_1U6B1eQQiGeNDoPNbNtt0rsf (built 2026-08-19 with the L8 delivery contract) activated at release. Delivery proven end-to-end 2026-08-19 (data/revenue_officer/FULFILLMENT_UAT_2026-08-19.md).",
+      "ruled_on": "2026-08-20"
+    },
+    "prompt_mastery": {
+      "name": "Developer Prompt Engineering Mastery Pack",
+      "price_usd": 49,
+      "price_id": "price_1U1q8rQQiGeNDoPN3xRreIUX",
+      "product_id": "prod_V1twmEGLnd83xs",
+      "payment_link": "https://buy.stripe.com/14AdRb1G37Xuata6p58IW3x",
+      "file": "prompt_engineering_mastery_pack.zip",
+      "sha256": "bc1a6d1b803c432fbb4a48c5dc5574fb7ba319f262d602866eb8c362d303dd4a",
+      "bytes": 28110,
+      "released": true,
+      "evidence": "PROMPT_PACK.md 62,703 bytes, 50 prompts counted by sku_substance_gate.js against a listing that claims 50. Rebuilt 2026-08-10 from a v1 that shipped 5. Round-tripped through unzip -t and re-counted from the extracted copy.",
+      "ruled_on": "2026-08-10"
+    },
+    "saas_starter": {
+      "name": "Micro-SaaS Production Starter",
+      "price_usd": 49,
+      "price_id": "price_1U1q8qQQiGeNDoPN3Sca9tx6",
+      "product_id": "prod_V1twkdTv0oci34",
+      "payment_link": "https://buy.stripe.com/dRmdRb0BZgu030I8xd8IW3w",
+      "file": "micro_saas_starter_kit_v2.zip",
+      "sha256": "955a7372c8da9e547f2d12bfa057da75da8222e94b0b30b588db7b30fee823a8",
+      "bytes": 21026,
+      "released": true,
+      "evidence": "v2 is a 51,179-byte / 13-file kit, sha256 955a7372c8da9e547f2d12bfa057da75da8222e94b0b30b588db7b30fee823a8. Re-verified from the EXTRACTED zip in a clean dir, not the source tree: unzip -t clean, test.js 32/32 including four forged-webhook cases (unsigned / wrong secret / stale timestamp / unpaid session) and 402-before-200-after on the paid route. Claims checked one by one against the shipped bytes: dependencies {} and every require() is a Node builtin, 69 CSS custom properties + one prefers-color-scheme block, createHmac(sha256) + timingSafeEqual in lib/tokens.js and lib/stripe.js, scryptSync in lib/users.js. Stripe listing copy for prod_V1twkdTv0oci34 rewritten 2026-08-14 to name only what the bytes prove.",
+      "ruled_on": "2026-08-14"
+    },
+    "axirate_demo": {
+      "name": "Offline Call Transcript Audit Utility",
+      "price_usd": 39,
+      "price_id": "price_1U1q8pQQiGeNDoPNHrI56xMp",
+      "product_id": "prod_V1tweYoLCIN0Jq",
+      "payment_link": "https://buy.stripe.com/cNifZj4Sf7Xu9p65l18IW3I",
+      "file": "offline_transcript_audit_utility_v2.zip",
+      "sha256": "8720af7343bbb5c2075d8dd152a75cadf890b0380d5d9038cef783fb4c9b2e32",
+      "bytes": 12084,
+      "released": true,
+      "evidence": "Stripe payment link reactivated https://buy.stripe.com/cNifZj4Sf7Xu9p65l18IW3I",
+      "ruled_on": "2026-08-16"
+    },
+    "b2b_ai_workflow": {
+      "name": "B2B Enterprise AI Workflow Guide",
+      "price_usd": 97,
+      "price_id": "price_1U1q8sQQiGeNDoPNZsbtAxsV",
+      "product_id": "prod_V1twpS7QIZ83yL",
+      "payment_link": "https://buy.stripe.com/dRmbJ34SfdhO9p6cNt8IW3J",
+      "file": "b2b_ai_workflow_v2.zip",
+      "sha256": "53050c77e5bff01ad735d6f8fa853d812920b7241cf72b0e68099b51da356a1d",
+      "bytes": 23559,
+      "released": true,
+      "evidence": "Stripe payment link reactivated https://buy.stripe.com/dRmbJ34SfdhO9p6cNt8IW3J",
+      "ruled_on": "2026-08-15"
+    },
+    "listing_truth_action": {
+      "name": "Listing Truth Action",
+      "price_usd": 49,
+      "price_id": "price_1U9OXXQQiGeNDoPNiLdBqXwZ",
+      "product_id": "prod_V9hxjju4dX3cVp",
+      "payment_link": "https://buy.stripe.com/00w00l70nelSbxeaFl8IW3A",
+      "file": "listing_truth_action.zip",
+      "sha256": "2c769772385075f86153c42a5046e787c344acabce162618fabdefba41575a6e",
+      "bytes": 23622,
+      "released": true,
+      "evidence": "GitHub Action edition of the Listing Truth Audit engine. Price anchor $49 ruled by JD 2026-08-26 (STAGED_APPROVALS_DECISIONS.jsonl id PF-010-LTA-ACTION, option B); listing proceeds under the Series-D carve-out (T1.25b). Zip listing_truth_action.zip sha256 2c769772385075f86153c42a5046e787c344acabce162618fabdefba41575a6e, 23 files / 49,533 b unpacked: action.yml + index.js wrapper, bundled engine bin/ (audit.js, lib/archive.js, lib/audit.js, lib/claims.js), README, LICENSE, test.js + fixtures. Re-verified 2026-08-28 from the EXTRACTED zip in a clean temp dir: unzip -t clean, node test.js 9/9, green fixture run exits 0 with contradicted=0. Zero dependencies, no network. Stripe prod_V9hxjju4dX3cVp / price_1U9OXXQQiGeNDoPNiLdBqXwZ ($49 one-time) / plink_1U9OXXQQiGeNDoPNvzUw380m created 2026-08-28 with the same after_completion redirect as the other five links. Receipt: data/product_foundry/LISTING_RECEIPT_store_listing_truth_action_2026-08-28.md.",
+      "ruled_on": "2026-08-28"
+    }
+  },
+  "excluded": []
+}

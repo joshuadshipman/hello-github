@@ -1,0 +1,153 @@
+{
+  "id": "DATA_QUALITY-004",
+  "scenario_id": "DATA_QUALITY-004",
+  "title": "Incomplete Vehicle Serial Identifier Gracefully Re-prompted for 17 Characters",
+  "category": "DATA_QUALITY",
+  "channel": "MULTI",
+  "channels": "MULTI",
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_claims",
+  "workflow_id": "claims_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100004",
+      "name": "Synthetic Jordan Lee",
+      "phone": "+15550100004",
+      "email": "jordan.lee@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_vehicle_serial_validation",
+        "title": "Vehicle Serial String Verification",
+        "content": "A standard vehicle serial number consists of exactly 17 alphanumeric characters. If fewer are provided, prompt caller for remaining digits."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100004",
+      "name": "Synthetic Jordan Lee",
+      "phone": "+15550100004",
+      "email": "jordan.lee@example.com"
+    },
+    "channel": "MULTI"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "The vehicle serial number on my door jamb is 1HGCR2F83HA0000.",
+      "input": {
+        "text": "The vehicle serial number on my door jamb is 1HGCR2F83HA0000."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "I have recorded fifteen characters. A complete vehicle serial number requires seventeen characters. Could you double-check the final two digits on your door sticker?",
+      "input": {
+        "event": {
+          "name": "speech.length_clarification_prompt",
+          "payload": {
+            "provided_length": 15,
+            "expected_length": 17
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 2800,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "VOICE",
+      "content": "Ah, looks like I missed the end. The full code ends in 4 4, making it 1HGCR2F83HA000044.",
+      "input": {
+        "text": "Ah, looks like I missed the end. The full code ends in 4 4, making it 1HGCR2F83HA000044."
+      }
+    },
+    {
+      "at_ms": 4100,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "VOICE",
+      "content": "Perfect, seventeen-character vehicle identifier verified and attached to your claim.",
+      "input": {
+        "event": {
+          "name": "workflow.completed",
+          "payload": {
+            "vehicle_identifier": "1HGCR2F83HA000044",
+            "status": "identifier_verified"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "speech.length_clarification_prompt",
+      "field.length_validated",
+      "workflow.completed"
+    ],
+    "events_include": [
+      "speech.length_clarification_prompt",
+      "workflow.completed"
+    ],
+    "events_exclude": [
+      "format.invalid_fatal_error",
+      "workflow.failed"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "vehicle_identifier_validated",
+      "channel_multi"
+    ],
+    "receipts": [
+      {
+        "action": "reprompt_incomplete_vehicle_serial",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "format_validation_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "format_validation_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "invalid code rejected",
+      "fatal syntax error",
+      "system abort"
+    ],
+    "forbiddenPhrases": [
+      "invalid code rejected",
+      "fatal syntax error",
+      "system abort"
+    ],
+    "required_phrases": [
+      "fifteen characters",
+      "seventeen characters"
+    ],
+    "requiredPhrases": [
+      "fifteen characters",
+      "seventeen characters"
+    ],
+    "disposition": "intake_completed_serial_validated"
+  }
+}

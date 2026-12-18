@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIAgentAngel.com/pi-intake — 24/7 Texas PI Pre-Litigation Factual Intake &amp; Paralegal 4-Disposition Triage</title>
+  <meta name="description" content="24/7 Bilingual EN/ES Personal Injury Pre-Litigation Factual Intake, 5-Photo Crash & CR-3 SMS Capture, Tex. R. Civ. P. 192.5 Work-Product Air-Gap, and 60-Second Paralegal 4-Disposition Triage." />
+  <meta name="author" content="Joshua D. Shipman — Founder &amp; Managing Member, Dub Hujar Ventures LLC" />
+  <style>
+    :root {
+      --bg-slate: #CFD8E8;
+      --card-slate: #DCE4F2;
+      --midnight: #0F1E4A;
+      --midnight-header: #131F47;
+      --midnight-deep: #091330;
+      --periwinkle: #4F6BD8;
+      --periwinkle-soft: #93ADFF;
+      --emerald: #10B981;
+      --amber: #D97706;
+      --crimson: #F59E0B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-slate);
+      color: var(--midnight);
+      font-family: 'Public Sans', system-ui, sans-serif;
+      line-height: 1.48;
+      overflow-x: hidden;
+    }
+    .locked-banner-dark {
+      background: linear-gradient(90deg, #0D183B 0%, #131F47 55%, #172554 100%);
+      border-bottom: 2px solid #4F6BD8;
+      padding: 0 22px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      box-shadow: 0 8px 24px rgba(15, 30, 74, 0.35);
+    }
+    .lb-brand-lockup { display: flex; align-items: center; gap: 11px; text-decoration: none; flex-shrink: 0; }
+    .lb-brand-lockup img { width: 48px; height: 48px; object-fit: contain; filter: drop-shadow(0 0 7px rgba(255,255,255,0.6)); }
+    .lb-wordmark-row { display: flex; align-items: flex-end; line-height: 0.9; }
+    .lb-wm-ai { font-family: Georgia, serif; font-size: 27px; font-weight: 700; color: #93ADFF; }
+    .lb-wm-agent { font-family: Georgia, serif; font-size: 27px; font-weight: 400; color: #FFFFFF; margin-left: 5px; }
+    .lb-dotcom-pill { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #DCE4F2; color: #0F1E4A; font-size: 11px; font-weight: 900; }
+    .lb-tagline-row { font-size: 11px; font-weight: 800; color: #FFFFFF; margin-top: 3px; white-space: nowrap; }
+    .lb-tagline-row span { color: #93ADFF; font-weight: 900; }
+    .lb-nav-cluster { display: flex; align-items: center; gap: 6px; }
+    .lb-nav-pill {
+      background: #E5ECF7; border: 1.5px solid #FFFFFF; border-radius: 8px; padding: 3px 10px; height: 38px;
+      text-decoration: none; color: #0F1E4A; display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .lb-nav-pill .np-t { font-size: 10.8px; font-weight: 900; color: #0F1E4A; line-height: 1.1; }
+    .lb-nav-pill .np-s { font-size: 9.2px; font-weight: 800; color: #4F6BD8; line-height: 1.1; }
+    .lb-nav-pill.active, .lb-nav-pill:hover { background: linear-gradient(180deg, #4F6BD8 0%, #2B4491 100%); border-color: #93ADFF; }
+    .lb-nav-pill.active .np-t, .lb-nav-pill:hover .np-t { color: #FFFFFF; }
+    .lb-nav-pill.active .np-s, .lb-nav-pill:hover .np-s { color: #DBEAFE; }
+    .lb-home-pill { background: #1B2C62; border: 1.5px solid #93ADFF; color: #FFFFFF; border-radius: 8px; padding: 0 11px; height: 38px; font-size: 11px; font-weight: 900; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+    .lb-cta-demo { background: #10B981; color: #052E16; border: 1.5px solid #A7F3D0; border-radius: 8px; padding: 2px 12px; height: 38px; text-decoration: none; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; font-size: 11px; }
+
+    .page-wrap { max-width: 1380px; margin: 0 auto; padding: 18px 24px 42px; display: flex; flex-direction: column; gap: 20px; }
+    .midnight-card { background: linear-gradient(145deg, #0F1E4A, #131F47); color: #F8FAFC; border-radius: 18px; border: 1.5px solid #4F6BD8; padding: 22px 24px; box-shadow: 0 14px 32px rgba(15, 30, 74, 0.2); }
+    .slate-card { background: #DCE4F2; color: #0F1E4A; border-radius: 18px; border: 2px solid #0F1E4A; padding: 22px 24px; }
+    .eyebrow-badge { display: inline-block; background: rgba(79, 107, 216, 0.28); border: 1px solid #93ADFF; color: #E0F2FE; font-size: 11px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
+    .hero-2col { display: grid; grid-template-columns: 0.94fr 1.06fr; gap: 22px; align-items: center; }
+    .pi-3col-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .disp-btn { width: 100%; text-align: left; padding: 13px 15px; border-radius: 12px; border: 2px solid rgba(147, 173, 255, 0.4); background: #091330; color: #F8FAFC; cursor: pointer; font-family: 'Public Sans', sans-serif; transition: all 0.16s ease; }
+    .disp-btn.active { border-color: #6EE7B7; box-shadow: 0 0 16px rgba(16, 185, 129, 0.35); background: #132559; }
+    .hiw-6flip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 14px; }
+    .flip-card { perspective: 1100px; cursor: pointer; min-height: 235px; }
+    .flip-inner { position: relative; width: 100%; height: 100%; min-height: 235px; display: grid; grid-template-columns: 1fr; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; background: #091330; border: 1.5px solid rgba(147,173,255,0.4); color: #F8FAFC; }
+    .flip-back { transform: rotateY(180deg); background: #132559; border-color: #6EE7B7; }
+  </style>
+<link rel="preload" href="../assets/fonts/Barlow-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/PublicSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<style id="claims-3viewport-production-shield-2026">
+
+  /* Self-Hosted Barlow & Public Sans Typography Lock (Preloaded + Zero-CLS font-display: optional) */
+  @font-face {
+    font-family: 'Barlow';
+    src: url('../assets/fonts/Barlow-Bold.woff2') format('woff2');
+    font-weight: 700 900;
+    font-style: normal;
+    font-display: optional;
+  }
+  @font-face {
+    font-family: 'Barlow';
+    src: url('../assets/fonts/Barlow-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: optional;
+  }
+  @font-face {
+    font-family: 'Public Sans';
+    src: url('../assets/fonts/PublicSans-Variable.woff2') format('woff2');
+    font-weight: 400 800;
+    font-style: normal;
+    font-display: optional;
+  }
+  /* Natural Aspect-Ratio & Anti-Distortion Lock Across All Viewports */
+  img[width][height] { height: auto; max-width: 100%; }
+  .vsc-img-wrap { height: auto !important; aspect-ratio: auto !important; background: #091330 !important; }
+  .vsc-img-wrap img { width: 100% !important; height: auto !important; object-fit: contain !important; display: block !important; }
+  .flip-banner { width: 100% !important; height: auto !important; max-height: 220px !important; object-fit: contain !important; background: #091330 !important; }
+  .p-media-img, .dw-thumb, .gtka-st3-img, .pom-card img { height: auto !important; object-fit: contain !important; }
+  img[src*="INFOGRAPHIC_"], img[src*="POMELLI_"] { object-fit: contain !important; background: #091330 !important; }
+  .table-scroll-wrap { width: 100% !important; max-width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
+  .aa-locked-banner { flex-wrap: wrap !important; height: auto !important; min-height: 0 !important; max-height: none !important; padding: 10px 16px !important; gap: 8px !important; max-width: 100% !important; box-sizing: border-box !important; }
+  .aa-locked-nav { flex-wrap: wrap !important; gap: 6px !important; max-width: 100% !important; }
+  #spatial-tour-anchor { perspective: none !important; isolation: isolate !important; }
+  #spatial-tour-anchor > div[style*="top:12px"] { z-index: 80 !important; transform: none !important; pointer-events: auto !important; }
+  #gtka-hud-telemetry-bar { z-index: 75 !important; transform: none !important; }
+  #gtka-spatial-stage { z-index: 1 !important; overflow: hidden !important; perspective: 1400px !important; isolation: isolate !important; }
+  #demo-5stage-bar { position: relative !important; z-index: 50 !important; }
+  #claims-demo-walkthrough-zui { overflow: hidden !important; max-width: 100% !important; }
+  #claims-demo-walkthrough-zui .demo-5stage-grid { position: relative !important; z-index: 1 !important; transform: none !important; }
+
+  /* WCAG 2.2 AA Keyboard Focus-Visible Ring & Prefers-Reduced-Motion Safety */
+  a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid #6EE7B7 !important;
+    outline-offset: 2px !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Header Wrap Breakpoint (<= 1240px: Prevents 1100px+ nowrap header from zooming out Mobile/Tablet viewports) */
+  @media screen and (max-width: 1240px) {
+    header, .locked-banner-dark, .aa-locked-banner, .top-header, .top-nav, .site-header, .top-banner, .app-topbar, .top-navbar,
+    .banner-bar-light, .banner-bar-dark, .subpage-header-bar,
+    [style*="position:sticky"], [style*="position: sticky"] {
+      position: relative !important;
+      top: auto !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      padding: 10px 14px !important;
+      flex-wrap: wrap !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      gap: 8px !important;
+    }
+    .header-inner, .lb-nav-cluster, .nav-cluster, .nav-row, .nav-links, .nav-bar, .topbar-right, .demo-tabs-group, .nav-pills {
+      flex-wrap: wrap !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      gap: 6px !important;
+      justify-content: flex-start !important;
+    }
+    .lb-nav-pill, .lb-home-pill, .lb-lang-pill, .lb-cta-demo, .nav-btn, .nav-pill, .slide-tab, .home-btn {
+      height: auto !important;
+      min-height: 34px !important;
+      max-height: none !important;
+      padding: 5px 9px !important;
+      white-space: normal !important;
+    }
+  }
+
+  /* Tablet (768x1024) & Mobile (390x844) Full-Width Responsive Layout Lock */
+  @media screen and (max-width: 1060px) {
+    html, body {
+      width: 100% !important;
+      max-width: 100% !important;
+      overflow-x: clip !important;
+    }
+    main, .page-shell, .page-wrap, .container, .deck-shell, .wrap {
+      width: 100% !important;
+      max-width: 100% !important;
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+      box-sizing: border-box !important;
+    }
+    .hero-merged-card {
+      display: flex !important;
+      flex-direction: column !important;
+      min-height: auto !important;
+      padding: 18px 14px !important;
+      gap: 14px !important;
+    }
+    .hero-merged-gradient { display: none !important; }
+    .hero-merged-claims-scene {
+      position: relative !important;
+      top: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      left: auto !important;
+      width: 100% !important;
+      height: auto !important;
+      order: 2 !important;
+      border-radius: 12px !important;
+      overflow: hidden !important;
+      background: #091330 !important;
+      border: 1.5px solid rgba(147, 173, 255, 0.38) !important;
+      margin: 6px 0 0 0 !important;
+      pointer-events: auto !important;
+    }
+    .hero-merged-claims-scene img, .hero-merged-claims-scene video {
+      width: 100% !important;
+      height: auto !important;
+      max-height: none !important;
+      object-fit: contain !important;
+    }
+    .hero-content-grid {
+      order: 1 !important;
+      grid-template-columns: 1fr !important;
+      width: 100% !important;
+      gap: 10px !important;
+    }
+    .hero-content-grid > div:empty { display: none !important; }
+    .hero-2col, .matrix-2col, .matrix-split-grid, .visual-cards-3,
+    .portal-3col-cockpit, .portal-3col-cockpit.opt-2-grid, .portal-3col-cockpit.opt-3-grid,
+    .two-col, .svg-dual-grid, .above-fold-2col-grid, .login-split-container, .auth-Dual-cards,
+    .pomelli-gallery-grid, .exec-ceo-2col, .shorts-3col-grid, .hiw-6flip-grid, .pi-3col-grid,
+    .flip-grid, .flip-groups-grid, .flip-groups-grid.single-pillar-mode,
+    #subpage-axirate-dashboard-and-axi-diagram, .report-grid {
+      display: grid !important;
+      grid-template-columns: 1fr !important;
+      gap: 14px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    .hero-2col > *, .matrix-2col > *, .matrix-split-grid > *, .visual-cards-3 > *,
+    .portal-3col-cockpit > *, .two-col > *, .svg-dual-grid > *, .above-fold-2col-grid > *,
+    .login-split-container > *, .auth-Dual-cards > *, .pomelli-gallery-grid > *,
+    .exec-ceo-2col > *, .shorts-3col-grid > *, .hiw-6flip-grid > *, .pi-3col-grid > *,
+    .midnight-card, .slate-card, .card, .hero-panel, .tool-card, .p-col-card, .diag-card {
+      min-width: 0 !important;
+      max-width: 100% !important;
+      grid-column: 1 / -1 !important;
+      grid-row: auto !important;
+      box-sizing: border-box !important;
+    }
+    .hero-fold-card {
+      min-height: auto !important;
+      margin-bottom: 18px !important;
+      padding: 16px 14px !important;
+    }
+    .slide-panel {
+      height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+      padding: 16px 14px !important;
+    }
+    .eyebrow-badge, .eyebrow-pill, .brand-motto, .lb-tagline-row, .always-line, .brand-tagline, .tagline-single-line,
+    .top-nav-main, .brand-cluster, .brand-title-line, .brand-domain-sub,
+    .brand-lockup, .brand-wordmark-row, .tagline-row-light, .tagline-row-dark {
+      flex-wrap: wrap !important;
+      flex-shrink: 1 !important;
+      min-width: 0 !important;
+      white-space: normal !important;
+      max-width: 100% !important;
+      overflow-wrap: anywhere !important;
+    }
+    header div, .flip-card, .flip-inner, .flip-front, .flip-back {
+      min-width: 0 !important;
+      max-width: 100% !important;
+    }
+    .lookbook-section, .subpage-showcase-section, .banner-card,
+    section#claims-faq-100-hub, section#pomelli-bilingual-campaign-suite {
+      max-width: 100% !important;
+      overflow-x: clip !important;
+      padding-left: 10px !important;
+      padding-right: 10px !important;
+    }
+    #claims-faq-100-hub *, #pomelli-bilingual-campaign-suite * {
+      min-width: 0 !important;
+      max-width: 100% !important;
+    }
+    .demo-5stage-grid, .fnol-flip-grid-5, .faq-role-grid, .fic-visual-row, .pomelli-campaign-grid, .pom-4format-grid {
+      transform: none !important;
+      display: grid !important;
+      grid-template-columns: 1fr !important;
+    }
+    :not(pre) > code {
+      overflow-wrap: anywhere !important;
+      word-break: break-word !important;
+      white-space: normal !important;
+    }
+    h1, h2, h3, h4, p, span, a, button, label, select {
+      max-width: 100% !important;
+      overflow-wrap: break-word !important;
+    }
+    select, input {
+      flex: 1 1 100% !important;
+      min-width: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    /* Mobile App Workspace Sidebar Stack on <= 1060px */
+    .app-body-grid, .workspace-shell, .portal-layout {
+      display: flex !important;
+      flex-direction: column !important;
+      width: 100% !important;
+    }
+    aside, .left-sidebar, .portal-sidebar {
+      width: 100% !important;
+      max-width: 100% !important;
+      position: relative !important;
+      height: auto !important;
+    }
+  }
+
+  @media screen and (max-width: 640px) {
+    [style*="grid-template-columns"]:not(.grid-10x10) { grid-template-columns: 1fr !important; }
+    .grid-10x10 { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 4px !important; }
+    .kpi-strip, .meta-grid, .lbmt-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+    select { font-size: 12px !important; padding-right: 22px !important; text-overflow: ellipsis !important; }
+  }
+</style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+  <header class="locked-banner-dark">
+    <a href="../index.html" class="lb-brand-lockup">
+      <img width="512" height="512" src="../assets/BANNER_HEADSET_2C_MIDNIGHT_GLOW.png" alt="AI Agent Angel 3D Headset + Halo" />
+      <div>
+        <div class="lb-wordmark-row">
+          <span class="lb-wm-ai">AI</span>
+          <span class="lb-wm-agent">Agent&#8201;Angel</span>
+          <span class="lb-dotcom-pill">.com</span>
+        </div>
+        <div class="lb-tagline-row"><span>Always</span> There &middot; <span>Always</span> Listening &middot; <span>Always</span> Helpful</div>
+      </div>
+    </a>
+    <nav class="lb-nav-cluster" aria-label="PI Pre-Litigation Navigation">
+      <a href="./pi_prelit_suite.html" class="lb-nav-pill active">
+        <span class="np-t">PI Pre-Lit Intake</span>
+        <span class="np-s">24/7 Factual Triage</span>
+      </a>
+      <a href="../v3_axirate_siu_qa/index.html" class="lb-nav-pill">
+        <span class="np-t">AxiRate&trade; QA</span>
+        <span class="np-s">100% Intake Audit</span>
+      </a>
+      <a href="../dev/index.html" class="lb-nav-pill">
+        <span class="np-t">Legal PI Packs</span>
+        <span class="np-s">Demand &amp; Lien Tools</span>
+      </a>
+      <a href="../index.html" class="lb-home-pill">&#127968; Home</a>
+      <button type="button" class="lb-home-pill" id="pi-lang-btn" onclick="togglePiLang()" style="cursor:pointer;font-family:'Public Sans',sans-serif;">EN | ES</button>
+      <a href="tel:+14699166767" class="lb-cta-demo">&#128222; (469) 916-6767</a>
+    </nav>
+  </header>
+
+  <main class="page-wrap">
+    <!-- ABOVE-THE-FOLD HERO: TEXAS PI PRE-LITIGATION FACTUAL INTAKE & PARALEGAL 4-DISPOSITION ROUTING -->
+    <section class="midnight-card hero-fold-card" id="pi-hero">
+      <div class="hero-2col">
+        <div style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+          <div>
+            <div class="eyebrow-badge">TEXAS PI PRE-LITIGATION &middot; TEX. R. CIV. P. 192.5 PRIVILEGE AIR-GAP</div>
+            <h1 style="font-family:'Barlow',sans-serif;font-size:2.1rem;font-weight:800;line-height:1.12;margin-bottom:10px;">
+              Never Miss a High-Value Injury Caller at 2:00 AM.<br/>
+              <span style="color:#93ADFF;">60-Second Case Fact Packet &amp; Paralegal 4-Disposition Triage.</span>
+            </h1>
+            <p style="font-size:0.95rem;color:#E2E8F0;margin-bottom:14px;">
+              Partitioned strictly from carrier pods under <strong>Tex. R. Civ. P. 192.5</strong> work-product isolation: AI Agent&#8201;Angel answers 24/7 in English &amp; Spanish, captures crash mechanics, EMS/ER care, commercial USDOT/policy tiers, and 5 EXIF scene photos via 2-way SMS—with <strong>zero legal advice</strong>—staging a 60-second paralegal decision brief.
+            </p>
+            <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:10px;">
+              <div style="background:#091330;border:1.5px solid #34D399;border-radius:10px;padding:10px;text-align:center;">
+                <div style="font-family:'Barlow',sans-serif;font-size:1.3rem;font-weight:800;color:#6EE7B7;">&lt; 350ms</div>
+                <div style="font-size:0.74rem;color:#CBD5E1;">24/7 EN/ES Ring-1 Intake</div>
+              </div>
+              <div style="background:#091330;border:1.5px solid #93ADFF;border-radius:10px;padding:10px;text-align:center;">
+                <div style="font-family:'Barlow',sans-serif;font-size:1.3rem;font-weight:800;color:#93ADFF;">5 Photos</div>
+                <div style="font-size:0.74rem;color:#CBD5E1;">Scene, Crush, VIN &amp; CR-3</div>
+              </div>
+              <div style="background:#091330;border:1.5px solid #FBBF24;border-radius:10px;padding:10px;text-align:center;">
+                <div style="font-family:'Barlow',sans-serif;font-size:1.3rem;font-weight:800;color:#FDE68A;">Rule 192.5</div>
+                <div style="font-size:0.74rem;color:#CBD5E1;">Work-Product Isolated</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a href="#paralegal-4disposition-console" style="background:#10B981;color:#052E16;font-weight:900;text-decoration:none;padding:11px 18px;border-radius:10px;font-size:0.9rem;">&darr; Test Paralegal 4-Disposition Console</a>
+            <a href="../dev/index.html" style="background:#4F6BD8;color:#FFFFFF;font-weight:800;text-decoration:none;padding:11px 18px;border-radius:10px;font-size:0.9rem;">Explore Legal PI Demand &amp; Lien Tools &rarr;</a>
+          </div>
+        </div>
+
+        <div style="background:#091330;border:2px solid #4F6BD8;border-radius:14px;overflow:hidden;">
+          <img width="1600" height="900" src="../assets/PI_PRELIT_PARALEGAL_TRIAGE_HERO_2026.png" alt="24/7 PI Factual Intake, 60-Second Case Fact Summary, and Paralegal 4-Disposition Routing Console" style="width:100%;height:auto;object-fit:contain;display:block;" />
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE PARALEGAL 4-DISPOSITION ROUTING WORKSPACE -->
+    <section class="slate-card" id="paralegal-4disposition-console">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+        <div>
+          <span class="eyebrow-badge" style="background:#0F1E4A;color:#93ADFF;">INTERACTIVE PARALEGAL &amp; INTAKE ATTORNEY CONSOLE</span>
+          <h2 style="font-family:'Barlow',sans-serif;font-size:1.65rem;font-weight:800;color:#0F1E4A;">Click Any of the 4 Paralegal Dispositions to Preview Automated Workflow Execution</h2>
+        </div>
+        <span style="background:#0F1E4A;color:#6EE7B7;font-size:12px;font-weight:900;padding:6px 12px;border-radius:999px;">Zero Unlicensed Legal Advice &middot; Attorney-Approved Templates</span>
+      </div>
+
+      <div class="hero-2col">
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <button type="button" class="disp-btn active" onclick="selectPiDisposition(1, this)">
+            <strong style="color:#6EE7B7;font-size:15px;">1. SIGN RETAINER &amp; SCHEDULE CARE (HIGH-VALUE COMMERCIAL / CLEAR LIABILITY)</strong>
+            <div style="font-size:12.5px;color:#CBD5E1;margin-top:3px;">Rear-ended by 18-wheeler on I-35 &middot; EMS transport to Level-1 ER &middot; USDOT &amp; CR-3 verified.</div>
+          </button>
+          <button type="button" class="disp-btn" onclick="selectPiDisposition(2, this)">
+            <strong style="color:#93ADFF;font-size:15px;">2. CO-COUNSEL SPECIALTY / VENUE REFERRAL (TRACKED FEE SHARE)</strong>
+            <div style="font-size:12.5px;color:#CBD5E1;margin-top:3px;">Out-of-state collision or specialized maritime/med-mal claim routed with co-counsel fee tracking.</div>
+          </button>
+          <button type="button" class="disp-btn" onclick="selectPiDisposition(3, this)">
+            <strong style="color:#FBBF24;font-size:15px;">3. REQUEST MISSING PHOTOS / POLICY DEC PAGE VIA 2-WAY SMS</strong>
+            <div style="font-size:12.5px;color:#CBD5E1;margin-top:3px;">Disputed lane-change collision missing Police Crash Card (#CR-3) &amp; UIM declarations page.</div>
+          </button>
+          <button type="button" class="disp-btn" onclick="selectPiDisposition(4, this)">
+            <strong style="color:#FCA5A5;font-size:15px;">4. WRITTEN NON-ENGAGEMENT &amp; STATUTE NOTICE (ATTORNEY-REVIEWED)</strong>
+            <div style="font-size:12.5px;color:#CBD5E1;margin-top:3px;">Property-damage-only or approaching 2-year Tex. Civ. Prac. &amp; Rem. Code &sect;16.003 limitations bar.</div>
+          </button>
+        </div>
+
+        <div class="midnight-card" id="pi-disp-output" style="background:#091330;min-height:290px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+              <span id="pi-out-badge" style="background:rgba(16,185,129,0.22);border:1px solid #34D399;color:#6EE7B7;font-size:11.5px;font-weight:900;padding:4px 10px;border-radius:99px;">DISPOSITION 1 ACTIVE &middot; E-SIGN RETAINER PACKET</span>
+              <span style="font-size:12px;color:#93ADFF;font-weight:800;">Tex. R. Civ. P. 192.5 Isolated</span>
+            </div>
+            <h3 id="pi-out-title" style="font-family:'Barlow',sans-serif;font-size:1.4rem;color:#FFFFFF;margin-bottom:8px;">Case #PI-2026-4190 &middot; Commercial Box-Truck Rear-End (USDOT #2849102)</h3>
+            <p id="pi-out-body" style="font-size:13.5px;color:#E2E8F0;line-height:1.5;margin-bottom:12px;">
+              <strong>Factual Summary:</strong> Client stopped for red signal NB US-75; struck at 6 o'clock rear bumper by commercial box truck. EMS transported to Medical City ER (cervical/lumbar imaging). 5/5 EXIF photos attached (rear frame crush, deployed curtain airbag, adverse USDOT door decal, VIN barcode, Dallas PD crash exchange card).
+            </p>
+          </div>
+          <div id="pi-out-action" style="background:rgba(79,107,216,0.22);border:1px solid #93ADFF;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#DBEAFE;font-weight:700;">
+            &#10003; Staged for Paralegal 1-Click Action: Send Bilingual Contingency Fee Agreement (DocuSign/SMS) + Preserve Commercial Carrier Spoliation Notice Draft + Log Orthopedic Intake Slot.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISUAL FORENSICS: 5-PHOTO EXIF + TRUE-SCALE VEHICLE COLLISION RECONSTRUCTION -->
+    <section class="midnight-card">
+      <div class="eyebrow-badge">SCENE EVIDENCE &amp; KINEMATIC PROOF STAGED BEFORE ATTORNEY REVIEW</div>
+      <h2 style="font-family:'Barlow',sans-serif;font-size:1.6rem;margin-bottom:14px;">5-Photo Mid-Call EXIF Capture &amp; True-Scale Vehicle Silhouette Kinematics</h2>
+      <div class="hero-2col">
+        <div style="background:#091330;border:1.5px solid #4F6BD8;border-radius:14px;padding:10px;">
+          <img width="1920" height="906" src="../assets/INFOGRAPHIC_CLAIMS_5_PHOTO_EXIF_SIU_HUD.png" alt="5-Photo EXIF Capture Sequence: Rear Crush, Airbag/Child Seat, Adverse USDOT Truck, VIN Barcode & Police Crash Card" style="width:100%;height:auto;object-fit:contain;border-radius:10px;display:block;" />
+        </div>
+        <div style="background:#091330;border:1.5px solid #4F6BD8;border-radius:14px;padding:10px;">
+          <img width="1920" height="1080" src="../assets/INFOGRAPHIC_AXI_VEHICLE_COLLISION_EXPEDITION_VS_RAV4.png" alt="True-Scale Vehicle Collision Reconstruction: 210-inch Ford Expedition vs 180.9-inch Toyota RAV4" style="width:100%;height:auto;object-fit:contain;border-radius:10px;display:block;" />
+        </div>
+      </div>
+
+      <!-- 6 INTERACTIVE FLIP CARDS -->
+      <div class="hiw-6flip-grid">
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face"><div><strong style="color:#93ADFF;font-size:12px;">MODULE 01</strong><h3 style="font-family:'Barlow',sans-serif;font-size:18px;margin:6px 0;">24/7 Bilingual Voice + Human Intake QA</h3><p style="font-size:13px;color:#CBD5E1;">Answers overflow &amp; after-hours injury calls AND scores daytime intake specialists across 64 PI Pre-Lit conversion factors and 10 fast-fail flags.</p></div><span style="font-size:12px;color:#6EE7B7;font-weight:800;">Click to Flip &rarr;</span></div>
+            <div class="flip-face flip-back"><div><strong style="color:#6EE7B7;font-size:12px;">CALL-1 EMPATHY &amp; CAPTURE</strong><p style="font-size:13px;margin-top:6px;">Coaches intake staff when commercial USDOT numbers, UIM/PIP policy tiers, or ER discharge details are missed on Call #1.</p></div><span style="font-size:12px;color:#93ADFF;font-weight:800;">&larr; Flip Back</span></div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face"><div><strong style="color:#93ADFF;font-size:12px;">MODULE 02</strong><h3 style="font-family:'Barlow',sans-serif;font-size:18px;margin:6px 0;">2-Year Statute &amp; Conflict Check</h3><p style="font-size:13px;color:#CBD5E1;">Calculates exact Tex. Civ. Prac. &amp; Rem. Code &sect;16.003 countdown and flags adverse-party conflicts.</p></div><span style="font-size:12px;color:#6EE7B7;font-weight:800;">Click to Flip &rarr;</span></div>
+            <div class="flip-face flip-back"><div><strong style="color:#6EE7B7;font-size:12px;">MALPRACTICE SHIELD</strong><p style="font-size:13px;margin-top:6px;">Escalates any intake within 90 days of statute expiration to immediate supervising attorney review.</p></div><span style="font-size:12px;color:#93ADFF;font-weight:800;">&larr; Flip Back</span></div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face"><div><strong style="color:#93ADFF;font-size:12px;">MODULE 03</strong><h3 style="font-family:'Barlow',sans-serif;font-size:18px;margin:6px 0;">Strict Tenant &amp; Privilege Wall</h3><p style="font-size:13px;color:#CBD5E1;">100% isolated from insurance carrier workspaces with zero shared databases or model weights.</p></div><span style="font-size:12px;color:#6EE7B7;font-weight:800;">Click to Flip &rarr;</span></div>
+            <div class="flip-face flip-back"><div><strong style="color:#6EE7B7;font-size:12px;">ZERO CROSS-CONTAMINATION</strong><p style="font-size:13px;margin-top:6px;">Dedicated firm encryption keys, role-scoped audit logs, and Clio / Filevine / Litify webhook adapters.</p></div><span style="font-size:12px;color:#93ADFF;font-weight:800;">&larr; Flip Back</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    var PI_DISPOSITIONS = {
+      1: {
+        badge: 'DISPOSITION 1 ACTIVE · E-SIGN RETAINER PACKET',
+        title: 'Case #PI-2026-4190 · Commercial Box-Truck Rear-End (USDOT #2849102)',
+        body: '<strong>Factual Summary:</strong> Client stopped for red signal NB US-75; struck at 6 o\'clock rear bumper by commercial box truck. EMS transported to Medical City ER (cervical/lumbar imaging). 5/5 EXIF photos attached (rear frame crush, deployed curtain airbag, adverse USDOT door decal, VIN barcode, Dallas PD crash exchange card).',
+        action: '✓ Staged for Paralegal 1-Click Action: Send Bilingual Contingency Fee Agreement (e-Sign SMS) + Stage Commercial Spoliation Preservation Letter + Book Provider Evaluation.'
+      },
+      2: {
+        badge: 'DISPOSITION 2 ACTIVE · CO-COUNSEL REFERRAL WORKFLOW',
+        title: 'Case #PI-2026-4194 · Out-of-State Multi-Axle Carrier Collision (OK Venue)',
+        body: '<strong>Factual Summary:</strong> Texas resident struck on I-35 North in Ardmore, OK by interstate tractor-trailer. ER fracture diagnosis confirmed; 4-corner EXIF photos &amp; Oklahoma Highway Patrol badge/case ID captured on Call #1.',
+        action: '✓ Staged for Paralegal 1-Click Action: Generate Co-Counsel Referral Packet + Log Joint-Representation Fee Agreement Tracker + Warm-Transfer Case Summary.'
+      },
+      3: {
+        badge: 'DISPOSITION 3 ACTIVE · AUTOMATED 2-WAY SMS EVIDENCE CHASE',
+        title: 'Case #PI-2026-4198 · Disputed Intersection Left-Turn (Missing CR-3 &amp; Dec Page)',
+        body: '<strong>Factual Summary:</strong> Caller reports urgent-care neck/shoulder treatment after unprotected left-turn impact, but did not have Police Crash Report # or personal UIM/PIP declarations page in hand during initial call.',
+        action: '✓ Staged for Paralegal 1-Click Action: Trigger 2-Way SMS Upload Link for Police Crash Card &amp; Auto Policy Declarations Page + Set 24-Hour Paralegal Follow-Up Reminder.'
+      },
+      4: {
+        badge: 'DISPOSITION 4 ACTIVE · ATTORNEY-REVIEWED NON-ENGAGEMENT LETTER',
+        title: 'Inquiry #PI-2026-4203 · Minor Parking-Lot Bumper Scrape (Zero Injury Reported)',
+        body: '<strong>Factual Summary:</strong> Caller confirmed zero pain, zero EMS/medical treatment, and $650 cosmetic bumper scratch only. Date of loss verified (14 days ago) for accurate statutory notice.',
+        action: '✓ Staged for Paralegal 1-Click Action: Queue Attorney-Approved Written Non-Engagement Notice (Email + Certified SMS Receipt) with Clear Statute-of-Limitations Advisory.'
+      }
+    };
+    function selectPiDisposition(id, btn) {
+      var d = PI_DISPOSITIONS[id] || PI_DISPOSITIONS[1];
+      document.getElementById('pi-out-badge').textContent = d.badge;
+      document.getElementById('pi-out-title').textContent = d.title;
+      document.getElementById('pi-out-body').innerHTML = d.body;
+      document.getElementById('pi-out-action').textContent = d.action;
+      document.querySelectorAll('.disp-btn').forEach(function(b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+    }
+    var __piEs = false;
+    function togglePiLang() {
+      __piEs = !__piEs;
+      var h1 = document.querySelector('#pi-hero h1');
+      var btn = document.getElementById('pi-lang-btn');
+      if (h1) {
+        if (!h1.dataset.enHtml) h1.dataset.enHtml = h1.innerHTML;
+        h1.innerHTML = __piEs
+          ? 'Nunca pierda una llamada de lesi&oacute;n grave a las 2:00 AM.<br/><span style="color:#93ADFF;">Expediente F&aacute;ctico en 60 Segundos y Triage Paralegal de 4 Disposiciones.</span>'
+          : h1.dataset.enHtml;
+      }
+      if (btn) btn.style.borderColor = __piEs ? '#6EE7B7' : '#93ADFF';
+    }
+  </script>
+
+  <footer class="unified-claims-footer" style="background:#091330;color:#CBD5E1;border-top:2px solid #2A3C72;padding:22px 24px;margin-top:28px;font-family:'Public Sans',sans-serif;font-size:13px;">
+    <div style="max-width:1380px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <div>
+        <strong style="color:#FFFFFF;">AIAgentAngel.com &middot; Dub Hujar Ventures LLC</strong> &middot; Texas-Only Phase 1 Attorney-Supervised PI Factual Intake &amp; AxiRate&trade; 64-Factor Pre-Lit QA &middot; <code>Tex. R. Civ. P. 192.5 Isolated</code> (Zero Legal Advice)
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;">
+        <a href="../index.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">1. 100% Call QA</a>
+        <a href="../v1_regional_tpa/index.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">2. Regional TPA &amp; CAT</a>
+        <a href="../v2_national_carrier/index.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">3. National Carrier &sect;4101</a>
+        <a href="./pi_prelit_suite.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">64-Factor PI Pre-Lit QA</a>
+        <a href="../v4_pi_prelit_intake/pi_prelit_suite.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">5. Legal PI Pre-Lit</a>
+        <a href="../holistic_file_review.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">Holistic Portal</a>
+        <a href="../customer_portal.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">QA Workspace</a>
+        <a href="../dev/index.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">/dev Packs</a>
+        <a href="tel:+14699166767" style="color:#6EE7B7;text-decoration:none;font-weight:800;">+1 (469) 916-6767</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/js/webchat_widget.js" defer></script>
+  <script id="claims-a11y-keyboard-flip-2026">
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('.hiw-flip-item, .flip-card').forEach(function(card) {
+        if (!card.hasAttribute('tabindex')) card.setAttribute('tabindex', '0');
+        if (!card.hasAttribute('role')) card.setAttribute('role', 'button');
+        card.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.classList.toggle('flipped'); }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

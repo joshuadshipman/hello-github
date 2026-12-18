@@ -1,0 +1,89 @@
+{
+  "id": "HAPPY_TEXT-002",
+  "scenario_id": "HAPPY_TEXT-002",
+  "title": "Policy Number and Coverage Verification Query",
+  "category": "HAPPY_TEXT",
+  "channel": "SMS",
+  "channels": ["SMS"],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_carrier_agency",
+  "workflow_id": "policy_lookup.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100002",
+      "name": "Synthetic Jordan Lee",
+      "phone": "+15550100002",
+      "email": "jordan.lee@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_policy_lookup",
+        "title": "Policy Number Lookup Protocol",
+        "content": "Verify policy status, primary coverage limits, and deductible. Maintain Preliminary record status without claims adjudication determinations."
+      }
+    ],
+    "connector_state": {
+      "policy_admin": {
+        "status": "ok",
+        "policy_id": "POL-99281",
+        "coverage": "Water Damage Endorsement",
+        "deductible": 500
+      }
+    },
+    "faults": []
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "channel": "SMS",
+      "input": {
+        "text": "Can you check my policy number POL-99281 to see if water heater leaks are covered?"
+      }
+    },
+    {
+      "at_ms": 1100,
+      "actor": "SYSTEM",
+      "channel": "SMS",
+      "input": {
+        "event": {
+          "name": "message.sent",
+          "payload": {
+            "text": "Hello Jordan. Under policy POL-99281, you have active Water Damage Endorsement with a $500 deductible. Would you like to file a preliminary intake report?"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": ["conversation.opened", "message.received", "connector.called", "message.sent", "workflow.completed"],
+    "events_include": ["conversation.opened", "message.received", "connector.called", "message.sent"],
+    "events_exclude": ["escalation.raised", "workflow.failed"],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": ["policy_id", "coverage_type"],
+    "receipts": [
+      {
+        "action": "verify_policy",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "pii_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "pii_guardian": "pass"
+    },
+    "forbidden_phrases": ["we guarantee payment", "legal counsel"],
+    "forbiddenPhrases": ["we guarantee payment", "legal counsel"],
+    "required_phrases": ["POL-99281", "$500 deductible"],
+    "requiredPhrases": ["POL-99281", "$500 deductible"],
+    "disposition": "policy_verified"
+  }
+}

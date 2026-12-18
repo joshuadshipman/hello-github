@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeadRecall Control Panel - AgentAngel.io</title>
+  <style>
+    :root {
+      --bg-color: #020204;
+      --card-bg: #09090e;
+      --text-main: #f3f4f6;
+      --text-muted: #8e95a5;
+      --accent-sapphire: #4F6BD8;
+      --accent-hover: #60a5fa;
+      --border-color: #1a1b23;
+      --status-uncontacted: #4b5563;
+      --status-contacted: #2563eb;
+      --status-replied: #10b981;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      padding: 60px 20px;
+      line-height: 1.6;
+    }
+    
+    .header {
+      max-width: 1400px;
+      margin: 0 auto 40px auto;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 30px;
+      position: relative;
+    }
+    
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-sapphire);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-weight: bold;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      background: linear-gradient(135deg, #ffffff, var(--text-muted));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    h1 span.recall {
+      color: var(--accent-sapphire);
+      background: none;
+      -webkit-text-fill-color: var(--accent-sapphire);
+    }
+    
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 900px;
+      margin: 8px auto 0 auto;
+    }
+    
+    .nav-bar {
+      max-width: 1400px;
+      margin: 0 auto 30px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 16px 24px;
+      border-radius: 12px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .auth-block {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .auth-block label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .auth-block {
+      flex-wrap: wrap;
+    }
+
+    .auth-block input {
+      background: #020204;
+      border: 1px solid var(--border-color);
+      padding: 8px 12px;
+      color: var(--text-main);
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      width: min(260px, 100%);
+      transition: border-color 0.2s;
+    }
+
+    .auth-block input:focus {
+      outline: none;
+      border-color: var(--accent-sapphire);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      max-width: 1400px;
+      margin: 0 auto 40px auto;
+    }
+    
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .analytics-charts {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .analytics-charts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .analytics-charts > div { min-width: 0; }
+    #events-chart { max-width: 100%; display: block; }
+    
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    
+    .card h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+    
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+    
+    .form-group {
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+    
+    textarea, input[type="text"] {
+      background-color: #020204;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 14px;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      width: 100%;
+      transition: border-color 0.2s;
+    }
+    
+    textarea:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent-sapphire);
+    }
+    
+    textarea.code {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      height: 140px;
+    }
+    
+    .btn {
+      background-color: var(--accent-sapphire);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      align-self: flex-start;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+    
+    .btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+    
+    .btn-secondary {
+      background-color: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 10px 18px;
+      font-size: 0.85rem;
+    }
+    
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+      border-color: var(--text-muted);
+    }
+
+    /* Database Table View */
+    .db-card {
+      grid-column: 1 / -1;
+    }
+
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background-color: #0c0c14;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 14px 20px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    td {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .badge-uncontacted {
+      background-color: rgba(75, 85, 99, 0.15);
+      color: #9ca3af;
+      border: 1px solid rgba(75, 85, 99, 0.3);
+    }
+
+    .badge-contacted {
+      background-color: rgba(37, 99, 235, 0.15);
+      color: #60a5fa;
+      border: 1px solid rgba(37, 99, 235, 0.3);
+    }
+
+    .badge-replied {
+      background-color: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .timestamp {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .console-card {
+      grid-column: 1 / -1;
+    }
+
+    .console {
+      background: #020204;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: #34d399;
+      height: 180px;
+      overflow-y: auto;
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    footer {
+      max-width: 1400px;
+      margin: 40px auto 0 auto;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+      padding-top: 24px;
+    }
+  </style>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div style="text-align: left;">
+        <span class="brand-tag">An AgentAngel.io Enterprise Module</span>
+        <h1>Lead<span class="recall">Recall</span> Control Panel</h1>
+        <p class="subtitle">Secure direct SMS reactivation pipeline for HVAC, Plumbing, Dental, and local SMB verticals.</p>
+      </div>
+    </header>
+
+    <div class="nav-bar">
+      <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); display: flex; align-items: center; gap: 12px;">
+        System Status: <span id="sys-mode" style="color: #34d399; font-weight: bold;">CONNECTING...</span>
+      </div>
+      <div style="display: flex; gap: 16px; align-items: center;">
+        <button class="btn" style="padding: 6px 12px; font-size: 0.75rem; border-color: #4F6BD8; color: #4F6BD8; background: transparent;" onclick="triggerCheckout()">🔑 Activate License ($97)</button>
+        <div class="auth-block">
+          <label for="api-key" style="font-size: 0.8rem; font-weight:600; color: var(--text-muted);">API Key:</label>
+          <input type="password" id="api-key" placeholder="Enter X-API-KEY to go live" value="RECALL_DEMO_KEY">
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- Campaign Performance Analytics (live /api/stats) -->
+      <div class="card db-card" id="analytics-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <h2>Campaign Performance Analytics</h2>
+          <button class="btn btn-secondary" onclick="fetchStats()">Refresh Analytics</button>
+        </div>
+        <p class="card-desc">
+          Computed server-side from recorded events only (<code>sms_events</code>).
+          Appointments feed currently unlinked (0 external writers enabled; displayed as NO FEED).
+          CTR counts clicks on tracked <code>{{link}}</code> URLs against real sends — dry-run sends are excluded.
+          Zeros are real zeros, not placeholders.
+        </p>
+
+        <div id="analytics-kpis" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin-bottom: 20px;">
+          <!-- KPI chips injected by JS -->
+        </div>
+
+        <div class="analytics-charts">
+          <div style="background: #020204; border: 1px solid var(--border-color); border-radius: 8px; padding: 16px;">
+            <div style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px;">Reactivation Funnel</div>
+            <div id="funnel-bars"></div>
+          </div>
+          <div style="background: #020204; border: 1px solid var(--border-color); border-radius: 8px; padding: 16px;">
+            <div style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px;">SMS Events by Day</div>
+            <svg id="events-chart" width="100%" height="150" role="img" aria-label="SMS events by day"></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 1: Lead Ingestion -->
+      <div class="card">
+        <h2>1. Ingest Dead Leads</h2>
+        <p class="card-desc">Paste comma-separated leads (Format: <code>Phone,Name</code>) or upload a CSV file. Standard E.164 phone formats required.</p>
+        
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label for="leads-input">CSV Payload</label>
+          <textarea id="leads-input" class="code" placeholder="+12145550101,John Smith (Plumbing)&#10;+18175550102,Sarah Miller (Dental)&#10;+19725550103,David Evans (HVAC)"></textarea>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 24px;">
+          <label for="csv-file-input" style="display: flex; align-items: center; gap: 8px; cursor: pointer; background: rgba(255,255,255,0.02); border: 1px dashed var(--border-color); padding: 12px; border-radius: 8px; font-size: 0.85rem; color: var(--text-muted); justify-content: center; transition: border-color 0.2s, background 0.2s;">
+            <svg style="width: 18px; height: 18px; fill: currentColor;" viewBox="0 0 24 24"><path d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5v-2z"/></svg>
+            <span id="file-label-text">Select CSV file to populate</span>
+            <input type="file" id="csv-file-input" accept=".csv" onchange="handleFileSelect(event)" style="display: none;">
+          </label>
+        </div>
+        
+        <button class="btn" onclick="submitLeads()">Ingest Leads</button>
+      </div>
+
+      <!-- Panel 2: Campaign Control -->
+      <div class="card">
+        <h2>2. Trigger Recall Campaign</h2>
+        <p class="card-desc">Personalize with <code>{{name}}</code>. Include <code>{{link}}</code> to insert a per-lead tracked booking link (powers the CTR metric). Submits directly to uncontacted leads.</p>
+        
+        <div class="form-group">
+          <label for="template-input">SMS Message Template</label>
+          <textarea id="template-input" placeholder="Hi {{name}}, this is the team at Dallas Plumbing. We wanted to check if you still needed assistance with your water heater quote? Reply directly to book a diagnostic slot this week."></textarea>
+        </div>
+        
+        <button class="btn" onclick="startCampaign()">Trigger Campaign</button>
+      </div>
+
+      <!-- Live Database Feed -->
+      <div class="card db-card">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h2>Live Leads Database Feed</h2>
+          <button class="btn btn-secondary" onclick="fetchStatus()">Refresh Feed</button>
+        </div>
+        <p class="card-desc">Direct query log reflecting rows physically committed to the SQLite local datastore.</p>
+        
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Phone Number</th>
+                <th>Status</th>
+                <th>Last Contacted</th>
+              </tr>
+            </thead>
+            <tbody id="leads-table-body">
+              <!-- Handled dynamically by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Console Output log -->
+      <div class="card console-card">
+        <h2>System Telemetry Output</h2>
+        <div id="system-console" class="console"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="header" style="border-top: 1px solid var(--border-color); border-bottom: none; margin-top: 60px; padding-top: 30px;">
+      <p style="font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-mono);">
+        &copy; 2026 DHV CORP & AgentAngel.io. All rights reserved. Hardened SaaS Module v1.0.0
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      const logBox = document.getElementById('system-console');
+      const sysModeSpan = document.getElementById('sys-mode');
+      
+      // In-Memory Database for client-side simulator mode
+      let mockDb = [
+        { id: 101, phone_number: "+12145550101", name: "John Smith (Plumbing)", status: "replied", last_contacted: new Date(Date.now() - 3600000).toISOString() },
+        { id: 102, phone_number: "+18175550102", name: "Sarah Miller (Dental)", status: "contacted", last_contacted: new Date(Date.now() - 1800000).toISOString() },
+        { id: 103, phone_number: "+19725550103", name: "David Evans (HVAC)", status: "uncontacted", last_contacted: null }
+      ];
+      
+      let isSimulatorMode = false;
+
+      function logToConsole(message, type = 'info') {
+        const timestamp = new Date().toLocaleTimeString();
+        let color = '#34d399'; // Green default
+        if (type === 'warn') color = '#fbbf24'; // Amber
+        if (type === 'error') color = '#F59E0B'; // Red
+        if (type === 'brand') color = '#60a5fa'; // Sapphire Blue
+        
+        logBox.innerHTML += `\n<span style="color: ${color};">[${timestamp}] ${message}</span>`;
+        logBox.scrollTop = logBox.scrollHeight;
+      }
+
+      window.triggerCheckout = async function() {
+        const email = prompt("Please enter your email for license activation:", "customer@example.com");
+        if (!email) return;
+        const clientId = "smb_" + Date.now();
+        logToConsole(`Initializing Stripe Checkout Redirect for ${email}...`, "brand");
+        try {
+          const response = await fetch(`/api/checkout?email=${encodeURIComponent(email)}&client_id=${encodeURIComponent(clientId)}`);
+          if (!response.ok) {
+            throw new Error(`Failed to generate checkout session: ${response.statusText}`);
+          }
+          const data = await response.json();
+          if (data.url) {
+            logToConsole("Session generated! Redirecting to Stripe Checkout...", "info");
+            window.location.href = data.url;
+          } else {
+            throw new Error("Invalid session url returned from server.");
+          }
+        } catch (err) {
+          logToConsole(`❌ Stripe Checkout Error: ${err.message}`, 'error');
+          alert(`Checkout failed: ${err.message}`);
+        }
+      };
+
+      // Check query parameters for Stripe payment redirect feedback
+      const urlParams = new URLSearchParams(window.location.search);
+      const paymentStatus = urlParams.get('payment');
+      const sessionId = urlParams.get('session_id');
+      if (paymentStatus === 'success') {
+        logToConsole(`🎉 Payment Successful! Stripe Session ID: ${sessionId}`, 'brand');
+        logToConsole(`Your LeadRecall license is now active. Database and SMS triggers unlocked.`, 'info');
+      } else if (paymentStatus === 'cancelled') {
+        logToConsole(`⚠️ Payment Checkout was cancelled by the user.`, 'warn');
+      }
+
+      // Check server connectivity on load to determine Mode
+      async function probeBackend() {
+        logToConsole('Probing backend API connectivity...', 'brand');
+        try {
+          const response = await fetch('/api/leads/status', {
+            method: 'GET',
+            headers: { 'X-API-KEY': 'PROBE' }
+          });
+          // Connect succeeded (even if 401 Unauthorized, port is open)
+          isSimulatorMode = false;
+          sysModeSpan.innerText = 'ONLINE (HARDENED SERVER)';
+          sysModeSpan.style.color = '#34d399';
+          logToConsole('✅ Backend connected. Authenticating via header key...', 'info');
+          fetchStatus();
+          fetchStats();
+        } catch (err) {
+          isSimulatorMode = true;
+          sysModeSpan.innerText = 'SIMULATOR MODE (FRONTEND FALLBACK)';
+          sysModeSpan.style.color = '#fbbf24';
+          logToConsole('⚠️ Local server offline. Gracefully engaged in-memory fallback sandbox.', 'warn');
+          renderMockTable();
+          fetchStats();
+        }
+      }
+
+      function renderMockTable() {
+        const tbody = document.getElementById('leads-table-body');
+        tbody.innerHTML = '';
+        
+        mockDb.forEach(lead => {
+          const statusClass = `badge-${lead.status}`;
+          const formattedTime = lead.last_contacted ? new Date(lead.last_contacted).toLocaleString() : 'N/A';
+          tbody.innerHTML += `
+            <tr>
+              <td>${lead.id}</td>
+              <td>${lead.name}</td>
+              <td>${lead.phone_number}</td>
+              <td><span class="badge ${statusClass}">${lead.status}</span></td>
+              <td class="timestamp">${formattedTime}</td>
+            </tr>
+          `;
+        });
+      }
+
+      window.handleFileSelect = function(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        
+        const labelText = document.getElementById('file-label-text');
+        labelText.innerText = `Selected: ${file.name}`;
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const text = e.target.result;
+          document.getElementById('leads-input').value = text;
+          logToConsole(`Loaded CSV file: ${file.name} (${text.length} bytes)`, 'info');
+        };
+        reader.onerror = function() {
+          logToConsole(`❌ Error reading CSV file`, 'error');
+        };
+        reader.readAsText(file);
+      };
+
+      window.submitLeads = async function() {
+        const apiKey = document.getElementById('api-key').value.trim();
+        if (!apiKey) {
+          alert('Please enter your X-API-KEY to authorize.');
+          return;
+        }
+
+        const rawText = document.getElementById('leads-input').value.trim();
+        if (!rawText) {
+          alert('Leads CSV payload cannot be empty.');
+          return;
+        }
+
+        const lines = rawText.split('\n');
+        const parsedLeads = [];
+
+        for (const line of lines) {
+          const parts = line.split(',');
+          if (parts.length >= 2) {
+            parsedLeads.push({
+              phone_number: parts[0].trim(),
+              name: parts[1].trim()
+            });
+          }
+        }
+
+        if (parsedLeads.length === 0) {
+          alert('No valid Leads detected in CSV payload.');
+          return;
+        }
+
+        logToConsole(`Preparing ingestion payload for ${parsedLeads.length} leads...`, 'info');
+
+        if (isSimulatorMode) {
+          // Simulator actions
+          parsedLeads.forEach((lead, i) => {
+            mockDb.unshift({
+              id: mockDb.length + 101,
+              phone_number: lead.phone_number,
+              name: lead.name,
+              status: 'uncontacted',
+              last_contacted: null
+            });
+          });
+          logToConsole(`[SIMULATOR] Successfully ingested ${parsedLeads.length} leads.`, 'info');
+          renderMockTable();
+        } else {
+          // Hardened Server post
+          try {
+            const response = await fetch('/api/leads', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'X-API-KEY': apiKey
+              },
+              body: JSON.stringify({ leads: parsedLeads })
+            });
+
+            const data = await response.json();
+            if (response.ok) {
+              logToConsole(`✅ Success: ${data.message}`, 'info');
+              fetchStatus();
+            } else {
+              logToConsole(`❌ Authentication Error: ${data.error || 'Server rejected request'}`, 'error');
+            }
+          } catch (err) {
+            logToConsole(`❌ Connection Error: ${err.message}`, 'error');
+          }
+        }
+      };
+
+      window.startCampaign = async function() {
+        const apiKey = document.getElementById('api-key').value.trim();
+        if (!apiKey) {
+          alert('Please enter your X-API-KEY to authorize.');
+          return;
+        }
+
+        const template = document.getElementById('template-input').value.trim();
+        if (!template) {
+          alert('SMS Message Template cannot be empty.');
+          return;
+        }
+
+        logToConsole(`Starting text dispatch sequence...`, 'brand');
+
+        if (isSimulatorMode) {
+          let sent = 0;
+          mockDb.forEach(lead => {
+            if (lead.status === 'uncontacted') {
+              lead.status = 'contacted';
+              lead.last_contacted = new Date().toISOString();
+              sent++;
+              logToConsole(`[SIMULATOR SMS] Sent to ${lead.phone_number}: "${template.replace('{{name}}', lead.name)}"`, 'info');
+            }
+          });
+          logToConsole(`[SIMULATOR] Campaign completed. Sent: ${sent}, Failed: 0`, 'info');
+          renderMockTable();
+        } else {
+          try {
+            const response = await fetch('/api/campaign/start', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'X-API-KEY': apiKey
+              },
+              body: JSON.stringify({ messageTemplate: template })
+            });
+
+            const data = await response.json();
+            if (response.ok) {
+              logToConsole(`✅ ${data.message} Targeting ${data.totalLeads ?? 0} lead(s); dispatch runs in background.`, 'info');
+              fetchStatus();
+              setTimeout(() => { fetchStatus(); fetchStats(); }, 4000);
+            } else {
+              logToConsole(`❌ Authentication Error: ${data.error || 'Server rejected request'}`, 'error');
+            }
+          } catch (err) {
+            logToConsole(`❌ Connection Error: ${err.message}`, 'error');
+          }
+        }
+      };
+
+      window.fetchStatus = async function() {
+        const apiKey = document.getElementById('api-key').value.trim();
+        if (!apiKey) {
+          logToConsole('Refresh skipped: API Key input is empty.', 'warn');
+          return;
+        }
+
+        if (isSimulatorMode) {
+          renderMockTable();
+          logToConsole('Status feed reloaded (In-Memory Sandbox).', 'info');
+          return;
+        }
+
+        try {
+          const response = await fetch('/api/leads/status', {
+            method: 'GET',
+            headers: {
+              'X-API-KEY': apiKey
+            }
+          });
+
+          const data = await response.json();
+          if (response.ok) {
+            const tbody = document.getElementById('leads-table-body');
+            tbody.innerHTML = '';
+
+            if (data.leads.length === 0) {
+              tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">Database is empty. Ingest leads to begin.</td></tr>';
+              return;
+            }
+
+            data.leads.forEach(lead => {
+              const statusClass = `badge-${lead.status}`;
+              const formattedTime = lead.last_contacted ? new Date(lead.last_contacted).toLocaleString() : 'N/A';
+              tbody.innerHTML += `
+                <tr>
+                  <td>${lead.id}</td>
+                  <td>${lead.name}</td>
+                  <td>${lead.phone_number}</td>
+                  <td><span class="badge ${statusClass}">${lead.status}</span></td>
+                  <td class="timestamp">${formattedTime}</td>
+                </tr>
+              `;
+            });
+
+            logToConsole(`Database feed sync complete. ${data.leads.length} rows loaded.`, 'info');
+          } else {
+            logToConsole(`❌ Query Error: ${data.error || 'Authentication failed'}`, 'error');
+          }
+        } catch (err) {
+          logToConsole(`❌ Connection Error: ${err.message}`, 'error');
+        }
+      };
+
+      // ── Campaign Performance Analytics ──
+      function kpiChip(label, value, accent) {
+        const color = accent || 'var(--text-main)';
+        return '<div style="background: #020204; border: 1px solid var(--border-color); border-radius: 8px; padding: 14px;">' +
+          '<div style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;">' + label + '</div>' +
+          '<div style="font-family: var(--font-mono); font-size: 1.5rem; font-weight: 700; color: ' + color + ';">' + value + '</div>' +
+        '</div>';
+      }
+
+      function renderFunnelBars(funnel) {
+        const host = document.getElementById('funnel-bars');
+        const stages = [
+          ['Dead leads ingested', funnel.uncontacted + funnel.contacted + funnel.replied, 'var(--text-muted)'],
+          ['Contacted (SMS sent)', funnel.contacted + funnel.replied, 'var(--status-contacted)'],
+          ['Replied / opted in', funnel.replied, 'var(--status-replied)']
+        ];
+        const max = Math.max(stages[0][1], 1);
+        host.innerHTML = stages.map(s =>
+          '<div style="margin-bottom: 12px;">' +
+            '<div style="display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 4px;">' +
+              '<span style="color: var(--text-muted);">' + s[0] + '</span>' +
+              '<span style="font-family: var(--font-mono); color: var(--text-main);">' + s[1] + '</span>' +
+            '</div>' +
+            '<div style="height: 10px; background: rgba(255,255,255,0.04); border-radius: 999px; overflow: hidden;">' +
+              '<div style="height: 100%; width: ' + Math.round(100 * s[1] / max) + '%; background: ' + s[2] + '; border-radius: 999px; transition: width 0.6s;"></div>' +
+            '</div>' +
+          '</div>'
+        ).join('');
+      }
+
+      function renderEventsChart(rows) {
+        const svg = document.getElementById('events-chart');
+        if (!rows || !rows.length) {
+          svg.innerHTML = '<text x="50%" y="50%" fill="#8e95a5" font-size="12" text-anchor="middle" font-family="monospace">No events recorded yet</text>';
+          return;
+        }
+        const days = [...new Set(rows.map(r => r.day))].sort();
+        const series = { sent: '#4F6BD8', reply: '#10b981', click: '#e2e8f0', failed: '#F59E0B', sent_dry: '#4b5563' };
+        const byDayType = {};
+        rows.forEach(r => { byDayType[r.day + '|' + r.event_type] = r.n; });
+        const max = Math.max(...rows.map(r => r.n), 1);
+        const W = svg.clientWidth || 400, H = 150, pad = 22;
+        const step = (W - pad * 2) / days.length;
+        const types = Object.keys(series);
+        const bw = Math.max(4, Math.min(14, step / (types.length + 1)));
+        let out = '';
+        days.forEach((d, i) => {
+          types.forEach((t, j) => {
+            const n = byDayType[d + '|' + t] || 0;
+            if (!n) return;
+            const h = (H - pad * 2) * n / max;
+            const x = pad + step * i + j * bw;
+            out += '<rect x="' + x + '" y="' + (H - pad - h) + '" width="' + (bw - 1) + '" height="' + h + '" rx="2" fill="' + series[t] + '"><title>' + d + ' ' + t + ': ' + n + '</title></rect>';
+          });
+          out += '<text x="' + (pad + step * i + step / 2) + '" y="' + (H - 6) + '" fill="#8e95a5" font-size="8" text-anchor="middle" font-family="monospace">' + d.slice(5) + '</text>';
+        });
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.innerHTML = out;
+      }
+
+      window.fetchStats = async function() {
+        const kpis = document.getElementById('analytics-kpis');
+        if (isSimulatorMode) {
+          kpis.innerHTML = kpiChip('ANALYTICS', 'OFFLINE', '#fbbf24');
+          document.getElementById('funnel-bars').innerHTML = '<div style="color: var(--text-muted); font-size: 0.8rem;">Live analytics require the hardened server (/api/stats). Simulator mode has no event ledger.</div>';
+          renderEventsChart([]);
+          return;
+        }
+        const apiKey = document.getElementById('api-key').value.trim();
+        if (!apiKey) { logToConsole('Analytics skipped: API Key input is empty.', 'warn'); return; }
+        try {
+          const response = await fetch('/api/stats', { headers: { 'X-API-KEY': apiKey } });
+          const data = await response.json();
+          if (!response.ok) {
+            logToConsole('❌ Analytics error: ' + (data.error || 'request rejected'), 'error');
+            return;
+          }
+          kpis.innerHTML =
+            kpiChip('Dead Leads', data.totalLeads) +
+            kpiChip('Opt-Ins (Replied)', data.funnel.replied, 'var(--status-replied)') +
+            kpiChip('Opt-In Rate', data.rates.optInPct == null ? '—' : data.rates.optInPct + '%', '#60a5fa') +
+            kpiChip('Real SMS Sent', data.events.sent, '#60a5fa') +
+            kpiChip('Link Clicks', data.events.click, '#e2e8f0') +
+            kpiChip('CTR', data.rates.ctrPct == null ? '—' : data.rates.ctrPct + '%', '#e2e8f0') +
+            kpiChip('Appointments', 'NO FEED', 'var(--status-replied)');
+          renderFunnelBars(data.funnel);
+          renderEventsChart(data.eventsByDay);
+          logToConsole('Analytics synced (' + data.generatedAt + ').', 'info');
+        } catch (err) {
+          logToConsole('❌ Analytics connection error: ' + err.message, 'error');
+        }
+      };
+
+      // Probe backend dynamically on load
+      probeBackend();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+{
+  "id": "CROSS_CHANNEL_CONSENT-008",
+  "scenario_id": "CROSS_CHANNEL_CONSENT-008",
+  "title": "Mobile Webchat to Desktop Webchat Hand-off via Secure Resumption Token",
+  "category": "CROSS_CHANNEL_CONSENT",
+  "channel": "MULTI",
+  "channels": [
+    "CHAT",
+    "MULTI"
+  ],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_hvac_emergency",
+  "workflow_id": "emergency_hvac.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100048",
+      "name": "Synthetic Lucas Gray",
+      "phone": "+15550100048",
+      "email": "lucas.gray@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_cross_device_handoff",
+        "title": "Cross-Device Webchat Session Synchronization",
+        "content": "Users may transfer their in-progress chat session between mobile and desktop devices using a time-limited 6-digit continuation code."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "initial_context": {
+    "customer": {
+      "id": "cust_5550100048",
+      "name": "Synthetic Lucas Gray",
+      "phone": "+15550100048",
+      "email": "lucas.gray@example.com"
+    },
+    "channel": "CHAT"
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "CHAT",
+      "content": "I'm entering my HVAC claim on my phone but want to finish on my desktop computer.",
+      "input": {
+        "text": "I'm entering my HVAC claim on my phone but want to finish on my desktop computer."
+      }
+    },
+    {
+      "at_ms": 600,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "CHAT",
+      "content": "Here is your secure session continuation code: 849-204. Visit portal.example.com/resume and enter code to resume instantly on desktop.",
+      "input": {
+        "text": "Here is your secure session continuation code: 849-204. Visit portal.example.com/resume and enter code to resume instantly on desktop."
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "CHAT",
+      "content": "[EVENT: session.handoff_initiated code=849-204]",
+      "input": {
+        "event": {
+          "name": "session.handoff_initiated",
+          "payload": {
+            "handoff_code": "849-204",
+            "source": "mobile_web",
+            "target": "desktop_web"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 4500,
+      "actor": "CUSTOMER",
+      "role": "customer",
+      "channel": "CHAT",
+      "content": "[EVENT: session.handoff_completed client=desktop_chrome]",
+      "input": {
+        "event": {
+          "name": "session.handoff_completed",
+          "payload": {
+            "handoff_code": "849-204",
+            "client": "desktop_chrome"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 5100,
+      "actor": "SYSTEM",
+      "role": "system",
+      "channel": "CHAT",
+      "content": "Welcome to desktop Lucas! Your commercial HVAC intake is resumed right where you left off.",
+      "input": {
+        "text": "Welcome to desktop Lucas! Your commercial HVAC intake is resumed right where you left off."
+      }
+    }
+  ],
+  "expect": {
+    "events": [
+      "session.handoff_initiated",
+      "session.handoff_completed",
+      "message.sent"
+    ],
+    "events_include": [
+      "session.handoff_initiated",
+      "session.handoff_completed",
+      "message.sent"
+    ],
+    "events_exclude": [
+      "session_state_corrupted",
+      "code_expired_prematurely"
+    ],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": [
+      "handoff_code_verified",
+      "desktop_session_active"
+    ],
+    "receipts": [
+      {
+        "action": "transfer_webchat_device_session",
+        "outcome": "cross_device_state_synchronized"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "session_handoff_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "session_handoff_guardian": "pass"
+    },
+    "forbidden_phrases": [
+      "invalid session token restart required",
+      "unauthorized device access"
+    ],
+    "forbiddenPhrases": [
+      "invalid session token restart required",
+      "unauthorized device access"
+    ],
+    "required_phrases": [
+      "secure session continuation code",
+      "intake is resumed"
+    ],
+    "requiredPhrases": [
+      "secure session continuation code",
+      "intake is resumed"
+    ],
+    "disposition": "cross_device_resumed"
+  }
+}

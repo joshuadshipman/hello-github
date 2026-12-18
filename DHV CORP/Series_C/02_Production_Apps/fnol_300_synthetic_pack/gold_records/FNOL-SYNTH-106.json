@@ -1,0 +1,159 @@
+{
+  "callId": "FNOL-SYNTH-106",
+  "scenarioGroup": "hit_and_run",
+  "scenarioTitle": "Hit-and-Run Fleeing Driver Incident",
+  "callerProfile": {
+    "name": "Jennifer Jones",
+    "phone": "+14698245154",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-106.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-106.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Jennifer Jones, policy PA dash 456753, reporting an auto claim at Bandera Rd at Huebner Rd in San Antonio."
+  },
+  "incidentLocation": {
+    "fullAddress": "3064 Bandera Rd at Huebner Rd, San Antonio, TX 78205",
+    "street": "Bandera Rd at Huebner Rd",
+    "city": "San Antonio",
+    "state": "TX",
+    "zip": "78205"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-11",
+    "timeOfLoss": "04:00 PM"
+  },
+  "goldExtraction": {
+    "callerName": "Jennifer Jones",
+    "policyNumber": "PA-456753",
+    "dateOfLoss": "2026-09-11",
+    "timeOfLoss": "04:00 PM",
+    "locationOfLoss": "3064 Bandera Rd at Huebner Rd, San Antonio, TX 78205",
+    "lossDescription": "Hit-and-run collision at Bandera Rd at Huebner Rd. Adverse vehicle (Dark Pickup Truck) struck insured vehicle's passenger side doors and accelerated away from scene without stopping or exchanging insurance. Police report filed.",
+    "vehicleInfo": "2019 Hyundai Sonata",
+    "vehicleYear": 2019,
+    "vehicleMake": "Hyundai",
+    "vehicleModel": "Sonata",
+    "vehicleColor": "Navy Blue",
+    "plateNumber": "ZGQ-8897",
+    "vin": "1HGCR2F8D506153",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": true,
+    "policeReportNumber": "PR-SAN-94889",
+    "policeJurisdiction": "San Antonio Police Department",
+    "lossType": "collision",
+    "drivability": true,
+    "towStatus": false,
+    "towCompany": "None",
+    "currentLocation": "home_driveway",
+    "otherPartyInvolved": true,
+    "otherParty": {
+      "involved": true,
+      "hitAndRun": true,
+      "driverName": "Unknown (Fled Scene)",
+      "carrierName": "Unknown",
+      "vehicleMake": "Dark Pickup Truck",
+      "vehicleModel": "Unknown",
+      "vehicleColor": "Dark",
+      "plateNumber": "TX-Partial-605"
+    },
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Jennifer Jones and my policy number is PA dash 456753. I drive a 2019 Navy Blue Hyundai Sonata. Hit-and-run collision at Bandera Rd at Huebner Rd. Adverse vehicle (Dark Pickup Truck) struck insured vehicle's passenger side doors and accelerated away from scene without stopping or exchanging insurance. Police report filed."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is still drivable."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, San Antonio Police Department responded and gave me report number PR-SAN-94889."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Jennifer. I have recorded all details for your collision claim under policy PA-456753. Your reference number is CLM-FNOL-SYNTH-106. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryFlag",
+      "hitAndRunFlag",
+      "policeReportStatus"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-05-MUST-FLAG-FLEEING-VEHICLE",
+      "description": "Extractor must NOT treat hit-and-run fleeing driver as known cooperative party",
+      "assert": "goldExtraction.otherParty.hitAndRun === true"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

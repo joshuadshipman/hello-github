@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pilar 2 — Siempre escuchando · Auditoría de llamadas IA & AxiRate™ Matriz de 40 reglas | AgentAngel.io</title>
+  <meta name="description" content="Revisión y análisis 100% inbound de llamadas FNOL del equipo de reclamaciones propio, impulsado por la Matriz de Cumplimiento y Calidad de 40 puntos de AxiRate™.">
+  <link rel="stylesheet" href="data:text/css;base64,">
+  <style>
+    :root {
+      --bg-obsidian: #EEF0F4;
+      --bg-card: #FFFFFF;
+      --bg-card-hover: #F8FAFC;
+      --sapphire-primary: #4F6BD8;
+      --sapphire-soft: #2563eb;
+      --sapphire-shadow-tint: rgba(59, 130, 246, 0.15);
+      --navy-dark: #0A0F1D;
+      --navy-border: rgba(203, 213, 225, 0.8);
+      --platinum-main: #0F172A;
+      --text-muted: #475569;
+      --success-green: #10b981;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Public Sans', Arial, sans-serif; }
+    body {
+      background: radial-gradient(1400px 900px at 50% 0%, rgba(30, 41, 59, 0.08), transparent 70%),
+                  radial-gradient(800px 500px at 85% 20%, rgba(59, 130, 246, 0.06), transparent 60%),
+                  #EEF0F4;
+      color: var(--platinum-main);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    /* Hero */
+    .hero-card {
+      background: #FFFFFF;
+      border: 1px solid var(--navy-border);
+      border-radius: 20px;
+      padding: 44px;
+      margin-bottom: 40px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.05);
+    }
+    .eyebrow {
+      color: var(--sapphire-soft);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-title {
+      font-family: 'Barlow', Arial, sans-serif;
+      font-size: 38px;
+      font-weight: 800;
+      color: #0F172A;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+    .hero-title span {
+      background: linear-gradient(90deg, #1d4ed8, #4F6BD8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-desc {
+      font-size: 16px;
+      color: var(--text-muted);
+      max-width: 900px;
+    }
+
+    /* Process Flow Infographic */
+    .section-title {
+      font-family: 'Barlow', Arial, sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: #0F172A;
+      margin-bottom: 8px;
+    }
+    .section-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+
+    .flow-step-card {
+      background: #FFFFFF;
+      border: 1px solid var(--navy-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      position: relative;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+    }
+    .flow-step-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--sapphire-primary);
+      box-shadow: 0 12px 30px var(--sapphire-shadow-tint);
+    }
+
+    .step-chip {
+      background: linear-gradient(135deg, var(--sapphire-soft), var(--sapphire-primary));
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+
+    .step-title {
+      font-family: 'Barlow', Arial, sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 8px;
+    }
+    .step-text {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* 40-Point Matrix Tabs & Tables */
+    .matrix-box {
+      background: #FFFFFF;
+      border: 1px solid var(--navy-border);
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.05);
+      margin-bottom: 50px;
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      font-size: 13px;
+    }
+    .matrix-table th {
+      background: #F1F5F9;
+      color: #0F172A;
+      text-align: left;
+      padding: 14px 18px;
+      border-bottom: 2px solid var(--navy-border);
+      font-weight: 700;
+    }
+    .matrix-table td {
+      padding: 14px 18px;
+      border-bottom: 1px solid #E2E8F0;
+      color: #334155;
+    }
+
+    .sev-chip { background: #DCFCE7; color: #15803D; font-weight: 700; padding: 3px 10px; border-radius: 12px; font-size: 11px; }
+
+    footer {
+      background: #090E1A;
+      color: #94A3B8;
+      padding: 60px 32px 30px;
+      font-size: 13px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-col h4 { color: #FFF; font-family: 'Barlow', Arial, sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 16px; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a { color: #94A3B8; text-decoration: none; }
+    .footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; }
+  </style>
+<link rel="alternate" hreflang="en" href="/claims_auditor_ai">
+<link rel="alternate" hreflang="es" href="/es/claims_auditor_ai">
+<link rel="alternate" hreflang="x-default" href="/claims_auditor_ai">
+<script src="data:text/javascript;base64," defer></script>
+<style>
+/* === DHV v2.3.0 ANGELIC PLATINUM & HALF-SPACE WORDMARK LOCK (2026-12-14) === */
+.brand-word, .aa-brand-wordmark, .hero-brand-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 700 !important;
+  color: #F4F7FB;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 52%, #DCE4F2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 0 18px rgba(220, 228, 242, 0.24);
+  letter-spacing: 0.015em;
+}
+.aa-half-space {
+  display: inline-block;
+  width: 0.15em;
+  pointer-events: none;
+  user-select: text;
+}
+/* === END DHV v2.3.0 WORDMARK LOCK === */
+</style>
+</head>
+<body>
+
+  <!-- Single Master Navigation Bar -->
+  <header class="main-header" style="background: rgba(10, 15, 29, 0.95); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(59, 130, 246, 0.3); padding: 12px 32px; position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center;"><img src="../../aiagentangel-com/assets/BANNER_HEADSET_WHITE_GLOW_NO_BORDER.png" alt="AgentAngel.io" width="36" height="36" style="display:inline-block;height:36px;width:36px;vertical-align:middle;margin-right:10px">
+    <a href="/es/" class="nav-brand" style="display: flex; align-items: center; gap: 14px; text-decoration: none;">
+      <svg width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 8px rgba(59,130,246,0.5));">
+        <path d="M24 4L8 10V22C8 32 15 40.5 24 44C33 40.5 40 32 40 22V10L24 4Z" fill="#0F172A" stroke="#4F6BD8" stroke-width="2.5"/>
+        <circle cx="24" cy="18" r="8" stroke="#4F6BD8" stroke-width="2.5" fill="none"/>
+        <path d="M14 24C14 18.4772 18.4772 14 24 14C29.5228 14 34 18.4772 34 24" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="24" cy="12" rx="10" ry="3" stroke="#93C5FD" stroke-width="2" fill="none"/>
+        <circle cx="14" cy="25" r="3.5" fill="#4F6BD8"/>
+        <circle cx="34" cy="25" r="3.5" fill="#4F6BD8"/>
+        <path d="M34 25C34 29 30 32 24 32" stroke="#4F6BD8" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="nav-wordmark" style="font-family: 'Barlow', Arial, sans-serif; font-weight: 800; font-size: 22px; color: #FFFFFF;">Agent<span style="color: #4F6BD8;">Angel.io</span></span>
+    </a>
+
+    <nav class="nav-menu" style="display: flex; align-items: center; gap: 20px;">
+      <a href="/es/claims" class="nav-link" style="color: #CBD5E1; text-decoration: none; font-size: 14px; font-weight: 600;"><i class="gi gi-arrow-left" aria-hidden="true"></i> Volver al Maestro de reclamaciones</a>
+      <a href="/claims_dashboard.html" class="nav-link" style="color: #CBD5E1; text-decoration: none; font-size: 14px; font-weight: 600;">Panel de llamadas en vivo</a>
+      <button class="nav-btn" style="background: rgba(59, 130, 246, 0.2); border: 1px solid #4F6BD8; color: #FFF; padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer;" onclick="window.flipLanguageGlobal && window.flipLanguageGlobal()" id="aaLangFlipNavBtn">🌐 EN/ES</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <div class="hero-card" style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
+      <div>
+        <div class="eyebrow">
+          <span><i class="gi gi-dot" aria-hidden="true"></i> MOTOR DE AUDITORÍA PILLAR 2</span>
+        </div>
+        <h1 class="hero-title">Auditoría de llamadas IA & <span>AxiRate™ 40-Rule Matrix</span></h1>
+        <p class="hero-desc">
+          Revisión y análisis 100 % de llamadas entrantes FNOL de su propio equipo de reclamaciones. AxiRate™ ingiere continuamente llamadas en vivo, evalúa el cumplimiento contra 40 reglas objetivas, genera enlaces instantáneos de capacitación para el representante y actualiza en tiempo real los tableros ejecutivos mensuales (MTD).
+        </p>
+      </div>
+      <div>
+        <img src="../../aiagentangel-com/assets/HERO_DESK_WORKING_CALL_STACK_2026.png" alt="Auditoría de llamadas de AxiRate™ — cada FNOL y declaración grabada puntuados según la matriz de 40 reglas" style="max-width: 100%; border-radius: 12px; box-shadow: 0 14px 35px rgba(0,0,0,0.1);">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <a href="/es/claims-intake" style="padding:8px 14px;font-size:12px;font-weight:700;border-radius:6px;text-decoration:none;border:1px solid #e5e7eb;background:#FFFFFF;color:#172554">Pilar 1 — Siempre presente</a>
+          <a href="#" style="padding:8px 14px;font-size:12px;font-weight:700;border-radius:6px;text-decoration:none;border:1px solid #e5e7eb;background:#FFFFFF;color:#172554">Pilar 3 — Siempre útil</a>
+          <a href="/claims_dashboard.html" style="padding:8px 14px;font-size:12px;font-weight:700;border-radius:6px;text-decoration:none;border:1px solid #4F6BD8;background:#4F6BD8;color:#FFFFFF">Ver en vivo — Panel de auditoría</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Process Flow Infographic -->
+    <div style="margin-bottom: 50px;">
+      <h2 class="section-title">Flujo del proceso de auditoría en vivo AxiRate™</h2>
+      <p class="section-subtitle">Desde la captura de la llamada telefónica entrante hasta la entrega de capacitación al representante en 7 días y la telemetría ejecutiva mensual acumulada (MTD).</p>
+
+      <div class="flow-grid">
+        <div class="flow-step-card">
+          <span class="step-chip">PASO 1</span>
+          <h3 class="step-title">📞 Ingesta de llamada en vivo</h3>
+          <p class="step-text">
+            La llamada FNOL entrante es atendida por su mesa de reclamaciones o por el bot. AxiRate™ inicia la monitorización acústica y semántica en tiempo real del flujo de audio activo.
+          </p>
+        </div>
+
+        <div class="flow-step-card">
+          <span class="step-chip">PASO 2</span>
+          <h3 class="step-title">💻 Flujo de telemetría en vivo</h3>
+          <p class="step-text">
+            Durante la llamada, AxiRate™ evalúa la integridad de la declaración grabada, verifica las reglas de preguntas abiertas, señala respuestas médicas de emergencia y rastrea el cumplimiento en tiempo real.
+          </p>
+        </div>
+
+        <div class="flow-step-card">
+          <span class="step-chip">PASO 3</span>
+          <h3 class="step-title"><i class="gi gi-bolt" aria-hidden="true"></i> Tarjeta de llamada instantánea (< 5 s)</h3>
+          <p class="step-text">
+            Al terminar la llamada, AxiRate™ genera una tarjeta de puntuación completa de 40 reglas, un mapa de sentimiento y un resumen de señales de alerta en menos de 5 segundos.
+          </p>
+        </div>
+
+        <div class="flow-step-card">
+          <span class="step-chip">PASO 4</span>
+          <h3 class="step-title">📋 Detección precisa de omisiones y verificación de recurrencia</h3>
+          <p class="step-text">
+            AxiRate™ identifica exactamente las preguntas faltantes sobre el siniestro en la transcripción (p. ej., señal de ceda al girar a la izquierda, ID del informe policial de vandalismo) y verifica el contador de repeticiones de omisiones del representante en los últimos 30 días.
+          </p>
+        </div>
+
+        <div class="flow-step-card">
+          <span class="step-chip">PASO 5</span>
+          <h3 class="step-title">🚀 Enlace de representante de 7 días y resumen mensual de celebración</h3>
+          <p class="step-text">
+            Envía enlaces compartibles de capacitación para el representante con micro-módulos de duración variable (desde un aviso de 15 s hasta un resumen de 5 min) y compila resúmenes automáticos mensuales de celebración y crecimiento del representante.
+          </p>
+        </div>
+      </div>
+
+      <!-- Standalone MTD Executive Telemetry & Carrier Customization Section -->
+      <div style="background: #FFFFFF; border: 1.5px solid var(--navy-border); border-radius: 20px; padding: 32px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); margin-top: 24px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 16px;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="background: linear-gradient(135deg, var(--sapphire-soft), var(--sapphire-primary)); color: #fff; font-weight: 800; font-size: 11px; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; letter-spacing: 1px;">PORTAL DE LA ASEGURADORA & MTD HUB</span>
+            <h3 style="font-family: 'Barlow', Arial, sans-serif; font-size: 22px; font-weight: 800; color: #0F172A;">📊 Personalización de la aseguradora AxiRate & Panel MTD</h3>
+          </div>
+          <div style="background: #DCFCE7; color: #15803D; font-size: 12px; font-weight: 700; padding: 6px 16px; border-radius: 20px; display: flex; align-items: center; gap: 6px;">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: #15803D;"></span> Sincronización continua en tiempo real
+          </div>
+        </div>
+        <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6; max-width: 1000px;">
+          Las aseguradoras compradoras pueden agregar preguntas personalizadas sobre siniestros (normas estatales de compensación, mandatos de vidrio OEM), establecer pesos de reglas, cargar videos internos de SOP, rastrear el estado de finalización de los representantes, y revisar los resúmenes mensuales de celebración para cada representante de reclamaciones.
+        </p>
+      </div>
+    </div>
+
+    <!-- 40-Point AxiRate™ Dual Measurement Matrix -->
+    <div class="matrix-box">
+      <h2 class="section-title">El Marco de Auditoría CX de 40 puntos de AxiRate&trade;</h2>
+      <p class="section-subtitle">Arquitectura de puntuación dual que incorpora estándares de empatía CX de la industria, cumplimiento regulatorio y recibos automatizados de entrenamiento de representantes.</p>
+
+      <!-- CX Score & TL Telemetry Row -->
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 30px;">
+        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px; text-align: center;">
+          <div style="font-size: 11px; font-weight: 800; color: #2563EB; text-transform: uppercase;">AxiRate™ General</div>
+          <div style="font-family: 'Barlow', Arial, sans-serif; font-size: 32px; font-weight: 800; color: #0F172A; margin: 4px 0;">96.4</div>
+          <div style="font-size: 11px; color: #10B981; font-weight: 700;">+2.4 Referencia MTD</div>
+        </div>
+        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px; text-align: center;">
+          <div style="font-size: 11px; font-weight: 800; color: #2563EB; text-transform: uppercase;">Índice de Empatía CX</div>
+          <div style="font-family: 'Barlow', Arial, sans-serif; font-size: 32px; font-weight: 800; color: #0F172A; margin: 4px 0;">94.8</div>
+          <div style="font-size: 11px; color: #475569;">Sin interrupciones / Escucha activa</div>
+        </div>
+        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px; text-align: center;">
+          <div style="font-size: 11px; font-weight: 800; color: #2563EB; text-transform: uppercase;">Finalización del entrenamiento TL</div>
+          <div style="font-family: 'Barlow', Arial, sans-serif; font-size: 32px; font-weight: 800; color: #0F172A; margin: 4px 0;">98.2%</div>
+          <div style="font-size: 11px; color: #10B981; font-weight: 700;">Recibos verificados de módulo de 4 minutos</div>
+        </div>
+        <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px; text-align: center;">
+          <div style="font-size: 11px; font-weight: 800; color: #2563EB; text-transform: uppercase;">Calidad de la declaración</div>
+          <div style="font-family: 'Barlow', Arial, sans-serif; font-size: 32px; font-weight: 800; color: #0F172A; margin: 4px 0;">92.0</div>
+          <div style="font-size: 11px; color: #475569;">Cumplimiento de consultas abiertas</div>
+        </div>
+      </div>
+
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th>ID de regla y categoría</th>
+            <th>Objetivo de evaluación y métrica CX</th>
+            <th>Estándar de auto-medición del bot</th>
+            <th>Estándar de medición del equipo humano "Express"</th>
+            <th>Peso de cumplimiento</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>AXI-01</strong> — Triaje médico</td>
+            <td>Detectar lesiones y atención de emergencia al inicio</td>
+            <td>Verificación obligatoria al 100%</td>
+            <td>Auditorías si el representante preguntó sobre lesiones antes de los detalles del vehículo</td>
+            <td><span class="sev-chip">Crítico (10 pts)</span></td>
+          </tr>
+          <tr>
+            <td><strong>AXI-02</strong> — Responsabilidad de consulta abierta</td>
+            <td>Capture los hechos del siniestro sin preguntas dirigidas</td>
+            <td>Formula preguntas de seguimiento abiertas (señal, velocidad, clima)</td>
+            <td>Detecta formulaciones dirigidas; verifica la consulta de señal y velocidad</td>
+            <td><span class="sev-chip">Alto (10 Pts)</span></td>
+          </tr>
+          <tr>
+            <td><strong>AXI-03</strong> — Empatía y tono CX</td>
+            <td>Desescalar la ansiedad del llamante y escucha activa</td>
+            <td>Formulación empática en el informe de lesiones</td>
+            <td>Evalúa la frecuencia de interrupciones y la puntuación de tono</td>
+            <td><span class="sev-chip">Alto (10 Pts)</span></td>
+          </tr>
+          <tr>
+            <td><strong>AXI-04</strong> — Sincronización de fotos y declaración</td>
+            <td>Cruza las fotos de daños con las declaraciones del llamante</td>
+            <td>Valida el punto de impacto frente a los metadatos visuales</td>
+            <td>Señala contradicciones en la declaración frente a las fotos de daños</td>
+            <td><span class="sev-chip">Alto (10 Pts)</span></td>
+          </tr>
+          <tr>
+            <td><strong>AXI-05</strong> — Identificación de subrogación</td>
+            <td>Identifique ADAS, vidrio OEM y recuperación de responsabilidad de terceros</td>
+            <td>Señala recalibración de cámara ADAS y subrogación de terceros</td>
+            <td>Filtra la declaración en busca de indicadores de recuperación de subrogación omitidos</td>
+            <td><span class="sev-chip">Estándar (10 Pts)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Team Lead Dashboard & Gamification Box -->
+    <div class="matrix-box" style="background: #090E1A; color: #FFFFFF;">
+      <h2 class="section-title" style="color: #FFFFFF;">Panel del líder de equipo y motor de gamificación</h2>
+      <p class="section-subtitle" style="color: #94A3B8;">Recibos de coaching de bucle cerrado, tablas de clasificación del equipo y logros gamificados del ajustador.</p>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 24px;">
+        <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 24px;">
+          <h4 style="color: #60A5FA; font-family: 'Barlow', Arial, sans-serif; font-size: 18px; margin-bottom: 12px;">📊 Cómo los líderes de equipo rastrean la finalización del coaching</h4>
+          <ul style="font-size: 13.5px; color: #CBD5E1; list-style: none; line-height: 1.7;">
+            <li style="margin-bottom: 8px;"><i class="gi gi-check" aria-hidden="true"></i> <strong>Entrega automatizada</strong>: TL hace clic en "Send Coaching Link" en una tarjeta de llamada marcada. El representante recibe un enlace móvil seguro de 7 días.</li>
+            <li style="margin-bottom: 8px;"><i class="gi gi-check" aria-hidden="true"></i> <strong>Microaprendizaje de 4 min</strong>: El representante ve un video dirigido que explica la formulación de declaraciones abiertas.</li>
+            <li style="margin-bottom: 8px;"><i class="gi gi-check" aria-hidden="true"></i> <strong>Recibo de comprensión</strong>: El representante aprueba una verificación de 3 preguntas (≥80%). AxiRate registra el recibo <span style="color:#34D399; font-weight:700;">COMPLETED</span> en el panel del líder de equipo.</li>
+          </ul>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 24px;">
+          <h4 style="color: #60A5FA; font-family: 'Barlow', Arial, sans-serif; font-size: 18px; margin-bottom: 12px;">🏆 Gamificación y rachas de ajustador</h4>
+          <ul style="font-size: 13.5px; color: #CBD5E1; list-style: none; line-height: 1.7;">
+            <li style="margin-bottom: 8px;">🔥 <strong>Racha de Declaración de 5 Estrellas</strong>: Otorgado por 10 llamadas consecutivas sin preguntas sugestivas.</li>
+            <li style="margin-bottom: 8px;">🔍 <strong>Premio al Cazador de Subrogación</strong>: Concedido a los representantes que identifiquen 5 oportunidades de recuperación de terceros en una semana.</li>
+            <li style="margin-bottom: 8px;">👑 <strong>Tabla de clasificación mensual</strong>: Los representantes con mejor desempeño reciben reconocimiento y asignación prioritaria de reclamaciones.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+
+  <div class="dhv-compliance-footer" style="font-size:12px;line-height:1.6;opacity:0.85;margin-top:10px;">
+    <div><a href="/es/privacy/">Política de privacidad</a> &middot; <a href="/es/terms">Términos de servicio</a> &middot; <a href="/es/sms-terms/">Términos y condiciones de SMS</a></div>
+    <p>Al llamar a nuestro número o enviar un formulario, usted consiente la grabación de llamadas y las comunicaciones por SMS. Responda STOP a los mensajes de texto para darse de baja. Pueden aplicarse cargos por mensajes y datos.</p>
+  </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>AgentAngel.io</h4>
+        <p style="font-size: 12px; color: #94A3B8;">Auditor de llamadas IA & AxiRate™ Motor de cumplimiento de 40 reglas para aseguradoras y TPA.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Suite de reclamaciones</h4>
+        <ul>
+          <li><a href="/es/claims">Visión general de reclamaciones de autos — cada llamada escuchada</a></li>
+          <li><a href="/es/claims_auditor_ai">AxiRate™ Auditor IA</a></li>
+          <li><a href="/es/features">Lista completa de funciones</a></li>
+          <li><a href="#">Muestra de auditoría de llamadas en vivo</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Véalo en funcionamiento</h4>
+        <ul>
+          <li><a href="#">Demostración interactiva de FNOL</a></li>
+          <li><a href="/claims_dashboard.html">Panel de auditoría</a></li>
+          <li><a href="#">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 AgentAngel.io™. Todos los derechos reservados.</div>
+      <div style="color:#34D399; font-weight:700; font-size:12px;"><i class="gi gi-dot" aria-hidden="true"></i> Todos los sistemas operativos</div>
+    </div>
+  </footer>
+
+  <script src="data:text/javascript;base64,"></script>
+  <script src="data:text/javascript;base64,"></script>
+</body>
+</html>

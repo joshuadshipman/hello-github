@@ -1,0 +1,75 @@
+{
+  "version": "2026-08-19",
+  "authority": "CEO SOT (JD Ruling 2026-08-19)",
+  "service": "angel-voice-server",
+  "cloud_run_service": "angel-voice-server-211137469227.us-central1.run.app",
+  "cloud_run_base_url": "https://angel-voice-server-211137469227.us-central1.run.app",
+  "demo_line": {
+    "phone": "+14699166767",
+    "display": "(469) 916-6767",
+    "label": "AgentAngel Specialist Demo Line ONLY",
+    "webhook": "https://angel-voice-server-211137469227.us-central1.run.app/voice?specialist=specialist_menu",
+    "legacy_webhook": "https://angel-voice-server-211137469227.us-central1.run.app/voice?specialist=claims",
+    "default_specialist": "claims",
+    "scheme": "?specialist="
+  },
+  "dedicated_dids": {
+    "+14699166767": "claims",
+    "+19723099156": "cos_hermes",
+    "+17543342877": "plumbing",
+    "+17542917994": "hvac",
+    "+18444166167": "roofing"
+  },
+  "specialists": {
+    "claims": {
+      "slug": "claims",
+      "name": "Auto Claims Specialist",
+      "displayName": "AI Agent Angel Auto Claims Specialist",
+      "did": "+14699166767",
+      "status": "frozen_production",
+      "voice": "Polly.Joanna-Neural",
+      "spanish_voice": "Polly.Lupe-Neural",
+      "type": "claims"
+    },
+    "plumbing": {
+      "slug": "plumbing",
+      "name": "Trades - Plumbing",
+      "displayName": "Agent Angel Plumbing Specialist",
+      "did": "+17543342877",
+      "status": "bundled",
+      "voice": "Polly.Joanna-Neural",
+      "spanish_voice": "Polly.Lupe-Neural",
+      "type": "trade"
+    },
+    "hvac": {
+      "slug": "hvac",
+      "name": "Trades - HVAC",
+      "displayName": "Agent Angel HVAC Specialist",
+      "did": "+17542917994",
+      "status": "bundled",
+      "voice": "Polly.Joanna-Neural",
+      "spanish_voice": "Polly.Lupe-Neural",
+      "type": "trade"
+    },
+    "roofing": {
+      "slug": "roofing",
+      "name": "Trades - Roofing",
+      "displayName": "Agent Angel Roofing Specialist",
+      "did": "+18444166167",
+      "status": "bundled",
+      "voice": "Polly.Joanna-Neural",
+      "spanish_voice": "Polly.Lupe-Neural",
+      "type": "trade"
+    },
+    "cos_hermes": {
+      "slug": "cos_hermes",
+      "name": "Chief of Staff Hermes",
+      "displayName": "Hermes — Agent Angel Chief of Staff",
+      "did": "+19723099156",
+      "status": "production",
+      "voice": "Polly.Joanna-Neural",
+      "spanish_voice": "Polly.Lupe-Neural",
+      "type": "assistant"
+    }
+  }
+}

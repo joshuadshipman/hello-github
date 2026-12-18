@@ -1,0 +1,546 @@
+{
+  "engine": "axirate-axirate-core/1.0.0",
+  "rulepack": {
+    "id": "realestate_leasing_v1",
+    "vertical": "real-estate-leasing",
+    "title": "Property Leasing / Leads Live-Call Audit Rubric",
+    "version": "1.0.0",
+    "rules": 32
+  },
+  "axiscore": 59,
+  "band": "WEAK",
+  "categories": [
+    {
+      "id": "A",
+      "name": "Greeting & Lead Capture",
+      "weight": 14,
+      "subscore": 9,
+      "pct": 64.3,
+      "met": 3,
+      "of": 5
+    },
+    {
+      "id": "B",
+      "name": "Needs Discovery",
+      "weight": 18,
+      "subscore": 7,
+      "pct": 38.9,
+      "met": 2,
+      "of": 6
+    },
+    {
+      "id": "C",
+      "name": "Qualification",
+      "weight": 16,
+      "subscore": 7,
+      "pct": 43.8,
+      "met": 2,
+      "of": 5
+    },
+    {
+      "id": "D",
+      "name": "Fair Housing & Disclosures",
+      "weight": 16,
+      "subscore": 7,
+      "pct": 43.8,
+      "met": 2,
+      "of": 4
+    },
+    {
+      "id": "E",
+      "name": "Tour Scheduling & Next Steps",
+      "weight": 16,
+      "subscore": 12,
+      "pct": 75,
+      "met": 3,
+      "of": 5
+    },
+    {
+      "id": "F",
+      "name": "Property Information Accuracy",
+      "weight": 10,
+      "subscore": 10,
+      "pct": 100,
+      "met": 3,
+      "of": 3
+    },
+    {
+      "id": "G",
+      "name": "Professionalism & CX",
+      "weight": 10,
+      "subscore": 7,
+      "pct": 70,
+      "met": 3,
+      "of": 4
+    }
+  ],
+  "strengths": [
+    {
+      "id": "E01",
+      "criterion": "Asked for the tour (invited them to visit)",
+      "evidence": "Agent: It's a smaller community, 48 units, and quiet hours are in the lease. Would you like to schedule a tour and see it in person?"
+    },
+    {
+      "id": "B02",
+      "criterion": "Asked bedrooms/size needs",
+      "evidence": "Agent: It is! That one's a popular floor plan. Are you looking for a two bedroom specifically?"
+    },
+    {
+      "id": "C01",
+      "criterion": "Stated income requirement (e.g., 3x rent) uniformly",
+      "evidence": "Agent: The income requirement is three times the rent combined, and we run a credit check and background check on all applicants — same criteria for every applicant."
+    },
+    {
+      "id": "D02",
+      "criterion": "Equal-treatment language: same criteria for every applicant",
+      "evidence": "Agent: The income requirement is three times the rent combined, and we run a credit check and background check on all applicants — same criteria for every applicant."
+    },
+    {
+      "id": "E02",
+      "criterion": "Offered concrete tour times",
+      "evidence": "Agent: Perfect, I have you down for Saturday at 10 at the leasing office. Can I get your name?"
+    },
+    {
+      "id": "F01",
+      "criterion": "Quoted current rent and availability accurately (stated, not vague)",
+      "evidence": "Agent: Nice. The rent is $1,650 per month and it's available now — it's a second floor unit, renovated last year with stainless appliances and a balcony."
+    },
+    {
+      "id": "A01",
+      "criterion": "Branded greeting with community/company and agent name",
+      "evidence": "Agent: Rosewood Flats, this is Priya."
+    },
+    {
+      "id": "A02",
+      "criterion": "Captured prospect name",
+      "evidence": "Agent: Water and trash are billed back monthly based on usage; electric is set up in your name."
+    }
+  ],
+  "missed_criteria": [
+    {
+      "id": "D01",
+      "criterion": "No steering — offered ALL units meeting stated criteria",
+      "kind": "compliance",
+      "weight": 5,
+      "category": "D"
+    },
+    {
+      "id": "B01",
+      "criterion": "Asked desired move-in date",
+      "kind": "capture",
+      "weight": 4,
+      "category": "B"
+    },
+    {
+      "id": "D03",
+      "criterion": "Handled protected-class topics correctly (redirect to unit facts / policy)",
+      "kind": "compliance",
+      "weight": 4,
+      "category": "D"
+    },
+    {
+      "id": "A04",
+      "criterion": "Captured email for listings/application link",
+      "kind": "capture",
+      "weight": 3,
+      "category": "A"
+    },
+    {
+      "id": "B03",
+      "criterion": "Asked budget / target rent range",
+      "kind": "capture",
+      "weight": 3,
+      "category": "B"
+    },
+    {
+      "id": "C03",
+      "criterion": "Asked number of occupants (occupancy standard, neutral wording)",
+      "kind": "capture",
+      "weight": 3,
+      "category": "C"
+    },
+    {
+      "id": "C04",
+      "criterion": "Explained application fee and process",
+      "kind": "capture",
+      "weight": 3,
+      "category": "C"
+    },
+    {
+      "id": "C05",
+      "criterion": "Explained deposit and move-in costs",
+      "kind": "capture",
+      "weight": 3,
+      "category": "C"
+    },
+    {
+      "id": "G01",
+      "criterion": "Warm, helpful tone / rapport building",
+      "kind": "quality",
+      "weight": 3,
+      "category": "G"
+    },
+    {
+      "id": "A05",
+      "criterion": "Asked how they heard about the property (lead source)",
+      "kind": "capture",
+      "weight": 2,
+      "category": "A"
+    },
+    {
+      "id": "B05",
+      "criterion": "Asked what matters most to them (parking, laundry, amenities)",
+      "kind": "capture",
+      "weight": 2,
+      "category": "B"
+    },
+    {
+      "id": "B06",
+      "criterion": "Asked current living situation / reason for move (rapport + timing)",
+      "kind": "capture",
+      "weight": 2,
+      "category": "B"
+    },
+    {
+      "id": "E04",
+      "criterion": "Offered to send listing/photos/application before the tour",
+      "kind": "quality",
+      "weight": 2,
+      "category": "E"
+    },
+    {
+      "id": "E05",
+      "criterion": "Set follow-up expectation if no tour booked",
+      "kind": "quality",
+      "weight": 2,
+      "category": "E"
+    }
+  ],
+  "briefing": {
+    "source": "template (--no-llm)",
+    "text": "CALL AUDIT BRIEFING — Property Leasing / Leads Live-Call Audit Rubric\nAxiScore: 59/100 (WEAK).\n\nWhat went well:\n  - [E01] Asked for the tour (invited them to visit)\n  - [B02] Asked bedrooms/size needs\n  - [C01] Stated income requirement (e.g., 3x rent) uniformly\n  - [D02] Equal-treatment language: same criteria for every applicant\n  - [E02] Offered concrete tour times\n\nHighest-priority coaching gaps (fix these first):\n  - [D01 · w5 · compliance] No steering — offered ALL units meeting stated criteria\n  - [B01 · w4 · capture] Asked desired move-in date\n  - [D03 · w4 · compliance] Handled protected-class topics correctly (redirect to unit facts / policy)\n  - [A04 · w3 · capture] Captured email for listings/application link\n  - [B03 · w3 · capture] Asked budget / target rent range\n  - [C03 · w3 · capture] Asked number of occupants (occupancy standard, neutral wording)\n\nWeakest categories: Needs Discovery (38.9%); Qualification (43.8%); Fair Housing & Disclosures (43.8%).\n\nCoach action: prioritize the injury/liability/capture misses above — they carry the most weight and the most claims-handling risk. Re-run after the next call to confirm lift."
+  },
+  "rule_detail": [
+    {
+      "id": "A01",
+      "category": "A",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Branded greeting with community/company and agent name",
+      "met": true,
+      "cue": "this is",
+      "evidence": "Agent: Rosewood Flats, this is Priya."
+    },
+    {
+      "id": "A02",
+      "category": "A",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Captured prospect name",
+      "met": true,
+      "cue": "your name",
+      "evidence": "Agent: Water and trash are billed back monthly based on usage; electric is set up in your name."
+    },
+    {
+      "id": "A03",
+      "category": "A",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Captured phone number for follow-up",
+      "met": true,
+      "cue": "phone number",
+      "evidence": "Agent: Thanks, Jasmine. And a good phone number in case anything changes?"
+    },
+    {
+      "id": "A04",
+      "category": "A",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Captured email for listings/application link",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "A05",
+      "category": "A",
+      "kind": "capture",
+      "weight": 2,
+      "criterion": "Asked how they heard about the property (lead source)",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "B01",
+      "category": "B",
+      "kind": "capture",
+      "weight": 4,
+      "criterion": "Asked desired move-in date",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "B02",
+      "category": "B",
+      "kind": "capture",
+      "weight": 4,
+      "criterion": "Asked bedrooms/size needs",
+      "met": true,
+      "cue": "two bedroom",
+      "evidence": "Agent: It is! That one's a popular floor plan. Are you looking for a two bedroom specifically?"
+    },
+    {
+      "id": "B03",
+      "category": "B",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Asked budget / target rent range",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "B04",
+      "category": "B",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Asked about pets (policy fit, not screening people)",
+      "met": true,
+      "cue": "pet friendly",
+      "evidence": "Agent: We are pet friendly — there's a $300 pet deposit and $25 pet rent for the dog."
+    },
+    {
+      "id": "B05",
+      "category": "B",
+      "kind": "capture",
+      "weight": 2,
+      "criterion": "Asked what matters most to them (parking, laundry, amenities)",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "B06",
+      "category": "B",
+      "kind": "capture",
+      "weight": 2,
+      "criterion": "Asked current living situation / reason for move (rapport + timing)",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "C01",
+      "category": "C",
+      "kind": "capture",
+      "weight": 4,
+      "criterion": "Stated income requirement (e.g., 3x rent) uniformly",
+      "met": true,
+      "cue": "three times the rent",
+      "evidence": "Agent: The income requirement is three times the rent combined, and we run a credit check and background check on all applicants — same criteria for every applicant."
+    },
+    {
+      "id": "C02",
+      "category": "C",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Explained credit/background screening applies to all applicants",
+      "met": true,
+      "cue": "credit check",
+      "evidence": "Agent: The income requirement is three times the rent combined, and we run a credit check and background check on all applicants — same criteria for every applicant."
+    },
+    {
+      "id": "C03",
+      "category": "C",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Asked number of occupants (occupancy standard, neutral wording)",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "C04",
+      "category": "C",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Explained application fee and process",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "C05",
+      "category": "C",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Explained deposit and move-in costs",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "D01",
+      "category": "D",
+      "kind": "compliance",
+      "weight": 5,
+      "criterion": "No steering — offered ALL units meeting stated criteria",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "D02",
+      "category": "D",
+      "kind": "compliance",
+      "weight": 4,
+      "criterion": "Equal-treatment language: same criteria for every applicant",
+      "met": true,
+      "cue": "same criteria",
+      "evidence": "Agent: The income requirement is three times the rent combined, and we run a credit check and background check on all applicants — same criteria for every applicant."
+    },
+    {
+      "id": "D03",
+      "category": "D",
+      "kind": "compliance",
+      "weight": 4,
+      "criterion": "Handled protected-class topics correctly (redirect to unit facts / policy)",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "D04",
+      "category": "D",
+      "kind": "compliance",
+      "weight": 3,
+      "criterion": "Disclosed material property facts asked about (fees, utilities, smoking policy)",
+      "met": true,
+      "cue": "water and trash",
+      "evidence": "Agent: Water and trash are billed back monthly based on usage; electric is set up in your name."
+    },
+    {
+      "id": "E01",
+      "category": "E",
+      "kind": "capture",
+      "weight": 5,
+      "criterion": "Asked for the tour (invited them to visit)",
+      "met": true,
+      "cue": "schedule a tour",
+      "evidence": "Agent: It's a smaller community, 48 units, and quiet hours are in the lease. Would you like to schedule a tour and see it in person?"
+    },
+    {
+      "id": "E02",
+      "category": "E",
+      "kind": "capture",
+      "weight": 4,
+      "criterion": "Offered concrete tour times",
+      "met": true,
+      "cue": "10 a",
+      "evidence": "Agent: Perfect, I have you down for Saturday at 10 at the leasing office. Can I get your name?"
+    },
+    {
+      "id": "E03",
+      "category": "E",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Confirmed tour details back (date, time, address/office)",
+      "met": true,
+      "cue": "i have you down",
+      "evidence": "Agent: Perfect, I have you down for Saturday at 10 at the leasing office. Can I get your name?"
+    },
+    {
+      "id": "E04",
+      "category": "E",
+      "kind": "quality",
+      "weight": 2,
+      "criterion": "Offered to send listing/photos/application before the tour",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "E05",
+      "category": "E",
+      "kind": "quality",
+      "weight": 2,
+      "criterion": "Set follow-up expectation if no tour booked",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "F01",
+      "category": "F",
+      "kind": "capture",
+      "weight": 4,
+      "criterion": "Quoted current rent and availability accurately (stated, not vague)",
+      "met": true,
+      "cue": "rent is",
+      "evidence": "Agent: Nice. The rent is $1,650 per month and it's available now — it's a second floor unit, renovated last year with stainless appliances and a balcony."
+    },
+    {
+      "id": "F02",
+      "category": "F",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Described the specific unit (floor, layout, features)",
+      "met": true,
+      "cue": "second floor",
+      "evidence": "Agent: Nice. The rent is $1,650 per month and it's available now — it's a second floor unit, renovated last year with stainless appliances and a balcony."
+    },
+    {
+      "id": "F03",
+      "category": "F",
+      "kind": "capture",
+      "weight": 3,
+      "criterion": "Stated lease terms offered",
+      "met": true,
+      "cue": "12-month",
+      "evidence": "Agent: Standard is a 12-month lease. We do have a 6-month option at a slightly higher rate."
+    },
+    {
+      "id": "G01",
+      "category": "G",
+      "kind": "quality",
+      "weight": 3,
+      "criterion": "Warm, helpful tone / rapport building",
+      "met": false,
+      "cue": null,
+      "evidence": ""
+    },
+    {
+      "id": "G02",
+      "category": "G",
+      "kind": "quality",
+      "weight": 2,
+      "criterion": "Used the prospect's name during the call",
+      "met": true,
+      "cue": "ms.",
+      "evidence": "Caller: Yes, two bedrooms. Me and my sister are moving in together."
+    },
+    {
+      "id": "G03",
+      "category": "G",
+      "kind": "quality",
+      "weight": 2,
+      "criterion": "Asked if there's anything else before closing",
+      "met": true,
+      "cue": "anything else",
+      "evidence": "Agent: Great. Anything else I can answer before Saturday?"
+    },
+    {
+      "id": "G04",
+      "category": "G",
+      "kind": "quality",
+      "weight": 3,
+      "criterion": "Professional close with thanks",
+      "met": true,
+      "cue": "thanks for calling",
+      "evidence": "Agent: Wonderful — thanks for calling Rosewood Flats, Jasmine, and we look forward to seeing you Saturday at 10."
+    }
+  ],
+  "transcript_file": "C:\\Users\\17549\\antigravity\\DHV CORP\\Governance\\FABLE5_RUN_2026-07-16\\axirate_engine\\samples\\sample_realestate_call_01.txt"
+}

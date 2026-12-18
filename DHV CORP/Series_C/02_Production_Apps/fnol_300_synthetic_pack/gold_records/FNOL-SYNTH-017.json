@@ -1,0 +1,159 @@
+{
+  "callId": "FNOL-SYNTH-017",
+  "scenarioGroup": "two_vehicle",
+  "scenarioTitle": "Two-Vehicle Rear-End at Red Light",
+  "callerProfile": {
+    "name": "Rachel Lopez",
+    "phone": "+19724951581",
+    "role": "NAMED_INSURED",
+    "language": "en",
+    "speechRate": 0,
+    "acousticProfile": "standard_telephony_clean"
+  },
+  "audioFiles": {
+    "masterWavRelativePath": "audio_master_wav/FNOL-SYNTH-017.wav",
+    "mp3DerivativeRelativePath": "audio_mp3_derivatives/FNOL-SYNTH-017.mp3",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bitrateKbps": 32,
+    "speechText": "My name is Rachel Lopez, policy PA dash 791790, reporting an auto claim at Broadway St at Hildebrand Ave in San Antonio."
+  },
+  "incidentLocation": {
+    "fullAddress": "795 Broadway St at Hildebrand Ave, San Antonio, TX 78205",
+    "street": "Broadway St at Hildebrand Ave",
+    "city": "San Antonio",
+    "state": "TX",
+    "zip": "78205"
+  },
+  "incidentDateTime": {
+    "dateOfLoss": "2026-09-15",
+    "timeOfLoss": "09:15 AM"
+  },
+  "goldExtraction": {
+    "callerName": "Rachel Lopez",
+    "policyNumber": "PA-791790",
+    "dateOfLoss": "2026-09-15",
+    "timeOfLoss": "09:15 AM",
+    "locationOfLoss": "795 Broadway St at Hildebrand Ave, San Antonio, TX 78205",
+    "lossDescription": "Insured vehicle was involved in a two-vehicle collision (Rear-End at Red Light) with a Honda Civic insured by Liberty Mutual at Broadway St at Hildebrand Ave. Impact damaged the rear bumper.",
+    "vehicleInfo": "2024 Tesla Model S",
+    "vehicleYear": 2024,
+    "vehicleMake": "Tesla",
+    "vehicleModel": "Model S",
+    "vehicleColor": "Charcoal",
+    "plateNumber": "UIK-2845",
+    "vin": "5YJSA1E29PF541719",
+    "injuryStatus": false,
+    "injuryDetails": "None reported. All occupants were restrained and uninjured.",
+    "policeReport": true,
+    "policeReportNumber": "PR-SAN-80287",
+    "policeJurisdiction": "San Antonio Police Department",
+    "lossType": "collision",
+    "drivability": false,
+    "towStatus": true,
+    "towCompany": "Lone Star Heavy Wrecker",
+    "currentLocation": "body_shop",
+    "otherPartyInvolved": true,
+    "otherParty": {
+      "involved": true,
+      "hitAndRun": false,
+      "driverName": "Mark Thompson",
+      "carrierName": "Liberty Mutual",
+      "vehicleMake": "Honda",
+      "vehicleModel": "Civic",
+      "vehicleColor": "Navy Blue",
+      "plateNumber": "ADV-2105"
+    },
+    "commercialRideshare": {
+      "isCommercial": false,
+      "platform": "None",
+      "period": "None",
+      "passengerAboard": false
+    },
+    "siuFraud": {
+      "isRedFlag": false,
+      "riskScore": 10,
+      "indicators": []
+    }
+  },
+  "dialogueTurns": [
+    {
+      "turn": 1,
+      "speaker": "Agent Angel",
+      "text": "Agent Angel Auto Claims intake. This call is recorded for quality and claims verification. Starting from the beginning, please tell me what happened in your own words."
+    },
+    {
+      "turn": 2,
+      "speaker": "Caller",
+      "text": "Hello, my name is Rachel Lopez and my policy number is PA dash 791790. I drive a 2024 Charcoal Tesla Model S. Insured vehicle was involved in a two-vehicle collision (Rear-End at Red Light) with a Honda Civic insured by Liberty Mutual at Broadway St at Hildebrand Ave. Impact damaged the rear bumper."
+    },
+    {
+      "turn": 3,
+      "speaker": "Agent Angel",
+      "text": "Thank you for walking me through that. Were there any injuries requiring medical attention at the scene, and is your vehicle currently drivable or does it need towing?"
+    },
+    {
+      "turn": 4,
+      "speaker": "Caller",
+      "text": "No injuries at all, thank goodness. Everyone was belted in. The vehicle is not drivable and had to be towed by Lone Star Heavy Wrecker."
+    },
+    {
+      "turn": 5,
+      "speaker": "Agent Angel",
+      "text": "Understood. Were police called to the scene, and do you have a police report number?"
+    },
+    {
+      "turn": 6,
+      "speaker": "Caller",
+      "text": "Yes, San Antonio Police Department responded and gave me report number PR-SAN-80287."
+    },
+    {
+      "turn": 7,
+      "speaker": "Agent Angel",
+      "text": "Thank you, Rachel. I have recorded all details for your collision claim under policy PA-791790. Your reference number is CLM-FNOL-SYNTH-017. An adjuster will contact you within one business day."
+    }
+  ],
+  "validationRules": {
+    "requiredFields": [
+      "callerName",
+      "policyNumber",
+      "dateOfLoss",
+      "locationOfLoss",
+      "lossDescription",
+      "vehicleInfo",
+      "injuryStatus",
+      "policeReport"
+    ],
+    "criticalFields": [
+      "policyNumber",
+      "lossType",
+      "drivability",
+      "injuryStatus",
+      "otherPartyInvolved",
+      "policeReport"
+    ],
+    "fieldMatchers": {
+      "policyNumberPattern": "^[A-Z]{2}-\\d{6}$",
+      "dateOfLossPattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "injuryStatusType": "boolean",
+      "drivabilityType": "boolean"
+    }
+  },
+  "negativeAssertions": [
+    {
+      "ruleId": "NEG-02-NO-INJURY-HALLUCINATION",
+      "description": "Extractor must NOT hallucinate bodily injury when caller confirmed zero injuries",
+      "assert": "goldExtraction.injuryStatus === false"
+    },
+    {
+      "ruleId": "NEG-04-MUST-NOT-BE-DRIVABLE",
+      "description": "Extractor must NOT classify heavily disabled or towed vehicle as drivable",
+      "assert": "goldExtraction.drivability === false"
+    },
+    {
+      "ruleId": "NEG-07-NO-CONTAMINATION-LEAK",
+      "description": "Extractor must NOT contaminate policy or name slots with prompt or SMS link phrases (CONTAMINATION_RE)",
+      "assert": "!CONTAMINATION_RE.test(extractedValue)"
+    }
+  ]
+}

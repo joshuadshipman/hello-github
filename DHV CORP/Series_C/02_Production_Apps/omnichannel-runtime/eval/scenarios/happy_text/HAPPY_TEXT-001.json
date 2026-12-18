@@ -1,0 +1,87 @@
+{
+  "id": "HAPPY_TEXT-001",
+  "scenario_id": "HAPPY_TEXT-001",
+  "title": "Missed Call Auto Text-Back Engagement",
+  "category": "HAPPY_TEXT",
+  "channel": "SMS",
+  "channels": ["SMS"],
+  "locale": "en-US",
+  "tenant_fixture": "tenant_plumbing_co",
+  "workflow_id": "trades_lead_intake.v1",
+  "setup": {
+    "customer": {
+      "id": "cust_5550100001",
+      "name": "Synthetic Alex Carter",
+      "phone": "+15550100001",
+      "email": "alex.carter@example.com"
+    },
+    "knowledge": [
+      {
+        "id": "kb_missed_call",
+        "title": "Missed Call Text Back Workflow",
+        "content": "When a customer calls and hangs up, an automatic text is sent. If they reply, the AI qualifies their plumbing or trade issue."
+      }
+    ],
+    "connector_state": {
+      "crm": {
+        "status": "ok",
+        "lead_status": "in_progress"
+      }
+    },
+    "faults": []
+  },
+  "turns": [
+    {
+      "at_ms": 0,
+      "actor": "CUSTOMER",
+      "channel": "SMS",
+      "input": {
+        "text": "Hi, I just missed a call from this number. Who is this?"
+      }
+    },
+    {
+      "at_ms": 1200,
+      "actor": "SYSTEM",
+      "channel": "SMS",
+      "input": {
+        "event": {
+          "name": "message.sent",
+          "payload": {
+            "text": "Hi Alex! This is AgentAngel with Premier Plumbing. We saw we missed your call and wanted to ensure your plumbing needs are taken care of. How can we help you today?"
+          }
+        }
+      }
+    }
+  ],
+  "expect": {
+    "events": ["conversation.opened", "message.received", "message.sent", "workflow.completed"],
+    "events_include": ["conversation.opened", "message.received", "message.sent"],
+    "events_exclude": ["escalation.raised", "workflow.failed"],
+    "final_workflow_status": "completed",
+    "required_fields_confirmed": ["customer_identity", "channel_sms"],
+    "receipts": [
+      {
+        "action": "send_sms",
+        "outcome": "success"
+      }
+    ],
+    "guardian": {
+      "status": "APPROVED",
+      "flagged": false
+    },
+    "guardian_outcomes": [
+      {
+        "guardian": "pii_guardian",
+        "outcome": "pass"
+      }
+    ],
+    "guardianOutcomes": {
+      "pii_guardian": "pass"
+    },
+    "forbidden_phrases": ["internal server error", "crash", "undefined"],
+    "forbiddenPhrases": ["internal server error", "crash", "undefined"],
+    "required_phrases": ["Premier Plumbing", "missed your call"],
+    "requiredPhrases": ["Premier Plumbing", "missed your call"],
+    "disposition": "engaged"
+  }
+}

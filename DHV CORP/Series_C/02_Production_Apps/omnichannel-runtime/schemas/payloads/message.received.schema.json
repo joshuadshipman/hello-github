@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.agentangel.io/omnichannel/payloads/message.received.schema.json",
+  "title": "MessageReceivedPayload",
+  "description": "Payload schema for message.received event",
+  "type": "object",
+  "properties": {
+    "message_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Message identifier"
+    },
+    "body": {
+      "type": "string",
+      "description": "Message body text"
+    },
+    "attachment_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Array of associated attachment identifiers"
+    }
+  },
+  "required": [
+    "message_id",
+    "body",
+    "attachment_ids"
+  ],
+  "additionalProperties": false
+}
